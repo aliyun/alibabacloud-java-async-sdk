@@ -145,7 +145,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.</p>
+         * <p>The return code. A value of 200 indicates success. A value of a numeric string indicates the corresponding error code for a failure.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -156,7 +156,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The return message. The value is successful if the call is successful, or the error description if the call fails.</p>
+         * <p>The return message. A value of successful indicates success. A failure returns an error description.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -167,7 +167,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the current page in a paged query. Default value: 1.</p>
+         * <p>The current page number for a paging query. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -178,7 +178,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries to return on each page in a paged query. Default value: 10.</p>
+         * <p>The number of entries per page for a paging query. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -208,7 +208,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message fields.</p>
+         * <p>Indicates whether the call is successful. If the value is false, the gateway maps the error to an API error based on the Code and Message parameters.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -363,7 +363,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.</p>
+             * <p>The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.</p>
              * 
              * <strong>example:</strong>
              * <p>42949672960</p>
@@ -374,7 +374,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.</p>
+             * <p>The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>42949672960</p>
@@ -385,7 +385,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of protected instances in the site pair.</p>
+             * <p>The number of protected instances under the site pair.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -418,7 +418,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.</p>
+             * <p>The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -588,7 +588,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.</p>
+             * <p>The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.</p>
              * 
              * <strong>example:</strong>
              * <p>42949672960</p>
@@ -599,7 +599,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.</p>
+             * <p>The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>42949672960</p>
@@ -610,7 +610,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of protected instances in the site pair.</p>
+             * <p>The number of protected instances under the site pair.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -643,7 +643,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.</p>
+             * <p>The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -839,7 +839,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of disks of protected instances in the site pair. The current site pair list query API does not return this statistical field.</p>
+             * <p>The number of disks of protected instances under the site pair. The current site pair list query operation does not return this statistical field.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -850,7 +850,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of disks of unprotected instances in the site pair. The current site pair list query API does not return this statistical field.</p>
+             * <p>The number of disks of unprotected instances under the site pair. The current site pair list query operation does not return this statistical field.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -861,7 +861,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.</p>
+             * <p>The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.</p>
              * 
              * <strong>example:</strong>
              * <p>42949672960</p>
@@ -872,7 +872,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.</p>
+             * <p>The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>42949672960</p>
@@ -883,7 +883,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total disk capacity of unprotected instances in the site pair. Unit: bytes. The current site pair list query API does not return this statistical field.</p>
+             * <p>The total disk capacity of unprotected instances under the site pair in bytes. The current site pair list query operation does not return this statistical field.</p>
              * 
              * <strong>example:</strong>
              * <p>42949672960</p>
@@ -894,7 +894,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of protected instances in the site pair.</p>
+             * <p>The number of protected instances under the site pair.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -905,7 +905,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of protection groups in the site pair. A single site pair supports up to 512 protection groups. The current site pair list query API does not return this statistical field.</p>
+             * <p>The number of protection groups under the site pair. A single site pair supports up to 512 protection groups. The current site pair list query operation does not return this statistical field.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -938,7 +938,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.</p>
+             * <p>The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -964,6 +964,9 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
     public static class SitePair extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AllowActions")
         private java.util.List<String> allowActions;
+
+        @com.aliyun.core.annotation.NameInMap("CreateTime")
+        private String createTime;
 
         @com.aliyun.core.annotation.NameInMap("CreatedTime")
         private Long createdTime;
@@ -1033,6 +1036,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
 
         private SitePair(Builder builder) {
             this.allowActions = builder.allowActions;
+            this.createTime = builder.createTime;
             this.createdTime = builder.createdTime;
             this.organizationId = builder.organizationId;
             this.primaryCloudId = builder.primaryCloudId;
@@ -1070,6 +1074,13 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
          */
         public java.util.List<String> getAllowActions() {
             return this.allowActions;
+        }
+
+        /**
+         * @return createTime
+         */
+        public String getCreateTime() {
+            return this.createTime;
         }
 
         /**
@@ -1228,6 +1239,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
 
         public static final class Builder {
             private java.util.List<String> allowActions; 
+            private String createTime; 
             private Long createdTime; 
             private String organizationId; 
             private String primaryCloudId; 
@@ -1256,6 +1268,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
 
             private Builder(SitePair model) {
                 this.allowActions = model.allowActions;
+                this.createTime = model.createTime;
                 this.createdTime = model.createdTime;
                 this.organizationId = model.organizationId;
                 this.primaryCloudId = model.primaryCloudId;
@@ -1281,7 +1294,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair is active and has zone mapping (including the secondary zone), vSwitch mapping, and security group mapping configured. Otherwise, an empty array is returned.</p>
+             * <p>The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has zone mapping, vSwitch mapping, and security group mapping. Otherwise, an empty array is returned.</p>
              */
             public Builder allowActions(java.util.List<String> allowActions) {
                 this.allowActions = allowActions;
@@ -1289,7 +1302,18 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation timestamp. Unit: seconds. The value is a 10-digit UNIX timestamp in UTC.</p>
+             * <p>The creation time in ISO 8601 format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-10-15T03:37:11Z</p>
+             */
+            public Builder createTime(String createTime) {
+                this.createTime = createTime;
+                return this;
+            }
+
+            /**
+             * <p>The creation timestamp in seconds. The value is a 10-digit UNIX timestamp in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>1739155241</p>
@@ -1322,7 +1346,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the production site.</p>
+             * <p>The region of the production site.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -1333,7 +1357,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The brief statistics information of the production site. The current site pair list query API returns a null object.</p>
+             * <p>The brief statistics of the production site. The current site pair list query operation returns a null object.</p>
              */
             public Builder primarySiteInfo(PrimarySiteInfo primarySiteInfo) {
                 this.primarySiteInfo = primarySiteInfo;
@@ -1376,8 +1400,8 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             /**
              * <p>The replication technology type. Valid values:</p>
              * <ul>
-             * <li>hdr_ebs: asynchronous cloud disk replication disaster recovery</li>
-             * <li>hdr_cdp: continuous replication disaster recovery</li>
+             * <li>hdr_ebs: Asynchronous cloud disk replication disaster recovery.</li>
+             * <li>hdr_cdp: Continuous replication disaster recovery.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1411,7 +1435,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the disaster recovery site.</p>
+             * <p>The region of the disaster recovery site.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-shanghai</p>
@@ -1422,7 +1446,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The brief statistics information of the disaster recovery site. The current site pair list query API returns a null object.</p>
+             * <p>The brief statistics of the disaster recovery site. The current site pair list query operation returns a null object.</p>
              */
             public Builder secondarySiteInfo(SecondarySiteInfo secondarySiteInfo) {
                 this.secondarySiteInfo = secondarySiteInfo;
@@ -1463,7 +1487,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> The number of protected instances in the site pair.</p>
+             * <p><strong>[Deprecated]</strong> The number of protected instances under the site pair.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1487,10 +1511,10 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             /**
              * <p>The disaster recovery type. Valid values:</p>
              * <ul>
-             * <li>zone2zone: cross-zone disaster recovery</li>
-             * <li>cloud2cloud: cross-region disaster recovery</li>
-             * <li>cross2cloud: cross-cloud disaster recovery</li>
-             * <li>onpremise2cloud: on-premises to Alibaba Cloud</li>
+             * <li>zone2zone: Cross-zone disaster recovery.</li>
+             * <li>cloud2cloud: Cross-region disaster recovery.</li>
+             * <li>cross2cloud: Cross-cloud disaster recovery.</li>
+             * <li>onpremise2cloud: On-premises to Alibaba Cloud.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1502,7 +1526,7 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The brief statistics information of the site pair.</p>
+             * <p>The brief statistics of the site pair.</p>
              */
             public Builder statistics(Statistics statistics) {
                 this.statistics = statistics;
@@ -1512,10 +1536,10 @@ public class DescribeDrSitePairsResponseBody extends TeaModel {
             /**
              * <p>The upgrade status of the site pair. Valid values:</p>
              * <ul>
-             * <li>NonUpgradeable: not upgradeable</li>
-             * <li>Upgradeable: upgradeable</li>
-             * <li>UpgradeError: upgrade error</li>
-             * <li>WaitForRestart: waiting for restart</li>
+             * <li>NonUpgradeable: Not upgradeable.</li>
+             * <li>Upgradeable: Upgradeable.</li>
+             * <li>UpgradeError: Upgrade error.</li>
+             * <li>WaitForRestart: Waiting for restart.</li>
              * </ul>
              * 
              * <strong>example:</strong>

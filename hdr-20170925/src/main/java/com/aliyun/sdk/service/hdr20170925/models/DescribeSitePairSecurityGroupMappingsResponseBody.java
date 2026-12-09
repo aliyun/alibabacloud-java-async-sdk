@@ -147,7 +147,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
         }
 
         /**
-         * <p>Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.</p>
+         * <p>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -169,6 +169,9 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
     public static class SecurityGroupMapping extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AutoSyncRule")
         private Boolean autoSyncRule;
+
+        @com.aliyun.core.annotation.NameInMap("CreateTime")
+        private String createTime;
 
         @com.aliyun.core.annotation.NameInMap("ErrorCode")
         private String errorCode;
@@ -206,11 +209,15 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
         @com.aliyun.core.annotation.NameInMap("SitePairId")
         private String sitePairId;
 
+        @com.aliyun.core.annotation.NameInMap("SiteScopeType")
+        private String siteScopeType;
+
         @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
 
         private SecurityGroupMapping(Builder builder) {
             this.autoSyncRule = builder.autoSyncRule;
+            this.createTime = builder.createTime;
             this.errorCode = builder.errorCode;
             this.errorParams = builder.errorParams;
             this.primaryInfrastructureId = builder.primaryInfrastructureId;
@@ -223,6 +230,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
             this.secondarySecurityGroupName = builder.secondarySecurityGroupName;
             this.securityGroupMappingId = builder.securityGroupMappingId;
             this.sitePairId = builder.sitePairId;
+            this.siteScopeType = builder.siteScopeType;
             this.status = builder.status;
         }
 
@@ -239,6 +247,13 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
          */
         public Boolean getAutoSyncRule() {
             return this.autoSyncRule;
+        }
+
+        /**
+         * @return createTime
+         */
+        public String getCreateTime() {
+            return this.createTime;
         }
 
         /**
@@ -326,6 +341,13 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
         }
 
         /**
+         * @return siteScopeType
+         */
+        public String getSiteScopeType() {
+            return this.siteScopeType;
+        }
+
+        /**
          * @return status
          */
         public String getStatus() {
@@ -334,6 +356,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
 
         public static final class Builder {
             private Boolean autoSyncRule; 
+            private String createTime; 
             private String errorCode; 
             private String errorParams; 
             private String primaryInfrastructureId; 
@@ -346,6 +369,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
             private String secondarySecurityGroupName; 
             private String securityGroupMappingId; 
             private String sitePairId; 
+            private String siteScopeType; 
             private String status; 
 
             private Builder() {
@@ -353,6 +377,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
 
             private Builder(SecurityGroupMapping model) {
                 this.autoSyncRule = model.autoSyncRule;
+                this.createTime = model.createTime;
                 this.errorCode = model.errorCode;
                 this.errorParams = model.errorParams;
                 this.primaryInfrastructureId = model.primaryInfrastructureId;
@@ -365,14 +390,26 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
                 this.secondarySecurityGroupName = model.secondarySecurityGroupName;
                 this.securityGroupMappingId = model.securityGroupMappingId;
                 this.sitePairId = model.sitePairId;
+                this.siteScopeType = model.siteScopeType;
                 this.status = model.status;
             } 
 
             /**
-             * <p>Specifies whether to automatically synchronize security group rules. If the value is true, changes to the rules at the primary site are automatically synchronized to the secondary site. Only the direction from the primary site to the secondary site is supported.</p>
+             * <p>Specifies whether to automatically synchronize security group rules. If the value is true, changes to the rules at the primary site are automatically synchronized to the secondary site. Only the synchronization direction from the primary site to the secondary site is supported.</p>
              */
             public Builder autoSyncRule(Boolean autoSyncRule) {
                 this.autoSyncRule = autoSyncRule;
+                return this;
+            }
+
+            /**
+             * <p>The creation time in ISO 8601 format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-10-15T03:37:11Z</p>
+             */
+            public Builder createTime(String createTime) {
+                this.createTime = createTime;
                 return this;
             }
 
@@ -399,7 +436,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The infrastructure ID of the primary site. Used for non-cloud disaster recovery.</p>
+             * <p>The ID of the primary site infrastructure. Used for non-cloud disaster recovery.</p>
              * 
              * <strong>example:</strong>
              * <p>is-000ycsaug4umgcaacgmu</p>
@@ -410,7 +447,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The security group details of the primary site.</p>
+             * <p>The details of the primary site security group.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;name&quot;:&quot;abc&quot;}</p>
@@ -421,7 +458,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The security group ID of the primary site.</p>
+             * <p>The ID of the primary site security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp11lb79hvf513bp9z</p>
@@ -432,7 +469,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The security group name of the primary site.</p>
+             * <p>The name of the primary site security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-A</p>
@@ -443,7 +480,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The infrastructure ID of the secondary site. Used for non-cloud disaster recovery.</p>
+             * <p>The ID of the secondary site infrastructure. Used for non-cloud disaster recovery.</p>
              * 
              * <strong>example:</strong>
              * <p>is-0005jzh1nb1tnjhhjnt1</p>
@@ -454,7 +491,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The security group details of the secondary site.</p>
+             * <p>The details of the secondary site security group.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;name&quot;:&quot;abc&quot;}</p>
@@ -465,7 +502,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The security group ID of the secondary site.</p>
+             * <p>The ID of the secondary site security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-j6ccwmiks6qgcem0ka</p>
@@ -476,7 +513,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The security group name of the secondary site.</p>
+             * <p>The name of the secondary site security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-B</p>
@@ -487,7 +524,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The security group mapping ID.</p>
+             * <p>The ID of the security group mapping.</p>
              * 
              * <strong>example:</strong>
              * <p>nm-000s6m4oayoga6446ago</p>
@@ -498,7 +535,7 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The site pair ID.</p>
+             * <p>The ID of the site pair.</p>
              * 
              * <strong>example:</strong>
              * <p>s-0007l1j3pd3vpljjlpv3</p>
@@ -509,12 +546,18 @@ public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The mapping consistency status. Valid values:</p>
-             * <ul>
-             * <li>compliant: consistent</li>
-             * <li>notcompliant: inconsistent</li>
-             * <li>creating: creating</li>
-             * </ul>
+             * <p>The resource mapping type. Valid values: DR: production to disaster recovery, and DRILL: production to drill.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DR</p>
+             */
+            public Builder siteScopeType(String siteScopeType) {
+                this.siteScopeType = siteScopeType;
+                return this;
+            }
+
+            /**
+             * <p>The consistency status of the mapping. Valid values: compliant: consistent, notcompliant: inconsistent, and creating: creating.</p>
              * 
              * <strong>example:</strong>
              * <p>compliant</p>

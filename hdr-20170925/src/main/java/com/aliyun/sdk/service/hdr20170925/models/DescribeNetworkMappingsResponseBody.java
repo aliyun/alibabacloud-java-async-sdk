@@ -106,7 +106,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.</p>
+         * <p>The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The return message. The value is successful for a successful call, or the error description for a failed call.</p>
+         * <p>The return message. The value is successful if the call is successful, or the error description if the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -167,6 +167,9 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
      * <p>DescribeNetworkMappingsResponseBody</p>
      */
     public static class NetworkMapping extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("CreateTime")
+        private String createTime;
+
         @com.aliyun.core.annotation.NameInMap("ErrorCode")
         private String errorCode;
 
@@ -203,10 +206,17 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SitePairId")
         private String sitePairId;
 
+        @com.aliyun.core.annotation.NameInMap("SiteScopeType")
+        private String siteScopeType;
+
         @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
 
+        @com.aliyun.core.annotation.NameInMap("ZoneMappingId")
+        private String zoneMappingId;
+
         private NetworkMapping(Builder builder) {
+            this.createTime = builder.createTime;
             this.errorCode = builder.errorCode;
             this.errorParams = builder.errorParams;
             this.networkMappingId = builder.networkMappingId;
@@ -219,7 +229,9 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             this.secondaryNetworkId = builder.secondaryNetworkId;
             this.secondaryNetworkName = builder.secondaryNetworkName;
             this.sitePairId = builder.sitePairId;
+            this.siteScopeType = builder.siteScopeType;
             this.status = builder.status;
+            this.zoneMappingId = builder.zoneMappingId;
         }
 
         public static Builder builder() {
@@ -228,6 +240,13 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
 
         public static NetworkMapping create() {
             return builder().build();
+        }
+
+        /**
+         * @return createTime
+         */
+        public String getCreateTime() {
+            return this.createTime;
         }
 
         /**
@@ -315,13 +334,28 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
         }
 
         /**
+         * @return siteScopeType
+         */
+        public String getSiteScopeType() {
+            return this.siteScopeType;
+        }
+
+        /**
          * @return status
          */
         public String getStatus() {
             return this.status;
         }
 
+        /**
+         * @return zoneMappingId
+         */
+        public String getZoneMappingId() {
+            return this.zoneMappingId;
+        }
+
         public static final class Builder {
+            private String createTime; 
             private String errorCode; 
             private String errorParams; 
             private String networkMappingId; 
@@ -334,12 +368,15 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             private String secondaryNetworkId; 
             private String secondaryNetworkName; 
             private String sitePairId; 
+            private String siteScopeType; 
             private String status; 
+            private String zoneMappingId; 
 
             private Builder() {
             } 
 
             private Builder(NetworkMapping model) {
+                this.createTime = model.createTime;
                 this.errorCode = model.errorCode;
                 this.errorParams = model.errorParams;
                 this.networkMappingId = model.networkMappingId;
@@ -352,11 +389,24 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
                 this.secondaryNetworkId = model.secondaryNetworkId;
                 this.secondaryNetworkName = model.secondaryNetworkName;
                 this.sitePairId = model.sitePairId;
+                this.siteScopeType = model.siteScopeType;
                 this.status = model.status;
+                this.zoneMappingId = model.zoneMappingId;
             } 
 
             /**
-             * <p>The error code for inconsistent mappings, in the form of an i18n error code key. This field is not returned by the current query operation.</p>
+             * <p>The creation time in ISO 8601 format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-10-15T03:37:11Z</p>
+             */
+            public Builder createTime(String createTime) {
+                this.createTime = createTime;
+                return this;
+            }
+
+            /**
+             * <p>The error code returned when the mapping is inconsistent, in the format of an i18n error code key. This field is not returned by the current query operation.</p>
              * 
              * <strong>example:</strong>
              * <p>hdr.networkMapping.primaryNetworkNotExist</p>
@@ -367,7 +417,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parameters associated with the error code, in JSON string format, used to populate placeholders in the error message. This field is not returned by the current query operation.</p>
+             * <p>The parameters attached to the error code, in JSON string format, used to fill placeholders in the error message. This field is not returned by the current query operation.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;primaryNetworkName&quot;:&quot;vsw-A&quot;}</p>
@@ -488,6 +538,21 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The resource mapping type. Valid values:</p>
+             * <ul>
+             * <li>DR: Production to disaster recovery.</li>
+             * <li>DRILL: Production to drill.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>DR</p>
+             */
+            public Builder siteScopeType(String siteScopeType) {
+                this.siteScopeType = siteScopeType;
+                return this;
+            }
+
+            /**
              * <p>The mapping consistency status. Valid values:</p>
              * <ul>
              * <li>compliant: Consistent.</li>
@@ -500,6 +565,17 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
              */
             public Builder status(String status) {
                 this.status = status;
+                return this;
+            }
+
+            /**
+             * <p>The associated zone mapping ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>zm-000000000001</p>
+             */
+            public Builder zoneMappingId(String zoneMappingId) {
+                this.zoneMappingId = zoneMappingId;
                 return this;
             }
 

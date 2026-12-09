@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeSitePairSecurityGroupMappingsRequest extends Request {
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("SecurityGroupMappingId")
+    private String securityGroupMappingId;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("SitePairId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String sitePairId;
@@ -28,6 +32,7 @@ public class DescribeSitePairSecurityGroupMappingsRequest extends Request {
 
     private DescribeSitePairSecurityGroupMappingsRequest(Builder builder) {
         super(builder);
+        this.securityGroupMappingId = builder.securityGroupMappingId;
         this.sitePairId = builder.sitePairId;
         this.siteScopeType = builder.siteScopeType;
     }
@@ -46,6 +51,13 @@ public class DescribeSitePairSecurityGroupMappingsRequest extends Request {
     }
 
     /**
+     * @return securityGroupMappingId
+     */
+    public String getSecurityGroupMappingId() {
+        return this.securityGroupMappingId;
+    }
+
+    /**
      * @return sitePairId
      */
     public String getSitePairId() {
@@ -60,6 +72,7 @@ public class DescribeSitePairSecurityGroupMappingsRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeSitePairSecurityGroupMappingsRequest, Builder> {
+        private String securityGroupMappingId; 
         private String sitePairId; 
         private String siteScopeType; 
 
@@ -69,12 +82,25 @@ public class DescribeSitePairSecurityGroupMappingsRequest extends Request {
 
         private Builder(DescribeSitePairSecurityGroupMappingsRequest request) {
             super(request);
+            this.securityGroupMappingId = request.securityGroupMappingId;
             this.sitePairId = request.sitePairId;
             this.siteScopeType = request.siteScopeType;
         } 
 
         /**
-         * <p>The site pair ID.</p>
+         * <p>The ID of the security group mapping.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>nm-000000000001</p>
+         */
+        public Builder securityGroupMappingId(String securityGroupMappingId) {
+            this.putBodyParameter("SecurityGroupMappingId", securityGroupMappingId);
+            this.securityGroupMappingId = securityGroupMappingId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the site pair.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,13 +113,7 @@ public class DescribeSitePairSecurityGroupMappingsRequest extends Request {
         }
 
         /**
-         * <p>The resource mapping type. Valid values:</p>
-         * <ul>
-         * <li>DR: production to disaster recovery</li>
-         * <li>DRILL: production to drill</li>
-         * <li>PRODUCT: non-cloud to Alibaba Cloud
-         * Default value: DR.</li>
-         * </ul>
+         * <p>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
          * 
          * <strong>example:</strong>
          * <p>DR</p>

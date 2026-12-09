@@ -22,9 +22,14 @@ public class DeleteProtectionGroupRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String groupId;
 
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("SitePairId")
+    private String sitePairId;
+
     private DeleteProtectionGroupRequest(Builder builder) {
         super(builder);
         this.groupId = builder.groupId;
+        this.sitePairId = builder.sitePairId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DeleteProtectionGroupRequest extends Request {
         return this.groupId;
     }
 
+    /**
+     * @return sitePairId
+     */
+    public String getSitePairId() {
+        return this.sitePairId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteProtectionGroupRequest, Builder> {
         private String groupId; 
+        private String sitePairId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class DeleteProtectionGroupRequest extends Request {
         private Builder(DeleteProtectionGroupRequest request) {
             super(request);
             this.groupId = request.groupId;
+            this.sitePairId = request.sitePairId;
         } 
 
         /**
@@ -69,6 +83,18 @@ public class DeleteProtectionGroupRequest extends Request {
         public Builder groupId(String groupId) {
             this.putBodyParameter("GroupId", groupId);
             this.groupId = groupId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the site pair.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>s-0000000000001</p>
+         */
+        public Builder sitePairId(String sitePairId) {
+            this.putBodyParameter("SitePairId", sitePairId);
+            this.sitePairId = sitePairId;
             return this;
         }
 

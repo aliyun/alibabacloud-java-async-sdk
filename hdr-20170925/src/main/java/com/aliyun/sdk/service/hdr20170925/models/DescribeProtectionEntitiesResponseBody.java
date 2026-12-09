@@ -145,7 +145,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code or status code corresponding to the event. For ALARM events, this is an HDR business error code. For other event types, this field may be empty.</p>
+         * <p>The error code or status code corresponding to the event. For ALARM events, this is the HDR business error code. For other event types, this field may be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>hdr.replicaGroup.ReplicaGroupInInvalidStatus</p>
@@ -167,7 +167,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current page number for the paged query. Default value: 1.</p>
+         * <p>The current page number for paging in the paged query. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -178,7 +178,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page for the paged query. Default value: 10.</p>
+         * <p>The paging Settings for the number of entries per page in the paged query. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -208,7 +208,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.</p>
+         * <p>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message fields.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -441,7 +441,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The protection instance ID used for filtering. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.</p>
+             * <p>The protection instance ID used to filter the results. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>pi-0007l1j3pd3vpljjlpv3</p>
@@ -529,7 +529,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the recovery point, in seconds. The value is a UNIX timestamp in UTC.</p>
+             * <p>The time of the recovery point. The value is a UNIX timestamp in seconds (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>1680016800</p>
@@ -540,7 +540,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The content of the script executed after recovery. This field is empty if the script type is NONE.</p>
+             * <p>The content of the script to execute after recovery. This field is empty if the script type is NONE.</p>
              * 
              * <strong>example:</strong>
              * <p>#!/bin/sh
@@ -552,7 +552,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of script executed after the ECS instance at the disaster recovery site is recovered. Valid values:</p>
+             * <p>The type of script to execute after the ECS instance at the disaster recovery site is recovered. Valid values:</p>
              * <ul>
              * <li>NONE: No script is executed.</li>
              * <li>BAT: Windows batch script.</li>
@@ -591,7 +591,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to reuse the original production ECS instance for replication. Valid values:</p>
+             * <p>Specifies whether to reuse the original ECS instance at the production site for replication. Valid values:</p>
              * <ul>
              * <li>true: Reuses the original instance.</li>
              * <li>false: Creates a new disaster recovery instance.</li>
@@ -701,7 +701,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code or status code corresponding to the event. For ALARM events, this is an HDR business error code. For other event types, this field may be empty.</p>
+             * <p>The error code or status code corresponding to the event. For ALARM events, this is the HDR business error code. For other event types, this field may be empty.</p>
              * 
              * <strong>example:</strong>
              * <p>hdr.replicaGroup.ReplicaGroupInInvalidStatus</p>
@@ -1546,7 +1546,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of operations that can be executed on the protection instance. This list is determined by the protection instance status and the drill status. The values are enum names of ProtectionInstanceAction. Common values include enableReplication (start replication), disableReplication (stop replication), testFailover (drill switch), testCleanup (drill cleanup), forcedFailover (forced switch), commitFailover (commit switch), failback (failback), commitFailback (commit failback), changeRecoveryPoint (change recovery point), reversedEnableReplication (start reverse replication), restart (restart), and unregister (unregister). An empty array is returned if no operations can be executed.</p>
+             * <p>The list of operations that can be executed on the protection instance. This list is determined by the protection instance status and the drill status. The values are the enumeration names of ProtectionInstanceAction. Common values include enableReplication (start replication), disableReplication (stop replication), testFailover (drill switch), testCleanup (drill cleanup), forcedFailover (forced fault switch), commitFailover (commit fault switch), failback (fault switchback), commitFailback (commit fault switchback), changeRecoveryPoint (change recovery point), reversedEnableReplication (start reverse replication), restart (restart), and unregister (unregister). An empty array is returned if no operations can be executed.</p>
              */
             public Builder allowActions(java.util.List<String> allowActions) {
                 this.allowActions = allowActions;
@@ -1554,7 +1554,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended information for continuous replication disaster recovery (hdr_cdp). This field is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).</p>
+             * <p>The extended information for continuous replication disaster recovery (hdr_cdp). This field is empty for cloud disk asynchronous replication (hdr_ebs).</p>
              */
             public Builder cdrExtendDTO(CdrExtendDTO cdrExtendDTO) {
                 this.cdrExtendDTO = cdrExtendDTO;
@@ -1696,7 +1696,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error code. This field is returned when the protection instance is in an abnormal state and is used to locate replication task faults.</p>
+             * <p>The error code. This field is returned when the protection instance is in an abnormal state and is used to locate faults in the replication task.</p>
              * 
              * <strong>example:</strong>
              * <p>hdr.replicaGroup.ReplicaGroupInInvalidStatus</p>
@@ -1726,7 +1726,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recovery policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).</p>
+             * <p>The recovery policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).</p>
              */
             public Builder failoverStrategy(FailoverStrategy failoverStrategy) {
                 this.failoverStrategy = failoverStrategy;
@@ -1756,7 +1756,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of full replication, in seconds. The value is a UNIX timestamp in UTC. This field is returned only when the instance is in the full replication state.</p>
+             * <p>The start time of full replication. The value is a UNIX timestamp in seconds (UTC). This field is returned only when the instance is in the full replication state.</p>
              * 
              * <strong>example:</strong>
              * <p>1680016800</p>
@@ -1778,7 +1778,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The protection group ID used for filtering.</p>
+             * <p>The protection group ID used to filter the results.</p>
              * 
              * <strong>example:</strong>
              * <p>pg-0006k0i2oc2uokiikou2</p>
@@ -1822,7 +1822,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The protection instance ID used for filtering. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.</p>
+             * <p>The protection instance ID used to filter the results. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>pi-0007l1j3pd3vpljjlpv3</p>
@@ -1891,7 +1891,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The replication policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).</p>
+             * <p>The replication policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).</p>
              */
             public Builder replicationStrategy(ReplicationStrategy replicationStrategy) {
                 this.replicationStrategy = replicationStrategy;
@@ -1932,7 +1932,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when protection was enabled, in seconds. The value is a UNIX timestamp in UTC.</p>
+             * <p>The time when protection was enabled. The value is a UNIX timestamp in seconds (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>1680016800</p>
@@ -1946,7 +1946,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
              * <p>The protection instance status. Valid values:</p>
              * <ul>
              * <li>preparing: Preparing.</li>
-             * <li>agentInstalling: Agent installation in progress.</li>
+             * <li>agentInstalling: Installing the agent.</li>
              * <li>agentInstalled: Agent installed.</li>
              * <li>agentInstallError: Agent installation failed.</li>
              * <li>registering: Registering.</li>
@@ -1955,33 +1955,33 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
              * <li>initialized: Initialized.</li>
              * <li>enableReplicating: Starting replication.</li>
              * <li>enableReplicatingError: Failed to start replication.</li>
-             * <li>initialFullSync: Full replication in progress.</li>
-             * <li>replicating: Incremental replication in progress.</li>
+             * <li>initialFullSync: Performing full replication.</li>
+             * <li>replicating: Performing incremental replication.</li>
              * <li>replicatingError: Replication fault.</li>
              * <li>disableReplicating: Stopping replication.</li>
              * <li>disableReplicatingError: Failed to stop replication.</li>
-             * <li>failovering: Switch in progress.</li>
-             * <li>failovered: Switch completed.</li>
-             * <li>failoverError: Switch failed.</li>
+             * <li>failovering: Fault switch in progress.</li>
+             * <li>failovered: Fault switch completed.</li>
+             * <li>failoverError: Fault switch failed.</li>
              * <li>committing: Committing.</li>
              * <li>committed: Committed.</li>
              * <li>commitError: Commit failed.</li>
-             * <li>failbackCommitting: Failback commit in progress.</li>
-             * <li>failbackCommitError: Failback commit failed.</li>
-             * <li>reversedRegistering: Reverse registration in progress.</li>
+             * <li>failbackCommitting: Committing fault switchback.</li>
+             * <li>failbackCommitError: Fault switchback commit failed.</li>
+             * <li>reversedRegistering: Performing reverse registration.</li>
              * <li>reversedRegistered: Reverse registration completed.</li>
              * <li>reversedRegisterError: Reverse registration failed.</li>
              * <li>reversedInitialized: Reverse initialization completed.</li>
              * <li>reversedEnableReplicating: Starting reverse replication.</li>
              * <li>reversedEnableReplicatingError: Failed to start reverse replication.</li>
-             * <li>reversedInitialFullSync: Reverse full replication in progress.</li>
-             * <li>reversedReplicating: Reverse incremental replication in progress.</li>
+             * <li>reversedInitialFullSync: Performing reverse full replication.</li>
+             * <li>reversedReplicating: Performing reverse incremental replication.</li>
              * <li>reversedReplicatingError: Reverse replication fault.</li>
              * <li>reversedDisableReplicating: Stopping reverse replication.</li>
              * <li>reversedDisableReplicatingError: Failed to stop reverse replication.</li>
-             * <li>failbacking: Failback in progress.</li>
-             * <li>failbacked: Failback completed.</li>
-             * <li>failbackError: Failback failed.</li>
+             * <li>failbacking: Performing fault switchback.</li>
+             * <li>failbacked: Fault switchback completed.</li>
+             * <li>failbackError: Fault switchback failed.</li>
              * <li>unregistering: Unregistering.</li>
              * <li>unregisterError: Unregistration failed.</li>
              * <li>repairReplicating: Repairing replication.</li>
@@ -1997,7 +1997,7 @@ public class DescribeProtectionEntitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recovery instance ID at the disaster recovery site. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).</p>
+             * <p>The recovery instance ID at the disaster recovery site. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).</p>
              * 
              * <strong>example:</strong>
              * <p>i-0007l1j3pd3vpljjlpv3</p>

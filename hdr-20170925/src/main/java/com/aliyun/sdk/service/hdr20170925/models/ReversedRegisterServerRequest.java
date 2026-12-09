@@ -256,9 +256,7 @@ public class ReversedRegisterServerRequest extends Request {
          * <p>The boot mode.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>bios</p>
          */
         public Builder bootMode(String bootMode) {
             this.putQueryParameter("BootMode", bootMode);
@@ -282,9 +280,7 @@ public class ReversedRegisterServerRequest extends Request {
          * <p>The disk information.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>[{&quot;id&quot;:&quot;/dev/vda&quot;,&quot;boot&quot;:true,&quot;size&quot;:21474836480}]</p>
          */
         public Builder disks(String disks) {
             this.putQueryParameter("Disks", disks);
@@ -386,14 +382,10 @@ public class ReversedRegisterServerRequest extends Request {
         }
 
         /**
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>The UID of the Alibaba Cloud account to which the protected instance belongs.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>1234567890123456</p>
          */
         public Builder userUid(Long userUid) {
             this.putQueryParameter("UserUid", userUid);
@@ -405,9 +397,7 @@ public class ReversedRegisterServerRequest extends Request {
          * <p>The data volume information.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>[{&quot;capacity&quot;:21473787904,&quot;fsType&quot;:&quot;ext4&quot;,&quot;label&quot;:&quot;&quot;,&quot;used&quot;:-1}]</p>
          */
         public Builder volumes(String volumes) {
             this.putQueryParameter("Volumes", volumes);

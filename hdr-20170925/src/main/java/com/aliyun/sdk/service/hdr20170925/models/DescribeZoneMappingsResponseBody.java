@@ -106,7 +106,7 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.</p>
+         * <p>The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The return message. The value is successful if the call is successful, or the error description if the call fails.</p>
+         * <p>The return message. The value is successful for a successful call, or the error description for a failed call.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -128,7 +128,7 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.</p>
+         * <p>The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>01A20C92-85F8-8883-9741-74FFCEA51C9B</p>
@@ -167,6 +167,9 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
      * <p>DescribeZoneMappingsResponseBody</p>
      */
     public static class ZoneMapping extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("CreateTime")
+        private String createTime;
+
         @com.aliyun.core.annotation.NameInMap("PrimaryInfrastructureId")
         private String primaryInfrastructureId;
 
@@ -201,6 +204,7 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
         private String zoneMappingId;
 
         private ZoneMapping(Builder builder) {
+            this.createTime = builder.createTime;
             this.primaryInfrastructureId = builder.primaryInfrastructureId;
             this.primaryRegionId = builder.primaryRegionId;
             this.primaryZoneId = builder.primaryZoneId;
@@ -220,6 +224,13 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
 
         public static ZoneMapping create() {
             return builder().build();
+        }
+
+        /**
+         * @return createTime
+         */
+        public String getCreateTime() {
+            return this.createTime;
         }
 
         /**
@@ -300,6 +311,7 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String createTime; 
             private String primaryInfrastructureId; 
             private String primaryRegionId; 
             private String primaryZoneId; 
@@ -316,6 +328,7 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
             } 
 
             private Builder(ZoneMapping model) {
+                this.createTime = model.createTime;
                 this.primaryInfrastructureId = model.primaryInfrastructureId;
                 this.primaryRegionId = model.primaryRegionId;
                 this.primaryZoneId = model.primaryZoneId;
@@ -330,7 +343,18 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The infrastructure ID of the production site. Used for non-cloud disaster recovery.</p>
+             * <p>The creation time in ISO 8601 format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-10-15T03:37:11Z</p>
+             */
+            public Builder createTime(String createTime) {
+                this.createTime = createTime;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the infrastructure at the production site. Used for non-cloud disaster recovery.</p>
              * 
              * <strong>example:</strong>
              * <p>is-000ycsaug4umgcaacgmu</p>
@@ -374,7 +398,7 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The infrastructure ID of the disaster recovery site. Used for non-cloud disaster recovery.</p>
+             * <p>The ID of the infrastructure at the disaster recovery site. Used for non-cloud disaster recovery.</p>
              * 
              * <strong>example:</strong>
              * <p>is-0005jzh1nb1tnjhhjnt1</p>
@@ -418,7 +442,7 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The site pair ID.</p>
+             * <p>The ID of the site pair.</p>
              * 
              * <strong>example:</strong>
              * <p>s-0007l1j3pd3vpljjlpv3</p>
@@ -437,7 +461,7 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone mapping ID.</p>
+             * <p>The ID of the zone mapping.</p>
              * 
              * <strong>example:</strong>
              * <p>zm-000zdtbvh5vnhdbbdhnv</p>

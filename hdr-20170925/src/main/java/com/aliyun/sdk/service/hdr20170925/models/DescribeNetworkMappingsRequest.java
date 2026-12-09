@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeNetworkMappingsRequest extends Request {
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("NetworkMappingId")
+    private String networkMappingId;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("SitePairId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String sitePairId;
@@ -32,6 +36,7 @@ public class DescribeNetworkMappingsRequest extends Request {
 
     private DescribeNetworkMappingsRequest(Builder builder) {
         super(builder);
+        this.networkMappingId = builder.networkMappingId;
         this.sitePairId = builder.sitePairId;
         this.siteScopeType = builder.siteScopeType;
         this.zoneMappingId = builder.zoneMappingId;
@@ -48,6 +53,13 @@ public class DescribeNetworkMappingsRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return networkMappingId
+     */
+    public String getNetworkMappingId() {
+        return this.networkMappingId;
     }
 
     /**
@@ -72,6 +84,7 @@ public class DescribeNetworkMappingsRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeNetworkMappingsRequest, Builder> {
+        private String networkMappingId; 
         private String sitePairId; 
         private String siteScopeType; 
         private String zoneMappingId; 
@@ -82,10 +95,23 @@ public class DescribeNetworkMappingsRequest extends Request {
 
         private Builder(DescribeNetworkMappingsRequest request) {
             super(request);
+            this.networkMappingId = request.networkMappingId;
             this.sitePairId = request.sitePairId;
             this.siteScopeType = request.siteScopeType;
             this.zoneMappingId = request.zoneMappingId;
         } 
+
+        /**
+         * <p>The vSwitch mapping ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>nm-000000000001</p>
+         */
+        public Builder networkMappingId(String networkMappingId) {
+            this.putBodyParameter("NetworkMappingId", networkMappingId);
+            this.networkMappingId = networkMappingId;
+            return this;
+        }
 
         /**
          * <p>The site pair ID.</p>

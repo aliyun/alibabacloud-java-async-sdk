@@ -167,7 +167,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the current page in a paged query. Default value: 1.</p>
+         * <p>The page number of the current page in a paging query. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -178,7 +178,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries to return on each page in a paged query. Default value: 10.</p>
+         * <p>The Settings of the number of entries per page in a paging query. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -208,7 +208,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.</p>
+         * <p>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -216,7 +216,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries that meet the query conditions.</p>
+         * <p>The total number of records that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>21</p>
@@ -348,9 +348,9 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
             /**
              * <p>The level of the event. Valid values:</p>
              * <ul>
-             * <li>CRITICAL: critical</li>
-             * <li>WARNING: warning</li>
-             * <li>INFO: info</li>
+             * <li>CRITICAL: Critical.</li>
+             * <li>WARNING: Warning.</li>
+             * <li>INFO: Info.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -362,7 +362,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The detailed parameters of the event in JSON string format.</p>
+             * <p>The event detail parameters in JSON string format.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -399,6 +399,9 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
     public static class ProtectionGroup extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AllowActions")
         private java.util.List<String> allowActions;
+
+        @com.aliyun.core.annotation.NameInMap("CreateTime")
+        private String createTime;
 
         @com.aliyun.core.annotation.NameInMap("Direction")
         private String direction;
@@ -460,6 +463,9 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ReplicaBandwidth")
         private Long replicaBandwidth;
 
+        @com.aliyun.core.annotation.NameInMap("ReplicationEnabled")
+        private Boolean replicationEnabled;
+
         @com.aliyun.core.annotation.NameInMap("Rpo")
         private Long rpo;
 
@@ -480,6 +486,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
 
         private ProtectionGroup(Builder builder) {
             this.allowActions = builder.allowActions;
+            this.createTime = builder.createTime;
             this.direction = builder.direction;
             this.drStorageSetId = builder.drStorageSetId;
             this.drStorageSetName = builder.drStorageSetName;
@@ -500,6 +507,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
             this.productStorageSetName = builder.productStorageSetName;
             this.realRpo = builder.realRpo;
             this.replicaBandwidth = builder.replicaBandwidth;
+            this.replicationEnabled = builder.replicationEnabled;
             this.rpo = builder.rpo;
             this.secondaryZoneId = builder.secondaryZoneId;
             this.sitePairId = builder.sitePairId;
@@ -521,6 +529,13 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
          */
         public java.util.List<String> getAllowActions() {
             return this.allowActions;
+        }
+
+        /**
+         * @return createTime
+         */
+        public String getCreateTime() {
+            return this.createTime;
         }
 
         /**
@@ -664,6 +679,13 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         }
 
         /**
+         * @return replicationEnabled
+         */
+        public Boolean getReplicationEnabled() {
+            return this.replicationEnabled;
+        }
+
+        /**
          * @return rpo
          */
         public Long getRpo() {
@@ -707,6 +729,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
 
         public static final class Builder {
             private java.util.List<String> allowActions; 
+            private String createTime; 
             private String direction; 
             private String drStorageSetId; 
             private String drStorageSetName; 
@@ -727,6 +750,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
             private String productStorageSetName; 
             private Long realRpo; 
             private Long replicaBandwidth; 
+            private Boolean replicationEnabled; 
             private Long rpo; 
             private String secondaryZoneId; 
             private String sitePairId; 
@@ -739,6 +763,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
 
             private Builder(ProtectionGroup model) {
                 this.allowActions = model.allowActions;
+                this.createTime = model.createTime;
                 this.direction = model.direction;
                 this.drStorageSetId = model.drStorageSetId;
                 this.drStorageSetName = model.drStorageSetName;
@@ -759,6 +784,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
                 this.productStorageSetName = model.productStorageSetName;
                 this.realRpo = model.realRpo;
                 this.replicaBandwidth = model.replicaBandwidth;
+                this.replicationEnabled = model.replicationEnabled;
                 this.rpo = model.rpo;
                 this.secondaryZoneId = model.secondaryZoneId;
                 this.sitePairId = model.sitePairId;
@@ -768,7 +794,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.</p>
+             * <p>The list of active operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.</p>
              */
             public Builder allowActions(java.util.List<String> allowActions) {
                 this.allowActions = allowActions;
@@ -776,10 +802,21 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The creation time in ISO 8601 format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-10-15T03:37:11Z</p>
+             */
+            public Builder createTime(String createTime) {
+                this.createTime = createTime;
+                return this;
+            }
+
+            /**
              * <p>The current replication direction. Valid values:</p>
              * <ul>
-             * <li>FORWARD: forward replication</li>
-             * <li>REVERSED: reverse replication</li>
+             * <li>FORWARD: Forward replication.</li>
+             * <li>REVERSED: Reverse replication.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -824,7 +861,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error code returned when the protection group is abnormal. The error code is an i18n error code key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.</p>
+             * <p>The error code returned when an exception occurs in the protection group. The error code is an i18n key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.</p>
              * 
              * <strong>example:</strong>
              * <p>hdr.replicaGroup.ReplicaGroupInInvalidStatus</p>
@@ -854,7 +891,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The progress of full replication. The value is an integer percentage ranging from 0 to 100. This parameter is returned only when the protection group is in the full replication state.</p>
+             * <p>The progress of full replication as an integer percentage. Valid values: 0 to 100. This parameter is returned only when the protection group is in the full replication state.</p>
              * 
              * <strong>example:</strong>
              * <p>90</p>
@@ -865,7 +902,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The estimated remaining time for full replication, in seconds. The maximum value is 86400. This parameter is returned only when the protection group is in the full replication state.</p>
+             * <p>The estimated remaining time for full replication in seconds. Maximum value: 86400. This parameter is returned only when the protection group is in the full replication state.</p>
              * 
              * <strong>example:</strong>
              * <p>22</p>
@@ -898,7 +935,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual recovery time objective (RTO) of the last failover or failback, in seconds.</p>
+             * <p>The actual recovery time objective (RTO) of the most recent failover or failback in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>180</p>
@@ -975,7 +1012,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual RPO of the protection group, in seconds. The minimum value is 5.</p>
+             * <p>The actual current RPO of the protection group in seconds. Minimum value: 5.</p>
              * 
              * <strong>example:</strong>
              * <p>300</p>
@@ -986,7 +1023,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum replication bandwidth, in Mbit/s. Valid values: 80 to 640. The value must be a multiple of 8. Default value: 640.</p>
+             * <p>The maximum replication bandwidth in Mbit/s. Valid values: 80 to 640. The value must be a multiple of 8. Default value: 640.</p>
              * 
              * <strong>example:</strong>
              * <p>640</p>
@@ -997,7 +1034,22 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value in the production environment: 900.</p>
+             * <p>Specifies whether replication is enabled. This parameter is derived from the status of the protection group. Valid values:</p>
+             * <ul>
+             * <li>false: Replication is not enabled. The protection group is in the initial, addingEntities, addingEntitiesError, removingEntities, or removingEntitiesError state. You can call EnableReplicationForGroup to start replication.</li>
+             * <li>true: Replication is enabled. The protection group is in other states, indicating that the replication relationship is established. This includes states such as starting replication, performing full replication, performing incremental replication, replication error, stopping replication, and states related to failover and reverse replication.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder replicationEnabled(Boolean replicationEnabled) {
+                this.replicationEnabled = replicationEnabled;
+                return this;
+            }
+
+            /**
+             * <p>The expected recovery point objective (RPO) of the protection group in seconds. Valid values: 120 to 604800. Default value in the production environment: 900.</p>
              * 
              * <strong>example:</strong>
              * <p>900</p>
@@ -1032,37 +1084,37 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
             /**
              * <p>The status of the protection group. Valid values:</p>
              * <ul>
-             * <li>initial: initializing</li>
-             * <li>addingEntities: adding instances</li>
-             * <li>addingEntitiesError: failed to add instances</li>
-             * <li>removingEntities: removing instances</li>
-             * <li>removingEntitiesError: failed to remove instances</li>
-             * <li>enableReplicating: enabling replication</li>
-             * <li>enableReplicatingError: failed to enable replication</li>
-             * <li>disableReplicating: disabling replication</li>
-             * <li>disableReplicatingError: failed to disable replication</li>
-             * <li>fullReplicating: performing full replication</li>
-             * <li>replicating: performing incremental replication</li>
-             * <li>replicatingError: replication error</li>
-             * <li>failovering: performing failover</li>
-             * <li>failoverError: failover error</li>
-             * <li>failovered: failover completed</li>
-             * <li>committing: committing failover</li>
-             * <li>commitError: failover commit error</li>
-             * <li>committed: failover committed</li>
-             * <li>reversedRegistering: performing reverse registration (continuous replication only)</li>
-             * <li>reversedRegistered: reverse registration completed (continuous replication only)</li>
-             * <li>reversedRegisterError: reverse registration error (continuous replication only)</li>
-             * <li>reversedFullReplicating: performing reverse full replication</li>
-             * <li>reversedReplicatingError: reverse replication error</li>
-             * <li>reversedReplicating: performing reverse incremental replication</li>
-             * <li>reversedEnableReplicating: enabling reverse replication</li>
-             * <li>reversedEnableReplicatingError: failed to enable reverse replication</li>
-             * <li>reversedDisableReplicating: disabling reverse replication</li>
-             * <li>reversedDisableReplicatingError: failed to disable reverse replication</li>
-             * <li>failbacking: performing failback</li>
-             * <li>failbacked: failback completed</li>
-             * <li>failbackError: failback failed</li>
+             * <li>initial: Initializing.</li>
+             * <li>addingEntities: Adding instances.</li>
+             * <li>addingEntitiesError: Failed to add instances.</li>
+             * <li>removingEntities: Removing instances.</li>
+             * <li>removingEntitiesError: Failed to remove instances.</li>
+             * <li>enableReplicating: Starting replication.</li>
+             * <li>enableReplicatingError: Failed to start replication.</li>
+             * <li>disableReplicating: Stopping replication.</li>
+             * <li>disableReplicatingError: Failed to stop replication.</li>
+             * <li>fullReplicating: Performing full replication.</li>
+             * <li>replicating: Performing incremental replication.</li>
+             * <li>replicatingError: Replication error.</li>
+             * <li>failovering: Performing failover.</li>
+             * <li>failoverError: Failover error.</li>
+             * <li>failovered: Failover completed.</li>
+             * <li>committing: Confirming failover.</li>
+             * <li>commitError: Failover confirmation error.</li>
+             * <li>committed: Failover confirmation completed.</li>
+             * <li>reversedRegistering: Performing reverse registration (continuous replication only).</li>
+             * <li>reversedRegistered: Reverse registration completed (continuous replication only).</li>
+             * <li>reversedRegisterError: Reverse registration error (continuous replication only).</li>
+             * <li>reversedFullReplicating: Performing reverse full replication.</li>
+             * <li>reversedReplicatingError: Reverse replication error.</li>
+             * <li>reversedReplicating: Performing reverse incremental replication.</li>
+             * <li>reversedEnableReplicating: Starting reverse replication.</li>
+             * <li>reversedEnableReplicatingError: Failed to start reverse replication.</li>
+             * <li>reversedDisableReplicating: Stopping reverse replication.</li>
+             * <li>reversedDisableReplicatingError: Failed to stop reverse replication.</li>
+             * <li>failbacking: Performing failback.</li>
+             * <li>failbacked: Failback completed.</li>
+             * <li>failbackError: Failback failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>

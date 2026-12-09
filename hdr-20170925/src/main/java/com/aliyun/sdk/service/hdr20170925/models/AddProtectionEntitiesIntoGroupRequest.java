@@ -142,7 +142,11 @@ public class AddProtectionEntitiesIntoGroupRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable deletion protection.</p>
+         * <p>Specifies whether to enable deletion protection. Valid values:</p>
+         * <ul>
+         * <li>true: Enabled.</li>
+         * <li>false: Disabled.</li>
+         * </ul>
          */
         public Builder deletionProtection(Boolean deletionProtection) {
             this.putBodyParameter("DeletionProtection", deletionProtection);
@@ -176,7 +180,7 @@ public class AddProtectionEntitiesIntoGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the storage set. Specify this parameter to use a storage set for the drill cloud disks.</p>
+         * <p>The ID of the storage set. Specify the storage set to be used by drill cloud disks.</p>
          * 
          * <strong>example:</strong>
          * <p>ss-0000000000001</p>
