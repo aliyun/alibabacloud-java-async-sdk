@@ -67,7 +67,7 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The collection of cloud network metric ranking data.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A7F0D6EC-E19E-58AC-AC9F-08036763960F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -570,7 +573,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             } 
 
             /**
-             * ActiveSessionCount.
+             * <p>The number of concurrent connections.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>66</p>
              */
             public Builder activeSessionCount(Double activeSessionCount) {
                 this.activeSessionCount = activeSessionCount;
@@ -578,7 +584,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * Asn.
+             * <p>The autonomous system number (ASN) of the client ISP.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>129103</p>
              */
             public Builder asn(String asn) {
                 this.asn = asn;
@@ -586,7 +595,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * AttachmentId.
+             * <p>The ID of the transit router attachment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>tr-sample*</p>
              */
             public Builder attachmentId(String attachmentId) {
                 this.attachmentId = attachmentId;
@@ -594,7 +606,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * BandwidthPackageId.
+             * <p>The bandwidth plan instance ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cbwp-sample*</p>
              */
             public Builder bandwidthPackageId(String bandwidthPackageId) {
                 this.bandwidthPackageId = bandwidthPackageId;
@@ -602,7 +617,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * ByteCount.
+             * <p>The traffic volume in bytes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1024</p>
              */
             public Builder byteCount(Double byteCount) {
                 this.byteCount = byteCount;
@@ -610,7 +628,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * City.
+             * <p>The city where the client is located.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Chengdu</p>
              */
             public Builder city(String city) {
                 this.city = city;
@@ -618,7 +639,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * Country.
+             * <p>The country where the client is located.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>China</p>
              */
             public Builder country(String country) {
                 this.country = country;
@@ -626,7 +650,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * DestinationIp.
+             * <p>The destination IP address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2.2.XX.XX</p>
              */
             public Builder destinationIp(String destinationIp) {
                 this.destinationIp = destinationIp;
@@ -634,7 +661,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * DestinationIsp.
+             * <p>The destination ISP.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Alibaba Cloud</p>
              */
             public Builder destinationIsp(String destinationIsp) {
                 this.destinationIsp = destinationIsp;
@@ -642,7 +672,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * DestinationPort.
+             * <p>The destination port.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>80</p>
              */
             public Builder destinationPort(String destinationPort) {
                 this.destinationPort = destinationPort;
@@ -650,7 +683,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * DestinationRegionNo.
+             * <p>The destination region ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder destinationRegionNo(String destinationRegionNo) {
                 this.destinationRegionNo = destinationRegionNo;
@@ -658,7 +694,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * DestinationZone.
+             * <p>The destination zone for probing.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou-b</p>
              */
             public Builder destinationZone(String destinationZone) {
                 this.destinationZone = destinationZone;
@@ -666,7 +705,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * GlobalCountryCode.
+             * <p>The global country code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CHN</p>
              */
             public Builder globalCountryCode(String globalCountryCode) {
                 this.globalCountryCode = globalCountryCode;
@@ -674,7 +716,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * GlobalProvinceCode.
+             * <p>The global province code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>330000</p>
              */
             public Builder globalProvinceCode(String globalProvinceCode) {
                 this.globalProvinceCode = globalProvinceCode;
@@ -682,7 +727,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * IP.
+             * <p>The IP address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>120.238.XX.XX</p>
              */
             public Builder ip(String ip) {
                 this.ip = ip;
@@ -690,7 +738,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * InBps.
+             * <p>The inbound bandwidth, in bit/s.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder inBps(Double inBps) {
                 this.inBps = inBps;
@@ -698,7 +749,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * InPps.
+             * <p>The inbound packet rate, in packets per second.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder inPps(Double inPps) {
                 this.inPps = inPps;
@@ -706,7 +760,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * InstanceId.
+             * <p>The corresponding cloud resource instance ID in each scenario. For example, it represents the CEN instance ID in the cross-domain network traffic analysis scenario, and the EIP instance ID, ECS instance ID, or CLB instance ID in the public network scenario.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>eip-sample*</p>
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -714,7 +771,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * Isp.
+             * <p>The ISP of the client.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>China Mobile</p>
              */
             public Builder isp(String isp) {
                 this.isp = isp;
@@ -722,7 +782,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * LineType.
+             * <p>The line type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>BGP</p>
              */
             public Builder lineType(String lineType) {
                 this.lineType = lineType;
@@ -730,7 +793,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * NewSessionPerSecond.
+             * <p>The number of new connections per second.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>18</p>
              */
             public Builder newSessionPerSecond(Double newSessionPerSecond) {
                 this.newSessionPerSecond = newSessionPerSecond;
@@ -738,7 +804,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * OutBps.
+             * <p>The outbound bandwidth, in bit/s.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>88</p>
              */
             public Builder outBps(Double outBps) {
                 this.outBps = outBps;
@@ -746,7 +815,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * OutPps.
+             * <p>The outbound packet rate, in packets per second.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>8</p>
              */
             public Builder outPps(Double outPps) {
                 this.outPps = outPps;
@@ -754,7 +826,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * PacketCount.
+             * <p>The number of packets.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>66</p>
              */
             public Builder packetCount(Double packetCount) {
                 this.packetCount = packetCount;
@@ -762,7 +837,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * Protocol.
+             * <p>The network protocol.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>6</p>
              */
             public Builder protocol(String protocol) {
                 this.protocol = protocol;
@@ -770,7 +848,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * Province.
+             * <p>The province or state where the client is located.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sichuan Province</p>
              */
             public Builder province(String province) {
                 this.province = province;
@@ -778,7 +859,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * RTT.
+             * <p>The latency, in <strong>ms</strong>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>23</p>
              */
             public Builder RTT(Double RTT) {
                 this.RTT = RTT;
@@ -786,7 +870,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * RegionNo.
+             * <p>The Alibaba Cloud region ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-shenzhen</p>
              */
             public Builder regionNo(String regionNo) {
                 this.regionNo = regionNo;
@@ -794,7 +881,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * RetransmitRate.
+             * <p>The retransmission rate of TCP packets.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.1</p>
              */
             public Builder retransmitRate(Double retransmitRate) {
                 this.retransmitRate = retransmitRate;
@@ -802,7 +892,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * SourceIp.
+             * <p>The source IP address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>42.120.XX.XX</p>
              */
             public Builder sourceIp(String sourceIp) {
                 this.sourceIp = sourceIp;
@@ -810,7 +903,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * SourceIsp.
+             * <p>The source ISP.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>China Mobile</p>
              */
             public Builder sourceIsp(String sourceIsp) {
                 this.sourceIsp = sourceIsp;
@@ -818,7 +914,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * SourcePort.
+             * <p>The source port.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>443</p>
              */
             public Builder sourcePort(String sourcePort) {
                 this.sourcePort = sourcePort;
@@ -826,7 +925,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * SourceRegion.
+             * <p>The source region.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder sourceRegion(String sourceRegion) {
                 this.sourceRegion = sourceRegion;
@@ -834,7 +936,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * SourceZone.
+             * <p>The source zone for probing.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou-a</p>
              */
             public Builder sourceZone(String sourceZone) {
                 this.sourceZone = sourceZone;
@@ -842,7 +947,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
             }
 
             /**
-             * VbrId.
+             * <p>The virtual border routing device (VBR) instance ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vbr-sample*</p>
              */
             public Builder vbrId(String vbrId) {
                 this.vbrId = vbrId;

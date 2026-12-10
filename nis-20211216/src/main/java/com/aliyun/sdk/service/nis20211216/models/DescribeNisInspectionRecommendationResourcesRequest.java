@@ -118,6 +118,7 @@ public class DescribeNisInspectionRecommendationResourcesRequest extends Request
         } 
 
         /**
+         * <p>The ID of the inspection report.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +131,10 @@ public class DescribeNisInspectionRecommendationResourcesRequest extends Request
         }
 
         /**
-         * Language.
+         * <p>The language.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh-CN</p>
          */
         public Builder language(String language) {
             this.putQueryParameter("Language", language);
@@ -139,7 +143,10 @@ public class DescribeNisInspectionRecommendationResourcesRequest extends Request
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -148,7 +155,10 @@ public class DescribeNisInspectionRecommendationResourcesRequest extends Request
         }
 
         /**
-         * NextToken.
+         * <p>The query token. The value is the NextToken parameter value returned by the previous API call.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hKrS+MVXkuOgztXnvdml16/uO3mvCyHxSjzdhx9VRUC+8umDTIV2Wg9TTOUrR7ve</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -157,6 +167,7 @@ public class DescribeNisInspectionRecommendationResourcesRequest extends Request
         }
 
         /**
+         * <p>The exception recommendation code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

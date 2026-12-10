@@ -80,10 +80,10 @@ public class GetNatTopNResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether Network Intelligence Service (NIS) is activated. The NatGatewayTopN parameter returns an empty array when NIS is not activated.</p>
+         * <p>Indicates whether the Network Intelligence Service (NIS) feature is enabled. If the feature is not enabled, NatGatewayTopN returns empty.</p>
          * <ul>
-         * <li><strong>true</strong>: activated</li>
-         * <li><strong>false</strong>: not activated</li>
+         * <li><strong>true</strong>: Enabled.</li>
+         * <li><strong>false</strong>: Not enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -95,7 +95,7 @@ public class GetNatTopNResponseBody extends TeaModel {
         }
 
         /**
-         * <p>An array of statistics about real-time SNAT performance ranking.</p>
+         * <p>The array of real-time SNAT forwarding data rankings for the NAT gateway.</p>
          */
         public Builder natGatewayTopN(java.util.List<NatGatewayTopN> natGatewayTopN) {
             this.natGatewayTopN = natGatewayTopN;
@@ -103,7 +103,7 @@ public class GetNatTopNResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>77C512B5-12f3-f892-BD94-88A98271C1A0</p>
@@ -263,7 +263,7 @@ public class GetNatTopNResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of concurrent connections. Unit: connections.</p>
+             * <p>The number of Concurrent Connections.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -274,7 +274,7 @@ public class GetNatTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The inbound data transfer. Unit: bit/s.</p>
+             * <p>The inbound traffic. Unit: bit/s.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -285,7 +285,7 @@ public class GetNatTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This field is reserved and not in use.</p>
+             * <p>A reserved field. Not currently in use.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -296,7 +296,7 @@ public class GetNatTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The inbound packet forwarding rate. Unit: packets per second.</p>
+             * <p>The inbound packet rate. Unit: packets per second.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -318,7 +318,7 @@ public class GetNatTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The new connection creation rate. Unit: connections per second.</p>
+             * <p>The number of New Connections. Unit: connections per second.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -329,7 +329,7 @@ public class GetNatTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The outbound data transfer. Unit: bit/s.</p>
+             * <p>The outbound traffic. Unit: bit/s.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -340,7 +340,7 @@ public class GetNatTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This field is reserved and not in use.</p>
+             * <p>A reserved field. Not currently in use.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -351,7 +351,7 @@ public class GetNatTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The outbound packet forwarding rate. Unit: packets per second.</p>
+             * <p>The outbound packet rate. Unit: packets per second.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

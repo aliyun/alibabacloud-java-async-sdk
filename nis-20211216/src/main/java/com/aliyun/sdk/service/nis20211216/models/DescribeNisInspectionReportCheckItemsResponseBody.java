@@ -119,7 +119,7 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
         } 
 
         /**
-         * CheckItemList.
+         * <p>The list of check items in the inspection report.</p>
          */
         public Builder checkItemList(java.util.List<CheckItemList> checkItemList) {
             this.checkItemList = checkItemList;
@@ -127,7 +127,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
         }
 
         /**
-         * InspectionReportId.
+         * <p>The ID of the inspection report.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>nir-ffd1af****196d0</p>
          */
         public Builder inspectionReportId(String inspectionReportId) {
             this.inspectionReportId = inspectionReportId;
@@ -135,7 +138,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
         }
 
         /**
-         * MaxResults.
+         * <p>The page size. Valid values: 1 to 100. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -143,7 +149,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
         }
 
         /**
-         * NextToken.
+         * <p>The token for the next query. If NextToken is empty, no subsequent queries are available. If NextToken is returned, the value is the token used to start the next query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hKrS+MVXkuOgztXnvdml194Cz/lMNdmr+DEh0th6dVlNEo/F148UPCh2itDku7Qj</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -151,7 +160,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>D5E98683-355B-5867-8D3D-A24755F6895B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of returned entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>11</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -225,7 +240,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             } 
 
             /**
-             * Count.
+             * <p>The number of risks at the corresponding level in the inspection report.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder count(Integer count) {
                 this.count = count;
@@ -233,7 +251,16 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * RiskLevel.
+             * <p>The risk level. Valid values:</p>
+             * <ul>
+             * <li><strong>HighRisk</strong>: High risk.</li>
+             * <li><strong>MediumRisk</strong>: Medium risk.</li>
+             * <li><strong>LowRisk</strong>: Low risk.</li>
+             * <li><strong>NoRisk</strong>: No risk.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>LowRisk</p>
              */
             public Builder riskLevel(String riskLevel) {
                 this.riskLevel = riskLevel;
@@ -378,7 +405,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             } 
 
             /**
-             * Abnormality.
+             * <p>The description of the abnormal item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Multiple cross-zone resources share a single NAT gateway</p>
              */
             public Builder abnormality(String abnormality) {
                 this.abnormality = abnormality;
@@ -386,7 +416,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * Metadata.
+             * <p>The metadata of the resources corresponding to the abnormal item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Columns&quot;:[{&quot;ColumnType&quot;:&quot;id&quot;,&quot;ColumnTitle&quot;:&quot;Resource ID&quot;,&quot;ColumnValue&quot;:&quot;ResourceId&quot;},{&quot;ColumnType&quot;:&quot;az&quot;,&quot;ColumnTitle&quot;:&quot;NAT deployment zone&quot;,&quot;ColumnValue&quot;:&quot;NatAZ&quot;},{&quot;ColumnType&quot;:&quot;array.az&quot;,&quot;ColumnTitle&quot;:&quot;Resource deployment zone&quot;,&quot;ColumnValue&quot;:&quot;ForwardsAZs&quot;},{&quot;ColumnType&quot;:&quot;region&quot;,&quot;ColumnTitle&quot;:&quot;Region&quot;,&quot;ColumnValue&quot;:&quot;RegionNo&quot;}]}</p>
              */
             public Builder metadata(String metadata) {
                 this.metadata = metadata;
@@ -394,7 +427,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * Reason.
+             * <p>The cause of the abnormality.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Multiple cross-zone resources share a single NAT gateway</p>
              */
             public Builder reason(String reason) {
                 this.reason = reason;
@@ -402,7 +438,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * ReasonCode.
+             * <p>The code of the cause.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vbr_bgp_status_fail_reason</p>
              */
             public Builder reasonCode(String reasonCode) {
                 this.reasonCode = reasonCode;
@@ -410,7 +449,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * RecommendationCode.
+             * <p>The code of the recommendation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>nat_snat_cross_az_warn</p>
              */
             public Builder recommendationCode(String recommendationCode) {
                 this.recommendationCode = recommendationCode;
@@ -418,7 +460,16 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * RiskLevel.
+             * <p>The risk level. Valid values:</p>
+             * <ul>
+             * <li><strong>HighRisk</strong>: High risk.</li>
+             * <li><strong>MediumRisk</strong>: Medium risk.</li>
+             * <li><strong>LowRisk</strong>: Low risk.</li>
+             * <li><strong>NoRisk</strong>: No risk.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>LowRisk</p>
              */
             public Builder riskLevel(String riskLevel) {
                 this.riskLevel = riskLevel;
@@ -426,7 +477,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * Suggestion.
+             * <p>The optimization suggestions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Deploy a NAT gateway in each zone where your resources reside and configure your SNAT and DNAT rules to ensure that resources use the NAT gateway in the same zone. This ensures that resources in other zones can maintain network communication even if a zone fails</p>
              */
             public Builder suggestion(String suggestion) {
                 this.suggestion = suggestion;
@@ -434,7 +488,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * SuggestionCode.
+             * <p>The code of the suggestion.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vbr_bgp_status_fail_suggestion</p>
              */
             public Builder suggestionCode(String suggestionCode) {
                 this.suggestionCode = suggestionCode;
@@ -579,7 +636,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             } 
 
             /**
-             * CategoryCode.
+             * <p>The category of the check item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>stability</p>
              */
             public Builder categoryCode(String categoryCode) {
                 this.categoryCode = categoryCode;
@@ -587,7 +647,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * CheckItemCode.
+             * <p>The code of the check item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>item_nat_water_level_check</p>
              */
             public Builder checkItemCode(String checkItemCode) {
                 this.checkItemCode = checkItemCode;
@@ -595,7 +658,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * CheckItemName.
+             * <p>The name of the check item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>NAT gateway high-availability deployment check</p>
              */
             public Builder checkItemName(String checkItemName) {
                 this.checkItemName = checkItemName;
@@ -603,7 +669,7 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * CheckResultList.
+             * <p>The list of check results grouped by risk level.</p>
              */
             public Builder checkResultList(java.util.List<CheckResultList> checkResultList) {
                 this.checkResultList = checkResultList;
@@ -611,7 +677,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * Description.
+             * <p>The description of the check item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>None</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -619,7 +688,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * DescriptionCode.
+             * <p>The description code of the check item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>item_ep_high_availability_check_description</p>
              */
             public Builder descriptionCode(String descriptionCode) {
                 this.descriptionCode = descriptionCode;
@@ -627,7 +699,7 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * RecommendationList.
+             * <p>The list of recommendations for abnormal items.</p>
              */
             public Builder recommendationList(java.util.List<RecommendationList> recommendationList) {
                 this.recommendationList = recommendationList;
@@ -635,7 +707,10 @@ public class DescribeNisInspectionReportCheckItemsResponseBody extends TeaModel 
             }
 
             /**
-             * ResourceType.
+             * <p>The resource type associated with the check item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>NAT</p>
              */
             public Builder resourceType(String resourceType) {
                 this.resourceType = resourceType;

@@ -74,7 +74,7 @@ public class GetNetworkReachableAnalysisRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the task for analyzing network reachability. You can call the <strong>CreateNetworkRearchableAnalysis</strong> operation to obtain the ID of the task for analyzing network reachability.</p>
+         * <p>The ID of the network reachability analysis task. You can obtain the network reachability analysis ID by calling the <strong>CreateNetworkRearchableAnalysis</strong> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class GetNetworkReachableAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region for which you want to obtain the result of network reachability analysis.</p>
+         * <p>The region ID of the network reachability analysis task.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>

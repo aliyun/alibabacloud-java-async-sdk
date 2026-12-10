@@ -106,7 +106,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         } 
 
         /**
-         * Message.
+         * <p>This field is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. When this field is returned, no task is created, and the stream closes after sending one Message. This field is currently not returned by this operation and is reserved for protocol compatibility.</p>
          */
         public Builder message(Message message) {
             this.message = message;
@@ -114,7 +114,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A7F0D6EC-E19E-58AC-AC9F-08036763960F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -122,7 +125,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         }
 
         /**
-         * Task.
+         * <p>The task information.</p>
          */
         public Builder task(Task task) {
             this.task = task;
@@ -130,7 +133,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         }
 
         /**
-         * TaskArtifactUpdate.
+         * <p>The task artifact update object.</p>
          */
         public Builder taskArtifactUpdate(TaskArtifactUpdate taskArtifactUpdate) {
             this.taskArtifactUpdate = taskArtifactUpdate;
@@ -138,7 +141,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         }
 
         /**
-         * TaskStatusUpdate.
+         * <p>The task status update object.</p>
          */
         public Builder taskStatusUpdate(TaskStatusUpdate taskStatusUpdate) {
             this.taskStatusUpdate = taskStatusUpdate;
@@ -256,7 +259,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * Data.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder data(Object data) {
                 this.data = data;
@@ -264,7 +270,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Filename.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>reserved.bin</p>
              */
             public Builder filename(String filename) {
                 this.filename = filename;
@@ -272,7 +281,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MediaType.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>application/octet-stream</p>
              */
             public Builder mediaType(String mediaType) {
                 this.mediaType = mediaType;
@@ -280,7 +292,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Raw.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cmVzZXJ2ZWQ=</p>
              */
             public Builder raw(String raw) {
                 this.raw = raw;
@@ -288,7 +303,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Text.
+             * <p>The text content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>The current instance is running normally</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -296,7 +314,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Url.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/reserved.bin">https://example.com/reserved.bin</a></p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -441,7 +462,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * ContextId.
+             * <p>The conversation context ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>context-07b0**bcc2</p>
              */
             public Builder contextId(String contextId) {
                 this.contextId = contextId;
@@ -449,7 +473,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Extensions.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
              */
             public Builder extensions(java.util.List<String> extensions) {
                 this.extensions = extensions;
@@ -457,7 +481,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MessageId.
+             * <p>The message ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>message-fd6e**9949</p>
              */
             public Builder messageId(String messageId) {
                 this.messageId = messageId;
@@ -465,7 +492,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Metadata.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder metadata(java.util.Map<String, ?> metadata) {
                 this.metadata = metadata;
@@ -473,7 +503,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Parts.
+             * <p>The list of message content parts.</p>
              */
             public Builder parts(java.util.List<Parts> parts) {
                 this.parts = parts;
@@ -481,7 +511,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * ReferenceTaskIds.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
              */
             public Builder referenceTaskIds(java.util.List<String> referenceTaskIds) {
                 this.referenceTaskIds = referenceTaskIds;
@@ -489,7 +519,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Role.
+             * <p>The message role.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>agent</p>
              */
             public Builder role(String role) {
                 this.role = role;
@@ -497,7 +530,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * TaskId.
+             * <p>Reserved field. A directly returned Message does not create a task, so this field is empty. This operation currently does not return a top-level Message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>task-reserved</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -616,7 +652,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * Data.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder data(Object data) {
                 this.data = data;
@@ -624,7 +663,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Filename.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>reserved.bin</p>
              */
             public Builder filename(String filename) {
                 this.filename = filename;
@@ -632,7 +674,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MediaType.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>application/octet-stream</p>
              */
             public Builder mediaType(String mediaType) {
                 this.mediaType = mediaType;
@@ -640,7 +685,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Raw.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cmVzZXJ2ZWQ=</p>
              */
             public Builder raw(String raw) {
                 this.raw = raw;
@@ -648,7 +696,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Text.
+             * <p>The report text fragment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Diagnostic result</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -656,7 +707,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Url.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/reserved.bin">https://example.com/reserved.bin</a></p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -775,7 +829,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * ArtifactId.
+             * <p>The unique identifier of the artifact.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>output</p>
              */
             public Builder artifactId(String artifactId) {
                 this.artifactId = artifactId;
@@ -783,7 +840,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Description.
+             * <p>The description of the artifact.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Instance health inspection result</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -791,7 +851,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Extensions.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
              */
             public Builder extensions(java.util.List<String> extensions) {
                 this.extensions = extensions;
@@ -799,7 +859,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Metadata.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder metadata(java.util.Map<String, ?> metadata) {
                 this.metadata = metadata;
@@ -807,7 +870,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the artifact.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Inspection report</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -815,7 +881,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Parts.
+             * <p>The list of content parts.</p>
              */
             public Builder parts(java.util.List<ArtifactsParts> parts) {
                 this.parts = parts;
@@ -934,7 +1000,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * Data.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder data(Object data) {
                 this.data = data;
@@ -942,7 +1011,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Filename.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>reserved.bin</p>
              */
             public Builder filename(String filename) {
                 this.filename = filename;
@@ -950,7 +1022,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MediaType.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>application/octet-stream</p>
              */
             public Builder mediaType(String mediaType) {
                 this.mediaType = mediaType;
@@ -958,7 +1033,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Raw.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cmVzZXJ2ZWQ=</p>
              */
             public Builder raw(String raw) {
                 this.raw = raw;
@@ -966,7 +1044,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Text.
+             * <p>The text content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Diagnose this instance ngw-xxx</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -974,7 +1055,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Url.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/reserved.bin">https://example.com/reserved.bin</a></p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -1119,7 +1203,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * ContextId.
+             * <p>The conversation context ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>context-07b0**bcc2</p>
              */
             public Builder contextId(String contextId) {
                 this.contextId = contextId;
@@ -1127,7 +1214,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Extensions.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
              */
             public Builder extensions(java.util.List<String> extensions) {
                 this.extensions = extensions;
@@ -1135,7 +1222,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MessageId.
+             * <p>The message ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>message-fd6e**9949</p>
              */
             public Builder messageId(String messageId) {
                 this.messageId = messageId;
@@ -1143,7 +1233,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Metadata.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder metadata(java.util.Map<String, ?> metadata) {
                 this.metadata = metadata;
@@ -1151,7 +1244,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Parts.
+             * <p>The list of message content parts.</p>
              */
             public Builder parts(java.util.List<HistoryParts> parts) {
                 this.parts = parts;
@@ -1159,7 +1252,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * ReferenceTaskIds.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
              */
             public Builder referenceTaskIds(java.util.List<String> referenceTaskIds) {
                 this.referenceTaskIds = referenceTaskIds;
@@ -1167,7 +1260,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Role.
+             * <p>The message role.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>user</p>
              */
             public Builder role(String role) {
                 this.role = role;
@@ -1175,7 +1271,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * TaskId.
+             * <p>The task ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>task-38cZ**MAVKu</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -1294,7 +1393,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * Data.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder data(Object data) {
                 this.data = data;
@@ -1302,7 +1404,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Filename.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>reserved.bin</p>
              */
             public Builder filename(String filename) {
                 this.filename = filename;
@@ -1310,7 +1415,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MediaType.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>application/octet-stream</p>
              */
             public Builder mediaType(String mediaType) {
                 this.mediaType = mediaType;
@@ -1318,7 +1426,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Raw.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cmVzZXJ2ZWQ=</p>
              */
             public Builder raw(String raw) {
                 this.raw = raw;
@@ -1326,7 +1437,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Text.
+             * <p>The text content. The natural language instruction entered by the user, such as a diagnostic request or question consultation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>The current instance is running normally</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -1334,7 +1448,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Url.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/reserved.bin">https://example.com/reserved.bin</a></p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -1414,7 +1531,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * MessageId.
+             * <p>The message ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>message-fd6e**9949</p>
              */
             public Builder messageId(String messageId) {
                 this.messageId = messageId;
@@ -1422,7 +1542,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Parts.
+             * <p>The list of message content parts.</p>
              */
             public Builder parts(java.util.List<MessageParts> parts) {
                 this.parts = parts;
@@ -1430,7 +1550,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Role.
+             * <p>The message role.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>agent</p>
              */
             public Builder role(String role) {
                 this.role = role;
@@ -1510,7 +1633,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * Message.
+             * <p>The message object defined by the A2A protocol. It contains the sender role, one or more content parts, and optional session and task context. When returned as a top-level field, it indicates a direct reply from the agent and is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. The stream closes immediately after this field is returned. When returned as Status.Message, it represents a descriptive message associated with the task status. This operation currently does not return a top-level Message. This field is reserved for protocol compatibility only.</p>
              */
             public Builder message(StatusMessage message) {
                 this.message = message;
@@ -1518,7 +1641,16 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * State.
+             * <p>The task status. Valid values:</p>
+             * <ul>
+             * <li>TASK_STATE_SUBMITTED: The task is submitted.</li>
+             * <li>TASK_STATE_WORKING: The task is being executed.</li>
+             * <li>TASK_STATE_COMPLETED: The task is completed.</li>
+             * <li>TASK_STATE_FAILED: The task has failed.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>TASK_STATE_SUBMITTED</p>
              */
             public Builder state(String state) {
                 this.state = state;
@@ -1526,7 +1658,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Timestamp.
+             * <p>The status timestamp in ISO 8601 format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-08-07T06:08:10Z</p>
              */
             public Builder timestamp(String timestamp) {
                 this.timestamp = timestamp;
@@ -1645,7 +1780,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * Artifacts.
+             * <p>The list of task artifacts.</p>
              */
             public Builder artifacts(java.util.List<Artifacts> artifacts) {
                 this.artifacts = artifacts;
@@ -1653,7 +1788,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * ContextId.
+             * <p>The conversation context ID. This ID is used to maintain context continuity across multi-turn conversations.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>context-07b0**bcc2</p>
              */
             public Builder contextId(String contextId) {
                 this.contextId = contextId;
@@ -1661,7 +1799,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * History.
+             * <p>The list of historical messages.</p>
              */
             public Builder history(java.util.List<History> history) {
                 this.history = history;
@@ -1669,7 +1807,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Id.
+             * <p>The task ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>task-38cZ**MAVKu</p>
              */
             public Builder id(String id) {
                 this.id = id;
@@ -1677,7 +1818,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Metadata.
+             * <p>The extended metadata used to pass additional context information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;usage&quot;:&quot;{totalTokens=327672}&quot;}</p>
              */
             public Builder metadata(java.util.Map<String, ?> metadata) {
                 this.metadata = metadata;
@@ -1685,7 +1829,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The task status object.</p>
              */
             public Builder status(Status status) {
                 this.status = status;
@@ -1694,6 +1838,60 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
 
             public Task build() {
                 return new Task(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link SendNapalStreamMessageResponseBody} extends {@link TeaModel}
+     *
+     * <p>SendNapalStreamMessageResponseBody</p>
+     */
+    public static class Metadata extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Thought")
+        private Boolean thought;
+
+        private Metadata(Builder builder) {
+            this.thought = builder.thought;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Metadata create() {
+            return builder().build();
+        }
+
+        /**
+         * @return thought
+         */
+        public Boolean getThought() {
+            return this.thought;
+        }
+
+        public static final class Builder {
+            private Boolean thought; 
+
+            private Builder() {
+            } 
+
+            private Builder(Metadata model) {
+                this.thought = model.thought;
+            } 
+
+            /**
+             * <p>Indicates whether the content is a thinking process.</p>
+             */
+            public Builder thought(Boolean thought) {
+                this.thought = thought;
+                return this;
+            }
+
+            public Metadata build() {
+                return new Metadata(this);
             } 
 
         } 
@@ -1715,6 +1913,9 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("MediaType")
         private String mediaType;
 
+        @com.aliyun.core.annotation.NameInMap("Metadata")
+        private Metadata metadata;
+
         @com.aliyun.core.annotation.NameInMap("Raw")
         private String raw;
 
@@ -1728,6 +1929,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             this.data = builder.data;
             this.filename = builder.filename;
             this.mediaType = builder.mediaType;
+            this.metadata = builder.metadata;
             this.raw = builder.raw;
             this.text = builder.text;
             this.url = builder.url;
@@ -1763,6 +1965,13 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         }
 
         /**
+         * @return metadata
+         */
+        public Metadata getMetadata() {
+            return this.metadata;
+        }
+
+        /**
          * @return raw
          */
         public String getRaw() {
@@ -1787,6 +1996,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             private Object data; 
             private String filename; 
             private String mediaType; 
+            private Metadata metadata; 
             private String raw; 
             private String text; 
             private String url; 
@@ -1798,13 +2008,17 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
                 this.data = model.data;
                 this.filename = model.filename;
                 this.mediaType = model.mediaType;
+                this.metadata = model.metadata;
                 this.raw = model.raw;
                 this.text = model.text;
                 this.url = model.url;
             } 
 
             /**
-             * Data.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder data(Object data) {
                 this.data = data;
@@ -1812,7 +2026,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Filename.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>reserved.bin</p>
              */
             public Builder filename(String filename) {
                 this.filename = filename;
@@ -1820,7 +2037,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MediaType.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>application/octet-stream</p>
              */
             public Builder mediaType(String mediaType) {
                 this.mediaType = mediaType;
@@ -1828,7 +2048,18 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Raw.
+             * <p>Metadata</p>
+             */
+            public Builder metadata(Metadata metadata) {
+                this.metadata = metadata;
+                return this;
+            }
+
+            /**
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cmVzZXJ2ZWQ=</p>
              */
             public Builder raw(String raw) {
                 this.raw = raw;
@@ -1836,7 +2067,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Text.
+             * <p>The report text fragment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Instance status is normal</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -1844,7 +2078,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Url.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/reserved.bin">https://example.com/reserved.bin</a></p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -1963,7 +2200,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * ArtifactId.
+             * <p>The unique identifier of the artifact.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>output</p>
              */
             public Builder artifactId(String artifactId) {
                 this.artifactId = artifactId;
@@ -1971,7 +2211,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Description.
+             * <p>The description of the artifact.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Detailed inspection report</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1979,7 +2222,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Extensions.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
              */
             public Builder extensions(java.util.List<String> extensions) {
                 this.extensions = extensions;
@@ -1987,7 +2230,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Metadata.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder metadata(java.util.Map<String, ?> metadata) {
                 this.metadata = metadata;
@@ -1995,7 +2241,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the artifact.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Inspection report</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2003,7 +2252,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Parts.
+             * <p>The list of content parts.</p>
              */
             public Builder parts(java.util.List<ArtifactParts> parts) {
                 this.parts = parts;
@@ -2109,7 +2358,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * Append.
+             * <p>Specifies whether the content is appended. A value of <code>true</code> indicates that the Text in this update is appended to the end of the existing report content. A value of <code>false</code> indicates that the existing content is overwritten.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder append(Boolean append) {
                 this.append = append;
@@ -2117,7 +2369,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Artifact.
+             * <p>The artifact object.</p>
              */
             public Builder artifact(Artifact artifact) {
                 this.artifact = artifact;
@@ -2125,7 +2377,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * ContextId.
+             * <p>The conversation context ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>context-07b0**bcc2</p>
              */
             public Builder contextId(String contextId) {
                 this.contextId = contextId;
@@ -2133,7 +2388,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * LastChunk.
+             * <p>Indicates whether this is the last chunk. A value of <code>true</code> indicates that the report content has been fully pushed and no more events will follow.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder lastChunk(Boolean lastChunk) {
                 this.lastChunk = lastChunk;
@@ -2141,7 +2399,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * TaskId.
+             * <p>The task ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>task-38cZ**MAVKu</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -2286,7 +2547,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * CostTime.
+             * <p>The execution duration of the step. Unit: milliseconds (ms).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>203</p>
              */
             public Builder costTime(Long costTime) {
                 this.costTime = costTime;
@@ -2294,7 +2558,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Id.
+             * <p>The unique identifier of the step.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>30688</p>
              */
             public Builder id(String id) {
                 this.id = id;
@@ -2302,7 +2569,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * IsError.
+             * <p>Indicates whether the step encountered an error during execution.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder isError(Boolean isError) {
                 this.isError = isError;
@@ -2310,7 +2580,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The step name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>load_skill</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2318,7 +2591,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Params.
+             * <p>The input parameters of the step.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;skill_id&quot;:&quot;239&quot;}</p>
              */
             public Builder params(Object params) {
                 this.params = params;
@@ -2326,7 +2602,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Result.
+             * <p>The execution result of the step.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>success</p>
              */
             public Builder result(Object result) {
                 this.result = result;
@@ -2334,7 +2613,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * RetryCount.
+             * <p>The number of retries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder retryCount(Long retryCount) {
                 this.retryCount = retryCount;
@@ -2342,7 +2624,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * UiContent.
+             * <p>The frontend display content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>load_skill</p>
              */
             public Builder uiContent(String uiContent) {
                 this.uiContent = uiContent;
@@ -2362,11 +2647,11 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
      *
      * <p>SendNapalStreamMessageResponseBody</p>
      */
-    public static class Metadata extends TeaModel {
+    public static class TaskStatusUpdateMetadata extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Step")
         private Step step;
 
-        private Metadata(Builder builder) {
+        private TaskStatusUpdateMetadata(Builder builder) {
             this.step = builder.step;
         }
 
@@ -2374,7 +2659,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             return new Builder();
         }
 
-        public static Metadata create() {
+        public static TaskStatusUpdateMetadata create() {
             return builder().build();
         }
 
@@ -2391,20 +2676,20 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             private Builder() {
             } 
 
-            private Builder(Metadata model) {
+            private Builder(TaskStatusUpdateMetadata model) {
                 this.step = model.step;
             } 
 
             /**
-             * Step.
+             * <p>The step execution information.</p>
              */
             public Builder step(Step step) {
                 this.step = step;
                 return this;
             }
 
-            public Metadata build() {
-                return new Metadata(this);
+            public TaskStatusUpdateMetadata build() {
+                return new TaskStatusUpdateMetadata(this);
             } 
 
         } 
@@ -2515,7 +2800,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * Data.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder data(Object data) {
                 this.data = data;
@@ -2523,7 +2811,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Filename.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>reserved.bin</p>
              */
             public Builder filename(String filename) {
                 this.filename = filename;
@@ -2531,7 +2822,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * MediaType.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>application/octet-stream</p>
              */
             public Builder mediaType(String mediaType) {
                 this.mediaType = mediaType;
@@ -2539,7 +2833,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Raw.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cmVzZXJ2ZWQ=</p>
              */
             public Builder raw(String raw) {
                 this.raw = raw;
@@ -2547,7 +2844,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Text.
+             * <p>The text content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Query traffic</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -2555,7 +2855,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Url.
+             * <p>Reserved field. This parameter is not returned by the current operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/reserved.bin">https://example.com/reserved.bin</a></p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -2635,7 +2938,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * MessageId.
+             * <p>The message ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>message-fd6e**9949</p>
              */
             public Builder messageId(String messageId) {
                 this.messageId = messageId;
@@ -2643,7 +2949,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Parts.
+             * <p>The list of message content parts.</p>
              */
             public Builder parts(java.util.List<StatusMessageParts> parts) {
                 this.parts = parts;
@@ -2651,7 +2957,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Role.
+             * <p>The message role.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>user</p>
              */
             public Builder role(String role) {
                 this.role = role;
@@ -2731,7 +3040,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * Message.
+             * <p>The message body object.</p>
              */
             public Builder message(TaskStatusUpdateStatusMessage message) {
                 this.message = message;
@@ -2739,7 +3048,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * State.
+             * <p>The task status. Valid values: TASK_STATE_WORKING (running), TASK_STATE_COMPLETED (completed), TASK_STATE_FAILED (failed), TASK_STATE_CANCELED (canceled).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TASK_STATE_WORKING</p>
              */
             public Builder state(String state) {
                 this.state = state;
@@ -2747,7 +3059,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Timestamp.
+             * <p>The status timestamp in ISO 8601 format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-08-07T06:08:30Z</p>
              */
             public Builder timestamp(String timestamp) {
                 this.timestamp = timestamp;
@@ -2775,7 +3090,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         private Boolean _final;
 
         @com.aliyun.core.annotation.NameInMap("Metadata")
-        private Metadata metadata;
+        private TaskStatusUpdateMetadata metadata;
 
         @com.aliyun.core.annotation.NameInMap("Status")
         private TaskStatusUpdateStatus status;
@@ -2816,7 +3131,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         /**
          * @return metadata
          */
-        public Metadata getMetadata() {
+        public TaskStatusUpdateMetadata getMetadata() {
             return this.metadata;
         }
 
@@ -2837,7 +3152,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         public static final class Builder {
             private String contextId; 
             private Boolean _final; 
-            private Metadata metadata; 
+            private TaskStatusUpdateMetadata metadata; 
             private TaskStatusUpdateStatus status; 
             private String taskId; 
 
@@ -2853,7 +3168,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * ContextId.
+             * <p>The conversation context ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>context-07b0**bcc2</p>
              */
             public Builder contextId(String contextId) {
                 this.contextId = contextId;
@@ -2861,7 +3179,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Final.
+             * <p>Indicates whether this is a desired state event. A value of true indicates that the task has ended (completed or failed) and no more events will be pushed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder _final(Boolean _final) {
                 this._final = _final;
@@ -2869,15 +3190,15 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * Metadata.
+             * <p>The metadata object that contains step execution information.</p>
              */
-            public Builder metadata(Metadata metadata) {
+            public Builder metadata(TaskStatusUpdateMetadata metadata) {
                 this.metadata = metadata;
                 return this;
             }
 
             /**
-             * Status.
+             * <p>The task status object.</p>
              */
             public Builder status(TaskStatusUpdateStatus status) {
                 this.status = status;
@@ -2885,7 +3206,10 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
             }
 
             /**
-             * TaskId.
+             * <p>The task ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>task-38cZ**MAVKu</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;

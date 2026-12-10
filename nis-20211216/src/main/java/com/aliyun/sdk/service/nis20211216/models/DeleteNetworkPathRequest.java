@@ -74,7 +74,7 @@ public class DeleteNetworkPathRequest extends Request {
         } 
 
         /**
-         * <p>The IDs of network paths.</p>
+         * <p>The collection of network analysis paths.</p>
          * <p>This parameter is required.</p>
          */
         public Builder networkPathIds(java.util.List<String> networkPathIds) {
@@ -85,7 +85,7 @@ public class DeleteNetworkPathRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the network path that you want to delete.</p>
+         * <p>The region ID of the network analysis path to delete.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>

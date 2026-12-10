@@ -67,7 +67,7 @@ public class CreateNetworkReachableAnalysisResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the task for analyzing network reachability.</p>
+         * <p>The ID of the network reachability analysis task.</p>
          * 
          * <strong>example:</strong>
          * <p>nra-2fede05617494417****</p>

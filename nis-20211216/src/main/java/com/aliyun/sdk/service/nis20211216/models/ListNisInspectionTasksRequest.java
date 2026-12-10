@@ -134,7 +134,10 @@ public class ListNisInspectionTasksRequest extends Request {
         } 
 
         /**
-         * InspectionName.
+         * <p>The name of the inspection task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NIS inspection</p>
          */
         public Builder inspectionName(String inspectionName) {
             this.putQueryParameter("InspectionName", inspectionName);
@@ -143,7 +146,10 @@ public class ListNisInspectionTasksRequest extends Request {
         }
 
         /**
-         * InspectionProject.
+         * <p>The category of the inspection plan used by the inspection task. Valid values: basic and customized.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>basic</p>
          */
         public Builder inspectionProject(String inspectionProject) {
             this.putQueryParameter("InspectionProject", inspectionProject);
@@ -152,7 +158,10 @@ public class ListNisInspectionTasksRequest extends Request {
         }
 
         /**
-         * InspectionTaskId.
+         * <p>The ID of the inspection task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ni-8svm******hzr7fh79</p>
          */
         public Builder inspectionTaskId(String inspectionTaskId) {
             this.putQueryParameter("InspectionTaskId", inspectionTaskId);
@@ -161,7 +170,10 @@ public class ListNisInspectionTasksRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -170,7 +182,10 @@ public class ListNisInspectionTasksRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The query token. The value is the NextToken value returned by the previous API call.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hKrS+MVXkuOgztXnvdml1/R9jhHkiH8eW3CfaOYU0CEL7yiT0zae6J8v1zYNg+d1</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -179,7 +194,20 @@ public class ListNisInspectionTasksRequest extends Request {
         }
 
         /**
-         * Status.
+         * <p>The running status of the task. Valid values:</p>
+         * <ul>
+         * <li><p>Creating: The task is being created.</p>
+         * </li>
+         * <li><p>Active: The task is enabled.</p>
+         * </li>
+         * <li><p>Running: The task is running.</p>
+         * </li>
+         * <li><p>Inactive: The task is disabled.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Active</p>
          */
         public Builder status(String status) {
             this.putQueryParameter("Status", status);

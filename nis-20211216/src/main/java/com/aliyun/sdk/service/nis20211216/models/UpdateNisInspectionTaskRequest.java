@@ -74,6 +74,7 @@ public class UpdateNisInspectionTaskRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the inspection task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -86,7 +87,10 @@ public class UpdateNisInspectionTaskRequest extends Request {
         }
 
         /**
-         * Status.
+         * <p>The running status of the task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Active</p>
          */
         public Builder status(String status) {
             this.putQueryParameter("Status", status);

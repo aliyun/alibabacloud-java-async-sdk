@@ -132,7 +132,10 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
         } 
 
         /**
-         * EndTime.
+         * <p>The end time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-06-03T09:36:00Z</p>
          */
         public Builder endTime(String endTime) {
             this.endTime = endTime;
@@ -140,7 +143,10 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * InspectionReportId.
+         * <p>The ID of the inspection report.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>nir-38abb318b27b49cc9a01</p>
          */
         public Builder inspectionReportId(String inspectionReportId) {
             this.inspectionReportId = inspectionReportId;
@@ -148,7 +154,10 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * InspectionTaskId.
+         * <p>The ID of the inspection task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ni-8svmpe0yso2bhzr7fh79</p>
          */
         public Builder inspectionTaskId(String inspectionTaskId) {
             this.inspectionTaskId = inspectionTaskId;
@@ -156,7 +165,10 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4838F3F2-30E1-5D82-B25A-B9FE33BC3E25</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -164,7 +176,10 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * StartTime.
+         * <p>The start time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-06-03T09:35:00Z</p>
          */
         public Builder startTime(String startTime) {
             this.startTime = startTime;
@@ -172,7 +187,14 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * Status.
+         * <p>The running status of the task. Valid values:</p>
+         * <p>Creating: The task is being created.</p>
+         * <p>Active: The task is enabled.</p>
+         * <p>Running: The task is running.</p>
+         * <p>Inactive: The task is disabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Active</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -180,7 +202,7 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * Summary.
+         * <p>The summary information.</p>
          */
         public Builder summary(Summary summary) {
             this.summary = summary;
@@ -246,7 +268,10 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * PassRate.
+             * <p>The pass rate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.98</p>
              */
             public Builder passRate(Double passRate) {
                 this.passRate = passRate;
@@ -254,7 +279,10 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * PassRateScope.
+             * <p>The pass rate scope.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Stability</p>
              */
             public Builder passRateScope(String passRateScope) {
                 this.passRateScope = passRateScope;
@@ -347,7 +375,10 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * ResourceCount.
+             * <p>The resource count associated with the risk.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder resourceCount(Integer resourceCount) {
                 this.resourceCount = resourceCount;
@@ -355,7 +386,10 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * RiskCount.
+             * <p>The number of risks.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder riskCount(Integer riskCount) {
                 this.riskCount = riskCount;
@@ -363,7 +397,10 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * RiskLevel.
+             * <p>The risk level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HighRisk</p>
              */
             public Builder riskLevel(String riskLevel) {
                 this.riskLevel = riskLevel;
@@ -371,7 +408,10 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * RiskType.
+             * <p>The risk type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>StabilityRisk</p>
              */
             public Builder riskType(String riskType) {
                 this.riskType = riskType;
@@ -464,7 +504,10 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * CheckItemCount.
+             * <p>The number of inspection items.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>11</p>
              */
             public Builder checkItemCount(Integer checkItemCount) {
                 this.checkItemCount = checkItemCount;
@@ -472,7 +515,10 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * CheckResourceCount.
+             * <p>The inspected resource count.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123</p>
              */
             public Builder checkResourceCount(Integer checkResourceCount) {
                 this.checkResourceCount = checkResourceCount;
@@ -480,7 +526,7 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * PassRateSummary.
+             * <p>The pass rate summary.</p>
              */
             public Builder passRateSummary(java.util.List<PassRateSummary> passRateSummary) {
                 this.passRateSummary = passRateSummary;
@@ -488,7 +534,7 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * RiskSummary.
+             * <p>The risk summary.</p>
              */
             public Builder riskSummary(java.util.List<RiskSummary> riskSummary) {
                 this.riskSummary = riskSummary;

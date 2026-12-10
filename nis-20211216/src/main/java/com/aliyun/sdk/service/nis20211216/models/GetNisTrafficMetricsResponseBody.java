@@ -119,7 +119,10 @@ public class GetNisTrafficMetricsResponseBody extends TeaModel {
         } 
 
         /**
-         * MaxResults.
+         * <p>The maximum number of results returned per paging or per query. In VPC scenarios, this indicates the paging size. In transit router and Internet Shared Bandwidth scenarios, this indicates the SQL query limit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1440</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -127,7 +130,7 @@ public class GetNisTrafficMetricsResponseBody extends TeaModel {
         }
 
         /**
-         * MetricStatics.
+         * <p>The list of time series metric data points. Each element represents an aggregated time point and its corresponding metric value.</p>
          */
         public Builder metricStatics(java.util.List<MetricStatics> metricStatics) {
             this.metricStatics = metricStatics;
@@ -135,7 +138,10 @@ public class GetNisTrafficMetricsResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The token for the next paging query. Paging is supported only in VPC scenarios. An empty value indicates that there is no next paging. This field is usually not returned in transit router and Internet Shared Bandwidth scenarios.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qqt9NJ3/AWeMXCntK4Kyhrt0QclAmfbtYB4899hEUzVNEo/F148UPCh2itDku111</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -143,7 +149,10 @@ public class GetNisTrafficMetricsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>019FA764-BA47-56F8-88E1-7AB503A62112</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -151,7 +160,10 @@ public class GetNisTrafficMetricsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The number of data points in the query result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1440</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -159,7 +171,54 @@ public class GetNisTrafficMetricsResponseBody extends TeaModel {
         }
 
         /**
-         * Unit.
+         * <p><strong>Mapping between Unit and MetricName</strong></p>
+         * <ul>
+         * <li><p>Bandwidth  </p>
+         * <ul>
+         * <li>Unit: Bits/Second  </li>
+         * <li>Description: Bits per second.</li>
+         * </ul>
+         * </li>
+         * <li><p>PacketsRate  </p>
+         * <ul>
+         * <li>Unit: Packets/Second  </li>
+         * <li>Description: Packets per second.</li>
+         * </ul>
+         * </li>
+         * <li><p>RoundTripTime  </p>
+         * <ul>
+         * <li>Unit: MicroSecond  </li>
+         * <li>Description: TCP round-trip time.</li>
+         * </ul>
+         * </li>
+         * <li><p>BandwidthUtilization  </p>
+         * <ul>
+         * <li>Unit: Percent  </li>
+         * <li>Description: Bandwidth utilization.</li>
+         * </ul>
+         * </li>
+         * <li><p>PacketsLostNoRouteRate  </p>
+         * <ul>
+         * <li>Unit: PacketsLostNoRouteRate  </li>
+         * <li>Description: Rate of packets dropped due to no route.</li>
+         * </ul>
+         * </li>
+         * <li><p>PacketsLostBlackholeRate  </p>
+         * <ul>
+         * <li>Unit: PacketsLostBlackholeRate  </li>
+         * <li>Description: Rate of packets dropped due to blackhole routing.</li>
+         * </ul>
+         * </li>
+         * <li><p>PacketsLostTTLExpiredRate  </p>
+         * <ul>
+         * <li>Unit: PacketsLostTTLExpiredRate  </li>
+         * <li>Description: Rate of packets dropped due to TTL expiration.</li>
+         * </ul>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Bits/Second</p>
          */
         public Builder unit(String unit) {
             this.unit = unit;
@@ -225,7 +284,10 @@ public class GetNisTrafficMetricsResponseBody extends TeaModel {
             } 
 
             /**
-             * TimeStamp.
+             * <p>The millisecond timestamp of the data.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1785219000000</p>
              */
             public Builder timeStamp(Long timeStamp) {
                 this.timeStamp = timeStamp;
@@ -233,7 +295,10 @@ public class GetNisTrafficMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value at the current time point. The specific meaning and unit are determined by the MetricName in the request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>102400.25</p>
              */
             public Builder value(Double value) {
                 this.value = value;

@@ -67,7 +67,10 @@ public class ListNisInspectionResourceTypeResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>D5E98683-355B-5867-8D3D-A24755F6895B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -75,7 +78,7 @@ public class ListNisInspectionResourceTypeResponseBody extends TeaModel {
         }
 
         /**
-         * ResourceTypeList.
+         * <p>The inspection resource types.</p>
          */
         public Builder resourceTypeList(java.util.List<ResourceTypeList> resourceTypeList) {
             this.resourceTypeList = resourceTypeList;
@@ -128,7 +131,10 @@ public class ListNisInspectionResourceTypeResponseBody extends TeaModel {
             } 
 
             /**
-             * ResourceType.
+             * <p>The resource type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>EIP</p>
              */
             public Builder resourceType(String resourceType) {
                 this.resourceType = resourceType;

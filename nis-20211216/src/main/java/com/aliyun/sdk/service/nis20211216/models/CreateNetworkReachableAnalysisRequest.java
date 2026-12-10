@@ -88,7 +88,7 @@ public class CreateNetworkReachableAnalysisRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the network path. You can call the <a href="https://help.aliyun.com/document_detail/2366522.html">CreateNetworkPath</a> operation to obtain the ID of the network path.</p>
+         * <p>The network path ID. You can call the <a href="https://help.aliyun.com/document_detail/2366522.html">CreateNetworkPath</a> operation to obtain the network path ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +101,7 @@ public class CreateNetworkReachableAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region for which you want to create a task for analyzing network reachability.</p>
+         * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -113,7 +113,7 @@ public class CreateNetworkReachableAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The tags to add to the resource.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -181,8 +181,8 @@ public class CreateNetworkReachableAnalysisRequest extends Request {
             } 
 
             /**
-             * <p>The key of the tag to add to the resource. The tag key can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>. The tag key cannot start with <code>acs:</code> or <code>aliyun</code>.</p>
-             * <p>You can add up to 20 tags in each call.</p>
+             * <p>The tag key. It can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>You can add up to 20 tags in a single call.</p>
              * 
              * <strong>example:</strong>
              * <p>Team</p>
@@ -193,8 +193,8 @@ public class CreateNetworkReachableAnalysisRequest extends Request {
             }
 
             /**
-             * <p>The value of the tag to add to the resource. The tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>. The tag value cannot start with <code>acs:</code> or <code>aliyun</code>. The tag value can be an empty string.</p>
-             * <p>You can add up to 20 tag values in each call.</p>
+             * <p>The tag value. It can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>. The value can be an empty string.</p>
+             * <p>You can add up to 20 tag values in a single call.</p>
              * 
              * <strong>example:</strong>
              * <p>ops</p>

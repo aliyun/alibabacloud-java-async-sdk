@@ -67,7 +67,10 @@ public class UpdateNisInspectionTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The update result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>True</p>
          */
         public Builder data(Boolean data) {
             this.data = data;
@@ -75,7 +78,10 @@ public class UpdateNisInspectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A7F0D6EC-E19E-58AC-AC9F-08036763960F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

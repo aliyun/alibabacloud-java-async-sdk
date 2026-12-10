@@ -184,7 +184,7 @@ public class CreateAndAnalyzeNetworkPathResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the task for analyzing network reachability that you initiated.</p>
+         * <p>The ID of the initiated network reachability analysis task.</p>
          * 
          * <strong>example:</strong>
          * <p>nra-dfe9e53d2b524568****</p>
@@ -250,7 +250,7 @@ public class CreateAndAnalyzeNetworkPathResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the source resource.</p>
+         * <p>The source resource type.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs</p>
@@ -294,7 +294,7 @@ public class CreateAndAnalyzeNetworkPathResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the destination resource.</p>
+         * <p>The destination resource type.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs</p>

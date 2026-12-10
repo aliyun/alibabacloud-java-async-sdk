@@ -132,7 +132,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         } 
 
         /**
-         * FlowRankingList.
+         * <p>The list of traffic ranking analysis results.</p>
          */
         public Builder flowRankingList(java.util.List<FlowRankingList> flowRankingList) {
             this.flowRankingList = flowRankingList;
@@ -140,7 +140,10 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         }
 
         /**
-         * MaxResults.
+         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -148,7 +151,10 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The token for the next query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -156,7 +162,10 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         }
 
         /**
-         * NisTrafficRankingId.
+         * <p>The ID of the traffic ranking analysis result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>task-7619ecb1db9148bab9f4</p>
          */
         public Builder nisTrafficRankingId(String nisTrafficRankingId) {
             this.nisTrafficRankingId = nisTrafficRankingId;
@@ -164,7 +173,10 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -172,7 +184,10 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         }
 
         /**
-         * Status.
+         * <p>The status of the task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Complete</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -180,7 +195,10 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of returned entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>72</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -870,7 +888,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             } 
 
             /**
-             * BindingResourceId.
+             * <p>The instance resource attached to the EIP.</p>
+             * <ul>
+             * <li>This field is returned only when you query Internet Shared Bandwidth metric analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>ngw-ufwerthgvc*****</p>
              */
             public Builder bindingResourceId(String bindingResourceId) {
                 this.bindingResourceId = bindingResourceId;
@@ -878,7 +902,22 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * BindingResourceType.
+             * <p>The type of the instance resource attached to the EIP.</p>
+             * <ul>
+             * <li>This field is returned only when you query Internet Shared Bandwidth metric analysis.</li>
+             * <li>Valid values:<ul>
+             * <li>EIP_ECS: ECS instance</li>
+             * <li>EIP_ENI: Server Load Balancer (SLB) instance</li>
+             * <li>EIP_NAT: NAT gateway</li>
+             * <li>EIP_SLB: elastic network interface controller (NIC) instance</li>
+             * <li>HAVIP_ECS: high-availability (active) virtual IP</li>
+             * <li>TARGET_IP: IP address</li>
+             * </ul>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>EIP_NAT</p>
              */
             public Builder bindingResourceType(String bindingResourceType) {
                 this.bindingResourceType = bindingResourceType;
@@ -886,7 +925,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * Bytes.
+             * <p>The bandwidth.</p>
+             * <ul>
+             * <li>This field is returned for VPC, TR, and Internet Shared Bandwidth analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder bytes(Double bytes) {
                 this.bytes = bytes;
@@ -894,7 +939,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * BytesIncrease.
+             * <p>The bandwidth increment.</p>
+             * <ul>
+             * <li>This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is set to BytesIncrease or BytesIncreaseRatio.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>12345</p>
              */
             public Builder bytesIncrease(Double bytesIncrease) {
                 this.bytesIncrease = bytesIncrease;
@@ -902,7 +953,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * BytesIncreaseRatio.
+             * <p>The bandwidth growth rate.</p>
+             * <ul>
+             * <li>This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is set to BytesIncrease or BytesIncreaseRatio.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>0.5</p>
              */
             public Builder bytesIncreaseRatio(Double bytesIncreaseRatio) {
                 this.bytesIncreaseRatio = bytesIncreaseRatio;
@@ -910,7 +967,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * BytesRate.
+             * <p>The traffic proportion.</p>
+             * <ul>
+             * <li>This field is returned only for TR and VPC flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>0.2</p>
              */
             public Builder bytesRate(Double bytesRate) {
                 this.bytesRate = bytesRate;
@@ -918,7 +981,10 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * CenId.
+             * <p>The Cloud Enterprise Network (CEN) instance ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cen-ia8kw1zjv4hyal****</p>
              */
             public Builder cenId(String cenId) {
                 this.cenId = cenId;
@@ -926,7 +992,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * ClientAsn.
+             * <p>The autonomous system number (ASN).</p>
+             * <ul>
+             * <li>This field is returned only in the VPC public network scenario of VPC flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>45102</p>
              */
             public Builder clientAsn(String clientAsn) {
                 this.clientAsn = clientAsn;
@@ -934,7 +1006,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * ClientCity.
+             * <p>The city of the client.</p>
+             * <ul>
+             * <li>This field is returned only in the VPC public network scenario of VPC flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Kowloon</p>
              */
             public Builder clientCity(String clientCity) {
                 this.clientCity = clientCity;
@@ -942,7 +1020,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * ClientCountry.
+             * <p>The country or region of the client.</p>
+             * <ul>
+             * <li>This field is returned only in the VPC public network scenario of VPC flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>China</p>
              */
             public Builder clientCountry(String clientCountry) {
                 this.clientCountry = clientCountry;
@@ -950,7 +1034,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * ClientIsp.
+             * <p>The Internet service provider (ISP).</p>
+             * <ul>
+             * <li>This field is returned only in the VPC public network scenario of VPC flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Alibaba Cloud</p>
              */
             public Builder clientIsp(String clientIsp) {
                 this.clientIsp = clientIsp;
@@ -958,7 +1048,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * ClientProvince.
+             * <p>The province of the client.</p>
+             * <ul>
+             * <li>This field is returned only in the VPC public network scenario of VPC flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Hong Kong SAR</p>
              */
             public Builder clientProvince(String clientProvince) {
                 this.clientProvince = clientProvince;
@@ -966,7 +1062,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * DestinationIp.
+             * <p>The destination IP address.</p>
+             * <ul>
+             * <li>This field is returned only when 2-tuple statistics are collected for TR and VPC flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>192.168.***.0</p>
              */
             public Builder destinationIp(String destinationIp) {
                 this.destinationIp = destinationIp;
@@ -974,7 +1076,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * DestinationPort.
+             * <p>The destination port.</p>
+             * <ul>
+             * <li>This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>23</p>
              */
             public Builder destinationPort(String destinationPort) {
                 this.destinationPort = destinationPort;
@@ -982,7 +1090,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * DestinationRegionNo.
+             * <p>The destination region ID.</p>
+             * <ul>
+             * <li>This field is returned only for TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder destinationRegionNo(String destinationRegionNo) {
                 this.destinationRegionNo = destinationRegionNo;
@@ -990,7 +1104,14 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * Direction.
+             * <p>The traffic direction based on the Alibaba Cloud network resource instance. Valid values:</p>
+             * <ul>
+             * <li><strong>in</strong>: Inbound traffic.</li>
+             * <li><strong>out</strong>: Outbound traffic.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>in</p>
              */
             public Builder direction(String direction) {
                 this.direction = direction;
@@ -998,7 +1119,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * Dscp.
+             * <p>The differentiated services code point (DSCP).</p>
+             * <ul>
+             * <li>This field is returned only for TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder dscp(String dscp) {
                 this.dscp = dscp;
@@ -1006,7 +1133,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * EcsId.
+             * <p>The management node ECS instance ID.</p>
+             * <ul>
+             * <li>This field is returned only when VPC flow log analysis is performed.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>i-uf6i1zi6yhq7h***</p>
              */
             public Builder ecsId(String ecsId) {
                 this.ecsId = ecsId;
@@ -1014,7 +1147,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * InstanceId.
+             * <p>The EIP ID attached to the Internet Shared Bandwidth.</p>
+             * <ul>
+             * <li>This field is returned only when you query Internet Shared Bandwidth metric analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>eip-fb6wzjl9hm****</p>
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -1022,7 +1161,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * NetworkInterfaceId.
+             * <p>The elastic network interface controller (NIC) ID.</p>
+             * <ul>
+             * <li>This field is returned only when VPC flow log analysis is performed.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>eni-8vbf2jxul***</p>
              */
             public Builder networkInterfaceId(String networkInterfaceId) {
                 this.networkInterfaceId = networkInterfaceId;
@@ -1030,7 +1175,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * Packets.
+             * <p>The number of packets.</p>
+             * <ul>
+             * <li>This field is returned for VPC, TR, and Common Bandwidth Package (CBWP) flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder packets(Double packets) {
                 this.packets = packets;
@@ -1038,7 +1189,10 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * PacketsIncrease.
+             * <p>The packet count increment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder packetsIncrease(Double packetsIncrease) {
                 this.packetsIncrease = packetsIncrease;
@@ -1046,7 +1200,10 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * PacketsIncreaseRatio.
+             * <p>The packet count growth rate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder packetsIncreaseRatio(Double packetsIncreaseRatio) {
                 this.packetsIncreaseRatio = packetsIncreaseRatio;
@@ -1054,7 +1211,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * PacketsLostBlackhole.
+             * <p>The packet loss count due to blackhole routing.</p>
+             * <ul>
+             * <li>This field is returned only for TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>4</p>
              */
             public Builder packetsLostBlackhole(Double packetsLostBlackhole) {
                 this.packetsLostBlackhole = packetsLostBlackhole;
@@ -1062,7 +1225,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * PacketsLostNoRoute.
+             * <p>The number of packets dropped due to no route.</p>
+             * <ul>
+             * <li>This field is returned only for TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder packetsLostNoRoute(Double packetsLostNoRoute) {
                 this.packetsLostNoRoute = packetsLostNoRoute;
@@ -1070,7 +1239,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * PacketsLostTTLExpired.
+             * <p>The number of packets dropped due to TTL expiration.</p>
+             * <ul>
+             * <li>This field is returned only for TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>7</p>
              */
             public Builder packetsLostTTLExpired(Double packetsLostTTLExpired) {
                 this.packetsLostTTLExpired = packetsLostTTLExpired;
@@ -1078,7 +1253,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * Protocol.
+             * <p>The network protocol.</p>
+             * <ul>
+             * <li>This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>TCP</p>
              */
             public Builder protocol(String protocol) {
                 this.protocol = protocol;
@@ -1086,7 +1267,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * PublicIpAddress.
+             * <p>The public IP address of the attached EIP.</p>
+             * <ul>
+             * <li>This field is returned only when you query Internet Shared Bandwidth metric analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>118.31.***.86</p>
              */
             public Builder publicIpAddress(String publicIpAddress) {
                 this.publicIpAddress = publicIpAddress;
@@ -1094,7 +1281,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * RegionId.
+             * <p>The region of the flow log.</p>
+             * <ul>
+             * <li>This field is returned only when VPC flow log analysis is performed.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -1102,7 +1295,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * RoundTripTime.
+             * <p>The TCP round-trip time (RTT).</p>
+             * <ul>
+             * <li>This field is returned only for VPC flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder roundTripTime(Double roundTripTime) {
                 this.roundTripTime = roundTripTime;
@@ -1110,7 +1309,10 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * RoundTripTimeIncrease.
+             * <p>The round-trip time (RTT) increment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder roundTripTimeIncrease(Double roundTripTimeIncrease) {
                 this.roundTripTimeIncrease = roundTripTimeIncrease;
@@ -1118,7 +1320,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * SourceIp.
+             * <p>The source IP address.</p>
+             * <ul>
+             * <li>This field is returned only when 2-tuple statistics are collected for transit router (TR) and VPC flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>47.92.245.***</p>
              */
             public Builder sourceIp(String sourceIp) {
                 this.sourceIp = sourceIp;
@@ -1126,7 +1334,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * SourcePort.
+             * <p>The source port.</p>
+             * <ul>
+             * <li>This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>5432</p>
              */
             public Builder sourcePort(String sourcePort) {
                 this.sourcePort = sourcePort;
@@ -1134,7 +1348,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * SourceRegionNo.
+             * <p>The source region ID.</p>
+             * <ul>
+             * <li>This field is returned only for TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder sourceRegionNo(String sourceRegionNo) {
                 this.sourceRegionNo = sourceRegionNo;
@@ -1142,7 +1362,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * TrafficPath.
+             * <p>The traffic path.</p>
+             * <ul>
+             * <li>This field is returned only when 2-tuple and 5-tuple statistics are collected for VPC flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>all</p>
              */
             public Builder trafficPath(String trafficPath) {
                 this.trafficPath = trafficPath;
@@ -1150,7 +1376,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterAttachmentId.
+             * <p>The network instance connection ID.</p>
+             * <ul>
+             * <li>This field is returned only for TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>tr-attach-bfde1cd4cj***</p>
              */
             public Builder transitRouterAttachmentId(String transitRouterAttachmentId) {
                 this.transitRouterAttachmentId = transitRouterAttachmentId;
@@ -1158,7 +1390,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterDestinationAccountId.
+             * <p>The account ID of the destination cloud resource instance connected to the transit router.</p>
+             * <ul>
+             * <li>This field is returned only for TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1906814138****</p>
              */
             public Builder transitRouterDestinationAccountId(String transitRouterDestinationAccountId) {
                 this.transitRouterDestinationAccountId = transitRouterDestinationAccountId;
@@ -1166,7 +1404,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterDestinationAvailableZone.
+             * <p>The zone ID of the destination resource connected to the transit router.</p>
+             * <ul>
+             * <li>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou-j</p>
              */
             public Builder transitRouterDestinationAvailableZone(String transitRouterDestinationAvailableZone) {
                 this.transitRouterDestinationAvailableZone = transitRouterDestinationAvailableZone;
@@ -1174,7 +1418,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterDestinationNetworkInterface.
+             * <p>The elastic network interface controller (NIC) ID of the destination resource connected to the transit router used for forward routing.</p>
+             * <ul>
+             * <li>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>eni-fdbf2jxulm***</p>
              */
             public Builder transitRouterDestinationNetworkInterface(String transitRouterDestinationNetworkInterface) {
                 this.transitRouterDestinationNetworkInterface = transitRouterDestinationNetworkInterface;
@@ -1182,7 +1432,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterDestinationResourceId.
+             * <p>The ID of the destination cloud resource instance connected to the transit router.</p>
+             * <ul>
+             * <li>This field is returned only for TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>tr-attach-bfve1cd4cjp****</p>
              */
             public Builder transitRouterDestinationResourceId(String transitRouterDestinationResourceId) {
                 this.transitRouterDestinationResourceId = transitRouterDestinationResourceId;
@@ -1190,7 +1446,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterDestinationVSwitchId.
+             * <p>The vSwitch ID of the destination resource connected to the transit router.</p>
+             * <ul>
+             * <li>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>vsw-2zeekevlhxpqxu****</p>
              */
             public Builder transitRouterDestinationVSwitchId(String transitRouterDestinationVSwitchId) {
                 this.transitRouterDestinationVSwitchId = transitRouterDestinationVSwitchId;
@@ -1198,7 +1460,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterId.
+             * <p>The ID of the transit router instance used for forward routing.</p>
+             * <ul>
+             * <li>This field is returned only for TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>tr-2zefvwy2fz3444***</p>
              */
             public Builder transitRouterId(String transitRouterId) {
                 this.transitRouterId = transitRouterId;
@@ -1206,7 +1474,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterPairAttachmentId.
+             * <p>The ID of the transit router peering connection.</p>
+             * <ul>
+             * <li>This field is returned only for TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>tr-attach-okvj1cd4cjp***</p>
              */
             public Builder transitRouterPairAttachmentId(String transitRouterPairAttachmentId) {
                 this.transitRouterPairAttachmentId = transitRouterPairAttachmentId;
@@ -1214,7 +1488,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterSourceAccountId.
+             * <p>The account ID of the source cloud resource instance connected to the transit router.</p>
+             * <ul>
+             * <li>This field is returned only for TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1906814138***</p>
              */
             public Builder transitRouterSourceAccountId(String transitRouterSourceAccountId) {
                 this.transitRouterSourceAccountId = transitRouterSourceAccountId;
@@ -1222,7 +1502,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterSourceAvailableZone.
+             * <p>The zone ID of the source resource connected to the transit router.</p>
+             * <ul>
+             * <li>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou-j</p>
              */
             public Builder transitRouterSourceAvailableZone(String transitRouterSourceAvailableZone) {
                 this.transitRouterSourceAvailableZone = transitRouterSourceAvailableZone;
@@ -1230,7 +1516,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterSourceNetworkInterface.
+             * <p>The elastic network interface controller (NIC) ID of the source resource connected to the transit router used for forward routing.</p>
+             * <ul>
+             * <li>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>eni-8vbf2jxulma***</p>
              */
             public Builder transitRouterSourceNetworkInterface(String transitRouterSourceNetworkInterface) {
                 this.transitRouterSourceNetworkInterface = transitRouterSourceNetworkInterface;
@@ -1238,7 +1530,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterSourceResourceId.
+             * <p>The ID of the source cloud resource instance connected to the transit router.</p>
+             * <ul>
+             * <li>This field is returned only for TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>tr-attach-hvve1cd4cjpj***</p>
              */
             public Builder transitRouterSourceResourceId(String transitRouterSourceResourceId) {
                 this.transitRouterSourceResourceId = transitRouterSourceResourceId;
@@ -1246,7 +1544,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterSourceVSwitchId.
+             * <p>The vSwitch ID of the source resource connected to the transit router.</p>
+             * <ul>
+             * <li>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>vsw-ikfdkevlhxpqxuz****</p>
              */
             public Builder transitRouterSourceVSwitchId(String transitRouterSourceVSwitchId) {
                 this.transitRouterSourceVSwitchId = transitRouterSourceVSwitchId;
@@ -1254,7 +1558,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * VSwitchId.
+             * <p>The vSwitch ID.</p>
+             * <ul>
+             * <li>This field is returned only when VPC flow log analysis is performed.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>vsw-2zeekevlh****</p>
              */
             public Builder vSwitchId(String vSwitchId) {
                 this.vSwitchId = vSwitchId;
@@ -1262,7 +1572,13 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
             }
 
             /**
-             * VpcId.
+             * <p>The virtual private cloud (VPC) ID.</p>
+             * <ul>
+             * <li>This field is returned only when VPC flow log analysis is performed.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>vpc-m5ec6i0h5xss***</p>
              */
             public Builder vpcId(String vpcId) {
                 this.vpcId = vpcId;

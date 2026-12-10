@@ -145,7 +145,10 @@ public class DescribeNisInspectionReportStatusResponseBody extends TeaModel {
         } 
 
         /**
-         * EndTime.
+         * <p>The end time in the yyyy-MM-ddTHH:mm:ssZ format, which follows the ISO 8601 standard in UTC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-08-18T04:06:43Z</p>
          */
         public Builder endTime(String endTime) {
             this.endTime = endTime;
@@ -153,7 +156,10 @@ public class DescribeNisInspectionReportStatusResponseBody extends TeaModel {
         }
 
         /**
-         * InspectionProject.
+         * <p>The category of the inspection plan used by the inspection task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>basic</p>
          */
         public Builder inspectionProject(String inspectionProject) {
             this.inspectionProject = inspectionProject;
@@ -161,7 +167,10 @@ public class DescribeNisInspectionReportStatusResponseBody extends TeaModel {
         }
 
         /**
-         * InspectionReportId.
+         * <p>The ID of the inspection report.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>nir-2ca527b8de114ba4afb9</p>
          */
         public Builder inspectionReportId(String inspectionReportId) {
             this.inspectionReportId = inspectionReportId;
@@ -169,7 +178,10 @@ public class DescribeNisInspectionReportStatusResponseBody extends TeaModel {
         }
 
         /**
-         * InspectionTaskId.
+         * <p>The ID of the inspection task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ni-8svmpe0yso****r7fh79</p>
          */
         public Builder inspectionTaskId(String inspectionTaskId) {
             this.inspectionTaskId = inspectionTaskId;
@@ -177,7 +189,10 @@ public class DescribeNisInspectionReportStatusResponseBody extends TeaModel {
         }
 
         /**
-         * InspectionTaskName.
+         * <p>The name of the inspection task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Default</p>
          */
         public Builder inspectionTaskName(String inspectionTaskName) {
             this.inspectionTaskName = inspectionTaskName;
@@ -185,7 +200,10 @@ public class DescribeNisInspectionReportStatusResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A7F0D6EC-E19E-58AC-AC9F-08036763960F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -193,7 +211,10 @@ public class DescribeNisInspectionReportStatusResponseBody extends TeaModel {
         }
 
         /**
-         * StartTime.
+         * <p>The start time in the yyyy-MM-ddTHH:mm:ssZ format, which follows the ISO 8601 standard in UTC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-08-18T04:00:12Z</p>
          */
         public Builder startTime(String startTime) {
             this.startTime = startTime;
@@ -201,7 +222,10 @@ public class DescribeNisInspectionReportStatusResponseBody extends TeaModel {
         }
 
         /**
-         * Status.
+         * <p>The status of the inspection report.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Finish</p>
          */
         public Builder status(String status) {
             this.status = status;

@@ -67,7 +67,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ranking result of Internet traffic data.</p>
+         * <p>The ranked list of Internet traffic details.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -534,9 +534,9 @@ public class GetInternetTupleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The access point of Alibaba Cloud.</p>
+             * <p>The access point where traffic enters Alibaba Cloud. </p>
              * <blockquote>
-             * <p> This parameter is valid only if you set <strong>InstanceId</strong> to the instance ID of an Anycast elastic IP address (EIP).</p>
+             * <p>This parameter is valid only when <strong>InstanceId</strong> is an Anycast elastic IP address.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -548,7 +548,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The beginning of the time range that you queried. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+             * <p>The data timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1684373600099</p>
@@ -559,7 +559,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The traffic volume. Unit: bytes.</p>
+             * <p>The traffic volume in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>88</p>
@@ -570,10 +570,10 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The local city.</p>
+             * <p>The city on the Alibaba Cloud side.</p>
              * 
              * <strong>example:</strong>
-             * <p>Nanjing</p>
+             * <p>Hangzhou</p>
              */
             public Builder cloudCity(String cloudCity) {
                 this.cloudCity = cloudCity;
@@ -581,7 +581,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The local country or region.</p>
+             * <p>The country or region on the Alibaba Cloud side.</p>
              * 
              * <strong>example:</strong>
              * <p>China</p>
@@ -592,7 +592,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The local IP address.</p>
+             * <p>The IP address on the Alibaba Cloud side.</p>
              * 
              * <strong>example:</strong>
              * <p>112.74.XX.XX</p>
@@ -603,7 +603,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The local ISP.</p>
+             * <p>The Internet service provider (ISP) on the Alibaba Cloud side.</p>
              * 
              * <strong>example:</strong>
              * <p>China Mobile</p>
@@ -614,7 +614,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The local port.</p>
+             * <p>The port on the Alibaba Cloud side.</p>
              * 
              * <strong>example:</strong>
              * <p>443</p>
@@ -625,7 +625,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service code of the instance to which the local IP address belongs.</p>
+             * <p>The product code of the instance associated with the Alibaba Cloud IP address.</p>
              * 
              * <strong>example:</strong>
              * <p>EIP</p>
@@ -636,10 +636,10 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The local province.</p>
+             * <p>The province on the Alibaba Cloud side.</p>
              * 
              * <strong>example:</strong>
-             * <p>Jiangsu</p>
+             * <p>Zhejiang</p>
              */
             public Builder cloudProvince(String cloudProvince) {
                 this.cloudProvince = cloudProvince;
@@ -647,10 +647,10 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The direction of Internet traffic. Valid values:</p>
+             * <p>The traffic direction. Valid values:</p>
              * <ul>
-             * <li><strong>in</strong>: inbound</li>
-             * <li><strong>out</strong>: outbound</li>
+             * <li><strong>in</strong>: Inbound traffic to Alibaba Cloud. </li>
+             * <li><strong>out</strong>: Outbound traffic from Alibaba Cloud.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -662,7 +662,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The inbound traffic volume. Unit: bytes.</p>
+             * <p>The inbound traffic volume to Alibaba Cloud. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>88</p>
@@ -673,7 +673,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of inbound disordered packets.</p>
+             * <p>The number of inbound out-of-order packets to Alibaba Cloud.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -684,7 +684,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of inbound packets.</p>
+             * <p>The number of inbound traffic packets to Alibaba Cloud.</p>
              * 
              * <strong>example:</strong>
              * <p>33</p>
@@ -695,7 +695,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of inbound repeated packets.</p>
+             * <p>The number of inbound retransmitted packets to Alibaba Cloud.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -706,7 +706,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance to which the local IP address belongs.</p>
+             * <p>The instance ID associated with the Alibaba Cloud IP address.</p>
              * 
              * <strong>example:</strong>
              * <p>eip-sample*</p>
@@ -717,7 +717,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remote city. In most cases, this parameter is empty if you set <strong>OtherCountry</strong> to a country except China.</p>
+             * <p>The peer city. This value is mostly empty when <strong>OtherCountry</strong> is outside China.</p>
              * 
              * <strong>example:</strong>
              * <p>Austin</p>
@@ -728,7 +728,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remote country or region.</p>
+             * <p>The peer country or region.</p>
              * 
              * <strong>example:</strong>
              * <p>United States</p>
@@ -739,7 +739,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remote IP address.</p>
+             * <p>The peer IP address.</p>
              * 
              * <strong>example:</strong>
              * <p>122.112.XX.XX</p>
@@ -750,7 +750,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remote ISP.</p>
+             * <p>The peer ISP.</p>
              * 
              * <strong>example:</strong>
              * <p>amazon.com</p>
@@ -761,7 +761,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remote port.</p>
+             * <p>The peer port.</p>
              * 
              * <strong>example:</strong>
              * <p>40002</p>
@@ -772,7 +772,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service code of the instance to which the remote IP address belongs. If the IP address is not on the cloud, this parameter is empty.</p>
+             * <p>The product associated with the peer IP address. This value is empty if the IP address is not on Alibaba Cloud.</p>
              * 
              * <strong>example:</strong>
              * <p>ECS</p>
@@ -783,7 +783,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remote province. In most cases, this parameter is empty if you set <strong>OtherCountry</strong> to a country except China.</p>
+             * <p>The peer province. This value is mostly empty when <strong>OtherCountry</strong> is outside China.</p>
              * 
              * <strong>example:</strong>
              * <p>Texas</p>
@@ -794,7 +794,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The outbound traffic volume. Unit: bytes.</p>
+             * <p>The outbound traffic volume from Alibaba Cloud. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>66</p>
@@ -805,7 +805,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of disordered packets.</p>
+             * <p>The number of out-of-order packets.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -816,7 +816,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of outbound disordered packets.</p>
+             * <p>The number of outbound out-of-order packets from Alibaba Cloud.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -827,7 +827,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of outbound packets.</p>
+             * <p>The number of outbound traffic packets from Alibaba Cloud.</p>
              * 
              * <strong>example:</strong>
              * <p>22</p>
@@ -838,7 +838,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of outbound repeated packets.</p>
+             * <p>The number of outbound retransmitted packets from Alibaba Cloud.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -849,7 +849,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of packets.</p>
+             * <p>The number of traffic packets.</p>
              * 
              * <strong>example:</strong>
              * <p>66</p>
@@ -882,7 +882,7 @@ public class GetInternetTupleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The round-trip time (RTT). Unit: milliseconds.</p>
+             * <p>The round-trip time (RTT). Unit: us.</p>
              * 
              * <strong>example:</strong>
              * <p>10000</p>

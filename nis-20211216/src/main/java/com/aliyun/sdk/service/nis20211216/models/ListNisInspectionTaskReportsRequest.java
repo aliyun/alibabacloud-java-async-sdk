@@ -89,6 +89,7 @@ public class ListNisInspectionTaskReportsRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the inspection task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +102,10 @@ public class ListNisInspectionTaskReportsRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -110,7 +114,10 @@ public class ListNisInspectionTaskReportsRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination token returned from the previous request. Do not specify this parameter for the first request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hKrS+MVXkuOgztXnvdml194Cz/lMNdmr+DEh0th6dVlNEo/F148UPCh2itDku7Qj</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);

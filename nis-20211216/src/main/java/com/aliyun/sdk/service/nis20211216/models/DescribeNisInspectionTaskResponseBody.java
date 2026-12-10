@@ -184,7 +184,7 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * CheckResourceList.
+         * <p>The resource configurations for the inspection.</p>
          */
         public Builder checkResourceList(java.util.List<CheckResourceList> checkResourceList) {
             this.checkResourceList = checkResourceList;
@@ -192,7 +192,10 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * CreateTime.
+         * <p>The creation time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2025-04-15T03:20:03Z</p>
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -200,7 +203,10 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * InspectionInterval.
+         * <p>The execution interval of the inspection. Unit: <strong>days</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder inspectionInterval(String inspectionInterval) {
             this.inspectionInterval = inspectionInterval;
@@ -208,7 +214,10 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * InspectionName.
+         * <p>The name of the inspection task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Default</p>
          */
         public Builder inspectionName(String inspectionName) {
             this.inspectionName = inspectionName;
@@ -216,7 +225,10 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * InspectionProject.
+         * <p>The category of the inspection plan used by the inspection task. Valid values: basic and customized.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>basic</p>
          */
         public Builder inspectionProject(String inspectionProject) {
             this.inspectionProject = inspectionProject;
@@ -224,7 +236,10 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * InspectionTaskId.
+         * <p>The ID of the inspection task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ni-8svmpe0yso2bhzr7fh79</p>
          */
         public Builder inspectionTaskId(String inspectionTaskId) {
             this.inspectionTaskId = inspectionTaskId;
@@ -232,7 +247,10 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * InspectionTriggerTime.
+         * <p>The time when the inspection task is triggered. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2025-04-15T03:20:04Z</p>
          */
         public Builder inspectionTriggerTime(String inspectionTriggerTime) {
             this.inspectionTriggerTime = inspectionTriggerTime;
@@ -240,7 +258,10 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * LastUpdateReportId.
+         * <p>The ID of the latest report.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>nir-7c3dd178738a429abe6d</p>
          */
         public Builder lastUpdateReportId(String lastUpdateReportId) {
             this.lastUpdateReportId = lastUpdateReportId;
@@ -248,7 +269,10 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * LastUpdateTime.
+         * <p>The time of the last update. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-08-18T04:06:42Z</p>
          */
         public Builder lastUpdateTime(String lastUpdateTime) {
             this.lastUpdateTime = lastUpdateTime;
@@ -256,7 +280,10 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A7F0D6EC-E19E-58AC-AC9F-08036763960F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -264,7 +291,20 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * Status.
+         * <p>The running status of the task. Valid values:</p>
+         * <ul>
+         * <li><p>Creating: The task is being created.</p>
+         * </li>
+         * <li><p>Active: The task is enabled.</p>
+         * </li>
+         * <li><p>Running: The task is running.</p>
+         * </li>
+         * <li><p>Inactive: The task is disabled.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Active</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -330,7 +370,10 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * CheckScope.
+             * <p>The inspection rules.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CheckAll</p>
              */
             public Builder checkScope(String checkScope) {
                 this.checkScope = checkScope;
@@ -338,7 +381,10 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceType.
+             * <p>The type of the resource.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>EIP</p>
              */
             public Builder resourceType(String resourceType) {
                 this.resourceType = resourceType;

@@ -106,7 +106,7 @@ public class ListNisInspectionTaskReportsResponseBody extends TeaModel {
         } 
 
         /**
-         * InspectionReportList.
+         * <p>The list of inspection reports.</p>
          */
         public Builder inspectionReportList(java.util.List<InspectionReportList> inspectionReportList) {
             this.inspectionReportList = inspectionReportList;
@@ -114,7 +114,10 @@ public class ListNisInspectionTaskReportsResponseBody extends TeaModel {
         }
 
         /**
-         * MaxResults.
+         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -122,7 +125,10 @@ public class ListNisInspectionTaskReportsResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The pagination token for the next query. This field is empty if it is the first query or no more results are available. If more results are available, this field contains the NextToken value returned from the previous API call.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hKrS+MVXkuOgztXnvdml194Cz/lMNdmr+DEh0th6dVlNEo/F148UPCh2itDku7Qj</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -130,7 +136,10 @@ public class ListNisInspectionTaskReportsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0D213AF9-7B8A-51A8-B411-2D797A1A447B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class ListNisInspectionTaskReportsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of returned entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>34</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -191,7 +203,10 @@ public class ListNisInspectionTaskReportsResponseBody extends TeaModel {
             } 
 
             /**
-             * InspectionReportId.
+             * <p>The ID of the inspection report.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>nir-7c3dd178738a429abe6d</p>
              */
             public Builder inspectionReportId(String inspectionReportId) {
                 this.inspectionReportId = inspectionReportId;

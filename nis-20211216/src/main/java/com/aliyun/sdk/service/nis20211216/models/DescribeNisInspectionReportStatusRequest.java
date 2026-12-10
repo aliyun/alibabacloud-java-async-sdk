@@ -60,6 +60,7 @@ public class DescribeNisInspectionReportStatusRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the inspection report.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -106,7 +106,7 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
         } 
 
         /**
-         * InspectionTaskList.
+         * <p>The list of inspection tasks.</p>
          */
         public Builder inspectionTaskList(java.util.List<InspectionTaskList> inspectionTaskList) {
             this.inspectionTaskList = inspectionTaskList;
@@ -114,7 +114,10 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
         }
 
         /**
-         * MaxResults.
+         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -122,7 +125,10 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>Indicates whether a token for the next query is available. If NextToken is empty, no subsequent query is available. If NextToken returns a value, the value indicates the token used to start the next query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hKrS+MVXkuOgztXnvdml194Cz/lMNdmr+DEh0th6dVlNEo/F148UPCh2itDku7Qj</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -130,7 +136,10 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A7F0D6EC-E19E-58AC-AC9F-08036763960F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of returned entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -256,7 +268,10 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * CreateTime.
+             * <p>The creation time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2024-06-18 00:14:46</p>
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -264,7 +279,10 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
             }
 
             /**
-             * InspectionName.
+             * <p>The name of the inspection task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>NIS inspection</p>
              */
             public Builder inspectionName(String inspectionName) {
                 this.inspectionName = inspectionName;
@@ -272,7 +290,10 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
             }
 
             /**
-             * InspectionProject.
+             * <p>The category of the inspection plan used by the inspection task. Valid values: basic and customized.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>basic</p>
              */
             public Builder inspectionProject(String inspectionProject) {
                 this.inspectionProject = inspectionProject;
@@ -280,7 +301,10 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
             }
 
             /**
-             * InspectionTaskId.
+             * <p>The ID of the inspection task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ni-8svm******hzr7fh79</p>
              */
             public Builder inspectionTaskId(String inspectionTaskId) {
                 this.inspectionTaskId = inspectionTaskId;
@@ -288,7 +312,10 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
             }
 
             /**
-             * LastUpdateReportId.
+             * <p>The ID of the latest report.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>nir-b4c4c9******8a25e</p>
              */
             public Builder lastUpdateReportId(String lastUpdateReportId) {
                 this.lastUpdateReportId = lastUpdateReportId;
@@ -296,7 +323,20 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The running status of the task. Valid values:</p>
+             * <ul>
+             * <li><p>Creating: The task is being created.</p>
+             * </li>
+             * <li><p>Active: The task is enabled.</p>
+             * </li>
+             * <li><p>Running: The task is running.</p>
+             * </li>
+             * <li><p>Inactive: The task is disabled.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Active</p>
              */
             public Builder status(String status) {
                 this.status = status;

@@ -67,7 +67,7 @@ public class GetNisNetworkMetricsResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The cloud network metric trends data object.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class GetNisNetworkMetricsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>D5E98683-355B-5867-8D3D-A24755F6895B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -141,7 +144,10 @@ public class GetNisNetworkMetricsResponseBody extends TeaModel {
             } 
 
             /**
-             * TimeStamp.
+             * <p>The timestamp of the data in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1690684091100</p>
              */
             public Builder timeStamp(Long timeStamp) {
                 this.timeStamp = timeStamp;
@@ -149,7 +155,10 @@ public class GetNisNetworkMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>88</p>
              */
             public Builder value(Double value) {
                 this.value = value;
@@ -216,7 +225,7 @@ public class GetNisNetworkMetricsResponseBody extends TeaModel {
             } 
 
             /**
-             * Metrics.
+             * <p>The metric trends collection.</p>
              */
             public Builder metrics(java.util.List<Metrics> metrics) {
                 this.metrics = metrics;
@@ -224,7 +233,10 @@ public class GetNisNetworkMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Bits/Second</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;

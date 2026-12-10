@@ -145,7 +145,10 @@ public class DescribeNisInspectionReportCheckItemsRequest extends Request {
         } 
 
         /**
-         * CategoryCode.
+         * <p>The category of the check item.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>stability</p>
          */
         public Builder categoryCode(String categoryCode) {
             this.putQueryParameter("CategoryCode", categoryCode);
@@ -154,6 +157,7 @@ public class DescribeNisInspectionReportCheckItemsRequest extends Request {
         }
 
         /**
+         * <p>The ID of the inspection report.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -166,7 +170,10 @@ public class DescribeNisInspectionReportCheckItemsRequest extends Request {
         }
 
         /**
-         * Language.
+         * <p>The language. Valid values: zh-CN and en-US.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh-CN</p>
          */
         public Builder language(String language) {
             this.putQueryParameter("Language", language);
@@ -175,7 +182,10 @@ public class DescribeNisInspectionReportCheckItemsRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -184,7 +194,10 @@ public class DescribeNisInspectionReportCheckItemsRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The query token. The value is the NextToken parameter value returned by the previous API call.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hKrS+MVXkuOgztXnvdml16/uO3mvCyHxSjzdhx9VRUC+8umDTIV2Wg9TTOUrR7ve</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -193,7 +206,7 @@ public class DescribeNisInspectionReportCheckItemsRequest extends Request {
         }
 
         /**
-         * ResourceType.
+         * <p>The resource type.</p>
          */
         public Builder resourceType(java.util.List<String> resourceType) {
             String resourceTypeShrink = shrink(resourceType, "ResourceType", "json");
@@ -203,7 +216,7 @@ public class DescribeNisInspectionReportCheckItemsRequest extends Request {
         }
 
         /**
-         * RiskLevel.
+         * <p>The risk levels.</p>
          */
         public Builder riskLevel(java.util.List<String> riskLevel) {
             String riskLevelShrink = shrink(riskLevel, "RiskLevel", "json");

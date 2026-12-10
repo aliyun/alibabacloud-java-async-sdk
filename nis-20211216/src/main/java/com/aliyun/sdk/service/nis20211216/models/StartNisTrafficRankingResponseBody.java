@@ -67,7 +67,10 @@ public class StartNisTrafficRankingResponseBody extends TeaModel {
         } 
 
         /**
-         * NisTrafficRankingId.
+         * <p>The result ID of the current traffic sorting analysis. You must call the DescribeNisTrafficRanking operation to obtain the final analysis result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>task-6462a7b4c4a54b****</p>
          */
         public Builder nisTrafficRankingId(String nisTrafficRankingId) {
             this.nisTrafficRankingId = nisTrafficRankingId;
@@ -75,7 +78,10 @@ public class StartNisTrafficRankingResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

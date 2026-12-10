@@ -119,7 +119,10 @@ public class DescribeNisInspectionRecommendationResourcesResponseBody extends Te
         } 
 
         /**
-         * InspectionReportId.
+         * <p>The ID of the inspection report.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>nir-ffd1af****196d0</p>
          */
         public Builder inspectionReportId(String inspectionReportId) {
             this.inspectionReportId = inspectionReportId;
@@ -127,7 +130,10 @@ public class DescribeNisInspectionRecommendationResourcesResponseBody extends Te
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -135,7 +141,10 @@ public class DescribeNisInspectionRecommendationResourcesResponseBody extends Te
         }
 
         /**
-         * NextToken.
+         * <p>The token used to start the next query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qt0DqY2lXxwBt9/ROQoS/7J9p90D1vF2vFbwzb/1oSWr3AxcM6/KpObZ7Z1PZdcV</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -143,7 +152,10 @@ public class DescribeNisInspectionRecommendationResourcesResponseBody extends Te
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A7F0D6EC-E19E-58AC-AC9F-08036763960F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -151,7 +163,7 @@ public class DescribeNisInspectionRecommendationResourcesResponseBody extends Te
         }
 
         /**
-         * ResourceList.
+         * <p>The list of resources.</p>
          */
         public Builder resourceList(java.util.List<ResourceList> resourceList) {
             this.resourceList = resourceList;
@@ -159,7 +171,10 @@ public class DescribeNisInspectionRecommendationResourcesResponseBody extends Te
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of resources.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>192</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -238,7 +253,10 @@ public class DescribeNisInspectionRecommendationResourcesResponseBody extends Te
             } 
 
             /**
-             * AnalysisData.
+             * <p>The details of the exception information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{ResourceId: &quot;ngw-p0wn04hi4****q2us6q7q&quot;}</p>
              */
             public Builder analysisData(String analysisData) {
                 this.analysisData = analysisData;
@@ -246,7 +264,10 @@ public class DescribeNisInspectionRecommendationResourcesResponseBody extends Te
             }
 
             /**
-             * ResourceId.
+             * <p>The instance ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ngw-p0wn04hi4****q2us6q7q</p>
              */
             public Builder resourceId(String resourceId) {
                 this.resourceId = resourceId;
@@ -254,7 +275,10 @@ public class DescribeNisInspectionRecommendationResourcesResponseBody extends Te
             }
 
             /**
-             * ResourceName.
+             * <p>The name of the instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Internet NAT gateway</p>
              */
             public Builder resourceName(String resourceName) {
                 this.resourceName = resourceName;

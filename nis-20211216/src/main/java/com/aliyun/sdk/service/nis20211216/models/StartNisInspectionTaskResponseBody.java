@@ -67,7 +67,10 @@ public class StartNisInspectionTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * InspectionReportId.
+         * <p>The ID of the inspection report.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>nir-9923e262c106461d****</p>
          */
         public Builder inspectionReportId(String inspectionReportId) {
             this.inspectionReportId = inspectionReportId;
@@ -75,7 +78,10 @@ public class StartNisInspectionTaskResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A7F0D6EC-E19E-58AC-AC9F-08036763960F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

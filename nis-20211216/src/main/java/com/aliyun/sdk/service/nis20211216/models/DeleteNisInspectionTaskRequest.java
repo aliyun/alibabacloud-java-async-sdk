@@ -60,6 +60,7 @@ public class DeleteNisInspectionTaskRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the inspection task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

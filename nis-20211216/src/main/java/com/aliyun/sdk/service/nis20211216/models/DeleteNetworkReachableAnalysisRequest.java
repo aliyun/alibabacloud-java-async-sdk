@@ -74,7 +74,7 @@ public class DeleteNetworkReachableAnalysisRequest extends Request {
         } 
 
         /**
-         * <p>The IDs of the tasks for analyzing network reachability.</p>
+         * <p>The IDs of the network reachability analysis tasks.</p>
          * <p>This parameter is required.</p>
          */
         public Builder networkReachableAnalysisIds(java.util.List<String> networkReachableAnalysisIds) {
@@ -85,7 +85,7 @@ public class DeleteNetworkReachableAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region for which you want to delete a task for analyzing network reachability.</p>
+         * <p>The region ID of the network reachability analysis task.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>

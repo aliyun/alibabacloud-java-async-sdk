@@ -89,7 +89,10 @@ public class DescribeNisTrafficRankingRequest extends Request {
         } 
 
         /**
-         * MaxResults.
+         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -98,7 +101,10 @@ public class DescribeNisTrafficRankingRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The query token. The value is the NextToken parameter returned by the previous API call.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -107,6 +113,7 @@ public class DescribeNisTrafficRankingRequest extends Request {
         }
 
         /**
+         * <p>The ID of the traffic ranking analysis result. You can obtain the value from the response of the StartNisTrafficRanking operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

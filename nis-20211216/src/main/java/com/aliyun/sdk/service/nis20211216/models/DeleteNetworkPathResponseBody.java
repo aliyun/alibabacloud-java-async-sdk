@@ -67,11 +67,7 @@ public class DeleteNetworkPathResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Result of operation.</p>
-         * <ul>
-         * <li><strong>true</strong>: Delete Success.</li>
-         * <li><strong>false</strong>: Delete Fail.</li>
-         * </ul>
+         * <p>The deletion result. A value of true indicates that the deletion was successful. A value of false indicates that the deletion failed.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

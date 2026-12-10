@@ -78,7 +78,7 @@ public class GetTransitRouterFlowTopNResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ranking result of inter-region traffic data.</p>
+         * <p>The ranking list of cross-region traffic details.</p>
          */
         public Builder transitRouterFlowTopN(java.util.List<TransitRouterFlowTopN> transitRouterFlowTopN) {
             this.transitRouterFlowTopN = transitRouterFlowTopN;
@@ -303,7 +303,7 @@ public class GetTransitRouterFlowTopNResponseBody extends TeaModel {
              * <p>The account ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>118639953821xxxx</p>
+             * <p>118639953821****</p>
              */
             public Builder accountId(String accountId) {
                 this.accountId = accountId;
@@ -322,7 +322,7 @@ public class GetTransitRouterFlowTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total volume of traffic in the specified time range.</p>
+             * <p>The total traffic volume within the specified time period.</p>
              * 
              * <strong>example:</strong>
              * <p>188</p>
@@ -344,7 +344,7 @@ public class GetTransitRouterFlowTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end of the time range that you queried. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+             * <p>The end time.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-01-31T06:40:00Z</p>
@@ -355,7 +355,7 @@ public class GetTransitRouterFlowTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remote IP address.</p>
+             * <p>The peer IP address.</p>
              * 
              * <strong>example:</strong>
              * <p>47.216.XX.XX</p>
@@ -366,7 +366,7 @@ public class GetTransitRouterFlowTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remote port.</p>
+             * <p>The peer port number.</p>
              * 
              * <strong>example:</strong>
              * <p>53470</p>
@@ -377,7 +377,7 @@ public class GetTransitRouterFlowTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remote region where the <strong>remote IP address</strong> resides.</p>
+             * <p>The destination region, which is the region where <strong>OtherIp</strong> is located.</p>
              * 
              * <strong>example:</strong>
              * <p>ap-southeast-1</p>
@@ -388,7 +388,7 @@ public class GetTransitRouterFlowTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of packets in the specified time range.</p>
+             * <p>The total number of packets within the specified time period.</p>
              * 
              * <strong>example:</strong>
              * <p>88</p>
@@ -410,7 +410,7 @@ public class GetTransitRouterFlowTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The beginning of the time range that you queried. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+             * <p>The start time.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-01-31T05:40:00Z</p>
@@ -432,7 +432,7 @@ public class GetTransitRouterFlowTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The local port.</p>
+             * <p>The local port number.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -443,7 +443,7 @@ public class GetTransitRouterFlowTopNResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The local region where the <strong>local IP address</strong> resides.</p>
+             * <p>The local region, which is the region where <strong>ThisIp</strong> is located.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-shanghai</p>

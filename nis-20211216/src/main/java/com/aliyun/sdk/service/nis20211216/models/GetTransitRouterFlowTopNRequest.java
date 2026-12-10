@@ -315,7 +315,7 @@ public class GetTransitRouterFlowTopNRequest extends Request {
          * <p>The ID of the CEN bandwidth plan.</p>
          * 
          * <strong>example:</strong>
-         * <p>cenbwp-ia8kw1zjv4hyal*****</p>
+         * <p>cenbwp-ia8kw1zjv4hyal****</p>
          */
         public Builder bandwithPackageId(String bandwithPackageId) {
             this.putQueryParameter("BandwithPackageId", bandwithPackageId);
@@ -324,7 +324,7 @@ public class GetTransitRouterFlowTopNRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. The maximum time range that you can query is 24 hours.</p>
+         * <p>The start time of the query. The value is a UNIX timestamp in milliseconds. The maximum time span for a single query is 24 hours.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -349,10 +349,10 @@ public class GetTransitRouterFlowTopNRequest extends Request {
         }
 
         /**
-         * <p>The direction of the inter-region traffic in the local regions or for the local IP addresses. Valid values:</p>
+         * <p>The traffic direction relative to the current region or IP address. Valid values:</p>
          * <ul>
-         * <li><strong>in</strong>: inbound traffic</li>
-         * <li><strong>out</strong>: outbound traffic</li>
+         * <li><strong>in</strong>: inbound traffic.</li>
+         * <li><strong>out</strong>: outbound traffic.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -366,7 +366,7 @@ public class GetTransitRouterFlowTopNRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. The maximum time range that you can query is 24 hours.</p>
+         * <p>The end time of the query. The value is a UNIX timestamp in milliseconds. The maximum time span for a single query is 24 hours.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -379,15 +379,15 @@ public class GetTransitRouterFlowTopNRequest extends Request {
         }
 
         /**
-         * <p>The dimension for ranking inter-region traffic data. The value of this parameter is case-sensitive. Valid values:</p>
+         * <p>The dimension by which to rank cross-region traffic. The value is case-sensitive. Valid values:</p>
          * <ul>
-         * <li><strong>1Tuple</strong>: queries the rankings of inter-region traffic data for the local regions, Cloud Enterprise Network (CEN) instances, and IP addresses.</li>
-         * <li><strong>2Tuple</strong>: queries the rankings of inter-region traffic data for the local and remote regions, and the local and remote IP addresses.</li>
-         * <li><strong>5Tuple</strong>: queries the rankings of inter-region traffic data for the local and remote IP addresses, local and remote ports, and protocols.</li>
-         * <li><strong>Cen</strong>: queries the rankings of inter-region traffic data for CEN instances.</li>
-         * <li><strong>RegionPair</strong>: queries the rankings of inter-region traffic data for the local and remote regions.</li>
-         * <li><strong>Port</strong>: queries the rankings of inter-region traffic data for the local and remote ports.</li>
-         * <li><strong>Protocol</strong>: queries the rankings of inter-region traffic data for the protocols.</li>
+         * <li><strong>1Tuple</strong>: ranks cross-region traffic by current region, Cloud Enterprise Network (CEN), and IP address.</li>
+         * <li><strong>2Tuple</strong>: ranks cross-region traffic by source and destination regions, and source and destination IP addresses.</li>
+         * <li><strong>5Tuple</strong>: ranks cross-region traffic by source and destination IP addresses, source and destination ports, and protocol.</li>
+         * <li><strong>Cen</strong>: ranks cross-region traffic by CEN instance.</li>
+         * <li><strong>RegionPair</strong>: ranks cross-region traffic by source and destination regions.</li>
+         * <li><strong>Port</strong>: ranks cross-region traffic by port.</li>
+         * <li><strong>Protocol</strong>: ranks cross-region traffic by protocol.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -401,7 +401,7 @@ public class GetTransitRouterFlowTopNRequest extends Request {
         }
 
         /**
-         * <p>The metric for ranking inter-region traffic data. Default value: Bytes. This value specifies that inter-region traffic data is ranked by traffic volume.</p>
+         * <p>The metric by which to sort data. Default value: Bytes, which indicates sorting by traffic volume.</p>
          * 
          * <strong>example:</strong>
          * <p>Bytes</p>
@@ -413,7 +413,7 @@ public class GetTransitRouterFlowTopNRequest extends Request {
         }
 
         /**
-         * <p>The remote IP address.</p>
+         * <p>The peer IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>122.112.XX.XX</p>
@@ -425,7 +425,7 @@ public class GetTransitRouterFlowTopNRequest extends Request {
         }
 
         /**
-         * <p>The remote port.</p>
+         * <p>The peer port.</p>
          * 
          * <strong>example:</strong>
          * <p>10869</p>
@@ -437,7 +437,7 @@ public class GetTransitRouterFlowTopNRequest extends Request {
         }
 
         /**
-         * <p>The remote region.</p>
+         * <p>The peer region.</p>
          * 
          * <strong>example:</strong>
          * <p>ap-southeast-1</p>
@@ -449,10 +449,7 @@ public class GetTransitRouterFlowTopNRequest extends Request {
         }
 
         /**
-         * <p>The protocol number.</p>
-         * <blockquote>
-         * <p> All protocols are supported. This parameter is required only if you set <strong>GroupBy</strong> to <strong>5Tuple</strong> or <strong>Protocol</strong>.</p>
-         * </blockquote>
+         * <p>The protocol number. All protocols are supported. You only need to configure this parameter when <strong>GroupBy</strong> is set to <strong>5Tuple</strong> or <strong>Protocol</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -464,10 +461,10 @@ public class GetTransitRouterFlowTopNRequest extends Request {
         }
 
         /**
-         * <p>The order for ranking inter-region traffic data. Valid values:</p>
+         * <p>The sorting order for traffic data. Valid values:</p>
          * <ul>
-         * <li><strong>desc</strong>: descending order</li>
-         * <li><strong>asc</strong>: ascending order</li>
+         * <li><strong>desc</strong>: descending order.</li>
+         * <li><strong>asc</strong>: ascending order.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -504,7 +501,7 @@ public class GetTransitRouterFlowTopNRequest extends Request {
         }
 
         /**
-         * <p>The local region where the <strong>local IP address</strong> resides.</p>
+         * <p>The current region, which is the region where <strong>ThisIp</strong> is located.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -516,7 +513,7 @@ public class GetTransitRouterFlowTopNRequest extends Request {
         }
 
         /**
-         * <p>Specifies the maximum number of data entries to display. Default value: <strong>10</strong>. Maximum value: 100.</p>
+         * <p>The maximum number of entries to return. Default value: <strong>10</strong>. Maximum value: <strong>100</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -528,9 +525,9 @@ public class GetTransitRouterFlowTopNRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the multi-account management feature. Default value: <strong>false</strong>. This value specifies that the multi-account management feature is disabled.</p>
+         * <p>Specifies whether to use the multi-account management feature. Default value: <strong>false</strong>, which indicates that the feature is not used. </p>
          * <blockquote>
-         * <p> By default, the multi-account management feature is not available. If you want to use this feature, contact your account manager to apply for permissions.</p>
+         * <p>The multi-account management feature is disabled by default. To use this feature, contact your account manager to apply for permissions.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

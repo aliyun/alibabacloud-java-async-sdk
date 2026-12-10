@@ -87,7 +87,7 @@ public class SendNapalStreamMessageRequest extends Request {
         } 
 
         /**
-         * Configuration.
+         * <p>The request configuration object.</p>
          */
         public Builder configuration(Configuration configuration) {
             String configurationShrink = shrink(configuration, "Configuration", "json");
@@ -97,7 +97,7 @@ public class SendNapalStreamMessageRequest extends Request {
         }
 
         /**
-         * Message.
+         * <p>The message body object that contains user input and conversation context information.</p>
          */
         public Builder message(Message message) {
             String messageShrink = shrink(message, "Message", "json");
@@ -107,7 +107,10 @@ public class SendNapalStreamMessageRequest extends Request {
         }
 
         /**
-         * Metadata.
+         * <p>The additional request information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;tenantId&quot;:&quot;t-10001&quot;}</p>
          */
         public Builder metadata(java.util.Map<String, String> metadata) {
             String metadataShrink = shrink(metadata, "Metadata", "json");
@@ -189,7 +192,7 @@ public class SendNapalStreamMessageRequest extends Request {
             } 
 
             /**
-             * AcceptedOutputModes.
+             * <p>The accepted output modes. Default value: [&quot;text/event-stream&quot;], which indicates that SSE streaming responses are accepted.</p>
              */
             public Builder acceptedOutputModes(java.util.List<String> acceptedOutputModes) {
                 this.acceptedOutputModes = acceptedOutputModes;
@@ -197,7 +200,10 @@ public class SendNapalStreamMessageRequest extends Request {
             }
 
             /**
-             * HistoryLength.
+             * <p>The history message length. Controls the number of historical messages carried during multi-turn conversations. Default value: 20.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
              */
             public Builder historyLength(Integer historyLength) {
                 this.historyLength = historyLength;
@@ -205,7 +211,14 @@ public class SendNapalStreamMessageRequest extends Request {
             }
 
             /**
-             * ReturnImmediately.
+             * <p>Specifies whether to return immediately. Valid values:</p>
+             * <ul>
+             * <li>false (default): Returns responses in streaming mode.</li>
+             * <li>true: Returns the task ID immediately and processes the request asynchronously.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder returnImmediately(Boolean returnImmediately) {
                 this.returnImmediately = returnImmediately;
@@ -324,7 +337,10 @@ public class SendNapalStreamMessageRequest extends Request {
             } 
 
             /**
-             * Data.
+             * <p>The structured data used to pass JSON-formatted structured content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;key&quot;:&quot;value&quot;}</p>
              */
             public Builder data(Object data) {
                 this.data = data;
@@ -332,7 +348,10 @@ public class SendNapalStreamMessageRequest extends Request {
             }
 
             /**
-             * Filename.
+             * <p>The file name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>report.txt</p>
              */
             public Builder filename(String filename) {
                 this.filename = filename;
@@ -340,7 +359,10 @@ public class SendNapalStreamMessageRequest extends Request {
             }
 
             /**
-             * MediaType.
+             * <p>The media type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>application/json</p>
              */
             public Builder mediaType(String mediaType) {
                 this.mediaType = mediaType;
@@ -348,7 +370,10 @@ public class SendNapalStreamMessageRequest extends Request {
             }
 
             /**
-             * Raw.
+             * <p>The raw content used to pass non-text data.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cmVzZXJ2ZWQ=</p>
              */
             public Builder raw(String raw) {
                 this.raw = raw;
@@ -356,7 +381,10 @@ public class SendNapalStreamMessageRequest extends Request {
             }
 
             /**
-             * Text.
+             * <p>The text content. The natural language instruction entered by the user, such as a diagnostic request or question consultation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Diagnose this instance ngw-xxx</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -364,7 +392,10 @@ public class SendNapalStreamMessageRequest extends Request {
             }
 
             /**
-             * Url.
+             * <p>The file URL used to pass file-type content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/file.txt">https://example.com/file.txt</a></p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -509,7 +540,10 @@ public class SendNapalStreamMessageRequest extends Request {
             } 
 
             /**
-             * ContextId.
+             * <p>The conversation context ID. Do not specify this parameter for the first conversation. The server creates a new conversation. For multi-turn conversations, specify the contextId from the previous response to maintain context continuity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>context-xxx</p>
              */
             public Builder contextId(String contextId) {
                 this.contextId = contextId;
@@ -517,7 +551,7 @@ public class SendNapalStreamMessageRequest extends Request {
             }
 
             /**
-             * Extensions.
+             * <p>The list of extension information.</p>
              */
             public Builder extensions(java.util.List<String> extensions) {
                 this.extensions = extensions;
@@ -525,7 +559,10 @@ public class SendNapalStreamMessageRequest extends Request {
             }
 
             /**
-             * MessageId.
+             * <p>The message ID. If not specified, the server automatically generates one.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>m_msijl2sv_pcfge8r7l</p>
              */
             public Builder messageId(String messageId) {
                 this.messageId = messageId;
@@ -533,7 +570,10 @@ public class SendNapalStreamMessageRequest extends Request {
             }
 
             /**
-             * Metadata.
+             * <p>The extended metadata used to pass additional context information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder metadata(java.util.Map<String, ?> metadata) {
                 this.metadata = metadata;
@@ -541,7 +581,7 @@ public class SendNapalStreamMessageRequest extends Request {
             }
 
             /**
-             * Parts.
+             * <p>The list of message content parts. Multiple parts are supported.</p>
              */
             public Builder parts(java.util.List<Parts> parts) {
                 this.parts = parts;
@@ -549,7 +589,7 @@ public class SendNapalStreamMessageRequest extends Request {
             }
 
             /**
-             * ReferenceTaskIds.
+             * <p>The list of referenced historical task IDs used for context association.</p>
              */
             public Builder referenceTaskIds(java.util.List<String> referenceTaskIds) {
                 this.referenceTaskIds = referenceTaskIds;
@@ -557,7 +597,10 @@ public class SendNapalStreamMessageRequest extends Request {
             }
 
             /**
-             * Role.
+             * <p>The message role.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>user</p>
              */
             public Builder role(String role) {
                 this.role = role;
@@ -565,7 +608,10 @@ public class SendNapalStreamMessageRequest extends Request {
             }
 
             /**
-             * TaskId.
+             * <p>The task ID. Specify the ID of the previous task for follow-up conversations.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>task-xxx</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
