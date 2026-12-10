@@ -106,7 +106,7 @@ public class ImportImageResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code. A value of 200 indicates success. If the call fails, the corresponding error code is returned.</p>
+         * <p>The return code of the API. A value of 200 indicates success. If the call fails, the corresponding error code is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class ImportImageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The image identifiers returned for the import request.</p>
+         * <p>The image identifier returned by the import request.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -147,7 +147,7 @@ public class ImportImageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API call is successful. Valid values:</p>
+         * <p>Indicates whether the API call was successful. Valid values:</p>
          * <ul>
          * <li>true: Successful.</li>
          * <li>false: Failed.</li>

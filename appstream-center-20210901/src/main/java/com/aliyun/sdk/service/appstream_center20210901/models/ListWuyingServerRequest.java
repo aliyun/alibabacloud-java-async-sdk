@@ -357,7 +357,7 @@ public class ListWuyingServerRequest extends Request {
          * <p>The list of statuses for joining a virtual node pool.</p>
          * 
          * <strong>example:</strong>
-         * <p>RUNNING</p>
+         * <p>[&quot;RUNNING&quot;]</p>
          */
         public Builder addVirtualNodePoolStatusList(java.util.List<String> addVirtualNodePoolStatusList) {
             this.putBodyParameter("AddVirtualNodePoolStatusList", addVirtualNodePoolStatusList);
@@ -402,7 +402,7 @@ public class ListWuyingServerRequest extends Request {
         }
 
         /**
-         * <p>The end time of the creation time range. The time is in ISO 8601 format and exclusive.</p>
+         * <p>The end time of the creation time range in ISO 8601 format, exclusive.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-01T00:00:00Z</p>
@@ -414,7 +414,7 @@ public class ListWuyingServerRequest extends Request {
         }
 
         /**
-         * <p>The start time of the creation time range. The time is in ISO 8601 format and inclusive.</p>
+         * <p>The start time of the creation time range in ISO 8601 format, inclusive.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-07-01T00:00:00Z</p>
@@ -426,7 +426,7 @@ public class ListWuyingServerRequest extends Request {
         }
 
         /**
-         * <p>The end time of the expiration time range. The time is in ISO 8601 format and exclusive.</p>
+         * <p>The end time of the expiration time range in ISO 8601 format, exclusive.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-01T00:00:00Z</p>
@@ -438,7 +438,7 @@ public class ListWuyingServerRequest extends Request {
         }
 
         /**
-         * <p>The start time of the expiration time range. The time is in ISO 8601 format and inclusive.</p>
+         * <p>The start time of the expiration time range in ISO 8601 format, inclusive.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-07-01T00:00:00Z</p>
@@ -462,7 +462,10 @@ public class ListWuyingServerRequest extends Request {
         }
 
         /**
-         * ModelName.
+         * <p>The substring of the model display name. This parameter is used for filtering only when ProductType is set to WuyingModelServer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Example</p>
          */
         public Builder modelName(String modelName) {
             this.putBodyParameter("ModelName", modelName);
@@ -558,7 +561,7 @@ public class ListWuyingServerRequest extends Request {
          * <p>The list of authorized users.</p>
          * 
          * <strong>example:</strong>
-         * <p>user1</p>
+         * <p>[&quot;user1&quot;]</p>
          */
         public Builder users(java.util.List<String> users) {
             this.putBodyParameter("Users", users);
@@ -582,7 +585,7 @@ public class ListWuyingServerRequest extends Request {
          * <p>The list of workstation IDs.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>[&quot;ws-0bydg****2lwi&quot;]</p>
          */
         public Builder wuyingServerIdList(java.util.List<String> wuyingServerIdList) {
             this.putBodyParameter("WuyingServerIdList", wuyingServerIdList);

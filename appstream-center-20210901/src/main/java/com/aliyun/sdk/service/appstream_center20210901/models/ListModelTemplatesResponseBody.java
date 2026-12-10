@@ -114,7 +114,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the current query results.</p>
+         * <p>The current page number of the query results.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -197,6 +197,9 @@ public class ListModelTemplatesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("RefScope")
         private String refScope;
 
+        @com.aliyun.core.annotation.NameInMap("Source")
+        private String source;
+
         @com.aliyun.core.annotation.NameInMap("UserCount")
         private Integer userCount;
 
@@ -213,6 +216,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
             this.modelTemplateId = builder.modelTemplateId;
             this.name = builder.name;
             this.refScope = builder.refScope;
+            this.source = builder.source;
             this.userCount = builder.userCount;
             this.userGroupCount = builder.userGroupCount;
         }
@@ -289,6 +293,13 @@ public class ListModelTemplatesResponseBody extends TeaModel {
         }
 
         /**
+         * @return source
+         */
+        public String getSource() {
+            return this.source;
+        }
+
+        /**
          * @return userCount
          */
         public Integer getUserCount() {
@@ -312,6 +323,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
             private String modelTemplateId; 
             private String name; 
             private String refScope; 
+            private String source; 
             private Integer userCount; 
             private Integer userGroupCount; 
 
@@ -328,12 +340,13 @@ public class ListModelTemplatesResponseBody extends TeaModel {
                 this.modelTemplateId = model.modelTemplateId;
                 this.name = model.name;
                 this.refScope = model.refScope;
+                this.source = model.source;
                 this.userCount = model.userCount;
                 this.userGroupCount = model.userGroupCount;
             } 
 
             /**
-             * <p>The Agent platform (such as ENTERPRISE or ENTERPRISE_JVS).</p>
+             * <p>The Agent platform, such as ENTERPRISE or ENTERPRISE_JVS.</p>
              * 
              * <strong>example:</strong>
              * <p>ENTERPRISE_AGENTIC_COMPUTER</p>
@@ -344,7 +357,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Agent provider name.</p>
+             * <p>The name of the agent provider.</p>
              * 
              * <strong>example:</strong>
              * <p>OpenClaw</p>
@@ -355,7 +368,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model group configuration JSON object.</p>
+             * <p>The JSON object for the model group configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -372,7 +385,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The template group description.</p>
+             * <p>The description of the template group.</p>
              * 
              * <strong>example:</strong>
              * <p>Test model group</p>
@@ -383,7 +396,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether models are configured in the group.</p>
+             * <p>Specifies whether a model is configured in the group.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -394,7 +407,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of models in the model group, including referenced system provider models.</p>
+             * <p>The number of models in the model group, including the number of referenced system provider models.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -405,7 +418,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model group ID.</p>
+             * <p>The ID of the model group.</p>
              * 
              * <strong>example:</strong>
              * <p>mt-xxxx</p>
@@ -416,7 +429,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The template group name.</p>
+             * <p>The name of the template group.</p>
              * 
              * <strong>example:</strong>
              * <p>model-template-001</p>
@@ -427,7 +440,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The group authorization scope. Valid values: ALL_USER (all users) and USER_MIXED (a mix of user groups and users, only for Common groups).</p>
+             * <p>The authorization scope of the group. Valid values: ALL_USER: all users. USER_MIXED: a mix of user groups and users, which applies only to Common groups.</p>
              * 
              * <strong>example:</strong>
              * <p>ALL_USER</p>
@@ -438,7 +451,18 @@ public class ListModelTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of authorized users in the group. This value is returned only when ListModelTemplates is called and refScope is USER_MIXED. Otherwise, the value is null.</p>
+             * <p>The source of the group. A value of User indicates a custom group, and a value of System indicates a system group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>System</p>
+             */
+            public Builder source(String source) {
+                this.source = source;
+                return this;
+            }
+
+            /**
+             * <p>The number of authorized users in the group. This parameter is returned only when ListModelTemplates is called and refScope is set to USER_MIXED. Otherwise, null is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -449,7 +473,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of authorized user groups in the group. This value is returned only when ListModelTemplates is called and refScope is USER_MIXED. Otherwise, the value is null.</p>
+             * <p>The number of authorized user groups in the group. This parameter is returned only when ListModelTemplates is called and refScope is set to USER_MIXED. Otherwise, null is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>

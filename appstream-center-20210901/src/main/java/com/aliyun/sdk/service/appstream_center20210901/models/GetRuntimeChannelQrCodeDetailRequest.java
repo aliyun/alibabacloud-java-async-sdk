@@ -172,7 +172,7 @@ public class GetRuntimeChannelQrCodeDetailRequest extends Request {
         }
 
         /**
-         * <p>The runtime environment type of the runtime resource.</p>
+         * <p>The runtime environment type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

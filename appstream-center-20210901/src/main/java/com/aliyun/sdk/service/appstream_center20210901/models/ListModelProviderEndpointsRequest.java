@@ -30,6 +30,10 @@ public class ListModelProviderEndpointsRequest extends Request {
     private Integer bizType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Language")
+    private String language;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ProviderName")
     private String providerName;
 
@@ -38,6 +42,7 @@ public class ListModelProviderEndpointsRequest extends Request {
         this.agentPlatform = builder.agentPlatform;
         this.agentProvider = builder.agentProvider;
         this.bizType = builder.bizType;
+        this.language = builder.language;
         this.providerName = builder.providerName;
     }
 
@@ -76,6 +81,13 @@ public class ListModelProviderEndpointsRequest extends Request {
     }
 
     /**
+     * @return language
+     */
+    public String getLanguage() {
+        return this.language;
+    }
+
+    /**
      * @return providerName
      */
     public String getProviderName() {
@@ -86,6 +98,7 @@ public class ListModelProviderEndpointsRequest extends Request {
         private String agentPlatform; 
         private String agentProvider; 
         private Integer bizType; 
+        private String language; 
         private String providerName; 
 
         private Builder() {
@@ -97,11 +110,12 @@ public class ListModelProviderEndpointsRequest extends Request {
             this.agentPlatform = request.agentPlatform;
             this.agentProvider = request.agentProvider;
             this.bizType = request.bizType;
+            this.language = request.language;
             this.providerName = request.providerName;
         } 
 
         /**
-         * <p>The name of the agent platform. This parameter is not processed and is only passed through for redundancy, such as ENTERPRISE.</p>
+         * <p>The name of the agent platform. This parameter is not processed and is passed through only for redundancy, such as ENTERPRISE.</p>
          * 
          * <strong>example:</strong>
          * <p>ENTERPRISE_AGENTIC_COMPUTER</p>
@@ -113,7 +127,7 @@ public class ListModelProviderEndpointsRequest extends Request {
         }
 
         /**
-         * <p>The name of the agent provider, such as HermesAgent or OpenClaw. If this parameter is specified, the providerName of the returned endpoint is the alias from the perspective of the specified agent provider.</p>
+         * <p>The name of the agent provider, such as HermesAgent or OpenClaw. If specified, the providerName of the returned endpoint is the alias from the perspective of the specified agent provider.</p>
          * 
          * <strong>example:</strong>
          * <p>AgenticComputer</p>
@@ -133,6 +147,18 @@ public class ListModelProviderEndpointsRequest extends Request {
         public Builder bizType(Integer bizType) {
             this.putQueryParameter("BizType", bizType);
             this.bizType = bizType;
+            return this;
+        }
+
+        /**
+         * <p>The display language for provider and endpoint descriptions. Valid values: zh-CN, en-US, ja-JP, and zh-TW. Default value: zh-CN.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh-CN</p>
+         */
+        public Builder language(String language) {
+            this.putQueryParameter("Language", language);
+            this.language = language;
             return this;
         }
 

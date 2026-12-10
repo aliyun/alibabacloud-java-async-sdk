@@ -155,7 +155,7 @@ public class CreateBrowserInstanceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The order ID generated for this creation.</p>
+             * <p>The ID of the order generated for this creation.</p>
              * 
              * <strong>example:</strong>
              * <p>12345****</p>

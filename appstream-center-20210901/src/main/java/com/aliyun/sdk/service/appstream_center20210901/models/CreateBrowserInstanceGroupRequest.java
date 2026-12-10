@@ -425,13 +425,11 @@ public class CreateBrowserInstanceGroupRequest extends Request {
         } 
 
         /**
-         * <p>The package identifier.</p>
+         * <p>The package ID.</p>
          * <p>You do not need to specify this parameter.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>browser.package.5.250.appstreaming.general.basic</p>
          */
         public Builder appPackageType(String appPackageType) {
             this.putBodyParameter("AppPackageType", appPackageType);
@@ -443,8 +441,8 @@ public class CreateBrowserInstanceGroupRequest extends Request {
          * <p>Specifies whether to send notification emails for authorization and deauthorization.</p>
          * <p>Valid values:</p>
          * <ul>
-         * <li><code>true</code>: Sends notification emails.</li>
-         * <li><code>false</code>: Does not send notification emails.</li>
+         * <li><code>true</code>: sends notification emails.</li>
+         * <li><code>false</code>: does not send notification emails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -461,9 +459,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
          * <p>You do not need to specify this parameter.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>false</p>
          */
         public Builder autoPay(Boolean autoPay) {
             this.putBodyParameter("AutoPay", autoPay);
@@ -476,9 +472,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
          * <p>You do not need to specify this parameter.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>false</p>
          */
         public Builder autoRenew(Boolean autoRenew) {
             this.putBodyParameter("AutoRenew", autoRenew);
@@ -487,7 +481,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The business region identifier. This parameter is required.</p>
+         * <p>The ID of the business region. This parameter is required.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -524,7 +518,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
 
         /**
          * <p>The billing method.</p>
-         * <p><strong>For MAU scenarios:</strong> Set this parameter to <code>PostPaid</code>, which indicates pay-as-you-go.</p>
+         * <p><strong>For MAU scenarios:</strong> Set this parameter to PostPaid, which indicates pay-as-you-go.</p>
          * 
          * <strong>example:</strong>
          * <p>PostPaid</p>
@@ -550,8 +544,8 @@ public class CreateBrowserInstanceGroupRequest extends Request {
 
         /**
          * <p>The image ID used by the cloud browser. The image must be compatible with the operating system.</p>
-         * <p>If this parameter is omitted, the default image available for the account is used. If no default image is available, the creation may fail.</p>
-         * <p><strong>Usage condition:</strong> When CookiesSync is enabled, explicitly specify an image that supports cookie synchronization.</p>
+         * <p>If you omit this parameter, the default image available for the account is used. If no default image is available, the creation may fail.</p>
+         * <p><strong>Usage conditions:</strong> When <code>CookiesSync</code> is enabled, explicitly specify an image that supports cookie synchronization.</p>
          * 
          * <strong>example:</strong>
          * <p>img-bp13mu****</p>
@@ -563,8 +557,8 @@ public class CreateBrowserInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The instance type identifier. Select an instance type that matches the target region, operating system, and inventory conditions.</p>
-         * <p>If this parameter is omitted, the default instance type is used.</p>
+         * <p>The instance type ID. Select an instance type that matches the target region, operating system, and inventory conditions.</p>
+         * <p>If you omit this parameter, the default instance type is used.</p>
          * 
          * <strong>example:</strong>
          * <p>appstreaming.general.basic</p>
@@ -588,7 +582,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The configurations for the office network and website access restrictions. The selected office network must belong to the current account and be located in the region specified by <code>BizRegionId</code>.</p>
+         * <p>The configurations of the office network and website access restrictions. The selected office network must belong to the current account and reside in the region specified by BizRegionId.</p>
          */
         public Builder network(Network network) {
             String networkShrink = shrink(network, "Network", "json");
@@ -600,11 +594,6 @@ public class CreateBrowserInstanceGroupRequest extends Request {
         /**
          * <p>The node pool configuration.</p>
          * <p>You do not need to specify this parameter.</p>
-         * 
-         * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
          */
         public Builder nodePool(NodePool nodePool) {
             String nodePoolShrink = shrink(nodePool, "NodePool", "json");
@@ -615,7 +604,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
 
         /**
          * <p>The operating system type. This parameter is required.</p>
-         * <p>Only Windows is supported. Other operating systems are not supported.</p>
+         * <p>Only <code>Windows</code> is supported. Other operating systems are not supported.</p>
          * 
          * <strong>example:</strong>
          * <p>Windows</p>
@@ -627,13 +616,11 @@ public class CreateBrowserInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The number of billing cycles for the purchase.</p>
+         * <p>The number of billing cycles.</p>
          * <p>You do not need to specify this parameter.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>1</p>
          */
         public Builder period(Integer period) {
             this.putBodyParameter("Period", period);
@@ -642,13 +629,11 @@ public class CreateBrowserInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The unit of the billing cycle for the purchase.</p>
+         * <p>The unit of the billing cycle.</p>
          * <p>You do not need to specify this parameter.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>Week</p>
          */
         public Builder periodUnit(String periodUnit) {
             this.putBodyParameter("PeriodUnit", periodUnit);
@@ -657,7 +642,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The configurations for clipboard, video, watermark, session, and client access policies.</p>
+         * <p>Configures policies for the clipboard, video, watermark, session, and client access.</p>
          */
         public Builder policy(Policy policy) {
             String policyShrink = shrink(policy, "Policy", "json");
@@ -667,7 +652,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The promotion identifier, which is used to specify the promotional offer applied to the order.</p>
+         * <p>The promotion ID, which is used to specify the promotional offer applied to the order.</p>
          * <p>Applicability and specific discounts are subject to the promotion rules. You do not need to specify this parameter if no promotional offer is applied.</p>
          * 
          * <strong>example:</strong>
@@ -701,7 +686,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
 
         /**
          * <p>The billing sub-type.</p>
-         * <p><strong>You must explicitly set this parameter to <code>mau</code>, which indicates billing by monthly active users.</strong> Omitting this field does not enable MAU billing.</p>
+         * <p><strong>You must explicitly set this parameter to mau, which indicates billing by monthly active users.</strong> Omitting this parameter does not enable MAU billing.</p>
          * 
          * <strong>example:</strong>
          * <p>mau</p>
@@ -713,12 +698,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>Not supported. Leave this parameter empty.</p>
-         * 
-         * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>Not supported. You do not need to specify this parameter.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             String tagShrink = shrink(tag, "Tag", "json");
@@ -728,12 +708,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>Not supported. Leave this parameter empty.</p>
-         * 
-         * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>Not supported. You do not need to specify this parameter.</p>
          */
         public Builder timers(java.util.List<Timers> timers) {
             String timersShrink = shrink(timers, "Timers", "json");
@@ -744,7 +719,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
 
         /**
          * <p>The list of authorized user group IDs. You can specify up to 10 user group IDs. The user groups must belong to the current account and match the office network account type.</p>
-         * <p><strong>Limits:</strong> This parameter cannot be specified together with a non-empty Users parameter.</p>
+         * <p><strong>Limits:</strong> This parameter cannot be specified together with a non-empty <code>Users</code> parameter.</p>
          */
         public Builder userGroupIds(java.util.List<String> userGroupIds) {
             this.putBodyParameter("UserGroupIds", userGroupIds);
@@ -763,8 +738,8 @@ public class CreateBrowserInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The list of authorized users. You can specify up to 200 users. Users must be created in advance and match the account type.</p>
-         * <p><strong>Limits:</strong> This parameter cannot be specified together with a non-empty <code>UserGroupIds</code> parameter.</p>
+         * <p>The list of authorized users. You can specify up to 200 users. The users must be created in advance and match the account type.</p>
+         * <p><strong>Limits:</strong> This parameter cannot be specified together with a non-empty UserGroupIds parameter.</p>
          */
         public Builder users(java.util.List<Users> users) {
             String usersShrink = shrink(users, "Users", "json");
@@ -859,7 +834,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>The bookmark name. This parameter is required and cannot be empty when you create a bookmark. The length cannot exceed 64 characters after leading and trailing spaces are removed.</p>
+             * <p>The name of the bookmark. This parameter is required and cannot be empty when you create a bookmark. The length cannot exceed 64 characters after leading and trailing spaces are removed.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -982,7 +957,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
 
             /**
              * <p>The list of browser bookmarks.</p>
-             * <p><strong>Limits:</strong> This parameter cannot be specified together with a non-empty BookmarksFilePath, and bookmark URLs cannot be duplicated.</p>
+             * <p><strong>Limits:</strong> This parameter cannot be specified together with a non-empty <code>BookmarksFilePath</code>, and bookmark URLs cannot be duplicated.</p>
              */
             public Builder bookmarks(java.util.List<Bookmarks> bookmarks) {
                 this.bookmarks = bookmarks;
@@ -990,7 +965,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>The path of the uploaded bookmark file. This parameter cannot be specified together with a non-empty Bookmarks parameter.</p>
+             * <p>The path of the uploaded bookmark file. This parameter cannot be specified together with a non-empty <code>Bookmarks</code> parameter.</p>
              * <p><strong>File format:</strong> A CSV file without a header. Specify the following four columns in order:</p>
              * <ol>
              * <li>Bookmark name.</li>
@@ -1203,8 +1178,8 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The website access restriction mode.</p>
              * <ul>
-             * <li><code>ALLOW_ALL</code>: allows access to all domain names.</li>
-             * <li><code>ALLOW_LIST</code>: allows access only to websites in the list.</li>
+             * <li>ALLOW_ALL: allows access to all domain names.</li>
+             * <li>ALLOW_LIST: allows access only to websites in the whitelist.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1216,7 +1191,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>The identifier of the created office network. The office network must belong to the current account and the target region specified by BizRegionId. You can view the office network ID on the Network &amp; Storage &gt; Office Networks page in the Wuying Workspace Enterprise Edition console, or call the DescribeOfficeSites operation of Wuying Workspace Enterprise Edition to query it.</p>
+             * <p>The ID of the created office network. The office network must belong to the current account and reside in the target region specified by BizRegionId. You can view the office network ID on the Office Networks page in the Wuying Workspace Enterprise Edition console, or call the DescribeOfficeSites operation of Wuying Workspace Enterprise Edition to query the ID.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou+dir-643067****</p>
@@ -1227,12 +1202,12 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>The list of websites that are allowed for access. This parameter is used in <code>ALLOW_LIST</code> mode.</p>
+             * <p>The list of websites that are allowed for access. This parameter is used in ALLOW_LIST mode.</p>
              * <p><strong>Limits:</strong></p>
              * <ul>
-             * <li>You can specify up to 20 URLs directly. To specify more than 20 URLs, use <code>RestrictedURLsFilePath</code> to import them from a file.</li>
-             * <li>This parameter cannot be specified together with <code>RestrictedURLsFilePath</code>.</li>
-             * <li>URLs in the list cannot be duplicated.</li>
+             * <li>You can specify up to 20 URLs directly. To specify more than 20 URLs, use RestrictedURLsFilePath to import them from a file.</li>
+             * <li>This parameter cannot be specified together with RestrictedURLsFilePath.</li>
+             * <li>The URLs in the list cannot be duplicated.</li>
              * </ul>
              */
             public Builder restrictedURLs(java.util.List<RestrictedURLs> restrictedURLs) {
@@ -1241,12 +1216,12 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>The path of the uploaded website allowlist file. This parameter is used in <code>ALLOW_LIST</code> mode.</p>
-             * <p>To specify more than 20 URLs, import them from a file. By default, you can configure up to 1,000 URLs.</p>
-             * <p>This parameter cannot be specified together with <code>RestrictedURLs</code>.</p>
+             * <p>The path of the uploaded website whitelist file. This parameter is used in ALLOW_LIST mode.</p>
+             * <p>If you need to specify more than 20 URLs, import them from a file. By default, you can configure up to 1,000 URLs.</p>
+             * <p>This parameter cannot be specified together with RestrictedURLs.</p>
              * 
              * <strong>example:</strong>
-             * <p>cn-hangzhou/aig_upm/xxx/temp/BrowserRestrictionUrls/URL_allowlist_template.csv</p>
+             * <p>cn-hangzhou/aig_upm/xxx/temp/BrowserRestrictionUrls/URL_whitelist_template.csv</p>
              */
             public Builder restrictedURLsFilePath(String restrictedURLsFilePath) {
                 this.restrictedURLsFilePath = restrictedURLsFilePath;
@@ -1254,8 +1229,8 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>The list of vSwitch identifiers.</p>
-             * <p><strong>Conditions:</strong> This parameter is required only when a custom office network is used. Do not specify this parameter for other types of office networks.</p>
+             * <p>The list of vSwitch IDs.</p>
+             * <p><strong>Conditions:</strong> This parameter is required only when you use a custom office network. Do not specify this parameter for other types of office networks.</p>
              * <p>Select vSwitches that match the target business region and the custom office network.</p>
              */
             public Builder vSwitchIds(java.util.List<String> vSwitchIds) {
@@ -1340,9 +1315,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
              * <p>You do not need to specify this parameter.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>1</p>
              */
             public Builder nodeAmount(Integer nodeAmount) {
                 this.nodeAmount = nodeAmount;
@@ -1354,9 +1327,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
              * <p>You do not need to specify this parameter.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>appstreaming.general.4c8g</p>
              */
             public Builder nodeInstanceType(String nodeInstanceType) {
                 this.nodeInstanceType = nodeInstanceType;
@@ -1368,9 +1339,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
              * <p>You do not need to specify this parameter.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>NODE_FIXED</p>
              */
             public Builder strategyType(String strategyType) {
                 this.strategyType = strategyType;
@@ -1520,11 +1489,11 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The type of the client for which you want to configure an access policy.</p>
              * <ul>
-             * <li><code>windows</code>: Windows client.</li>
-             * <li><code>macos</code>: macOS client.</li>
-             * <li><code>html5</code>: Web client.</li>
-             * <li><code>android</code>: Android client.</li>
-             * <li><code>ios</code>: iOS client.</li>
+             * <li>windows: Windows client.</li>
+             * <li>macos: macOS client.</li>
+             * <li>html5: Web client.</li>
+             * <li>android: Android client.</li>
+             * <li>ios: iOS client.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1538,8 +1507,8 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The access policy switch for the client type.</p>
              * <ul>
-             * <li><code>on</code>: allows access from this type of client.</li>
-             * <li><code>off</code>: denies access from this type of client.</li>
+             * <li>on: allows access from this type of client.</li>
+             * <li>off: denies access from this type of client.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1820,9 +1789,9 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The clipboard transfer direction. The value is not case-sensitive. Valid values:</p>
              * <ul>
-             * <li><code>off</code>: Bidirectional transfer is prohibited.</li>
-             * <li><code>read</code>: Allows copy and paste from the local PC to the cloud browser.</li>
-             * <li><code>write</code>: Allows copy and paste from the cloud browser to the local PC.</li>
+             * <li><code>off</code>: Bidirectional transfer is disabled.</li>
+             * <li><code>read</code>: Copy and paste from the local PC to the cloud browser is allowed.</li>
+             * <li><code>write</code>: Copy and paste from the cloud browser to the local PC is allowed.</li>
              * <li><code>readwrite</code>: Bidirectional transfer is allowed.</li>
              * </ul>
              * 
@@ -1837,7 +1806,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The clipboard size limit for inbound transfer from the local PC to the cloud browser.</p>
              * <p><strong>Value limits:</strong> The value ranges from 1 to 102400. The unit is specified by ClipboardSizeUnit.</p>
-             * <p>The value range remains unchanged regardless of the unit.</p>
+             * <p>The value range does not change with unit conversion.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>
@@ -1880,7 +1849,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The clipboard size limit for outbound transfer from the cloud browser to the local PC.</p>
              * <p><strong>Value limits:</strong> The value ranges from 1 to 102400. The unit is specified by ClipboardSizeUnit.</p>
-             * <p>The value range remains unchanged regardless of the unit.</p>
+             * <p>The value range does not change with unit conversion.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>
@@ -1893,9 +1862,9 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The clipboard transfer direction. The value is not case-sensitive. Valid values:</p>
              * <ul>
-             * <li><code>off</code>: Bidirectional transfer is prohibited.</li>
-             * <li><code>read</code>: Allows copy and paste from the local PC to the cloud browser.</li>
-             * <li><code>write</code>: Allows copy and paste from the cloud browser to the local PC.</li>
+             * <li><code>off</code>: Bidirectional transfer is disabled.</li>
+             * <li><code>read</code>: Copy and paste from the local PC to the cloud browser is allowed.</li>
+             * <li><code>write</code>: Copy and paste from the cloud browser to the local PC is allowed.</li>
              * <li><code>readwrite</code>: Bidirectional transfer is allowed.</li>
              * </ul>
              * 
@@ -1910,9 +1879,9 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The clipboard transfer direction. The value is not case-sensitive. Valid values:</p>
              * <ul>
-             * <li><code>off</code>: Bidirectional transfer is prohibited.</li>
-             * <li><code>read</code>: Allows copy and paste from the local PC to the cloud browser.</li>
-             * <li><code>write</code>: Allows copy and paste from the cloud browser to the local PC.</li>
+             * <li><code>off</code>: Bidirectional transfer is disabled.</li>
+             * <li><code>read</code>: Copy and paste from the local PC to the cloud browser is allowed.</li>
+             * <li><code>write</code>: Copy and paste from the cloud browser to the local PC is allowed.</li>
              * <li><code>readwrite</code>: Bidirectional transfer is allowed.</li>
              * </ul>
              * 
@@ -1927,7 +1896,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The clipboard size limit for rich text.</p>
              * <p><strong>Value limits:</strong> The value ranges from 1 to 204800. The unit is specified by RichTextClipboardSizeUnit.</p>
-             * <p>The value range remains unchanged regardless of the unit.</p>
+             * <p>The value range does not change with unit conversion.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>
@@ -1940,7 +1909,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The clipboard size limit for inbound rich text transfer from the local PC to the cloud browser.</p>
              * <p><strong>Value limits:</strong> The value ranges from 1 to 204800. The unit is specified by RichTextClipboardReadSizeUnit.</p>
-             * <p>The value range remains unchanged regardless of the unit.</p>
+             * <p>The value range does not change with unit conversion.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1984,7 +1953,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The clipboard size limit for outbound rich text transfer from the cloud browser to the local PC.</p>
              * <p><strong>Value limits:</strong> The value ranges from 1 to 204800. The unit is specified by RichTextClipboardWriteSizeUnit.</p>
-             * <p>The value range remains unchanged regardless of the unit.</p>
+             * <p>The value range does not change with unit conversion.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2013,9 +1982,9 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The clipboard transfer direction. The value is not case-sensitive. Valid values:</p>
              * <ul>
-             * <li><code>off</code>: Bidirectional transfer is prohibited.</li>
-             * <li><code>read</code>: Allows copy and paste from the local PC to the cloud browser.</li>
-             * <li><code>write</code>: Allows copy and paste from the cloud browser to the local PC.</li>
+             * <li><code>off</code>: Bidirectional transfer is disabled.</li>
+             * <li><code>read</code>: Copy and paste from the local PC to the cloud browser is allowed.</li>
+             * <li><code>write</code>: Copy and paste from the cloud browser to the local PC is allowed.</li>
              * <li><code>readwrite</code>: Bidirectional transfer is allowed.</li>
              * </ul>
              * 
@@ -2030,7 +1999,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The clipboard size limit for inbound text transfer from the local PC to the cloud browser.</p>
              * <p><strong>Value limits:</strong> The value ranges from 1 to 102400. The unit is specified by TextClipboardReadSizeUnit.</p>
-             * <p>The value range remains unchanged regardless of the unit.</p>
+             * <p>The value range does not change with unit conversion.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2059,7 +2028,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The clipboard size limit for outbound text transfer from the cloud browser to the local PC.</p>
              * <p><strong>Value limits:</strong> The value ranges from 1 to 102400. The unit is specified by TextClipboardWriteSizeUnit.</p>
-             * <p>The value range remains unchanged regardless of the unit.</p>
+             * <p>The value range does not change with unit conversion.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2202,13 +2171,13 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             } 
 
             /**
-             * <p>The watermark switch. The value is case-insensitive.</p>
+             * <p>Specifies whether to enable the watermark. The value is case-insensitive.</p>
              * <p>Valid values:</p>
              * <ul>
-             * <li><code>ON</code>: Enables the watermark.</li>
-             * <li><code>OFF</code>: Disables the watermark.</li>
+             * <li><code>ON</code>: enables the watermark.</li>
+             * <li><code>OFF</code>: disables the watermark.</li>
              * </ul>
-             * <p>When the watermark is disabled, the watermark content type list is not used.</p>
+             * <p>When the watermark is disabled, the list of watermark content types is not used.</p>
              * 
              * <strong>example:</strong>
              * <p>ON</p>
@@ -2222,9 +2191,9 @@ public class CreateBrowserInstanceGroupRequest extends Request {
              * <p>The list of watermark content types.</p>
              * <p>Valid values:</p>
              * <ul>
-             * <li><code>EndUserId</code>: The user identifier.</li>
-             * <li><code>InstanceGroupId</code>: The delivery group identifier.</li>
-             * <li><code>ClientTime</code>: The current client time.</li>
+             * <li><code>EndUserId</code>: the user ID.</li>
+             * <li><code>InstanceGroupId</code>: the delivery group ID.</li>
+             * <li><code>ClientTime</code>: the current time of the client.</li>
              * </ul>
              * <p>Use the watermark types supported by the browser and the client.</p>
              */
@@ -2451,8 +2420,8 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The screen capture prevention switch.</p>
              * <ul>
-             * <li><code>on</code>: enables screen capture prevention.</li>
-             * <li><code>off</code>: disables screen capture prevention.</li>
+             * <li>on: enables screen capture prevention.</li>
+             * <li>off: disables screen capture prevention.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2480,7 +2449,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>Sets the clipboard transfer direction, content types, and size limits. The value <code>read</code> indicates transfer from the local PC to the cloud browser, and <code>write</code> indicates transfer from the cloud browser to the local PC.</p>
+             * <p>Configures the clipboard transfer direction, content types, and size limits. The <code>read</code> value indicates transfer from the local PC to the cloud browser, and the <code>write</code> value indicates transfer from the cloud browser to the local PC.</p>
              */
             public Builder clipboardPolicy(ClipboardPolicy clipboardPolicy) {
                 this.clipboardPolicy = clipboardPolicy;
@@ -2488,10 +2457,10 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>The session data retention policy after disconnection. Valid values:</p>
+             * <p>The data retention policy for sessions after disconnection. Valid values:</p>
              * <ul>
-             * <li><code>customTime</code>: Retains the session based on the session data retention policy. Custom durations through <code>DisconnectKeepSessionTime</code> are not supported.</li>
-             * <li><code>persistent</code>: The session is not subject to automatic release based on the disconnection duration.</li>
+             * <li><code>customTime</code>: Retains the session based on the session retention policy. Custom durations through <code>DisconnectKeepSessionTime</code> are not supported.</li>
+             * <li><code>persistent</code>: Sessions are not subject to automatic release based on the disconnection duration.</li>
              * </ul>
              * <p><strong>Note:</strong> The <code>persistent</code> value is still subject to authorization and other release policies.</p>
              * 
@@ -2504,12 +2473,10 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>Not supported. Leave this parameter empty.</p>
+             * <p>Not supported. You do not need to specify this parameter.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>15</p>
              */
             public Builder disconnectKeepSessionTime(Integer disconnectKeepSessionTime) {
                 this.disconnectKeepSessionTime = disconnectKeepSessionTime;
@@ -2517,7 +2484,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable the file manager floating button. Valid values:</p>
+             * <p>The file manager toggle on the floating button. Valid values:</p>
              * <ul>
              * <li><code>on</code>: Enabled.</li>
              * <li><code>off</code>: Disabled.</li>
@@ -2535,10 +2502,10 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             /**
              * <p>The file transfer policy for the web client. Valid values:</p>
              * <ul>
-             * <li><code>off</code>: Prohibits file transfer.</li>
-             * <li><code>upload</code>: Allows only uploads.</li>
-             * <li><code>download</code>: Allows only downloads.</li>
-             * <li><code>full</code>: Allows both uploads and downloads.</li>
+             * <li><code>off</code>: Transfer is disabled.</li>
+             * <li><code>upload</code>: Only uploads are allowed.</li>
+             * <li><code>download</code>: Only downloads are allowed.</li>
+             * <li><code>full</code>: Both uploads and downloads are allowed.</li>
              * </ul>
              * <p>Configure this parameter in conjunction with the clipboard policy.</p>
              * 
@@ -2551,10 +2518,10 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable the dual-screen mode for the cloud browser. Valid values:</p>
+             * <p>The dual-screen toggle for the cloud browser. Valid values:</p>
              * <ul>
-             * <li><code>on</code>: Enables dual-screen mode.</li>
-             * <li><code>off</code>: Disables dual-screen mode.</li>
+             * <li><code>on</code>: Enables dual screens.</li>
+             * <li><code>off</code>: Disables dual screens.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2566,7 +2533,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to automatically disconnect the session after a period of inactivity. The value is not case-sensitive. Valid values:</p>
+             * <p>The automatic disconnection toggle for idle sessions. The value is not case-sensitive. Valid values:</p>
              * <ul>
              * <li><code>on</code>: Enabled.</li>
              * <li><code>off</code>: Disabled.</li>
@@ -2582,7 +2549,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>The idle timeout in seconds before the session is automatically disconnected.</p>
+             * <p>The idle timeout in seconds before the session is disconnected.</p>
              * <p><strong>Prerequisites:</strong> When <code>NoOperationDisconnect</code> is enabled, you must specify a value greater than 0.</p>
              * 
              * <strong>example:</strong>
@@ -2675,10 +2642,10 @@ public class CreateBrowserInstanceGroupRequest extends Request {
              * <p>Specifies whether to skip the user authorization check when connecting to the application.</p>
              * <p>Valid values:</p>
              * <ul>
-             * <li><code>true</code>: Skips the check.</li>
-             * <li><code>false</code>: Performs the check.</li>
+             * <li><code>true</code>: skips the check.</li>
+             * <li><code>false</code>: performs the check.</li>
              * </ul>
-             * <p>If you configure SecurityPolicy but omit this field, the user authorization check is performed.</p>
+             * <p>If you configure <code>SecurityPolicy</code> but omit this field, the user authorization check is performed.</p>
              * <p><strong>Note:</strong> This field cannot be used to skip OpenAPI authentication and RAM permission verification.</p>
              * 
              * <strong>example:</strong>
@@ -2749,7 +2716,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             } 
 
             /**
-             * <p>The disk size for user data roaming, in GB.</p>
+             * <p>The size of the user data roaming disk. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -2763,10 +2730,10 @@ public class CreateBrowserInstanceGroupRequest extends Request {
              * <p>Specifies whether to enable user data roaming.</p>
              * <p>Valid values:</p>
              * <ul>
-             * <li><code>true</code>: Enables user data roaming.</li>
-             * <li><code>false</code>: Disables user data roaming.</li>
+             * <li><code>true</code>: enables user data roaming.</li>
+             * <li><code>false</code>: disables user data roaming.</li>
              * </ul>
-             * <p>In Windows scenarios, if this parameter is explicitly specified, the specified value is used. If this parameter is omitted, the user roaming configuration of the current account is used.</p>
+             * <p>In Windows scenarios, if you explicitly specify this parameter, the specified value is used. If you omit this parameter, the user roaming configuration of the current account is used.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -2890,12 +2857,10 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             } 
 
             /**
-             * <p>Not supported. Leave this parameter empty.</p>
+             * <p>Not supported. You do not need to specify this parameter.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>environment</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -2903,12 +2868,10 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>Not supported. Leave this parameter empty.</p>
+             * <p>Not supported. You do not need to specify this parameter.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>production</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -2975,12 +2938,10 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             } 
 
             /**
-             * <p>Not supported. Leave this parameter empty.</p>
+             * <p>Not supported. You do not need to specify this parameter.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>15</p>
              */
             public Builder interval(Integer interval) {
                 this.interval = interval;
@@ -2988,12 +2949,10 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>Not supported. Leave this parameter empty.</p>
+             * <p>Not supported. You do not need to specify this parameter.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>SESSION_TIMEOUT</p>
              */
             public Builder timerType(String timerType) {
                 this.timerType = timerType;
@@ -3050,7 +3009,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
              * <p>The account type of the authorized user.</p>
              * <p>Valid values:</p>
              * <ul>
-             * <li><code>simple</code>: Convenience account.</li>
+             * <li><code>simple</code>: convenience account.</li>
              * <li><code>ad</code>: AD domain account.</li>
              * </ul>
              * <p>The account type must match the user and office network account types.</p>
@@ -3110,7 +3069,7 @@ public class CreateBrowserInstanceGroupRequest extends Request {
             } 
 
             /**
-             * <p>Authorized user identifier of authorized user to be authorized.</p>
+             * <p>Authorized user ID of authorized user to be authorized.</p>
              * 
              * <strong>example:</strong>
              * <p>alice</p>

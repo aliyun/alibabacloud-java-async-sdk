@@ -43,6 +43,14 @@ public class ListModelTemplatesRequest extends Request {
     private Boolean hasModel;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IncludeSystemDefaultGroup")
+    private Boolean includeSystemDefaultGroup;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Language")
+    private String language;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ModelTemplateIdList")
     private java.util.List<String> modelTemplateIdList;
 
@@ -74,6 +82,8 @@ public class ListModelTemplatesRequest extends Request {
         this.agentProviderList = builder.agentProviderList;
         this.bizType = builder.bizType;
         this.hasModel = builder.hasModel;
+        this.includeSystemDefaultGroup = builder.includeSystemDefaultGroup;
+        this.language = builder.language;
         this.modelTemplateIdList = builder.modelTemplateIdList;
         this.name = builder.name;
         this.pageNumber = builder.pageNumber;
@@ -138,6 +148,20 @@ public class ListModelTemplatesRequest extends Request {
     }
 
     /**
+     * @return includeSystemDefaultGroup
+     */
+    public Boolean getIncludeSystemDefaultGroup() {
+        return this.includeSystemDefaultGroup;
+    }
+
+    /**
+     * @return language
+     */
+    public String getLanguage() {
+        return this.language;
+    }
+
+    /**
      * @return modelTemplateIdList
      */
     public java.util.List<String> getModelTemplateIdList() {
@@ -186,6 +210,8 @@ public class ListModelTemplatesRequest extends Request {
         private java.util.List<String> agentProviderList; 
         private Integer bizType; 
         private Boolean hasModel; 
+        private Boolean includeSystemDefaultGroup; 
+        private String language; 
         private java.util.List<String> modelTemplateIdList; 
         private String name; 
         private Integer pageNumber; 
@@ -205,6 +231,8 @@ public class ListModelTemplatesRequest extends Request {
             this.agentProviderList = request.agentProviderList;
             this.bizType = request.bizType;
             this.hasModel = request.hasModel;
+            this.includeSystemDefaultGroup = request.includeSystemDefaultGroup;
+            this.language = request.language;
             this.modelTemplateIdList = request.modelTemplateIdList;
             this.name = request.name;
             this.pageNumber = request.pageNumber;
@@ -214,7 +242,7 @@ public class ListModelTemplatesRequest extends Request {
         } 
 
         /**
-         * <p>The Agent platform.</p>
+         * <p>The agent platform.</p>
          * 
          * <strong>example:</strong>
          * <p>ENTERPRISE_AGENTIC_COMPUTER</p>
@@ -226,10 +254,10 @@ public class ListModelTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The list of Agent platforms. Supports COMMON. If specified together with AgentPlatform, AgentPlatform takes precedence and this list is ignored. If neither platform filter is specified, the default value is ENTERPRISE. To query Common model groups, explicitly include COMMON. If filtering by Provider at the same time, set the value to Common.</p>
+         * <p>The list of agent platforms. This parameter supports Common. If both AgentPlatform and this list are specified, AgentPlatform takes precedence and this list is ignored. If no platform filter is specified, ENTERPRISE is used by default, and you must explicitly include COMMON to query Common model groups. If you also filter by provider, set the value to Common.</p>
          * 
          * <strong>example:</strong>
-         * <p>ENTERPRISE</p>
+         * <p>[&quot;ENTERPRISE&quot;]</p>
          */
         public Builder agentPlatformList(java.util.List<String> agentPlatformList) {
             this.putQueryParameter("AgentPlatformList", agentPlatformList);
@@ -238,7 +266,7 @@ public class ListModelTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The Agent provider name.</p>
+         * <p>The name of the agent provider.</p>
          * 
          * <strong>example:</strong>
          * <p>OpenClaw</p>
@@ -250,10 +278,10 @@ public class ListModelTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The list of Agent providers. Supports Common. If specified together with AgentProvider, AgentProvider takes precedence and this list is ignored. To query Common model groups, explicitly include COMMON in the platform filter.</p>
+         * <p>The list of agent providers. This parameter supports Common. If both AgentProvider and this list are specified, AgentProvider takes precedence and this list is ignored. You must explicitly include COMMON in the platform filter when querying Common model groups.</p>
          * 
          * <strong>example:</strong>
-         * <p>OpenClaw</p>
+         * <p>[&quot;OpenClaw&quot;]</p>
          */
         public Builder agentProviderList(java.util.List<String> agentProviderList) {
             this.putQueryParameter("AgentProviderList", agentProviderList);
@@ -275,7 +303,7 @@ public class ListModelTemplatesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether models are configured in the group.</p>
+         * <p>Specifies whether a model is configured in the group.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -287,7 +315,31 @@ public class ListModelTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The list of template group IDs used for filtering.</p>
+         * <p>Specifies whether to include the system default group when querying User in the Enterprise and Commercial Edition COMMON or Common authorization list. Default value: false. Matched default groups are ranked after all tenant-created groups.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder includeSystemDefaultGroup(Boolean includeSystemDefaultGroup) {
+            this.putQueryParameter("IncludeSystemDefaultGroup", includeSystemDefaultGroup);
+            this.includeSystemDefaultGroup = includeSystemDefaultGroup;
+            return this;
+        }
+
+        /**
+         * <p>The display language for the names and descriptions of system default groups. This parameter is also used for name-based searches. Valid values: zh-CN, en-US, ja-JP, and zh-TW. If this parameter is not specified or an unsupported value is provided, Simplified Chinese is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>en-US</p>
+         */
+        public Builder language(String language) {
+            this.putQueryParameter("Language", language);
+            this.language = language;
+            return this;
+        }
+
+        /**
+         * <p>The list of template group IDs to filter.</p>
          */
         public Builder modelTemplateIdList(java.util.List<String> modelTemplateIdList) {
             String modelTemplateIdListShrink = shrink(modelTemplateIdList, "ModelTemplateIdList", "json");
@@ -297,7 +349,7 @@ public class ListModelTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The model group name. Fuzzy match is supported.</p>
+         * <p>The name of the model group. Fuzzy match is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>coding-openai</p>
@@ -309,7 +361,7 @@ public class ListModelTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The page number, starting from 1. Values 0 and 1 return the same result.</p>
+         * <p>The page number. Pages start from 1. Specifying 0 or 1 returns the same result.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -333,7 +385,7 @@ public class ListModelTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The authorization scope filter. Valid values: ALL_USER, USER_MIXED, and RESOURCE_MIXED (strictly uppercase. Case variants and unknown values return InvalidParameter). If not specified, no filtering is applied. Unlike the create/update operations, the filter scenario allows RESOURCE_MIXED (to filter non-Common model groups).</p>
+         * <p>The authorization scope filter. Valid values: ALL_USER, USER_MIXED, and RESOURCE_MIXED in strict uppercase. Case variants and unknown values return an InvalidParameter error. If this parameter is not specified, no filtering is applied. Unlike the create and update operations, RESOURCE_MIXED is allowed in filter scenarios to filter non-Common model groups.</p>
          * 
          * <strong>example:</strong>
          * <p>ALL_USER</p>
@@ -345,7 +397,7 @@ public class ListModelTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The template source filter. Valid values: User (tenant-created, default if not specified) and System (system preset).</p>
+         * <p>The template source filter. Valid values: User for tenant-created templates (default if not specified) and System for system-preset templates.</p>
          * 
          * <strong>example:</strong>
          * <p>User</p>

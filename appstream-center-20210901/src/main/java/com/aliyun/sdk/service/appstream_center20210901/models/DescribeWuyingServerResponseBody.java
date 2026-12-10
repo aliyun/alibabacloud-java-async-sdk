@@ -67,7 +67,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the development host.</p>
+         * <p>The development host details.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -144,7 +144,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the IP address is the primary private IP address. Valid values: true: The IP address is the primary private IP address. false: The IP address is a secondary private IP address.</p>
+             * <p>Specifies whether the IP address is the primary private IP address. A value of true indicates that the IP address is the primary private IP address. A value of false indicates that the IP address is a secondary private IP address.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -277,7 +277,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             } 
 
             /**
-             * Cpu.
+             * <p>The number of CPU cores.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4</p>
              */
             public Builder cpu(String cpu) {
                 this.cpu = cpu;
@@ -285,7 +288,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * Gpu.
+             * <p>The number of GPUs, represented as a string.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1.00</p>
              */
             public Builder gpu(String gpu) {
                 this.gpu = gpu;
@@ -293,7 +299,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * GpuMemory.
+             * <p>The GPU memory size of the instance type, in MB.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>16384</p>
              */
             public Builder gpuMemory(Integer gpuMemory) {
                 this.gpuMemory = gpuMemory;
@@ -301,7 +310,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * GpuSpec.
+             * <p>The description of the GPU specifications.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>NVIDIA T4</p>
              */
             public Builder gpuSpec(String gpuSpec) {
                 this.gpuSpec = gpuSpec;
@@ -309,7 +321,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * Memory.
+             * <p>The memory size. Unit: MB.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>8192</p>
              */
             public Builder memory(Integer memory) {
                 this.memory = memory;
@@ -317,7 +332,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * ServerInstanceType.
+             * <p>The instance type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>appstreaming.general.4c8g</p>
              */
             public Builder serverInstanceType(String serverInstanceType) {
                 this.serverInstanceType = serverInstanceType;
@@ -488,7 +506,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             } 
 
             /**
-             * InferenceEngine.
+             * <p>The default inference engine in the deployment configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vLLM</p>
              */
             public Builder inferenceEngine(String inferenceEngine) {
                 this.inferenceEngine = inferenceEngine;
@@ -496,7 +517,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * InputModalities.
+             * <p>The list of input modalities for the model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;text&quot;]</p>
              */
             public Builder inputModalities(java.util.List<String> inputModalities) {
                 this.inputModalities = inputModalities;
@@ -504,7 +528,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * MaxModelLen.
+             * <p>The maximum context length in the runtime configuration. Unit: tokens.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>16384</p>
              */
             public Builder maxModelLen(Long maxModelLen) {
                 this.maxModelLen = maxModelLen;
@@ -512,7 +539,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * MaxNumSeqs.
+             * <p>The maximum concurrency in the runtime configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4</p>
              */
             public Builder maxNumSeqs(Integer maxNumSeqs) {
                 this.maxNumSeqs = maxNumSeqs;
@@ -520,7 +550,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * ModelAccessMethod.
+             * <p>The model access method. Valid values: Normal (standard access) and Lan (LAN access).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Lan</p>
              */
             public Builder modelAccessMethod(String modelAccessMethod) {
                 this.modelAccessMethod = modelAccessMethod;
@@ -528,7 +561,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * ModelId.
+             * <p>The real model ID associated with the workstation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>demo-model</p>
              */
             public Builder modelId(String modelId) {
                 this.modelId = modelId;
@@ -536,7 +572,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * ModelName.
+             * <p>The display name of the model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sample model</p>
              */
             public Builder modelName(String modelName) {
                 this.modelName = modelName;
@@ -544,7 +583,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * ModelServiceInferenceStatus.
+             * <p>The model service inference status reported by the unique persistent session of the workstation. This parameter is omitted when no status is available.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Running</p>
              */
             public Builder modelServiceInferenceStatus(String modelServiceInferenceStatus) {
                 this.modelServiceInferenceStatus = modelServiceInferenceStatus;
@@ -552,7 +594,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * OutputModalities.
+             * <p>The list of output modalities for the model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;text&quot;]</p>
              */
             public Builder outputModalities(java.util.List<String> outputModalities) {
                 this.outputModalities = outputModalities;
@@ -560,7 +605,10 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * ServedModelName.
+             * <p>The custom model ID used when integrating with the model service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>demo-model</p>
              */
             public Builder servedModelName(String servedModelName) {
                 this.servedModelName = servedModelName;
@@ -920,7 +968,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The time is displayed in the 12-hour US English date and time format.</p>
+             * <p>The creation time in the US English date and time format, using the 12-hour clock.</p>
              * 
              * <strong>example:</strong>
              * <p>Sep 2, 2026 1:46:41 PM</p>
@@ -942,7 +990,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time. The time is displayed in the 12-hour US English date and time format.</p>
+             * <p>The expiration time in the US English date and time format, using the 12-hour clock.</p>
              * 
              * <strong>example:</strong>
              * <p>Oct 3, 2026 12:00:00 AM</p>
@@ -1038,7 +1086,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * ServerInstanceTypeInfo.
+             * <p>The instance type information.</p>
              */
             public Builder serverInstanceTypeInfo(ServerInstanceTypeInfo serverInstanceTypeInfo) {
                 this.serverInstanceTypeInfo = serverInstanceTypeInfo;
@@ -1046,7 +1094,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * ServerModelInfo.
+             * <p>The model workstation information. This parameter is returned when a real model ID is configured for the delivery group.</p>
              */
             public Builder serverModelInfo(ServerModelInfo serverModelInfo) {
                 this.serverModelInfo = serverModelInfo;
@@ -1076,7 +1124,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The category of the system cloud disk.</p>
+             * <p>The type of the system cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_essd</p>

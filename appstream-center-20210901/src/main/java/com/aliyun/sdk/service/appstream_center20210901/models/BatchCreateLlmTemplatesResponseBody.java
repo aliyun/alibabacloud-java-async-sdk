@@ -144,7 +144,7 @@ public class BatchCreateLlmTemplatesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The skipped model code.</p>
+             * <p>The code of the skipped model.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen3.5-plus</p>
@@ -155,7 +155,7 @@ public class BatchCreateLlmTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason for skipping.</p>
+             * <p>The reason why the item is skipped.</p>
              * 
              * <strong>example:</strong>
              * <p>LLM template already exists with same providerTemplateId and llmCode.</p>
@@ -267,7 +267,7 @@ public class BatchCreateLlmTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of successfully created models.</p>
+             * <p>The number of successfully created templates.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -278,7 +278,7 @@ public class BatchCreateLlmTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of requests.</p>
+             * <p>The total number of requested items.</p>
              * 
              * <strong>example:</strong>
              * <p>6</p>

@@ -26,14 +26,18 @@ public class BatchCreateLlmTemplatesRequest extends Request {
     private String modelTemplateId;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("ProviderName")
+    private String providerName;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("ProviderTemplateId")
-    @com.aliyun.core.annotation.Validation(required = true)
     private String providerTemplateId;
 
     private BatchCreateLlmTemplatesRequest(Builder builder) {
         super(builder);
         this.llmTemplateItems = builder.llmTemplateItems;
         this.modelTemplateId = builder.modelTemplateId;
+        this.providerName = builder.providerName;
         this.providerTemplateId = builder.providerTemplateId;
     }
 
@@ -65,6 +69,13 @@ public class BatchCreateLlmTemplatesRequest extends Request {
     }
 
     /**
+     * @return providerName
+     */
+    public String getProviderName() {
+        return this.providerName;
+    }
+
+    /**
      * @return providerTemplateId
      */
     public String getProviderTemplateId() {
@@ -74,6 +85,7 @@ public class BatchCreateLlmTemplatesRequest extends Request {
     public static final class Builder extends Request.Builder<BatchCreateLlmTemplatesRequest, Builder> {
         private java.util.List<LlmTemplateItems> llmTemplateItems; 
         private String modelTemplateId; 
+        private String providerName; 
         private String providerTemplateId; 
 
         private Builder() {
@@ -84,6 +96,7 @@ public class BatchCreateLlmTemplatesRequest extends Request {
             super(request);
             this.llmTemplateItems = request.llmTemplateItems;
             this.modelTemplateId = request.modelTemplateId;
+            this.providerName = request.providerName;
             this.providerTemplateId = request.providerTemplateId;
         } 
 
@@ -109,8 +122,19 @@ public class BatchCreateLlmTemplatesRequest extends Request {
         }
 
         /**
+         * <p>To add an intelligent tier to the target business model group, set this parameter to wuying-preset. To add a configured route, set this parameter to wuying-routing, where the LlmCode of each item is RouterModelId. In this case, ModelTemplateId is required and is mutually exclusive with ProviderTemplateId.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>wuying-routing</p>
+         */
+        public Builder providerName(String providerName) {
+            this.putBodyParameter("ProviderName", providerName);
+            this.providerName = providerName;
+            return this;
+        }
+
+        /**
          * <p>The ID of the associated model provider template.</p>
-         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>mpt-xxxx</p>
@@ -220,7 +244,7 @@ public class BatchCreateLlmTemplatesRequest extends Request {
             } 
 
             /**
-             * <p>The JSON object for model configuration.</p>
+             * <p>The JSON object for the model configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -247,7 +271,7 @@ public class BatchCreateLlmTemplatesRequest extends Request {
             }
 
             /**
-             * <p>The model description.</p>
+             * <p>The description of the model.</p>
              * 
              * <strong>example:</strong>
              * <p>Qwen Plus series models</p>
@@ -269,7 +293,7 @@ public class BatchCreateLlmTemplatesRequest extends Request {
             }
 
             /**
-             * <p>The model code. The code must be unique under the same provider.</p>
+             * <p>The model code, which must be unique under the same provider.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen3.6-plus</p>
@@ -280,7 +304,7 @@ public class BatchCreateLlmTemplatesRequest extends Request {
             }
 
             /**
-             * <p>The model name.</p>
+             * <p>The name of the model.</p>
              * 
              * <strong>example:</strong>
              * <p>Qwen3.6-Plus</p>

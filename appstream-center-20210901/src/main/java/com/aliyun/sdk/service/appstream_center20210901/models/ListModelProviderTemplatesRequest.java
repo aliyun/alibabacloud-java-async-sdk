@@ -51,6 +51,10 @@ public class ListModelProviderTemplatesRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ProviderTemplateIds")
     private java.util.List<String> providerTemplateIds;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ProviderTypes")
+    private java.util.List<String> providerTypes;
+
     private ListModelProviderTemplatesRequest(Builder builder) {
         super(builder);
         this.agentPlatform = builder.agentPlatform;
@@ -61,6 +65,7 @@ public class ListModelProviderTemplatesRequest extends Request {
         this.pageSize = builder.pageSize;
         this.providerName = builder.providerName;
         this.providerTemplateIds = builder.providerTemplateIds;
+        this.providerTypes = builder.providerTypes;
     }
 
     public static Builder builder() {
@@ -132,6 +137,13 @@ public class ListModelProviderTemplatesRequest extends Request {
         return this.providerTemplateIds;
     }
 
+    /**
+     * @return providerTypes
+     */
+    public java.util.List<String> getProviderTypes() {
+        return this.providerTypes;
+    }
+
     public static final class Builder extends Request.Builder<ListModelProviderTemplatesRequest, Builder> {
         private String agentPlatform; 
         private String agentProvider; 
@@ -141,6 +153,7 @@ public class ListModelProviderTemplatesRequest extends Request {
         private Integer pageSize; 
         private String providerName; 
         private java.util.List<String> providerTemplateIds; 
+        private java.util.List<String> providerTypes; 
 
         private Builder() {
             super();
@@ -156,6 +169,7 @@ public class ListModelProviderTemplatesRequest extends Request {
             this.pageSize = request.pageSize;
             this.providerName = request.providerName;
             this.providerTemplateIds = request.providerTemplateIds;
+            this.providerTypes = request.providerTypes;
         } 
 
         /**
@@ -184,7 +198,7 @@ public class ListModelProviderTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The business type. Not all business types are supported. Only specific BizType values are supported. Refer to the valid values for the supported scope.</p>
+         * <p>The business type. Not all business types are supported. Only specific BizType values are supported. Refer to the valid values for details.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -197,7 +211,7 @@ public class ListModelProviderTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The model group ID.</p>
+         * <p>The filter for the model group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>mt-xxxx</p>
@@ -209,7 +223,7 @@ public class ListModelProviderTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The page number. The value starts from 1. Entering 0 or 1 returns the same result.</p>
+         * <p>The page number. Pages start from 1. Entering 0 or 1 returns the same result.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -233,7 +247,7 @@ public class ListModelProviderTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The model provider name.</p>
+         * <p>The filter for the model provider name.</p>
          * 
          * <strong>example:</strong>
          * <p>bailian</p>
@@ -245,12 +259,24 @@ public class ListModelProviderTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The model provider template IDs.</p>
+         * <p>The filter for the model provider template IDs.</p>
          */
         public Builder providerTemplateIds(java.util.List<String> providerTemplateIds) {
             String providerTemplateIdsShrink = shrink(providerTemplateIds, "ProviderTemplateIds", "json");
             this.putQueryParameter("ProviderTemplateIds", providerTemplateIdsShrink);
             this.providerTemplateIds = providerTemplateIds;
+            return this;
+        }
+
+        /**
+         * <p>Filters by provider type. Valid values: WuyingPlan, WuyingCredit, Managed, Custom, WuyingPreset, and WuyingRouting. The results match any of the selected types. If this parameter is not specified or is an empty array, no filtering by type is applied. If only WuyingPlan is selected and no filtering by model group or configuration ID is applied, only the latest matching configuration is displayed, and TotalCount is 0 or 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;Managed&quot;,&quot;Custom&quot;]</p>
+         */
+        public Builder providerTypes(java.util.List<String> providerTypes) {
+            this.putQueryParameter("ProviderTypes", providerTypes);
+            this.providerTypes = providerTypes;
             return this;
         }
 

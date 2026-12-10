@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ListModelProviderLlmCodesRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Capabilities")
+    private java.util.List<String> capabilities;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Language")
     private String language;
 
@@ -35,7 +39,6 @@ public class ListModelProviderLlmCodesRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("PageSize")
-    @com.aliyun.core.annotation.Validation(maximum = 1000)
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
@@ -45,7 +48,6 @@ public class ListModelProviderLlmCodesRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ProviderTemplateId")
-    @com.aliyun.core.annotation.Validation(required = true)
     private String providerTemplateId;
 
     @com.aliyun.core.annotation.Query
@@ -58,6 +60,7 @@ public class ListModelProviderLlmCodesRequest extends Request {
 
     private ListModelProviderLlmCodesRequest(Builder builder) {
         super(builder);
+        this.capabilities = builder.capabilities;
         this.language = builder.language;
         this.llmCode = builder.llmCode;
         this.modelBrands = builder.modelBrands;
@@ -80,6 +83,13 @@ public class ListModelProviderLlmCodesRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return capabilities
+     */
+    public java.util.List<String> getCapabilities() {
+        return this.capabilities;
     }
 
     /**
@@ -146,6 +156,7 @@ public class ListModelProviderLlmCodesRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ListModelProviderLlmCodesRequest, Builder> {
+        private java.util.List<String> capabilities; 
         private String language; 
         private String llmCode; 
         private java.util.List<String> modelBrands; 
@@ -162,6 +173,7 @@ public class ListModelProviderLlmCodesRequest extends Request {
 
         private Builder(ListModelProviderLlmCodesRequest request) {
             super(request);
+            this.capabilities = request.capabilities;
             this.language = request.language;
             this.llmCode = request.llmCode;
             this.modelBrands = request.modelBrands;
@@ -174,7 +186,19 @@ public class ListModelProviderLlmCodesRequest extends Request {
         } 
 
         /**
-         * <p>The display language for models. Valid values: zh-CN (Simplified Chinese), en-US (English), ja-JP (Japanese), and zh-TW (Traditional Chinese). Default value: zh-CN. Currently, zh-TW returns Simplified Chinese, and ja-JP returns English. If the text is not recorded in Model Studio or the English text is missing, the original source text is retained without automatic translation.</p>
+         * <p>The list of Wuying model catalog capabilities. This parameter takes effect only for wuying-plan and supports multi-select. Valid values: text-generation, reasoning, vision-understanding, image-generation, video-generation, and realtime-text-to-speech. Models that match any of the specified capabilities and meet other filter conditions are returned. If this parameter is not specified or an empty array is passed, models are not filtered by capability. If an invalid code is specified, the InvalidParameter.ValueInvalid error is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;reasoning&quot;,&quot;video-generation&quot;]</p>
+         */
+        public Builder capabilities(java.util.List<String> capabilities) {
+            this.putQueryParameter("Capabilities", capabilities);
+            this.capabilities = capabilities;
+            return this;
+        }
+
+        /**
+         * <p>The display language for models. Valid values: zh-CN (Simplified Chinese), en-US (English), ja-JP (Japanese), and zh-TW (Traditional Chinese). Default value: zh-CN. Currently, zh-TW returns Simplified Chinese, and ja-JP returns English. If a model is not included in Model Studio or the English text is missing, the original source text is retained without automatic translation.</p>
          * 
          * <strong>example:</strong>
          * <p>en-US</p>
@@ -186,7 +210,7 @@ public class ListModelProviderLlmCodesRequest extends Request {
         }
 
         /**
-         * <p>The LLM code for fuzzy match filtering.</p>
+         * <p>The LLM code used for fuzzy match filtering.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3-max</p>
@@ -198,7 +222,7 @@ public class ListModelProviderLlmCodesRequest extends Request {
         }
 
         /**
-         * <p>The list of model brands as a JSON array string. Supports multi-select filtering. Models matching any of the specified brands are returned.</p>
+         * <p>The list of model brands. This parameter is a JSON array string. Supports multi-select filtering. Models that match any of the specified brands are returned.</p>
          */
         public Builder modelBrands(java.util.List<String> modelBrands) {
             this.putQueryParameter("ModelBrands", modelBrands);
@@ -244,8 +268,7 @@ public class ListModelProviderLlmCodesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the provider template.</p>
-         * <p>This parameter is required.</p>
+         * <p>The ID of the provider template. This parameter is optional when you query the wuying-plan model pool. If you need to use saved provider credentials, specify the corresponding template ID.</p>
          * 
          * <strong>example:</strong>
          * <p>pt-xxx-001</p>
@@ -257,7 +280,7 @@ public class ListModelProviderLlmCodesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to filter models by recommendation status. If this parameter is not specified, models are not filtered by recommendation status.</p>
+         * <p>Specifies whether to filter recommended models. If this parameter is not specified, no filtering is applied based on recommendation status.</p>
          */
         public Builder recommended(Boolean recommended) {
             this.putQueryParameter("Recommended", recommended);
@@ -266,7 +289,7 @@ public class ListModelProviderLlmCodesRequest extends Request {
         }
 
         /**
-         * <p>The list of recommended tiers. This parameter takes effect only for wuying-plan. Models matching any of the selected tiers and meeting other filter conditions such as region and brand are returned. If this parameter is not specified or an empty array is passed, models are not filtered by tier.</p>
+         * <p>The list of recommendation levels. This parameter takes effect only for wuying-plan. Models that match any of the specified levels and meet other filter conditions such as region and brand are returned. If this parameter is not specified or an empty array is passed, models are not filtered by level.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;Standard&quot;,&quot;Advanced&quot;]</p>

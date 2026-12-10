@@ -22,9 +22,14 @@ public class DeleteLlmTemplateRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String llmTemplateId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ModelTemplateId")
+    private String modelTemplateId;
+
     private DeleteLlmTemplateRequest(Builder builder) {
         super(builder);
         this.llmTemplateId = builder.llmTemplateId;
+        this.modelTemplateId = builder.modelTemplateId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DeleteLlmTemplateRequest extends Request {
         return this.llmTemplateId;
     }
 
+    /**
+     * @return modelTemplateId
+     */
+    public String getModelTemplateId() {
+        return this.modelTemplateId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteLlmTemplateRequest, Builder> {
         private String llmTemplateId; 
+        private String modelTemplateId; 
 
         private Builder() {
             super();
@@ -57,11 +70,12 @@ public class DeleteLlmTemplateRequest extends Request {
         private Builder(DeleteLlmTemplateRequest request) {
             super(request);
             this.llmTemplateId = request.llmTemplateId;
+            this.modelTemplateId = request.modelTemplateId;
         } 
 
         /**
-         * <p>The ID of the model to be deleted. You can call <a href="~~ListLlmTemplates~~">ListLlmTemplates</a> to obtain the ID. Use the LlmTemplateId of the specific model. Do not use the model group ID or provider template ID.</p>
-         * <p>The model must exist and be manageable by the current account. If the model has been deleted or does not exist, LlmTemplate.NotFound is returned. For instructions on how to handle default models, see the operation description.</p>
+         * <p>The ID of the model to be deleted. You can call the <a href="~~ListLlmTemplates~~">ListLlmTemplates</a> operation to obtain the ID. Use the <code>LlmTemplateId</code> of the specific model, and do not use the model group ID or provider template ID.</p>
+         * <p>The model must exist and be manageable by the current account. If the model has been deleted or does not exist, <code>LlmTemplate.NotFound</code> is returned. For the procedure to handle default models, see the operation description.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -70,6 +84,18 @@ public class DeleteLlmTemplateRequest extends Request {
         public Builder llmTemplateId(String llmTemplateId) {
             this.putQueryParameter("LlmTemplateId", llmTemplateId);
             this.llmTemplateId = llmTemplateId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the target business group. This parameter is required when you remove an intelligent gear, and optional when you remove a Wuying directory model or intelligent routing. If specified, only model templates in the current group are matched.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mt-xxxxxxxx</p>
+         */
+        public Builder modelTemplateId(String modelTemplateId) {
+            this.putQueryParameter("ModelTemplateId", modelTemplateId);
+            this.modelTemplateId = modelTemplateId;
             return this;
         }
 

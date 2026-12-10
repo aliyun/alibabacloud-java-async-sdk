@@ -114,7 +114,7 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the current returned page.</p>
+         * <p>The current page number of the query results.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -147,7 +147,7 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of returned entries.</p>
+         * <p>The total number of query results.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -169,6 +169,87 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
      *
      * <p>ListModelProviderTemplatesResponseBody</p>
      */
+    public static class ModelTemplates extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("ModelTemplateId")
+        private String modelTemplateId;
+
+        @com.aliyun.core.annotation.NameInMap("ModelTemplateName")
+        private String modelTemplateName;
+
+        private ModelTemplates(Builder builder) {
+            this.modelTemplateId = builder.modelTemplateId;
+            this.modelTemplateName = builder.modelTemplateName;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ModelTemplates create() {
+            return builder().build();
+        }
+
+        /**
+         * @return modelTemplateId
+         */
+        public String getModelTemplateId() {
+            return this.modelTemplateId;
+        }
+
+        /**
+         * @return modelTemplateName
+         */
+        public String getModelTemplateName() {
+            return this.modelTemplateName;
+        }
+
+        public static final class Builder {
+            private String modelTemplateId; 
+            private String modelTemplateName; 
+
+            private Builder() {
+            } 
+
+            private Builder(ModelTemplates model) {
+                this.modelTemplateId = model.modelTemplateId;
+                this.modelTemplateName = model.modelTemplateName;
+            } 
+
+            /**
+             * <p>The model group ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>mt-123456</p>
+             */
+            public Builder modelTemplateId(String modelTemplateId) {
+                this.modelTemplateId = modelTemplateId;
+                return this;
+            }
+
+            /**
+             * <p>The current name of the model group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>R&amp;D group</p>
+             */
+            public Builder modelTemplateName(String modelTemplateName) {
+                this.modelTemplateName = modelTemplateName;
+                return this;
+            }
+
+            public ModelTemplates build() {
+                return new ModelTemplates(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListModelProviderTemplatesResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListModelProviderTemplatesResponseBody</p>
+     */
     public static class Data extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Config")
         private String config;
@@ -178,6 +259,14 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("EnableWuyingProxy")
         private Boolean enableWuyingProxy;
+
+        @com.aliyun.core.annotation.NameInMap("ModelCount")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private Integer modelCount;
+
+        @com.aliyun.core.annotation.NameInMap("ModelTemplates")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private java.util.List<ModelTemplates> modelTemplates;
 
         @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
@@ -191,6 +280,10 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ProviderType")
         private String providerType;
 
+        @com.aliyun.core.annotation.NameInMap("SupportConnectionTest")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private Boolean supportConnectionTest;
+
         @com.aliyun.core.annotation.NameInMap("WuyingProviderKey")
         private String wuyingProviderKey;
 
@@ -198,10 +291,13 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
             this.config = builder.config;
             this.description = builder.description;
             this.enableWuyingProxy = builder.enableWuyingProxy;
+            this.modelCount = builder.modelCount;
+            this.modelTemplates = builder.modelTemplates;
             this.name = builder.name;
             this.providerName = builder.providerName;
             this.providerTemplateId = builder.providerTemplateId;
             this.providerType = builder.providerType;
+            this.supportConnectionTest = builder.supportConnectionTest;
             this.wuyingProviderKey = builder.wuyingProviderKey;
         }
 
@@ -235,6 +331,20 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
         }
 
         /**
+         * @return modelCount
+         */
+        public Integer getModelCount() {
+            return this.modelCount;
+        }
+
+        /**
+         * @return modelTemplates
+         */
+        public java.util.List<ModelTemplates> getModelTemplates() {
+            return this.modelTemplates;
+        }
+
+        /**
          * @return name
          */
         public String getName() {
@@ -263,6 +373,13 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
         }
 
         /**
+         * @return supportConnectionTest
+         */
+        public Boolean getSupportConnectionTest() {
+            return this.supportConnectionTest;
+        }
+
+        /**
          * @return wuyingProviderKey
          */
         public String getWuyingProviderKey() {
@@ -273,10 +390,13 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
             private String config; 
             private String description; 
             private Boolean enableWuyingProxy; 
+            private Integer modelCount; 
+            private java.util.List<ModelTemplates> modelTemplates; 
             private String name; 
             private String providerName; 
             private String providerTemplateId; 
             private String providerType; 
+            private Boolean supportConnectionTest; 
             private String wuyingProviderKey; 
 
             private Builder() {
@@ -286,15 +406,18 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
                 this.config = model.config;
                 this.description = model.description;
                 this.enableWuyingProxy = model.enableWuyingProxy;
+                this.modelCount = model.modelCount;
+                this.modelTemplates = model.modelTemplates;
                 this.name = model.name;
                 this.providerName = model.providerName;
                 this.providerTemplateId = model.providerTemplateId;
                 this.providerType = model.providerType;
+                this.supportConnectionTest = model.supportConnectionTest;
                 this.wuyingProviderKey = model.wuyingProviderKey;
             } 
 
             /**
-             * <p>The JSON object for the model provider configuration.</p>
+             * <p>The JSON object of the model provider configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -309,7 +432,7 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model provider template description.</p>
+             * <p>The description of the model provider template.</p>
              * 
              * <strong>example:</strong>
              * <p>Alibaba Cloud Model Studio provider</p>
@@ -320,7 +443,7 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the Wuying security gateway proxy is enabled.</p>
+             * <p>Indicates whether the Wuying security gateway proxy is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -331,7 +454,31 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model provider template name.</p>
+             * <p>The number of added models visible to the caller under this configuration. If the configuration is empty, 0 is returned.</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder modelCount(Integer modelCount) {
+                this.modelCount = modelCount;
+                return this;
+            }
+
+            /**
+             * <p>The visible model groups that the provider configuration has joined. The groups are sorted by group ID in ascending order. If no groups are joined, an empty array is returned.</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[{&quot;ModelTemplateId&quot;:&quot;mt-123456&quot;,&quot;ModelTemplateName&quot;:&quot;研发组&quot;}]</p>
+             */
+            public Builder modelTemplates(java.util.List<ModelTemplates> modelTemplates) {
+                this.modelTemplates = modelTemplates;
+                return this;
+            }
+
+            /**
+             * <p>The name of the model provider template.</p>
              * 
              * <strong>example:</strong>
              * <p>Alibaba Cloud Model Studio</p>
@@ -342,7 +489,7 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model provider name.</p>
+             * <p>The name of the model provider.</p>
              * 
              * <strong>example:</strong>
              * <p>bailian</p>
@@ -371,6 +518,18 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
              */
             public Builder providerType(String providerType) {
                 this.providerType = providerType;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether the platform supports connection tests for the provider configuration. A value of true indicates that connection tests are supported. A value of false indicates that connection tests are not supported. This field does not indicate whether the current credentials are valid.</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder supportConnectionTest(Boolean supportConnectionTest) {
+                this.supportConnectionTest = supportConnectionTest;
                 return this;
             }
 

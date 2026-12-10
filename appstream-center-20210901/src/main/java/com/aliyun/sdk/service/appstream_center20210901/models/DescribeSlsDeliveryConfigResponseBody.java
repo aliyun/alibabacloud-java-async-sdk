@@ -67,7 +67,7 @@ public class DescribeSlsDeliveryConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of delivery configurations that match the filter conditions. If no configurations match the conditions, an empty list is returned.</p>
+         * <p>The list of delivery configurations that match the filter conditions. If no configurations match, an empty list is returned.</p>
          */
         public Builder deliveryConfigs(java.util.List<DeliveryConfigs> deliveryConfigs) {
             this.deliveryConfigs = deliveryConfigs;
@@ -75,7 +75,7 @@ public class DescribeSlsDeliveryConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID, which is used to locate this call.</p>
          * 
          * <strong>example:</strong>
          * <p>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</p>
@@ -159,8 +159,8 @@ public class DescribeSlsDeliveryConfigResponseBody extends TeaModel {
              * <ul>
              * <li><code>Stopped</code>: Delivery is stopped.</li>
              * <li><code>Enabled</code>: Delivery is enabled.</li>
-             * <li><code>AbnormalLogstoreDeleted</code>: Delivery is abnormal because the destination Logstore is deleted.</li>
-             * <li><code>AbnormalProjectDeleted</code>: Delivery is abnormal because the destination project is deleted.</li>
+             * <li><code>AbnormalLogstoreDeleted</code>: The destination Logstore is deleted, causing a delivery exception.</li>
+             * <li><code>AbnormalProjectDeleted</code>: The destination project is deleted, causing a delivery exception.</li>
              * </ul>
              * 
              * <strong>example:</strong>

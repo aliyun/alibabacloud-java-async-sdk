@@ -129,7 +129,7 @@ public class UpdateModelProviderTemplateRequest extends Request {
          * <p>The description of the model provider template.</p>
          * 
          * <strong>example:</strong>
-         * <p>阿里云百炼服务商</p>
+         * <p>Alibaba Cloud Model Studio provider</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("Description", description);
@@ -138,7 +138,7 @@ public class UpdateModelProviderTemplateRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the WUYING security gateway proxy.</p>
+         * <p>Specifies whether to enable the Wuying secure gateway proxy.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -153,7 +153,7 @@ public class UpdateModelProviderTemplateRequest extends Request {
          * <p>The name of the model provider template.</p>
          * 
          * <strong>example:</strong>
-         * <p>阿里云百炼</p>
+         * <p>Alibaba Cloud Model Studio</p>
          */
         public Builder name(String name) {
             this.putBodyParameter("Name", name);
@@ -247,7 +247,7 @@ public class UpdateModelProviderTemplateRequest extends Request {
             } 
 
             /**
-             * <p>The API key of the model service, used for authentication. The key is stored in encrypted form after creation.</p>
+             * <p>The API key of the model service, used for authentication. The key is encrypted and stored after creation.</p>
              * 
              * <strong>example:</strong>
              * <p>sk-xxxxxxxxxxxxxxxxxxxx</p>
@@ -269,7 +269,7 @@ public class UpdateModelProviderTemplateRequest extends Request {
             }
 
             /**
-             * <p>The base URL of the model service API.</p>
+             * <p>The base API URL of the model service.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://dashscope.aliyuncs.com/compatible-mode/v1">https://dashscope.aliyuncs.com/compatible-mode/v1</a></p>

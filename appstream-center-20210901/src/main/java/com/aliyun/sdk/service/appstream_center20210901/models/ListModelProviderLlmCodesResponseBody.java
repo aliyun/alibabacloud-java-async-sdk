@@ -106,7 +106,7 @@ public class ListModelProviderLlmCodesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The paginated data object that contains the list of LLM information.</p>
+         * <p>The paginated data object that contains a list of LLM information.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -136,7 +136,7 @@ public class ListModelProviderLlmCodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID, which is used to uniquely identify the request.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX</p>
@@ -216,7 +216,7 @@ public class ListModelProviderLlmCodesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The upper limit of the multiplier. An empty value indicates no upper limit. For example, if the minimum multiplier is 1 and the maximum multiplier is empty, it is displayed as starting from 1x.</p>
+             * <p>The upper limit of the multiplier. An empty value indicates no upper limit. For example, if the minimum value is 1 and the maximum value is empty, it is displayed as starting from 1x.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -227,7 +227,7 @@ public class ListModelProviderLlmCodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lower limit of the multiplier. When this value is equal to the maximum multiplier, it represents a fixed multiplier. For example, if both the minimum and maximum multipliers are 2, it is displayed as 2x.</p>
+             * <p>The lower limit of the multiplier. If this value is equal to the maximum value, it is a fixed multiplier. For example, if both the minimum and maximum values are 2, it is displayed as 2x.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -509,6 +509,9 @@ public class ListModelProviderLlmCodesResponseBody extends TeaModel {
      * <p>ListModelProviderLlmCodesResponseBody</p>
      */
     public static class LlmInfoList extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Capabilities")
+        private java.util.List<String> capabilities;
+
         @com.aliyun.core.annotation.NameInMap("CreditMultiplier")
         private CreditMultiplier creditMultiplier;
 
@@ -549,6 +552,7 @@ public class ListModelProviderLlmCodesResponseBody extends TeaModel {
         private String riskType;
 
         private LlmInfoList(Builder builder) {
+            this.capabilities = builder.capabilities;
             this.creditMultiplier = builder.creditMultiplier;
             this.description = builder.description;
             this.features = builder.features;
@@ -570,6 +574,13 @@ public class ListModelProviderLlmCodesResponseBody extends TeaModel {
 
         public static LlmInfoList create() {
             return builder().build();
+        }
+
+        /**
+         * @return capabilities
+         */
+        public java.util.List<String> getCapabilities() {
+            return this.capabilities;
         }
 
         /**
@@ -664,6 +675,7 @@ public class ListModelProviderLlmCodesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private java.util.List<String> capabilities; 
             private CreditMultiplier creditMultiplier; 
             private String description; 
             private java.util.List<String> features; 
@@ -682,6 +694,7 @@ public class ListModelProviderLlmCodesResponseBody extends TeaModel {
             } 
 
             private Builder(LlmInfoList model) {
+                this.capabilities = model.capabilities;
                 this.creditMultiplier = model.creditMultiplier;
                 this.description = model.description;
                 this.features = model.features;
@@ -698,6 +711,14 @@ public class ListModelProviderLlmCodesResponseBody extends TeaModel {
             } 
 
             /**
+             * <p>The catalog capability codes matched by the model. This parameter is returned only for wuying-plan. An empty array is returned if no capabilities are matched.</p>
+             */
+            public Builder capabilities(java.util.List<String> capabilities) {
+                this.capabilities = capabilities;
+                return this;
+            }
+
+            /**
              * <p>The credit consumption multiplier. An empty value indicates that the model does not participate in credit billing.</p>
              */
             public Builder creditMultiplier(CreditMultiplier creditMultiplier) {
@@ -709,7 +730,7 @@ public class ListModelProviderLlmCodesResponseBody extends TeaModel {
              * <p>The model description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Qwen image generation model, supporting text-to-image and image editing capabilities</p>
+             * <p>Qwen image generation model that supports text-to-image generation and image editing</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -755,7 +776,7 @@ public class ListModelProviderLlmCodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model information, such as context window size and maximum input/output tokens.</p>
+             * <p>The model information, such as the context window size and the maximum number of input/output tokens.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;contextWindow&quot;:1000000,&quot;maxInputTokens&quot;:991808,&quot;maxReasoningTokens&quot;:262144,&quot;reasoningMaxInputTokens&quot;:983616,&quot;maxOutputTokens&quot;:131072,&quot;reasoningMaxOutputTokens&quot;:131072}</p>
@@ -807,7 +828,7 @@ public class ListModelProviderLlmCodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the model is recommended. This is a tri-state parameter. A value of true indicates that the model is recommended for display. A value of false indicates that the model is explicitly not recommended. A value of null indicates that the parameter is not applicable, such as for non-Bailian models or unannotated models.</p>
+             * <p>Indicates whether the model is recommended. This is a tri-state parameter. Valid values: true (recommended for display), false (explicitly not recommended), and null (not applicable, such as non-Bailian or unannotated models).</p>
              */
             public Builder recommended(Boolean recommended) {
                 this.recommended = recommended;
@@ -872,7 +893,7 @@ public class ListModelProviderLlmCodesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of LLM information.</p>
+             * <p>The LLM information list.</p>
              */
             public Builder llmInfoList(java.util.List<LlmInfoList> llmInfoList) {
                 this.llmInfoList = llmInfoList;

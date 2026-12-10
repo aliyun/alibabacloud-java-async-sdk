@@ -150,7 +150,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The workstation information list.</p>
+         * <p>The list of workstation information.</p>
          */
         public Builder wuyingServerList(java.util.List<WuyingServerList> wuyingServerList) {
             this.wuyingServerList = wuyingServerList;
@@ -255,7 +255,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The category of the data cloud disk.</p>
+             * <p>The data cloud disk type.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_auto</p>
@@ -266,7 +266,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the data cloud disk.</p>
+             * <p>The data cloud disk ID.</p>
              * 
              * <strong>example:</strong>
              * <p>d-bp1234567890abcde</p>
@@ -277,7 +277,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The serial number of the data cloud disk.</p>
+             * <p>The data cloud disk sequence number.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -288,7 +288,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The performance level of the data cloud disk.</p>
+             * <p>The data cloud disk performance level.</p>
              * 
              * <strong>example:</strong>
              * <p>PL0</p>
@@ -299,7 +299,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the data cloud disk, in GB.</p>
+             * <p>The data cloud disk size in GB.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -380,7 +380,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the ENI.</p>
+             * <p>The ID of the elastic network interface.</p>
              * 
              * <strong>example:</strong>
              * <p>eni-uf65b****dfnt3wb</p>
@@ -450,7 +450,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the IP address is the primary private IP address. A value of true indicates that it is the primary private IP address. A value of false indicates that it is a secondary private IP address.</p>
+             * <p>Specifies whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -608,7 +608,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
              * <p>The GPU memory size in MB.</p>
              * 
              * <strong>example:</strong>
-             * <p>196,608</p>
+             * <p>196608</p>
              */
             public Builder gpuMemory(Integer gpuMemory) {
                 this.gpuMemory = gpuMemory;
@@ -616,7 +616,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the GPU specifications.</p>
+             * <p>The GPU specification description.</p>
              * 
              * <strong>example:</strong>
              * <p>NVIDIA T4</p>
@@ -630,7 +630,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
              * <p>The memory size in MB.</p>
              * 
              * <strong>example:</strong>
-             * <p>393,216</p>
+             * <p>393216</p>
              */
             public Builder memory(Integer memory) {
                 this.memory = memory;
@@ -812,7 +812,10 @@ public class ListWuyingServerResponseBody extends TeaModel {
             } 
 
             /**
-             * InferenceEngine.
+             * <p>The default inference engine in the deployment configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vLLM</p>
              */
             public Builder inferenceEngine(String inferenceEngine) {
                 this.inferenceEngine = inferenceEngine;
@@ -820,7 +823,10 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * InputModalities.
+             * <p>The list of model input modalities.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;text&quot;]</p>
              */
             public Builder inputModalities(java.util.List<String> inputModalities) {
                 this.inputModalities = inputModalities;
@@ -828,7 +834,10 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * MaxModelLen.
+             * <p>The maximum context length in the runtime configuration, in tokens.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>16384</p>
              */
             public Builder maxModelLen(Long maxModelLen) {
                 this.maxModelLen = maxModelLen;
@@ -836,7 +845,10 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * MaxNumSeqs.
+             * <p>The maximum concurrency in the runtime configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4</p>
              */
             public Builder maxNumSeqs(Integer maxNumSeqs) {
                 this.maxNumSeqs = maxNumSeqs;
@@ -844,7 +856,10 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * ModelAccessMethod.
+             * <p>The model access method. A value of Normal indicates standard access, and a value of Lan indicates local area network (LAN) access.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Lan</p>
              */
             public Builder modelAccessMethod(String modelAccessMethod) {
                 this.modelAccessMethod = modelAccessMethod;
@@ -852,7 +867,10 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * ModelId.
+             * <p>The ID of the real model associated with the workspace.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>demo-model</p>
              */
             public Builder modelId(String modelId) {
                 this.modelId = modelId;
@@ -860,7 +878,10 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * ModelName.
+             * <p>The display name of the model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sample model</p>
              */
             public Builder modelName(String modelName) {
                 this.modelName = modelName;
@@ -868,7 +889,10 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * ModelServiceInferenceStatus.
+             * <p>The model service inference status reported by the unique persistent session of the workstation. This field is omitted when no available status is present.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Running</p>
              */
             public Builder modelServiceInferenceStatus(String modelServiceInferenceStatus) {
                 this.modelServiceInferenceStatus = modelServiceInferenceStatus;
@@ -876,7 +900,10 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * OutputModalities.
+             * <p>The list of model output modalities.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;text&quot;]</p>
              */
             public Builder outputModalities(java.util.List<String> outputModalities) {
                 this.outputModalities = outputModalities;
@@ -884,7 +911,10 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * ServedModelName.
+             * <p>The custom model ID used when accessing the model service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>demo-model</p>
              */
             public Builder servedModelName(String servedModelName) {
                 this.servedModelName = servedModelName;
@@ -962,7 +992,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID.</p>
+             * <p>The ID of the user.</p>
              * 
              * <strong>example:</strong>
              * <p>user1</p>
@@ -1565,7 +1595,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The status of adding to the virtual node pool.</p>
+             * <p>The status of joining a virtual node pool.</p>
              * 
              * <strong>example:</strong>
              * <p>Added</p>
@@ -1576,7 +1606,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UID of the tenant.</p>
+             * <p>The tenant UID.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123456</p>
@@ -1587,7 +1617,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The bandwidth, in Mbit/s.</p>
+             * <p>The bandwidth in Mbit/s.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1598,7 +1628,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID.</p>
+             * <p>The region.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -1672,7 +1702,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The FOTA version number.</p>
+             * <p>The FOTA version.</p>
              * 
              * <strong>example:</strong>
              * <p>2.0.0</p>
@@ -1694,7 +1724,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the image.</p>
+             * <p>The image name.</p>
              * 
              * <strong>example:</strong>
              * <p>Alibaba Cloud Linux 3.2104 LTS 64-bit</p>
@@ -1705,7 +1735,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of workstation instance information.</p>
+             * <p>The list of workspace instance information.</p>
              */
             public Builder instanceInfoList(java.util.List<InstanceInfoList> instanceInfoList) {
                 this.instanceInfoList = instanceInfoList;
@@ -1713,7 +1743,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum price for the spot instance.</p>
+             * <p>The maximum price of a spot instance.</p>
              * 
              * <strong>example:</strong>
              * <p>0.5</p>
@@ -1746,7 +1776,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the office network.</p>
+             * <p>The office network name.</p>
              * 
              * <strong>example:</strong>
              * <p>exampleOfficeSite</p>
@@ -1757,7 +1787,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network type.</p>
+             * <p>The office network type.</p>
              * 
              * <strong>example:</strong>
              * <p>SIMPLE</p>
@@ -1768,7 +1798,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the operating system.</p>
+             * <p>The operating system type.</p>
              * 
              * <strong>example:</strong>
              * <p>Linux</p>
@@ -1795,7 +1825,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource session status.</p>
+             * <p>The status of the resource session.</p>
              * 
              * <strong>example:</strong>
              * <p>Connected</p>
@@ -1822,7 +1852,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * ServerModelInfo.
+             * <p>The model workspace information. This parameter is returned when a real model ID is configured for the delivery group.</p>
              */
             public Builder serverModelInfo(ServerModelInfo serverModelInfo) {
                 this.serverModelInfo = serverModelInfo;
@@ -1871,7 +1901,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The category of the system cloud disk.</p>
+             * <p>The system cloud disk type.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_auto</p>
@@ -1893,7 +1923,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The performance level of the system cloud disk.</p>
+             * <p>The system cloud disk performance level.</p>
              * 
              * <strong>example:</strong>
              * <p>PL0</p>
@@ -1904,7 +1934,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the system cloud disk in GB.</p>
+             * <p>The system cloud disk size in GB.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1956,7 +1986,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a Virtual Kubelet upgrade is required.</p>
+             * <p>Specifies whether a Virtual Kubelet upgrade is required.</p>
              */
             public Builder vkUpgradeNeeded(Boolean vkUpgradeNeeded) {
                 this.vkUpgradeNeeded = vkUpgradeNeeded;
@@ -1986,7 +2016,7 @@ public class ListWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the workstation.</p>
+             * <p>The workstation name.</p>
              * 
              * <strong>example:</strong>
              * <p>exampleServerName</p>

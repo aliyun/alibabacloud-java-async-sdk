@@ -169,7 +169,7 @@ public class SendRuntimeQrCodeConfigChannelMessageRequest extends Request {
         }
 
         /**
-         * <p>The runtime environment type of the runtime resource. Currently, only CloudDesktop is supported.</p>
+         * <p>The runtime environment type. Only CloudDesktop (cloud desktop) is supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

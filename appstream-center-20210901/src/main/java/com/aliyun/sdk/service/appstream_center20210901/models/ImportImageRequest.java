@@ -288,7 +288,7 @@ public class ImportImageRequest extends Request {
         }
 
         /**
-         * <p>The image boot mode. Valid values:</p>
+         * <p>The boot mode of the image. Valid values:</p>
          * <ul>
          * <li>BIOS: Legacy BIOS boot.</li>
          * <li>UEFI: UEFI boot.</li>
@@ -307,7 +307,7 @@ public class ImportImageRequest extends Request {
          * <p>The description of the image.</p>
          * 
          * <strong>example:</strong>
-         * <p>Custom Cloud Desktop image</p>
+         * <p>Custom image for Cloud Desktop</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("Description", description);
@@ -401,7 +401,7 @@ public class ImportImageRequest extends Request {
         }
 
         /**
-         * <p>The complete OSS object URL of the image file to be imported, including the bucket domain name and file path. The file must be uploaded before you call this operation. Example: <a href="https://BucketName.oss-cn-hangzhou.aliyuncs.com/FilePath">https://BucketName.oss-cn-hangzhou.aliyuncs.com/FilePath</a>.</p>
+         * <p>The complete OSS object address of the image file to be imported, including the bucket domain name and file path. The file must be uploaded before you call this operation. You can obtain this address in the OSS console.</p>
          */
         public Builder ossObjectPath(String ossObjectPath) {
             this.putBodyParameter("OssObjectPath", ossObjectPath);
@@ -410,7 +410,7 @@ public class ImportImageRequest extends Request {
         }
 
         /**
-         * <p>The product type. Currently, only CloudDesktop (Cloud Desktop) is supported.</p>
+         * <p>The product type. Currently, only CloudDesktop is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>CloudDesktop</p>
@@ -422,7 +422,7 @@ public class ImportImageRequest extends Request {
         }
 
         /**
-         * <p>The image connection protocol. Valid values: ASP and HDX. Default value: ASP.</p>
+         * <p>The connection protocol of the image. Valid values: ASP and HDX. Default value: ASP.</p>
          * 
          * <strong>example:</strong>
          * <p>ASP</p>

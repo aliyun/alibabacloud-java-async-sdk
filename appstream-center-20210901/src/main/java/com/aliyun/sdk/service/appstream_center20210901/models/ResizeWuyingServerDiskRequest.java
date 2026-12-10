@@ -101,7 +101,7 @@ public class ResizeWuyingServerDiskRequest extends Request {
         } 
 
         /**
-         * <p>The size and specifications of the data cloud disks.</p>
+         * <p>The size and specification configurations of the data cloud disks.</p>
          */
         public Builder dataDiskList(java.util.List<DataDiskList> dataDiskList) {
             String dataDiskListShrink = shrink(dataDiskList, "DataDiskList", "json");

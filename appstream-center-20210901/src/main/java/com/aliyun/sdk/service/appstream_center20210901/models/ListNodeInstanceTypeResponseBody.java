@@ -114,7 +114,7 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the query results currently displayed.</p>
+         * <p>The page number of the current query results.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -411,7 +411,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             } 
 
             /**
-             * DefaultInferenceEngine.
+             * <p>The default inference engine of the model for the current specification. This parameter is empty if it is not configured.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vLLM</p>
              */
             public Builder defaultInferenceEngine(String defaultInferenceEngine) {
                 this.defaultInferenceEngine = defaultInferenceEngine;
@@ -419,7 +422,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * Description.
+             * <p>The model description returned in the requested language. If the corresponding text is missing, the description falls back to zh-CN.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Supports text generation</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -427,7 +433,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * FirstTokenLatencySeconds.
+             * <p>The reference first token latency, in seconds. This parameter is empty if it is not evaluated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.5</p>
              */
             public Builder firstTokenLatencySeconds(Double firstTokenLatencySeconds) {
                 this.firstTokenLatencySeconds = firstTokenLatencySeconds;
@@ -435,7 +444,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * ImageId.
+             * <p>The ID of the central image used by the model for the current specification.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>m-example-image</p>
              */
             public Builder imageId(String imageId) {
                 this.imageId = imageId;
@@ -443,7 +455,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * InputModalities.
+             * <p>The list of input modalities.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;text&quot;]</p>
              */
             public Builder inputModalities(java.util.List<String> inputModalities) {
                 this.inputModalities = inputModalities;
@@ -451,7 +466,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * MachineInputTokensPerSecond.
+             * <p>The reference machine input processing speed, in tokens/s. This parameter is empty if it is not configured.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>500</p>
              */
             public Builder machineInputTokensPerSecond(Long machineInputTokensPerSecond) {
                 this.machineInputTokensPerSecond = machineInputTokensPerSecond;
@@ -459,7 +477,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * MachineOutputTokensPerSecond.
+             * <p>The reference machine output processing speed, in tokens/s. This parameter is empty if it is not configured.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>70</p>
              */
             public Builder machineOutputTokensPerSecond(Long machineOutputTokensPerSecond) {
                 this.machineOutputTokensPerSecond = machineOutputTokensPerSecond;
@@ -467,7 +488,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * MaxModelLen.
+             * <p>The default maximum context, in tokens.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>32768</p>
              */
             public Builder maxModelLen(Long maxModelLen) {
                 this.maxModelLen = maxModelLen;
@@ -475,7 +499,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * MaxModelLenMax.
+             * <p>The upper limit of the configurable maximum contextual length, in tokens, including the border.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>65536</p>
              */
             public Builder maxModelLenMax(Long maxModelLenMax) {
                 this.maxModelLenMax = maxModelLenMax;
@@ -483,7 +510,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * MaxModelLenMin.
+             * <p>The lower limit of the configurable maximum contextual length, in tokens, including the border.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1024</p>
              */
             public Builder maxModelLenMin(Long maxModelLenMin) {
                 this.maxModelLenMin = maxModelLenMin;
@@ -491,7 +521,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * MaxNumSeqsMax.
+             * <p>The upper limit of the configurable maximum concurrency. The boundary value is included.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>16</p>
              */
             public Builder maxNumSeqsMax(Integer maxNumSeqsMax) {
                 this.maxNumSeqsMax = maxNumSeqsMax;
@@ -499,7 +532,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * MaxNumSeqsMin.
+             * <p>The lower limit of the configurable maximum concurrency. The boundary value is included.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder maxNumSeqsMin(Integer maxNumSeqsMin) {
                 this.maxNumSeqsMin = maxNumSeqsMin;
@@ -507,7 +543,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * ModelId.
+             * <p>The model ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>demo-model</p>
              */
             public Builder modelId(String modelId) {
                 this.modelId = modelId;
@@ -515,7 +554,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * ModelName.
+             * <p>The display name of the model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sample model</p>
              */
             public Builder modelName(String modelName) {
                 this.modelName = modelName;
@@ -523,7 +565,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * OutputModalities.
+             * <p>The list of output modalities.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;text&quot;]</p>
              */
             public Builder outputModalities(java.util.List<String> outputModalities) {
                 this.outputModalities = outputModalities;
@@ -531,7 +576,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * Recommended.
+             * <p>Specifies whether the model is recommended to use the current specification. If this parameter is not configured, the value is false.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder recommended(Boolean recommended) {
                 this.recommended = recommended;
@@ -539,7 +587,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * RecommendedMaxNumSeqs.
+             * <p>The recommended maximum concurrency.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>8</p>
              */
             public Builder recommendedMaxNumSeqs(Integer recommendedMaxNumSeqs) {
                 this.recommendedMaxNumSeqs = recommendedMaxNumSeqs;
@@ -747,7 +798,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * EcsGpuMemory.
+             * <p>The GPU memory capacity of a single full card, in MB. This parameter is empty if it is not configured.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>49152</p>
              */
             public Builder ecsGpuMemory(Integer ecsGpuMemory) {
                 this.ecsGpuMemory = ecsGpuMemory;
@@ -766,7 +820,7 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The GPU memory size. Unit: MB.</p>
+             * <p>The size of the GPU memory, in MB.</p>
              * 
              * <strong>example:</strong>
              * <p>8192</p>
@@ -777,7 +831,10 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * GpuSpec.
+             * <p>The GPU model for model configuration specifications.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>RTX 5880</p>
              */
             public Builder gpuSpec(String gpuSpec) {
                 this.gpuSpec = gpuSpec;
@@ -785,24 +842,24 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of concurrent sessions, which is the number of sessions that can be simultaneously connected to a single resource. If too many sessions are connected at the same time, the application experience may degrade. The valid values vary depending on the resource specification. The valid values for each resource specification are as follows:</p>
+             * <p>The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource at the same time. If too many sessions are connected at the same time, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:</p>
              * <ul>
-             * <li>appstreaming.general.2c4g: 1</li>
-             * <li>appstreaming.general.4c8g: 1 to 2</li>
-             * <li>appstreaming.general.8c16g: 1 to 4</li>
-             * <li>appstreaming.vgpu.8c16g.4g: 1 to 4</li>
-             * <li>appstreaming.vgpu.8c31g.16g: 1 to 4</li>
-             * <li>appstreaming.vgpu.14c93g.12g: 1 to 7</li>
-             * <li>appstreaming.vgpu.4c10g.2gt4: 1 to 2</li>
-             * <li>appstreaming.vgpu.4c16g.2ga10: 1 to 2</li>
-             * <li>appstreaming.vgpu.8c16g.4g: 1 to 4</li>
-             * <li>appstreaming.vgpu.8c31g.16g: 1 to 4</li>
-             * <li>appstreaming.vgpu.8c16g.4gt4: 1 to 4</li>
-             * <li>appstreaming.vgpu.8c32g.4ga10: 1 to 4</li>
-             * <li>appstreaming.vgpu.12c46g.11g28: 1 to 6</li>
-             * <li>appstreaming.vgpu.14c93g.12g: 1 to 7</li>
-             * <li>appstreaming.vgpu.16c32g.8g: 1 to 8</li>
-             * <li>appstreaming.vgpu.16c62g.8ga10: 1 to 8</li>
+             * <li>appstreaming.general.2c4g: 1.</li>
+             * <li>appstreaming.general.4c8g: 1 to 2.</li>
+             * <li>appstreaming.general.8c16g: 1 to 4.</li>
+             * <li>appstreaming.vgpu.8c16g.4g: 1 to 4.</li>
+             * <li>appstreaming.vgpu.8c31g.16g: 1 to 4.</li>
+             * <li>appstreaming.vgpu.14c93g.12g: 1 to 7.</li>
+             * <li>appstreaming.vgpu.4c10g.2gt4: 1 to 2.</li>
+             * <li>appstreaming.vgpu.4c16g.2ga10: 1 to 2.</li>
+             * <li>appstreaming.vgpu.8c16g.4g: 1 to 4.</li>
+             * <li>appstreaming.vgpu.8c31g.16g: 1 to 4.</li>
+             * <li>appstreaming.vgpu.8c16g.4gt4: 1 to 4.</li>
+             * <li>appstreaming.vgpu.8c32g.4ga10: 1 to 4.</li>
+             * <li>appstreaming.vgpu.12c46g.11g28: 1 to 6.</li>
+             * <li>appstreaming.vgpu.14c93g.12g: 1 to 7.</li>
+             * <li>appstreaming.vgpu.16c32g.8g: 1 to 8.</li>
+             * <li>appstreaming.vgpu.16c62g.8ga10: 1 to 8.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -825,7 +882,7 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource specification type ID.</p>
+             * <p>The ID of the resource specification type.</p>
              * 
              * <strong>example:</strong>
              * <p>appstreaming.vgpu.4c8g.2g</p>
@@ -847,7 +904,7 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource specification name.</p>
+             * <p>The name of the resource specification.</p>
              * 
              * <strong>example:</strong>
              * <p>WUYING-General-purpose_4vCPU8GB</p>
@@ -869,7 +926,7 @@ public class ListNodeInstanceTypeResponseBody extends TeaModel {
             }
 
             /**
-             * WuyingServerModelMetaInfo.
+             * <p>The deployment parameters of the selected model for the current specification. This parameter is returned when a model is configured.</p>
              */
             public Builder wuyingServerModelMetaInfo(WuyingServerModelMetaInfo wuyingServerModelMetaInfo) {
                 this.wuyingServerModelMetaInfo = wuyingServerModelMetaInfo;

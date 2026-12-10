@@ -46,7 +46,6 @@ public class CreateModelProviderTemplateRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ModelTemplateId")
-    @com.aliyun.core.annotation.Validation(required = true)
     private String modelTemplateId;
 
     @com.aliyun.core.annotation.Query
@@ -308,7 +307,6 @@ public class CreateModelProviderTemplateRequest extends Request {
 
         /**
          * <p>The ID of the associated model group.</p>
-         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>mt-xxxx</p>
