@@ -56,6 +56,10 @@ public class ListVpcEndpointsRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceConfigurationId")
+    private String resourceConfigurationId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceGroupId")
     private String resourceGroupId;
 
@@ -86,6 +90,7 @@ public class ListVpcEndpointsRequest extends Request {
         this.maxResults = builder.maxResults;
         this.nextToken = builder.nextToken;
         this.regionId = builder.regionId;
+        this.resourceConfigurationId = builder.resourceConfigurationId;
         this.resourceGroupId = builder.resourceGroupId;
         this.serviceName = builder.serviceName;
         this.serviceRegionId = builder.serviceRegionId;
@@ -170,6 +175,13 @@ public class ListVpcEndpointsRequest extends Request {
     }
 
     /**
+     * @return resourceConfigurationId
+     */
+    public String getResourceConfigurationId() {
+        return this.resourceConfigurationId;
+    }
+
+    /**
      * @return resourceGroupId
      */
     public String getResourceGroupId() {
@@ -214,6 +226,7 @@ public class ListVpcEndpointsRequest extends Request {
         private Integer maxResults; 
         private String nextToken; 
         private String regionId; 
+        private String resourceConfigurationId; 
         private String resourceGroupId; 
         private String serviceName; 
         private String serviceRegionId; 
@@ -235,6 +248,7 @@ public class ListVpcEndpointsRequest extends Request {
             this.maxResults = request.maxResults;
             this.nextToken = request.nextToken;
             this.regionId = request.regionId;
+            this.resourceConfigurationId = request.resourceConfigurationId;
             this.resourceGroupId = request.resourceGroupId;
             this.serviceName = request.serviceName;
             this.serviceRegionId = request.serviceRegionId;
@@ -259,9 +273,9 @@ public class ListVpcEndpointsRequest extends Request {
         }
 
         /**
-         * <p>Endpoint connection status of the endpoint. Valid values:</p>
+         * <p>The endpoint connection status. Valid values:</p>
          * <ul>
-         * <li><p><strong>Pending</strong>: Endpoint connection is being modified.</p>
+         * <li><p><strong>Pending</strong>: The connection is being modified.</p>
          * </li>
          * <li><p><strong>Connecting</strong>: The endpoint is being connected.</p>
          * </li>
@@ -271,7 +285,7 @@ public class ListVpcEndpointsRequest extends Request {
          * </li>
          * <li><p><strong>Disconnected</strong>: The endpoint is disconnected.</p>
          * </li>
-         * <li><p><strong>Deleting</strong>: Endpoint connection is being deleted.</p>
+         * <li><p><strong>Deleting</strong>: The connection is being deleted.</p>
          * </li>
          * <li><p><strong>ServiceDeleted</strong>: The endpoint service corresponding to the endpoint is deleted.</p>
          * </li>
@@ -367,8 +381,8 @@ public class ListVpcEndpointsRequest extends Request {
         /**
          * <p>The pagination token for the next query. Valid values:</p>
          * <ul>
-         * <li>For the first query or when no subsequent query is required, leave this parameter empty.</li>
-         * <li>For a subsequent query, set the value to the <strong>NextToken</strong> value returned from the previous API call.</li>
+         * <li>If this is the first query or no next query is required, leave this parameter empty.</li>
+         * <li>If a next query is required, set this parameter to the value of <strong>NextToken</strong> returned from the previous API call.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -381,8 +395,7 @@ public class ListVpcEndpointsRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the endpoints to query.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</p>
+         * <p>The region ID of the endpoints to be queried. You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -391,6 +404,18 @@ public class ListVpcEndpointsRequest extends Request {
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
             this.regionId = regionId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the resource configuration associated with the endpoint to query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rcfg-ec1gw8vn30u2kkpr6i3r****</p>
+         */
+        public Builder resourceConfigurationId(String resourceConfigurationId) {
+            this.putQueryParameter("ResourceConfigurationId", resourceConfigurationId);
+            this.resourceConfigurationId = resourceConfigurationId;
             return this;
         }
 

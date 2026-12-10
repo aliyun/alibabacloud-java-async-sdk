@@ -106,7 +106,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The endpoint information.</p>
+         * <p>The endpoints.</p>
          */
         public Builder endpoints(java.util.List<Endpoints> endpoints) {
             this.endpoints = endpoints;
@@ -127,7 +127,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         /**
          * <p>The pagination token for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no subsequent query is required.</li>
+         * <li>If <strong>NextToken</strong> is empty, no next query is required.</li>
          * <li>If <strong>NextToken</strong> is returned, the value indicates the token for the next query.</li>
          * </ul>
          * 
@@ -140,7 +140,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0ED8D006-F706-4D23-88ED-E11ED28DCAC0</p>
@@ -291,6 +291,9 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("EndpointType")
         private String endpointType;
 
+        @com.aliyun.core.annotation.NameInMap("LinkType")
+        private String linkType;
+
         @com.aliyun.core.annotation.NameInMap("PolicyDocument")
         private String policyDocument;
 
@@ -299,6 +302,9 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("RegionId")
         private String regionId;
+
+        @com.aliyun.core.annotation.NameInMap("ResourceConfigurationId")
+        private String resourceConfigurationId;
 
         @com.aliyun.core.annotation.NameInMap("ResourceGroupId")
         private String resourceGroupId;
@@ -337,9 +343,11 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             this.endpointName = builder.endpointName;
             this.endpointStatus = builder.endpointStatus;
             this.endpointType = builder.endpointType;
+            this.linkType = builder.linkType;
             this.policyDocument = builder.policyDocument;
             this.protectedEnabled = builder.protectedEnabled;
             this.regionId = builder.regionId;
+            this.resourceConfigurationId = builder.resourceConfigurationId;
             this.resourceGroupId = builder.resourceGroupId;
             this.resourceOwner = builder.resourceOwner;
             this.serviceId = builder.serviceId;
@@ -443,6 +451,13 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         }
 
         /**
+         * @return linkType
+         */
+        public String getLinkType() {
+            return this.linkType;
+        }
+
+        /**
          * @return policyDocument
          */
         public String getPolicyDocument() {
@@ -461,6 +476,13 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
          */
         public String getRegionId() {
             return this.regionId;
+        }
+
+        /**
+         * @return resourceConfigurationId
+         */
+        public String getResourceConfigurationId() {
+            return this.resourceConfigurationId;
         }
 
         /**
@@ -532,9 +554,11 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             private String endpointName; 
             private String endpointStatus; 
             private String endpointType; 
+            private String linkType; 
             private String policyDocument; 
             private Boolean protectedEnabled; 
             private String regionId; 
+            private String resourceConfigurationId; 
             private String resourceGroupId; 
             private Boolean resourceOwner; 
             private String serviceId; 
@@ -560,9 +584,11 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
                 this.endpointName = model.endpointName;
                 this.endpointStatus = model.endpointStatus;
                 this.endpointType = model.endpointType;
+                this.linkType = model.linkType;
                 this.policyDocument = model.policyDocument;
                 this.protectedEnabled = model.protectedEnabled;
                 this.regionId = model.regionId;
+                this.resourceConfigurationId = model.resourceConfigurationId;
                 this.resourceGroupId = model.resourceGroupId;
                 this.resourceOwner = model.resourceOwner;
                 this.serviceId = model.serviceId;
@@ -600,9 +626,9 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Endpoint connection status of the endpoint. Valid values:</p>
+             * <p>The endpoint connection status. Valid values:</p>
              * <ul>
-             * <li><p><strong>Pending</strong>: Endpoint connection is being modified.</p>
+             * <li><p><strong>Pending</strong>: The connection is being modified.</p>
              * </li>
              * <li><p><strong>Connecting</strong>: The endpoint is being connected.</p>
              * </li>
@@ -612,7 +638,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
              * </li>
              * <li><p><strong>Disconnected</strong>: The endpoint is disconnected.</p>
              * </li>
-             * <li><p><strong>Deleting</strong>: Endpoint connection is being deleted.</p>
+             * <li><p><strong>Deleting</strong>: The connection is being deleted.</p>
              * </li>
              * <li><p><strong>ServiceDeleted</strong>: The endpoint service corresponding to the endpoint is deleted.</p>
              * </li>
@@ -653,7 +679,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
              * <ul>
              * <li><p><strong>Normal</strong>: normal.</p>
              * </li>
-             * <li><p><strong>FinancialLocked</strong>: financial lock due to overdue payment.</p>
+             * <li><p><strong>FinancialLocked</strong>: financial lock.</p>
              * </li>
              * </ul>
              * 
@@ -750,6 +776,21 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The cross-region bandwidth link type of the endpoint. This parameter takes effect only for cross-region endpoints. Valid values:</p>
+             * <ul>
+             * <li>Platinum: Platinum.</li>
+             * <li>Gold: Gold.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Gold</p>
+             */
+            public Builder linkType(String linkType) {
+                this.linkType = linkType;
+                return this;
+            }
+
+            /**
              * <p>The RAM access policy. For more information about access policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Access policy elements</a>.</p>
              * 
              * <strong>example:</strong>
@@ -761,7 +802,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable managed protection, which takes effect for STS calls. Valid values:</p>
+             * <p>Specifies whether to enable managed protection. This parameter takes effect only for Security Token Service (STS) calls. Valid values:</p>
              * <ul>
              * <li><p><strong>true</strong>: enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.</p>
              * </li>
@@ -782,6 +823,17 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the resource configuration associated with the endpoint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>rcfg-ec1gw8vn30u2kkpr6i3r****</p>
+             */
+            public Builder resourceConfigurationId(String resourceConfigurationId) {
+                this.resourceConfigurationId = resourceConfigurationId;
                 return this;
             }
 
@@ -866,7 +918,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:</p>
+             * <p>Specifies whether to support nearest access resolution for the endpoint domain name of the connected service. Valid values:</p>
              * <ul>
              * <li><p><strong>true</strong>: yes.</p>
              * </li>
