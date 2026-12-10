@@ -158,7 +158,7 @@ public class CreateCronJobPolicyServerlessResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The action of the scheduled task. The value is fixed as <code>ModifyDBClusterServerlessConf</code>.</p>
+         * <p>The system-defined parameter. Valid value: <strong>ModifyDBClusterServerlessConf</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>ModifyDBClusterServerlessConf</p>
@@ -169,7 +169,7 @@ public class CreateCronJobPolicyServerlessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The Cron expression.</p>
+         * <p>The cron expression.</p>
          * 
          * <strong>example:</strong>
          * <p>0 0 8 * * ?</p>
@@ -191,7 +191,7 @@ public class CreateCronJobPolicyServerlessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The end time of the task. The time is in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format and in UTC.</p>
+         * <p>The end time of the task. Specify the time in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-04-07T04:00Z</p>
@@ -224,7 +224,7 @@ public class CreateCronJobPolicyServerlessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>Id of the request</p>
          * 
          * <strong>example:</strong>
          * <p>45D24263-7E3A-4140-9472-************</p>
@@ -235,7 +235,7 @@ public class CreateCronJobPolicyServerlessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The start time of the task. The time is in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format and in UTC.</p>
+         * <p>The start time of the task. Specify the time in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-05-01T00:00Z</p>
@@ -246,12 +246,10 @@ public class CreateCronJobPolicyServerlessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the task. Valid values:</p>
+         * <p>The task status. Valid values:</p>
          * <ul>
-         * <li><p><code>working</code>: The scheduled task is running.</p>
-         * </li>
-         * <li><p><code>finish</code>: The scheduled task is complete.</p>
-         * </li>
+         * <li><strong>working</strong>: The periodic task is in effect.</li>
+         * <li><strong>finish</strong>: The periodic task is completed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

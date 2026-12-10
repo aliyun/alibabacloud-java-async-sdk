@@ -179,7 +179,7 @@ public class CreateBatchConsumerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>A7E6A8FD-C50B-46B2-BA85-D8B8D3******</p>
@@ -502,7 +502,7 @@ public class CreateBatchConsumerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The complete API key. This value is returned only in this response.</p>
+             * <p>The complete API key. This value is returned only in the current response.</p>
              * 
              * <strong>example:</strong>
              * <p>6c4b1f0317cd4fd7a5b446d3503d**</p>
@@ -557,7 +557,7 @@ public class CreateBatchConsumerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the budget policy. Each key has an independent budget policy.</p>
+             * <p>The ID of the budget policy. Each key has an independent policy.</p>
              * 
              * <strong>example:</strong>
              * <p>023aacc1effc4b56bb154bfbec6ba9**</p>
@@ -568,7 +568,7 @@ public class CreateBatchConsumerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The used budget.</p>
+             * <p>The used quota.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -590,7 +590,7 @@ public class CreateBatchConsumerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID.</p>
+             * <p>The ID of the consumer.</p>
              * 
              * <strong>example:</strong>
              * <p>c-mqveroemc***</p>
@@ -624,7 +624,7 @@ public class CreateBatchConsumerResponseBody extends TeaModel {
 
             /**
              * <p>The expiration time.</p>
-             * <p>The time is in ISO 8601 format and UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).</p>
+             * <p>The time is displayed in the ISO 8601 standard in the UTC time zone. Format: YYYY-MM-DDTHH:mm:ssZ.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-06-25T09:37:10Z</p>

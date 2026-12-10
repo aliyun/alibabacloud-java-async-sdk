@@ -134,7 +134,7 @@ public class CheckPolarFsQuotaConsistencyRequest extends Request {
         }
 
         /**
-         * <p>The directory.</p>
+         * <p>The directory path.</p>
          * 
          * <strong>example:</strong>
          * <p>/test</p>

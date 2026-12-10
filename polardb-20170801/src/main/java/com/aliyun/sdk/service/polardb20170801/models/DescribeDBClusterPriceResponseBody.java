@@ -123,7 +123,7 @@ public class DescribeDBClusterPriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pricing details.</p>
+         * <p>The detailed pricing information.</p>
          */
         public Builder priceInfo(PriceInfo priceInfo) {
             this.priceInfo = priceInfo;
@@ -150,7 +150,7 @@ public class DescribeDBClusterPriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether discounts are allowed.</p>
+         * <p>Specifies whether discounts are allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>False</p>
@@ -494,7 +494,7 @@ public class DescribeDBClusterPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discount amount.</p>
+             * <p>The discount.</p>
              * 
              * <strong>example:</strong>
              * <p>1978.2</p>

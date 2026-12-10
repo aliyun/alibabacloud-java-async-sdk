@@ -164,6 +164,10 @@ public class CreateApplicationRequest extends Request {
     private String securityIPType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ShouldUseModelSpace")
+    private Boolean shouldUseModelSpace;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SkillTemplateId")
     private String skillTemplateId;
 
@@ -237,6 +241,7 @@ public class CreateApplicationRequest extends Request {
         this.securityIPArrayName = builder.securityIPArrayName;
         this.securityIPList = builder.securityIPList;
         this.securityIPType = builder.securityIPType;
+        this.shouldUseModelSpace = builder.shouldUseModelSpace;
         this.skillTemplateId = builder.skillTemplateId;
         this.storages = builder.storages;
         this.tag = builder.tag;
@@ -514,6 +519,13 @@ public class CreateApplicationRequest extends Request {
     }
 
     /**
+     * @return shouldUseModelSpace
+     */
+    public Boolean getShouldUseModelSpace() {
+        return this.shouldUseModelSpace;
+    }
+
+    /**
      * @return skillTemplateId
      */
     public String getSkillTemplateId() {
@@ -613,6 +625,7 @@ public class CreateApplicationRequest extends Request {
         private String securityIPArrayName; 
         private String securityIPList; 
         private String securityIPType; 
+        private Boolean shouldUseModelSpace; 
         private String skillTemplateId; 
         private java.util.List<Storages> storages; 
         private java.util.List<Tag> tag; 
@@ -665,6 +678,7 @@ public class CreateApplicationRequest extends Request {
             this.securityIPArrayName = request.securityIPArrayName;
             this.securityIPList = request.securityIPList;
             this.securityIPType = request.securityIPType;
+            this.shouldUseModelSpace = request.shouldUseModelSpace;
             this.skillTemplateId = request.skillTemplateId;
             this.storages = request.storages;
             this.tag = request.tag;
@@ -689,7 +703,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The specifications of the AgenticDB branch.</p>
+         * <p>The AgenticDB branch specifications.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;DBClusterId&quot;:&quot;pagc-2zea920mcvd5o87&quot;,&quot;TenantId&quot;:&quot;t-cfc2d7df0e59439681f0087f51&quot;,&quot;ProjectId&quot;:&quot;proj-d7849d0050664c758af795d468&quot;,&quot;BranchId&quot;:&quot;br-9054b3b7649e4c0d977bd0df37&quot;,&quot;ForkFromBranch&quot;:true,&quot;ForkFromApplicationId&quot;:&quot;pa-source&quot;}</p>
@@ -702,7 +716,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the AgenticDB cluster.</p>
+         * <p>The AgenticDB cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>pagc-xxx</p>
@@ -716,10 +730,10 @@ public class CreateApplicationRequest extends Request {
         /**
          * <p>The application type. Valid values:</p>
          * <ul>
-         * <li>supabase: Specify this value to create a managed Supabase application.</li>
-         * <li>raycluster: Specify this value to create a managed Ray Cluster application.</li>
-         * <li>polarclaw: Specify this value to create a managed PolarClaw application.</li>
-         * <li>mem0: Specify this value to create a memory service application. The ApplicationId of this application type can be used in CreateApplicationPrompt. When you create this type of application, you must also configure the VPC, security group, and model or instance parameters as required.</li>
+         * <li>supabase: Create a managed Supabase application.</li>
+         * <li>raycluster: Create a managed Ray Cluster application.</li>
+         * <li>polarclaw: Create a managed PolarClaw application.</li>
+         * <li>mem0: Create a memory service application. The ApplicationId of this type of application can be used for CreateApplicationPrompt. When creating the application, you must also configure the VPC, security group, and model or instance parameters as required.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -773,7 +787,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether automatic creation is enabled and whether to attach and associate with an EIP.</p>
+         * <p>Specifies whether an EIP is automatically created and attached.</p>
          */
         public Builder autoAllocatePublicEip(Boolean autoAllocatePublicEip) {
             this.putQueryParameter("AutoAllocatePublicEip", autoAllocatePublicEip);
@@ -782,10 +796,10 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to automatically create a Polarlakebase cold storage instance. Valid values:</p>
+         * <p>Specifies whether to automatically create a PolarLakebase cold storage instance. Valid values:</p>
          * <ul>
-         * <li>false: Does not automatically create the instance. This is the default value.</li>
-         * <li>true: Automatically creates the instance.</li>
+         * <li>false (default): Do not automatically create.</li>
+         * <li>true: Automatically create.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -812,8 +826,8 @@ public class CreateApplicationRequest extends Request {
         /**
          * <p>Specifies whether to automatically use a coupon. Valid values:</p>
          * <ul>
-         * <li>true: Uses the coupon. This is the default value.</li>
-         * <li>false: Does not use the coupon.</li>
+         * <li>true (default): Use a coupon.</li>
+         * <li>false: Do not use a coupon.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -836,7 +850,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the PolarDB instance on which the application depends.</p>
+         * <p>The ID of the PolarDB instance that the application depends on.</p>
          * 
          * <strong>example:</strong>
          * <p>pc-**************</p>
@@ -860,7 +874,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The expected list of DNAT entries. This parameter must be specified together with VpcNatGatewayId. You can leave this parameter empty to indicate that no DNAT entries are created.</p>
+         * <p>The expected list of DNAT entries for NAT mapping. Specify this parameter together with VpcNatGatewayId. This parameter can be left empty, which indicates that no DNAT entries are created.</p>
          */
         public Builder dnatEntries(java.util.List<DnatEntries> dnatEntries) {
             String dnatEntriesShrink = shrink(dnatEntries, "DnatEntries", "json");
@@ -870,7 +884,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The dedicated NAT IP address allocated for DNAT, which is separate from the SNAT IP address. The IP address must belong to the NAT gateway, be in the available state, and the vSwitch where the gateway resides must belong to a primary CIDR block reachable from the office network. This parameter must be specified together with VpcNatGatewayId. Prerequisite: An SNAT entry is associated with the vSwitch where the application resides.</p>
+         * <p>The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the NAT gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. Specify this parameter together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.</p>
          * 
          * <strong>example:</strong>
          * <p>10.64.0.10</p>
@@ -882,7 +896,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform a dry run. Default value: false. If you set this parameter to true, only parameter and resource validations are performed, and no resources are actually created.</p>
+         * <p>Specifies whether to perform a dry run. Default value: <code>false</code>. If you set this parameter to <code>true</code>, only parameter and resource validation is performed, and no resources are actually created.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -904,7 +918,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The required parameters for knowledge applications.</p>
+         * <p>The required parameters for the knowledge application.</p>
          */
         public Builder knowledgeApplicationSpec(KnowledgeApplicationSpec knowledgeApplicationSpec) {
             String knowledgeApplicationSpecShrink = shrink(knowledgeApplicationSpec, "KnowledgeApplicationSpec", "json");
@@ -914,7 +928,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The required parameters for mem0 applications.</p>
+         * <p>The required parameters for the mem0 application.</p>
          */
         public Builder memApplicationSpec(MemApplicationSpec memApplicationSpec) {
             String memApplicationSpecShrink = shrink(memApplicationSpec, "MemApplicationSpec", "json");
@@ -948,7 +962,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The endpoint of the model. This parameter takes effect only when ApplicationType is set to polarclaw.</p>
+         * <p>The base URL of the model. This parameter takes effect only when ApplicationType is set to polarclaw.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://dashscope.aliyuncs.com/compatible-mode/v1">https://dashscope.aliyuncs.com/compatible-mode/v1</a></p>
@@ -960,10 +974,10 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The model source. Valid values:</p>
+         * <p>The source of the model. Valid values:</p>
          * <ul>
-         * <li>bailian: Model Studio model.</li>
-         * <li>custom: Custom model.</li>
+         * <li>bailian: Model Studio models.</li>
+         * <li>custom: Custom models.</li>
          * <li>maas: PolarDB model operator.</li>
          * </ul>
          * 
@@ -1023,7 +1037,8 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Polarlakebase cold storage or high-performance instance. By default, this parameter is empty. If you specify this parameter, the corresponding storage is mounted to the application. This parameter is supported only for the following applications:</p>
+         * <p>The instance ID of the PolarLakebase cold storage or high-performance instance. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.</p>
+         * <p>This parameter is supported only for the following applications:</p>
          * <ul>
          * <li>supabase</li>
          * <li>raycluster</li>
@@ -1063,7 +1078,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-********************</p>
@@ -1087,7 +1102,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The name of the IP address whitelist group. Default value: default.</p>
+         * <p>The name of the IP address whitelist group. Default value: <code>default</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -1099,7 +1114,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The IP address whitelist. If you do not specify this parameter, the default value 127.0.0.1 is used.</p>
+         * <p>The IP address whitelist. If you do not specify this parameter, the default value <code>127.0.0.1</code> is used.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1,172.17.0.0/24</p>
@@ -1123,7 +1138,19 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the skill template.</p>
+         * <p>Specifies whether to apply for the use of model space. This parameter takes effect only for Mem0 applications. The final admission is determined by the server.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder shouldUseModelSpace(Boolean shouldUseModelSpace) {
+            this.putQueryParameter("ShouldUseModelSpace", shouldUseModelSpace);
+            this.shouldUseModelSpace = shouldUseModelSpace;
+            return this;
+        }
+
+        /**
+         * <p>The skill template ID.</p>
          * 
          * <strong>example:</strong>
          * <p>pst-123456</p>
@@ -1135,7 +1162,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The list of storage resources for the application.</p>
+         * <p>The list of application storages.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;StorageType&quot;:&quot;oss&quot;,&quot;StorageInstanceId&quot;:&quot;pfs-xxxx&quot;,&quot;EndpointId&quot;:&quot;pe-xxxx&quot;}]</p>
@@ -1148,7 +1175,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The tags.</p>
+         * <p>The tag.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -1169,7 +1196,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The subscription duration.</p>
+         * <p>The subscription period.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1181,7 +1208,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The vSwitch ID. Default value: the current vSwitch in the primary zone of the instance.</p>
+         * <p>The vSwitch ID. Default value: the vSwitch in the primary zone of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-*********************</p>
@@ -1193,7 +1220,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the virtual private cloud (VPC).</p>
+         * <p>The VPC ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-********************</p>
@@ -1205,7 +1232,7 @@ public class CreateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The VPC NAT gateway ID of the self-managed VPC NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The NAT gateway must be in the same VPC as the application, be of the private network (intranet) type, and be in the active state.</p>
+         * <p>The NAT gateway ID of the customer-managed VPC NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The NAT gateway must be in the same VPC as the application, use the private network type (intranet), and be in the active state.</p>
          * 
          * <strong>example:</strong>
          * <p>ngw-xxx</p>
@@ -1340,7 +1367,7 @@ public class CreateApplicationRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the AgenticDB branch.</p>
+             * <p>The AgenticDB branch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>br-9054b3b7649e4c0d977bd0df37</p>
@@ -1351,7 +1378,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The ID of the AgenticDB cluster.</p>
+             * <p>The AgenticDB cluster ID.</p>
              * 
              * <strong>example:</strong>
              * <p>pagc-2zea920mcvd5o87</p>
@@ -1362,7 +1389,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The ID of the source application.</p>
+             * <p>The source application ID.</p>
              * 
              * <strong>example:</strong>
              * <p>pa-source</p>
@@ -1384,7 +1411,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The ID of the AgenticDB project.</p>
+             * <p>The AgenticDB project ID.</p>
              * 
              * <strong>example:</strong>
              * <p>proj-d7849d0050664c758af795d468</p>
@@ -1395,7 +1422,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The ID of the AgenticDB tenant.</p>
+             * <p>The AgenticDB tenant ID.</p>
              * 
              * <strong>example:</strong>
              * <p>t-cfc2d7df0e59439681f0087f51</p>
@@ -1580,7 +1607,8 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of application subcomponents of the same specifications. Default value: the value of ComponentReplica. This parameter is supported only for raycluster.</p>
+             * <p>The maximum number of application subcomponents of the same specifications. Default value: the value of ComponentReplica.</p>
+             * <p>This parameter is supported only for raycluster.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1602,12 +1630,14 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The type of the application subcomponent.
-             * Valid values for supabase:</p>
+             * <p>The type of the application subcomponent.</p>
+             * <p>Valid values for supabase:</p>
              * <ul>
              * <li>gateway</li>
-             * <li>backend
-             * Valid values for raycluster:</li>
+             * <li>backend</li>
+             * </ul>
+             * <p>Valid values for raycluster:</p>
+             * <ul>
              * <li>head</li>
              * <li>worker</li>
              * <li>gpuworker</li>
@@ -1622,7 +1652,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The upper limit for scaling the component.</p>
+             * <p>The maximum number of instances for component scaling.</p>
              * 
              * <strong>example:</strong>
              * <p>16</p>
@@ -1633,7 +1663,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The lower limit for scaling the component.</p>
+             * <p>The minimum number of instances for component scaling.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1644,7 +1674,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The list of security groups for the application subcomponent. Separate multiple security group IDs with commas (,).</p>
+             * <p>The security groups of the application subcomponent. Separate multiple security group IDs with commas (,).</p>
              * 
              * <strong>example:</strong>
              * <p>sg-********************</p>
@@ -1666,7 +1696,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The IP addresses in the whitelist for the application subcomponent. Separate multiple IP addresses with commas (,).</p>
+             * <p>The IP addresses in the whitelist of the application subcomponent. Separate multiple IP addresses with commas (,).</p>
              * 
              * <strong>example:</strong>
              * <p>127.0.0.1</p>
@@ -1677,7 +1707,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The type of the IP addresses in the whitelist for the application subcomponent. Default value: ipv4.</p>
+             * <p>The type of the IP addresses in the whitelist of the application subcomponent. Default value: ipv4.</p>
              * 
              * <strong>example:</strong>
              * <p>ipv4</p>
@@ -1747,7 +1777,7 @@ public class CreateApplicationRequest extends Request {
             } 
 
             /**
-             * <p>The frontend port. This parameter is optional. By default, the system automatically assigns a port, avoiding ports already occupied by the gateway. You can call the DescribeApplicationAttribute operation to query the assigned port.</p>
+             * <p>The frontend port. This parameter is optional. By default, the system automatically assigns a port and avoids ports already occupied by the gateway. You can query the assigned port by calling the DescribeApplicationAttribute operation.</p>
              * 
              * <strong>example:</strong>
              * <p>10001</p>
@@ -1839,7 +1869,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The type of the service endpoint. Set the value to Primary.</p>
+             * <p>The service endpoint type. Set the value to Primary.</p>
              * 
              * <strong>example:</strong>
              * <p>Primary</p>
@@ -1974,7 +2004,7 @@ public class CreateApplicationRequest extends Request {
             } 
 
             /**
-             * <p>The dashboard password.</p>
+             * <p>The password for the dashboard.</p>
              * 
              * <strong>example:</strong>
              * <p>test-dashboard-password</p>
@@ -1996,7 +2026,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>Required for knowledge applications. The name of the LLM model, such as qwen3-max.</p>
+             * <p>The name of the LLM model, such as qwen3-max. This parameter is required for knowledge applications.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen3-max</p>
@@ -2331,7 +2361,7 @@ public class CreateApplicationRequest extends Request {
             } 
 
             /**
-             * <p>The database name.</p>
+             * <p>The name of the database.</p>
              * 
              * <strong>example:</strong>
              * <p>test-database-name</p>
@@ -2364,7 +2394,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>Required for mem0 applications. The name of the embedder model, such as text-embedding-v4.</p>
+             * <p>The name of the embedder model, such as text-embedding-v4. This parameter is required for mem0 applications.</p>
              * 
              * <strong>example:</strong>
              * <p>text-embedding-v4</p>
@@ -2397,7 +2427,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>Required for mem0 applications. The name of the LLM model, such as qwen3-max.</p>
+             * <p>The name of the LLM model, such as qwen3-max. This parameter is required for mem0 applications.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen3-max</p>
@@ -2463,7 +2493,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The project name, which corresponds to the schema in the database where project data is stored.</p>
+             * <p>The name of the project, which corresponds to the schema used to store project data in the database.</p>
              * 
              * <strong>example:</strong>
              * <p>test-project-name</p>
@@ -2474,7 +2504,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>Required for mem0 applications. The name of the reranker model, such as qwen3-rerank.</p>
+             * <p>The name of the reranker model, such as qwen3-rerank. This parameter is required for mem0 applications.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen3-rerank</p>
@@ -2485,7 +2515,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The number of shards.</p>
+             * <p>The number of table shards.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2507,7 +2537,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The vector dimensions of the visual embedder.</p>
+             * <p>The vector dimensions of the visual embedder model.</p>
              * 
              * <strong>example:</strong>
              * <p>2560</p>
@@ -2518,7 +2548,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The list of modalities for the visual LLM, such as image.</p>
+             * <p>The list of visual LLM modalities, such as image.</p>
              */
             public Builder visualLlmModalities(java.util.List<String> visualLlmModalities) {
                 this.visualLlmModalities = visualLlmModalities;
@@ -2596,7 +2626,7 @@ public class CreateApplicationRequest extends Request {
             } 
 
             /**
-             * <p>The name of the parameter.</p>
+             * <p>The parameter name.</p>
              * 
              * <strong>example:</strong>
              * <p>secret.gateway.auth.token</p>
@@ -2607,7 +2637,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The value of the parameter.</p>
+             * <p>The parameter value.</p>
              * 
              * <strong>example:</strong>
              * <p>TK***</p>
@@ -2755,7 +2785,7 @@ public class CreateApplicationRequest extends Request {
             } 
 
             /**
-             * <p>The mount path inside the container.</p>
+             * <p>The mount path in the container.</p>
              * 
              * <strong>example:</strong>
              * <p>/data/container</p>
@@ -2766,7 +2796,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The ID of the storage endpoint.</p>
+             * <p>The storage endpoint ID.</p>
              * 
              * <strong>example:</strong>
              * <p>pe-xxxx</p>
@@ -2777,7 +2807,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The mount path of the storage.</p>
+             * <p>The storage mount path.</p>
              * 
              * <strong>example:</strong>
              * <p>/data/source</p>
@@ -2799,7 +2829,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The access endpoint of the storage.</p>
+             * <p>The storage access endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>polarfs.example.com</p>
@@ -2810,7 +2840,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The ID of the storage instance.</p>
+             * <p>The storage instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>pfs-xxxx</p>
@@ -2832,7 +2862,7 @@ public class CreateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The type of the storage.</p>
+             * <p>The storage type.</p>
              * 
              * <strong>example:</strong>
              * <p>oss</p>

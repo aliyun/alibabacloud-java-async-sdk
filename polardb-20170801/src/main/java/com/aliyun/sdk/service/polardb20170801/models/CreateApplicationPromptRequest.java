@@ -105,7 +105,7 @@ public class CreateApplicationPromptRequest extends Request {
         } 
 
         /**
-         * <p>The application ID. You must specify an application with <code>ApplicationType</code> set to <code>mem0</code>. You can first call the CreateApplication operation with <code>ApplicationType</code> set to <code>mem0</code> to create an application, and then pass the returned ApplicationId to this operation. This parameter does not apply to other application types such as standard PolarClaw or Supabase.</p>
+         * <p>The application ID. You must specify an application with <code>ApplicationType=mem0</code>. You can first call CreateApplication and set ApplicationType to mem0 to create an application, and then pass the returned ApplicationId to this operation. This parameter does not apply to other application types such as PolarClaw and Supabase.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

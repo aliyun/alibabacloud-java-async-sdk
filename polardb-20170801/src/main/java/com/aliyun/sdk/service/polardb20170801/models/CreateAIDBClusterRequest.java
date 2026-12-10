@@ -38,6 +38,10 @@ public class CreateAIDBClusterRequest extends Request {
     private String clientToken;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ContainerEnv")
+    private java.util.Map<String, String> containerEnv;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("CreatePublicEndpoint")
     private String createPublicEndpoint;
 
@@ -52,6 +56,18 @@ public class CreateAIDBClusterRequest extends Request {
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DBNodeClass")
     private String DBNodeClass;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DeployForm")
+    private String deployForm;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DirectCommand")
+    private String directCommand;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DisplayModelName")
+    private String displayModelName;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Extension")
@@ -172,10 +188,14 @@ public class CreateAIDBClusterRequest extends Request {
         this.autoUseCoupon = builder.autoUseCoupon;
         this.capacity = builder.capacity;
         this.clientToken = builder.clientToken;
+        this.containerEnv = builder.containerEnv;
         this.createPublicEndpoint = builder.createPublicEndpoint;
         this.DBClusterDescription = builder.DBClusterDescription;
         this.DBClusterId = builder.DBClusterId;
         this.DBNodeClass = builder.DBNodeClass;
+        this.deployForm = builder.deployForm;
+        this.directCommand = builder.directCommand;
+        this.displayModelName = builder.displayModelName;
         this.extension = builder.extension;
         this.inferenceEngine = builder.inferenceEngine;
         this.kubeClusterId = builder.kubeClusterId;
@@ -254,6 +274,13 @@ public class CreateAIDBClusterRequest extends Request {
     }
 
     /**
+     * @return containerEnv
+     */
+    public java.util.Map<String, String> getContainerEnv() {
+        return this.containerEnv;
+    }
+
+    /**
      * @return createPublicEndpoint
      */
     public String getCreatePublicEndpoint() {
@@ -279,6 +306,27 @@ public class CreateAIDBClusterRequest extends Request {
      */
     public String getDBNodeClass() {
         return this.DBNodeClass;
+    }
+
+    /**
+     * @return deployForm
+     */
+    public String getDeployForm() {
+        return this.deployForm;
+    }
+
+    /**
+     * @return directCommand
+     */
+    public String getDirectCommand() {
+        return this.directCommand;
+    }
+
+    /**
+     * @return displayModelName
+     */
+    public String getDisplayModelName() {
+        return this.displayModelName;
     }
 
     /**
@@ -476,10 +524,14 @@ public class CreateAIDBClusterRequest extends Request {
         private Boolean autoUseCoupon; 
         private Long capacity; 
         private String clientToken; 
+        private java.util.Map<String, String> containerEnv; 
         private String createPublicEndpoint; 
         private String DBClusterDescription; 
         private String DBClusterId; 
         private String DBNodeClass; 
+        private String deployForm; 
+        private String directCommand; 
+        private String displayModelName; 
         private String extension; 
         private String inferenceEngine; 
         private String kubeClusterId; 
@@ -519,10 +571,14 @@ public class CreateAIDBClusterRequest extends Request {
             this.autoUseCoupon = request.autoUseCoupon;
             this.capacity = request.capacity;
             this.clientToken = request.clientToken;
+            this.containerEnv = request.containerEnv;
             this.createPublicEndpoint = request.createPublicEndpoint;
             this.DBClusterDescription = request.DBClusterDescription;
             this.DBClusterId = request.DBClusterId;
             this.DBNodeClass = request.DBNodeClass;
+            this.deployForm = request.deployForm;
+            this.directCommand = request.directCommand;
+            this.displayModelName = request.displayModelName;
             this.extension = request.extension;
             this.inferenceEngine = request.inferenceEngine;
             this.kubeClusterId = request.kubeClusterId;
@@ -585,10 +641,10 @@ public class CreateAIDBClusterRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to automatically use coupons. Valid values:</p>
+         * <p>Specifies whether to automatically use a coupon. Valid values:</p>
          * <ul>
-         * <li>true (default): uses coupons.</li>
-         * <li>false: does not use coupons.</li>
+         * <li>true (default): uses a coupon.</li>
+         * <li>false: does not use a coupon.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -601,7 +657,7 @@ public class CreateAIDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The initial model capacity of the instance. The value must be a positive integer. A capacity unit of 1000 is equivalent to one L20N GPU.</p>
+         * <p>The initial model capacity of the instance. It must be a positive integer. A capacity unit of 1000 is equivalent to one L20N GPU.</p>
          * 
          * <strong>example:</strong>
          * <p>4000</p>
@@ -613,7 +669,7 @@ public class CreateAIDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. The token is generated by the client and must be unique across different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the token on the client side. Ensure that the token is unique across different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>6000170000591aed949d0f54a343f1a4233c1e7d1c5c******</p>
@@ -621,6 +677,19 @@ public class CreateAIDBClusterRequest extends Request {
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
             this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
+         * <p>The container environment variables for the dedicated model, configured based on the desired state.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;MODE&quot;:&quot;fast&quot;}</p>
+         */
+        public Builder containerEnv(java.util.Map<String, String> containerEnv) {
+            String containerEnvShrink = shrink(containerEnv, "ContainerEnv", "json");
+            this.putQueryParameter("ContainerEnv", containerEnvShrink);
+            this.containerEnv = containerEnv;
             return this;
         }
 
@@ -637,7 +706,7 @@ public class CreateAIDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The description of the cluster. Fuzzy search is supported.</p>
+         * <p>The description of the cluster. Fuzzy match is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -661,7 +730,7 @@ public class CreateAIDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The node specifications. The specifications must be available in the target region and compatible with the selected model (ModelName) and GPU type. Example: polar.pg.g8.8xlarge.gu30 (the actual specifications used by AI clusters of the same product; you must still confirm availability in the target region and compatibility with ModelName and the GPU type before calling the API). If the specifications are unavailable, the P_ILLEGAL_CUSTOM_SPEC error is returned. For custom models, you can call the DescribeAvailableModels operation to query the model list. The DBInstanceClass field in Items indicates the deployment specifications registered for the custom model. For built-in models, this field may currently return a null value and cannot be used as the sole basis for discovering specifications.</p>
+         * <p>The node specifications. It must be active and available for sale in the target region, and compatible with the selected model (ModelName) and GPU type. Example: polar.pg.g8.8xlarge.gu30 (the actual specification used by AI clusters of the same product, and you must still confirm its availability in the target region and compatibility with the ModelName and GPU type before invoking the API). If the specification is not active, the P_ILLEGAL_CUSTOM_SPEC error is returned. For custom models, you can invoke DescribeAvailableModels to query the model list. The DBInstanceClass field in Items indicates the deployment specification registered for the custom model. For built-in models, this field may currently return a null value and cannot be used as the sole basis for specification discovery.</p>
          * 
          * <strong>example:</strong>
          * <p>polar.pg.g8.8xlarge.gu30</p>
@@ -669,6 +738,42 @@ public class CreateAIDBClusterRequest extends Request {
         public Builder DBNodeClass(String DBNodeClass) {
             this.putQueryParameter("DBNodeClass", DBNodeClass);
             this.DBNodeClass = DBNodeClass;
+            return this;
+        }
+
+        /**
+         * <p>The deployment mode. Valid values: shared and dedicated. If this parameter is not specified, the existing configuration is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dedicated</p>
+         */
+        public Builder deployForm(String deployForm) {
+            this.putQueryParameter("DeployForm", deployForm);
+            this.deployForm = deployForm;
+            return this;
+        }
+
+        /**
+         * <p>The complete startup command for the dedicated model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>serve --model qwen</p>
+         */
+        public Builder directCommand(String directCommand) {
+            this.putQueryParameter("DirectCommand", directCommand);
+            this.directCommand = directCommand;
+            return this;
+        }
+
+        /**
+         * <p>The model invocation name for clients.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-chat</p>
+         */
+        public Builder displayModelName(String displayModelName) {
+            this.putQueryParameter("DisplayModelName", displayModelName);
+            this.displayModelName = displayModelName;
             return this;
         }
 
@@ -725,7 +830,7 @@ public class CreateAIDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The management mode of the Kubernetes cluster.</p>
+         * <p>The Kubernetes cluster management mode.</p>
          * 
          * <strong>example:</strong>
          * <p>self_k8s</p>
@@ -844,7 +949,7 @@ public class CreateAIDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The subscription period. This parameter is required when the billing method is <strong>Prepaid</strong>. Specifies whether the subscription cluster is billed on a yearly or monthly basis. Valid values: </p>
+         * <p>The subscription period. This parameter is required when the billing method is <strong>Prepaid</strong>. Specifies whether the subscription cluster is billed on a yearly or monthly basis. </p>
          * <ul>
          * <li><strong>Year</strong>: yearly.</li>
          * <li><strong>Month</strong>: monthly.</li>
@@ -860,7 +965,7 @@ public class CreateAIDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The coupon code. If you do not specify this parameter, the default coupon is used.</p>
+         * <p>The coupon code. If this parameter is not specified, the default coupon is used.</p>
          * 
          * <strong>example:</strong>
          * <p>727xxxxxx934</p>

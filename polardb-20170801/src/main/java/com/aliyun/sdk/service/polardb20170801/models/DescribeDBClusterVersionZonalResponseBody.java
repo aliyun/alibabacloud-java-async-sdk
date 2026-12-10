@@ -234,7 +234,7 @@ public class DescribeDBClusterVersionZonalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The latest version of the database kernel engine.</p>
+         * <p>The latest database engine version.</p>
          * 
          * <strong>example:</strong>
          * <p>8.0.1.1.16</p>
@@ -245,17 +245,17 @@ public class DescribeDBClusterVersionZonalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The minor version number of the database engine.</p>
+         * <p>The minor version of the database engine.</p>
          * <ul>
-         * <li><p>If <code>DBVersion</code> is <strong>8.0</strong>, valid values are:</p>
+         * <li><p>When <code>DBVersion</code> is <strong>8.0</strong>, valid values are:</p>
          * <ul>
          * <li><strong>8.0.2</strong></li>
          * <li><strong>8.0.1</strong></li>
          * </ul>
          * </li>
-         * <li><p>If <code>DBVersion</code> is <strong>5.7</strong>, the value is <strong>5.7.28</strong>.</p>
+         * <li><p>When <code>DBVersion</code> is <strong>5.7</strong>, the value is <strong>5.7.28</strong>.</p>
          * </li>
-         * <li><p>If <code>DBVersion</code> is <strong>5.6</strong>, the value is <strong>5.6.16</strong>.</p>
+         * <li><p>When <code>DBVersion</code> is <strong>5.6</strong>, the value is <strong>5.6.16</strong>.</p>
          * </li>
          * </ul>
          * 
@@ -268,7 +268,7 @@ public class DescribeDBClusterVersionZonalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The revision version number of the database engine.</p>
+         * <p>The revision version of the database engine.</p>
          * 
          * <strong>example:</strong>
          * <p>8.0.1.1.7</p>
@@ -287,13 +287,13 @@ public class DescribeDBClusterVersionZonalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The major version number of the database engine. Valid values:</p>
+         * <p>The major version of the database engine. Valid values:</p>
          * <ul>
-         * <li><p>8.0</p>
+         * <li><p>8.0.</p>
          * </li>
-         * <li><p>5.7</p>
+         * <li><p>5.7.</p>
          * </li>
-         * <li><p>5.6</p>
+         * <li><p>5.6.</p>
          * </li>
          * </ul>
          * 
@@ -327,11 +327,11 @@ public class DescribeDBClusterVersionZonalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the current database kernel engine version is the latest version. Valid values:</p>
+         * <p>Indicates whether the current database engine version is the latest version. Valid values:</p>
          * <ul>
-         * <li><p>true</p>
+         * <li><p>true.</p>
          * </li>
-         * <li><p>false</p>
+         * <li><p>false.</p>
          * </li>
          * </ul>
          * 
@@ -344,11 +344,11 @@ public class DescribeDBClusterVersionZonalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the current database kernel engine version is the latest version. Valid values:</p>
+         * <p>Indicates whether the current database engine version is the latest version. Valid values:</p>
          * <ul>
-         * <li><p>true</p>
+         * <li><p>true.</p>
          * </li>
-         * <li><p>false</p>
+         * <li><p>false.</p>
          * </li>
          * </ul>
          * 
@@ -361,7 +361,7 @@ public class DescribeDBClusterVersionZonalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The latest version of PolarProxy.</p>
+         * <p>The latest PolarProxy version.</p>
          * 
          * <strong>example:</strong>
          * <p>2.4.17</p>
@@ -372,7 +372,7 @@ public class DescribeDBClusterVersionZonalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The version of PolarProxy.</p>
+         * <p>The PolarProxy version.</p>
          * 
          * <strong>example:</strong>
          * <p>2.4.15</p>
@@ -552,7 +552,7 @@ public class DescribeDBClusterVersionZonalResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The revision version number of the database engine.</p>
+             * <p>The revision version of the database engine.</p>
              * 
              * <strong>example:</strong>
              * <p>8.0.1.1.35.1</p>
@@ -661,7 +661,7 @@ public class DescribeDBClusterVersionZonalResponseBody extends TeaModel {
             /**
              * <p>The release type. Valid values:</p>
              * <ul>
-             * <li><strong>LTS</strong>: Long-term support version.</li>
+             * <li><strong>LTS</strong>: Long-Term Support (LTS) version.</li>
              * <li><strong>BETA</strong>: Preview version.</li>
              * </ul>
              * 

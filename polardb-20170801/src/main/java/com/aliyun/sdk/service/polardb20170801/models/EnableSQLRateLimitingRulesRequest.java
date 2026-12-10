@@ -146,7 +146,7 @@ public class EnableSQLRateLimitingRulesRequest extends Request {
         } 
 
         /**
-         * <p>The cluster ID. Notes on invoking: The SQL throttling feature is supported only for clusters that have the database proxy enabled. Currently, the Oracle-compatible engine is verified to support this feature. For MySQL clusters, confirm whether the database proxy and the SQL throttling feature are enabled.</p>
+         * <p>The cluster ID. Usage notes: The SQL throttling feature is supported only for clusters that have the database proxy enabled. Currently, the Oracle-compatible engine is verified to support this feature. For MySQL clusters, confirm whether the database proxy and the SQL throttling feature are enabled.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -161,8 +161,8 @@ public class EnableSQLRateLimitingRulesRequest extends Request {
         /**
          * <p>Specifies whether to enable or disable the specified SQL throttling rules. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: enables the rules.</li>
-         * <li><strong>false</strong>: disables the rules.</li>
+         * <li><strong>true</strong>: Enables the rules.</li>
+         * <li><strong>false</strong>: Disables the rules.</li>
          * </ul>
          * <blockquote>
          * <p>This parameter takes effect only when <strong>RuleNameList</strong> is specified.</p>
@@ -215,7 +215,7 @@ public class EnableSQLRateLimitingRulesRequest extends Request {
         }
 
         /**
-         * <p>The names of the SQL throttling rules to enable or disable. You can specify multiple rule names for batch operations. Separate multiple names with commas (,).</p>
+         * <p>The names of the SQL throttling rules to be enabled. You can enter multiple rule names for batch queries. Separate multiple names with commas (,).</p>
          * <blockquote>
          * <p>You can view all SQL throttling rule information, including rule names, on the <strong>SQL Firewall</strong> tab of the <strong>Security Management</strong> page in the cluster console.</p>
          * </blockquote>

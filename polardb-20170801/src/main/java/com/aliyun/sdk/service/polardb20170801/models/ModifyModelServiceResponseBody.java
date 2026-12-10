@@ -91,7 +91,7 @@ public class ModifyModelServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6A2EE5B4-CC9F-46E1-A747-E43BC9******</p>
@@ -102,7 +102,7 @@ public class ModifyModelServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The model service status.</p>
+         * <p>The status of the model service.</p>
          * 
          * <strong>example:</strong>
          * <p>Enable</p>

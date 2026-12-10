@@ -240,7 +240,7 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The minimum number of GPUs.</p>
+             * <p>The minimum number of GPU cards.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -251,7 +251,7 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The GPU model.</p>
+             * <p>The GPU card type.</p>
              * 
              * <strong>example:</strong>
              * <p>NVIDIA A10</p>
@@ -275,6 +275,12 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
      * <p>DescribeAvailableModelsResponseBody</p>
      */
     public static class Items extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("BaseModelName")
+        private String baseModelName;
+
+        @com.aliyun.core.annotation.NameInMap("CommandPreview")
+        private String commandPreview;
+
         @com.aliyun.core.annotation.NameInMap("ContainerEnv")
         private java.util.Map<String, String> containerEnv;
 
@@ -284,8 +290,17 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CustomModelName")
         private String customModelName;
 
+        @com.aliyun.core.annotation.NameInMap("CustomOssBucketName")
+        private String customOssBucketName;
+
+        @com.aliyun.core.annotation.NameInMap("CustomOssBucketPath")
+        private String customOssBucketPath;
+
         @com.aliyun.core.annotation.NameInMap("DBInstanceClass")
         private String DBInstanceClass;
+
+        @com.aliyun.core.annotation.NameInMap("DefaultModelInputRange")
+        private String defaultModelInputRange;
 
         @com.aliyun.core.annotation.NameInMap("DirectCommand")
         private String directCommand;
@@ -314,6 +329,12 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("MinimumMemory")
         private Long minimumMemory;
 
+        @com.aliyun.core.annotation.NameInMap("ModelId")
+        private Long modelId;
+
+        @com.aliyun.core.annotation.NameInMap("ModelInputRanges")
+        private java.util.List<String> modelInputRanges;
+
         @com.aliyun.core.annotation.NameInMap("ModelName")
         private String modelName;
 
@@ -323,11 +344,32 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ModelSeries")
         private String modelSeries;
 
+        @com.aliyun.core.annotation.NameInMap("ModelSpec")
+        private String modelSpec;
+
         @com.aliyun.core.annotation.NameInMap("ModelType")
         private String modelType;
 
         @com.aliyun.core.annotation.NameInMap("OssPath")
         private String ossPath;
+
+        @com.aliyun.core.annotation.NameInMap("PfsInstanceId")
+        private String pfsInstanceId;
+
+        @com.aliyun.core.annotation.NameInMap("PfsPath")
+        private String pfsPath;
+
+        @com.aliyun.core.annotation.NameInMap("PublicWeightId")
+        private String publicWeightId;
+
+        @com.aliyun.core.annotation.NameInMap("RegionId")
+        private String regionId;
+
+        @com.aliyun.core.annotation.NameInMap("RegistrationVersion")
+        private String registrationVersion;
+
+        @com.aliyun.core.annotation.NameInMap("Source")
+        private String source;
 
         @com.aliyun.core.annotation.NameInMap("SupportedGpuModels")
         private java.util.List<String> supportedGpuModels;
@@ -336,10 +378,15 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
         private String tuneArch;
 
         private Items(Builder builder) {
+            this.baseModelName = builder.baseModelName;
+            this.commandPreview = builder.commandPreview;
             this.containerEnv = builder.containerEnv;
             this.customImageSource = builder.customImageSource;
             this.customModelName = builder.customModelName;
+            this.customOssBucketName = builder.customOssBucketName;
+            this.customOssBucketPath = builder.customOssBucketPath;
             this.DBInstanceClass = builder.DBInstanceClass;
+            this.defaultModelInputRange = builder.defaultModelInputRange;
             this.directCommand = builder.directCommand;
             this.displayModelName = builder.displayModelName;
             this.gmtModified = builder.gmtModified;
@@ -349,11 +396,20 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
             this.inferenceEngine = builder.inferenceEngine;
             this.minimumCpu = builder.minimumCpu;
             this.minimumMemory = builder.minimumMemory;
+            this.modelId = builder.modelId;
+            this.modelInputRanges = builder.modelInputRanges;
             this.modelName = builder.modelName;
             this.modelParams = builder.modelParams;
             this.modelSeries = builder.modelSeries;
+            this.modelSpec = builder.modelSpec;
             this.modelType = builder.modelType;
             this.ossPath = builder.ossPath;
+            this.pfsInstanceId = builder.pfsInstanceId;
+            this.pfsPath = builder.pfsPath;
+            this.publicWeightId = builder.publicWeightId;
+            this.regionId = builder.regionId;
+            this.registrationVersion = builder.registrationVersion;
+            this.source = builder.source;
             this.supportedGpuModels = builder.supportedGpuModels;
             this.tuneArch = builder.tuneArch;
         }
@@ -364,6 +420,20 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
 
         public static Items create() {
             return builder().build();
+        }
+
+        /**
+         * @return baseModelName
+         */
+        public String getBaseModelName() {
+            return this.baseModelName;
+        }
+
+        /**
+         * @return commandPreview
+         */
+        public String getCommandPreview() {
+            return this.commandPreview;
         }
 
         /**
@@ -388,10 +458,31 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
         }
 
         /**
+         * @return customOssBucketName
+         */
+        public String getCustomOssBucketName() {
+            return this.customOssBucketName;
+        }
+
+        /**
+         * @return customOssBucketPath
+         */
+        public String getCustomOssBucketPath() {
+            return this.customOssBucketPath;
+        }
+
+        /**
          * @return DBInstanceClass
          */
         public String getDBInstanceClass() {
             return this.DBInstanceClass;
+        }
+
+        /**
+         * @return defaultModelInputRange
+         */
+        public String getDefaultModelInputRange() {
+            return this.defaultModelInputRange;
         }
 
         /**
@@ -458,6 +549,20 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
         }
 
         /**
+         * @return modelId
+         */
+        public Long getModelId() {
+            return this.modelId;
+        }
+
+        /**
+         * @return modelInputRanges
+         */
+        public java.util.List<String> getModelInputRanges() {
+            return this.modelInputRanges;
+        }
+
+        /**
          * @return modelName
          */
         public String getModelName() {
@@ -479,6 +584,13 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
         }
 
         /**
+         * @return modelSpec
+         */
+        public String getModelSpec() {
+            return this.modelSpec;
+        }
+
+        /**
          * @return modelType
          */
         public String getModelType() {
@@ -490,6 +602,48 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
          */
         public String getOssPath() {
             return this.ossPath;
+        }
+
+        /**
+         * @return pfsInstanceId
+         */
+        public String getPfsInstanceId() {
+            return this.pfsInstanceId;
+        }
+
+        /**
+         * @return pfsPath
+         */
+        public String getPfsPath() {
+            return this.pfsPath;
+        }
+
+        /**
+         * @return publicWeightId
+         */
+        public String getPublicWeightId() {
+            return this.publicWeightId;
+        }
+
+        /**
+         * @return regionId
+         */
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        /**
+         * @return registrationVersion
+         */
+        public String getRegistrationVersion() {
+            return this.registrationVersion;
+        }
+
+        /**
+         * @return source
+         */
+        public String getSource() {
+            return this.source;
         }
 
         /**
@@ -507,10 +661,15 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String baseModelName; 
+            private String commandPreview; 
             private java.util.Map<String, String> containerEnv; 
             private String customImageSource; 
             private String customModelName; 
+            private String customOssBucketName; 
+            private String customOssBucketPath; 
             private String DBInstanceClass; 
+            private String defaultModelInputRange; 
             private String directCommand; 
             private String displayModelName; 
             private String gmtModified; 
@@ -520,11 +679,20 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
             private String inferenceEngine; 
             private Long minimumCpu; 
             private Long minimumMemory; 
+            private Long modelId; 
+            private java.util.List<String> modelInputRanges; 
             private String modelName; 
             private java.util.Map<String, String> modelParams; 
             private String modelSeries; 
+            private String modelSpec; 
             private String modelType; 
             private String ossPath; 
+            private String pfsInstanceId; 
+            private String pfsPath; 
+            private String publicWeightId; 
+            private String regionId; 
+            private String registrationVersion; 
+            private String source; 
             private java.util.List<String> supportedGpuModels; 
             private String tuneArch; 
 
@@ -532,10 +700,15 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
             } 
 
             private Builder(Items model) {
+                this.baseModelName = model.baseModelName;
+                this.commandPreview = model.commandPreview;
                 this.containerEnv = model.containerEnv;
                 this.customImageSource = model.customImageSource;
                 this.customModelName = model.customModelName;
+                this.customOssBucketName = model.customOssBucketName;
+                this.customOssBucketPath = model.customOssBucketPath;
                 this.DBInstanceClass = model.DBInstanceClass;
+                this.defaultModelInputRange = model.defaultModelInputRange;
                 this.directCommand = model.directCommand;
                 this.displayModelName = model.displayModelName;
                 this.gmtModified = model.gmtModified;
@@ -545,17 +718,48 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
                 this.inferenceEngine = model.inferenceEngine;
                 this.minimumCpu = model.minimumCpu;
                 this.minimumMemory = model.minimumMemory;
+                this.modelId = model.modelId;
+                this.modelInputRanges = model.modelInputRanges;
                 this.modelName = model.modelName;
                 this.modelParams = model.modelParams;
                 this.modelSeries = model.modelSeries;
+                this.modelSpec = model.modelSpec;
                 this.modelType = model.modelType;
                 this.ossPath = model.ossPath;
+                this.pfsInstanceId = model.pfsInstanceId;
+                this.pfsPath = model.pfsPath;
+                this.publicWeightId = model.publicWeightId;
+                this.regionId = model.regionId;
+                this.registrationVersion = model.registrationVersion;
+                this.source = model.source;
                 this.supportedGpuModels = model.supportedGpuModels;
                 this.tuneArch = model.tuneArch;
             } 
 
             /**
-             * <p>The container startup environment variables registered for the custom model.</p>
+             * <p>The registered foundation model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen3.6-plus</p>
+             */
+            public Builder baseModelName(String baseModelName) {
+                this.baseModelName = baseModelName;
+                return this;
+            }
+
+            /**
+             * <p>The preview of the full startup command for the default deployment configuration of the model. After selecting the specification and engine, use the corresponding CommandPreview in DescribeModelClassList.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vllm serve /model/Qwen3-32B --tensor-parallel-size 4 --port 5000</p>
+             */
+            public Builder commandPreview(String commandPreview) {
+                this.commandPreview = commandPreview;
+                return this;
+            }
+
+            /**
+             * <p>The container startup environment variables of the custom model registration.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;HF_HOME&quot;:&quot;/cache/hf&quot;}</p>
@@ -588,7 +792,29 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The deployment specifications registered for the custom model.</p>
+             * <p>The name of the source OSS bucket.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>model-bucket</p>
+             */
+            public Builder customOssBucketName(String customOssBucketName) {
+                this.customOssBucketName = customOssBucketName;
+                return this;
+            }
+
+            /**
+             * <p>The path in the source OSS bucket.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/models</p>
+             */
+            public Builder customOssBucketPath(String customOssBucketPath) {
+                this.customOssBucketPath = customOssBucketPath;
+                return this;
+            }
+
+            /**
+             * <p>The deployment specification of the custom model registration.</p>
              * 
              * <strong>example:</strong>
              * <p>polardb.gpu.gn8is.4xlarge</p>
@@ -599,7 +825,18 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The direct startup command registered for the custom model.</p>
+             * <p>The default input range code returned by the model catalog. Do not infer this value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>32k</p>
+             */
+            public Builder defaultModelInputRange(String defaultModelInputRange) {
+                this.defaultModelInputRange = defaultModelInputRange;
+                return this;
+            }
+
+            /**
+             * <p>The direct startup command of the custom model registration.</p>
              * 
              * <strong>example:</strong>
              * <p>python -m vllm.entrypoints.openai.api_server</p>
@@ -632,7 +869,7 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The supported GPU models.</p>
+             * <p>The supported GPU card types.</p>
              */
             public Builder gpuRequired(java.util.List<GpuRequired> gpuRequired) {
                 this.gpuRequired = gpuRequired;
@@ -651,7 +888,7 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model service image address registered by the customer.</p>
+             * <p>The image address of the model service registered by the customer.</p>
              * 
              * <strong>example:</strong>
              * <p>registry.example.com/customer/model:v1</p>
@@ -662,7 +899,7 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The inference engine registered for the custom model.</p>
+             * <p>The inference engine of the custom model registration.</p>
              * 
              * <strong>example:</strong>
              * <p>vllm</p>
@@ -673,7 +910,7 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum CPU requirement.</p>
+             * <p>The minimum CPU.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -684,13 +921,35 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum memory requirement.</p>
+             * <p>The minimum memory.</p>
              * 
              * <strong>example:</strong>
              * <p>16384</p>
              */
             public Builder minimumMemory(Long minimumMemory) {
                 this.minimumMemory = minimumMemory;
+                return this;
+            }
+
+            /**
+             * <p>The registration ID of the custom model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1024</p>
+             */
+            public Builder modelId(Long modelId) {
+                this.modelId = modelId;
+                return this;
+            }
+
+            /**
+             * <p>The full list of input range codes returned by the model catalog.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;32k&quot;,&quot;128k&quot;]</p>
+             */
+            public Builder modelInputRanges(java.util.List<String> modelInputRanges) {
+                this.modelInputRanges = modelInputRanges;
                 return this;
             }
 
@@ -706,7 +965,7 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The startup parameters registered for the custom model.</p>
+             * <p>The startup parameters of the custom model registration.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;--max-model-len&quot;:&quot;32768&quot;}</p>
@@ -724,6 +983,17 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
              */
             public Builder modelSeries(String modelSeries) {
                 this.modelSeries = modelSeries;
+                return this;
+            }
+
+            /**
+             * <p>The model billing specification, which may differ from the deployed model name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen3-32b</p>
+             */
+            public Builder modelSpec(String modelSpec) {
+                this.modelSpec = modelSpec;
                 return this;
             }
 
@@ -746,6 +1016,72 @@ public class DescribeAvailableModelsResponseBody extends TeaModel {
              */
             public Builder ossPath(String ossPath) {
                 this.ossPath = ossPath;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the AI cache instance for the PFS source.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>pfs-example</p>
+             */
+            public Builder pfsInstanceId(String pfsInstanceId) {
+                this.pfsInstanceId = pfsInstanceId;
+                return this;
+            }
+
+            /**
+             * <p>The absolute weight directory for the PFS source.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/weights/my-qwen</p>
+             */
+            public Builder pfsPath(String pfsPath) {
+                this.pfsPath = pfsPath;
+                return this;
+            }
+
+            /**
+             * <p>The model name in the public weight directory.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen3.6-plus</p>
+             */
+            public Builder publicWeightId(String publicWeightId) {
+                this.publicWeightId = publicWeightId;
+                return this;
+            }
+
+            /**
+             * <p>The registered storage region.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-beijing</p>
+             */
+            public Builder regionId(String regionId) {
+                this.regionId = regionId;
+                return this;
+            }
+
+            /**
+             * <p>The registration version fingerprint of the model-level configuration. Pass this value as is to ExpectedRegistrationVersion when modifying the model-level configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dd606c9aabc677d318dcd242e17418bd</p>
+             */
+            public Builder registrationVersion(String registrationVersion) {
+                this.registrationVersion = registrationVersion;
+                return this;
+            }
+
+            /**
+             * <p>The weight source. Valid values: oss, pfs, and public.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>pfs</p>
+             */
+            public Builder source(String source) {
+                this.source = source;
                 return this;
             }
 

@@ -91,7 +91,7 @@ public class CheckPolarFsQuotaConsistencyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The quota consistency check.</p>
+         * <p>The quota item.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>

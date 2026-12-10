@@ -459,8 +459,8 @@ public class DescribeSharedBackupsResponseBody extends TeaModel {
             /**
              * <p>The backup mode. Valid values: </p>
              * <ul>
-             * <li><strong>Automated</strong>: automatic backup</li>
-             * <li><strong>Manual</strong>: manual backup</li>
+             * <li><strong>Automated</strong>: automatic backup.</li>
+             * <li><strong>Manual</strong>: manual backup.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -522,8 +522,8 @@ public class DescribeSharedBackupsResponseBody extends TeaModel {
             /**
              * <p>The backup set level. Valid values:</p>
              * <ul>
-             * <li><strong>Level-1</strong>: level-1 backup</li>
-             * <li><strong>Level-2</strong>: level-2 backup</li>
+             * <li><strong>Level-1</strong>: level-1 backup.</li>
+             * <li><strong>Level-2</strong>: level-2 backup.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -581,8 +581,8 @@ public class DescribeSharedBackupsResponseBody extends TeaModel {
             /**
              * <p>The billing method. Valid values:</p>
              * <ul>
-             * <li><strong>Postpaid</strong>: pay-as-you-go</li>
-             * <li><strong>Prepaid</strong>: subscription</li>
+             * <li><strong>Postpaid</strong>: pay-as-you-go.</li>
+             * <li><strong>Prepaid</strong>: subscription.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -605,7 +605,7 @@ public class DescribeSharedBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Serverless type. A value of <strong>AgileServerless</strong> indicates that the current cluster is a Serverless cluster. An empty value indicates that the current cluster is one of the common clusters.</p>
+             * <p>The serverless type. A value of <strong>AgileServerless</strong> indicates that the current cluster is a serverless cluster. An empty value indicates that the current cluster is one of the common clusters.</p>
              * 
              * <strong>example:</strong>
              * <p>AgileServerless</p>

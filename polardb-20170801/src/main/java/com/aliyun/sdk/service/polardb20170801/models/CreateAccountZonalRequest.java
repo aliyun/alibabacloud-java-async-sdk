@@ -262,11 +262,11 @@ public class CreateAccountZonalRequest extends Request {
         }
 
         /**
-         * <p>The name of the account. The name must meet the following requirements:</p>
+         * <p>The account name. The name must meet the following requirements:</p>
          * <ul>
          * <li><p>It must start with a lowercase letter and end with a letter or a digit.</p>
          * </li>
-         * <li><p>It can contain lowercase letters, digits, and underscores (_).</p>
+         * <li><p>It can contain only lowercase letters, digits, and underscores (_).</p>
          * </li>
          * <li><p>It must be 2 to 16 characters in length.</p>
          * </li>
@@ -285,7 +285,7 @@ public class CreateAccountZonalRequest extends Request {
         }
 
         /**
-         * <p>The password of the account. The password must meet the following requirements:</p>
+         * <p>The account password. The password must meet the following requirements:</p>
          * <ul>
          * <li><p>It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</p>
          * </li>
@@ -308,15 +308,15 @@ public class CreateAccountZonalRequest extends Request {
         /**
          * <p>The permissions of the account. Valid values:</p>
          * <ul>
-         * <li><p>ReadWrite: read and write permissions</p>
+         * <li><p>ReadWrite: Read and write permissions.</p>
          * </li>
-         * <li><p>ReadOnly: read-only permissions</p>
+         * <li><p>ReadOnly: Read-only permissions.</p>
          * </li>
-         * <li><p>DMLOnly: DML-only permissions</p>
+         * <li><p>DMLOnly: DML-only permissions.</p>
          * </li>
-         * <li><p>DDLOnly: DDL-only permissions</p>
+         * <li><p>DDLOnly: DDL-only permissions.</p>
          * </li>
-         * <li><p>ReadIndex: read and index permissions</p>
+         * <li><p>ReadIndex: Read and index permissions.</p>
          * </li>
          * </ul>
          * 
@@ -330,11 +330,11 @@ public class CreateAccountZonalRequest extends Request {
         }
 
         /**
-         * <p>The type of the account. Valid values:</p>
+         * <p>The account type. Valid values:</p>
          * <ul>
-         * <li><p>Normal: standard account</p>
+         * <li><p>Normal: Standard account.</p>
          * </li>
-         * <li><p>Super: privileged account</p>
+         * <li><p>Super: Privileged account.</p>
          * </li>
          * </ul>
          * 
@@ -362,7 +362,7 @@ public class CreateAccountZonalRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>Note: Only edge cluster (Zonal) IDs are supported. You can query them by calling the DescribeDBClustersZonal operation. Standard PolarDB cluster IDs returned by DescribeDBClusters cannot be used for this API operation.</p>
+         * <p>Note: Only edge cluster (Zonal) IDs are supported. You can query them by calling the DescribeDBClustersZonal operation. Standard PolarDB cluster IDs returned by DescribeDBClusters cannot be used for this operation.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -418,11 +418,11 @@ public class CreateAccountZonalRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to grant the account permissions on all existing databases and all databases to be created in the cluster. Valid values:</p>
+         * <p>Specifies whether to grant permissions on all existing and future databases in the cluster. Valid values:</p>
          * <ul>
-         * <li><p>0 or empty: no</p>
+         * <li><p>0 or empty: Does not grant permissions.</p>
          * </li>
-         * <li><p>1: yes</p>
+         * <li><p>1: Grants permissions.</p>
          * </li>
          * </ul>
          * 

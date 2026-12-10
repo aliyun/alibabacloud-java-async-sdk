@@ -131,7 +131,7 @@ public class CheckDBNameZonalRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the edge cluster. You must first create an edge cluster in the MyBase console, call DescribeDBClustersZonal to obtain the cluster ID, and then call CheckDBNameZonal. Standard PolarDB cluster IDs are not supported.</p>
+         * <p>The ID of the edge cluster. You must first create an edge cluster in the MyBase console, call DescribeDBClustersZonal to obtain the cluster ID, and then call CheckDBNameZonal. Regular PolarDB cluster IDs are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

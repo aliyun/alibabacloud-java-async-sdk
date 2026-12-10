@@ -38,6 +38,9 @@ public class CreateApplicationResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("ResourceGroupId")
     private String resourceGroupId;
 
+    @com.aliyun.core.annotation.NameInMap("UseModelSpace")
+    private Boolean useModelSpace;
+
     private CreateApplicationResponseBody(Builder builder) {
         this.applicationId = builder.applicationId;
         this.components = builder.components;
@@ -46,6 +49,7 @@ public class CreateApplicationResponseBody extends TeaModel {
         this.requestId = builder.requestId;
         this.resourceAvailable = builder.resourceAvailable;
         this.resourceGroupId = builder.resourceGroupId;
+        this.useModelSpace = builder.useModelSpace;
     }
 
     public static Builder builder() {
@@ -109,6 +113,13 @@ public class CreateApplicationResponseBody extends TeaModel {
         return this.resourceGroupId;
     }
 
+    /**
+     * @return useModelSpace
+     */
+    public Boolean getUseModelSpace() {
+        return this.useModelSpace;
+    }
+
     public static final class Builder {
         private String applicationId; 
         private java.util.List<Components> components; 
@@ -117,6 +128,7 @@ public class CreateApplicationResponseBody extends TeaModel {
         private String requestId; 
         private Boolean resourceAvailable; 
         private String resourceGroupId; 
+        private Boolean useModelSpace; 
 
         private Builder() {
         } 
@@ -129,6 +141,7 @@ public class CreateApplicationResponseBody extends TeaModel {
             this.requestId = model.requestId;
             this.resourceAvailable = model.resourceAvailable;
             this.resourceGroupId = model.resourceGroupId;
+            this.useModelSpace = model.useModelSpace;
         } 
 
         /**
@@ -162,7 +175,7 @@ public class CreateApplicationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the generated order.</p>
+         * <p>The generated order ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2148126708*****</p>
@@ -195,13 +208,24 @@ public class CreateApplicationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-********************</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.resourceGroupId = resourceGroupId;
+            return this;
+        }
+
+        /**
+         * <p>Indicates whether the model space is used. This parameter is returned when DryRun is set to true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder useModelSpace(Boolean useModelSpace) {
+            this.useModelSpace = useModelSpace;
             return this;
         }
 

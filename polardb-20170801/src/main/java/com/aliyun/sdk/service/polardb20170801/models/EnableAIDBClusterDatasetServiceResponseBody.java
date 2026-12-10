@@ -67,7 +67,7 @@ public class EnableAIDBClusterDatasetServiceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The instance ID of the dataset management service.</p>
+         * <p>The dataset management service instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>pcs-2ze26***</p>

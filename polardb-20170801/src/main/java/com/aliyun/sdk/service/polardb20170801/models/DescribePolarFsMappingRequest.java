@@ -102,7 +102,7 @@ public class DescribePolarFsMappingRequest extends Request {
         } 
 
         /**
-         * <p>The cluster ID. This parameter is required. If you do not specify this parameter, the API returns InvalidDBClusterId.Malformed (HTTP 400). You can call the DescribeDBClusters operation to query the cluster IDs within your account.</p>
+         * <p>The cluster ID. This parameter is required. If you do not specify this parameter, the API returns the InvalidDBClusterId.Malformed error (HTTP 400). You can call the DescribeDBClusters operation to query the cluster IDs within your account.</p>
          * 
          * <strong>example:</strong>
          * <p>pc-**************</p>

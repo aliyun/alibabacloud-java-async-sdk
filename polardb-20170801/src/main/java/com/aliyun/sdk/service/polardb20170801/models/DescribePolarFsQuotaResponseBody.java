@@ -426,7 +426,7 @@ public class DescribePolarFsQuotaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time-to-live (TTL) for the access time. Unit: seconds.</p>
+             * <p>The time-to-live (TTL) corresponding to the access time. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>7200</p>
@@ -437,7 +437,7 @@ public class DescribePolarFsQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time-to-live (TTL) for the change time. Unit: seconds.</p>
+             * <p>The TTL corresponding to the change time. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>7200</p>
@@ -474,9 +474,9 @@ public class DescribePolarFsQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The matching rule for excluding specific paths.</p>
+             * <p>The matching rules for excluding specific paths.</p>
              * <ul>
-             * <li>Path patterns starting with <code>/</code> (supports glob syntax such as <code>*</code>, <code>?</code>, and <code>**</code>).</li>
+             * <li>Path patterns starting with <code>/</code> (supports <code>*</code>, <code>?</code>, and <code>**</code> glob syntax).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -512,7 +512,7 @@ public class DescribePolarFsQuotaResponseBody extends TeaModel {
             /**
              * <p>The wildcard pattern for matching paths.</p>
              * <ul>
-             * <li>Path patterns starting with <code>/</code> (supports glob syntax such as <code>*</code>, <code>?</code>, and <code>**</code>).</li>
+             * <li>Path patterns starting with <code>/</code> (supports <code>*</code>, <code>?</code>, and <code>**</code> glob syntax).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -548,7 +548,7 @@ public class DescribePolarFsQuotaResponseBody extends TeaModel {
             /**
              * <p>The total capacity limit for files in the directory. Unit: GB.</p>
              * <ul>
-             * <li>Note: The value must be at least 1 GB.</li>
+             * <li>Note: Not less than 1 GB.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -669,7 +669,7 @@ public class DescribePolarFsQuotaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The inode quota of the file system.</p>
+             * <p>The file system inode quota.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>

@@ -133,7 +133,7 @@ public class DeleteDatabaseZonalRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>Note: The DBClusterId must be the ID of a PolarDB on ENS cluster created by calling CreateDBCluster(CloudProvider=ENS, EnsRegionId=xxx).</p>
+         * <p>Note: DBClusterId must be an edge (ENS) cluster ID created by calling CreateDBCluster(CloudProvider=ENS, EnsRegionId=xxx).</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

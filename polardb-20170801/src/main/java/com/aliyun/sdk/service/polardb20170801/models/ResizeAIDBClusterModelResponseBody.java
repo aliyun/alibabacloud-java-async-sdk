@@ -26,11 +26,17 @@ public class ResizeAIDBClusterModelResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("DryRun")
     private Boolean dryRun;
 
+    @com.aliyun.core.annotation.NameInMap("PlannedCapacity")
+    private Long plannedCapacity;
+
     @com.aliyun.core.annotation.NameInMap("PoolHitCapacity")
     private Long poolHitCapacity;
 
     @com.aliyun.core.annotation.NameInMap("PoolHitRatio")
     private Double poolHitRatio;
+
+    @com.aliyun.core.annotation.NameInMap("PricingPreview")
+    private PricingPreview pricingPreview;
 
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
@@ -45,8 +51,10 @@ public class ResizeAIDBClusterModelResponseBody extends TeaModel {
         this.currentCapacity = builder.currentCapacity;
         this.DBClusterId = builder.DBClusterId;
         this.dryRun = builder.dryRun;
+        this.plannedCapacity = builder.plannedCapacity;
         this.poolHitCapacity = builder.poolHitCapacity;
         this.poolHitRatio = builder.poolHitRatio;
+        this.pricingPreview = builder.pricingPreview;
         this.requestId = builder.requestId;
         this.requiredDelta = builder.requiredDelta;
         this.targetCapacity = builder.targetCapacity;
@@ -86,6 +94,13 @@ public class ResizeAIDBClusterModelResponseBody extends TeaModel {
     }
 
     /**
+     * @return plannedCapacity
+     */
+    public Long getPlannedCapacity() {
+        return this.plannedCapacity;
+    }
+
+    /**
      * @return poolHitCapacity
      */
     public Long getPoolHitCapacity() {
@@ -97,6 +112,13 @@ public class ResizeAIDBClusterModelResponseBody extends TeaModel {
      */
     public Double getPoolHitRatio() {
         return this.poolHitRatio;
+    }
+
+    /**
+     * @return pricingPreview
+     */
+    public PricingPreview getPricingPreview() {
+        return this.pricingPreview;
     }
 
     /**
@@ -124,8 +146,10 @@ public class ResizeAIDBClusterModelResponseBody extends TeaModel {
         private Long currentCapacity; 
         private String DBClusterId; 
         private Boolean dryRun; 
+        private Long plannedCapacity; 
         private Long poolHitCapacity; 
         private Double poolHitRatio; 
+        private PricingPreview pricingPreview; 
         private String requestId; 
         private Long requiredDelta; 
         private Long targetCapacity; 
@@ -137,8 +161,10 @@ public class ResizeAIDBClusterModelResponseBody extends TeaModel {
             this.currentCapacity = model.currentCapacity;
             this.DBClusterId = model.DBClusterId;
             this.dryRun = model.dryRun;
+            this.plannedCapacity = model.plannedCapacity;
             this.poolHitCapacity = model.poolHitCapacity;
             this.poolHitRatio = model.poolHitRatio;
+            this.pricingPreview = model.pricingPreview;
             this.requestId = model.requestId;
             this.requiredDelta = model.requiredDelta;
             this.targetCapacity = model.targetCapacity;
@@ -167,7 +193,7 @@ public class ResizeAIDBClusterModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether this request performs only a capacity dry run.</p>
+         * <p>Indicates whether the current request performs a capacity trial run only.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -178,7 +204,18 @@ public class ResizeAIDBClusterModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The capacity that can be directly borrowed from the large pool without reshaping. This parameter is returned only when DryRun is set to true.</p>
+         * <p>The total planned capacity. This parameter may be returned for both trial runs and formal submissions. A null value indicates that planning is unavailable.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12500</p>
+         */
+        public Builder plannedCapacity(Long plannedCapacity) {
+            this.plannedCapacity = plannedCapacity;
+            return this;
+        }
+
+        /**
+         * <p>The capacity that can be directly borrowed from the resource pool without reshaping. This parameter is returned only when DryRun is set to true.</p>
          * 
          * <strong>example:</strong>
          * <p>3000</p>
@@ -189,13 +226,21 @@ public class ResizeAIDBClusterModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The direct hit ratio of the large pool. Valid values: 0 to 1. This parameter is returned only when DryRun is set to true.</p>
+         * <p>The direct hit ratio of the resource pool. Valid values: 0 to 1. This parameter is returned only when DryRun is set to true.</p>
          * 
          * <strong>example:</strong>
          * <p>0.75</p>
          */
         public Builder poolHitRatio(Double poolHitRatio) {
             this.poolHitRatio = poolHitRatio;
+            return this;
+        }
+
+        /**
+         * <p>The monthly pricing preview for the current and planned capacities. This parameter is returned only when DryRun is set to true and a reliable quote is available.</p>
+         */
+        public Builder pricingPreview(PricingPreview pricingPreview) {
+            this.pricingPreview = pricingPreview;
             return this;
         }
 
@@ -238,4 +283,133 @@ public class ResizeAIDBClusterModelResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link ResizeAIDBClusterModelResponseBody} extends {@link TeaModel}
+     *
+     * <p>ResizeAIDBClusterModelResponseBody</p>
+     */
+    public static class PricingPreview extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Currency")
+        private String currency;
+
+        @com.aliyun.core.annotation.NameInMap("CurrentPrice")
+        private String currentPrice;
+
+        @com.aliyun.core.annotation.NameInMap("PlannedPrice")
+        private String plannedPrice;
+
+        @com.aliyun.core.annotation.NameInMap("PricingCycle")
+        private String pricingCycle;
+
+        private PricingPreview(Builder builder) {
+            this.currency = builder.currency;
+            this.currentPrice = builder.currentPrice;
+            this.plannedPrice = builder.plannedPrice;
+            this.pricingCycle = builder.pricingCycle;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static PricingPreview create() {
+            return builder().build();
+        }
+
+        /**
+         * @return currency
+         */
+        public String getCurrency() {
+            return this.currency;
+        }
+
+        /**
+         * @return currentPrice
+         */
+        public String getCurrentPrice() {
+            return this.currentPrice;
+        }
+
+        /**
+         * @return plannedPrice
+         */
+        public String getPlannedPrice() {
+            return this.plannedPrice;
+        }
+
+        /**
+         * @return pricingCycle
+         */
+        public String getPricingCycle() {
+            return this.pricingCycle;
+        }
+
+        public static final class Builder {
+            private String currency; 
+            private String currentPrice; 
+            private String plannedPrice; 
+            private String pricingCycle; 
+
+            private Builder() {
+            } 
+
+            private Builder(PricingPreview model) {
+                this.currency = model.currency;
+                this.currentPrice = model.currentPrice;
+                this.plannedPrice = model.plannedPrice;
+                this.pricingCycle = model.pricingCycle;
+            } 
+
+            /**
+             * <p>The currency of the quote.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CNY</p>
+             */
+            public Builder currency(String currency) {
+                this.currency = currency;
+                return this;
+            }
+
+            /**
+             * <p>The discounted monthly price for the current capacity, in CNY.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20700.00</p>
+             */
+            public Builder currentPrice(String currentPrice) {
+                this.currentPrice = currentPrice;
+                return this;
+            }
+
+            /**
+             * <p>The discounted monthly price for the planned capacity, in CNY.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20700.00</p>
+             */
+            public Builder plannedPrice(String plannedPrice) {
+                this.plannedPrice = plannedPrice;
+                return this;
+            }
+
+            /**
+             * <p>The pricing cycle.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>month</p>
+             */
+            public Builder pricingCycle(String pricingCycle) {
+                this.pricingCycle = pricingCycle;
+                return this;
+            }
+
+            public PricingPreview build() {
+                return new PricingPreview(this);
+            } 
+
+        } 
+
+    }
 }

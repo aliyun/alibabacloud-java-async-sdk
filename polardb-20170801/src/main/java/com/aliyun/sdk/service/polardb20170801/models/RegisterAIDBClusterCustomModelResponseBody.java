@@ -38,8 +38,20 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("OssPath")
     private String ossPath;
 
+    @com.aliyun.core.annotation.NameInMap("PfsInstanceId")
+    private String pfsInstanceId;
+
+    @com.aliyun.core.annotation.NameInMap("PfsPath")
+    private String pfsPath;
+
+    @com.aliyun.core.annotation.NameInMap("PublicWeightId")
+    private String publicWeightId;
+
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
+
+    @com.aliyun.core.annotation.NameInMap("Source")
+    private String source;
 
     private RegisterAIDBClusterCustomModelResponseBody(Builder builder) {
         this.created = builder.created;
@@ -49,7 +61,11 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
         this.modelName = builder.modelName;
         this.modelType = builder.modelType;
         this.ossPath = builder.ossPath;
+        this.pfsInstanceId = builder.pfsInstanceId;
+        this.pfsPath = builder.pfsPath;
+        this.publicWeightId = builder.publicWeightId;
         this.requestId = builder.requestId;
+        this.source = builder.source;
     }
 
     public static Builder builder() {
@@ -114,10 +130,38 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
     }
 
     /**
+     * @return pfsInstanceId
+     */
+    public String getPfsInstanceId() {
+        return this.pfsInstanceId;
+    }
+
+    /**
+     * @return pfsPath
+     */
+    public String getPfsPath() {
+        return this.pfsPath;
+    }
+
+    /**
+     * @return publicWeightId
+     */
+    public String getPublicWeightId() {
+        return this.publicWeightId;
+    }
+
+    /**
      * @return requestId
      */
     public String getRequestId() {
         return this.requestId;
+    }
+
+    /**
+     * @return source
+     */
+    public String getSource() {
+        return this.source;
     }
 
     public static final class Builder {
@@ -128,7 +172,11 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
         private String modelName; 
         private String modelType; 
         private String ossPath; 
+        private String pfsInstanceId; 
+        private String pfsPath; 
+        private String publicWeightId; 
         private String requestId; 
+        private String source; 
 
         private Builder() {
         } 
@@ -141,7 +189,11 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
             this.modelName = model.modelName;
             this.modelType = model.modelType;
             this.ossPath = model.ossPath;
+            this.pfsInstanceId = model.pfsInstanceId;
+            this.pfsPath = model.pfsPath;
+            this.publicWeightId = model.publicWeightId;
             this.requestId = model.requestId;
+            this.source = model.source;
         } 
 
         /**
@@ -156,7 +208,7 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The display name and the initial client invocation name.</p>
+         * <p>The display name and the initial name for client invocation.</p>
          * 
          * <strong>example:</strong>
          * <p>my-qwen3</p>
@@ -167,7 +219,7 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The import status of the image. The initial value is Importing after the image is registered.</p>
+         * <p>The image import status. The initial value is Importing after registration with an image.</p>
          * 
          * <strong>example:</strong>
          * <p>Importing</p>
@@ -178,7 +230,7 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the model registration.</p>
+         * <p>The model registration ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -189,7 +241,7 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The registration key of the custom model.</p>
+         * <p>The custom model registration key.</p>
          * 
          * <strong>example:</strong>
          * <p>Qwen3-32B</p>
@@ -200,7 +252,7 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the model.</p>
+         * <p>The model type.</p>
          * 
          * <strong>example:</strong>
          * <p>custom</p>
@@ -222,13 +274,57 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The ID of the AI cache instance for the PFS source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pfs-example</p>
+         */
+        public Builder pfsInstanceId(String pfsInstanceId) {
+            this.pfsInstanceId = pfsInstanceId;
+            return this;
+        }
+
+        /**
+         * <p>The absolute weight directory for the PFS source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/weights/my-qwen</p>
+         */
+        public Builder pfsPath(String pfsPath) {
+            this.pfsPath = pfsPath;
+            return this;
+        }
+
+        /**
+         * <p>The model name in the public weight directory.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen3.6-plus</p>
+         */
+        public Builder publicWeightId(String publicWeightId) {
+            this.publicWeightId = publicWeightId;
+            return this;
+        }
+
+        /**
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>3AA6E0E4-1234-5678-90AB-1234567890AB</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
+            return this;
+        }
+
+        /**
+         * <p>The effective weight source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pfs</p>
+         */
+        public Builder source(String source) {
+            this.source = source;
             return this;
         }
 

@@ -18,17 +18,19 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class RegisterAIDBClusterCustomModelRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BaseModel")
+    private String baseModel;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ContainerEnv")
     private java.util.Map<String, String> containerEnv;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("CustomOssBucketName")
-    @com.aliyun.core.annotation.Validation(required = true)
     private String customOssBucketName;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("CustomOssBucketPath")
-    @com.aliyun.core.annotation.Validation(required = true)
     private String customOssBucketPath;
 
     @com.aliyun.core.annotation.Query
@@ -61,6 +63,18 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
     private java.util.Map<String, String> modelParams;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PfsInstanceId")
+    private String pfsInstanceId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PfsPath")
+    private String pfsPath;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PublicWeightId")
+    private String publicWeightId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RegionId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String regionId;
@@ -73,8 +87,13 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("RegistryUsername")
     private String registryUsername;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Source")
+    private String source;
+
     private RegisterAIDBClusterCustomModelRequest(Builder builder) {
         super(builder);
+        this.baseModel = builder.baseModel;
         this.containerEnv = builder.containerEnv;
         this.customOssBucketName = builder.customOssBucketName;
         this.customOssBucketPath = builder.customOssBucketPath;
@@ -85,9 +104,13 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
         this.inferenceEngine = builder.inferenceEngine;
         this.modelName = builder.modelName;
         this.modelParams = builder.modelParams;
+        this.pfsInstanceId = builder.pfsInstanceId;
+        this.pfsPath = builder.pfsPath;
+        this.publicWeightId = builder.publicWeightId;
         this.regionId = builder.regionId;
         this.registryPassword = builder.registryPassword;
         this.registryUsername = builder.registryUsername;
+        this.source = builder.source;
     }
 
     public static Builder builder() {
@@ -101,6 +124,13 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return baseModel
+     */
+    public String getBaseModel() {
+        return this.baseModel;
     }
 
     /**
@@ -174,6 +204,27 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
     }
 
     /**
+     * @return pfsInstanceId
+     */
+    public String getPfsInstanceId() {
+        return this.pfsInstanceId;
+    }
+
+    /**
+     * @return pfsPath
+     */
+    public String getPfsPath() {
+        return this.pfsPath;
+    }
+
+    /**
+     * @return publicWeightId
+     */
+    public String getPublicWeightId() {
+        return this.publicWeightId;
+    }
+
+    /**
      * @return regionId
      */
     public String getRegionId() {
@@ -194,7 +245,15 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
         return this.registryUsername;
     }
 
+    /**
+     * @return source
+     */
+    public String getSource() {
+        return this.source;
+    }
+
     public static final class Builder extends Request.Builder<RegisterAIDBClusterCustomModelRequest, Builder> {
+        private String baseModel; 
         private java.util.Map<String, String> containerEnv; 
         private String customOssBucketName; 
         private String customOssBucketPath; 
@@ -205,9 +264,13 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
         private String inferenceEngine; 
         private String modelName; 
         private java.util.Map<String, String> modelParams; 
+        private String pfsInstanceId; 
+        private String pfsPath; 
+        private String publicWeightId; 
         private String regionId; 
         private String registryPassword; 
         private String registryUsername; 
+        private String source; 
 
         private Builder() {
             super();
@@ -215,6 +278,7 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
 
         private Builder(RegisterAIDBClusterCustomModelRequest request) {
             super(request);
+            this.baseModel = request.baseModel;
             this.containerEnv = request.containerEnv;
             this.customOssBucketName = request.customOssBucketName;
             this.customOssBucketPath = request.customOssBucketPath;
@@ -225,13 +289,29 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
             this.inferenceEngine = request.inferenceEngine;
             this.modelName = request.modelName;
             this.modelParams = request.modelParams;
+            this.pfsInstanceId = request.pfsInstanceId;
+            this.pfsPath = request.pfsPath;
+            this.publicWeightId = request.publicWeightId;
             this.regionId = request.regionId;
             this.registryPassword = request.registryPassword;
             this.registryUsername = request.registryUsername;
+            this.source = request.source;
         } 
 
         /**
-         * <p>The startup environment variables of the container. Variable names cannot be empty or contain whitespace. Variable values can be empty strings.</p>
+         * <p>The foundation model. Required for new registrations. If omitted during an update, the original value is retained.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen3.6-plus</p>
+         */
+        public Builder baseModel(String baseModel) {
+            this.putQueryParameter("BaseModel", baseModel);
+            this.baseModel = baseModel;
+            return this;
+        }
+
+        /**
+         * <p>The container startup environment variables. Variable names cannot be empty or contain whitespace. Variable values can be empty strings.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;HF_HOME&quot;:&quot;/cache/hf&quot;,&quot;EMPTY_VALUE&quot;:&quot;&quot;}</p>
@@ -244,8 +324,7 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
         }
 
         /**
-         * <p>The name of the OSS bucket.</p>
-         * <p>This parameter is required.</p>
+         * <p>The name of the OSS bucket. Required only when Source is set to oss.</p>
          * 
          * <strong>example:</strong>
          * <p>my-model-bucket</p>
@@ -257,8 +336,7 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
         }
 
         /**
-         * <p>The path of the model in the OSS bucket.</p>
-         * <p>This parameter is required.</p>
+         * <p>The model path in the OSS bucket. Required only when Source is set to oss. The path must start with a forward slash (/).</p>
          * 
          * <strong>example:</strong>
          * <p>models/qwen3</p>
@@ -270,7 +348,7 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
         }
 
         /**
-         * <p>The GPU instance type used for model deployment. This parameter is required when configuring deployment parameters.</p>
+         * <p>The GPU instance type used for model deployment. Required when configuring deployment parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>polardb.gpu.gn8is.4xlarge</p>
@@ -294,7 +372,7 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
         }
 
         /**
-         * <p>The display name in the candidate list and the initial client invocation name.</p>
+         * <p>The display name in the candidate list and the initial name for client invocation.</p>
          * 
          * <strong>example:</strong>
          * <p>my-qwen3</p>
@@ -306,7 +384,7 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
         }
 
         /**
-         * <p>The full reference of the custom inference image, in the format of registry/repository:tag.</p>
+         * <p>The full reference of the customer-owned inference image, in the format of registry/repository:tag.</p>
          * 
          * <strong>example:</strong>
          * <p>registry.example.com/customer/model:v1</p>
@@ -318,7 +396,7 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
         }
 
         /**
-         * <p>The inference engine. This parameter is required when configuring deployment parameters. Valid values: vllm and sglang.</p>
+         * <p>The inference engine. Required when configuring deployment parameters. Valid values: vllm and sglang.</p>
          * 
          * <strong>example:</strong>
          * <p>vllm</p>
@@ -330,7 +408,7 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
         }
 
         /**
-         * <p>The registration key and directory name of the custom model.</p>
+         * <p>The custom model registration key and model directory name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -343,7 +421,7 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
         }
 
         /**
-         * <p>The startup parameters of the model. Parameter keys must start with --.</p>
+         * <p>The model startup parameters. Parameter keys must start with --.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;--max-model-len&quot;:&quot;32768&quot;}</p>
@@ -352,6 +430,42 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
             String modelParamsShrink = shrink(modelParams, "ModelParams", "json");
             this.putQueryParameter("ModelParams", modelParamsShrink);
             this.modelParams = modelParams;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the AI cache instance for the PFS source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pfs-example</p>
+         */
+        public Builder pfsInstanceId(String pfsInstanceId) {
+            this.putQueryParameter("PfsInstanceId", pfsInstanceId);
+            this.pfsInstanceId = pfsInstanceId;
+            return this;
+        }
+
+        /**
+         * <p>The absolute weight directory for the PFS source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/weights/my-qwen</p>
+         */
+        public Builder pfsPath(String pfsPath) {
+            this.putQueryParameter("PfsPath", pfsPath);
+            this.pfsPath = pfsPath;
+            return this;
+        }
+
+        /**
+         * <p>The exact model name in the public weight directory.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen3.6-plus</p>
+         */
+        public Builder publicWeightId(String publicWeightId) {
+            this.putQueryParameter("PublicWeightId", publicWeightId);
+            this.publicWeightId = publicWeightId;
             return this;
         }
 
@@ -369,7 +483,7 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
         }
 
         /**
-         * <p>The password or temporary token for the image repository. This parameter is required when ImageName is specified.</p>
+         * <p>The password or temporary token for the customer image repository. Required when ImageName is specified. Can be omitted for anonymous images, but must be provided in pairs with the username.</p>
          * 
          * <strong>example:</strong>
          * <p>temporary-token</p>
@@ -381,7 +495,7 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
         }
 
         /**
-         * <p>The username for the image repository. This parameter is required when ImageName is specified.</p>
+         * <p>The username for the customer image repository. Required when ImageName is specified. Can be omitted for anonymous images, but must be provided in pairs with the password.</p>
          * 
          * <strong>example:</strong>
          * <p>temporary-user</p>
@@ -389,6 +503,18 @@ public class RegisterAIDBClusterCustomModelRequest extends Request {
         public Builder registryUsername(String registryUsername) {
             this.putQueryParameter("RegistryUsername", registryUsername);
             this.registryUsername = registryUsername;
+            return this;
+        }
+
+        /**
+         * <p>The source of the model weights. Valid values: oss, pfs, and public. If omitted, the default value is oss.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pfs</p>
+         */
+        public Builder source(String source) {
+            this.putQueryParameter("Source", source);
+            this.source = source;
             return this;
         }
 

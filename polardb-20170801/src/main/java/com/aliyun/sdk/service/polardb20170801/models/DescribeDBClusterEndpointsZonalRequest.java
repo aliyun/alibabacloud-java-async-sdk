@@ -146,7 +146,7 @@ public class DescribeDBClusterEndpointsZonalRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>Note: Only edge cluster (Zonal) IDs are supported. Regular PolarDB cluster IDs are not supported. You can call DescribeDBClustersZonal to retrieve the list of edge clusters.</p>
+         * <p>Note: Only the cluster IDs of edge clusters (Zonal) are supported. Regular PolarDB cluster IDs are not supported. You can call DescribeDBClustersZonal to obtain the list of edge clusters.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -172,7 +172,7 @@ public class DescribeDBClusterEndpointsZonalRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return AI node information.</p>
+         * <p>Specifies whether to return the information of AI nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>AI</p>

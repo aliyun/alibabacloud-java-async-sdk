@@ -101,7 +101,7 @@ public class ApplyApplicationPromptsRequest extends Request {
         }
 
         /**
-         * <p>The list of prompt IDs to disable. You must provide a non-empty list for at least one of EnabledPromptIds and DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.</p>
+         * <p>The list of prompt IDs to disable. You must specify at least one non-empty list for EnabledPromptIds or DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;papt-************&quot;]</p>
@@ -114,7 +114,7 @@ public class ApplyApplicationPromptsRequest extends Request {
         }
 
         /**
-         * <p>The list of prompt IDs to enable. You must provide a non-empty list for at least one of EnabledPromptIds and DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.</p>
+         * <p>The list of prompt IDs to enable. You must specify at least one non-empty list for EnabledPromptIds or DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;papt-************&quot;]</p>
