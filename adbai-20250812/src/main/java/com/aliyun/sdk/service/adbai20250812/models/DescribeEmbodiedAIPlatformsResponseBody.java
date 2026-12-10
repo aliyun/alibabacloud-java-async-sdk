@@ -132,7 +132,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Use the paged query parameters PageSize, PageNumber, and TotalCount for paging.</p>
+         * <p>For paging query parameters, use PageSize, PageNumber, and TotalCount.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -143,7 +143,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Use the paged query parameters PageSize, PageNumber, and TotalCount for paging.</p>
+         * <p>For paging query parameters, use PageSize, PageNumber, and TotalCount.</p>
          * 
          * <strong>example:</strong>
          * <p>9c3158c2e8acf616501bd5ee05******</p>
@@ -176,7 +176,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of embodied intelligence multimodal data platforms.</p>
+         * <p>The list of embodied AI multimodal data platforms.</p>
          */
         public Builder platforms(java.util.List<Platforms> platforms) {
             this.platforms = platforms;
@@ -264,7 +264,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The public network access address of the platform webserver.</p>
+             * <p>The public network access address of the web server of the platform.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://amv-2z******-***-roboto.ads.example.com:80">http://amv-2z******-***-roboto.ads.example.com:80</a></p>
@@ -275,7 +275,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The webserver specification of the platform.</p>
+             * <p>The specification of the web server.</p>
              * 
              * <strong>example:</strong>
              * <p>large</p>
@@ -454,7 +454,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk size of each worker.</p>
+             * <p>The disk capacity per worker.</p>
              * 
              * <strong>example:</strong>
              * <p>100G</p>
@@ -465,7 +465,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The worker resource model.</p>
+             * <p>The resource specification of the worker.</p>
              * 
              * <strong>example:</strong>
              * <p>large</p>
@@ -476,7 +476,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Ray worker resource type.</p>
+             * <p>The resource type of the Ray worker.</p>
              * 
              * <strong>example:</strong>
              * <p>CPU</p>
@@ -624,14 +624,14 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Ray cluster type. Valid values:</p>
+             * <p>The type of the Ray cluster. Valid values:</p>
              * <ul>
-             * <li>BASIC: basic type without high availability.</li>
-             * <li>HIGH_AVAILABILITY: high-availability type.</li>
+             * <li>BASIC: Basic type, not highly available.</li>
+             * <li>HIGH_AVAILABILITY: High-availability type.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>BASIC</p>
+             * <p>Basic</p>
              */
             public Builder category(String category) {
                 this.category = category;
@@ -639,7 +639,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk size of the head node.</p>
+             * <p>The disk capacity of the head node.</p>
              * 
              * <strong>example:</strong>
              * <p>100G</p>
@@ -650,7 +650,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node specifications of the head node.</p>
+             * <p>The head node specifications.</p>
              * 
              * <strong>example:</strong>
              * <p>large</p>
@@ -672,7 +672,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Ray cluster address.</p>
+             * <p>The address of the Ray cluster.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://ray-cluster-address.example.com">http://ray-cluster-address.example.com</a></p>
@@ -683,7 +683,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Ray Dashboard address.</p>
+             * <p>The address of the Ray dashboard.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://ray-dashboard-address.example.com">http://ray-dashboard-address.example.com</a></p>
@@ -694,7 +694,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Ray Grafana address.</p>
+             * <p>The address of Ray Grafana.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://ray-grafana-address.example.com">http://ray-grafana-address.example.com</a></p>
@@ -788,7 +788,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
              * <p>The allocation unit.</p>
              * 
              * <strong>example:</strong>
-             * <p>1</p>
+             * <p>&quot;1&quot;</p>
              */
             public Builder allocateUnit(String allocateUnit) {
                 this.allocateUnit = allocateUnit;
@@ -796,7 +796,10 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * Count.
+             * <p>The number of GPUs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder count(Long count) {
                 this.count = count;
@@ -804,7 +807,10 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * SpecName.
+             * <p>The GPU model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ADB.MLTensor.2</p>
              */
             public Builder specName(String specName) {
                 this.specName = specName;
@@ -884,7 +890,10 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             } 
 
             /**
-             * InstanceId.
+             * <p>The instance ID of the image repository.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cri-***</p>
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -892,7 +901,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * Namespaces.
+             * <p>The address of the image repository instance.</p>
              */
             public Builder namespaces(java.util.List<String> namespaces) {
                 this.namespaces = namespaces;
@@ -900,7 +909,10 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * Registry.
+             * <p>The namespace.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example-vpc.example-region.cr.aliyuncs.com</p>
              */
             public Builder registry(String registry) {
                 this.registry = registry;
@@ -954,7 +966,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             } 
 
             /**
-             * AcrConfig.
+             * <p>The image repository configuration.</p>
              */
             public Builder acrConfig(AcrConfig acrConfig) {
                 this.acrConfig = acrConfig;
@@ -1034,7 +1046,10 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             } 
 
             /**
-             * CpuAcu.
+             * <p>The number of CPU ACUs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder cpuAcu(Long cpuAcu) {
                 this.cpuAcu = cpuAcu;
@@ -1042,7 +1057,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * GpuSpecs.
+             * <p>The list of purchased GPU types.</p>
              */
             public Builder gpuSpecs(java.util.List<GpuSpecs> gpuSpecs) {
                 this.gpuSpecs = gpuSpecs;
@@ -1050,7 +1065,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * TerminalConfig.
+             * <p>The development machine configuration.</p>
              */
             public Builder terminalConfig(TerminalConfig terminalConfig) {
                 this.terminalConfig = terminalConfig;
@@ -1077,6 +1092,9 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("EapConfig")
         private EapConfig eapConfig;
 
+        @com.aliyun.core.annotation.NameInMap("LakeCacheClusterName")
+        private String lakeCacheClusterName;
+
         @com.aliyun.core.annotation.NameInMap("OssBucketName")
         private String ossBucketName;
 
@@ -1095,6 +1113,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
         private Platforms(Builder builder) {
             this.createTime = builder.createTime;
             this.eapConfig = builder.eapConfig;
+            this.lakeCacheClusterName = builder.lakeCacheClusterName;
             this.ossBucketName = builder.ossBucketName;
             this.platformName = builder.platformName;
             this.rayConfig = builder.rayConfig;
@@ -1122,6 +1141,13 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
          */
         public EapConfig getEapConfig() {
             return this.eapConfig;
+        }
+
+        /**
+         * @return lakeCacheClusterName
+         */
+        public String getLakeCacheClusterName() {
+            return this.lakeCacheClusterName;
         }
 
         /**
@@ -1162,6 +1188,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
         public static final class Builder {
             private Long createTime; 
             private EapConfig eapConfig; 
+            private String lakeCacheClusterName; 
             private String ossBucketName; 
             private String platformName; 
             private RayConfig rayConfig; 
@@ -1174,6 +1201,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             private Builder(Platforms model) {
                 this.createTime = model.createTime;
                 this.eapConfig = model.eapConfig;
+                this.lakeCacheClusterName = model.lakeCacheClusterName;
                 this.ossBucketName = model.ossBucketName;
                 this.platformName = model.platformName;
                 this.rayConfig = model.rayConfig;
@@ -1185,7 +1213,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
              * <p>The creation time.</p>
              * 
              * <strong>example:</strong>
-             * <p>2025-12-01 14:55:36</p>
+             * <p>1793702212000</p>
              */
             public Builder createTime(Long createTime) {
                 this.createTime = createTime;
@@ -1193,7 +1221,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The webserver configuration of the platform.</p>
+             * <p>The web server configuration of the platform.</p>
              */
             public Builder eapConfig(EapConfig eapConfig) {
                 this.eapConfig = eapConfig;
@@ -1201,7 +1229,18 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lake storage name.</p>
+             * <p>The name of the bound LakeCache cluster.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>lc-xxx</p>
+             */
+            public Builder lakeCacheClusterName(String lakeCacheClusterName) {
+                this.lakeCacheClusterName = lakeCacheClusterName;
+                return this;
+            }
+
+            /**
+             * <p>The name of the lake storage.</p>
              * 
              * <strong>example:</strong>
              * <p>adb-lake-cn-beijing-5q1w******</p>
@@ -1212,7 +1251,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The platform name.</p>
+             * <p>The name of the platform.</p>
              * 
              * <strong>example:</strong>
              * <p>platform1</p>
@@ -1231,7 +1270,7 @@ public class DescribeEmbodiedAIPlatformsResponseBody extends TeaModel {
             }
 
             /**
-             * RayTrainConfig.
+             * <p>The development and training resource configuration.</p>
              */
             public Builder rayTrainConfig(RayTrainConfig rayTrainConfig) {
                 this.rayTrainConfig = rayTrainConfig;

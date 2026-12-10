@@ -586,7 +586,7 @@ public class DescribeChatMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the invoked data API.</p>
+             * <p>The ID of the called data API.</p>
              * 
              * <strong>example:</strong>
              * <p>call_e0e9ee423c7e4ba88d058fd6</p>
@@ -597,7 +597,7 @@ public class DescribeChatMessageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the invoked data API.</p>
+             * <p>The name of the called data API.</p>
              * 
              * <strong>example:</strong>
              * <p>describeScalingRecommendation</p>
@@ -608,7 +608,7 @@ public class DescribeChatMessageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The output of the invoked data API.</p>
+             * <p>The output of the called data API.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Skill not found: instance_health_inspection&quot;}]</p>
@@ -974,7 +974,7 @@ public class DescribeChatMessageResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The parameters of the invoked data API.</p>
+             * <p>The parameters of the called data API.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;instanceName&quot;: &quot;amv-bp1b9y9xhvpzm9p0&quot;, &quot;pageNumber&quot;: 1, &quot;pageSize&quot;: 10}</p>
@@ -985,7 +985,7 @@ public class DescribeChatMessageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the invoked data API.</p>
+             * <p>The ID of the called data API.</p>
              * 
              * <strong>example:</strong>
              * <p>call_1891f1689bc44ab292aadff3</p>
@@ -996,7 +996,7 @@ public class DescribeChatMessageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the invoked data API.</p>
+             * <p>The name of the called data API.</p>
              * 
              * <strong>example:</strong>
              * <p>describeScalingRecommendation</p>
@@ -1007,7 +1007,7 @@ public class DescribeChatMessageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The output of the invoked data API.</p>
+             * <p>The output of the called data API.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Skill not found: instance_health_inspection&quot;}]</p>

@@ -155,7 +155,10 @@ public class DescribeChatMessageRequest extends Request {
         }
 
         /**
-         * Skill.
+         * <p>The name of the diagnostic skill used to process the current conversation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>alibabacloud-analyticdb-mysql-copilot</p>
          */
         public Builder skill(String skill) {
             this.putQueryParameter("Skill", skill);

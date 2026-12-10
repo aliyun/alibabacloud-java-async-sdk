@@ -60,7 +60,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the actual resource amount corresponding to the backend of the instance ontology count.</p>
+     * <p>Used to view the actual resource volume corresponding to the backend of the instance device count.</p>
      * 
      * @param request the request parameters of CreateEmbodiedAIPlatform  CreateEmbodiedAIPlatformRequest
      * @return CreateEmbodiedAIPlatformResponse
@@ -138,7 +138,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Deletes an ADB multimodal knowledge base.</p>
+     * <p>Deletes an AnalyticDB for MySQL multimodal knowledge base.</p>
      * 
      * @param request the request parameters of DeleteMultiModalKnowledgeBase  DeleteMultiModalKnowledgeBaseRequest
      * @return DeleteMultiModalKnowledgeBaseResponse

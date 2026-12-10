@@ -27,6 +27,14 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
     private Integer deviceCount;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("EnableLakeCache")
+    private Boolean enableLakeCache;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("LakeCacheCapacityTB")
+    private Long lakeCacheCapacityTB;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("PlatformName")
     @com.aliyun.core.annotation.Validation(required = true)
     private String platformName;
@@ -52,6 +60,8 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
         super(builder);
         this.DBClusterId = builder.DBClusterId;
         this.deviceCount = builder.deviceCount;
+        this.enableLakeCache = builder.enableLakeCache;
+        this.lakeCacheCapacityTB = builder.lakeCacheCapacityTB;
         this.platformName = builder.platformName;
         this.rayConfig = builder.rayConfig;
         this.rayTrainConfig = builder.rayTrainConfig;
@@ -84,6 +94,20 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
      */
     public Integer getDeviceCount() {
         return this.deviceCount;
+    }
+
+    /**
+     * @return enableLakeCache
+     */
+    public Boolean getEnableLakeCache() {
+        return this.enableLakeCache;
+    }
+
+    /**
+     * @return lakeCacheCapacityTB
+     */
+    public Long getLakeCacheCapacityTB() {
+        return this.lakeCacheCapacityTB;
     }
 
     /**
@@ -124,6 +148,8 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
     public static final class Builder extends Request.Builder<CreateEmbodiedAIPlatformRequest, Builder> {
         private String DBClusterId; 
         private Integer deviceCount; 
+        private Boolean enableLakeCache; 
+        private Long lakeCacheCapacityTB; 
         private String platformName; 
         private RayConfig rayConfig; 
         private RayTrainConfig rayTrainConfig; 
@@ -138,6 +164,8 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
             super(request);
             this.DBClusterId = request.DBClusterId;
             this.deviceCount = request.deviceCount;
+            this.enableLakeCache = request.enableLakeCache;
+            this.lakeCacheCapacityTB = request.lakeCacheCapacityTB;
             this.platformName = request.platformName;
             this.rayConfig = request.rayConfig;
             this.rayTrainConfig = request.rayTrainConfig;
@@ -146,7 +174,7 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
         } 
 
         /**
-         * <p>The instance cluster ID.</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -159,7 +187,7 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
         }
 
         /**
-         * <p>The device count.</p>
+         * <p>The number of embodied devices.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -171,9 +199,33 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
         }
 
         /**
+         * <p>Specifies whether to enable LakeCache acceleration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder enableLakeCache(Boolean enableLakeCache) {
+            this.putQueryParameter("EnableLakeCache", enableLakeCache);
+            this.enableLakeCache = enableLakeCache;
+            return this;
+        }
+
+        /**
+         * <p>The cluster capacity when LakeCache acceleration is enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8</p>
+         */
+        public Builder lakeCacheCapacityTB(Long lakeCacheCapacityTB) {
+            this.putQueryParameter("LakeCacheCapacityTB", lakeCacheCapacityTB);
+            this.lakeCacheCapacityTB = lakeCacheCapacityTB;
+            return this;
+        }
+
+        /**
          * <p>The name of the embodied intelligence multimodal data platform.</p>
          * <blockquote>
-         * <p>The name can contain lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. The name can be up to 16 characters in length.</p>
+         * <p>It must consist of lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. It can be up to 16 characters in length.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -370,7 +422,7 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
             }
 
             /**
-             * <p>The worker group name.</p>
+             * <p>The name of the worker group.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -425,7 +477,7 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
             }
 
             /**
-             * <p>The worker node resource type.</p>
+             * <p>The resource type of the worker node.</p>
              * 
              * <strong>example:</strong>
              * <p>CPU</p>
@@ -508,11 +560,11 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
             } 
 
             /**
-             * <p>The Ray cluster type. Valid values:</p>
+             * <p>The type of the Ray cluster. Valid values:</p>
              * <ul>
-             * <li><p>BASIC: basic type, non-high-availability.</p>
+             * <li><p>BASIC: Basic type, non-high-availability.</p>
              * </li>
-             * <li><p>HIGH_AVAILABILITY: high-availability type.</p>
+             * <li><p>HIGH_AVAILABILITY: High-availability type.</p>
              * </li>
              * </ul>
              * 
@@ -536,7 +588,7 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
             }
 
             /**
-             * <p>The list of Ray worker group configurations.</p>
+             * <p>The list of Ray worker group configuration information.</p>
              */
             public Builder workerGroups(java.util.List<WorkerGroups> workerGroups) {
                 this.workerGroups = workerGroups;
@@ -627,7 +679,7 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
             }
 
             /**
-             * <p>The number of GPU cards.</p>
+             * <p>The number of GPUs.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -721,7 +773,7 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
             } 
 
             /**
-             * <p>The image repository instance ID.</p>
+             * <p>The instance ID of the image repository.</p>
              * 
              * <strong>example:</strong>
              * <p>cri-***</p>
@@ -732,7 +784,7 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
             }
 
             /**
-             * <p>The namespace list.</p>
+             * <p>The list of namespaces.</p>
              */
             public Builder namespaces(java.util.List<String> namespaces) {
                 this.namespaces = namespaces;
@@ -740,7 +792,7 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
             }
 
             /**
-             * <p>The image repository instance address.</p>
+             * <p>The address of the image repository instance.</p>
              * 
              * <strong>example:</strong>
              * <p>example-vpc.example-region.cr.aliyuncs.com</p>
@@ -878,6 +930,9 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
 
             /**
              * <p>The number of CPU ACUs to purchase.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder cpuAcu(Long cpuAcu) {
                 this.cpuAcu = cpuAcu;
@@ -885,7 +940,7 @@ public class CreateEmbodiedAIPlatformRequest extends Request {
             }
 
             /**
-             * <p>The list of GPU model types to purchase.</p>
+             * <p>The list of GPU models to purchase.</p>
              */
             public Builder gpuSpecs(java.util.List<GpuSpecs> gpuSpecs) {
                 this.gpuSpecs = gpuSpecs;

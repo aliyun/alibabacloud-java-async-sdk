@@ -200,7 +200,7 @@ public class DescribeEmbodiedAIPlatformsRequest extends Request {
         }
 
         /**
-         * <p>The end time of platform creation, used to filter query results. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.</p>
+         * <p>The end time of platform creation, used to filter queries. The time follows the ISO 8601 standard and is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -213,7 +213,7 @@ public class DescribeEmbodiedAIPlatformsRequest extends Request {
         }
 
         /**
-         * <p>Use PageSize and PageNumber for pagination.</p>
+         * <p>For pagination, use the PageSize and PageNumber parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -225,7 +225,7 @@ public class DescribeEmbodiedAIPlatformsRequest extends Request {
         }
 
         /**
-         * <p>Use PageSize and PageNumber for pagination.</p>
+         * <p>For pagination, use the PageSize and PageNumber parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>298a7d5473b128dfe0b5e8707e******</p>
@@ -249,7 +249,7 @@ public class DescribeEmbodiedAIPlatformsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page in a paged query. Default value: 30.</p>
+         * <p>The number of entries per page in a paging query. Default value: 30.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -261,7 +261,7 @@ public class DescribeEmbodiedAIPlatformsRequest extends Request {
         }
 
         /**
-         * <p>The name of the embodied intelligence multimodal data platform.</p>
+         * <p>The name of the embodied AI multimodal data platform.</p>
          * 
          * <strong>example:</strong>
          * <p>platform1</p>
@@ -289,7 +289,7 @@ public class DescribeEmbodiedAIPlatformsRequest extends Request {
         }
 
         /**
-         * <p>The start time of platform creation, used to filter query results. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.</p>
+         * <p>The start time of platform creation, used to filter queries. The time follows the ISO 8601 standard and is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
