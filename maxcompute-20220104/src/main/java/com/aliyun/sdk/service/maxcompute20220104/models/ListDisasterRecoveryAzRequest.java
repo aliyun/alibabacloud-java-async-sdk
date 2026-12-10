@@ -74,7 +74,7 @@ public class ListDisasterRecoveryAzRequest extends Request {
         } 
 
         /**
-         * <p>The name of the MaxCompute project for which to query the zone-disaster recovery zones. Required.</p>
+         * <p>The name of the MaxCompute project for which you want to query the zone-disaster recovery zones. Required.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class ListDisasterRecoveryAzRequest extends Request {
         }
 
         /**
-         * <p>The region ID used when querying the compute quota of the project. If omitted, the region of the current request is used.</p>
+         * <p>The region ID used when querying the compute quotas of the project. If omitted, the region of the current request is used.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>

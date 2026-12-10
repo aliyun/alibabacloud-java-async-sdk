@@ -106,7 +106,7 @@ public class ListMaterializedViewJobInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of materialized view jobs and pagination information.</p>
+         * <p>The details and pagination information of materialized view jobs.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -213,6 +213,7 @@ public class ListMaterializedViewJobInfoResponseBody extends TeaModel {
         private Long savedTime;
 
         @com.aliyun.core.annotation.NameInMap("tenantId")
+        @Deprecated
         private String tenantId;
 
         private MaterializedViewJobInfoList(Builder builder) {
@@ -418,7 +419,7 @@ public class ListMaterializedViewJobInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node ID in the external scheduling system. This field is omitted if no scheduling node is associated.</p>
+             * <p>The node ID in the external scheduling system. This field can be omitted if no scheduling node is associated.</p>
              * 
              * <strong>example:</strong>
              * <p>12345678</p>
@@ -429,7 +430,7 @@ public class ListMaterializedViewJobInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The project ID in the external scheduling system. This field is omitted if no scheduling project is associated.</p>
+             * <p>The project ID in the external scheduling system. This field can be omitted if no scheduling project is associated.</p>
              * 
              * <strong>example:</strong>
              * <p>12345</p>
@@ -440,7 +441,7 @@ public class ListMaterializedViewJobInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task ID in the external scheduling system. This field is omitted if no scheduling task is associated.</p>
+             * <p>The task ID in the external scheduling system. This field can be omitted if no scheduling task is associated.</p>
              * 
              * <strong>example:</strong>
              * <p>87654321</p>
@@ -665,7 +666,7 @@ public class ListMaterializedViewJobInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of records that meet the conditions.</p>
+             * <p>The total number of records that meet the specified conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>12</p>

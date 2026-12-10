@@ -177,6 +177,7 @@ public class GetStorageSuggestionSummaryResponseBody extends TeaModel {
         private String priceUnit;
 
         @com.aliyun.core.annotation.NameInMap("project")
+        @Deprecated
         private String project;
 
         @com.aliyun.core.annotation.NameInMap("savedPrice")
@@ -408,7 +409,7 @@ public class GetStorageSuggestionSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The summary dimension. standardStorage, lowFreqStorage, and longTermStorage represent standard storage, low-frequency storage, and long-term storage, respectively. totalStorage represents the total.</p>
+             * <p>The summary dimension. standardStorage, lowFreqStorage, and longTermStorage indicate standard, low-frequency, and long-term storage, respectively. totalStorage indicates the total.</p>
              * 
              * <strong>example:</strong>
              * <p>standardStorage</p>

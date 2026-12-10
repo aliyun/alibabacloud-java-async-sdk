@@ -106,7 +106,7 @@ public class ListDisasterRecoveriesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The paged query results of zone-disaster recovery projects with paging.</p>
+         * <p>The paged query results of zone-disaster recovery projects returned by paging.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -416,7 +416,14 @@ public class ListDisasterRecoveriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage disaster recovery status. Valid values: preparing (enabling), inuse (enabled), shrinking (disabling), normal (restored to normal storage), and failed (conversion failed).</p>
+             * <p>The storage disaster recovery status. Valid values:</p>
+             * <ul>
+             * <li>preparing: The feature is being enabled.</li>
+             * <li>inuse: The feature is enabled.</li>
+             * <li>shrinking: The feature is being disabled.</li>
+             * <li>normal: Normal storage is restored.</li>
+             * <li>failed: The conversion failed.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>inuse</p>
@@ -454,7 +461,7 @@ public class ListDisasterRecoveriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the default compute quota of the project last switched active zones, represented as a UNIX timestamp in milliseconds. This parameter is empty if no available time exists.</p>
+             * <p>The time when the default compute quota of the project was last switched to another active zone, represented as a UNIX timestamp in milliseconds. This parameter is empty if there is no available time.</p>
              * 
              * <strong>example:</strong>
              * <p>1735776000000</p>
@@ -638,7 +645,7 @@ public class ListDisasterRecoveriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of disaster recovery registration records that match the filter conditions.</p>
+             * <p>The total number of disaster recovery registration records that meet the filtering conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>12</p>

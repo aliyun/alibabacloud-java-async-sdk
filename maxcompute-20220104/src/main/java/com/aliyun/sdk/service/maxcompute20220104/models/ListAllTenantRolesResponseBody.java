@@ -75,7 +75,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the API request. Provide this identifier when you troubleshoot API call issues.</p>
+         * <p>The unique ID of the API request. You can provide this ID to troubleshoot API call issues.</p>
          * 
          * <strong>example:</strong>
          * <p>0be3e0aa16667684362147582e038f</p>
@@ -99,9 +99,11 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
      */
     public static class Function extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("actions")
+        @Deprecated
         private java.util.List<String> actions;
 
         @com.aliyun.core.annotation.NameInMap("name")
+        @Deprecated
         private String name;
 
         private Function(Builder builder) {
@@ -177,9 +179,11 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
      */
     public static class Instance extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("actions")
+        @Deprecated
         private java.util.List<String> actions;
 
         @com.aliyun.core.annotation.NameInMap("name")
+        @Deprecated
         private String name;
 
         private Instance(Builder builder) {
@@ -255,9 +259,11 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
      */
     public static class Package extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("actions")
+        @Deprecated
         private java.util.List<String> actions;
 
         @com.aliyun.core.annotation.NameInMap("name")
+        @Deprecated
         private String name;
 
         private Package(Builder builder) {
@@ -333,9 +339,11 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
      */
     public static class Project extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("actions")
+        @Deprecated
         private java.util.List<String> actions;
 
         @com.aliyun.core.annotation.NameInMap("name")
+        @Deprecated
         private String name;
 
         private Project(Builder builder) {
@@ -411,9 +419,11 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
      */
     public static class Resource extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("actions")
+        @Deprecated
         private java.util.List<String> actions;
 
         @com.aliyun.core.annotation.NameInMap("name")
+        @Deprecated
         private String name;
 
         private Resource(Builder builder) {
@@ -489,9 +499,11 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
      */
     public static class Table extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("actions")
+        @Deprecated
         private java.util.List<String> actions;
 
         @com.aliyun.core.annotation.NameInMap("name")
+        @Deprecated
         private String name;
 
         private Table(Builder builder) {
@@ -567,21 +579,27 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
      */
     public static class Acl extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("function")
+        @Deprecated
         private java.util.List<Function> function;
 
         @com.aliyun.core.annotation.NameInMap("instance")
+        @Deprecated
         private java.util.List<Instance> instance;
 
         @com.aliyun.core.annotation.NameInMap("package")
+        @Deprecated
         private java.util.List<Package> _package;
 
         @com.aliyun.core.annotation.NameInMap("project")
+        @Deprecated
         private java.util.List<Project> project;
 
         @com.aliyun.core.annotation.NameInMap("resource")
+        @Deprecated
         private java.util.List<Resource> resource;
 
         @com.aliyun.core.annotation.NameInMap("table")
+        @Deprecated
         private java.util.List<Table> table;
 
         private Acl(Builder builder) {
@@ -726,12 +744,14 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
      */
     public static class Roles extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("acl")
+        @Deprecated
         private Acl acl;
 
         @com.aliyun.core.annotation.NameInMap("name")
         private String name;
 
         @com.aliyun.core.annotation.NameInMap("policy")
+        @Deprecated
         private String policy;
 
         @com.aliyun.core.annotation.NameInMap("type")
@@ -805,7 +825,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the tenant role. You can query role names by calling ListAllTenantRoles.</p>
+             * <p>The name of the tenant role. You can query the name by calling ListAllTenantRoles.</p>
              * 
              * <strong>example:</strong>
              * <p>example_reader</p>

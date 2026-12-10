@@ -171,15 +171,19 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
      */
     public static class RefreshHistory extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("endTime")
+        @Deprecated
         private Long endTime;
 
         @com.aliyun.core.annotation.NameInMap("instId")
+        @Deprecated
         private String instId;
 
         @com.aliyun.core.annotation.NameInMap("startTime")
+        @Deprecated
         private Long startTime;
 
         @com.aliyun.core.annotation.NameInMap("status")
+        @Deprecated
         private String status;
 
         private RefreshHistory(Builder builder) {
@@ -303,18 +307,22 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
         private Long createTime;
 
         @com.aliyun.core.annotation.NameInMap("enableAutoRefresh")
+        @Deprecated
         private Boolean enableAutoRefresh;
 
         @com.aliyun.core.annotation.NameInMap("id")
         private String id;
 
         @com.aliyun.core.annotation.NameInMap("lastRefreshBeginTime")
+        @Deprecated
         private Long lastRefreshBeginTime;
 
         @com.aliyun.core.annotation.NameInMap("lastRefreshEndTime")
+        @Deprecated
         private Long lastRefreshEndTime;
 
         @com.aliyun.core.annotation.NameInMap("lifeCycle")
+        @Deprecated
         private String lifeCycle;
 
         @com.aliyun.core.annotation.NameInMap("name")
@@ -327,15 +335,19 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
         private String project;
 
         @com.aliyun.core.annotation.NameInMap("query")
+        @Deprecated
         private String query;
 
         @com.aliyun.core.annotation.NameInMap("refreshCron")
+        @Deprecated
         private String refreshCron;
 
         @com.aliyun.core.annotation.NameInMap("refreshHistory")
+        @Deprecated
         private java.util.List<RefreshHistory> refreshHistory;
 
         @com.aliyun.core.annotation.NameInMap("refreshIntervalMinutes")
+        @Deprecated
         private Long refreshIntervalMinutes;
 
         @com.aliyun.core.annotation.NameInMap("savedCalculation")
@@ -360,6 +372,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
         private String schema;
 
         @com.aliyun.core.annotation.NameInMap("size")
+        @Deprecated
         private Long size;
 
         @com.aliyun.core.annotation.NameInMap("status")
@@ -768,7 +781,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cumulative saved computing volume, calculated by multiplying the scan volume by the complexity.</p>
+             * <p>The cumulative saved computing volume, which is calculated by multiplying the scanned data volume by the complexity.</p>
              * 
              * <strong>example:</strong>
              * <p>5368709120</p>
@@ -779,7 +792,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved computing volume on the previous statistical day, calculated by multiplying the scan volume by the complexity.</p>
+             * <p>The saved computing volume on the previous statistical day, which is calculated by multiplying the scanned data volume by the complexity.</p>
              * 
              * <strong>example:</strong>
              * <p>1073741824</p>
@@ -812,7 +825,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cumulative saved job computing duration. Unit: seconds.</p>
+             * <p>The cumulative saved computing duration of jobs. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>4800</p>
@@ -823,7 +836,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved job computing duration on the previous statistical day. Unit: seconds.</p>
+             * <p>The saved computing duration of jobs on the previous statistical day. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>900</p>
@@ -856,7 +869,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation status. Valid values: CREATED (the view is created), CREATING (the view is being created), NOT_CREATE (the view is not created), and UNKNOWN (the status is unknown).</p>
+             * <p>The creation status. Valid values: CREATED (created), CREATING (being created), NOT_CREATE (not created), and UNKNOWN (unknown).</p>
              * 
              * <strong>example:</strong>
              * <p>CREATED</p>
@@ -867,7 +880,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cumulative number of times the materialized view is used by jobs.</p>
+             * <p>The cumulative number of times the materialized view has been used by jobs.</p>
              * 
              * <strong>example:</strong>
              * <p>36</p>

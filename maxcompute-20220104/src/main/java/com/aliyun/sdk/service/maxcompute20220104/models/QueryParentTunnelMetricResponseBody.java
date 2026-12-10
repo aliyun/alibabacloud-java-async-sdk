@@ -216,7 +216,7 @@ public class QueryParentTunnelMetricResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The dimension label of the time series. The actual key name varies based on the grouping method.</p>
+             * <p>The dimension label of the time series. The actual key name varies depending on the grouping method.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;quota&quot;:&quot;default&quot;}</p>
@@ -249,6 +249,7 @@ public class QueryParentTunnelMetricResponseBody extends TeaModel {
      */
     public static class Data extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("category")
+        @Deprecated
         private String category;
 
         @com.aliyun.core.annotation.NameInMap("metrics")

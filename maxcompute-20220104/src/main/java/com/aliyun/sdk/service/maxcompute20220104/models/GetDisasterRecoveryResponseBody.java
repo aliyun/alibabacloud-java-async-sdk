@@ -106,7 +106,7 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The disaster recovery details of the specified project. This field is empty if no disaster recovery registration records exist.</p>
+         * <p>The disaster recovery details of the specified project. This parameter is empty if no disaster recovery registration record exists.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -114,7 +114,7 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code. This field is empty if the query is successful.</p>
+         * <p>The error code. This parameter is empty if the query is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>NO_PERMISSION</p>
@@ -125,7 +125,7 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message. This field is empty if the query is successful.</p>
+         * <p>The error message. This parameter is empty if the query is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Access denied.</p>
@@ -136,7 +136,7 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code in the response body. This field is empty if the query is successful.</p>
+         * <p>The HTTP status code in the response body. This parameter is empty if the query is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -147,7 +147,7 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+         * <p>The unique identifier of the request, which can be used for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>4C10A9B2-301D-4D8F-A772-7EC99C000001</p>
@@ -383,7 +383,7 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the disaster recovery. This field is not returned by the current operation.</p>
+             * <p>The time when disaster recovery was created. This field is not returned by the current API operation.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-04T08:00:00Z</p>
@@ -405,7 +405,7 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the disaster recovery registration for the project. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The creation time of the disaster recovery registration for the project, represented as a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1735689600000</p>
@@ -418,11 +418,11 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
             /**
              * <p>The storage disaster recovery status of the project. Valid values:</p>
              * <ul>
-             * <li>preparing: Enabling.</li>
-             * <li>inuse: Enabled.</li>
-             * <li>shrinking: Disabling.</li>
-             * <li>normal: Restored to normal storage.</li>
-             * <li>failed: The status transition failed.</li>
+             * <li>preparing: Disaster recovery is being enabled.</li>
+             * <li>inuse: Disaster recovery is enabled.</li>
+             * <li>shrinking: Disaster recovery is being disabled.</li>
+             * <li>normal: Storage is restored to normal.</li>
+             * <li>failed: Status transition failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -434,7 +434,7 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This field is not returned by the current operation.</p>
+             * <p>This field is not returned by the current API operation.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -445,7 +445,7 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether disaster recovery is enabled for compute resources.</p>
+             * <p>Indicates whether disaster recovery is enabled for compute.</p>
              */
             public Builder isComputeDr(Boolean isComputeDr) {
                 this.isComputeDr = isComputeDr;
@@ -453,7 +453,7 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether disaster recovery is enabled for resources.</p>
+             * <p>Indicates whether disaster recovery is enabled for resources.</p>
              */
             public Builder isResourceDr(Boolean isResourceDr) {
                 this.isResourceDr = isResourceDr;
@@ -461,7 +461,7 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the default compute quota of the project was last switched to another zone. The value is a UNIX timestamp in milliseconds. This field is empty if no switchover time is available.</p>
+             * <p>The time when the default compute quota of the project last switched zones, represented as a UNIX timestamp in milliseconds. This field is empty if no switch time is available.</p>
              * 
              * <strong>example:</strong>
              * <p>1735776000000</p>
@@ -483,7 +483,7 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota name. This field is not returned by the current operation.</p>
+             * <p>The quota name. This field is not returned by the current API operation.</p>
              * 
              * <strong>example:</strong>
              * <p>quota-demo</p>
@@ -494,7 +494,7 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region. This field is not returned by the current operation.</p>
+             * <p>The region. This field is not returned by the current API operation.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -505,7 +505,7 @@ public class GetDisasterRecoveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The running status. This field is not returned by the current operation.</p>
+             * <p>The running status. This field is not returned by the current API operation.</p>
              * 
              * <strong>example:</strong>
              * <p>inuse</p>

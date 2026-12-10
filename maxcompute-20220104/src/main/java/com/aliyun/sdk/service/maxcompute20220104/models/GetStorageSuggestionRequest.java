@@ -143,7 +143,7 @@ public class GetStorageSuggestionRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to sort the results in ascending order based on the specified field. Default value: false, which indicates descending order.</p>
+         * <p>Specifies whether to sort in ascending order by the specified field. Default value: false, which indicates descending order.</p>
          */
         public Builder ascOrder(Boolean ascOrder) {
             this.putQueryParameter("ascOrder", ascOrder);

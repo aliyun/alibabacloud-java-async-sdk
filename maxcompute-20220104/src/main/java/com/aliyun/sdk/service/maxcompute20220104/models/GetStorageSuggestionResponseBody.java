@@ -147,7 +147,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the API request. Provide this identifier when troubleshooting call issues.</p>
+         * <p>The unique identifier of the API request. Provide this identifier when troubleshooting API calls.</p>
          * 
          * <strong>example:</strong>
          * <p>0be3e0aa16667684362147582e038f</p>
@@ -171,12 +171,15 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
      */
     public static class StorageSuggestionInfoList extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("createTime")
+        @Deprecated
         private Long createTime;
 
         @com.aliyun.core.annotation.NameInMap("lastAccessTime")
+        @Deprecated
         private Long lastAccessTime;
 
         @com.aliyun.core.annotation.NameInMap("partition")
+        @Deprecated
         private String partition;
 
         @com.aliyun.core.annotation.NameInMap("price")
@@ -192,24 +195,30 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
         private Double savedPrice;
 
         @com.aliyun.core.annotation.NameInMap("schema")
+        @Deprecated
         private String schema;
 
         @com.aliyun.core.annotation.NameInMap("size")
+        @Deprecated
         private Double size;
 
         @com.aliyun.core.annotation.NameInMap("suggestedPrice")
         private Double suggestedPrice;
 
         @com.aliyun.core.annotation.NameInMap("suggestedType")
+        @Deprecated
         private String suggestedType;
 
         @com.aliyun.core.annotation.NameInMap("table")
+        @Deprecated
         private String table;
 
         @com.aliyun.core.annotation.NameInMap("type")
+        @Deprecated
         private String type;
 
         @com.aliyun.core.annotation.NameInMap("unit")
+        @Deprecated
         private String unit;
 
         private StorageSuggestionInfoList(Builder builder) {
@@ -405,7 +414,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current storage cost. For the currency, see priceUnit.</p>
+             * <p>The current storage cost. The currency is specified by priceUnit.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -438,7 +447,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The estimated storage cost saved after applying the suggestions. For the currency, see priceUnit.</p>
+             * <p>The estimated storage cost saved after the suggestion is applied. The currency is specified by priceUnit.</p>
              * 
              * <strong>example:</strong>
              * <p>35</p>
@@ -471,7 +480,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The estimated storage cost after applying the suggested plan. For the currency, see priceUnit.</p>
+             * <p>The estimated storage cost after the suggested plan is applied. The currency is specified by priceUnit.</p>
              * 
              * <strong>example:</strong>
              * <p>65</p>
@@ -624,7 +633,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The date corresponding to the statistical data, in the format of yyyyMMdd.</p>
+             * <p>The date corresponding to the statistical data, in the yyyyMMdd format.</p>
              * 
              * <strong>example:</strong>
              * <p>20260101</p>
@@ -635,7 +644,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual page number of the query. Pages start from 1.</p>
+             * <p>The actual page number of the current query. Pages start from 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -646,7 +655,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page size used for the query.</p>
+             * <p>The page size used for the current query.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

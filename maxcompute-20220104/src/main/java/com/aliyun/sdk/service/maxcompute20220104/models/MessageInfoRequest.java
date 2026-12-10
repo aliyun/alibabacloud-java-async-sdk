@@ -241,7 +241,7 @@ public class MessageInfoRequest extends Request {
         }
 
         /**
-         * <p>The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current API operation.</p>
+         * <p>The legacy authentication parameter. The current operation does not require an AccessKey ID in this field.</p>
          * 
          * <strong>example:</strong>
          * <p>accessId</p>
@@ -253,7 +253,7 @@ public class MessageInfoRequest extends Request {
         }
 
         /**
-         * <p>The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current API operation.</p>
+         * <p>The legacy authentication parameter. The current operation does not require an AccessKey Secret in this field.</p>
          * 
          * <strong>example:</strong>
          * <p>accessKey</p>
@@ -265,7 +265,7 @@ public class MessageInfoRequest extends Request {
         }
 
         /**
-         * <p>The legacy authentication parameter. This parameter is optional because the current API operation uses the request identity to access the job instance.</p>
+         * <p>The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.</p>
          * 
          * <strong>example:</strong>
          * <p>BEARER_TOKEN</p>
@@ -339,7 +339,7 @@ public class MessageInfoRequest extends Request {
         }
 
         /**
-         * <p>The legacy authentication parameter. You do not need to provide a token in this field for the current API operation.</p>
+         * <p>The legacy authentication parameter. The current operation does not require a token in this field.</p>
          * 
          * <strong>example:</strong>
          * <p>token</p>
@@ -351,7 +351,7 @@ public class MessageInfoRequest extends Request {
         }
 
         /**
-         * <p>The legacy account identifier. This parameter is optional because the current API operation uses the request identity.</p>
+         * <p>The legacy account identifier. This parameter is optional because the current operation uses the request identity.</p>
          * 
          * <strong>example:</strong>
          * <p>yunKp</p>

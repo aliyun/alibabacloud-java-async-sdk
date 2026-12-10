@@ -106,7 +106,7 @@ public class GetMvRecommendationsUtilityResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The statistics on jobs and compute volume for materialized view recommendations.</p>
+         * <p>The job and compute volume statistics for materialized view recommendations.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -147,7 +147,7 @@ public class GetMvRecommendationsUtilityResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.</p>
+         * <p>The unique identifier of the API request. Provide this identifier when troubleshooting issues.</p>
          * 
          * <strong>example:</strong>
          * <p>0be3e0aa16667684362147582e038f</p>
@@ -198,6 +198,7 @@ public class GetMvRecommendationsUtilityResponseBody extends TeaModel {
         private Long effectedInstanceCount;
 
         @com.aliyun.core.annotation.NameInMap("projectName")
+        @Deprecated
         private String projectName;
 
         @com.aliyun.core.annotation.NameInMap("totalCalculation")
@@ -372,7 +373,7 @@ public class GetMvRecommendationsUtilityResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The proportion of the compute volume of jobs that may benefit. Valid values: 0 to 1.</p>
+             * <p>The proportion of the compute volume of potentially benefiting jobs. Valid values: 0 to 1.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -383,7 +384,7 @@ public class GetMvRecommendationsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion of CU hours consumed by jobs that may benefit. Valid values: 0 to 1.</p>
+             * <p>The proportion of CU hours consumed by potentially benefiting jobs. Valid values: 0 to 1.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -405,7 +406,7 @@ public class GetMvRecommendationsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The conversion unit for the estimated compute volume required to create all recommended views.</p>
+             * <p>The unit of the estimated compute volume for creating all recommended views.</p>
              * 
              * <strong>example:</strong>
              * <p>GB</p>
@@ -427,7 +428,7 @@ public class GetMvRecommendationsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The compute volume of jobs that may benefit. For the unit, see effectedCalculationUnit.</p>
+             * <p>The compute volume of potentially benefiting jobs. For the unit, see effectedCalculationUnit.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -438,7 +439,7 @@ public class GetMvRecommendationsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The conversion unit for the compute volume of jobs that may benefit.</p>
+             * <p>The unit of the compute volume for potentially benefiting jobs.</p>
              * 
              * <strong>example:</strong>
              * <p>GB</p>
@@ -449,7 +450,7 @@ public class GetMvRecommendationsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The compute resource usage consumed by jobs that may benefit, in CU hours.</p>
+             * <p>The compute resource usage consumed by potentially benefiting jobs, in CU hours.</p>
              * 
              * <strong>example:</strong>
              * <p>125</p>
@@ -471,7 +472,7 @@ public class GetMvRecommendationsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> Do not rely on this field. This field is not populated for tenant-level aggregation.</p>
+             * <p><strong>[Deprecated]</strong> Do not rely on this field. This field is not populated for tenant-level summaries.</p>
              * 
              * <strong>example:</strong>
              * <p>null</p>
@@ -493,7 +494,7 @@ public class GetMvRecommendationsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The conversion unit for the total compute volume.</p>
+             * <p>The unit of the total compute volume.</p>
              * 
              * <strong>example:</strong>
              * <p>GB</p>

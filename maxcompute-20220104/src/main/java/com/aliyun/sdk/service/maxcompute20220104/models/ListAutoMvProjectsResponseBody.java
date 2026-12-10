@@ -106,7 +106,7 @@ public class ListAutoMvProjectsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of project configurations and cursor pagination information.</p>
+         * <p>The list of project configurations and the cursor pagination information.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -147,7 +147,7 @@ public class ListAutoMvProjectsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.</p>
+         * <p>The unique identifier of the API request. Provide this identifier when you troubleshoot call issues.</p>
          * 
          * <strong>example:</strong>
          * <p>0be3e0aa16667684362147582e038f</p>
@@ -180,6 +180,7 @@ public class ListAutoMvProjectsResponseBody extends TeaModel {
         private Long storageSize;
 
         @com.aliyun.core.annotation.NameInMap("systemGrayscale")
+        @Deprecated
         private Boolean systemGrayscale;
 
         private DataList(Builder builder) {
@@ -250,7 +251,7 @@ public class ListAutoMvProjectsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The MaxCompute project name.</p>
+             * <p>The name of the MaxCompute project.</p>
              * 
              * <strong>example:</strong>
              * <p>example_project</p>
@@ -272,7 +273,7 @@ public class ListAutoMvProjectsResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
+             * <p><strong>[Deprecated]</strong> Do not rely on this field. This operation does not populate this field.</p>
              */
             public Builder systemGrayscale(Boolean systemGrayscale) {
                 this.systemGrayscale = systemGrayscale;
@@ -352,7 +353,7 @@ public class ListAutoMvProjectsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of automatic materialized view configurations for projects.</p>
+             * <p>The list of automatic materialized view configurations for the projects.</p>
              */
             public Builder dataList(java.util.List<DataList> dataList) {
                 this.dataList = dataList;

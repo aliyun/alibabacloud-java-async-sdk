@@ -106,7 +106,7 @@ public class GetAutoClusterUtilityResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result of querying the actual benefits of automatic clustering for the tenant.</p>
+         * <p>The results of querying the actual benefits of automatic clustering for the tenant.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -174,9 +174,11 @@ public class GetAutoClusterUtilityResponseBody extends TeaModel {
         private Long benefitJobCount;
 
         @com.aliyun.core.annotation.NameInMap("cuUsage")
+        @Deprecated
         private Double cuUsage;
 
         @com.aliyun.core.annotation.NameInMap("date")
+        @Deprecated
         private String date;
 
         @com.aliyun.core.annotation.NameInMap("savedCu")
@@ -186,6 +188,7 @@ public class GetAutoClusterUtilityResponseBody extends TeaModel {
         private Double savedShuffle;
 
         @com.aliyun.core.annotation.NameInMap("savedTime")
+        @Deprecated
         private Double savedTime;
 
         private Data(Builder builder) {
@@ -301,7 +304,7 @@ public class GetAutoClusterUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of computing resources saved by automatic clustering, in CU hours.</p>
+             * <p>The amount of computing resources saved by automatic clustering, in compute unit (CU) hours.</p>
              * 
              * <strong>example:</strong>
              * <p>12.5</p>

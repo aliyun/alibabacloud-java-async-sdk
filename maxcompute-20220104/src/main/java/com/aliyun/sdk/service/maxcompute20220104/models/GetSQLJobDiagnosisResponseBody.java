@@ -301,7 +301,7 @@ public class GetSQLJobDiagnosisResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag of the job diagnostic scenario.</p>
+             * <p>The identifier of the job diagnostic scenario.</p>
              * 
              * <strong>example:</strong>
              * <p>SemanticAnalysisException</p>

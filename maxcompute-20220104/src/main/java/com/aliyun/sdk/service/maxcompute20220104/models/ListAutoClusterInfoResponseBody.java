@@ -174,12 +174,15 @@ public class ListAutoClusterInfoResponseBody extends TeaModel {
         private Integer benefitJobCount;
 
         @com.aliyun.core.annotation.NameInMap("bucketNum")
+        @Deprecated
         private Long bucketNum;
 
         @com.aliyun.core.annotation.NameInMap("clusterKey")
+        @Deprecated
         private java.util.List<String> clusterKey;
 
         @com.aliyun.core.annotation.NameInMap("clusterType")
+        @Deprecated
         private String clusterType;
 
         @com.aliyun.core.annotation.NameInMap("date")
@@ -201,9 +204,11 @@ public class ListAutoClusterInfoResponseBody extends TeaModel {
         private String schema;
 
         @com.aliyun.core.annotation.NameInMap("score")
+        @Deprecated
         private Integer score;
 
         @com.aliyun.core.annotation.NameInMap("sortKey")
+        @Deprecated
         private java.util.List<String> sortKey;
 
         @com.aliyun.core.annotation.NameInMap("table")
@@ -422,7 +427,7 @@ public class ListAutoClusterInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The compute units saved by automatic clustering, in CU hours.</p>
+             * <p>The compute resources saved by automatic clustering, in CU hours.</p>
              * 
              * <strong>example:</strong>
              * <p>12.5</p>

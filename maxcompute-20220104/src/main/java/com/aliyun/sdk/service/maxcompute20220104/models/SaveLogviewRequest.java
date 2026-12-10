@@ -265,7 +265,7 @@ public class SaveLogviewRequest extends Request {
         }
 
         /**
-         * <p>The legacy authentication parameter. You can omit this parameter because the current operation uses the request identity to access the job instance.</p>
+         * <p>The legacy authentication parameter. This parameter can be omitted because the current operation uses the request identity to access the job instance.</p>
          * 
          * <strong>example:</strong>
          * <p>BEARER_TOKEN</p>
@@ -277,7 +277,7 @@ public class SaveLogviewRequest extends Request {
         }
 
         /**
-         * <p>The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, an empty object is used.</p>
+         * <p>The extended query parameters. Specify a JSON object where both keys and values are strings. If omitted, it is processed as an empty object.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -302,7 +302,7 @@ public class SaveLogviewRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can omit this query parameter because the value is obtained from the instance path parameter.</p>
+         * <p>The instance ID obtained from the path parameter instance. This query parameter can be omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>20261204000000000example</p>
@@ -314,7 +314,7 @@ public class SaveLogviewRequest extends Request {
         }
 
         /**
-         * <p>The project name. You can omit this query parameter because the value is obtained from the project path parameter.</p>
+         * <p>The project name obtained from the path parameter project. This query parameter can be omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>example_project</p>
@@ -351,7 +351,7 @@ public class SaveLogviewRequest extends Request {
         }
 
         /**
-         * <p>The legacy account identifier. You can omit this parameter because the current operation uses the request identity.</p>
+         * <p>The legacy account identifier. This parameter can be omitted because the current operation uses the request identity.</p>
          * 
          * <strong>example:</strong>
          * <p>yunKp</p>

@@ -103,7 +103,7 @@ public class GetAutoMvUtilityByProjectRequest extends Request {
         }
 
         /**
-         * <p>The start date of the statistical period in the yyyyMMdd format, inclusive.</p>
+         * <p>The start date of the statistical period in the yyyyMMdd format. This date is inclusive.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class GetAutoMvUtilityByProjectRequest extends Request {
         }
 
         /**
-         * <p>The end date of the statistical period in the yyyyMMdd format, inclusive. This date must not be earlier than the start date.</p>
+         * <p>The end date of the statistical period in the yyyyMMdd format. This date is inclusive and must not be earlier than from.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

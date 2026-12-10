@@ -115,7 +115,7 @@ public class ListAutoClusterSuggestionRequest extends Request {
         } 
 
         /**
-         * <p>The date of the analysis batch in the yyyyMMdd format. If this parameter is not specified, the latest batch of the corresponding dataset is used.</p>
+         * <p>The date of the analysis batch, in the yyyyMMdd format. If this parameter is not specified, the latest batch of the corresponding dataset is used.</p>
          * 
          * <strong>example:</strong>
          * <p>20251123</p>
@@ -127,7 +127,12 @@ public class ListAutoClusterSuggestionRequest extends Request {
         }
 
         /**
-         * <p>The sort order. A value of true indicates ascending order, and a value of false indicates descending order. Default value: false.</p>
+         * <p>The sort order. Valid values:</p>
+         * <ul>
+         * <li>true: Ascending order.</li>
+         * <li>false: Descending order.
+         * Default value: false.</li>
+         * </ul>
          */
         public Builder order(Boolean order) {
             this.putQueryParameter("order", order);

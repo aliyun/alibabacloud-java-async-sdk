@@ -147,7 +147,7 @@ public class GetMaterializedViewsUtilityResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.</p>
+         * <p>The unique identifier of the API request. Provide this identifier when you troubleshoot API call issues.</p>
          * 
          * <strong>example:</strong>
          * <p>0be3e0aa16667684362147582e038f</p>
@@ -174,6 +174,7 @@ public class GetMaterializedViewsUtilityResponseBody extends TeaModel {
         private String ds;
 
         @com.aliyun.core.annotation.NameInMap("projectName")
+        @Deprecated
         private String projectName;
 
         @com.aliyun.core.annotation.NameInMap("savedCalculation")
@@ -192,9 +193,11 @@ public class GetMaterializedViewsUtilityResponseBody extends TeaModel {
         private Double savedCu;
 
         @com.aliyun.core.annotation.NameInMap("savedPrice")
+        @Deprecated
         private Double savedPrice;
 
         @com.aliyun.core.annotation.NameInMap("savedPriceUnit")
+        @Deprecated
         private String savedPriceUnit;
 
         @com.aliyun.core.annotation.NameInMap("savedTime")
@@ -346,7 +349,7 @@ public class GetMaterializedViewsUtilityResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The date of benefit statistics, in the yyyyMMdd format.</p>
+             * <p>The benefit statistics date in the yyyyMMdd format.</p>
              * 
              * <strong>example:</strong>
              * <p>20261124</p>
@@ -368,7 +371,7 @@ public class GetMaterializedViewsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved computing volume. For the unit, see savedCalculationUnit.</p>
+             * <p>The saved computing volume. The unit is specified by savedCalculationUnit.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -379,7 +382,7 @@ public class GetMaterializedViewsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The estimated computing costs based on the saved computing volume. For the currency, see savedCalculationPriceUnit.</p>
+             * <p>The estimated computing costs based on the saved computing volume. The currency is specified by savedCalculationPriceUnit.</p>
              * 
              * <strong>example:</strong>
              * <p>1.5</p>
@@ -390,11 +393,7 @@ public class GetMaterializedViewsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The currency of the estimated saved computing costs. Valid values:</p>
-             * <ul>
-             * <li>RMB: Chinese yuan.</li>
-             * <li>DOLLAR: US dollar.</li>
-             * </ul>
+             * <p>The currency of the estimated computing cost savings. Valid values: RMB (Chinese yuan) and DOLLAR (US dollar).</p>
              * 
              * <strong>example:</strong>
              * <p>RMB</p>
@@ -405,7 +404,7 @@ public class GetMaterializedViewsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the computing volume. Valid values: B, KB, MB, GB, TB, and PB.</p>
+             * <p>The computing volume unit. Valid values: B, KB, MB, GB, TB, and PB.</p>
              * 
              * <strong>example:</strong>
              * <p>GB</p>
@@ -416,7 +415,7 @@ public class GetMaterializedViewsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved usage of compute resources, in CU hours.</p>
+             * <p>The saved compute resource usage in CU hours.</p>
              * 
              * <strong>example:</strong>
              * <p>14.5</p>
@@ -427,7 +426,7 @@ public class GetMaterializedViewsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> The backend does not populate this field. For the estimated saved computing costs, see savedCalculationPrice.</p>
+             * <p><strong>[Deprecated]</strong> The backend does not populate this field. For the estimated computing cost savings, see savedCalculationPrice.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -449,7 +448,7 @@ public class GetMaterializedViewsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved computing duration of jobs. For the unit, see savedTimeUnit.</p>
+             * <p>The saved computing duration for jobs. The unit is specified by savedTimeUnit.</p>
              * 
              * <strong>example:</strong>
              * <p>35</p>
@@ -460,13 +459,7 @@ public class GetMaterializedViewsUtilityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration unit. Valid values:</p>
-             * <ul>
-             * <li>s: seconds.</li>
-             * <li>m: minutes.</li>
-             * <li>h: hours.</li>
-             * <li>d: days.</li>
-             * </ul>
+             * <p>The duration unit. Valid values: s (seconds), m (minutes), h (hours), and d (days).</p>
              * 
              * <strong>example:</strong>
              * <p>m</p>

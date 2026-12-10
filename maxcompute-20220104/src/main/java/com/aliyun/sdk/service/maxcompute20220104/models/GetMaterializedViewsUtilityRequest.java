@@ -59,12 +59,7 @@ public class GetMaterializedViewsUtilityRequest extends Request {
         } 
 
         /**
-         * <p>The statistical scope. Valid values:</p>
-         * <ul>
-         * <li>true: cumulative benefits up to the latest statistical date.</li>
-         * <li>false: benefits of the previous day.
-         * Default value: true.</li>
-         * </ul>
+         * <p>The statistical scope. A value of true indicates the cumulative benefits up to the latest statistics date. A value of false indicates the benefits of the previous day. Default value: true.</p>
          */
         public Builder sinceCreated(Boolean sinceCreated) {
             this.putQueryParameter("sinceCreated", sinceCreated);

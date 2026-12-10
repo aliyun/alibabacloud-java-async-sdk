@@ -113,7 +113,7 @@ public class ListDisasterRecoveriesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of projects to return per page. Default value: 10. The value must be greater than 0. If the value exceeds 50, 50 is used.</p>
+         * <p>The maximum number of projects to return per page. Default value: 10. The value must be greater than 0. If the value exceeds 50, it is processed as 50.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -125,7 +125,7 @@ public class ListDisasterRecoveriesRequest extends Request {
         }
 
         /**
-         * <p>The project name used for fuzzy filtering. If omitted, all matching projects are queried.</p>
+         * <p>The project name for fuzzy filtering. If omitted, all matching projects are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>sales</p>

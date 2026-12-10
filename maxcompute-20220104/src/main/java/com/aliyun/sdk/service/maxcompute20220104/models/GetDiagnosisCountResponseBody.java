@@ -117,7 +117,7 @@ public class GetDiagnosisCountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code. This field is empty if the request is successful.</p>
+         * <p>The error code. This parameter is empty if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>NO_PERMISSION</p>
@@ -128,7 +128,7 @@ public class GetDiagnosisCountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message. This field is empty if the request is successful.</p>
+         * <p>The error message. This parameter is empty if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Access denied.</p>
@@ -139,7 +139,7 @@ public class GetDiagnosisCountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code in the response body. This field is empty if the query is successful.</p>
+         * <p>The HTTP status code in the response body. This parameter is empty if the query is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -150,7 +150,7 @@ public class GetDiagnosisCountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. You can use this ID for troubleshooting.</p>
+         * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>4C10A9B2-301D-4D8F-A772-7EC99C000001</p>

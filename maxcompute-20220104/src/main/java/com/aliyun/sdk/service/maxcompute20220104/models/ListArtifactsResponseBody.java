@@ -114,7 +114,7 @@ public class ListArtifactsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help you identify the cause of the error.</p>
+         * <p>The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter</p>
@@ -147,7 +147,7 @@ public class ListArtifactsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. This ID uniquely identifies the request and can be used for troubleshooting and log correlation.</p>
+         * <p>The request ID, which uniquely identifies the request. You can use this ID for troubleshooting and log correlation.</p>
          * 
          * <strong>example:</strong>
          * <p>A3F5B7C9-1D2E-4F6A-8B9C-0D1E2F3A4B5C</p>
@@ -320,7 +320,7 @@ public class ListArtifactsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The artifact ID. This ID uniquely identifies an analysis artifact.</p>
+             * <p>The artifact ID, which uniquely identifies an analysis artifact.</p>
              * 
              * <strong>example:</strong>
              * <p>01J5ZKQ8M7N2P4R6T8V0W2X4Y6</p>
@@ -356,7 +356,7 @@ public class ListArtifactsResponseBody extends TeaModel {
              * <p>The title of the conversation in which the artifact was generated.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sales trend analysis for the last 30 days</p>
+             * <p>Sales Trend Analysis for the Last 30 Days</p>
              */
             public Builder conversationTitle(String conversationTitle) {
                 this.conversationTitle = conversationTitle;
@@ -400,7 +400,7 @@ public class ListArtifactsResponseBody extends TeaModel {
              * <p>The title of the artifact.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sales trend analysis report for the last 30 days</p>
+             * <p>Sales Trend Analysis Report for the Last 30 Days</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -452,10 +452,18 @@ public class ListArtifactsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("nextToken")
         private String nextToken;
 
+        @com.aliyun.core.annotation.NameInMap("reportContent")
+        private String reportContent;
+
+        @com.aliyun.core.annotation.NameInMap("sharedSystemTask")
+        private Boolean sharedSystemTask;
+
         private Data(Builder builder) {
             this.artifacts = builder.artifacts;
             this.maxResults = builder.maxResults;
             this.nextToken = builder.nextToken;
+            this.reportContent = builder.reportContent;
+            this.sharedSystemTask = builder.sharedSystemTask;
         }
 
         public static Builder builder() {
@@ -487,10 +495,26 @@ public class ListArtifactsResponseBody extends TeaModel {
             return this.nextToken;
         }
 
+        /**
+         * @return reportContent
+         */
+        public String getReportContent() {
+            return this.reportContent;
+        }
+
+        /**
+         * @return sharedSystemTask
+         */
+        public Boolean getSharedSystemTask() {
+            return this.sharedSystemTask;
+        }
+
         public static final class Builder {
             private java.util.List<Artifacts> artifacts; 
             private Integer maxResults; 
             private String nextToken; 
+            private String reportContent; 
+            private Boolean sharedSystemTask; 
 
             private Builder() {
             } 
@@ -499,6 +523,8 @@ public class ListArtifactsResponseBody extends TeaModel {
                 this.artifacts = model.artifacts;
                 this.maxResults = model.maxResults;
                 this.nextToken = model.nextToken;
+                this.reportContent = model.reportContent;
+                this.sharedSystemTask = model.sharedSystemTask;
             } 
 
             /**
@@ -510,7 +536,7 @@ public class ListArtifactsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries returned in the current request.</p>
+             * <p>The maximum number of entries to return for the current request.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -528,6 +554,25 @@ public class ListArtifactsResponseBody extends TeaModel {
              */
             public Builder nextToken(String nextToken) {
                 this.nextToken = nextToken;
+                return this;
+            }
+
+            /**
+             * <p>The UTF-8 body of the corresponding HTML or Markdown file returned when reportPath is specified. The maximum size of a single file is 1 MiB.</p>
+             * 
+             * <strong>example:</strong>
+             * <h1>SQL AI Tuning Optimization Daily Report\n\nCheck SQL jobs that consume a large amount of resources</h1>
+             */
+            public Builder reportContent(String reportContent) {
+                this.reportContent = reportContent;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether the shared read permissions of the main account system task are used.</p>
+             */
+            public Builder sharedSystemTask(Boolean sharedSystemTask) {
+                this.sharedSystemTask = sharedSystemTask;
                 return this;
             }
 

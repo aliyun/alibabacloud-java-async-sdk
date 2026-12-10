@@ -106,7 +106,7 @@ public class GetMaterializedViewsUtilityByProjectResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The summary of actual usage benefits of materialized views.</p>
+         * <p>The summary of the actual usage benefits of materialized views.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -147,7 +147,7 @@ public class GetMaterializedViewsUtilityByProjectResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.</p>
+         * <p>The unique identifier of the API request. You can provide this identifier to troubleshoot API call issues.</p>
          * 
          * <strong>example:</strong>
          * <p>0be3e0aa16667684362147582e038f</p>
@@ -192,9 +192,11 @@ public class GetMaterializedViewsUtilityByProjectResponseBody extends TeaModel {
         private Double savedCu;
 
         @com.aliyun.core.annotation.NameInMap("savedPrice")
+        @Deprecated
         private Double savedPrice;
 
         @com.aliyun.core.annotation.NameInMap("savedPriceUnit")
+        @Deprecated
         private String savedPriceUnit;
 
         @com.aliyun.core.annotation.NameInMap("savedTime")
@@ -346,7 +348,7 @@ public class GetMaterializedViewsUtilityByProjectResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The date for benefit statistics, in the yyyyMMdd format.</p>
+             * <p>The date when the benefits are calculated, in the yyyyMMdd format.</p>
              * 
              * <strong>example:</strong>
              * <p>20261120</p>
@@ -368,7 +370,7 @@ public class GetMaterializedViewsUtilityByProjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved computing amount. For the unit, see savedCalculationUnit.</p>
+             * <p>The saved computing volume. For the unit, see savedCalculationUnit.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -379,7 +381,7 @@ public class GetMaterializedViewsUtilityByProjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The estimated computing cost based on the saved computing amount. For the currency, see savedCalculationPriceUnit.</p>
+             * <p>The estimated computing cost based on the saved computing volume. For the currency, see savedCalculationPriceUnit.</p>
              * 
              * <strong>example:</strong>
              * <p>1.5</p>
@@ -401,7 +403,7 @@ public class GetMaterializedViewsUtilityByProjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the saved computing amount.</p>
+             * <p>The unit of the saved computing volume.</p>
              * 
              * <strong>example:</strong>
              * <p>GB</p>

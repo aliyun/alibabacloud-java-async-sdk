@@ -253,7 +253,7 @@ public class GetFuxiSensorRequest extends Request {
         }
 
         /**
-         * <p>The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.</p>
+         * <p>The legacy authentication parameter. You do not need to provide an AccessKey secret in this field for the current operation.</p>
          * 
          * <strong>example:</strong>
          * <p>accessKey</p>
@@ -265,7 +265,7 @@ public class GetFuxiSensorRequest extends Request {
         }
 
         /**
-         * <p>The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.</p>
+         * <p>The legacy authentication parameter. This parameter can be omitted because the current operation uses the request identity to access the job instance.</p>
          * 
          * <strong>example:</strong>
          * <p>BEARER_TOKEN</p>
@@ -277,7 +277,7 @@ public class GetFuxiSensorRequest extends Request {
         }
 
         /**
-         * <p>The query parameters. This parameter must include the log ID logId, the start time from, and the end time to. Time values use integer strings, and from must not be greater than to.</p>
+         * <p>The query parameters. The value must include the log ID logId, the start time from, and the end time to. Time values are integer strings, and from must not be greater than to.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -302,7 +302,7 @@ public class GetFuxiSensorRequest extends Request {
         }
 
         /**
-         * <p>The instance ID is obtained from the path parameter instance. You can omit this query parameter.</p>
+         * <p>The instance ID is obtained from the path parameter instance. This query parameter can be omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>20261204000000000example</p>
@@ -314,7 +314,7 @@ public class GetFuxiSensorRequest extends Request {
         }
 
         /**
-         * <p>The project name is obtained from the path parameter project. You can omit this query parameter.</p>
+         * <p>The project name is obtained from the path parameter project. This query parameter can be omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>example_project</p>
@@ -326,7 +326,7 @@ public class GetFuxiSensorRequest extends Request {
         }
 
         /**
-         * <p>The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.</p>
+         * <p>The list of subkeys used by the selected LogView data items. If omitted, the value is an empty list.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -351,7 +351,7 @@ public class GetFuxiSensorRequest extends Request {
         }
 
         /**
-         * <p>The legacy account identifier. You can omit this parameter because the current operation uses the request identity.</p>
+         * <p>The legacy account identifier. This parameter can be omitted because the current operation uses the request identity.</p>
          * 
          * <strong>example:</strong>
          * <p>yunKp</p>

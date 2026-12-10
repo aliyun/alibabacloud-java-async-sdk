@@ -297,7 +297,7 @@ public class GetMatrixByParserTypeAndIdRequest extends Request {
         }
 
         /**
-         * <p>The legacy authentication parameter. You do not need to specify an AccessKey ID in this field for the current operation.</p>
+         * <p>The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current operation.</p>
          * 
          * <strong>example:</strong>
          * <p>accessId</p>
@@ -309,7 +309,7 @@ public class GetMatrixByParserTypeAndIdRequest extends Request {
         }
 
         /**
-         * <p>The legacy authentication parameter. You do not need to specify an AccessKey secret in this field for the current operation.</p>
+         * <p>The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.</p>
          * 
          * <strong>example:</strong>
          * <p>accessKey</p>
@@ -358,7 +358,7 @@ public class GetMatrixByParserTypeAndIdRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. This query parameter is optional because the value is obtained from the instance path parameter.</p>
+         * <p>The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>20261204000000000example</p>
@@ -370,7 +370,7 @@ public class GetMatrixByParserTypeAndIdRequest extends Request {
         }
 
         /**
-         * <p>The project name. This query parameter is optional because the value is obtained from the project path parameter.</p>
+         * <p>The project name, which is obtained from the project path parameter. You can omit this query parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>example_project</p>
@@ -395,7 +395,7 @@ public class GetMatrixByParserTypeAndIdRequest extends Request {
         }
 
         /**
-         * <p>The legacy authentication parameter. You do not need to specify a token in this field for the current operation.</p>
+         * <p>The legacy authentication parameter. You do not need to provide a token in this field for the current operation.</p>
          * 
          * <strong>example:</strong>
          * <p>token</p>

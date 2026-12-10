@@ -167,7 +167,7 @@ public class ListDisasterRecoveryTablesRequest extends Request {
         }
 
         /**
-         * <p>The region ID. If you do not specify this parameter, the region of the current request is used by default.</p>
+         * <p>The region ID. If not specified, the region of the current request is used by default.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -179,7 +179,7 @@ public class ListDisasterRecoveryTablesRequest extends Request {
         }
 
         /**
-         * <p>The schema name for exact filtering. If this parameter is omitted or left empty, tables are not filtered by schema.</p>
+         * <p>The exact schema name used for filtering. If this parameter is omitted or left empty, tables are not filtered by schema.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -191,7 +191,7 @@ public class ListDisasterRecoveryTablesRequest extends Request {
         }
 
         /**
-         * <p>The table name for exact filtering. If this parameter is omitted or left empty, tables are not filtered by table name.</p>
+         * <p>The exact table name used for filtering. If this parameter is omitted or left empty, tables are not filtered by table name.</p>
          * 
          * <strong>example:</strong>
          * <p>sales_detail</p>
