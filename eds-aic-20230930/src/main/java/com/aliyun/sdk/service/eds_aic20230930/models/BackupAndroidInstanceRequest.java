@@ -32,6 +32,10 @@ public class BackupAndroidInstanceRequest extends Request {
     private String backupFilePath;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BackupType")
+    private String backupType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Description")
     private String description;
 
@@ -49,6 +53,7 @@ public class BackupAndroidInstanceRequest extends Request {
         this.androidInstanceIdList = builder.androidInstanceIdList;
         this.backupFileName = builder.backupFileName;
         this.backupFilePath = builder.backupFilePath;
+        this.backupType = builder.backupType;
         this.description = builder.description;
         this.excludeAppList = builder.excludeAppList;
         this.uploadEndpoint = builder.uploadEndpoint;
@@ -89,6 +94,13 @@ public class BackupAndroidInstanceRequest extends Request {
     }
 
     /**
+     * @return backupType
+     */
+    public String getBackupType() {
+        return this.backupType;
+    }
+
+    /**
      * @return description
      */
     public String getDescription() {
@@ -113,6 +125,7 @@ public class BackupAndroidInstanceRequest extends Request {
         private java.util.List<String> androidInstanceIdList; 
         private String backupFileName; 
         private String backupFilePath; 
+        private String backupType; 
         private String description; 
         private java.util.List<String> excludeAppList; 
         private String uploadEndpoint; 
@@ -126,6 +139,7 @@ public class BackupAndroidInstanceRequest extends Request {
             this.androidInstanceIdList = request.androidInstanceIdList;
             this.backupFileName = request.backupFileName;
             this.backupFilePath = request.backupFilePath;
+            this.backupType = request.backupType;
             this.description = request.description;
             this.excludeAppList = request.excludeAppList;
             this.uploadEndpoint = request.uploadEndpoint;
@@ -164,7 +178,19 @@ public class BackupAndroidInstanceRequest extends Request {
         }
 
         /**
-         * <p>The description of the full backup.</p>
+         * <p>The full instance backup mode. This parameter is optional and specifies the backup method used for the full instance backup. Different methods have different instance version requirements. PARTIAL_FILE (default): if not specified, the system selects the method based on existing policies. FULL_FILE: full instance backup, which requires an image version later than 26.04 and Android 12, 14, or 17. FILE_SYSTEM: block-level file system image backup, which fully retains file system data to resolve application compatibility issues and requires an image version of 26.09 or later and Android 12 or 14. If the corresponding version requirements are not met, the default method is used. This parameter takes effect only for full instance backups of VM instances.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PARTIAL_FILE</p>
+         */
+        public Builder backupType(String backupType) {
+            this.putQueryParameter("BackupType", backupType);
+            this.backupType = backupType;
+            return this;
+        }
+
+        /**
+         * <p>The description of the full instance backup.</p>
          * 
          * <strong>example:</strong>
          * <p>this is a backup android instance</p>
@@ -176,7 +202,7 @@ public class BackupAndroidInstanceRequest extends Request {
         }
 
         /**
-         * <p>The list of application package names to exclude from the full backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.</p>
+         * <p>The list of excluded application package names for full instance backup. Matched applications skip APK collection while user data is backed up as usual. If this parameter is not specified, no applications are excluded.</p>
          */
         public Builder excludeAppList(java.util.List<String> excludeAppList) {
             this.putQueryParameter("ExcludeAppList", excludeAppList);

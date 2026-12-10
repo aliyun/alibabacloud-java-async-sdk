@@ -105,9 +105,6 @@ public class BackupFileResponseBody extends TeaModel {
 
         /**
          * <p>The returned result object.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>6C8439B9-7DBF-57F4-92AE-55A9B9D3****</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;

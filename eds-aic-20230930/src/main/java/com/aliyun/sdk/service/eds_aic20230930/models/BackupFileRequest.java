@@ -36,6 +36,10 @@ public class BackupFileRequest extends Request {
     private String backupFilePath;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BackupType")
+    private String backupType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("CustomScripts")
     private java.util.List<CustomScripts> customScripts;
 
@@ -73,6 +77,7 @@ public class BackupFileRequest extends Request {
         this.backupAll = builder.backupAll;
         this.backupFileName = builder.backupFileName;
         this.backupFilePath = builder.backupFilePath;
+        this.backupType = builder.backupType;
         this.customScripts = builder.customScripts;
         this.description = builder.description;
         this.excludeAppList = builder.excludeAppList;
@@ -122,6 +127,13 @@ public class BackupFileRequest extends Request {
      */
     public String getBackupFilePath() {
         return this.backupFilePath;
+    }
+
+    /**
+     * @return backupType
+     */
+    public String getBackupType() {
+        return this.backupType;
     }
 
     /**
@@ -185,6 +197,7 @@ public class BackupFileRequest extends Request {
         private Boolean backupAll; 
         private String backupFileName; 
         private String backupFilePath; 
+        private String backupType; 
         private java.util.List<CustomScripts> customScripts; 
         private String description; 
         private java.util.List<String> excludeAppList; 
@@ -204,6 +217,7 @@ public class BackupFileRequest extends Request {
             this.backupAll = request.backupAll;
             this.backupFileName = request.backupFileName;
             this.backupFilePath = request.backupFilePath;
+            this.backupType = request.backupType;
             this.customScripts = request.customScripts;
             this.description = request.description;
             this.excludeAppList = request.excludeAppList;
@@ -217,9 +231,6 @@ public class BackupFileRequest extends Request {
         /**
          * <p>The list of instance IDs.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acp-bhiqzl82zfebta****</p>
          */
         public Builder androidInstanceIdList(java.util.List<String> androidInstanceIdList) {
             this.putQueryParameter("AndroidInstanceIdList", androidInstanceIdList);
@@ -228,7 +239,7 @@ public class BackupFileRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to back up the entire instance.</p>
+         * <p>Specifies whether to perform a full-device backup.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -252,7 +263,7 @@ public class BackupFileRequest extends Request {
         }
 
         /**
-         * <p>The upload path for the backup file.</p>
+         * <p>The upload address of the backup file.</p>
          * <blockquote>
          * <p>If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucketName, and select ossObjectList to obtain the key. The key is the folder path in the OSS bucket. Concatenate them into <code>oss://${bucketName}/${key}</code>.</p>
          * </blockquote>
@@ -265,7 +276,19 @@ public class BackupFileRequest extends Request {
         }
 
         /**
-         * <p>The user-defined backup scripts (optional). If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script. If TestInstanceIds is specified, only the instances in the list use this script, and the list must be a subset of AndroidInstanceIdList. If TestInstanceIds is not specified, the script serves as the full fallback script for this task, and at most one item without TestInstanceIds is allowed per task. The array limit is 11. Contact Wuying technical support to use this field.</p>
+         * <p>The full-device backup link mode (optional). Specifies the backup method used for full-device backup. Different methods have different instance version requirements. PARTIAL_FILE (default): if not specified, the system selects based on the existing policy. FULL_FILE: full-device backup, which requires image version &gt; 26.04 and Android system version 12, 14, or 17. FILE_SYSTEM: block-level file system image backup (fully retains file system data to resolve some app compatibility issues), which requires image version &gt;= 26.09 and Android system version 12 or 14. If the corresponding version requirements are not met, the default method is used. This parameter takes effect only for full-device backup of VM instances.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PARTIAL_FILE</p>
+         */
+        public Builder backupType(String backupType) {
+            this.putQueryParameter("BackupType", backupType);
+            this.backupType = backupType;
+            return this;
+        }
+
+        /**
+         * <p>The user-defined backup scripts (optional). If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script: if TestInstanceIds is specified, only the instances in the list use this script (which must be a subset of AndroidInstanceIdList); if not specified, the script serves as the full fallback script for this task (a task can have at most one item without TestInstanceIds). The array limit is 11. Contact Wuying technical support to use this field.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;OssBucket&quot;:&quot;my-bucket&quot;,&quot;OssObjectKey&quot;:&quot;script/backup.sh&quot;,&quot;OssEndpoint&quot;:&quot;oss-cn-hangzhou-internal.aliyuncs.com&quot;,&quot;OssRegion&quot;:&quot;cn-hangzhou&quot;}]</p>
@@ -289,10 +312,7 @@ public class BackupFileRequest extends Request {
         }
 
         /**
-         * <p>The list of application package names excluded from full-instance backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>com.android.chrome</p>
+         * <p>The list of application package names excluded from full-device backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.</p>
          */
         public Builder excludeAppList(java.util.List<String> excludeAppList) {
             this.putQueryParameter("ExcludeAppList", excludeAppList);
@@ -301,10 +321,7 @@ public class BackupFileRequest extends Request {
         }
 
         /**
-         * <p>The list of file paths in the Android container to exclude from the backup.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>/data/exclude.txt</p>
+         * <p>The list of file paths in the Android container to exclude during backup.</p>
          */
         public Builder excludeSourceFilePathList(java.util.List<String> excludeSourceFilePathList) {
             this.putQueryParameter("ExcludeSourceFilePathList", excludeSourceFilePathList);
@@ -314,9 +331,6 @@ public class BackupFileRequest extends Request {
 
         /**
          * <p>The list of application package names to back up.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>com.example.xhs</p>
          */
         public Builder sourceAppList(java.util.List<String> sourceAppList) {
             this.putQueryParameter("SourceAppList", sourceAppList);
@@ -326,9 +340,6 @@ public class BackupFileRequest extends Request {
 
         /**
          * <p>The list of file paths to back up.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>/data</p>
          */
         public Builder sourceFilePathList(java.util.List<String> sourceFilePathList) {
             this.putQueryParameter("SourceFilePathList", sourceFilePathList);
@@ -337,7 +348,7 @@ public class BackupFileRequest extends Request {
         }
 
         /**
-         * <p>The domain name of the backup endpoint.</p>
+         * <p>The domain name of the backup address.</p>
          * <blockquote>
          * <p>If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucket. If the cloud phone and the bucket are in the same region, obtain the intranetEndpoint field. If they are in different regions, obtain the extranetEndpoint field.</p>
          * </blockquote>
@@ -473,7 +484,7 @@ public class BackupFileRequest extends Request {
             }
 
             /**
-             * <p>The internal endpoint of the user OSS, which must end with -internal.aliyuncs.com.</p>
+             * <p>The internal endpoint of the user OSS (must end with -internal.aliyuncs.com).</p>
              * 
              * <strong>example:</strong>
              * <p>oss-cn-hangzhou-internal.aliyuncs.com</p>
@@ -484,7 +495,7 @@ public class BackupFileRequest extends Request {
             }
 
             /**
-             * <p>The objectKey of the user OSS, which is the path of the script in the bucket.</p>
+             * <p>The objectKey of the user OSS (the path of the script in the bucket).</p>
              * 
              * <strong>example:</strong>
              * <p>script/backup.sh</p>
@@ -495,7 +506,7 @@ public class BackupFileRequest extends Request {
             }
 
             /**
-             * <p>The region of the user OSS bucket, which must be the same as the instance region.</p>
+             * <p>The region of the user OSS bucket (must be the same as the instance region).</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -506,7 +517,7 @@ public class BackupFileRequest extends Request {
             }
 
             /**
-             * <p>Optional. The list of instance IDs bound to this script, which must be a subset of the current AndroidInstanceIdList. If this parameter is not specified, the script serves as the full fallback script for the current task. The maximum number of instance IDs is 100.</p>
+             * <p>Optional. The list of instance IDs bound to this script, which must be a subset of the current AndroidInstanceIdList. If this parameter is not specified, the script serves as the full fallback script for this task. Maximum 100.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;acp-0n4k52uiyon472rq0&quot;]</p>

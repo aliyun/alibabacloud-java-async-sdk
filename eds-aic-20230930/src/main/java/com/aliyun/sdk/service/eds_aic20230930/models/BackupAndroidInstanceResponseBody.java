@@ -104,7 +104,7 @@ public class BackupAndroidInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned result object.</p>
+         * <p>The result object.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -112,7 +112,7 @@ public class BackupAndroidInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>440D7342-5FC2-5E7C-B2DB-D0B4EAC2BDF1</p>
@@ -123,7 +123,7 @@ public class BackupAndroidInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>t-14xwibw7pyrjd****</p>
@@ -218,7 +218,7 @@ public class BackupAndroidInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The cloud phone instance ID.</p>
+             * <p>The instance ID of the cloud phone.</p>
              * 
              * <strong>example:</strong>
              * <p>acp-34pqe4r0kd9kn****</p>
@@ -229,7 +229,7 @@ public class BackupAndroidInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The backup file ID.</p>
+             * <p>The ID of the backup file.</p>
              * 
              * <strong>example:</strong>
              * <p>bf-b0qbg3pbpjkn7****</p>
@@ -251,7 +251,7 @@ public class BackupAndroidInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task ID.</p>
+             * <p>The ID of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>t-bp67acfmxazb4p****</p>

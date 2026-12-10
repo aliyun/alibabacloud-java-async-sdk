@@ -339,11 +339,11 @@ public class CreateMobileAgentPackageRequest extends Request {
         /**
          * <p>Specifies whether to enable automatic payment. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: enables automatic payment. Make sure that your account balance is sufficient.</li>
-         * <li><strong>false</strong> (default): generates an order without deducting the fee.</li>
+         * <li><strong>true</strong>: Automatic payment is enabled. Make sure that your account balance is sufficient.</li>
+         * <li><strong>false</strong> (default): Only an order is generated and no payment is deducted.</li>
          * </ul>
          * <blockquote>
-         * <p>If your payment method has an insufficient balance, you can set this parameter to false. An unpaid order is generated, and you can log on to the WUYING Cloud Phone console to complete the payment.</p>
+         * <p>If your payment method has an insufficient balance, you can set this parameter to false. In this case, an unpaid order is generated, and you can log on to the WUYING Cloud Phone console to complete the payment.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -358,8 +358,8 @@ public class CreateMobileAgentPackageRequest extends Request {
         /**
          * <p>Specifies whether to enable auto-renewal for the instance. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes.</li>
-         * <li><strong>false</strong> (default): no.</li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong> (default): No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -384,7 +384,7 @@ public class CreateMobileAgentPackageRequest extends Request {
         }
 
         /**
-         * <p>The region where the instance is deployed. Only cn-hangzhou is supported.</p>
+         * <p>The region where the instance resides. Only cn-hangzhou is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -405,10 +405,10 @@ public class CreateMobileAgentPackageRequest extends Request {
         }
 
         /**
-         * <p>The order channel type, which is used to identify the actual product purchased in this package. The value is case-sensitive. Valid values: MobileAgent (default, uses the original order pipeline for MobileAgent packages) and CloudPhone (uses the traditional cloud phone instance group order pipeline, where aic-manager completes the order and provisioning). If an empty string or any other value is passed, a parameter error is returned instead of silently falling back to the default value.</p>
+         * <p>The order channel type.</p>
          * 
          * <strong>example:</strong>
-         * <p>CloudPhone</p>
+         * <p>MobileAgent</p>
          */
         public Builder cloudPhoneType(String cloudPhoneType) {
             this.putQueryParameter("CloudPhoneType", cloudPhoneType);
@@ -417,7 +417,7 @@ public class CreateMobileAgentPackageRequest extends Request {
         }
 
         /**
-         * <p>The credit amount.</p>
+         * <p>The credit quota.</p>
          * 
          * <strong>example:</strong>
          * <p>10000.0</p>
@@ -441,7 +441,7 @@ public class CreateMobileAgentPackageRequest extends Request {
         }
 
         /**
-         * <p>The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned, and the display density for this form is derived from the resolution.</p>
+         * <p>The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned. For the VM form, the display density is derived from the resolution.</p>
          */
         public Builder displayConfig(DisplayConfig displayConfig) {
             String displayConfigShrink = shrink(displayConfig, "DisplayConfig", "json");
@@ -520,10 +520,10 @@ public class CreateMobileAgentPackageRequest extends Request {
         }
 
         /**
-         * <p>The unit of the subscription duration. Valid values:</p>
+         * <p>The unit of the subscription duration of the resource. Valid values:</p>
          * <ul>
-         * <li><strong>Month</strong>: month.</li>
-         * <li><strong>Year</strong>: year.</li>
+         * <li><strong>Month</strong>: Month.</li>
+         * <li><strong>Year</strong>: Year.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -536,7 +536,7 @@ public class CreateMobileAgentPackageRequest extends Request {
         }
 
         /**
-         * <p>The ID of the promotion.</p>
+         * <p>The promotion ID.</p>
          * 
          * <strong>example:</strong>
          * <p>50003308011****</p>
@@ -641,7 +641,7 @@ public class CreateMobileAgentPackageRequest extends Request {
             } 
 
             /**
-             * <p>The display density, in dpi. Valid values: 120 to 600. The value must be an integer. This parameter is supported only for the matrix (CPS) form. If this parameter is specified for the instance group (VM) form, InvalidDpi is returned and no order is generated. The display density for the VM form is derived from the resolution.</p>
+             * <p>The display density. Unit: DPI. Valid values: 120 to 600. The value must be an integer. This parameter is supported only for the matrix (CPS) form. If this parameter is specified for the instance group (VM) form, InvalidDpi is returned and no order is generated. For the VM form, the display density is derived from the resolution.</p>
              * 
              * <strong>example:</strong>
              * <p>480</p>
@@ -652,7 +652,7 @@ public class CreateMobileAgentPackageRequest extends Request {
             }
 
             /**
-             * <p>The resolution height, in pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionWidth. The width and height are validated separately. There are no restrictions on the aspect ratio or the size relationship between width and height.</p>
+             * <p>The resolution height. Unit: pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionWidth. The width and height are validated separately. There is no limit on the aspect ratio or the size relationship between width and height.</p>
              * 
              * <strong>example:</strong>
              * <p>1920</p>
@@ -663,7 +663,7 @@ public class CreateMobileAgentPackageRequest extends Request {
             }
 
             /**
-             * <p>The resolution width, in pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionHeight. If only one of them is specified, InvalidDisplayConfig is returned. If the value exceeds the valid range for the corresponding form, InvalidDisplayConfig is also returned and no order is generated.</p>
+             * <p>The resolution width. Unit: pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionHeight. If only one of them is specified, InvalidDisplayConfig is returned. If the value exceeds the valid range for the corresponding form, InvalidDisplayConfig is returned and no order is generated.</p>
              * 
              * <strong>example:</strong>
              * <p>1080</p>
