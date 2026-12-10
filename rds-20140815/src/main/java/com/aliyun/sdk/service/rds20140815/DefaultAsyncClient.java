@@ -190,6 +190,46 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. Other functions must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters data based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a sanitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;AggregateAuditLogs&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+     *   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;,
+     *   &quot;GroupBy&quot;: [
+     *     &quot;account&quot;
+     *   ],
+     *   &quot;Measures&quot;: [
+     *     {
+     *       &quot;Function&quot;: &quot;COUNT&quot;,
+     *       &quot;Alias&quot;: &quot;execution_count&quot;
+     *     }
+     *   ]
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of AggregateAuditLogs  AggregateAuditLogsRequest
+     * @return AggregateAuditLogsResponse
+     */
+    @Override
+    public CompletableFuture<AggregateAuditLogsResponse> aggregateAuditLogs(AggregateAuditLogsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("AggregateAuditLogs").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AggregateAuditLogsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<AggregateAuditLogsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
@@ -904,6 +944,39 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<CreateAccountResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport. The PENDING or RUNNING status does not indicate completion. You can download the file only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on the file content. The scan budget differs from the file size. Narrowing the time window on the same day does not guarantee a decrease in the estimated size. A failure does not result in a false success or a partial download.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a sample request structure, not an actual API response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;CreateAuditLogExport&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+     *   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;,
+     *   &quot;ClientToken&quot;: &quot;example-export-request-1&quot;,
+     *   &quot;ExportFormat&quot;: &quot;CSV&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of CreateAuditLogExport  CreateAuditLogExportRequest
+     * @return CreateAuditLogExportResponse
+     */
+    @Override
+    public CompletableFuture<CreateAuditLogExportResponse> createAuditLogExport(CreateAuditLogExportRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateAuditLogExport").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateAuditLogExportResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateAuditLogExportResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -2923,6 +2996,122 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Data freshness indicates the range of data that has been discovered or submitted, which does not prove end-to-end zero loss from the source to the data lake. When CompleteThrough does not cover the end of the request, an empty query cannot be interpreted as an absence of SQL statements in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeAuditDataFreshness&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of DescribeAuditDataFreshness  DescribeAuditDataFreshnessRequest
+     * @return DescribeAuditDataFreshnessResponse
+     */
+    @Override
+    public CompletableFuture<DescribeAuditDataFreshnessResponse> describeAuditDataFreshness(DescribeAuditDataFreshnessRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeAuditDataFreshness").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeAuditDataFreshnessResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeAuditDataFreshnessResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Query the ExportId returned by the create operation for the same instance. If the status is PENDING or RUNNING, continue limited polling. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, read the fault or initiate an appropriate request. Refresh the URL before downloading, and do not persist the URL or write it to logs. FileSize represents the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a redacted request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeAuditLogExport&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;ExportId&quot;: &quot;example&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of DescribeAuditLogExport  DescribeAuditLogExportRequest
+     * @return DescribeAuditLogExportResponse
+     */
+    @Override
+    public CompletableFuture<DescribeAuditLogExportResponse> describeAuditLogExport(DescribeAuditLogExportRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeAuditLogExport").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeAuditLogExportResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeAuditLogExportResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Reads the current schema for the same instance and identity before constructing a query. The readability of a field does not imply that it can be filtered, sorted, grouped, or aggregated. Refer to the specific capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs, attributing based on the current node topology without tracing historical ownership.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeAuditLogSchema&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of DescribeAuditLogSchema  DescribeAuditLogSchemaRequest
+     * @return DescribeAuditLogSchemaResponse
+     */
+    @Override
+    public CompletableFuture<DescribeAuditLogSchemaResponse> describeAuditLogSchema(DescribeAuditLogSchemaRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeAuditLogSchema").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeAuditLogSchemaResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeAuditLogSchemaResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeAuditStorageUsage&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of DescribeAuditStorageUsage  DescribeAuditStorageUsageRequest
+     * @return DescribeAuditStorageUsageResponse
+     */
+    @Override
+    public CompletableFuture<DescribeAuditStorageUsageResponse> describeAuditStorageUsage(DescribeAuditStorageUsageRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeAuditStorageUsage").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeAuditStorageUsageResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeAuditStorageUsageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
@@ -4918,6 +5107,33 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual call response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeIntelligentAuditConfigs&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of DescribeIntelligentAuditConfigs  DescribeIntelligentAuditConfigsRequest
+     * @return DescribeIntelligentAuditConfigsResponse
+     */
+    @Override
+    public CompletableFuture<DescribeIntelligentAuditConfigsResponse> describeIntelligentAuditConfigs(DescribeIntelligentAuditConfigsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeIntelligentAuditConfigs").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeIntelligentAuditConfigsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeIntelligentAuditConfigsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
@@ -6167,6 +6383,65 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, and percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeSQLCatalogTemplate&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;TemplateId&quot;: &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of DescribeSQLCatalogTemplate  DescribeSQLCatalogTemplateRequest
+     * @return DescribeSQLCatalogTemplateResponse
+     */
+    @Override
+    public CompletableFuture<DescribeSQLCatalogTemplateResponse> describeSQLCatalogTemplate(DescribeSQLCatalogTemplateRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeSQLCatalogTemplate").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeSQLCatalogTemplateResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeSQLCatalogTemplateResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>In normal mode, this operation returns catalog facts for the current 7 calendar days, with a default page size of 100 and a maximum of 500. The results are interpreted based on generation and watermark. If the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeSQLCatalogTemplates&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of DescribeSQLCatalogTemplates  DescribeSQLCatalogTemplatesRequest
+     * @return DescribeSQLCatalogTemplatesResponse
+     */
+    @Override
+    public CompletableFuture<DescribeSQLCatalogTemplatesResponse> describeSQLCatalogTemplates(DescribeSQLCatalogTemplatesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeSQLCatalogTemplates").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeSQLCatalogTemplatesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeSQLCatalogTemplatesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</p>
      * 
      * @param request the request parameters of DescribeSQLCollectorPolicy  DescribeSQLCollectorPolicyRequest
@@ -6844,6 +7119,38 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<EvaluateLocalExtendDiskResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, an asynchronous task is created. Read the Status and TaskId of each item in Tasks[], and then call DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile task cannot be used in DescribeTaskInfo. If a task fails or the response is uncertain, check the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL statements have been optimized or that changes can be directly applied.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a redacted request structure, not an actual API response. Replace the instance ID, template IDs, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;GenerateSQLCatalogProfiles&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;TemplateIds&quot;: [
+     *     &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+     *   ]
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of GenerateSQLCatalogProfiles  GenerateSQLCatalogProfilesRequest
+     * @return GenerateSQLCatalogProfilesResponse
+     */
+    @Override
+    public CompletableFuture<GenerateSQLCatalogProfilesResponse> generateSQLCatalogProfiles(GenerateSQLCatalogProfilesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GenerateSQLCatalogProfiles").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GenerateSQLCatalogProfilesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GenerateSQLCatalogProfilesResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -8865,6 +9172,35 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Changes to the switch and retention period are asynchronous operations. Returning a TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs to read the configuration. If the retention period is omitted, the current value is retained. The default value for the first time is 7 days. Data disposal after disabling is subject to the actual product policies, and immediate deletion of all data is not guaranteed. Before use, confirm the billing method for SQL assets. Capacity usage is not the billed amount.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;ModifyIntelligentAudit&quot;,
+     *   &quot;DBInstanceName&quot;: &quot;rm-example&quot;,
+     *   &quot;AuditSwitch&quot;: &quot;enable&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of ModifyIntelligentAudit  ModifyIntelligentAuditRequest
+     * @return ModifyIntelligentAuditResponse
+     */
+    @Override
+    public CompletableFuture<ModifyIntelligentAuditResponse> modifyIntelligentAudit(ModifyIntelligentAuditRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ModifyIntelligentAudit").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ModifyIntelligentAuditResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ModifyIntelligentAuditResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
      * <li>Before you invoke this operation, make sure that the Cloud Hardware Security Module (CloudHSM) column encryption feature is enabled in the DAS Security Center.</li>
@@ -9415,6 +9751,39 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>You must specify TemplateId, ManualProfile, Tags, and ExpectedProfileVersion. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. You can specify up to 20 tags. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the most recently read non-negative version. If a conflict occurs, read the details first. A READY status indicates that the task is complete, whereas PROCESSING indicates that you must read the result back. Do not consider the modification complete simply because a TaskId is returned. Do not blindly overwrite modifications made by others with a new version.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;ModifySQLCatalogProfile&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;TemplateId&quot;: &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+     *   &quot;ManualProfile&quot;: {},
+     *   &quot;Tags&quot;: [],
+     *   &quot;ExpectedProfileVersion&quot;: 1
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of ModifySQLCatalogProfile  ModifySQLCatalogProfileRequest
+     * @return ModifySQLCatalogProfileResponse
+     */
+    @Override
+    public CompletableFuture<ModifySQLCatalogProfileResponse> modifySQLCatalogProfile(ModifySQLCatalogProfileRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ModifySQLCatalogProfile").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ModifySQLCatalogProfileResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ModifySQLCatalogProfileResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778835.html">ModifySqlLogConfig</a> operation instead.</p>
      * 
      * @param request the request parameters of ModifySQLCollectorPolicy  ModifySQLCollectorPolicyRequest
@@ -9642,6 +10011,37 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<PurgeDBInstanceLogResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The time window is [StartTime, EndTime) with a time zone, and the end time is exclusive. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports single conditions or one-level logical scalar sub-conditions, but does not support arbitrary recursive expressions. Records are dynamic objects whose types are interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and pagination only changes the token. NodeId is the current customer-facing RN node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size; MaxResults or LIMIT does not indicate a small scan size.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a redacted request structure, not an actual call response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;QueryAuditLogs&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+     *   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of QueryAuditLogs  QueryAuditLogsRequest
+     * @return QueryAuditLogsResponse
+     */
+    @Override
+    public CompletableFuture<QueryAuditLogsResponse> queryAuditLogs(QueryAuditLogsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("QueryAuditLogs").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(QueryAuditLogsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<QueryAuditLogsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
