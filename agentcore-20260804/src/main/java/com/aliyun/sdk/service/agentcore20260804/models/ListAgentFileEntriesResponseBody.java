@@ -210,7 +210,7 @@ public class ListAgentFileEntriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next page. This parameter is empty for the last page.</p>
+         * <p>The token for the next page. Empty for the last page.</p>
          * 
          * <strong>example:</strong>
          * <p>page-token-02</p>
@@ -364,11 +364,7 @@ public class ListAgentFileEntriesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The item type. Valid values:</p>
-             * <ul>
-             * <li>FILE: File.</li>
-             * <li>DIRECTORY: Directory.</li>
-             * </ul>
+             * <p>The item type. FILE indicates a file, and DIRECTORY indicates a directory.</p>
              * 
              * <strong>example:</strong>
              * <p>FILE</p>
@@ -423,7 +419,7 @@ public class ListAgentFileEntriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the file, in bytes.</p>
+             * <p>The file size in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>256</p>

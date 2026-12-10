@@ -145,7 +145,7 @@ public class BatchDeleteAgentFilesRequest extends Request {
         }
 
         /**
-         * <p>The idempotency key for the operation. When retrying a timed-out request, reuse the original key and parameters.</p>
+         * <p>The idempotency key for this operation. When retrying a timed-out request, reuse the original key and parameters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -242,7 +242,7 @@ public class BatchDeleteAgentFilesRequest extends Request {
             } 
 
             /**
-             * <p>The type of the item. Valid values: FILE (file) and DIRECTORY (directory).</p>
+             * <p>The type of the item. FILE indicates a file, and DIRECTORY indicates a directory.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -254,7 +254,7 @@ public class BatchDeleteAgentFilesRequest extends Request {
             }
 
             /**
-             * <p>The path of the item in the selected file space. A directory path must end with a forward slash (/).</p>
+             * <p>The path of the item in the selected file space. Directory paths end with a forward slash (/).</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -313,7 +313,7 @@ public class BatchDeleteAgentFilesRequest extends Request {
             } 
 
             /**
-             * <p>The items selected for this operation. At least one item is required. If a directory is selected, all its descendants are included.</p>
+             * <p>The selected items for this operation. At least one item is required. When a directory is selected, all its descendants are included.</p>
              * <p>This parameter is required.</p>
              */
             public Builder items(java.util.List<Items> items) {

@@ -132,7 +132,7 @@ public class DeleteAgentFilesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the agent whose files are managed.</p>
+         * <p>The ID of the agent whose files are to be managed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -242,7 +242,7 @@ public class DeleteAgentFilesRequest extends Request {
             } 
 
             /**
-             * <p>The item type. FILE indicates a file, and DIRECTORY indicates a directory.</p>
+             * <p>The type of the item. Valid values: FILE: indicates a file. DIRECTORY: indicates a directory.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -313,7 +313,7 @@ public class DeleteAgentFilesRequest extends Request {
             } 
 
             /**
-             * <p>The items selected for this operation. At least one item is required. If a directory is selected, all its descendants are included.</p>
+             * <p>The selected items for this operation. At least one item is required. If a directory is selected, all its descendants are included.</p>
              * <p>This parameter is required.</p>
              */
             public Builder items(java.util.List<Items> items) {

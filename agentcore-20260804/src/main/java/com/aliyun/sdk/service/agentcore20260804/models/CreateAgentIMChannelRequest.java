@@ -253,6 +253,9 @@ public class CreateAgentIMChannelRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("enabled")
         private Boolean enabled;
 
+        @com.aliyun.core.annotation.NameInMap("protocolType")
+        private String protocolType;
+
         @com.aliyun.core.annotation.NameInMap("serviceEndpointId")
         @com.aliyun.core.annotation.Validation(required = true)
         private String serviceEndpointId;
@@ -262,6 +265,7 @@ public class CreateAgentIMChannelRequest extends Request {
             this.channelType = builder.channelType;
             this.credential = builder.credential;
             this.enabled = builder.enabled;
+            this.protocolType = builder.protocolType;
             this.serviceEndpointId = builder.serviceEndpointId;
         }
 
@@ -302,6 +306,13 @@ public class CreateAgentIMChannelRequest extends Request {
         }
 
         /**
+         * @return protocolType
+         */
+        public String getProtocolType() {
+            return this.protocolType;
+        }
+
+        /**
          * @return serviceEndpointId
          */
         public String getServiceEndpointId() {
@@ -313,6 +324,7 @@ public class CreateAgentIMChannelRequest extends Request {
             private String channelType; 
             private java.util.Map<String, String> credential; 
             private Boolean enabled; 
+            private String protocolType; 
             private String serviceEndpointId; 
 
             private Builder() {
@@ -323,6 +335,7 @@ public class CreateAgentIMChannelRequest extends Request {
                 this.channelType = model.channelType;
                 this.credential = model.credential;
                 this.enabled = model.enabled;
+                this.protocolType = model.protocolType;
                 this.serviceEndpointId = model.serviceEndpointId;
             } 
 
@@ -347,7 +360,7 @@ public class CreateAgentIMChannelRequest extends Request {
             }
 
             /**
-             * <p>The channel credential. All fields must be provided and their values must be non-empty strings. DingTalk uses clientID and clientSecret, Lark uses appId and appSecret, and WeCom uses botId and secret.</p>
+             * <p>The channel credentials. You must pass all credential fields and ensure that the field values are non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.</p>
              * <p>This parameter is required.</p>
              */
             public Builder credential(java.util.Map<String, String> credential) {
@@ -364,7 +377,18 @@ public class CreateAgentIMChannelRequest extends Request {
             }
 
             /**
-             * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.</p>
+             * <p>Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If you do not specify this parameter, the system automatically selects a protocol. If both protocols are supported, AG-UI is preferred.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OPENAI_CHAT_COMPLETIONS</p>
+             */
+            public Builder protocolType(String protocolType) {
+                this.protocolType = protocolType;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

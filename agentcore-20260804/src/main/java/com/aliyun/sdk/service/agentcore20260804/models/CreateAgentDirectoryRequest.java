@@ -117,7 +117,7 @@ public class CreateAgentDirectoryRequest extends Request {
         }
 
         /**
-         * <p>The ID of the agent for which to manage files.</p>
+         * <p>The ID of the agent whose files are to be managed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

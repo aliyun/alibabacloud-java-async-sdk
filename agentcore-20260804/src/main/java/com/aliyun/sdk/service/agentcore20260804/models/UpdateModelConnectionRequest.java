@@ -139,7 +139,7 @@ public class UpdateModelConnectionRequest extends Request {
         }
 
         /**
-         * <p>The client token used for idempotence. This parameter is not currently supported.</p>
+         * <p>The client token used for idempotence. This parameter is not supported.</p>
          * 
          * <strong>example:</strong>
          * <p>client-token-1</p>
@@ -163,6 +163,600 @@ public class UpdateModelConnectionRequest extends Request {
      *
      * <p>UpdateModelConnectionRequest</p>
      */
+    public static class Target extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("connectionId")
+        private String connectionId;
+
+        @com.aliyun.core.annotation.NameInMap("modelId")
+        private String modelId;
+
+        private Target(Builder builder) {
+            this.connectionId = builder.connectionId;
+            this.modelId = builder.modelId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Target create() {
+            return builder().build();
+        }
+
+        /**
+         * @return connectionId
+         */
+        public String getConnectionId() {
+            return this.connectionId;
+        }
+
+        /**
+         * @return modelId
+         */
+        public String getModelId() {
+            return this.modelId;
+        }
+
+        public static final class Builder {
+            private String connectionId; 
+            private String modelId; 
+
+            private Builder() {
+            } 
+
+            private Builder(Target model) {
+                this.connectionId = model.connectionId;
+                this.modelId = model.modelId;
+            } 
+
+            /**
+             * <p>The ID of the fallback connection in the same workspace.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>mc-2</p>
+             */
+            public Builder connectionId(String connectionId) {
+                this.connectionId = connectionId;
+                return this;
+            }
+
+            /**
+             * <p>The model ID in the fallback connection.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>model-1</p>
+             */
+            public Builder modelId(String modelId) {
+                this.modelId = modelId;
+                return this;
+            }
+
+            public Target build() {
+                return new Target(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateModelConnectionRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateModelConnectionRequest</p>
+     */
+    public static class Config extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("target")
+        private Target target;
+
+        @com.aliyun.core.annotation.NameInMap("triggerScope")
+        private String triggerScope;
+
+        private Config(Builder builder) {
+            this.target = builder.target;
+            this.triggerScope = builder.triggerScope;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Config create() {
+            return builder().build();
+        }
+
+        /**
+         * @return target
+         */
+        public Target getTarget() {
+            return this.target;
+        }
+
+        /**
+         * @return triggerScope
+         */
+        public String getTriggerScope() {
+            return this.triggerScope;
+        }
+
+        public static final class Builder {
+            private Target target; 
+            private String triggerScope; 
+
+            private Builder() {
+            } 
+
+            private Builder(Config model) {
+                this.target = model.target;
+                this.triggerScope = model.triggerScope;
+            } 
+
+            /**
+             * <p>The fallback target. A value of null clears the target but retains the switch status.</p>
+             */
+            public Builder target(Target target) {
+                this.target = target;
+                return this;
+            }
+
+            /**
+             * <p>The trigger scope. UPSTREAM_ONLY indicates upstream errors only. GATEWAY_AND_UPSTREAM indicates both gateway and upstream errors.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>UPSTREAM_ONLY</p>
+             */
+            public Builder triggerScope(String triggerScope) {
+                this.triggerScope = triggerScope;
+                return this;
+            }
+
+            public Config build() {
+                return new Config(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateModelConnectionRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateModelConnectionRequest</p>
+     */
+    public static class Fallback extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("config")
+        private Config config;
+
+        @com.aliyun.core.annotation.NameInMap("enabled")
+        private Boolean enabled;
+
+        private Fallback(Builder builder) {
+            this.config = builder.config;
+            this.enabled = builder.enabled;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Fallback create() {
+            return builder().build();
+        }
+
+        /**
+         * @return config
+         */
+        public Config getConfig() {
+            return this.config;
+        }
+
+        /**
+         * @return enabled
+         */
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        public static final class Builder {
+            private Config config; 
+            private Boolean enabled; 
+
+            private Builder() {
+            } 
+
+            private Builder(Fallback model) {
+                this.config = model.config;
+                this.enabled = model.enabled;
+            } 
+
+            /**
+             * <p>The fallback parameters. When provided, the parameters completely replace the existing ones. Null values are not accepted.</p>
+             */
+            public Builder config(Config config) {
+                this.config = config;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether the fallback policy is enabled. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.</p>
+             */
+            public Builder enabled(Boolean enabled) {
+                this.enabled = enabled;
+                return this;
+            }
+
+            public Fallback build() {
+                return new Fallback(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateModelConnectionRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateModelConnectionRequest</p>
+     */
+    public static class RetryConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("maxRetries")
+        private Integer maxRetries;
+
+        private RetryConfig(Builder builder) {
+            this.maxRetries = builder.maxRetries;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static RetryConfig create() {
+            return builder().build();
+        }
+
+        /**
+         * @return maxRetries
+         */
+        public Integer getMaxRetries() {
+            return this.maxRetries;
+        }
+
+        public static final class Builder {
+            private Integer maxRetries; 
+
+            private Builder() {
+            } 
+
+            private Builder(RetryConfig model) {
+                this.maxRetries = model.maxRetries;
+            } 
+
+            /**
+             * <p>The maximum number of retries. Valid values: 1 to 10. This number does not include the initial call.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder maxRetries(Integer maxRetries) {
+                this.maxRetries = maxRetries;
+                return this;
+            }
+
+            public RetryConfig build() {
+                return new RetryConfig(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateModelConnectionRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateModelConnectionRequest</p>
+     */
+    public static class Retry extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("config")
+        private RetryConfig config;
+
+        @com.aliyun.core.annotation.NameInMap("enabled")
+        private Boolean enabled;
+
+        private Retry(Builder builder) {
+            this.config = builder.config;
+            this.enabled = builder.enabled;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Retry create() {
+            return builder().build();
+        }
+
+        /**
+         * @return config
+         */
+        public RetryConfig getConfig() {
+            return this.config;
+        }
+
+        /**
+         * @return enabled
+         */
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        public static final class Builder {
+            private RetryConfig config; 
+            private Boolean enabled; 
+
+            private Builder() {
+            } 
+
+            private Builder(Retry model) {
+                this.config = model.config;
+                this.enabled = model.enabled;
+            } 
+
+            /**
+             * <p>The basic retry parameters. When provided, the parameters completely replace the existing ones. Null values are not accepted.</p>
+             */
+            public Builder config(RetryConfig config) {
+                this.config = config;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether the timeout policy is enabled. If this parameter is missing, the original value is retained.</p>
+             */
+            public Builder enabled(Boolean enabled) {
+                this.enabled = enabled;
+                return this;
+            }
+
+            public Retry build() {
+                return new Retry(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateModelConnectionRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateModelConnectionRequest</p>
+     */
+    public static class TimeoutConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("seconds")
+        private Integer seconds;
+
+        private TimeoutConfig(Builder builder) {
+            this.seconds = builder.seconds;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static TimeoutConfig create() {
+            return builder().build();
+        }
+
+        /**
+         * @return seconds
+         */
+        public Integer getSeconds() {
+            return this.seconds;
+        }
+
+        public static final class Builder {
+            private Integer seconds; 
+
+            private Builder() {
+            } 
+
+            private Builder(TimeoutConfig model) {
+                this.seconds = model.seconds;
+            } 
+
+            /**
+             * <p>The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>60</p>
+             */
+            public Builder seconds(Integer seconds) {
+                this.seconds = seconds;
+                return this;
+            }
+
+            public TimeoutConfig build() {
+                return new TimeoutConfig(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateModelConnectionRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateModelConnectionRequest</p>
+     */
+    public static class Timeout extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("config")
+        private TimeoutConfig config;
+
+        @com.aliyun.core.annotation.NameInMap("enabled")
+        private Boolean enabled;
+
+        private Timeout(Builder builder) {
+            this.config = builder.config;
+            this.enabled = builder.enabled;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Timeout create() {
+            return builder().build();
+        }
+
+        /**
+         * @return config
+         */
+        public TimeoutConfig getConfig() {
+            return this.config;
+        }
+
+        /**
+         * @return enabled
+         */
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        public static final class Builder {
+            private TimeoutConfig config; 
+            private Boolean enabled; 
+
+            private Builder() {
+            } 
+
+            private Builder(Timeout model) {
+                this.config = model.config;
+                this.enabled = model.enabled;
+            } 
+
+            /**
+             * <p>The request timeout parameters. When provided, the parameters completely replace the existing ones. Null values are not accepted.</p>
+             */
+            public Builder config(TimeoutConfig config) {
+                this.config = config;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether the timeout policy is enabled. If this parameter is missing, the original value is retained.</p>
+             */
+            public Builder enabled(Boolean enabled) {
+                this.enabled = enabled;
+                return this;
+            }
+
+            public Timeout build() {
+                return new Timeout(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateModelConnectionRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateModelConnectionRequest</p>
+     */
+    public static class Governance extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("fallback")
+        private Fallback fallback;
+
+        @com.aliyun.core.annotation.NameInMap("retry")
+        private Retry retry;
+
+        @com.aliyun.core.annotation.NameInMap("timeout")
+        private Timeout timeout;
+
+        private Governance(Builder builder) {
+            this.fallback = builder.fallback;
+            this.retry = builder.retry;
+            this.timeout = builder.timeout;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Governance create() {
+            return builder().build();
+        }
+
+        /**
+         * @return fallback
+         */
+        public Fallback getFallback() {
+            return this.fallback;
+        }
+
+        /**
+         * @return retry
+         */
+        public Retry getRetry() {
+            return this.retry;
+        }
+
+        /**
+         * @return timeout
+         */
+        public Timeout getTimeout() {
+            return this.timeout;
+        }
+
+        public static final class Builder {
+            private Fallback fallback; 
+            private Retry retry; 
+            private Timeout timeout; 
+
+            private Builder() {
+            } 
+
+            private Builder(Governance model) {
+                this.fallback = model.fallback;
+                this.retry = model.retry;
+                this.timeout = model.timeout;
+            } 
+
+            /**
+             * <p>The fallback model configuration.</p>
+             */
+            public Builder fallback(Fallback fallback) {
+                this.fallback = fallback;
+                return this;
+            }
+
+            /**
+             * <p>The basic retry configuration.</p>
+             */
+            public Builder retry(Retry retry) {
+                this.retry = retry;
+                return this;
+            }
+
+            /**
+             * <p>The request timeout configuration.</p>
+             */
+            public Builder timeout(Timeout timeout) {
+                this.timeout = timeout;
+                return this;
+            }
+
+            public Governance build() {
+                return new Governance(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateModelConnectionRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateModelConnectionRequest</p>
+     */
     public static class UpdateModelConnectionRequestBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("apiKeys")
         private java.util.List<String> apiKeys;
@@ -172,6 +766,9 @@ public class UpdateModelConnectionRequest extends Request {
 
         @com.aliyun.core.annotation.NameInMap("endpoint")
         private String endpoint;
+
+        @com.aliyun.core.annotation.NameInMap("governance")
+        private Governance governance;
 
         @com.aliyun.core.annotation.NameInMap("name")
         private String name;
@@ -186,6 +783,7 @@ public class UpdateModelConnectionRequest extends Request {
             this.apiKeys = builder.apiKeys;
             this.description = builder.description;
             this.endpoint = builder.endpoint;
+            this.governance = builder.governance;
             this.name = builder.name;
             this.protocol = builder.protocol;
             this.providerType = builder.providerType;
@@ -221,6 +819,13 @@ public class UpdateModelConnectionRequest extends Request {
         }
 
         /**
+         * @return governance
+         */
+        public Governance getGovernance() {
+            return this.governance;
+        }
+
+        /**
          * @return name
          */
         public String getName() {
@@ -245,6 +850,7 @@ public class UpdateModelConnectionRequest extends Request {
             private java.util.List<String> apiKeys; 
             private String description; 
             private String endpoint; 
+            private Governance governance; 
             private String name; 
             private String protocol; 
             private String providerType; 
@@ -256,13 +862,14 @@ public class UpdateModelConnectionRequest extends Request {
                 this.apiKeys = model.apiKeys;
                 this.description = model.description;
                 this.endpoint = model.endpoint;
+                this.governance = model.governance;
                 this.name = model.name;
                 this.protocol = model.protocol;
                 this.providerType = model.providerType;
             } 
 
             /**
-             * <p>The list of API keys used to access the upstream model service. The list must contain at least one non-empty value. When submitted, the new list completely replaces all existing keys. If this parameter is omitted or set to null, the original key list is retained.</p>
+             * <p>The list of API keys used to access the upstream model service. The list must contain at least one non-empty value. When submitted, the provided list completely replaces all existing keys. If omitted or set to null, the original key list is retained.</p>
              */
             public Builder apiKeys(java.util.List<String> apiKeys) {
                 this.apiKeys = apiKeys;
@@ -270,7 +877,7 @@ public class UpdateModelConnectionRequest extends Request {
             }
 
             /**
-             * <p>The description of the model connection, which can be up to 255 characters in length.</p>
+             * <p>The description of the model connection. The maximum length is 255 characters.</p>
              * 
              * <strong>example:</strong>
              * <p>description</p>
@@ -281,7 +888,7 @@ public class UpdateModelConnectionRequest extends Request {
             }
 
             /**
-             * <p>The absolute HTTP or HTTPS URL of the upstream model service, which can be up to 1,024 characters in length.</p>
+             * <p>The absolute HTTP or HTTPS URL of the upstream model service. The maximum length is 1,024 characters.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://dashscope.aliyuncs.com/compatible-mode/v1">https://dashscope.aliyuncs.com/compatible-mode/v1</a></p>
@@ -292,7 +899,15 @@ public class UpdateModelConnectionRequest extends Request {
             }
 
             /**
-             * <p>The name of the model connection, which must be 1 to 128 non-whitespace characters in length.</p>
+             * <p>The model governance configurations. Only the policies provided in this request are updated. Omitted policies remain unchanged. The enabled parameter of each policy controls whether the policy is enabled or disabled. When config is provided, it completely replaces the parameters of the policy.</p>
+             */
+            public Builder governance(Governance governance) {
+                this.governance = governance;
+                return this;
+            }
+
+            /**
+             * <p>The name of the model connection. The length is 1 to 128 non-whitespace characters.</p>
              * 
              * <strong>example:</strong>
              * <p>name</p>
@@ -303,7 +918,7 @@ public class UpdateModelConnectionRequest extends Request {
             }
 
             /**
-             * <p>The model invoke protocol. Currently, only OpenAI/v1 is supported. If Settings are not specified during model creation, this default value is used.</p>
+             * <p>The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not provided during model creation for the connection, this default value is used.</p>
              * 
              * <strong>example:</strong>
              * <p>OpenAI/v1</p>
@@ -314,7 +929,7 @@ public class UpdateModelConnectionRequest extends Request {
             }
 
             /**
-             * <p>The model provider type. Predefined providers can be queried by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders">ListPredefinedModelProviders</a>. Additionally, custom, anthropic, and gemini are supported.</p>
+             * <p>The model provider type. You can query predefined providers by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders">ListPredefinedModelProviders</a>. Custom, anthropic, and gemini are also supported.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen</p>

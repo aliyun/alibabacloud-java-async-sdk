@@ -263,7 +263,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The type of the access URL. Valid values: INTERNET and VPC.</p>
+             * <p>The access URL type. Valid values: INTERNET and VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>INTERNET</p>
@@ -353,7 +353,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The authentication method. NONE indicates that no authentication is required. API_KEY indicates that authentication is performed by passing an API key in the x-api-key request header.</p>
+             * <p>The authentication method. NONE indicates that no authentication is required. API_KEY indicates that authentication is performed by passing an API key through the x-api-key request header.</p>
              * 
              * <strong>example:</strong>
              * <p>API_KEY</p>
@@ -423,7 +423,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Read-only. Maps to autoScalingStatus.effectiveLimits.maxSandboxes in the RM. When effectiveCapacity is not null, this value must be returned in pairs with the minimum value. The value must be non-negative and no less than the minimum value. Zero is a valid value. The read value is not truncated at the upper limit of 100 configured for writing.</p>
+             * <p>Read-only. Maps to RM autoScalingStatus.effectiveLimits.maxSandboxes. When effectiveCapacity is not null, this value must be returned in pairs with the minimum value. The value must be non-negative and not less than the minimum value. 0 is a valid value. The read value is not truncated by the upper limit of 100 in the written configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -434,7 +434,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Read-only. Maps to autoScalingStatus.effectiveLimits.minSandboxes in the RM. When effectiveCapacity is not null, this value must be returned in pairs with the maximum value. The value must be non-negative and no greater than the maximum value. The read value is not truncated at the upper limit of 100 configured for writing.</p>
+             * <p>Read-only. Maps to RM autoScalingStatus.effectiveLimits.minSandboxes. When effectiveCapacity is not null, this value must be returned in pairs with the maximum value. The value must be non-negative and not greater than the maximum value. The read value is not truncated by the upper limit of 100 in the written configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -545,7 +545,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Required. Valid values: 1 to 100.</p>
+             * <p>Required. Valid values are 1 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -556,7 +556,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required. Valid values: 0 to 100. The value cannot be greater than the maxInstances value in the same item.</p>
+             * <p>Required. Valid values are 0 to 100. The value cannot be greater than the maxInstances value in the same item.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -567,7 +567,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required only for each trigger point of the monthly cycle. The list must be non-empty and contain unique integers from 1 to 31. Each row is selected independently. If a selected day does not exist in a specific month, the trigger does not fire and is not postponed to the end of the month. This field must be omitted for other cycles.</p>
+             * <p>Required only for each monthly trigger point. Cannot be empty and must contain unique values. Valid values are integers from 1 to 31. Each row is selected independently. If a specified day does not exist in a given month, the trigger does not occur and is not postponed to the end of the month. Must be omitted for other recurrence types.</p>
              */
             public Builder monthDays(java.util.List<Integer> monthDays) {
                 this.monthDays = monthDays;
@@ -575,7 +575,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required. The format is HH:mm:ss, interpreted in the time zone of the associated policy. The precision is down to the minute, and the seconds are fixed at 00.</p>
+             * <p>Required. The format is HH:mm:ss. The time is interpreted based on the time zone of the associated policy. The precision is down to the minute, and the seconds must be set to 00.</p>
              * 
              * <strong>example:</strong>
              * <p>09:00:00</p>
@@ -586,7 +586,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required only for each trigger point of weekly policies. Cannot be empty and must be deduplicated. Valid values are integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. Must be omitted for other cycles.</p>
+             * <p>Required only for each weekly trigger point. Cannot be empty and must contain unique values. Valid values are integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. Must be omitted for other recurrence types.</p>
              */
             public Builder weekdays(java.util.List<Integer> weekdays) {
                 this.weekdays = weekdays;
@@ -731,7 +731,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Required only when validity is set to range. The format is the same as startTime, with seconds fixed at 00. The end time must be later than the startTime. The interval does not include the end time. If validity is set to forever, the start and end times must be omitted. Valid dates and cross-field constraints are validated by the console.</p>
+             * <p>Required only when validity is set to range. The format is the same as startTime, and the seconds must be set to 00. The end time must be later than the start time. The interval does not include the end time. If validity is set to forever, the start and end times must be omitted. The console validates valid dates and cross-field constraints.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-01T00:00:00</p>
@@ -742,7 +742,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required. Must be unique and stable within the endpoint. Generated by the frontend when added, and retained during editing and retries.</p>
+             * <p>Required. It must be unique and stable within the endpoint. It is generated by the frontend when added, and retained during editing and retries.</p>
              * 
              * <strong>example:</strong>
              * <p>policy-weekday</p>
@@ -753,7 +753,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required. 5 indicates regular priority, and 10 indicates high priority. New policies default to regular priority. Must be explicitly provided during submission, as the API does not set a default value. When the final dynamicPolicy.enabled is true, the validity periods of high-priority policies must not overlap, except that end-to-end connection is allowed, and long-term high-priority policies can overlap with other high-priority policies. Overlapping drafts can be saved when disabled, but the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. The priority must be explicitly provided.</p>
+             * <p>Required. 5 indicates regular, and 10 indicates high priority. The default selection for a new policy is regular. It must be explicitly provided during submission, and no default value is set for the API. When the final dynamicPolicy.enabled is true, the validity periods of high-priority policies must not overlap, but end-to-end connection is allowed, and long-term high-priority policies can overlap with other high-priority policies. Overlapping drafts can be saved when disabled, and the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. The priority must be explicitly provided.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -764,7 +764,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required. daily means every day, weekly means every week, and monthly means every month. Only submit fields corresponding to the specified cycle.</p>
+             * <p>Required. daily means every day, weekly means every week, and monthly means every month. Only submit the fields corresponding to the cycle.</p>
              * 
              * <strong>example:</strong>
              * <p>weekly</p>
@@ -775,7 +775,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required only when validity is set to range. The format is YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset. The seconds are fixed at 00. The interval includes the start time. When editing, existing past start times are retained, and updates or retries are not rejected even if the start time is earlier than the current time.</p>
+             * <p>Required only when validity is set to range. The format is YYYY-MM-DDTHH:mm:ss in the time zone of the policy, without a time zone offset. The seconds must be set to 00. The interval includes the start time. When you edit the policy, existing past start times are retained. Updates or retries are not rejected even if the start time is earlier than the current time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-01T00:00:00</p>
@@ -786,7 +786,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required and cannot be empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, daily policies conflict if they have the same time. Weekly and monthly policies conflict only if they have the same time and their date sets intersect. This is validated by the console.</p>
+             * <p>Required and cannot be empty. Each item must be complete. Days of the week or days of the month are configured independently for each item. Within the same policy, daily schedules conflict if they have the same time. Weekly or monthly schedules conflict only if they have the same time and overlapping date sets. The console validates these constraints.</p>
              */
             public Builder timePoints(java.util.List<TimePoints> timePoints) {
                 this.timePoints = timePoints;
@@ -794,7 +794,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required. Must be a valid IANA time zone. All dates and times in this policy are interpreted in this time zone.</p>
+             * <p>Required. A valid IANA time zone. All dates and times in this policy are interpreted in this time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>Asia/Shanghai</p>
@@ -805,7 +805,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required. Valid values: forever for long-term validity, and range for short-term validity. After expiration, the policy and its trigger results are excluded from the current calculation, and the remaining policies are recalculated. If no candidate policy is available, the baseline value is restored. Saved configurations are not automatically deleted.</p>
+             * <p>Required. Valid values: forever and range. A value of forever indicates long-term validity, and range indicates short-term validity. After expiration, the policy and its trigger results are excluded from the current calculation, and the remaining policies are recalculated. If no candidate is available, the baseline value is restored, and saved configurations are not automatically deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>range</p>
@@ -875,7 +875,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Required during creation. If omitted during an update, the original value is retained. Disabling this feature retains existing policies and restores the base upper and lower limits. Re-enabling it triggers immediate calculation. When finally enabled, policies must not be empty.</p>
+             * <p>Required during creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the base upper and lower limits. Re-enabling it triggers immediate calculation. When finally enabled, policies must not be empty.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -886,7 +886,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required during creation. If omitted during an update, the original list is retained. If passed, the entire list is replaced rather than merged by ID. To clear the list, you must also ensure that the final enabled value is false. Each item must be complete. Conditional requirements and cross-field constraints are validated by the server. The display order does not indicate priority.</p>
+             * <p>Required during creation. If omitted during an update, the original list is retained. If passed, the entire list is replaced and not merged by ID. To clear the list, you must also ensure that the final enabled value is false. Each item must be complete. Conditional requirements and cross-field constraints are validated by the server. The display order does not indicate priority.</p>
              */
             public Builder policies(java.util.List<Policies> policies) {
                 this.policies = policies;
@@ -998,7 +998,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved or backfilled base maximum instance count. The value must be no less than minSandboxCount. Historical values can exceed 100, and the read value is not truncated. The base value is used when dynamic scaling is disabled or no candidates are available.</p>
+             * <p>The saved or backfilled base maximum instance count. It must not be less than minSandboxCount. Historical values can exceed 100, and the read value is not truncated. The base value is used when dynamic scaling is disabled or no candidates are available.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -1009,7 +1009,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved or backfilled base minimum instance count. The value must be non-negative and no greater than maxSandboxCount. Historical values can exceed 100, and the read value is not truncated. A newly written complete configuration must still meet the 0 to 100 range.</p>
+             * <p>The saved or backfilled base minimum instance count. It must be non-negative and not greater than maxSandboxCount. Historical values can exceed 100, and the read value is not truncated. A newly written complete configuration must still meet the 0 to 100 range.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1151,7 +1151,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workspace resource binding associated with the target collaboration component. Returned when the target type is TEAM_COLLABORATION.</p>
+             * <p>The workspace resource binding ID associated with the target collaboration component. Returned when the target type is TEAM_COLLABORATION.</p>
              * 
              * <strong>example:</strong>
              * <p>wrb-123456</p>
@@ -1228,6 +1228,9 @@ public class GetServiceEndpointResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("statusReason")
         private String statusReason;
 
+        @com.aliyun.core.annotation.NameInMap("supportedProtocols")
+        private java.util.List<String> supportedProtocols;
+
         @com.aliyun.core.annotation.NameInMap("target")
         private Target target;
 
@@ -1252,6 +1255,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             this.serviceEndpointId = builder.serviceEndpointId;
             this.status = builder.status;
             this.statusReason = builder.statusReason;
+            this.supportedProtocols = builder.supportedProtocols;
             this.target = builder.target;
             this.updatedAt = builder.updatedAt;
             this.workspaceId = builder.workspaceId;
@@ -1364,6 +1368,13 @@ public class GetServiceEndpointResponseBody extends TeaModel {
         }
 
         /**
+         * @return supportedProtocols
+         */
+        public java.util.List<String> getSupportedProtocols() {
+            return this.supportedProtocols;
+        }
+
+        /**
          * @return target
          */
         public Target getTarget() {
@@ -1399,6 +1410,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             private String serviceEndpointId; 
             private String status; 
             private String statusReason; 
+            private java.util.List<String> supportedProtocols; 
             private Target target; 
             private String updatedAt; 
             private String workspaceId; 
@@ -1421,6 +1433,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
                 this.serviceEndpointId = model.serviceEndpointId;
                 this.status = model.status;
                 this.statusReason = model.statusReason;
+                this.supportedProtocols = model.supportedProtocols;
                 this.target = model.target;
                 this.updatedAt = model.updatedAt;
                 this.workspaceId = model.workspaceId;
@@ -1443,7 +1456,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time in UTC format based on RFC 3339.</p>
+             * <p>The creation time in UTC format compliant with RFC 3339.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-08-12T03:04:05Z</p>
@@ -1454,7 +1467,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Read-only. For Get operations, it queries RM sandboxPhaseCounts.RUNNING based on the Endpoint runtimeKey. For Create and Update operations, it returns null. The value is a non-negative integer. If the statistics are unavailable, it returns null. It is not replaced by the baseline upper and lower limits, target quantity, or READY status. Unavailable statistics do not block submission.</p>
+             * <p>Read-only. For Get operations, the system queries RM sandboxPhaseCounts.RUNNING based on the endpoint runtimeKey. For Create and Update operations, null is returned. The value is a non-negative integer. If the statistics are unavailable, null is returned. The value is not replaced by the baseline upper and lower limits, target quantity, or READY status. Unavailable statistics do not block submission.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1465,7 +1478,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Read-only and returned only in detail queries. The console reads this from autoScalingStatus.effectiveLimits in the same RM detail request that queries the current instance count. It represents the upper and lower limits currently applied by the resource manager (RM), rather than the saved base configuration or the actual instance count. This value is null if it is not applicable, the running object does not exist, the identity does not match, the query fails, or the RM does not return a valid range. Configuration values are not used as a fallback, and this field is not used for edit backfill or submission.</p>
+             * <p>Read-only and returned only in detail responses. The console reads this from autoScalingStatus.effectiveLimits in the same RM detail request that queries the current instance count. It represents the upper and lower limits currently adopted by the RM, rather than the saved base configuration or the actual instance count. This value is null if it is not applicable, the running object does not exist, the identity does not match, the query fails, or the RM does not return a valid range. Configuration values are not used as a fallback, and this field is not used for edit backfill or submission.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;minSandboxCount&quot;:8,&quot;maxSandboxCount&quot;:20}</p>
@@ -1476,7 +1489,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The result of combining publicAccessEnabled with the public network inbound access limit of the workspace. The value is true only when both allow public access. This only indicates the policy target and does not mean that the public network entry has been published. The actual status is subject to accessUrls and status.</p>
+             * <p>The result of combining publicAccessEnabled with the public inbound access limit of the workspace. The value is true only when both allow public inbound access. This parameter only indicates the policy target and does not mean that the public endpoint has been published. The actual status is subject to accessUrls and status.</p>
              */
             public Builder effectivePublicAccessEnabled(Boolean effectivePublicAccessEnabled) {
                 this.effectivePublicAccessEnabled = effectivePublicAccessEnabled;
@@ -1484,7 +1497,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Used for edit backfill. This is not the currently effective upper and lower limits or the actual instance count. The Get operation preferentially returns the saved configuration. If no configuration is saved, an endpoint that supports elasticity backfills the base values from the frozen configuration of the expected runtime or the bound version configuration when the runtime is not yet established. Successful publication is not required. This value is null when the source is temporarily unavailable or no applicable configuration exists, but the status and statusReason are still returned. The Create and Update operations return only the saved configuration, and return null if no configuration is saved. The historical base capacity can exceed 100, and the read value is not truncated.</p>
+             * <p>Used for edit backfill. It is not the current effective upper and lower limits or the actual instance count. The Get operation preferentially returns the saved configuration. If not saved, an endpoint that supports elasticity backfills the base values from the frozen configuration of the expected runtime or the bound version configuration when the runtime is not yet established. Successful publication is not required. This value is null when the source is temporarily unavailable or no applicable configuration exists, but status and statusReason are still returned. The Create and Update operations return only the saved configuration, and this value is null if not saved. The historical base capacity can exceed 100, and the read value is not truncated.</p>
              */
             public Builder elasticityPolicy(ElasticityPolicy elasticityPolicy) {
                 this.elasticityPolicy = elasticityPolicy;
@@ -1492,7 +1505,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the service endpoint. DEFAULT indicates a default endpoint created and maintained by the platform. NAMED indicates a named endpoint explicitly created by a user.</p>
+             * <p>The type of the service endpoint. DEFAULT indicates a default endpoint created and maintained by the platform. NAMED indicates a named endpoint explicitly created by the user.</p>
              * 
              * <strong>example:</strong>
              * <p>NAMED</p>
@@ -1503,7 +1516,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the service endpoint. The name must be unique within the workspace and be 1 to 128 characters in length.</p>
+             * <p>The name of the service endpoint. It must be unique within the workspace and 1 to 128 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>my-agent-endpoint</p>
@@ -1514,7 +1527,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expected public network inbound access configured by the user on the service endpoint. For historical service endpoints where this has not been configured, true is returned. This only indicates the configuration expectation. The actual availability of the public IP address is subject to accessUrls and status.</p>
+             * <p>The expected public inbound access configured by the user on the service endpoint. For historical service endpoints where this is not configured, true is returned. This parameter only indicates the configuration expectation. The actual availability of the public IP address is subject to accessUrls and status.</p>
              */
             public Builder publicAccessEnabled(Boolean publicAccessEnabled) {
                 this.publicAccessEnabled = publicAccessEnabled;
@@ -1522,7 +1535,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region where the service endpoint resides.</p>
+             * <p>The region ID of the service endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -1566,6 +1579,17 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The protocol types declared by the current effective agent version, such as agui, openai-chat-completion, or custom. This value is null when the current effective version cannot be confirmed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;agui&quot;,&quot;openai-chat-completion&quot;]</p>
+             */
+            public Builder supportedProtocols(java.util.List<String> supportedProtocols) {
+                this.supportedProtocols = supportedProtocols;
+                return this;
+            }
+
+            /**
              * <p>The target routing configuration of the service endpoint.</p>
              */
             public Builder target(Target target) {
@@ -1574,7 +1598,7 @@ public class GetServiceEndpointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the last modification in UTC format based on RFC 3339.</p>
+             * <p>The time of the last modification in UTC format compliant with RFC 3339.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-08-12T03:04:05Z</p>

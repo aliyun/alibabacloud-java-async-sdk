@@ -111,7 +111,7 @@ public class CreateManagedAgentRequest extends Request {
         }
 
         /**
-         * <p>A reserved query parameter. The backend currently does not provide idempotency guarantees, such as deduplication or recovery of the original processing result based on this token.</p>
+         * <p>The reserved query parameter. The backend does not currently provide idempotency guarantees, such as deduplication or recovery of the original processing result based on this identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>client-token-1</p>
@@ -208,7 +208,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The absolute mount path in the container, such as <code>/data/train</code>. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.</p>
+             * <p>The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.</p>
              * 
              * <strong>example:</strong>
              * <p>/mnt/agenticfs/data</p>
@@ -230,7 +230,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the mount is read-only. If omitted, the default value is false. This is not the read-only policy of a RAM role.</p>
+             * <p>Specifies whether to mount the directory in read-only mode. If this field is omitted, the default value is false. This is not the read-only policy of the RAM role.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -241,7 +241,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The access point domain name. This is a required field validated by the backend for each mount item. It does not contain a protocol, port, or path. Use the <code>DomainName</code> from the NAS <code>ListAccessPoints</code> response.</p>
+             * <p>The access point domain name. This is a required field validated by the backend for each mount item. It does not contain a protocol, port, or path. Use the DomainName value from the NAS ListAccessPoints response.</p>
              * 
              * <strong>example:</strong>
              * <p>ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com</p>
@@ -311,7 +311,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The required field validated by the backend for each binding item. Null, blank, or control characters are not accepted. The backend trims leading and trailing spaces and then validates that the length is 1 to 128 characters. The first character must be a letter or digit, and the remaining characters can contain letters, digits, periods, hyphens, or underscores. Only resources in the current workspace can be referenced.</p>
+             * <p>The required field validated by the backend for each binding item. Null, blank, or control characters are not accepted. The backend removes leading and trailing spaces first, and then validates that the length is 1 to 128 characters. The first character must be a letter or digit. The remaining characters can contain letters, digits, periods, hyphens, or underscores. Only resources in the current workspace can be referenced.</p>
              * 
              * <strong>example:</strong>
              * <p>kb-example</p>
@@ -322,7 +322,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The required field validated by the backend for each binding item. Only <code>KNOWLEDGE_BASE</code> (knowledge base) or <code>DATA_CONNECTOR</code> (data connector) is accepted. The value is case-sensitive. Null or blank values are not accepted.</p>
+             * <p>The required field validated by the backend for each binding item. Only KNOWLEDGE_BASE or DATA_CONNECTOR is accepted. The value is case-sensitive. Null or blank values are not accepted.</p>
              * 
              * <strong>example:</strong>
              * <p>KNOWLEDGE_BASE</p>
@@ -392,7 +392,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The optional array. Null or null items are not accepted. Each item only allows <code>type</code> and <code>resourceId</code>. The combination of the same type and normalized resource ID cannot be duplicated. If omitted during creation, no resource is selected. If omitted during an update, the original selection is retained. A non-empty array replaces the entire selection. An empty array can only clear the selection when the merged <code>enabled</code> value is false. To disable and clear the selection at the same time, pass <code>enabled:false</code> and <code>bindings:[]</code>. Explicitly submitted non-empty selections are validated for resource ownership and readiness, including selections saved when disabled.</p>
+             * <p>The optional array. Null or null items are not accepted. Each item allows only type and resourceId. The combination of the same type and normalized resource ID cannot be duplicated. If this field is omitted during creation, no selection is made. If this field is omitted during an update, the original selection is retained. A non-empty array replaces the entire selection. An empty array can clear the selection only when the merged enabled value is false. To disable and clear the selection at the same time, you can pass enabled:false and bindings:[]. Explicitly submitted non-empty selections validate resource ownership and readiness status, including selections saved when disabled.</p>
              */
             public Builder bindings(java.util.List<Bindings> bindings) {
                 this.bindings = bindings;
@@ -400,7 +400,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The optional Boolean value. Null is not accepted. If this field is omitted during creation, the value is false. If it is omitted during an update, the current value is retained and cannot be automatically filled with false by the client. When updated to true, saved <code>bindings</code> can be reused. The merged enabled configuration must contain at least one resource. When updated to false, the resources are only disabled, and the original resource selection is not cleared.</p>
+             * <p>The optional Boolean value. Null is not accepted. If this field is omitted during creation, the value is false. If this field is omitted during an update, the current value is retained and cannot be automatically populated as false by the client. When updated to true, saved bindings can be reused. The merged enabled configuration must contain at least one resource. When updated to false, the feature is only disabled and the original resource selection is not cleared.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -458,7 +458,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the credential.</p>
+             * <p>The credential ID.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -531,7 +531,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The name of the environment variable.</p>
+             * <p>The environment variable name.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -543,7 +543,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The value of the environment variable.</p>
+             * <p>The environment variable value.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -689,7 +689,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The account key record ID in the qodercli connector. You can query it by using <code>ListConnectors</code>. It is not the original key. This parameter can be omitted if there is only one record, but must be specified if there are multiple records. Do not specify this parameter for qwenpaw.</p>
+             * <p>The account key record ID in the qodercli connector. You can query this ID by calling the ListConnectors operation. This is not the original key. This field can be omitted if there is only one record, but must be specified if there are multiple records. Do not specify this field for qwenpaw.</p>
              * 
              * <strong>example:</strong>
              * <p>key-example</p>
@@ -700,7 +700,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The connector account name bound to qodercli. Do not specify this parameter for qwenpaw.</p>
+             * <p>The connector account name bound to qodercli. Do not specify this field for qwenpaw.</p>
              * 
              * <strong>example:</strong>
              * <p>my-connector-key</p>
@@ -778,7 +778,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The runtime framework type. This field is required when <code>harness</code> is provided. Valid values: qwenpaw and qodercli.</p>
+             * <p>The runtime framework type. This field is required when harness is provided. Valid values: qwenpaw and qodercli.</p>
              * 
              * <strong>example:</strong>
              * <p>qodercli</p>
@@ -790,6 +790,114 @@ public class CreateManagedAgentRequest extends Request {
 
             public Harness build() {
                 return new Harness(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateManagedAgentRequest} extends {@link TeaModel}
+     *
+     * <p>CreateManagedAgentRequest</p>
+     */
+    public static class AskUser extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("enabled")
+        private Boolean enabled;
+
+        private AskUser(Builder builder) {
+            this.enabled = builder.enabled;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static AskUser create() {
+            return builder().build();
+        }
+
+        /**
+         * @return enabled
+         */
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        public static final class Builder {
+            private Boolean enabled; 
+
+            private Builder() {
+            } 
+
+            private Builder(AskUser model) {
+                this.enabled = model.enabled;
+            } 
+
+            /**
+             * <p>Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If this field is omitted or set to null, it is unspecified and cannot be automatically converted to false.</p>
+             */
+            public Builder enabled(Boolean enabled) {
+                this.enabled = enabled;
+                return this;
+            }
+
+            public AskUser build() {
+                return new AskUser(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateManagedAgentRequest} extends {@link TeaModel}
+     *
+     * <p>CreateManagedAgentRequest</p>
+     */
+    public static class Hitl extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("askUser")
+        private AskUser askUser;
+
+        private Hitl(Builder builder) {
+            this.askUser = builder.askUser;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Hitl create() {
+            return builder().build();
+        }
+
+        /**
+         * @return askUser
+         */
+        public AskUser getAskUser() {
+            return this.askUser;
+        }
+
+        public static final class Builder {
+            private AskUser askUser; 
+
+            private Builder() {
+            } 
+
+            private Builder(Hitl model) {
+                this.askUser = model.askUser;
+            } 
+
+            /**
+             * <p>The optional agent question configuration. An empty object or null is allowed. The default value of enabled is not automatically populated.</p>
+             */
+            public Builder askUser(AskUser askUser) {
+                this.askUser = askUser;
+                return this;
+            }
+
+            public Hitl build() {
+                return new Hitl(this);
             } 
 
         } 
@@ -874,7 +982,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable the token quota. If not specified, the default value is true. If set to false, the quota is disabled and existing quota rules are deleted.</p>
+             * <p>Specifies whether to enable the token quota. If this field is not specified, the default value is true. A value of false indicates that the quota is disabled and existing quota rules are deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -896,7 +1004,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The statistical period of the quota. This field is required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).</p>
+             * <p>The statistical period for the quota. This field is required and validated by the backend when the quota is enabled. Valid values: day and month.</p>
              * 
              * <strong>example:</strong>
              * <p>day</p>
@@ -907,7 +1015,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of tokens allowed to be consumed in a single period. This field is required and validated by the backend when the quota is enabled. The value must be greater than 0.</p>
+             * <p>The maximum number of tokens that can be consumed in a single period. This field is required and validated by the backend when the quota is enabled. The value must be greater than 0.</p>
              * 
              * <strong>example:</strong>
              * <p>1000000</p>
@@ -1004,7 +1112,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>For qwenpaw, use the workspace model connection ID. For qodercli, use the available model identifier returned by <code>ListConnectorModels</code>.</p>
+             * <p>For qwenpaw, use the workspace model connection ID. For qodercli, use the available model identifier returned by ListConnectorModels.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1016,7 +1124,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>For qwenpaw, use the name of the upstream model created under the model connection. This parameter is required. For qodercli, this parameter can be omitted.</p>
+             * <p>For qwenpaw, use the name of the upstream model created under the model connection. This field is required. For qodercli, this field can be omitted.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen-max</p>
@@ -1027,7 +1135,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The model token quota configuration. If this parameter is not passed, no quota is configured.</p>
+             * <p>The model token quota configuration. If this field is not passed, no quota is configured.</p>
              */
             public Builder quota(Quota quota) {
                 this.quota = quota;
@@ -1035,7 +1143,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>Valid values: off, low, medium, high, xhigh, and max. If not passed or set to null during creation, the default value is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it is restored to the default value. Except for off, which is converted to none, the value is passed to the runtime framework as is. The system does not validate model support or automatically downgrade the level. If the model does not support the specified level, adjust the level.</p>
+             * <p>Valid values: off, low, medium, high, xhigh, and max. If this field is not passed or is set to null during creation, the default value is used. When the model configuration is submitted for an update, if the thinking level is not passed or is set to null, it is restored to the default value. Except for off, which is converted to none, the value is passed to the runtime framework as is. The system does not validate model support or automatically downgrade the level. If the model does not support the specified level, adjust the level.</p>
              * 
              * <strong>example:</strong>
              * <p>high</p>
@@ -1092,7 +1200,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to allow Internet access.</p>
+             * <p>Specifies whether to allow access to the Internet.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1149,7 +1257,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to allow VPC access.</p>
+             * <p>Specifies whether to allow access to the VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1331,7 +1439,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The absolute mount path in the container, such as <code>/data/train</code>. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.</p>
+             * <p>The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.</p>
              * 
              * <strong>example:</strong>
              * <p>/mnt/oss/datasets</p>
@@ -1342,7 +1450,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The non-empty relative object directory prefix in the bucket. This field is required for each mount item.</p>
+             * <p>The non-empty relative directory prefix of the object in the bucket. This field is required for each mount item.</p>
              * 
              * <strong>example:</strong>
              * <p>datasets</p>
@@ -1644,7 +1752,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.</p>
+             * <p>The maximum number of instances. Valid values: 0 to 100. Default value: 10. This value cannot be less than minSandboxCount.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1655,7 +1763,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The minimum number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.</p>
+             * <p>The minimum number of instances. Valid values: 0 to 100. Default value: 1. This value cannot be greater than maxSandboxCount.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1737,7 +1845,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The name of the request header used for session identification. Required when type is set to ISOLATED_HEADER_FIELD. Must be a valid HTTP request header name. Do not specify this parameter for other policy types.</p>
+             * <p>The name of the request header for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.</p>
              * 
              * <strong>example:</strong>
              * <p>X-Session-Id</p>
@@ -1748,7 +1856,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The type of the session policy.</p>
+             * <p>The session policy type.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1919,7 +2027,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The type of the version selector.</p>
+             * <p>The version selector type. LABEL selects by tag, and VERSION selects by specific version.</p>
              * 
              * <strong>example:</strong>
              * <p>LABEL</p>
@@ -1930,7 +2038,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The value of the selector. For LABEL, specify the tag name, such as latest. For VERSION, specify the exact version number.</p>
+             * <p>The selector value. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.</p>
              * 
              * <strong>example:</strong>
              * <p>latest</p>
@@ -2027,7 +2135,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The name of the skill.</p>
+             * <p>The skill name.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2039,7 +2147,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The source type of the skill.</p>
+             * <p>The skill source type. REFERENCE indicates referencing an AI Registry asset. STATIC indicates being statically provided with the deployment artifact.</p>
              * 
              * <strong>example:</strong>
              * <p>REFERENCE</p>
@@ -2061,7 +2169,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Not applicable for STATIC sources.</p>
+             * <p>The skill reference version selector. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
              */
             public Builder versionSelector(VersionSelector versionSelector) {
                 this.versionSelector = versionSelector;
@@ -2128,7 +2236,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The name of the skill.</p>
+             * <p>The skill name.</p>
              * 
              * <strong>example:</strong>
              * <p>web-search</p>
@@ -2139,7 +2247,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The version of the skill.</p>
+             * <p>The skill version.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>
@@ -2224,11 +2332,11 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The instruction for the sub-agent.</p>
+             * <p>The sub-agent instruction.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>Review the code</p>
+             * <p>Please review the code</p>
              */
             public Builder instruction(String instruction) {
                 this.instruction = instruction;
@@ -2236,7 +2344,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The name of the sub-agent.</p>
+             * <p>The sub-agent name.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2248,7 +2356,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The list of skills for the sub-agent.</p>
+             * <p>The list of sub-agent skills.</p>
              */
             public Builder skills(java.util.List<SubAgentsSkills> skills) {
                 this.skills = skills;
@@ -2316,7 +2424,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The name of the template in the AI registry.</p>
+             * <p>The name of the template in the AI Registry.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2328,7 +2436,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The version of the template in the AI registry.</p>
+             * <p>The version of the template in the AI Registry.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>
@@ -2385,7 +2493,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The AI registry template configuration.</p>
+             * <p>The AI Registry template configuration.</p>
              */
             public Builder aiRegistry(AiRegistry aiRegistry) {
                 this.aiRegistry = aiRegistry;
@@ -2454,7 +2562,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The name of the tool.</p>
+             * <p>The tool name.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2466,7 +2574,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The type of the tool.</p>
+             * <p>The tool type.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2512,6 +2620,9 @@ public class CreateManagedAgentRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("harness")
         private Harness harness;
 
+        @com.aliyun.core.annotation.NameInMap("hitl")
+        private Hitl hitl;
+
         @com.aliyun.core.annotation.NameInMap("instruction")
         private String instruction;
 
@@ -2556,6 +2667,7 @@ public class CreateManagedAgentRequest extends Request {
             this.description = builder.description;
             this.environment = builder.environment;
             this.harness = builder.harness;
+            this.hitl = builder.hitl;
             this.instruction = builder.instruction;
             this.model = builder.model;
             this.name = builder.name;
@@ -2624,6 +2736,13 @@ public class CreateManagedAgentRequest extends Request {
          */
         public Harness getHarness() {
             return this.harness;
+        }
+
+        /**
+         * @return hitl
+         */
+        public Hitl getHitl() {
+            return this.hitl;
         }
 
         /**
@@ -2711,6 +2830,7 @@ public class CreateManagedAgentRequest extends Request {
             private String description; 
             private Environment environment; 
             private Harness harness; 
+            private Hitl hitl; 
             private String instruction; 
             private Model model; 
             private String name; 
@@ -2734,6 +2854,7 @@ public class CreateManagedAgentRequest extends Request {
                 this.description = model.description;
                 this.environment = model.environment;
                 this.harness = model.harness;
+                this.hitl = model.hitl;
                 this.instruction = model.instruction;
                 this.model = model.model;
                 this.name = model.name;
@@ -2770,7 +2891,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. The list of AgenticFS directory mounts. The total number of AgenticFS mounts and <code>ossMounts</code> cannot exceed 10. If omitted or set to <code>[]</code> during creation, no mount is configured. If omitted during an update, the original mounts are retained. If set to <code>[]</code> during an update, the mounts are cleared. Null is not accepted.</p>
+             * <p>The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. This is the AgenticFS directory mount list. The total number of items in this list and ossMounts cannot exceed 10. If this field is omitted or set to [] during creation, no mount is configured. If this field is omitted during an update, the original configuration is retained. If this field is set to [] during an update, the configuration is cleared. Null is not accepted.</p>
              */
             public Builder agenticFsMounts(java.util.List<AgenticFsMounts> agenticFsMounts) {
                 this.agenticFsMounts = agenticFsMounts;
@@ -2778,7 +2899,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The optional JSON object. Only <code>enabled</code> and <code>bindings</code> are allowed. Null, JSON character strings, or the legacy <code>contextSpaceId</code> field is not accepted. If the entire object is omitted, the server-side default configurations are used, which is typically disabled. Pass <code>{}</code> or <code>{enabled:false}</code> to explicitly keep it disabled. If <code>enabled</code> is set to true, you must select at least one resource in the current workspace. Non-empty <code>bindings</code> are validated for resource ownership and readiness even when disabled. Platform-managed context channels are not configured through regular tools.</p>
+             * <p>The optional JSON object. Only enabled and bindings are allowed. Null, JSON formatted as a character string, or the legacy contextSpaceId field is not accepted. If the entire object is omitted, the server-side default configurations are used, which are typically disabled. You can pass {} or {enabled:false} to explicitly keep it disabled. If enabled is set to true, you must select at least one resource in the current workspace. Non-empty bindings validate resource ownership and readiness status even when disabled. Platform-managed context channels are not configured through common tools.</p>
              */
             public Builder contextConfiguration(ContextConfiguration contextConfiguration) {
                 this.contextConfiguration = contextConfiguration;
@@ -2805,10 +2926,18 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The runtime framework object. If omitted, the default value is qwenpaw. Supported values are qwenpaw and qodercli. The type cannot be changed after creation.</p>
+             * <p>The runtime framework object. If this field is omitted, the default value is qwenpaw. Supported values are qwenpaw and qodercli. The type cannot be changed after creation.</p>
              */
             public Builder harness(Harness harness) {
                 this.harness = harness;
+                return this;
+            }
+
+            /**
+             * <p>The optional human-in-the-loop (HITL) configuration. You can set hitl.askUser.enabled to specify whether to allow the agent to ask questions. You must use the Boolean value true or false. If this field is omitted or set to null, this configuration is not set and no default value is automatically populated.</p>
+             */
+            public Builder hitl(Hitl hitl) {
+                this.hitl = hitl;
                 return this;
             }
 
@@ -2861,7 +2990,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The prompt variable declaration.</p>
+             * <p>The prompt variable declarations.</p>
              */
             public Builder promptVariables(java.util.List<PromptVariables> promptVariables) {
                 this.promptVariables = promptVariables;

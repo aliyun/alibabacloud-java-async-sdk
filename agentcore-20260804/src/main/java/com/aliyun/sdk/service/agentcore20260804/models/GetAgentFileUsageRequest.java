@@ -102,7 +102,7 @@ public class GetAgentFileUsageRequest extends Request {
         }
 
         /**
-         * <p>The ID of the agent whose files are to be managed.</p>
+         * <p>The ID of the agent whose files are managed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

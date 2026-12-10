@@ -130,7 +130,7 @@ public class RefreshAgentFileUsageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business result of refreshing the agent file space usage.</p>
+         * <p>The business result of refreshing the file space usage of the agent.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -149,7 +149,7 @@ public class RefreshAgentFileUsageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The result message of the call.</p>
+         * <p>The description of the call result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -160,7 +160,7 @@ public class RefreshAgentFileUsageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. You can use this ID to locate the call record.</p>
+         * <p>The unique identifier of the request, which can be used to locate the call record.</p>
          * 
          * <strong>example:</strong>
          * <p>req-example</p>
@@ -227,7 +227,7 @@ public class RefreshAgentFileUsageResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The identifier of the capacity refresh. You can use this ID to match the refresh in subsequent usage queries.</p>
+             * <p>The identifier of the capacity refresh, which can be used to match the refresh in subsequent usage queries.</p>
              * 
              * <strong>example:</strong>
              * <p>r1</p>

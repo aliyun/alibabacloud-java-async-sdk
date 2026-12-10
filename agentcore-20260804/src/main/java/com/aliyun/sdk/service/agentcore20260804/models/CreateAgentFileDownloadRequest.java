@@ -145,7 +145,7 @@ public class CreateAgentFileDownloadRequest extends Request {
         }
 
         /**
-         * <p>The idempotency key for the operation. When retrying a timed-out request, reuse the original key and parameters.</p>
+         * <p>The idempotency key for the operation. To retry a timed-out request, reuse the original key and parameters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -158,7 +158,7 @@ public class CreateAgentFileDownloadRequest extends Request {
         }
 
         /**
-         * <p>The request parameters for the agent file download request.</p>
+         * <p>The request parameters for requesting the download of agent files.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(CreateAgentFileDownloadRequestBody body) {
@@ -254,7 +254,7 @@ public class CreateAgentFileDownloadRequest extends Request {
             }
 
             /**
-             * <p>The path of the item in the selected file space. A directory path must end with a forward slash (/).</p>
+             * <p>The path of the item in the selected file space. Directory paths must end with a forward slash (/).</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

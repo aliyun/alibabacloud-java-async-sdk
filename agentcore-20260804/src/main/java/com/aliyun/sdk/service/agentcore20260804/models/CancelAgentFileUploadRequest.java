@@ -117,7 +117,7 @@ public class CancelAgentFileUploadRequest extends Request {
         }
 
         /**
-         * <p>The ID of the agent whose files you want to manage.</p>
+         * <p>The ID of the agent for which to manage files.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class CancelAgentFileUploadRequest extends Request {
         }
 
         /**
-         * <p>The ID of the upload session for a single file, used to submit and publish or stop the upload.</p>
+         * <p>The upload session ID of a single file, which is used to submit and publish or stop the upload.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class CancelAgentFileUploadRequest extends Request {
         }
 
         /**
-         * <p>The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the specified endpoint is selected. When stopping the upload, the space used when the upload session was created is retained.</p>
+         * <p>The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If provided, the file space of the specified endpoint is selected. When stopping the session, the space used during the creation of the upload session is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>se-example</p>

@@ -130,7 +130,7 @@ public class DeleteModelConnectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the model connection for which the deletion request is accepted.</p>
+         * <p>The identifier of the model connection accepted for deletion.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -149,7 +149,7 @@ public class DeleteModelConnectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message about the request processing result.</p>
+         * <p>The request processing result message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>

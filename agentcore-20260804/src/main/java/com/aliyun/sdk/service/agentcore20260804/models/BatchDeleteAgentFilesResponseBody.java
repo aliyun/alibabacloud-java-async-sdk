@@ -119,7 +119,7 @@ public class BatchDeleteAgentFilesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The service result code.</p>
+         * <p>The business result code.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -266,7 +266,7 @@ public class BatchDeleteAgentFilesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The service error code returned when the deletion of the item fails.</p>
+             * <p>The business error code returned when the deletion of the item fails.</p>
              * 
              * <strong>example:</strong>
              * <p>ACCESS_DENIED</p>
@@ -285,7 +285,7 @@ public class BatchDeleteAgentFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The path of the item in the selected file space. A directory path must end with a forward slash (/).</p>
+             * <p>The path of the item in the selected file space. Directory paths end with a forward slash (/).</p>
              * 
              * <strong>example:</strong>
              * <p>/data/notes.txt</p>
@@ -392,7 +392,7 @@ public class BatchDeleteAgentFilesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The processing mode. Valid values: DONE (the deletion is completed) and TASK (the deletion is processed asynchronously).</p>
+             * <p>The deletion mode. Valid values: DONE if the deletion is completed, TASK if the deletion is processed asynchronously.</p>
              * 
              * <strong>example:</strong>
              * <p>DONE</p>
@@ -403,7 +403,7 @@ public class BatchDeleteAgentFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of deletion results returned for each selected item.</p>
+             * <p>The list of deletion results returned for the selected items.</p>
              */
             public Builder results(java.util.List<Results> results) {
                 this.results = results;
@@ -422,7 +422,7 @@ public class BatchDeleteAgentFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the asynchronous task. You can call the GetAgentFileTask operation in the same file space to query the progress and result.</p>
+             * <p>The ID of the asynchronous task. You can call GetAgentFileTask in the same file space to query the progress and results.</p>
              * 
              * <strong>example:</strong>
              * <p>td1</p>

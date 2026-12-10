@@ -2466,6 +2466,9 @@ public class UpdateCustomAgentRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("useImageCache")
         private Boolean useImageCache;
 
+        @com.aliyun.core.annotation.NameInMap("workspaceStorageMountEnabled")
+        private Boolean workspaceStorageMountEnabled;
+
         private UpdateCustomAgentRequestBody(Builder builder) {
             this.accessMode = builder.accessMode;
             this.accessScope = builder.accessScope;
@@ -2484,6 +2487,7 @@ public class UpdateCustomAgentRequest extends Request {
             this.roleArn = builder.roleArn;
             this.runtime = builder.runtime;
             this.useImageCache = builder.useImageCache;
+            this.workspaceStorageMountEnabled = builder.workspaceStorageMountEnabled;
         }
 
         public static Builder builder() {
@@ -2613,6 +2617,13 @@ public class UpdateCustomAgentRequest extends Request {
             return this.useImageCache;
         }
 
+        /**
+         * @return workspaceStorageMountEnabled
+         */
+        public Boolean getWorkspaceStorageMountEnabled() {
+            return this.workspaceStorageMountEnabled;
+        }
+
         public static final class Builder {
             private String accessMode; 
             private String accessScope; 
@@ -2631,6 +2642,7 @@ public class UpdateCustomAgentRequest extends Request {
             private String roleArn; 
             private Runtime runtime; 
             private Boolean useImageCache; 
+            private Boolean workspaceStorageMountEnabled; 
 
             private Builder() {
             } 
@@ -2653,6 +2665,7 @@ public class UpdateCustomAgentRequest extends Request {
                 this.roleArn = model.roleArn;
                 this.runtime = model.runtime;
                 this.useImageCache = model.useImageCache;
+                this.workspaceStorageMountEnabled = model.workspaceStorageMountEnabled;
             } 
 
             /**
@@ -2806,6 +2819,17 @@ public class UpdateCustomAgentRequest extends Request {
              */
             public Builder useImageCache(Boolean useImageCache) {
                 this.useImageCache = useImageCache;
+                return this;
+            }
+
+            /**
+             * <p>省略时保留原值。true 表示挂载当前工作空间配置的平台或私有 OSS，false 表示关闭挂载并保留已存文件。配置随相应版本部署生效。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder workspaceStorageMountEnabled(Boolean workspaceStorageMountEnabled) {
+                this.workspaceStorageMountEnabled = workspaceStorageMountEnabled;
                 return this;
             }
 

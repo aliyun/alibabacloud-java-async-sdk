@@ -171,7 +171,7 @@ public class CreateAgentFileUploadResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful.</p>
+         * <p>Indicates whether the call is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -316,7 +316,7 @@ public class CreateAgentFileUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of the session or temporary URL, in RFC 3339 format.</p>
+             * <p>The expiration time of the session or temporary address, in RFC 3339 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-30T02:30:00Z</p>
@@ -327,7 +327,7 @@ public class CreateAgentFileUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The request header key-value pairs that must be included as-is during direct upload.</p>
+             * <p>The request header key-value pairs that must be carried as-is during direct upload.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Content-Type&quot;:&quot;application/octet-stream&quot;}</p>
@@ -349,7 +349,7 @@ public class CreateAgentFileUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The staging receipt for the current upload session. Pass it back as-is when committing and publishing after the file is directly uploaded.</p>
+             * <p>The staging credential for the current upload session. Pass it back as-is when submitting for publication after the file is directly uploaded.</p>
              * 
              * <strong>example:</strong>
              * <p>ref-u1</p>
@@ -360,7 +360,7 @@ public class CreateAgentFileUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The HTTP method used for direct upload. Use the value returned in this session.</p>
+             * <p>The HTTP method used for direct upload, subject to the return value of this session.</p>
              * 
              * <strong>example:</strong>
              * <p>PUT</p>
@@ -371,7 +371,7 @@ public class CreateAgentFileUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The short-term upload URL for the current file. Use it before it expires.</p>
+             * <p>The short-term upload URL for the current file, which must be used before expiration.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://upload.example.invalid/staging/f1">https://upload.example.invalid/staging/f1</a></p>
@@ -493,7 +493,7 @@ public class CreateAgentFileUploadResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The unique identifier assigned to the file by the caller in this upload batch. This ID is used to match the returned upload session.</p>
+             * <p>The unique identifier assigned to the file by the caller in this batch upload, used to match the returned upload session.</p>
              * 
              * <strong>example:</strong>
              * <p>f1</p>
@@ -504,7 +504,7 @@ public class CreateAgentFileUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of the session or temporary URL, in RFC 3339 format.</p>
+             * <p>The expiration time of the session or temporary address, in RFC 3339 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-30T02:30:00Z</p>
@@ -515,7 +515,7 @@ public class CreateAgentFileUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The temporary direct upload information for the current file, including the URL, request method, request headers, and commit credentials.</p>
+             * <p>The temporary direct upload information for the current file, including the address, request method, request headers, and commit credentials.</p>
              */
             public Builder staging(Staging staging) {
                 this.staging = staging;
@@ -523,7 +523,7 @@ public class CreateAgentFileUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the current file upload session.</p>
+             * <p>The state of the current file upload session.</p>
              * 
              * <strong>example:</strong>
              * <p>STAGING</p>
@@ -534,7 +534,7 @@ public class CreateAgentFileUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the asynchronous task. Call GetAgentFileTask in the same file space to query the progress and result.</p>
+             * <p>The asynchronous task ID. Call GetAgentFileTask in the same file space to query the progress and result.</p>
              * 
              * <strong>example:</strong>
              * <p>tu1</p>
@@ -545,7 +545,7 @@ public class CreateAgentFileUploadResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The upload session ID of a single file, used to commit and publish or stop the upload.</p>
+             * <p>The upload session ID of a single file, which is used to submit, publish, or stop the upload.</p>
              * 
              * <strong>example:</strong>
              * <p>u1</p>

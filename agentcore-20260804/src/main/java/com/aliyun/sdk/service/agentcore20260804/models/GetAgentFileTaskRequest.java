@@ -117,7 +117,7 @@ public class GetAgentFileTaskRequest extends Request {
         }
 
         /**
-         * <p>The ID of the agent that manages the files.</p>
+         * <p>The ID of the agent whose files are managed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

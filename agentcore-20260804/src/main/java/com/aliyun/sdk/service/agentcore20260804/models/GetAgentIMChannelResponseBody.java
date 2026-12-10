@@ -149,7 +149,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request processing result message.</p>
+         * <p>The message about the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -237,7 +237,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether to display the thinking process in IM messages. Default value: false.</p>
+             * <p>Specifies whether to display the thinking process in IM messages. Default value: false.</p>
              */
             public Builder showThinking(Boolean showThinking) {
                 this.showThinking = showThinking;
@@ -245,7 +245,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether to display the tool calling process in IM messages. Default value: false.</p>
+             * <p>Specifies whether to display the tool calling process in IM messages. Default value: false.</p>
              */
             public Builder showToolCalls(Boolean showToolCalls) {
                 this.showToolCalls = showToolCalls;
@@ -312,7 +312,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of configured secret field names. Secret values are not included.</p>
+             * <p>The list of configured secret field names, excluding secret values.</p>
              */
             public Builder configuredSecretFields(java.util.List<String> configuredSecretFields) {
                 this.configuredSecretFields = configuredSecretFields;
@@ -343,6 +343,9 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
     public static class Data extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("agentId")
         private String agentId;
+
+        @com.aliyun.core.annotation.NameInMap("appliedProtocolType")
+        private String appliedProtocolType;
 
         @com.aliyun.core.annotation.NameInMap("channelConfig")
         private ChannelConfig channelConfig;
@@ -382,6 +385,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
 
         private Data(Builder builder) {
             this.agentId = builder.agentId;
+            this.appliedProtocolType = builder.appliedProtocolType;
             this.channelConfig = builder.channelConfig;
             this.channelType = builder.channelType;
             this.createTime = builder.createTime;
@@ -409,6 +413,13 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
          */
         public String getAgentId() {
             return this.agentId;
+        }
+
+        /**
+         * @return appliedProtocolType
+         */
+        public String getAppliedProtocolType() {
+            return this.appliedProtocolType;
         }
 
         /**
@@ -497,6 +508,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
 
         public static final class Builder {
             private String agentId; 
+            private String appliedProtocolType; 
             private ChannelConfig channelConfig; 
             private String channelType; 
             private String createTime; 
@@ -515,6 +527,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
 
             private Builder(Data model) {
                 this.agentId = model.agentId;
+                this.appliedProtocolType = model.appliedProtocolType;
                 this.channelConfig = model.channelConfig;
                 this.channelType = model.channelType;
                 this.createTime = model.createTime;
@@ -541,7 +554,18 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The channel behavior configuration.</p>
+             * <p>The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OPENAI_CHAT_COMPLETIONS</p>
+             */
+            public Builder appliedProtocolType(String appliedProtocolType) {
+                this.appliedProtocolType = appliedProtocolType;
+                return this;
+            }
+
+            /**
+             * <p>The behavior configuration of the channel.</p>
              */
             public Builder channelConfig(ChannelConfig channelConfig) {
                 this.channelConfig = channelConfig;
@@ -549,7 +573,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), WECOM (WeCom).</p>
+             * <p>The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).</p>
              * 
              * <strong>example:</strong>
              * <p>DINGTALK</p>
@@ -571,7 +595,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The channel credential summary. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.</p>
+             * <p>The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.</p>
              */
             public Builder credentialSummary(CredentialSummary credentialSummary) {
                 this.credentialSummary = credentialSummary;
@@ -579,7 +603,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the IM channel is enabled. Default value: true.</p>
+             * <p>Specifies whether the IM channel is enabled. Default value: true.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -609,7 +633,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be ready, and have a public network address.</p>
+             * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.</p>
              * 
              * <strong>example:</strong>
              * <p>se-1</p>
@@ -620,7 +644,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), DELETE_FAILED (delete failed).</p>
+             * <p>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).</p>
              * 
              * <strong>example:</strong>
              * <p>READY</p>

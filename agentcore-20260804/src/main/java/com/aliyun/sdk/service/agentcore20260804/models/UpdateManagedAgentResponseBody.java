@@ -266,7 +266,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.</p>
+             * <p>The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.</p>
              * 
              * <strong>example:</strong>
              * <p>/mnt/agenticfs/data</p>
@@ -277,7 +277,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>An existing non-empty relative directory under the AccessPoint. Required and validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.</p>
+             * <p>The existing non-empty relative directory under the AccessPoint. Required and validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.</p>
              * 
              * <strong>example:</strong>
              * <p>workspace/data</p>
@@ -288,7 +288,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to mount as read-only. The default value is false if omitted. This is not a RAM role read-only policy.</p>
+             * <p>Specifies whether the mount is read-only. The default value is false if omitted. This is not a RAM role read-only policy.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -299,7 +299,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The AccessPoint domain name. Required and validated by the backend for each mount item. It does not contain a protocol, port, or path, and uses the DomainName from the NAS ListAccessPoints response.</p>
+             * <p>The AccessPoint domain name. Required and validated by the backend for each mount item. It does not contain a protocol, port, or path. Use the DomainName from the NAS ListAccessPoints response.</p>
              * 
              * <strong>example:</strong>
              * <p>ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com</p>
@@ -369,7 +369,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The version selector type.</p>
+             * <p>The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.</p>
              * 
              * <strong>example:</strong>
              * <p>LABEL</p>
@@ -380,7 +380,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The selector value. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.</p>
+             * <p>The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.</p>
              * 
              * <strong>example:</strong>
              * <p>latest</p>
@@ -489,7 +489,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The skill source type.</p>
+             * <p>The source type of the skill. REFERENCE indicates that the skill references the AI Registry. STATIC indicates that the skill is statically provided with the package.</p>
              * 
              * <strong>example:</strong>
              * <p>REFERENCE</p>
@@ -500,7 +500,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The legacy compatibility field. New requests use sourceType and versionSelector.</p>
+             * <p>The legacy compatibility field. Use sourceType and versionSelector for new requests.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>
@@ -511,7 +511,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The skill reference version selector. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
+             * <p>The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
              */
             public Builder versionSelector(VersionSelector versionSelector) {
                 this.versionSelector = versionSelector;
@@ -589,7 +589,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Read-only string. Currently known types are KNOWLEDGE_BASE (knowledge base) and DATA_CONNECTOR (data connector). The response may include new types. The client should retain unknown values and must not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.</p>
+             * <p>Read-only string. The currently known types are KNOWLEDGE_BASE and DATA_CONNECTOR. The response may include new types. The client should retain unknown values and should not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.</p>
              * 
              * <strong>example:</strong>
              * <p>KNOWLEDGE_BASE</p>
@@ -659,7 +659,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether the configuration is enabled solely based on whether the array is empty.</p>
+             * <p>Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether it is enabled solely based on whether the array is empty.</p>
              */
             public Builder bindings(java.util.List<Bindings> bindings) {
                 this.bindings = bindings;
@@ -667,7 +667,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Read-only. Indicates the enabled status of the configuration when the configuration object is returned. A value of false indicates that the configuration is disabled. The absence of the entire configuration object indicates that the response does not provide the configuration, which cannot be treated as false.</p>
+             * <p>Read-only. When the configuration object is returned, it indicates the enabled status of the configuration. A value of false indicates that it is disabled. A missing entire configuration object indicates that the response does not provide the configuration and cannot be treated as false.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -748,7 +748,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Read-only string. Currently known types are KNOWLEDGE_BASE (knowledge base) and DATA_CONNECTOR (data connector). The response may include new types. The client should retain unknown values and must not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.</p>
+             * <p>Read-only string. The currently known types are KNOWLEDGE_BASE and DATA_CONNECTOR. The response may include new types. The client should retain unknown values and should not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.</p>
              * 
              * <strong>example:</strong>
              * <p>KNOWLEDGE_BASE</p>
@@ -818,7 +818,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether the configuration is enabled solely based on whether the array is empty.</p>
+             * <p>Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether it is enabled solely based on whether the array is empty.</p>
              */
             public Builder bindings(java.util.List<EffectiveContextConfigurationBindings> bindings) {
                 this.bindings = bindings;
@@ -826,7 +826,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Read-only. Indicates the enabled status of the configuration when the configuration object is returned. A value of false indicates that the configuration is disabled. The absence of the entire configuration object indicates that the response does not provide the configuration, which cannot be treated as false.</p>
+             * <p>Read-only. When the configuration object is returned, it indicates the enabled status of the configuration. A value of false indicates that it is disabled. A missing entire configuration object indicates that the response does not provide the configuration and cannot be treated as false.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -884,7 +884,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The credential ID.</p>
+             * <p>The ID of the credential.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -957,7 +957,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The environment variable name.</p>
+             * <p>The name of the environment variable.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -969,7 +969,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The environment variable value.</p>
+             * <p>The value of the environment variable.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1230,7 +1230,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returned only in queries. The server calculates this based on the full instance distribution, which is not affected by the pagination and filtering of the instance list. It is empty when the image tag is missing, pagination is incomplete, or it cannot be confirmed, which is not equivalent to 0.</p>
+             * <p>Returned only in queries. The server calculates statistics based on the complete instance distribution, which is not affected by the pagination and filtering of the instance list. It is empty when the image tag is missing, pagination is incomplete, or it cannot be confirmed, which is not equivalent to 0.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1252,7 +1252,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returned only in queries. Currently returns the tag of the pool target image. It is empty when it cannot be parsed, and cannot be replaced by the agent configuration version.</p>
+             * <p>Returned only in queries. Currently returns the tag of the pool target image. It is empty when it cannot be parsed and cannot be replaced by the agent configuration version.</p>
              * 
              * <strong>example:</strong>
              * <p>202611031754</p>
@@ -1264,6 +1264,114 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
 
             public Harness build() {
                 return new Harness(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateManagedAgentResponseBody} extends {@link TeaModel}
+     *
+     * <p>UpdateManagedAgentResponseBody</p>
+     */
+    public static class AskUser extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("enabled")
+        private Boolean enabled;
+
+        private AskUser(Builder builder) {
+            this.enabled = builder.enabled;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static AskUser create() {
+            return builder().build();
+        }
+
+        /**
+         * @return enabled
+         */
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        public static final class Builder {
+            private Boolean enabled; 
+
+            private Builder() {
+            } 
+
+            private Builder(AskUser model) {
+                this.enabled = model.enabled;
+            } 
+
+            /**
+             * <p>Specifies whether to allow the Agent to confirm details or collect required information through forms when executing tasks. A value of true indicates enabled, and false indicates explicitly disabled. Omitting the field or setting it to null indicates unspecified, and it cannot be automatically converted to false.</p>
+             */
+            public Builder enabled(Boolean enabled) {
+                this.enabled = enabled;
+                return this;
+            }
+
+            public AskUser build() {
+                return new AskUser(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateManagedAgentResponseBody} extends {@link TeaModel}
+     *
+     * <p>UpdateManagedAgentResponseBody</p>
+     */
+    public static class Hitl extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("askUser")
+        private AskUser askUser;
+
+        private Hitl(Builder builder) {
+            this.askUser = builder.askUser;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Hitl create() {
+            return builder().build();
+        }
+
+        /**
+         * @return askUser
+         */
+        public AskUser getAskUser() {
+            return this.askUser;
+        }
+
+        public static final class Builder {
+            private AskUser askUser; 
+
+            private Builder() {
+            } 
+
+            private Builder(Hitl model) {
+                this.askUser = model.askUser;
+            } 
+
+            /**
+             * <p>The optional Agent questioning configuration. Empty objects or null are allowed. The default value of enabled is not automatically filled.</p>
+             */
+            public Builder askUser(AskUser askUser) {
+                this.askUser = askUser;
+                return this;
+            }
+
+            public Hitl build() {
+                return new Hitl(this);
             } 
 
         } 
@@ -1387,7 +1495,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the quota is enabled. This field is not returned when no quota is configured.</p>
+             * <p>Specifies whether the quota is enabled. This field is not returned if no quota is configured.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1409,7 +1517,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the quota is exceeded in the current cycle. This field is read-only and returned by the backend.</p>
+             * <p>Specifies whether the quota is exceeded in the current period. This field is read-only and returned by the backend.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1420,7 +1528,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota statistical period. A value of day indicates daily, and a value of month indicates monthly.</p>
+             * <p>The quota statistical period. A value of day indicates daily, and month indicates monthly.</p>
              * 
              * <strong>example:</strong>
              * <p>day</p>
@@ -1442,7 +1550,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of tokens allowed to be consumed in a single cycle.</p>
+             * <p>The maximum number of tokens allowed to be consumed in a single period.</p>
              * 
              * <strong>example:</strong>
              * <p>1000000</p>
@@ -1453,7 +1561,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of tokens consumed in the current cycle. This field is read-only and returned by the backend.</p>
+             * <p>The number of tokens consumed in the current period. This field is read-only and returned by the backend.</p>
              * 
              * <strong>example:</strong>
              * <p>12345</p>
@@ -1571,7 +1679,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model token quota configuration and the quota usage status for the current cycle. This field is empty when no quota is configured.</p>
+             * <p>The model token quota configuration and usage status for the current period. This field is empty if no quota is configured.</p>
              */
             public Builder quota(Quota quota) {
                 this.quota = quota;
@@ -1579,7 +1687,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The thinking level. When not configured, the value is default. An empty string, null, or omitted value is processed according to the default behavior of the model and Harness. Valid values: off, low, medium, high, xhigh, and max. If this parameter is not passed or is null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it is restored to default. Except for off which is converted to none, the value is passed to the runtime framework as-is without verifying model support or automatically downgrading. If the model does not support the level, adjust the level.</p>
+             * <p>If not configured, the value defaults to default. Empty strings, null, or omitted values are handled according to the default behavior of the model and Harness. Valid values: off, low, medium, high, xhigh, and max. If this parameter is not passed or is null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it reverts to default. Except for off, which is converted to none, the value is passed to the runtime framework as-is without validating model support or automatically downgrading. If the model does not support the specified level, adjust the level.</p>
              * 
              * <strong>example:</strong>
              * <p>high</p>
@@ -1636,7 +1744,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether to allow Internet access.</p>
+             * <p>Specifies whether to allow access to the Internet.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1693,7 +1801,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether to allow VPC access.</p>
+             * <p>Specifies whether to allow access to the VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1864,7 +1972,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the OSS bucket. This field is required and validated by the backend for each mount item.</p>
+             * <p>The name of the OSS bucket. This parameter is required and validated by the backend for each mount item.</p>
              * 
              * <strong>example:</strong>
              * <p>bucket-001</p>
@@ -1875,7 +1983,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.</p>
+             * <p>The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.</p>
              * 
              * <strong>example:</strong>
              * <p>/mnt/oss/datasets</p>
@@ -1988,7 +2096,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The variable description.</p>
+             * <p>The description of the variable.</p>
              * 
              * <strong>example:</strong>
              * <p>desc</p>
@@ -1999,7 +2107,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The variable name.</p>
+             * <p>The name of the variable.</p>
              * 
              * <strong>example:</strong>
              * <p>brand</p>
@@ -2057,7 +2165,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The compute specification.</p>
+             * <p>The compute specifications.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2169,7 +2277,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether elastic auto-scaling is enabled in the current configuration.</p>
+             * <p>Specifies whether elastic auto-scaling is enabled in the current configuration.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -2210,7 +2318,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum session idle time in the current configuration, in seconds.</p>
+             * <p>The maximum idle time for a session in the current configuration, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3600</p>
@@ -2292,7 +2400,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session policy type.</p>
+             * <p>The type of the session policy.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2463,7 +2571,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The version selector type.</p>
+             * <p>The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.</p>
              * 
              * <strong>example:</strong>
              * <p>LABEL</p>
@@ -2474,7 +2582,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The selector value. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.</p>
+             * <p>The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.</p>
              * 
              * <strong>example:</strong>
              * <p>latest</p>
@@ -2620,7 +2728,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.</p>
+             * <p>Indicates whether the item is from a fixed template. This field is read-only. Template items cannot be removed.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -2631,7 +2739,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The skill name.</p>
+             * <p>The name of the skill.</p>
              * 
              * <strong>example:</strong>
              * <p>code-analysis</p>
@@ -2653,7 +2761,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The skill source type.</p>
+             * <p>The source type of the skill. REFERENCE indicates that the skill references the AI Registry. STATIC indicates that the skill is statically provided with the package.</p>
              * 
              * <strong>example:</strong>
              * <p>REFERENCE</p>
@@ -2664,7 +2772,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current target version for compatibility with legacy clients. New clients use resolvedVersion and rely on appliedVersion to determine the effective runtime version.</p>
+             * <p>The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the runtime effective version based on appliedVersion.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>
@@ -2675,7 +2783,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The skill reference version selector. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
+             * <p>The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
              */
             public Builder versionSelector(SkillsVersionSelector versionSelector) {
                 this.versionSelector = versionSelector;
@@ -2742,7 +2850,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The skill name.</p>
+             * <p>The name of the skill.</p>
              * 
              * <strong>example:</strong>
              * <p>web-search</p>
@@ -2753,7 +2861,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The skill version.</p>
+             * <p>The version of the skill.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>
@@ -2838,7 +2946,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The sub-agent instruction.</p>
+             * <p>The instruction for the sub-agent.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2850,7 +2958,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sub-agent name.</p>
+             * <p>The name of the sub-agent.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2862,7 +2970,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of sub-agent skills.</p>
+             * <p>The list of skills for the sub-agent.</p>
              */
             public Builder skills(java.util.List<SubAgentsSkills> skills) {
                 this.skills = skills;
@@ -3068,7 +3176,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The tool name.</p>
+             * <p>The name of the tool.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -3080,7 +3188,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tool type.</p>
+             * <p>The type of the tool.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -3143,6 +3251,9 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("harness")
         private Harness harness;
+
+        @com.aliyun.core.annotation.NameInMap("hitl")
+        private Hitl hitl;
 
         @com.aliyun.core.annotation.NameInMap("instruction")
         private String instruction;
@@ -3212,6 +3323,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             this.effectiveContextConfiguration = builder.effectiveContextConfiguration;
             this.environment = builder.environment;
             this.harness = builder.harness;
+            this.hitl = builder.hitl;
             this.instruction = builder.instruction;
             this.latestSpecVersion = builder.latestSpecVersion;
             this.latestVersionStatus = builder.latestVersionStatus;
@@ -3329,6 +3441,13 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
          */
         public Harness getHarness() {
             return this.harness;
+        }
+
+        /**
+         * @return hitl
+         */
+        public Hitl getHitl() {
+            return this.hitl;
         }
 
         /**
@@ -3471,6 +3590,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             private EffectiveContextConfiguration effectiveContextConfiguration; 
             private Environment environment; 
             private Harness harness; 
+            private Hitl hitl; 
             private String instruction; 
             private Long latestSpecVersion; 
             private String latestVersionStatus; 
@@ -3507,6 +3627,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
                 this.effectiveContextConfiguration = model.effectiveContextConfiguration;
                 this.environment = model.environment;
                 this.harness = model.harness;
+                this.hitl = model.hitl;
                 this.instruction = model.instruction;
                 this.latestSpecVersion = model.latestSpecVersion;
                 this.latestVersionStatus = model.latestVersionStatus;
@@ -3561,7 +3682,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. A maximum of 10 NAS mounts are allowed in total with ossMounts.</p>
+             * <p>The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. For NAS mounts, up to 10 items are allowed in total with ossMounts.</p>
              */
             public Builder agenticFsMounts(java.util.List<AgenticFsMounts> agenticFsMounts) {
                 this.agenticFsMounts = agenticFsMounts;
@@ -3577,7 +3698,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The target configuration accepted by the managed agent, which does not necessarily mean it has taken effect at runtime. This field is used in the detail responses of CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent. In the configuration of a fixed version, it represents the configuration snapshot saved for that version. A returned object with enabled:false indicates that the configuration is disabled. The absence of the entire object indicates that the response does not provide the configuration.</p>
+             * <p>The accepted target configuration of the managed agent, which does not indicate that it has taken effect at runtime. The detail responses of CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent use this field. In the configuration of a fixed version, it represents the saved configuration snapshot of that version. A returned object with enabled:false indicates that it is disabled. A missing entire object indicates that the response does not provide the configuration.</p>
              */
             public Builder contextConfiguration(ContextConfiguration contextConfiguration) {
                 this.contextConfiguration = contextConfiguration;
@@ -3629,7 +3750,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Read-only. Provided only by GetManagedAgent when an effective version exists, corresponding to the configuration snapshot of effectiveSpecVersion. It remains the original effective configuration when a new version is being prepared or fails to be published. It is not returned before the first time it takes effect, or in CreateManagedAgent, UpdateManagedAgent, and the configuration of a fixed version. Omission does not indicate that it is disabled, and the client must not automatically fill it with enabled:false.</p>
+             * <p>Read-only. This field is provided only by GetManagedAgent when an effective version exists, corresponding to the configuration snapshot of effectiveSpecVersion. It remains the original effective configuration when a new version is being prepared or fails to be published. It is not returned before the first time it takes effect, or in CreateManagedAgent, UpdateManagedAgent, and the configuration of a fixed version. Omission does not indicate that it is disabled, and the client must not automatically fill it with enabled:false.</p>
              */
             public Builder effectiveContextConfiguration(EffectiveContextConfiguration effectiveContextConfiguration) {
                 this.effectiveContextConfiguration = effectiveContextConfiguration;
@@ -3653,7 +3774,15 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The agent instructions used to guide the behavior of the agent.</p>
+             * <p>The saved human-in-the-loop (HITL) configuration of the managed agent. CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent return askUser.enabled through this field. A missing object or null value does not mean it is explicitly disabled. This field does not indicate that the runtime configuration has taken effect.</p>
+             */
+            public Builder hitl(Hitl hitl) {
+                this.hitl = hitl;
+                return this;
+            }
+
+            /**
+             * <p>The agent instructions, used to guide the behavior of the agent.</p>
              * 
              * <strong>example:</strong>
              * <p>You are a code review assistant</p>
@@ -3713,7 +3842,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of OSS mounts. A maximum of 10 items are supported.</p>
+             * <p>The OSS mount list, containing up to 10 items.</p>
              */
             public Builder ossMounts(java.util.List<OssMounts> ossMounts) {
                 this.ossMounts = ossMounts;
@@ -3748,7 +3877,7 @@ public class UpdateManagedAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of managed Harness Agent instances by sandbox phase. Current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed at runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic map and new keys may be added in the future. The frontend can use FAILED &gt; 0 to determine whether abnormal instances exist.</p>
+             * <p>The instance counts of managed Harness agents by sandbox phase. Current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed at runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. The frontend can use FAILED &gt; 0 to determine whether abnormal instances exist.</p>
              */
             public Builder sandboxPhaseCounts(java.util.Map<String, Long> sandboxPhaseCounts) {
                 this.sandboxPhaseCounts = sandboxPhaseCounts;

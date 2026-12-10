@@ -132,7 +132,7 @@ public class CommitAgentFileUploadRequest extends Request {
         }
 
         /**
-         * <p>The ID of the agent for which to manage files.</p>
+         * <p>The ID of the agent for which files are managed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -145,7 +145,7 @@ public class CommitAgentFileUploadRequest extends Request {
         }
 
         /**
-         * <p>The upload session ID of a single file, used to submit the publish request or stop the upload.</p>
+         * <p>The upload session ID for a single file, used to submit the publication or stop the upload.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -158,7 +158,7 @@ public class CommitAgentFileUploadRequest extends Request {
         }
 
         /**
-         * <p>The request parameters for submitting an agent file upload.</p>
+         * <p>The request parameters for submitting an Agent file upload.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(CommitAgentFileUploadRequestBody body) {
@@ -169,7 +169,7 @@ public class CommitAgentFileUploadRequest extends Request {
         }
 
         /**
-         * <p>The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the endpoint is selected. The space used during submission is the same as the one used when the upload session was created.</p>
+         * <p>The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the endpoint is selected. The space used when the upload session was created is retained during submission.</p>
          * 
          * <strong>example:</strong>
          * <p>se-example</p>
@@ -228,7 +228,7 @@ public class CommitAgentFileUploadRequest extends Request {
             } 
 
             /**
-             * <p>The staging credential of the current upload session. Pass it back as is when submitting the publish request after a direct file upload.</p>
+             * <p>The staging receipt for the current upload session. Pass this value back as-is when submitting the publication after a direct file upload.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

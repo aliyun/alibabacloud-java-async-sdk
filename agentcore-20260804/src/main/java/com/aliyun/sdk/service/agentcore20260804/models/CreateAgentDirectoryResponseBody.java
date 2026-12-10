@@ -138,7 +138,7 @@ public class CreateAgentDirectoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code returned by the operation.</p>
+         * <p>The HTTP status code returned for the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -240,7 +240,7 @@ public class CreateAgentDirectoryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The entry type. FILE indicates a file, and DIRECTORY indicates a directory.</p>
+             * <p>The type of the entry. FILE indicates a file, and DIRECTORY indicates a directory.</p>
              * 
              * <strong>example:</strong>
              * <p>DIRECTORY</p>

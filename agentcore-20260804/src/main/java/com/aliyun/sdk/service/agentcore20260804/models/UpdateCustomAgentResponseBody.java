@@ -3396,7 +3396,6 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         private String description;
 
         @com.aliyun.core.annotation.NameInMap("effectiveSpecVersion")
-        @com.aliyun.core.annotation.Validation(required = true)
         private Long effectiveSpecVersion;
 
         @com.aliyun.core.annotation.NameInMap("environment")
@@ -3960,7 +3959,6 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
             /**
              * <p>The effective configuration version.</p>
-             * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
