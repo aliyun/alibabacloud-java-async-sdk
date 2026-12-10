@@ -80,7 +80,7 @@ public class RemoveInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of ignored invalid instance information in the request.</p>
+         * <p>The list of information about the ignored invalid instances in the request.</p>
          */
         public Builder ignoredInstances(java.util.List<IgnoredInstances> ignoredInstances) {
             this.ignoredInstances = ignoredInstances;
@@ -181,7 +181,7 @@ public class RemoveInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The code of the reason why the instance is ignored.</p>
+             * <p>The code for the reason why the instance was ignored.</p>
              * 
              * <strong>example:</strong>
              * <p>IncorrectInstanceStatus</p>
@@ -203,7 +203,7 @@ public class RemoveInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the reason why the instance is ignored.</p>
+             * <p>The description of the reason why the instance was ignored.</p>
              * 
              * <strong>example:</strong>
              * <p>The current status of instance &quot;i-28wt4****&quot; does not support this action.</p>

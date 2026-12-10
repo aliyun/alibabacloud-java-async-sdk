@@ -367,15 +367,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <p>A scaling configuration specifies the ECS instance template used during scale-out. The following instance configuration methods are supported:</p>
      * <ul>
-     * <li>InstancePatternInfos: the intelligent configuration mode. You do not need to specify exact network types. You only need to specify the number of vCPUs, memory size, instance family level, and maximum price based on your business requirements. The system automatically filters network types that meet the requirements and preferentially selects the network type with the lowest price to create ECS instances. This mode applies only to scaling groups in a VPC and effectively reduces the chance of insufficient network type inventory during scale-out.</li>
+     * <li>InstancePatternInfos: The intelligent configuration mode. You do not need to specify specific instance types. Instead, simply specify the number of vCPUs, memory size, instance family level, and maximum price based on your business requirements. The system automatically filters instance types that meet the requirements and prioritizes the lowest-priced instance type to create ECS instances. This mode applies only to scaling groups whose network type is VPC and effectively reduces the risk of insufficient instance type inventory during scale-out.</li>
      * <li>InstanceType: specifies a single instance type.</li>
      * <li>InstanceTypes: specifies multiple instance types.</li>
      * <li>InstanceTypeOverrides: specifies multiple instance types and configures weights for different instance types.</li>
-     * <li>Cpu and Memory: specifies the range of instance types by defining the number of vCPUs and memory size. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price. This method applies only when the scaling policy of the scaling group is set to cost optimization and no instance type is specified in the scaling configuration.</li>
-     * <li>You can use one of the following methods to bind the primary ENI. Note that you can use only one method to configure the primary ENI in a single call. Using both methods at the same time causes the call to fail and returns an error message.<ul>
+     * <li>Cpu and Memory: specifies the range of instance types by defining the number of vCPUs and memory size. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price. This method applies only when the scaling policy of the scaling group is cost optimization and no instance type is specified in the scaling configuration.</li>
+     * <li>You can use one of the following methods to bind the primary ENI. Note that you can use only one method to configure the primary ENI in a single call. Using both methods simultaneously causes the call to fail and returns an error message.<ul>
      * <li>Directly set the configuration information of the primary ENI by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</li>
-     * <li>Set the configuration information of the primary ENI and secondary ENIs by using NetworkInterfaces. When you use the NetworkInterface parameter, you must set the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.<blockquote>
-     * <p>You cannot specify InstanceType, InstanceTypes, InstanceTypeOverrides, and Cpu and Memory at the same time. However, you can specify InstanceType or InstanceTypes together with InstancePatternInfos. When InstanceType or InstanceTypes is specified together with InstancePatternInfos, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling uses the instance types that match the InstancePatternInfos configuration.</p>
+     * <li>Set the configuration information of the primary and secondary ENIs by using NetworkInterfaces. When you use the NetworkInterface parameter, you must specify the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.<blockquote>
+     * <p>You cannot specify InstanceType, InstanceTypes, InstanceTypeOverrides, and Cpu and Memory at the same time. However, you can specify InstanceType or InstanceTypes together with InstancePatternInfos. When InstancePatternInfos is specified along with InstanceType or InstanceTypes, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling uses the instance types that match the InstancePatternInfos configuration.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -1004,10 +1004,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If you modify the name of a scaling configuration, ensure that no other scaling configuration in the same scaling group has the same name.</li>
-     * <li>You can bind a primary network interface card (NIC) by using one of the following methods. However, you can use only one method in a single request. If you use both methods, the request fails and an error message is returned. When you modify the scaling configuration by using one method, the NIC configuration set by the other method is cleared.<ul>
-     * <li>Directly configure the primary NIC by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</li>
-     * <li>Configure the primary NIC and secondary NICs by using the NetworkInterfaces parameter. When you use the NetworkInterfaces parameter, you must configure the primary NIC. If NetworkInterface.InstanceType is set to Primary, the primary NIC is configured. If NetworkInterface.InstanceType is set to Secondary or left empty, a secondary NIC is configured.</li>
+     * <li>If you modify the name of the scaling configuration, make sure that the name is unique within the same scaling group.</li>
+     * <li>You can bind the primary elastic network interface (ENI) by using one of the following methods. Note that you can use only one method to configure the primary ENI in a single call. If you use both methods at the same time, the call fails and an error message is returned. When you modify the scaling configuration and use one method to modify the ENI configuration, the ENI configuration set by the other method is cleared.<ul>
+     * <li>Specify the configuration of the primary ENI by using parameters such as SecurityGroupId, SecurityGroupIds, and Ipv6AddressCount.</li>
+     * <li>Specify the configuration of the primary and secondary ENIs by using the NetworkInterfaces parameter. When you use the NetworkInterfaces parameter, you must specify the primary ENI information. If NetworkInterface.InstanceType is set to Primary, it indicates the primary ENI. If NetworkInterface.InstanceType is set to Secondary or left empty, it indicates a secondary ENI.</li>
      * </ul>
      * </li>
      * </ul>
@@ -1133,7 +1133,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you invoke this operation, ensure that the following conditions are met:<ul>
+     * <li>Before you invoke this operation, make sure that the following conditions are met:<ul>
      * <li>The scaling group is enabled (Active).</li>
      * <li>No scaling activity is being executed in the scaling group.<blockquote>
      * <p>If no scaling activity is being executed in the scaling group, this operation can bypass the cooldown time (DefaultCooldown) and be executed directly.</p>
@@ -1141,10 +1141,10 @@ public interface AsyncClient extends SdkAutoCloseable {
      * </li>
      * </ul>
      * </li>
-     * <li>If an ECS instance is created through automatic creation by Auto Scaling, or was manually added and managed by the scaling group, the ECS instance triggers the economical mode or is released when you delete it from the scaling group.</li>
-     * <li>If an ECS instance was manually added and is not managed by the scaling group, the ECS instance is not stopped or released when you delete it from the scaling group.</li>
-     * <li>If the number of instances in the scaling group (TotalCapacity) minus the number of instances specified in this operation is less than the minimum number of instances (MinSize) in the scaling group, the request to invoke this operation fails.
-     * A successful response only indicates that the Auto Scaling service has accepted the request and the scaling activity can be executed. It does not mean that the scaling activity will be executed successfully. You must check the execution status of the scaling activity by using the returned ScalingActivityId.</li>
+     * <li>If an ECS instance was created by Auto Scaling through automatic creation, or was manually added and managed by the scaling group, the ECS instance triggers the economical mode or is released when it is deleted from the scaling group.</li>
+     * <li>If an ECS instance was manually added and is not managed by the scaling group, the ECS instance is not stopped or released when it is deleted from the scaling group.</li>
+     * <li>When you invoke this operation, if the current number of instances in the scaling group (TotalCapacity) minus the number of specified instances is less than the minimum number of instances (MinSize) in the scaling group, the invocation is marked as failed.
+     * A successful response only indicates that the Auto Scaling service has accepted the request and the scaling activity can be executed. It does not mean that the scaling activity will be executed successfully. You must use the returned ScalingActivityId to check the execution status of the scaling activity.</li>
      * </ul>
      * 
      * @param request the request parameters of RemoveInstances  RemoveInstancesRequest

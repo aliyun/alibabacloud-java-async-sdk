@@ -957,9 +957,9 @@ public class CreateScalingConfigurationRequest extends Request {
         /**
          * <p>Specifies whether to associate the instance on a dedicated host with the dedicated host. Valid values:</p>
          * <ul>
-         * <li><p>default: The instance is not associated with the dedicated host. If an instance with the economical mode enabled is stopped and then started, and the resources of the original dedicated host are insufficient, the instance is automatically deployed to another dedicated host in the automatic deployment resource pool.</p>
+         * <li><p>default: The instance is not associated with the dedicated host. If an instance with the economical mode enabled is stopped and then restarted, and the original dedicated host has insufficient resources, the instance is deployed on another dedicated host in the automatic deployment resource pool.</p>
          * </li>
-         * <li><p>host: The instance is associated with the dedicated host. If an instance with the economical mode enabled is stopped and then started, it remains on the original dedicated host. If the resources of the original dedicated host are insufficient, the instance fails to start.</p>
+         * <li><p>host: The instance is associated with the dedicated host. If an instance with the economical mode enabled is stopped and then restarted, it is still deployed on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to restart.</p>
          * </li>
          * </ul>
          * <p>Default value: default.</p>
@@ -974,7 +974,7 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>123e4567-e89b-12d3-a456-42665544****</p>
@@ -987,9 +987,9 @@ public class CreateScalingConfigurationRequest extends Request {
 
         /**
          * <p>The number of vCPUs. Unit: cores.</p>
-         * <p>You can specify both Cpu and Memory to define the range of instance types. For example, if you set Cpu to 2 and Memory to 16, all instance types with 2 vCPUs and 16 GiB of memory are matched. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price.</p>
+         * <p>You can specify both Cpu and Memory to define the range of instance types. For example, if Cpu is set to 2 and Memory is set to 16, all instance types with 2 vCPUs and 16 GiB of memory are matched. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price.</p>
          * <blockquote>
-         * <p>This configuration takes effect only when the scaling mode is set to cost optimization and no instance type is specified in the scaling configuration.</p>
+         * <p>This configuration takes effect only when the scaling mode is cost optimization and no instance type is specified in the scaling configuration.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1009,7 +1009,7 @@ public class CreateScalingConfigurationRequest extends Request {
          * <li><p>Unlimited: unlimited pattern.</p>
          * </li>
          * </ul>
-         * <p>For more information, see the performance schema section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</p>
+         * <p>For more information, see the &quot;Performance schema&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>Standard</p>
@@ -1023,9 +1023,9 @@ public class CreateScalingConfigurationRequest extends Request {
         /**
          * <p>The custom priority of the ECS instance type and vSwitch combination.</p>
          * <blockquote>
-         * <p>Notice: This parameter takes effect only when the scaling policy of the scaling group is set to the priority-based policy.</p>
+         * <p>Notice: This parameter takes effect only when the scaling policy of the scaling group is set to the priority-based policy.</notice></p>
          * </blockquote>
-         * <p>If an instance cannot be created based on the instance type and vSwitch combination with a higher priority, Auto Scaling automatically selects the combination with the next highest priority to create the instance.</p>
+         * <p>If an instance cannot be created based on the instance type and vSwitch combination with a higher priority, Auto Scaling automatically selects the combination with the next priority to create the instance.</p>
          * <blockquote>
          * <p>If you specify custom priorities for only some instance type and vSwitch combinations, the unspecified combinations have lower priorities than the specified ones. The priorities of the unspecified combinations are determined based on the vSwitch sequence in the scaling group and the instance type sequence in the scaling configuration.</p>
          * <ul>
@@ -1061,7 +1061,7 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to create the ECS instance on a dedicated host. Because dedicated hosts do not support spot instances, the SpotStrategy and SpotPriceLimit parameters are automatically ignored if DedicatedHostId is specified.</p>
+         * <p>Specifies whether to create the ECS instance on a dedicated host. Because dedicated hosts do not support spot instances, the SpotStrategy and SpotPriceLimit parameters are automatically ignored when DedicatedHostId is specified.</p>
          * <p>You can call the DescribeDedicatedHosts operation to query the list of dedicated host IDs.</p>
          * 
          * <strong>example:</strong>
@@ -1108,10 +1108,10 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The hostname of the ECS instance. The hostname cannot start or end with a period (.) or a hyphen (-) and cannot contain consecutive periods (.) or hyphens (-). The naming requirements for different instance types are as follows:</p>
+         * <p>The hostname of the ECS instance. The hostname cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-). Naming requirements for different instance types:</p>
          * <ul>
          * <li>Windows instances: The hostname must be 2 to 15 characters in length and can contain letters, digits, and hyphens (-). It cannot contain periods (.) or contain only digits.</li>
-         * <li>Other instance types such as Linux instances: The hostname must be 2 to 64 characters in length and can contain multiple periods (.). The string between two periods is a segment, which can contain letters, digits, and hyphens (-).</li>
+         * <li>Other instance types such as Linux: The hostname must be 2 to 64 characters in length and can contain multiple periods (.). The string between two periods is a segment, which can contain letters, digits, and hyphens (-).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1156,14 +1156,14 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to forcibly use the security-hardened mode (IMDSv2) to access instance metadata. Valid values:</p>
+         * <p>Specifies whether to forcibly use the hardened mode (IMDSv2) when you access instance metadata. Valid values:</p>
          * <ul>
-         * <li>optional: does not forcibly use the security-hardened mode.</li>
-         * <li>required: forcibly uses the security-hardened mode. After you set this value, you cannot access instance metadata in normal mode.</li>
+         * <li>optional: does not forcibly use the hardened mode.</li>
+         * <li>required: forcibly uses the hardened mode. After you set this value, you cannot access instance metadata in normal mode.</li>
          * </ul>
          * <p>Default value: optional.</p>
          * <blockquote>
-         * <p>For more information about the modes for accessing instance metadata, see <a href="https://help.aliyun.com/document_detail/108460.html">Access modes of instance metadata</a>.</p>
+         * <p>For more information about the modes for accessing instance metadata, see <a href="https://help.aliyun.com/document_detail/108460.html">Instance metadata access modes</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1188,7 +1188,7 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the image file. The image resource used during automatic creation of instances.</p>
+         * <p>The ID of the image file. This image resource is used during the automatic creation of instances.</p>
          * 
          * <strong>example:</strong>
          * <p>centos6u5_64_20G_aliaegis****.vhd</p>
@@ -1225,7 +1225,7 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The name of the ECS instance during automatic creation by using this scaling configuration.</p>
+         * <p>The name of the ECS instance upon automatic creation by using this scaling configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>instance****</p>
@@ -1276,8 +1276,8 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The multiple instance types. If InstanceTypes is specified, InstanceType is ignored.</p>
-         * <p>If an instance cannot be created based on the instance type with a higher priority, Auto Scaling automatically selects the instance type with the next highest priority to create the instance.</p>
+         * <p>The multiple instance types parameter. If InstanceTypes is specified, InstanceType is ignored.</p>
+         * <p>If an instance cannot be created based on the instance type with a higher priority, Auto Scaling automatically selects the instance type with the next priority to create the instance.</p>
          */
         public Builder instanceTypes(java.util.List<String> instanceTypes) {
             this.putQueryParameter("InstanceTypes", instanceTypes);
@@ -1290,7 +1290,7 @@ public class CreateScalingConfigurationRequest extends Request {
          * <ul>
          * <li><p>PayByBandwidth: pay-by-bandwidth. In this case, InternetMaxBandwidthOut specifies the fixed bandwidth value.</p>
          * </li>
-         * <li><p>PayByTraffic: pay-by-traffic. In this case, InternetMaxBandwidthOut specifies only the maximum bandwidth, and you are billed based on the actual network traffic.</p>
+         * <li><p>PayByTraffic: pay-by-traffic. In this case, InternetMaxBandwidthOut specifies only the bandwidth upper limit, and billing is based on the actual network traffic.</p>
          * </li>
          * </ul>
          * <p>If this parameter is not specified, the default value is PayByBandwidth for the classic network and PayByTraffic for a VPC.</p>
@@ -1308,7 +1308,7 @@ public class CreateScalingConfigurationRequest extends Request {
          * <p>The maximum inbound public bandwidth. Unit: Mbit/s. Valid values:</p>
          * <ul>
          * <li>If the purchased outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.</li>
-         * <li>If the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of <code>InternetMaxBandwidthOut</code>. Default value: the value of <code>InternetMaxBandwidthOut</code>.</li>
+         * <li>If the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of InternetMaxBandwidthOut. Default value: the value of InternetMaxBandwidthOut.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1351,7 +1351,7 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The number of IPv6 addresses that are randomly generated for the network interface controller (NIC).</p>
+         * <p>The number of IPv6 addresses to be randomly generated for the elastic network interface controller (NIC).</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1366,7 +1366,7 @@ public class CreateScalingConfigurationRequest extends Request {
          * <p>The name of the key pair used to log on to the ECS instance. </p>
          * <ul>
          * <li>For Windows instances, this parameter is ignored and left empty by default. </li>
-         * <li>For Linux instances, password-based logon is disabled by default.</li>
+         * <li>For Linux instances, password logon is disabled by default.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1379,7 +1379,7 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The weight of the ECS instance as a load balancing backend server. Valid values: 1 to 100.</p>
+         * <p>The weight of the ECS instance when it serves as a backend server for load balancing. Valid values: 1 to 100.</p>
          * <p>Default value: 50.</p>
          * 
          * <strong>example:</strong>
@@ -1393,9 +1393,9 @@ public class CreateScalingConfigurationRequest extends Request {
 
         /**
          * <p>The memory size. Unit: GiB.</p>
-         * <p>You can specify both Cpu and Memory to define the range of instance types. For example, if you set Cpu to 2 and Memory to 16, all instance types with 2 vCPUs and 16 GiB of memory are matched. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price.</p>
+         * <p>You can specify both Cpu and Memory to define the range of instance types. For example, if Cpu is set to 2 and Memory is set to 16, all instance types with 2 vCPUs and 16 GiB of memory are matched. Auto Scaling determines the available instance types based on factors such as I/O optimization and zone, and creates instances with the lowest price.</p>
          * <blockquote>
-         * <p>This configuration takes effect only when the scaling mode is set to cost optimization and no instance type is specified in the scaling configuration.</p>
+         * <p>This configuration takes effect only when the scaling mode is cost optimization and no instance type is specified in the scaling configuration.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1408,7 +1408,7 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The list of network interface controller (NIC) devices.</p>
+         * <p>The list of elastic network interfaces (ENIs) (network interface controller (NIC)).</p>
          */
         public Builder networkInterfaces(java.util.List<NetworkInterfaces> networkInterfaces) {
             this.putQueryParameter("NetworkInterfaces", networkInterfaces);
@@ -1452,7 +1452,7 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to use the preset password of the image. When you use this parameter, make sure that a password is preset in the image. Valid values:</p>
+         * <p>Specifies whether to use the preset password of the image. When you use this parameter, make sure that a password is preset for the image. Valid values:</p>
          * <ul>
          * <li>true: uses the preset password of the image.</li>
          * <li>false: does not use the preset password of the image.</li>
@@ -1468,7 +1468,7 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The name of the Resource Access Management (RAM) role for the ECS instance. RAM roles are provided and maintained by RAM. You can call the ListRoles operation to query available RAM roles.</p>
+         * <p>The name of the RAM role for the ECS instance. RAM roles are provided and maintained by RAM. You can call the ListRoles operation to query available RAM roles.</p>
          * 
          * <strong>example:</strong>
          * <p>ramrole****</p>
@@ -1501,7 +1501,7 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The resource pool policy used when creating the instance. Take note of the following items when you configure this parameter:</p>
+         * <p>The resource pool policy used when you create an instance. Take note of the following items when you configure this parameter:</p>
          * <ul>
          * <li><p>This parameter takes effect only when you create pay-as-you-go instances.</p>
          * </li>
@@ -1516,7 +1516,7 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The name of the scaling configuration. The name must be 2 to 64 characters in length and can contain letters, digits, underscores (_), hyphens (-), and periods (.). It must start with a letter, digit, or Chinese character.</p>
+         * <p>The name of the scaling configuration. The name must be 2 to 64 characters in length and can contain digits, underscores (_), hyphens (-), and periods (.). It must start with a digit, a letter, or a Chinese character.</p>
          * <p>The name must be unique within a scaling group in a region. If you do not specify this parameter, the ID of the scaling configuration is used by default.</p>
          * 
          * <strong>example:</strong>
@@ -1545,7 +1545,7 @@ public class CreateScalingConfigurationRequest extends Request {
          * <p>The scheduling options.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;testManagedPrivateSpaceId****&quot;]</p>
+         * <p>{&quot;managedPrivateSpaceId&quot;:&quot;testManagedPrivateSpaceId****&quot;}</p>
          */
         public Builder schedulerOptions(java.util.Map<String, ?> schedulerOptions) {
             String schedulerOptionsShrink = shrink(schedulerOptions, "SchedulerOptions", "json");
@@ -1555,10 +1555,10 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether a vSwitch available for secondary elastic network interfaces (ENIs) must be selected from the list when the VSwitchIds parameter is specified for the secondary ENIs. Valid values:</p>
+         * <p>Specifies whether a vSwitch that can be used for secondary elastic network interfaces (ENIs) must be selected from the list when the VSwitchIds parameter is specified for secondary ENIs. Valid values:</p>
          * <ul>
          * <li>Strict: strict mode. If no vSwitch in the VSwitchIds list meets the requirements, instance creation fails.</li>
-         * <li>Tolerant: fault-tolerant mode. If no vSwitch in the VSwitchIds list meets the requirements, no secondary ENI is configured, and the instance is still created.</li>
+         * <li>Tolerant: tolerant mode. If no vSwitch in the VSwitchIds list meets the requirements, no secondary ENIs are configured, and the instance is still created normally.</li>
          * </ul>
          * <p>Default value: Strict.</p>
          * 
@@ -1574,8 +1574,8 @@ public class CreateScalingConfigurationRequest extends Request {
         /**
          * <p>Specifies whether to enable security hardening. Valid values:</p>
          * <ul>
-         * <li>Active: enables security hardening. This value applies only to public images.</li>
-         * <li>Deactive: disables security hardening. This value applies to all image types.</li>
+         * <li>Active: enables security hardening. This value is applicable only to public images.</li>
+         * <li>Deactive: disables security hardening. This value is applicable to all image types.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1623,11 +1623,11 @@ public class CreateScalingConfigurationRequest extends Request {
         /**
          * <p>The protection period of the spot instance. Unit: hours. Valid values:</p>
          * <ul>
-         * <li>1: Alibaba Cloud guarantees that the instance runs for 1 hour after it is created and is not automatically released. After 1 hour, the system automatically compares your bid with the market price and checks resource inventory to determine whether to retain automatic release the instance.</li>
-         * <li>0: Alibaba Cloud does not guarantee that the instance runs for 1 hour after it is created. The system automatically compares your bid with the market price and checks resource inventory to determine whether to retain automatic release the instance.</li>
+         * <li>1: Alibaba Cloud guarantees that the instance runs for 1 hour after it is created and will not undergo automatic release. After 1 hour, the system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</li>
+         * <li>0: Alibaba Cloud does not guarantee that the instance runs for 1 hour after it is created. The system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</li>
          * </ul>
          * <blockquote>
-         * <p>Alibaba Cloud sends you a notification by using ECS system events 5 minutes before the instance is released. Spot instances are billed by the second. Select an appropriate protection period based on the execution duration of your tasks.</p>
+         * <p>Alibaba Cloud sends you a notification through ECS system events 5 minutes before the instance is revoked. Spot instances use billing by the second. Select an appropriate protection period based on the execution duration of your tasks.</p>
          * </blockquote>
          * <p>Default value: 1.</p>
          * 
@@ -1641,7 +1641,7 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The break mode of the spot instance. Currently, only terminate (default) is supported, which releases the instance directly.</p>
+         * <p>The interruption pattern of the spot instance. Only the terminate pattern (default) is supported, which means the instance is directly released.</p>
          * 
          * <strong>example:</strong>
          * <p>Terminate</p>
@@ -1704,15 +1704,15 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The disk types for the system cloud disk. If a disk type with a higher priority is unavailable, Auto Scaling automatically attempts to use the disk type with the next highest priority to create the system cloud disk. Valid values:</p>
+         * <p>The disk types for the system cloud disk. If a disk type with a higher priority is unavailable, Auto Scaling automatically attempts to use the disk type with the next priority to create the system cloud disk. Valid values:</p>
          * <ul>
          * <li>cloud: basic cloud disk.</li>
          * <li>cloud_efficiency: ultra cloud disk.</li>
-         * <li>cloud_ssd: standard SSD cloud disk.</li>
-         * <li>cloud_essd: ESSD cloud disk.</li>
+         * <li>cloud_ssd: standard SSD.</li>
+         * <li>cloud_essd: ESSD.</li>
          * </ul>
          * <blockquote>
-         * <p>You cannot specify both this parameter and <code>SystemDisk.Category</code> at the same time.</p>
+         * <p>You cannot specify both this parameter and SystemDisk.Category at the same time.</p>
          * </blockquote>
          */
         public Builder systemDiskCategories(java.util.List<String> systemDiskCategories) {
@@ -1722,10 +1722,10 @@ public class CreateScalingConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The tags of the ECS instance. Tags are passed in as key-value pairs. You can add up to 20 tags. The requirements for keys and values are as follows:</p>
+         * <p>The tags of the ECS instance. Tags are passed in as key-value pairs. You can add up to 20 tags. Requirements for keys and values:</p>
          * <ul>
-         * <li>A key can be up to 64 characters in length. It cannot start with aliyun or acs: and cannot contain <code>http://</code> or <code>https://</code>. A key cannot be an empty string.</li>
-         * <li>A value can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain <code>http://</code> or <code>https://</code>. A value can be an empty string.</li>
+         * <li>A key can be up to 64 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>. The key cannot be an empty string.</li>
+         * <li>A value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>. The value can be an empty string.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1740,9 +1740,9 @@ public class CreateScalingConfigurationRequest extends Request {
         /**
          * <p>Specifies whether to create the instance on a dedicated host. Valid values:</p>
          * <ul>
-         * <li><p>default: creates the instance on a non-dedicated host.</p>
+         * <li><p>default: creates an instance that is not hosted on a dedicated host.</p>
          * </li>
-         * <li><p>host: creates the instance on a dedicated host. If you do not specify DedicatedHostId, Alibaba Cloud automatically selects a dedicated host for the instance.</p>
+         * <li><p>host: creates an instance on a dedicated host. If you do not specify DedicatedHostId, Alibaba Cloud automatically selects a dedicated host for the instance.</p>
          * </li>
          * </ul>
          * <p>Default value: default.</p>
@@ -1904,7 +1904,7 @@ public class CreateScalingConfigurationRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the private pool. It is the ID of the elasticity assurance or capacity reservation.</p>
+             * <p>The ID of the private pool, which is the ID of the elasticity assurance or capacity reservation.</p>
              * 
              * <strong>example:</strong>
              * <p>eap-bp67acfmxazb4****</p>
@@ -1915,13 +1915,13 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The private pool options for instance startup. After an elasticity assurance or a capacity reservation takes effect, a private pool is generated for you to select when you start instances. Valid values:</p>
+             * <p>The private pool options for starting the instance. After an elasticity assurance or a capacity reservation takes effect, a private pool is generated for you to select when starting an instance. Valid values:</p>
              * <ul>
-             * <li><p>Open: open mode. The system automatically matches an open private pool. If no matching private pool is available, the system uses resources from the public pool. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.</p>
+             * <li><p>Open: open mode. The system automatically matches an open private pool. If no eligible private pool is available, the system uses public pool resources to start the instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.</p>
              * </li>
-             * <li><p>Target: specified mode. The system uses the specified private pool to start the instance. If the specified private pool is unavailable, the instance fails to start. In this mode, you must specify the private pool ID by using the PrivatePoolOptions.Id parameter.</p>
+             * <li><p>Target: specified mode. The system uses the specified private pool to start the instance. If the specified private pool is unavailable, the instance fails to start. In this mode, you must specify the private pool ID, which means the PrivatePoolOptions.Id parameter is required.</p>
              * </li>
-             * <li><p>None: no private pool. The system does not use private pools to start the instance.</p>
+             * <li><p>None: no private pool. The instance is started without using a private pool.</p>
              * </li>
              * </ul>
              * 
@@ -2125,7 +2125,7 @@ public class CreateScalingConfigurationRequest extends Request {
              * <ul>
              * <li>true: enables the feature.</li>
              * <li>false: disables the feature.<blockquote>
-             * <p>This parameter is supported only when <code>SystemDisk.Category</code> is set to <code>cloud_auto</code>.</p>
+             * <p>This parameter is supported only when SystemDisk.Category is set to cloud_auto.</p>
              * </blockquote>
              * </li>
              * </ul>
@@ -2142,25 +2142,25 @@ public class CreateScalingConfigurationRequest extends Request {
             /**
              * <p>The category of the system cloud disk. Valid values:</p>
              * <ul>
-             * <li><p>cloud: basic cloud disk.</p>
+             * <li><p>cloud: basic disk.</p>
              * </li>
-             * <li><p>cloud_efficiency: ultra cloud disk.</p>
+             * <li><p>cloud_efficiency: ultra disk.</p>
              * </li>
-             * <li><p>cloud_ssd: standard SSD cloud disk.</p>
+             * <li><p>cloud_ssd: standard SSD.</p>
              * </li>
              * <li><p>ephemeral_ssd: local SSD.</p>
              * </li>
              * <li><p>cloud_essd: ESSD.</p>
              * </li>
-             * <li><p>cloud_auto: ESSD AutoPL.</p>
+             * <li><p>cloud_auto: ESSD AutoPL disk.</p>
              * </li>
              * </ul>
-             * <p>You cannot specify this parameter together with <code>SystemDiskCategories</code>. If neither this parameter nor <code>SystemDiskCategories</code> is specified, the default value is used:</p>
+             * <p>You cannot specify this parameter and <code>SystemDiskCategories</code> at the same time. If neither this parameter nor <code>SystemDiskCategories</code> is specified, the default value is used:</p>
              * <ul>
              * <li>For I/O optimized instances, the default value is cloud_efficiency.</li>
              * <li>For non-I/O optimized instances, the default value is cloud.</li>
              * </ul>
-             * <p>This parameter specifies only one system cloud disk type. If you want the system to automatically try other types when the preferred disk type is unavailable, use <code>SystemDiskCategories</code> and configure multiple disk types in order of priority.</p>
+             * <p>This parameter specifies only one system disk type. If you want the system to automatically try other disk types when the preferred disk type is unavailable, use <code>SystemDiskCategories</code> and configure multiple disk types in order of priority.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_ssd</p>
@@ -2182,7 +2182,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The name of the system cloud disk. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with <code>http://</code> or <code>https://</code>.</p>
+             * <p>The name of the system cloud disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_ssdSystem</p>
@@ -2236,15 +2236,15 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The settings of the performance level for the system cloud disk when it is an ESSD. Valid values:</p>
+             * <p>When the system cloud disk is an ESSD cloud disk, this parameter specifies the performance level of the cloud disk. Valid values:</p>
              * <ul>
-             * <li><p>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</p>
+             * <li><p>PL0: A single ESSD delivers up to 10,000 random read/write IOPS.</p>
              * </li>
-             * <li><p>PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.</p>
+             * <li><p>PL1: A single ESSD delivers up to 50,000 random read/write IOPS.</p>
              * </li>
-             * <li><p>PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.</p>
+             * <li><p>PL2: A single ESSD delivers up to 100,000 random read/write IOPS.</p>
              * </li>
-             * <li><p>PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.</p>
+             * <li><p>PL3: A single ESSD delivers up to 1,000,000 random read/write IOPS.</p>
              * </li>
              * </ul>
              * <p>Default value: PL1.</p>
@@ -2275,14 +2275,14 @@ public class CreateScalingConfigurationRequest extends Request {
              * <p>The size of the system cloud disk. Unit: GiB. Valid values:</p>
              * <ul>
              * <li>Basic cloud disk: 20 to 500.</li>
-             * <li>ESSD:<ul>
+             * <li>ESSD cloud disk:<ul>
              * <li>PL0: 1 to 2048.</li>
              * <li>PL1: 20 to 2048.</li>
              * <li>PL2: 461 to 2048.</li>
              * <li>PL3: 1261 to 2048.</li>
              * </ul>
              * </li>
-             * <li>ESSD AutoPL: 1 to 2048.</li>
+             * <li>ESSD AutoPL cloud disk: 1 to 2048.</li>
              * <li>Other cloud disk types: 20 to 2048.</li>
              * </ul>
              * <p>The value of this parameter must be greater than or equal to max{1, ImageSize}.</p>
@@ -2358,7 +2358,7 @@ public class CreateScalingConfigurationRequest extends Request {
             /**
              * <p>The instance type of the ECS instance.</p>
              * <blockquote>
-             * <p>Notice: The instance type must be included in the instance type list of the scaling configuration.</p>
+             * <p>Notice: The instance type must be included in the instance type list of the scaling configuration.</notice></p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2372,7 +2372,7 @@ public class CreateScalingConfigurationRequest extends Request {
             /**
              * <p>The ID of the vSwitch.</p>
              * <blockquote>
-             * <p>Notice: The vSwitch must be included in the vSwitch list of the scaling group.</p>
+             * <p>Notice: The vSwitch must be included in the vSwitch list of the scaling group.</notice></p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2614,11 +2614,11 @@ public class CreateScalingConfigurationRequest extends Request {
              * <ul>
              * <li>true: enables the feature.</li>
              * <li>false: disables the feature. <blockquote>
-             * <p>You can set this parameter only when <code>SystemDisk.Category</code> is set to <code>cloud_auto</code>.</p>
+             * <p>This parameter can be set only when <code>SystemDisk.Category</code> is set to <code>cloud_auto</code>.</p>
              * </blockquote>
              * </li>
              * </ul>
-             * <p>&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</p>
+             * <p>&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -2629,18 +2629,18 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The multiple disk types of the data cloud disk. If the disk type with a higher priority is unavailable, Auto Scaling automatically tries the disk type with the next highest priority to create the data cloud disk. Valid values:</p>
+             * <p>The multiple disk types for the data cloud disk. If the disk type with a higher priority is unavailable, Auto Scaling automatically tries the disk type with the next priority to create the data cloud disk. Valid values:</p>
              * <ul>
-             * <li>cloud: basic cloud disk. The DeleteWithInstance property of a basic cloud disk created together with the instance is set to true.</li>
-             * <li>cloud_efficiency: ultra cloud disk.</li>
+             * <li>cloud: basic disk. The DeleteWithInstance attribute of a basic disk created along with the instance is set to true.</li>
+             * <li>cloud_efficiency: ultra disk.</li>
              * <li>cloud_ssd: standard SSD.</li>
              * <li>cloud_essd: ESSD.</li>
              * <li>ephemeral_ssd: local SSD.</li>
-             * <li>cloud_auto: ESSD AutoPL.</li>
+             * <li>cloud_auto: ESSD AutoPL disk.</li>
              * <li>cloud_regional_disk_auto: regional ESSD.</li>
              * </ul>
              * <blockquote>
-             * <p>If you specify this parameter, you cannot specify <code>DataDisks.Category</code> at the same time.</p>
+             * <p>When you specify this parameter, you cannot specify <code>DataDisks.Category</code> at the same time.</p>
              * </blockquote>
              */
             public Builder categories(java.util.List<String> categories) {
@@ -2651,15 +2651,15 @@ public class CreateScalingConfigurationRequest extends Request {
             /**
              * <p>The category of the data cloud disk. Valid values:</p>
              * <ul>
-             * <li>cloud: basic cloud disk. The DeleteWithInstance attribute of a basic cloud disk created together with the instance is set to true.</li>
-             * <li>cloud_efficiency: ultra cloud disk.</li>
-             * <li>cloud_ssd: standard SSD cloud disk.</li>
+             * <li>cloud: basic disk. The DeleteWithInstance attribute of a basic disk created along with the instance is set to true.</li>
+             * <li>cloud_efficiency: ultra disk.</li>
+             * <li>cloud_ssd: standard SSD.</li>
              * <li>cloud_essd: ESSD.</li>
              * <li>ephemeral_ssd: local SSD.</li>
-             * <li>cloud_auto: ESSD AutoPL.</li>
+             * <li>cloud_auto: ESSD AutoPL disk.</li>
              * <li>cloud_regional_disk_auto: regional ESSD.</li>
              * </ul>
-             * <p>You cannot specify this parameter together with DataDisk.Categories. If neither this parameter nor DataDisk.Categories is specified, the default value is used:</p>
+             * <p>You cannot specify this parameter and DataDisk.Categories at the same time. If neither this parameter nor DataDisk.Categories is specified, the default value is used:</p>
              * <ul>
              * <li>For I/O optimized instances, the default value is cloud_efficiency.</li>
              * <li>For non-I/O optimized instances, the default value is cloud.</li>
@@ -2676,10 +2676,10 @@ public class CreateScalingConfigurationRequest extends Request {
             /**
              * <p>Specifies whether to release the data cloud disk when the instance is released. Valid values:</p>
              * <ul>
-             * <li>true: releases the data cloud disk when the instance is released.</li>
-             * <li>false: retains the data cloud disk when the instance is released.</li>
+             * <li>true: releases the disk when the instance is released.</li>
+             * <li>false: retains the disk when the instance is released.</li>
              * </ul>
-             * <p>You can set this parameter only for independent cloud disks (when DataDisks.Category is set to cloud, cloud_efficiency, cloud_ssd, or cloud_essd). Otherwise, an error is returned.</p>
+             * <p>This parameter can be set only for independent cloud disks (when DataDisks.Category is cloud, cloud_efficiency, cloud_ssd, or cloud_essd). Otherwise, an error is returned.</p>
              * <p>Default value: true.</p>
              * 
              * <strong>example:</strong>
@@ -2702,7 +2702,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The mount point of the data cloud disk. If you do not specify this parameter, the system automatically allocates a mount point by default during automatic creation of the ECS instance. The mount point starts from /dev/xvdb and ends at /dev/xvdz.</p>
+             * <p>The mount point of the data cloud disk. If you do not specify this parameter, by default, the system automatically allocates a mount point during the automatic creation of the ECS instance. The mount point starts from /dev/xvdb and ends at /dev/xvdz.</p>
              * 
              * <strong>example:</strong>
              * <p>/dev/xvdb</p>
@@ -2713,7 +2713,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The name of the data cloud disk. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with <code>http://</code> or <code>https://</code>.</p>
+             * <p>The name of the system cloud disk. It must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_ssdData</p>
@@ -2726,8 +2726,8 @@ public class CreateScalingConfigurationRequest extends Request {
             /**
              * <p>Specifies whether to encrypt the data cloud disk. Valid values:</p>
              * <ul>
-             * <li>true: encrypts the data cloud disk.</li>
-             * <li>false: does not encrypt the data cloud disk.</li>
+             * <li>true: encrypts the disk.</li>
+             * <li>false: does not encrypt the disk.</li>
              * </ul>
              * <p>Default value: false.</p>
              * 
@@ -2740,7 +2740,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The ID of the Key Management Service (KMS) key used by the data cloud disk.</p>
+             * <p>The ID of the KMS key corresponding to the data cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>0e478b7a-4262-4802-b8cb-00d3fb40****</p>
@@ -2751,12 +2751,12 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The settings of the performance level for the data cloud disk when it is an ESSD. Valid values:</p>
+             * <p>When the data cloud disk is an ESSD cloud disk, this parameter specifies the performance level of the cloud disk. Valid values:</p>
              * <ul>
-             * <li>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</li>
-             * <li>PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.</li>
-             * <li>PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.</li>
-             * <li>PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.</li>
+             * <li>PL0: A single ESSD delivers up to 10,000 random read/write IOPS.</li>
+             * <li>PL1: A single ESSD delivers up to 50,000 random read/write IOPS.</li>
+             * <li>PL2: A single ESSD delivers up to 100,000 random read/write IOPS.</li>
+             * <li>PL3: A single ESSD delivers up to 1,000,000 random read/write IOPS.</li>
              * </ul>
              * <blockquote>
              * <p>For more information about how to select the performance level of an ESSD, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSDs</a>.</p>
@@ -2773,7 +2773,7 @@ public class CreateScalingConfigurationRequest extends Request {
             /**
              * <p>The provisioned IOPS (Input/Output Operations Per Second) performance metrics of the data cloud disk.</p>
              * <blockquote>
-             * <p>IOPS indicates the number of I/O operations that can be processed per second. It measures the read and write capabilities of block storage. Unit: operations per second.</p>
+             * <p>IOPS refers to the number of I/O operations that can be processed per second, indicating the read/write capability of block storage. Unit: operations per second.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2792,7 +2792,7 @@ public class CreateScalingConfigurationRequest extends Request {
              * <li>cloud_essd: 20 to 32768.</li>
              * <li>ephemeral_ssd: 5 to 800.</li>
              * </ul>
-             * <p>If you specify this parameter, the disk size must be greater than or equal to the snapshot size specified by SnapshotId.</p>
+             * <p>After this parameter is specified, the disk size must be greater than or equal to the snapshot size (specified by SnapshotId).</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -2803,7 +2803,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The snapshot used to create the data cloud disk. If this parameter is specified, DataDisks.Size is ignored, and the actual size of the created disk is the size of the specified snapshot.</p>
+             * <p>The snapshot used to create the data cloud disk. After this parameter is specified, DataDisks.Size is ignored, and the actual size of the created disk is the size of the specified snapshot.</p>
              * <p>If the snapshot was created on or before July 15, 2013, the call is rejected and the InvalidSnapshot.TooOld error code is returned.</p>
              * 
              * <strong>example:</strong>
@@ -3179,14 +3179,14 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The number of vCPUs of the instance type in intelligent configuration mode. This parameter is used to filter instance types that meet your requirements. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</p>
+             * <p>The number of vCPUs for the instance type in intelligent configuration mode. This parameter is used to filter instance types that meet your requirements. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</p>
              * <p>Take note of the following items:</p>
              * <ul>
-             * <li><p>The InstancePatternInfos parameter is applicable only when the network type of the scaling group is VPC.</p>
+             * <li><p>The InstancePatternInfos parameter applies only to scaling groups whose network type is VPC.</p>
              * </li>
              * <li><p>You must configure both InstancePatternInfos.Cores and InstancePatternInfos.Memory when you use the InstancePatternInfos parameter.</p>
              * </li>
-             * <li><p>If you have already specified instance types by using the InstanceType or InstanceTypes parameter, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling preferentially uses the instance type that has the lowest price among the instance types that meet the requirements specified by the InstancePatternInfos parameter.</p>
+             * <li><p>If you have already specified instance types by using the InstanceType or InstanceTypes parameter, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling preferentially uses the instance type with the lowest price from the instance types that match the InstancePatternInfos parameter values for scale-out.</p>
              * </li>
              * </ul>
              * 
@@ -3236,7 +3236,7 @@ public class CreateScalingConfigurationRequest extends Request {
             /**
              * <p>The instance categorization. Valid values:</p>
              * <blockquote>
-             * <p>N indicates the Settings for multiple instance categories. Valid values of N: 1 to 10.</p>
+             * <p>N indicates that you can configure multiple instance categories in the Settings. Valid values of N: 1 to 10.</p>
              * </blockquote>
              * <ul>
              * <li>General-purpose: general-purpose.</li>
@@ -3252,7 +3252,7 @@ public class CreateScalingConfigurationRequest extends Request {
              * <li>Heterogeneous Service: heterogeneous service.</li>
              * <li>Compute-optimized with FPGA: FPGA-accelerated compute-optimized.</li>
              * <li>Compute-optimized with NPU: NPU-accelerated compute-optimized.</li>
-             * <li>ECS Bare Metal: ECS Bare Metal Instance.</li>
+             * <li>ECS Bare Metal: ECS bare metal server.</li>
              * <li>High Performance Compute: high-performance computing (HPC).</li>
              * </ul>
              */
@@ -3262,11 +3262,11 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The level of the instance family. This parameter is used to filter instance types that meet your requirements and takes effect when <code>CostOptimization</code> is enabled. Valid values:</p>
+             * <p>The level of the instance family. This parameter is used to filter instance types that meet your requirements and takes effect when CostOptimization is enabled. Valid values:</p>
              * <ul>
-             * <li>EntryLevel: shared instance types. These instance types are more cost-effective but cannot ensure consistent computing performance. They are suitable for scenarios where the CPU utilization is typically low. For more information, see <a href="https://help.aliyun.com/document_detail/108489.html">Shared instance families</a>.</li>
-             * <li>EnterpriseLevel: enterprise-level instance types. These instance types provide consistent performance and dedicated resources. They are suitable for scenarios that require high stability. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</li>
-             * <li>CreditEntryLevel: credit-based entry-level instance types, which are burstable instances. These instance types use CPU credits to ensure computing performance and are suitable for scenarios where the CPU utilization is typically low but occasionally bursts. For more information, see <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</li>
+             * <li>EntryLevel: shared instance types. These instance types are more cost-effective but cannot guarantee stable computing performance. They are suitable for scenarios with low CPU utilization. For more information, see <a href="https://help.aliyun.com/document_detail/108489.html">Shared instance families</a>.</li>
+             * <li>EnterpriseLevel: enterprise-level instance types. These instance types provide stable performance and dedicated resources, and are suitable for scenarios that require high stability. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</li>
+             * <li>CreditEntryLevel: burstable instance types. These instance types use CPU credits to ensure computing performance and are suitable for scenarios with low baseline CPU utilization and occasional CPU spikes. For more information, see <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3300,7 +3300,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of vCPUs of the instance type.</p>
+             * <p>The maximum number of vCPUs for the instance type.</p>
              * <blockquote>
              * <p>The value of MaximumCpuCoreCount cannot exceed four times the value of MinimumCpuCoreCount.</p>
              * </blockquote>
@@ -3336,7 +3336,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The memory size of the instance type in intelligent configuration mode. Unit: GiB. This parameter is used to filter instance types that meet your requirements.</p>
+             * <p>The memory size of the instance type in GiB in intelligent configuration mode. This parameter is used to filter instance types that meet your requirements.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -3347,7 +3347,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The minimum baseline vCPU computing performance (the sum of all vCPUs) for t5 and t6 burstable instances.</p>
+             * <p>The minimum baseline vCPU computing performance (sum of all vCPUs) for t5 and t6 burstable instances.</p>
              * 
              * <strong>example:</strong>
              * <p>12</p>
@@ -3358,7 +3358,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The minimum number of vCPUs of the instance type.</p>
+             * <p>The minimum number of vCPUs for the instance type.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -3369,7 +3369,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The minimum upper limit on the number of IPv6 addresses per elastic network interfaces (ENIs) or network interface controller (NIC) for the instance.</p>
+             * <p>The minimum upper limit on the number of IPv6 addresses per elastic network interfaces (ENIs) (network interface controller (NIC)) for the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -3380,7 +3380,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The minimum upper limit on the number of IPv4 addresses per elastic network interfaces (ENIs) or network interface controller (NIC) for the instance.</p>
+             * <p>The minimum upper limit on the number of IPv4 addresses per elastic network interfaces (ENIs) (network interface controller (NIC)) for the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -3391,7 +3391,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The minimum upper limit on the number of network interface controller (NIC) devices that can be mounted to the instance.</p>
+             * <p>The minimum upper limit on the number of elastic network interfaces (ENIs) that can be attached to the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -3413,7 +3413,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The minimum initial vCPU credit value for t5 and t6 burstable instances.</p>
+             * <p>The minimum initial vCPU credit for t5 and t6 burstable instances.</p>
              * 
              * <strong>example:</strong>
              * <p>12</p>
@@ -3541,7 +3541,7 @@ public class CreateScalingConfigurationRequest extends Request {
             } 
 
             /**
-             * <p>Specifies the CIDR blocks of the optional vSwitches when you add vSwitches in other zones.</p>
+             * <p>The CIDR blocks of the candidate vSwitches to be added when vSwitches in other zones are allowed.</p>
              */
             public Builder allowCidrBlocks(java.util.List<String> allowCidrBlocks) {
                 this.allowCidrBlocks = allowCidrBlocks;
@@ -3549,10 +3549,10 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to allow supplementing vSwitches in other zones.</p>
+             * <p>Specifies whether vSwitches in other zones can be added as candidates.</p>
              * <blockquote>
-             * <p>The instance types remain unchanged, and only new zones are used as candidates. If the scaling group cannot scale out in all selected zones due to issues such as insufficient stock, the system automatically adds vSwitches in new zones to the scaling group based on this configuration.
-             * For example, if the scaling group is configured with the cn-hangzhou-h and cn-hangzhou-g zones, and scale-out fails in both zones, Auto Scaling may create a vSwitch in the cn-hangzhou-k zone and add it to the scaling group based on real-time stock availability.</p>
+             * <p>The instance type remains unchanged, and only new zones are added as candidates. If the scaling group cannot scale out in any of the selected zones due to inventory shortages or other issues, vSwitches in new zones are automatically added to the scaling group based on this configuration.
+             * For example, if the scaling group is configured with the cn-hangzhou-h and cn-hangzhou-g zones and cannot scale out in either zone, Auto Scaling may create a vSwitch in the cn-hangzhou-k zone and add it to the scaling group based on real-time inventory.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -3564,9 +3564,9 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to allow supplementing instance types of other generations.</p>
+             * <p>Specifies whether instance types of other generations can be added as candidates.</p>
              * <ul>
-             * <li>For example, if the current instance type is ecs.c7.large, instance types such as ecs.c6.large and ecs.c8.large can be used as candidates after this feature is enabled.</li>
+             * <li>For example, if the current instance type is ecs.c7.large, enabling this option allows instance types such as ecs.c6.large and ecs.c8.large to be used as candidates.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3659,10 +3659,10 @@ public class CreateScalingConfigurationRequest extends Request {
             } 
 
             /**
-             * <p>When you need the scaling group to scale based on the capacity of the instance type, specify both this parameter and WeightedCapacity.</p>
-             * <p>This parameter specifies the instance type and overrides the instance type in the launch template. You can specify N instance types to extend the launch template to support N instance types. Valid values of N: 1 to 20.</p>
+             * <p>When you need the scaling group to scale based on the capacity of instance types, specify both this parameter and WeightedCapacity.</p>
+             * <p>This parameter is used to specify an instance type and overrides the instance type in the launch template. You can specify N instance types to extend the launch template to support N instance types. Valid values of N: 1 to 20.</p>
              * <blockquote>
-             * <p>This parameter takes effect only when LaunchTemplateId is specified.</p>
+             * <p>This parameter takes effect only when the LaunchTemplateId parameter is specified.</p>
              * </blockquote>
              * <p>Valid values of InstanceType: available ECS instance types.</p>
              * 
@@ -3675,10 +3675,10 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>When you need to specify the capacity of the instance type in the scaling configuration, specify this parameter after you specify InstanceTypeOverrides.InstanceType.</p>
-             * <p>This parameter specifies the weight of the instance type, which indicates the capacity that a single instance of the instance type provides in the scaling group. A greater weight indicates that fewer instances of this instance type are required to meet the expected capacity.</p>
-             * <p>Because instance types have different performance metrics such as the number of vCPUs and memory size, you can configure different weights for different instance types based on your business requirements.</p>
-             * <p>Example:</p>
+             * <p>When you need to specify the capacity of an instance type in the scaling configuration, specify this parameter after specifying InstanceTypeOverrides.InstanceType.</p>
+             * <p>This parameter is used to specify the weight of the instance type, which indicates the capacity that a single instance of this instance type represents in the scaling group. A larger weight means fewer instances of this instance type are required to meet the expected capacity.</p>
+             * <p>Because performance metrics such as the number of vCPUs and memory size vary among instance types, you can configure different weights for different instance types based on your requirements.</p>
+             * <p> Example:</p>
              * <ul>
              * <li>Current capacity: 0.</li>
              * <li>Expected capacity: 6.</li>
@@ -3686,7 +3686,7 @@ public class CreateScalingConfigurationRequest extends Request {
              * </ul>
              * <p>To meet the expected capacity, the scaling group scales out by adding two ecs.c5.xlarge instances.</p>
              * <blockquote>
-             * <p>During scale-out, the capacity of the scaling group cannot exceed the sum of the maximum capacity (MaxSize) and the maximum weight of the instance type.</p>
+             * <p>During scale-out, the capacity of the scaling group cannot exceed the sum of the maximum capacity (MaxSize) and the maximum weight of the instance types.</p>
              * </blockquote>
              * <p>Valid values of WeightedCapacity: 1 to 500.</p>
              * 
@@ -3810,7 +3810,7 @@ public class CreateScalingConfigurationRequest extends Request {
             } 
 
             /**
-             * <p>The elastic network interfaces (ENIs) type. When you use this parameter, you must use the NetworkInterfaces Settings for the primary network interface controller (NIC), and you cannot set the SecurityGroupId or SecurityGroupIds parameter. Valid values:</p>
+             * <p>The elastic network interfaces (ENIs) (network interface controller (NIC)) type. When you use this parameter, you must use the NetworkInterfaces Settings to configure the primary elastic network interfaces (ENIs) (network interface controller (NIC)), and you cannot configure the SecurityGroupId or SecurityGroupIds parameter. Valid values:</p>
              * <ul>
              * <li><p>Primary: primary elastic network interface (ENI).</p>
              * </li>
@@ -3828,7 +3828,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The number of randomly generated IPv6 addresses for the primary ENI.
+             * <p>The number of IPv6 addresses that are randomly generated for the primary ENI.
              * Take note of the following items:</p>
              * <ul>
              * <li><p>This parameter takes effect only when NetworkInterface.InstanceType is set to Primary. If NetworkInterface.InstanceType is set to Secondary or left empty, you cannot configure this parameter.</p>
@@ -3846,7 +3846,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The communication pattern of the network interface controller (NIC). Valid values of the parameter:</p>
+             * <p>The communication pattern of the network interface controller (NIC). parameter Valid values:</p>
              * <ul>
              * <li>Standard: uses the TCP communication pattern.</li>
              * <li>HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication pattern.</li>
@@ -3882,7 +3882,7 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The IDs of one or more security groups to which the elastic network interfaces (ENIs) belong.</p>
+             * <p>The IDs of one or more security groups to which the elastic network interfaces (ENIs) (network interface controller (NIC)) belongs.</p>
              */
             public Builder securityGroupIds(java.util.List<String> securityGroupIds) {
                 this.securityGroupIds = securityGroupIds;
@@ -3890,12 +3890,12 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The ID of the vSwitch to which the elastic network interfaces (ENIs) belong. N indicates the Settings for multiple vSwitches. Valid values of N: 1 to 10.</p>
+             * <p>The ID of the vSwitch to which the elastic network interfaces (ENIs) (network interface controller (NIC)) belongs. N indicates that you can configure multiple vSwitches in the Settings. Valid values of N: 1 to 10.</p>
              * <p>Take note of the following items:</p>
              * <ul>
              * <li>If InstanceType is set to Primary, you cannot set this parameter. The default value is the vSwitch to which the instance belongs.</li>
              * <li>If InstanceType is set to Secondary or left empty, this parameter is optional.</li>
-             * <li>The system selects a vSwitch that is in the same zone as the primary network interface controller (NIC) and has the most active IP addresses.</li>
+             * <li>The system selects a vSwitch that is in the same zone as the primary elastic network interface (ENI) and has the most active IP addresses.</li>
              * </ul>
              */
             public Builder vSwitchIds(java.util.List<String> vSwitchIds) {
@@ -4057,7 +4057,7 @@ public class CreateScalingConfigurationRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the private pool, which is the ID of the elasticity assurance or capacity reservation service. You can only specify the ID of a private pool in Target mode, and you cannot specify this parameter together with PrivatePoolTags.</p>
+             * <p>The ID of the private pool, which is the ID of the elasticity assurance or capacity reservation. You can only specify the ID of a private pool in Target mode for this parameter, and you cannot specify this parameter together with PrivatePoolTags.</p>
              */
             public Builder privatePoolIds(java.util.List<String> privatePoolIds) {
                 this.privatePoolIds = privatePoolIds;
@@ -4068,7 +4068,7 @@ public class CreateScalingConfigurationRequest extends Request {
              * <p>Filters available Target private pools by tag. Valid values of N: 1 to 20.
              * Note:</p>
              * <ul>
-             * <li>When you configure this parameter, the system filters private pools from the Target private pools associated with your account. The filtered private pools must match the tags and meet the scaling group constraints, such as zone and instance type.</li>
+             * <li>When you configure this parameter, the system filters private pools that match the tags and meet the scaling group constraints (such as zone and instance type) only from the Target private pools associated with your account.</li>
              * <li>Tag matching rule: The private pool must match all specified tags.</li>
              * <li>You cannot specify this parameter together with PrivatePoolIds.</li>
              * </ul>
@@ -4079,15 +4079,15 @@ public class CreateScalingConfigurationRequest extends Request {
             }
 
             /**
-             * <p>Resource pools include private pools generated after the elasticity assurance or capacity reservation service takes effect, as well as public pools. They are available for selection when the instance starts. Valid values:</p>
+             * <p>Resource pools include private pools generated after elasticity assurances or capacity reservations take effect, as well as public pools. You can select a resource pool when the instance starts. Valid values:</p>
              * <ul>
-             * <li><p>PrivatePoolFirst: private pools take precedence. When you select this policy, if ResourcePoolOptions.PrivatePoolIds is specified or the PrivatePoolTags condition is met, the corresponding private pool is preferentially used. If no private pool is specified or the specified private pool has insufficient capacity, the system automatically matches an open private pool. If no eligible private pool is available, the public pool is used to create the instance.</p>
+             * <li><p>PrivatePoolFirst: private pool first. When you select this policy, if ResourcePoolOptions.PrivatePoolIds is specified or the PrivatePoolTags condition is met, the corresponding private pool is preferentially used. If no private pool is specified or the specified private pool has insufficient capacity, an open private pool is automatically matched. If no eligible private pool is available, the public pool is used to create the instance.</p>
              * </li>
-             * <li><p>PrivatePoolOnly: only private pools are used. When you select this policy, you must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pool has insufficient capacity, the instance fails to start.</p>
+             * <li><p>PrivatePoolOnly: private pool only. When you select this policy, you must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pool has insufficient capacity, the instance fails to start.</p>
              * </li>
-             * <li><p>PublicPoolFirst: public pool resources take precedence. The public pool is preferentially used to create the instance. When public pool resources are insufficient, private pool resources are used as a supplement. The system preferentially and automatically matches an open private pool. If no eligible private pool is available, the specified ResourcePoolOptions.PrivatePoolIds or a Target private pool that meets the PrivatePoolTags condition is used. (This policy is in invitational preview and is not supported yet.)</p>
+             * <li><p>PublicPoolFirst: public pool first. The public pool is preferentially used to create the instance. When public pool resources are insufficient, private pool resources are used as a supplement. An open private pool is preferentially and automatically matched. If no eligible private pool is available, the specified ResourcePoolOptions.PrivatePoolIds or a Target private pool that meets the PrivatePoolTags condition is used. (This policy is in invitational preview and is not supported.)</p>
              * </li>
-             * <li><p>None: no resource pool policy is used.</p>
+             * <li><p>None: does not use a resource pool policy.</p>
              * </li>
              * </ul>
              * <p>Default value: None.</p>
@@ -4117,8 +4117,12 @@ public class CreateScalingConfigurationRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("ConfidentialComputingMode")
         private String confidentialComputingMode;
 
+        @com.aliyun.core.annotation.NameInMap("TrustedSystemMode")
+        private String trustedSystemMode;
+
         private SecurityOptions(Builder builder) {
             this.confidentialComputingMode = builder.confidentialComputingMode;
+            this.trustedSystemMode = builder.trustedSystemMode;
         }
 
         public static Builder builder() {
@@ -4136,14 +4140,23 @@ public class CreateScalingConfigurationRequest extends Request {
             return this.confidentialComputingMode;
         }
 
+        /**
+         * @return trustedSystemMode
+         */
+        public String getTrustedSystemMode() {
+            return this.trustedSystemMode;
+        }
+
         public static final class Builder {
             private String confidentialComputingMode; 
+            private String trustedSystemMode; 
 
             private Builder() {
             } 
 
             private Builder(SecurityOptions model) {
                 this.confidentialComputingMode = model.confidentialComputingMode;
+                this.trustedSystemMode = model.trustedSystemMode;
             } 
 
             /**
@@ -4158,6 +4171,30 @@ public class CreateScalingConfigurationRequest extends Request {
              */
             public Builder confidentialComputingMode(String confidentialComputingMode) {
                 this.confidentialComputingMode = confidentialComputingMode;
+                return this;
+            }
+
+            /**
+             * <p>The trusted system pattern. Valid value: vTPM.<br>Currently, the trusted system pattern supports the following instance families: </p>
+             * <ul>
+             * <li>g7, c7, and r7.  </li>
+             * <li>security-enhanced instance family: g7t, c7t, and r7t.</li>
+             * </ul>
+             * <p>When you create an ECS instance of these instance families, you must configure this parameter in the Settings. Details:  </p>
+             * <ul>
+             * <li>If you use the Alibaba Cloud trusted system, set this parameter to vTPM so that the instance can complete trusted verification through the Alibaba Cloud trusted system upon startup.  </li>
+             * <li>If you do not use the Alibaba Cloud trusted system, you can leave this parameter unconfigured in the Settings. However, note that if the ECS instance you create uses the Enclave confidential computing pattern (SecurityOptions.ConfidentialComputingMode=Enclave), the trusted system is also enabled for the instance.</li>
+             * </ul>
+             * <blockquote>
+             * <p>Note: If you specify an instance as a trusted instance when you create it, you can only use images that support the trusted system when you replace the system cloud disk.</p>
+             * </blockquote>
+             * <p>For more information about the trusted system, see <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/overview-of-trusted-computing-capabilities">Overview of the trusted feature for security-enhanced instances</a>. &lt;props=&quot;intl&quot;&gt;Published only on the international site.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vTPM</p>
+             */
+            public Builder trustedSystemMode(String trustedSystemMode) {
+                this.trustedSystemMode = trustedSystemMode;
                 return this;
             }
 
