@@ -106,8 +106,10 @@ public class DescribeCustomEventAttributeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code.
-         * A value of 200 indicates success.</p>
+         * <p>The status code.</p>
+         * <blockquote>
+         * <p>A value of 200 indicates success.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -148,11 +150,11 @@ public class DescribeCustomEventAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation is successful. Valid values:</p>
+         * <p>Indicates whether the operation was successful. Valid values:</p>
          * <ul>
-         * <li><p>true: Successful.</p>
+         * <li><p>true: The operation was successful.</p>
          * </li>
-         * <li><p>false: Failed.</p>
+         * <li><p>false: The operation failed.</p>
          * </li>
          * </ul>
          * 

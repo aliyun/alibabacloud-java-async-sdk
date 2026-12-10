@@ -79,9 +79,6 @@ public class AddTagsRequest extends Request {
          * <p>Valid values of N: 1 to 20.</p>
          * <p>For more information about how to obtain the ID of an application group, see <a href="https://help.aliyun.com/document_detail/2513168.html">DescribeMonitorGroups</a>.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>7301****</p>
          */
         public Builder groupIds(java.util.List<String> groupIds) {
             this.putQueryParameter("GroupIds", groupIds);
@@ -162,10 +159,10 @@ public class AddTagsRequest extends Request {
 
             /**
              * <p>The tag key.</p>
-             * <p>Valid values of N: 1 to 3. The tag key must be 1 to 64 characters in length.</p>
+             * <p>Valid values of N: 1 to 3. The key must be 1 to 64 characters in length.</p>
              * <p>You can enter a new tag key or use an existing tag key in CloudMonitor. For more information about how to obtain tag keys, see <a href="https://help.aliyun.com/document_detail/2513189.html">DescribeTagKeyList</a>.</p>
              * <blockquote>
-             * <p>The tag key cannot start with <code>aliyun</code> or <code>acs:</code>. You must specify both the tag key (<code>Tag.N.Key</code>) and the tag value (<code>Tag.N.Value</code>).</p>
+             * <p>The key cannot start with <code>aliyun</code> or <code>acs:</code>. You must specify both the tag key (<code>Tag.N.Key</code>) and the tag value (<code>Tag.N.Value</code>).</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -179,10 +176,10 @@ public class AddTagsRequest extends Request {
 
             /**
              * <p>The tag value.</p>
-             * <p>Valid values of N: 1 to 3. The tag value must be 1 to 64 characters in length.</p>
+             * <p>Valid values of N: 1 to 3. The value must be 1 to 64 characters in length.</p>
              * <p>You can enter a new tag value or use an existing tag value in CloudMonitor. For more information about how to obtain tag values, see <a href="https://help.aliyun.com/document_detail/2513188.html">DescribeTagValueList</a>.</p>
              * <blockquote>
-             * <p>The tag value cannot start with <code>aliyun</code> or <code>acs:</code>. You must specify both the tag key (<code>Tag.N.Key</code>) and the tag value (<code>Tag.N.Value</code>).</p>
+             * <p>The value cannot start with <code>aliyun</code> or <code>acs:</code>. You must specify both the tag key (<code>Tag.N.Key</code>) and the tag value (<code>Tag.N.Value</code>).</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 

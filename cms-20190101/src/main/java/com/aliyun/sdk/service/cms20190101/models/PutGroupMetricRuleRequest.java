@@ -368,7 +368,7 @@ public class PutGroupMetricRuleRequest extends Request {
 
         /**
          * <p>The abbreviation of the Alibaba Cloud service name.</p>
-         * <p>For information about how to obtain the abbreviation of the Alibaba Cloud service name, see <code>metricCategory</code> in the <code>Labels</code> response parameter of the <a href="https://help.aliyun.com/document_detail/114916.html">DescribeProjectMeta</a> operation.</p>
+         * <p>For more information about how to obtain the abbreviation of an Alibaba Cloud service name, see the <code>metricCategory</code> field in the <code>Labels</code> response parameter of the <a href="https://help.aliyun.com/document_detail/114916.html">DescribeProjectMeta</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>ECS</p>
@@ -380,10 +380,10 @@ public class PutGroupMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>Ensures the idempotence of the request. You can generate a unique value for this parameter from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can generate the value from your client. Make sure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>550e8400-e29b-41d4-a716-446655440000</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -419,8 +419,8 @@ public class PutGroupMetricRuleRequest extends Request {
         /**
          * <p>Specifies whether to only precheck the request. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: sends a precheck request. The system does not bind the security group to the instance. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the <code>DryRunOperation</code> error code.</li>
-         * <li><strong>false</strong>: sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation. This is the default value.</li>
+         * <li><strong>true</strong>: A check request is sent, and no security group is associated with the instance. Check items include whether required parameters are specified, the request format, and service limits. If the check fails, an error is returned. If the check succeeds, the error code <code>DryRunOperation</code> is returned.</li>
+         * <li><strong>false</strong>: A normal request is sent. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -471,8 +471,8 @@ public class PutGroupMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>The application group ID.</p>
-         * <p>For information about how to obtain the application group ID, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</p>
+         * <p>The ID of the application group.</p>
+         * <p>For more information about how to obtain the ID of an application group, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -487,7 +487,7 @@ public class PutGroupMetricRuleRequest extends Request {
         /**
          * <p>The detection period of the alert rule. Unit: seconds.</p>
          * <blockquote>
-         * <p>Set the detection period of the alert rule to the same value as the data reporting period. If the detection period is shorter than the data reporting period, alerts cannot be triggered due to insufficient data.</p>
+         * <p>Set the detection period of the alert rule to the same as the data reporting period. If the detection period is shorter than the data reporting period, alerts may not be triggered due to insufficient data.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -510,8 +510,8 @@ public class PutGroupMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>The metric name.</p>
-         * <p>For information about how to obtain the metric name, see <a href="https://help.aliyun.com/document_detail/98846.html">DescribeMetricMetaList</a> or <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
+         * <p>The name of the metric.</p>
+         * <p>For more information about how to obtain the name of a metric, see <a href="https://help.aliyun.com/document_detail/98846.html">DescribeMetricMetaList</a> or <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -525,7 +525,7 @@ public class PutGroupMetricRuleRequest extends Request {
 
         /**
          * <p>The namespace of the Alibaba Cloud service.</p>
-         * <p>For information about how to obtain the namespace of the Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/98846.html">DescribeMetricMetaList</a> or <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
+         * <p>For more information about how to obtain the namespace of an Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/98846.html">DescribeMetricMetaList</a> or <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -540,9 +540,9 @@ public class PutGroupMetricRuleRequest extends Request {
         /**
          * <p>The action to take when no monitoring data is available. Valid values:</p>
          * <ul>
-         * <li>KEEP_LAST_STATE: no action is taken. This is the default value.</li>
-         * <li>INSUFFICIENT_DATA: an alert indicating no data is triggered.</li>
-         * <li>OK: normal.</li>
+         * <li>KEEP_LAST_STATE: No action is taken. This is the default value.</li>
+         * <li>INSUFFICIENT_DATA: An alert indicating that no data is available is triggered.</li>
+         * <li>OK: A normal status is reported.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -555,7 +555,7 @@ public class PutGroupMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>The time range during which the alert rule is inactive.</p>
+         * <p>The inactive time range of the alert rule.</p>
          * 
          * <strong>example:</strong>
          * <p>00:00-05:30</p>
@@ -568,7 +568,7 @@ public class PutGroupMetricRuleRequest extends Request {
 
         /**
          * <p>The advanced settings.</p>
-         * <p>Format: <code>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;}</code>. Example: <code>{&quot;NotSendOK&quot;:true}</code>, which specifies whether to send alert recovery notifications. The key is <code>NotSendOK</code>, and the value is <code>true</code> (do not send) or <code>false</code> (send, default).</p>
+         * <p>Format: <code>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;}</code>. Example: <code>{&quot;NotSendOK&quot;:true}</code>, which specifies whether to send alert recovery notifications. The key is <code>NotSendOK</code>, and the value is <code>true</code> (do not send) or <code>false</code> (send, which is the default).</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;NotSendOK&quot;:true}</p>
@@ -593,11 +593,11 @@ public class PutGroupMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>The alert rule ID.</p>
+         * <p>The ID of the alert rule.</p>
          * <ul>
-         * <li><p>When you create an alert rule for the application group, enter the alert rule ID.</p>
+         * <li><p>If you create an alert rule for the application group, enter the ID of the alert rule.</p>
          * </li>
-         * <li><p>When you modify a specified alert rule in the application group, you must obtain the alert rule ID. For information about how to obtain the alert rule ID, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</p>
+         * <li><p>If you modify a specified alert rule in the application group, you must obtain the ID of the alert rule. For more information about how to obtain the ID of an alert rule, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</p>
          * </li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -612,11 +612,11 @@ public class PutGroupMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>The alert rule name.</p>
+         * <p>The name of the alert rule.</p>
          * <ul>
-         * <li><p>When you create an alert rule for the application group, enter the alert rule name.</p>
+         * <li><p>If you create an alert rule for the application group, enter the name of the alert rule.</p>
          * </li>
-         * <li><p>When you modify a specified alert rule in the application group, you must obtain the alert rule name. For information about how to obtain the alert rule name, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</p>
+         * <li><p>If you modify a specified alert rule in the application group, you must obtain the name of the alert rule. For more information about how to obtain the name of an alert rule, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</p>
          * </li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -631,7 +631,7 @@ public class PutGroupMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>The mute period.</p>
+         * <p>The mute for epoch.</p>
          * <p>Unit: seconds. Default value: 86400.</p>
          * 
          * <strong>example:</strong>
@@ -644,7 +644,7 @@ public class PutGroupMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>The alert callback URL.</p>
+         * <p>The webhook URL that is called when an alert is triggered.</p>
          * <p>Enter a publicly accessible URL. CloudMonitor pushes alert notifications to this URL by sending POST requests. Only HTTP is supported.</p>
          * 
          * <strong>example:</strong>
@@ -742,19 +742,19 @@ public class PutGroupMetricRuleRequest extends Request {
             } 
 
             /**
-             * <p>The threshold comparison operator for Critical alerts. Valid values:</p>
+             * <p>The comparison operator for the Critical-level threshold. Valid values:</p>
              * <ul>
-             * <li>GreaterThanOrEqualToThreshold: greater than or equal to the threshold.</li>
-             * <li>GreaterThanThreshold: greater than the threshold.</li>
-             * <li>LessThanOrEqualToThreshold: less than or equal to the threshold.</li>
-             * <li>LessThanThreshold: less than the threshold.</li>
-             * <li>NotEqualToThreshold: not equal to the threshold.</li>
-             * <li>GreaterThanYesterday: greater than the metric value at the same time yesterday.</li>
-             * <li>LessThanYesterday: less than the metric value at the same time yesterday.</li>
-             * <li>GreaterThanLastWeek: greater than the metric value at the same time last week.</li>
-             * <li>LessThanLastWeek: less than the metric value at the same time last week.</li>
-             * <li>GreaterThanLastPeriod: greater than the metric value in the last period.</li>
-             * <li>LessThanLastPeriod: less than the metric value in the last period.</li>
+             * <li>GreaterThanOrEqualToThreshold: greater than or equal to.</li>
+             * <li>GreaterThanThreshold: greater than.</li>
+             * <li>LessThanOrEqualToThreshold: less than or equal to.</li>
+             * <li>LessThanThreshold: less than.</li>
+             * <li>NotEqualToThreshold: not equal to.</li>
+             * <li>GreaterThanYesterday: greater than the value at the same time yesterday.</li>
+             * <li>LessThanYesterday: less than the value at the same time yesterday.</li>
+             * <li>GreaterThanLastWeek: greater than the value at the same time last week.</li>
+             * <li>LessThanLastWeek: less than the value at the same time last week.</li>
+             * <li>GreaterThanLastPeriod: greater than the value in the last period.</li>
+             * <li>LessThanLastPeriod: less than the value in the last period.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -766,8 +766,8 @@ public class PutGroupMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The statistical method for Critical alerts. Separate multiple statistical methods with commas (,).</p>
-             * <p>The valid values of this parameter are determined by the <code>Statistics</code> column corresponding to the <code>MetricName</code> of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For information about how to obtain the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
+             * <p>The statistical method for Critical-level alerts. Separate multiple statistical methods with commas (,).</p>
+             * <p>The valid values of this parameter are determined by the <code>Statistics</code> column that corresponds to the <code>MetricName</code> of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>Average</p>
@@ -778,7 +778,7 @@ public class PutGroupMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The threshold for Critical alerts.</p>
+             * <p>The threshold for Critical-level alerts.</p>
              * 
              * <strong>example:</strong>
              * <p>90</p>
@@ -789,7 +789,7 @@ public class PutGroupMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The number of retries for Critical alerts.</p>
+             * <p>The number of retries for Critical-level alerts.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -885,19 +885,19 @@ public class PutGroupMetricRuleRequest extends Request {
             } 
 
             /**
-             * <p>The threshold comparison operator for Info alerts. Valid values:</p>
+             * <p>The comparison operator for the Info-level threshold. Valid values:</p>
              * <ul>
-             * <li>GreaterThanOrEqualToThreshold: greater than or equal to the threshold.</li>
-             * <li>GreaterThanThreshold: greater than the threshold.</li>
-             * <li>LessThanOrEqualToThreshold: less than or equal to the threshold.</li>
-             * <li>LessThanThreshold: less than the threshold.</li>
-             * <li>NotEqualToThreshold: not equal to the threshold.</li>
-             * <li>GreaterThanYesterday: greater than the metric value at the same time yesterday.</li>
-             * <li>LessThanYesterday: less than the metric value at the same time yesterday.</li>
-             * <li>GreaterThanLastWeek: greater than the metric value at the same time last week.</li>
-             * <li>LessThanLastWeek: less than the metric value at the same time last week.</li>
-             * <li>GreaterThanLastPeriod: greater than the metric value in the last period.</li>
-             * <li>LessThanLastPeriod: less than the metric value in the last period.</li>
+             * <li>GreaterThanOrEqualToThreshold: greater than or equal to.</li>
+             * <li>GreaterThanThreshold: greater than.</li>
+             * <li>LessThanOrEqualToThreshold: less than or equal to.</li>
+             * <li>LessThanThreshold: less than.</li>
+             * <li>NotEqualToThreshold: not equal to.</li>
+             * <li>GreaterThanYesterday: greater than the value at the same time yesterday.</li>
+             * <li>LessThanYesterday: less than the value at the same time yesterday.</li>
+             * <li>GreaterThanLastWeek: greater than the value at the same time last week.</li>
+             * <li>LessThanLastWeek: less than the value at the same time last week.</li>
+             * <li>GreaterThanLastPeriod: greater than the value in the last period.</li>
+             * <li>LessThanLastPeriod: less than the value in the last period.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -909,8 +909,8 @@ public class PutGroupMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The statistical method for Info alerts. Separate multiple statistical methods with commas (,).</p>
-             * <p>The valid values of this parameter are determined by the <code>Statistics</code> column corresponding to the <code>MetricName</code> of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For information about how to obtain the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
+             * <p>The statistical method for Info-level alerts. Separate multiple statistical methods with commas (,).</p>
+             * <p>The valid values of this parameter are determined by the <code>Statistics</code> column that corresponds to the <code>MetricName</code> of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>Average</p>
@@ -921,7 +921,7 @@ public class PutGroupMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The threshold for Info alerts.</p>
+             * <p>The threshold for Info-level alerts.</p>
              * 
              * <strong>example:</strong>
              * <p>90</p>
@@ -932,7 +932,7 @@ public class PutGroupMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The number of retries for Info alerts.</p>
+             * <p>The number of retries for Info-level alerts.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1028,19 +1028,19 @@ public class PutGroupMetricRuleRequest extends Request {
             } 
 
             /**
-             * <p>The threshold comparison operator for Warn alerts. Valid values:</p>
+             * <p>The comparison operator for the Warn-level threshold. Valid values:</p>
              * <ul>
-             * <li>GreaterThanOrEqualToThreshold: greater than or equal to the threshold.</li>
-             * <li>GreaterThanThreshold: greater than the threshold.</li>
-             * <li>LessThanOrEqualToThreshold: less than or equal to the threshold.</li>
-             * <li>LessThanThreshold: less than the threshold.</li>
-             * <li>NotEqualToThreshold: not equal to the threshold.</li>
-             * <li>GreaterThanYesterday: greater than the metric value at the same time yesterday.</li>
-             * <li>LessThanYesterday: less than the metric value at the same time yesterday.</li>
-             * <li>GreaterThanLastWeek: greater than the metric value at the same time last week.</li>
-             * <li>LessThanLastWeek: less than the metric value at the same time last week.</li>
-             * <li>GreaterThanLastPeriod: greater than the metric value in the last period.</li>
-             * <li>LessThanLastPeriod: less than the metric value in the last period.</li>
+             * <li>GreaterThanOrEqualToThreshold: greater than or equal to.</li>
+             * <li>GreaterThanThreshold: greater than.</li>
+             * <li>LessThanOrEqualToThreshold: less than or equal to.</li>
+             * <li>LessThanThreshold: less than.</li>
+             * <li>NotEqualToThreshold: not equal to.</li>
+             * <li>GreaterThanYesterday: greater than the value at the same time yesterday.</li>
+             * <li>LessThanYesterday: less than the value at the same time yesterday.</li>
+             * <li>GreaterThanLastWeek: greater than the value at the same time last week.</li>
+             * <li>LessThanLastWeek: less than the value at the same time last week.</li>
+             * <li>GreaterThanLastPeriod: greater than the value in the last period.</li>
+             * <li>LessThanLastPeriod: less than the value in the last period.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1052,8 +1052,8 @@ public class PutGroupMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The statistical method for Warn alerts. Separate multiple statistical methods with commas (,).</p>
-             * <p>The valid values of this parameter are determined by the <code>Statistics</code> column corresponding to the <code>MetricName</code> of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For information about how to obtain the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
+             * <p>The statistical method for Warn-level alerts. Separate multiple statistical methods with commas (,).</p>
+             * <p>The valid values of this parameter are determined by the <code>Statistics</code> column that corresponds to the <code>MetricName</code> of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>Average</p>
@@ -1064,7 +1064,7 @@ public class PutGroupMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The threshold for Warn alerts.</p>
+             * <p>The threshold for Warn-level alerts.</p>
              * 
              * <strong>example:</strong>
              * <p>90</p>
@@ -1075,7 +1075,7 @@ public class PutGroupMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The number of retries for Warn alerts.</p>
+             * <p>The number of retries for Warn-level alerts.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>

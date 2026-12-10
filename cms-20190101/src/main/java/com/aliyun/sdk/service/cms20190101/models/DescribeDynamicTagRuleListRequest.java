@@ -142,7 +142,7 @@ public class DescribeDynamicTagRuleListRequest extends Request {
 
         /**
          * <p>The page number.</p>
-         * <p>Start value: 1. Default value: 1.</p>
+         * <p>Starting value: 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -154,8 +154,8 @@ public class DescribeDynamicTagRuleListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
-         * <p>Start value: 1. Default value: 30.</p>
+         * <p>The number of entries per page.</p>
+         * <p>Starting value: 1. Default value: 30.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -180,7 +180,7 @@ public class DescribeDynamicTagRuleListRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the tag.</p>
+         * <p>The region ID to which the tag belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>

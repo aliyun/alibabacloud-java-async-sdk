@@ -233,7 +233,7 @@ public class PutLogMonitorRequest extends Request {
         } 
 
         /**
-         * <p>The aggregate function definitions.</p>
+         * <p>The definition of the aggregation calculation.</p>
          * <p>This parameter is required.</p>
          */
         public Builder aggregates(java.util.List<Aggregates> aggregates) {
@@ -255,7 +255,7 @@ public class PutLogMonitorRequest extends Request {
         }
 
         /**
-         * <p>The dimensions used for spatial aggregation. This is equivalent to the Group By clause in SQL, which groups monitoring data by specified dimensions. If no dimension is specified, all monitoring data is aggregated based on the aggregate function.</p>
+         * <p>The spatial dimension aggregation for data. This is equivalent to the GROUP BY clause in SQL, which groups monitoring data based on specified dimensions. If no dimension is selected for GROUP BY, all monitoring data is aggregated based on the aggregation method.</p>
          */
         public Builder groupbys(java.util.List<Groupbys> groupbys) {
             this.putQueryParameter("Groupbys", groupbys);
@@ -264,7 +264,7 @@ public class PutLogMonitorRequest extends Request {
         }
 
         /**
-         * <p>The ID of the log monitoring metric.</p>
+         * <p>The ID of the log monitoring task.</p>
          * 
          * <strong>example:</strong>
          * <p>16****</p>
@@ -276,15 +276,15 @@ public class PutLogMonitorRequest extends Request {
         }
 
         /**
-         * <p>The extended field. The extended field provides arithmetic operations on the results of the statistical methods.</p>
-         * <p>For example, if you configure the total number of HTTP status code requests (TotalNumber) and the number of requests with HTTP status codes greater than 499 (5xxNumber) in the statistical methods, you can use the extended field to calculate the server error rate: 5xxNumber/TotalNumber*100.</p>
-         * <p>JSON format: {&quot;extend&quot;:{&quot;errorPercent&quot;:&quot;5xxNumber/TotalNumber*100&quot;}}. Field description:</p>
+         * <p>The extended field. The extended field provides arithmetic operations for the results of statistical methods.</p>
+         * <p>For example, if you configure the total number of HTTP status code requests (TotalNumber) and the number of requests with an HTTP status code greater than 499 (5xxNumber) in the statistical method, you can use the extended field to calculate the server error rate: 5xxNumber/TotalNumber*100.</p>
+         * <p>JSON format: {&quot;extend&quot;:{&quot;errorPercent&quot;:&quot;5xxNumber/TotalNumber*100&quot;}}. The fields are described as follows:</p>
          * <ul>
          * <li><p>extend: required.</p>
          * </li>
-         * <li><p>errorPercent: the alias of the new field generated from the calculation result. You can specify a custom name. </p>
+         * <li><p>errorPercent: the alias of the new field generated from the calculation result. You can name it based on your actual needs. </p>
          * </li>
-         * <li><p>errorPercent: the calculation expression for existing fields.</p>
+         * <li><p>errorPercent: the calculation expression of the existing field.</p>
          * </li>
          * </ul>
          * 
@@ -298,7 +298,7 @@ public class PutLogMonitorRequest extends Request {
         }
 
         /**
-         * <p>The metric name. For information about the metrics supported by CloudMonitor for Alibaba Cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
+         * <p>The name of the metric. For more information about the metrics supported by CloudMonitor for Alibaba Cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -311,7 +311,7 @@ public class PutLogMonitorRequest extends Request {
         }
 
         /**
-         * <p>The name of the Log Service Logstore.</p>
+         * <p>The name of the Simple Log Service Logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -324,7 +324,7 @@ public class PutLogMonitorRequest extends Request {
         }
 
         /**
-         * <p>The name of the Log Service project.</p>
+         * <p>The name of the Simple Log Service project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -337,7 +337,7 @@ public class PutLogMonitorRequest extends Request {
         }
 
         /**
-         * <p>The region where the Log Service project resides.</p>
+         * <p>The region where the Simple Log Service project resides.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -350,7 +350,7 @@ public class PutLogMonitorRequest extends Request {
         }
 
         /**
-         * <p>The tumbling window size for pre-aggregation. Unit: seconds. CloudMonitor performs an aggregation calculation on the data at the specified interval.</p>
+         * <p>The precomputation window time. Unit: seconds. CloudMonitor performs an aggregation calculation on the data at the defined precomputation time.</p>
          * 
          * <strong>example:</strong>
          * <p>60,300</p>
@@ -374,7 +374,7 @@ public class PutLogMonitorRequest extends Request {
         }
 
         /**
-         * <p>The filter rules, used together with ValueFilterRelation. This is equivalent to the Where clause in SQL. If this parameter is not specified, all data is processed. For example, if the log contains Level and Error fields and you want to count the number of Error occurrences per minute, you can define the statistical method to sum the Level field with the condition Level=Error.</p>
+         * <p>The filtering rule for screening, used together with ValueFilterRelation. This is equivalent to the WHERE clause in SQL. If you do not specify this parameter, all data is processed. For example, if the log contains the Level and Error fields and you want to count the number of times Error occurs per minute, you can define the statistical method as summing Level where Level=Error.</p>
          */
         public Builder valueFilter(java.util.List<ValueFilter> valueFilter) {
             this.putQueryParameter("ValueFilter", valueFilter);
@@ -383,11 +383,11 @@ public class PutLogMonitorRequest extends Request {
         }
 
         /**
-         * <p>The logical operator used to combine log filter conditions. Valid values:</p>
+         * <p>The filter condition for log filtering. Valid values:</p>
          * <ul>
-         * <li><p>and</p>
+         * <li><p>and: AND.</p>
          * </li>
-         * <li><p>or</p>
+         * <li><p>or: OR.</p>
          * </li>
          * </ul>
          * <blockquote>
@@ -480,7 +480,7 @@ public class PutLogMonitorRequest extends Request {
             } 
 
             /**
-             * <p>The alias of the aggregate function. Valid values of N: 1 to 10.</p>
+             * <p>The alias of the aggregation calculation. Valid values of N: 1 to 10.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -492,7 +492,7 @@ public class PutLogMonitorRequest extends Request {
             }
 
             /**
-             * <p>The name of the original field for aggregation. Valid values of N: 1 to 10.</p>
+             * <p>The original field name for the aggregation calculation. Valid values of N: 1 to 10.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -504,16 +504,16 @@ public class PutLogMonitorRequest extends Request {
             }
 
             /**
-             * <p>The statistical method used to aggregate log data within a statistical period. Valid values of N: 1 to 10. Valid values:</p>
+             * <p>The statistical method used to aggregate log data within the calculation period. Valid values of N: 1 to 10. Valid values:</p>
              * <ul>
-             * <li>count: counts the number of occurrences.</li>
-             * <li>sum: calculates the sum.</li>
-             * <li>avg: calculates the average.</li>
-             * <li>max: returns the maximum value.</li>
-             * <li>min: returns the minimum value.</li>
-             * <li>countps: calculates the average count per second for the specified field within the statistical period.</li>
-             * <li>sumps: calculates the average sum per second for the specified field within the statistical period.</li>
-             * <li>distinct: counts the number of occurrences of the specified field after deduplication within the statistical period.</li>
+             * <li>count: count.</li>
+             * <li>sum: sum.</li>
+             * <li>avg: average value.</li>
+             * <li>max: maximum value.</li>
+             * <li>min: minimum value.</li>
+             * <li>countps: the average count per second for the specified field within the statistical period.</li>
+             * <li>sumps: the average sum per second for the specified field within the statistical period.</li>
+             * <li>distinct: the number of times the specified field appears within the statistical period after deduplication.</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -585,7 +585,7 @@ public class PutLogMonitorRequest extends Request {
             } 
 
             /**
-             * <p>The alias of the Group By field. Valid values of N: 1 to 10.</p>
+             * <p>The alias for GROUP BY. Valid values of N: 1 to 10.</p>
              * 
              * <strong>example:</strong>
              * <p>CPUUtilization</p>
@@ -596,7 +596,7 @@ public class PutLogMonitorRequest extends Request {
             }
 
             /**
-             * <p>The name of the Group By field. Valid values of N: 1 to 10.</p>
+             * <p>The field name for GROUP BY. Valid values of N: 1 to 10.</p>
              * 
              * <strong>example:</strong>
              * <p>cpu</p>
@@ -679,7 +679,7 @@ public class PutLogMonitorRequest extends Request {
             } 
 
             /**
-             * <p>The name of the log field to match. Valid values of N: 1 to 10.</p>
+             * <p>The name of the field matched in the log. Valid values of N: 1 to 10.</p>
              * 
              * <strong>example:</strong>
              * <p>lh_source</p>
@@ -709,7 +709,7 @@ public class PutLogMonitorRequest extends Request {
             }
 
             /**
-             * <p>The value of the log field to match. Valid values of N: 1 to 10.</p>
+             * <p>The value of the field matched in the log. Valid values of N: 1 to 10.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>

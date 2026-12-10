@@ -60,7 +60,7 @@ public class EnableEventRulesRequest extends Request {
         } 
 
         /**
-         * <p>The names of the event rules to enable.</p>
+         * <p>The list of event rule names to enable.</p>
          * <p>This parameter is required.</p>
          */
         public Builder ruleNames(java.util.List<String> ruleNames) {

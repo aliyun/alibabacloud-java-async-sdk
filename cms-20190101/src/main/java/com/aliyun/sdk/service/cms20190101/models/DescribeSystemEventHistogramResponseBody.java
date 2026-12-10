@@ -106,10 +106,8 @@ public class DescribeSystemEventHistogramResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code.</p>
-         * <blockquote>
-         * <p>The status code 200 indicates that the request was successful.</p>
-         * </blockquote>
+         * <p>The status code.
+         * A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -120,7 +118,7 @@ public class DescribeSystemEventHistogramResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>The Request is not authorization.</p>
@@ -142,7 +140,7 @@ public class DescribeSystemEventHistogramResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values: true: The request was successful. false: The request failed.</p>
+         * <p>Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

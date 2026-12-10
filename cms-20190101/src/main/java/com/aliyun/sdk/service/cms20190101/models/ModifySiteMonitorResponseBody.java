@@ -120,7 +120,7 @@ public class ModifySiteMonitorResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the node modification task result.</p>
+         * <p>The task result details of the node modification.</p>
          */
         public Builder data(Data data) {
             this.data = data;

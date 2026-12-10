@@ -95,7 +95,7 @@ public class DisableMetricRulesResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <blockquote>
-         * <p>200 indicates success.</p>
+         * <p>A value of 200 indicates success.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -129,11 +129,7 @@ public class DisableMetricRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation is successful. Valid values:</p>
-         * <ul>
-         * <li>true: Successful.</li>
-         * <li>false: Failed.</li>
-         * </ul>
+         * <p>Indicates whether the operation is successful. Valid values: - true: The operation is successful. - false: The operation fails.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

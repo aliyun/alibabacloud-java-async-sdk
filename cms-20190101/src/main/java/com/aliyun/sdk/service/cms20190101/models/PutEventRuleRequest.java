@@ -157,7 +157,7 @@ public class PutEventRuleRequest extends Request {
         }
 
         /**
-         * <p>The pattern of the event-triggered alert rule.</p>
+         * <p>The event pattern of the event-triggered alert rule.</p>
          * <p>This parameter is required.</p>
          */
         public Builder eventPattern(java.util.List<EventPattern> eventPattern) {
@@ -169,8 +169,8 @@ public class PutEventRuleRequest extends Request {
         /**
          * <p>The type of the event-triggered alert rule. Valid values:</p>
          * <ul>
-         * <li>SYSTEM: system event.</li>
-         * <li>CUSTOM: custom event.</li>
+         * <li>SYSTEM: system event</li>
+         * <li>CUSTOM: custom event</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -222,8 +222,8 @@ public class PutEventRuleRequest extends Request {
         /**
          * <p>The status of the event-triggered alert rule. Valid values:</p>
          * <ul>
-         * <li>ENABLED: Enabled.</li>
-         * <li>DISABLED: Disabled.</li>
+         * <li>ENABLED: enabled</li>
+         * <li>DISABLED: disabled</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -361,7 +361,7 @@ public class PutEventRuleRequest extends Request {
             } 
 
             /**
-             * <p>The keyword for event filtering. When the event content contains this keyword, an alert is automatically triggered.</p>
+             * <p>The event filter keywords. If the event content contains the keyword, an alert is automatically triggered.</p>
              * 
              * <strong>example:</strong>
              * <p>Stopping</p>
@@ -372,20 +372,17 @@ public class PutEventRuleRequest extends Request {
             }
 
             /**
-             * <p>The type of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:</p>
+             * <p>The event types of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:</p>
              * <ul>
-             * <li><p>StatusNotification: fault notification.</p>
+             * <li><p>StatusNotification: fault notification</p>
              * </li>
-             * <li><p>Exception: exception.</p>
+             * <li><p>Exception: exception</p>
              * </li>
-             * <li><p>Maintenance: O&amp;M.</p>
+             * <li><p>Maintenance: O&amp;M</p>
              * </li>
-             * <li><p>*: unlimited.</p>
+             * <li><p>*: unlimited</p>
              * </li>
              * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Exception</p>
              */
             public Builder eventTypeList(java.util.List<String> eventTypeList) {
                 this.eventTypeList = eventTypeList;
@@ -393,20 +390,17 @@ public class PutEventRuleRequest extends Request {
             }
 
             /**
-             * <p>The level of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:</p>
+             * <p>The levels of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:</p>
              * <ul>
-             * <li><p>CRITICAL: critical.</p>
+             * <li><p>CRITICAL: critical</p>
              * </li>
-             * <li><p>WARN: warning.</p>
+             * <li><p>WARN: warning</p>
              * </li>
-             * <li><p>INFO: information.</p>
+             * <li><p>INFO: information</p>
              * </li>
-             * <li><p>*: all levels.</p>
+             * <li><p>*: all levels</p>
              * </li>
              * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>CRITICAL</p>
              */
             public Builder levelList(java.util.List<String> levelList) {
                 this.levelList = levelList;
@@ -414,10 +408,7 @@ public class PutEventRuleRequest extends Request {
             }
 
             /**
-             * <p>The name of the event-triggered alert rule. Valid values of N: 1 to 50.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Agent_Status_Stopped</p>
+             * <p>The names of the event-triggered alert rules. Valid values of N: 1 to 50.</p>
              */
             public Builder nameList(java.util.List<String> nameList) {
                 this.nameList = nameList;
@@ -425,9 +416,9 @@ public class PutEventRuleRequest extends Request {
             }
 
             /**
-             * <p>The Alibaba Cloud service type. Valid values of N: 1 to 50.</p>
+             * <p>The types of Alibaba Cloud services. Valid values of N: 1 to 50.</p>
              * <blockquote>
-             * <p>For information about the Alibaba Cloud services supported by event-triggered alert rules, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
+             * <p>For more information about the Alibaba Cloud services supported by event-triggered alert rules, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -440,9 +431,9 @@ public class PutEventRuleRequest extends Request {
             }
 
             /**
-             * <p>The SQL filter for events. When the event content meets the SQL condition, an alert is automatically triggered.</p>
+             * <p>The SQL event filter. If the event content meets the SQL conditions, an alert is automatically triggered.</p>
              * <blockquote>
-             * <p>The syntax of the SQL event filter is consistent with the query syntax of Simple Log Service (SLS).</p>
+             * <p>The syntax of the SQL event filter is consistent with the query syntax of Simple Log Service.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -454,10 +445,7 @@ public class PutEventRuleRequest extends Request {
             }
 
             /**
-             * <p>The status of the event-triggered alert rule. Valid values of N: 1 to 50.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Failed</p>
+             * <p>The statuses of the event-triggered alert rule. Valid values of N: 1 to 50.</p>
              */
             public Builder statusList(java.util.List<String> statusList) {
                 this.statusList = statusList;

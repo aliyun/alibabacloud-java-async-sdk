@@ -132,7 +132,7 @@ public class DescribeMonitoringAgentConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the CloudMonitor agent is automatically installed on existing Elastic Compute Service (ECS) instances. Valid values:</p>
+         * <p>Indicates whether the CloudMonitor agent is automatically installed on existing ECS instances. Valid values:</p>
          * <ul>
          * <li><p>true</p>
          * </li>
@@ -151,7 +151,7 @@ public class DescribeMonitoringAgentConfigResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <blockquote>
-         * <p>The status code 200 indicates that the request was successful.</p>
+         * <p>A value of 200 indicates success.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -163,7 +163,7 @@ public class DescribeMonitoringAgentConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cloud services for which proactive alerting is enabled.</p>
+         * <p>The Alibaba Cloud services for which one-click alerting is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>redis,rds,ecs</p>
@@ -213,11 +213,11 @@ public class DescribeMonitoringAgentConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li><p>true</p>
+         * <li><p>true: The operation is successful.</p>
          * </li>
-         * <li><p>false</p>
+         * <li><p>false: The operation failed.</p>
          * </li>
          * </ul>
          * 

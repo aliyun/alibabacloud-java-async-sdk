@@ -129,7 +129,7 @@ public class EnableHostAvailabilityResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation is successful. true indicates success, and false indicates failure.</p>
+         * <p>Indicates whether the operation is successful. A value of true indicates success, and a value of false indicates failure.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

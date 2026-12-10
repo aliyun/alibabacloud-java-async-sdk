@@ -113,7 +113,7 @@ public class CreateMonitoringAgentProcessRequest extends Request {
         }
 
         /**
-         * <p>The user who launches the process.</p>
+         * <p>The user that runs the process.</p>
          * 
          * <strong>example:</strong>
          * <p>admin</p>

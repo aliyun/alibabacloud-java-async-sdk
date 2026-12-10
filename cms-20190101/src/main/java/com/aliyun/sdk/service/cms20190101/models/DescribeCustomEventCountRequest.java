@@ -129,8 +129,8 @@ public class DescribeCustomEventCountRequest extends Request {
         } 
 
         /**
-         * <p>The end of the time range to query.</p>
-         * <p>This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The end time.</p>
+         * <p>The value is a UNIX timestamp, which is the number of milliseconds that have elapsed since January 1, 1970.</p>
          * 
          * <strong>example:</strong>
          * <p>1552220485596</p>
@@ -142,7 +142,7 @@ public class DescribeCustomEventCountRequest extends Request {
         }
 
         /**
-         * <p>The event ID.</p>
+         * <p>The ID of the event.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -166,7 +166,7 @@ public class DescribeCustomEventCountRequest extends Request {
         }
 
         /**
-         * <p>The event name.</p>
+         * <p>The name of the event.</p>
          * 
          * <strong>example:</strong>
          * <p>BABEL_BUY</p>
@@ -178,12 +178,10 @@ public class DescribeCustomEventCountRequest extends Request {
         }
 
         /**
-         * <p>The keywords that are used to search for the event.</p>
+         * <p>The keywords used to search the event content.</p>
          * <ul>
-         * <li><p>If you need to query the custom event whose content contains a and b, set the value to a and b.</p>
-         * </li>
-         * <li><p>If you need to query the custom event whose content contains a or b, set the value to a or b.</p>
-         * </li>
+         * <li>If the event content includes both A and B, you can search for A and B.</li>
+         * <li>If the event content includes either A or B, you can search for A or B.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -196,8 +194,8 @@ public class DescribeCustomEventCountRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query.</p>
-         * <p>This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The start time.</p>
+         * <p>The value is a UNIX timestamp, which is the number of milliseconds that have elapsed since January 1, 1970.</p>
          * 
          * <strong>example:</strong>
          * <p>1552209685596</p>

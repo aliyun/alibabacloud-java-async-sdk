@@ -145,10 +145,7 @@ public class PutEventRuleTargetsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code.</p>
-         * <blockquote>
-         * <p>The value 200 indicates success.</p>
-         * </blockquote>
+         * <p>The status code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -183,7 +180,7 @@ public class PutEventRuleTargetsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of failed parameters.</p>
+         * <p>The number of invalid parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -216,7 +213,7 @@ public class PutEventRuleTargetsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. The value true indicates success. The value false indicates failure.</p>
+         * <p>Indicates whether the operation is successful. A value of true indicates success. A value of false indicates failure.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

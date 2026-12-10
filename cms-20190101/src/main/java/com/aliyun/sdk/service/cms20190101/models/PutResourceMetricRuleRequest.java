@@ -353,7 +353,7 @@ public class PutResourceMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can generate the token on your client. Make sure that the token is unique across different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</p>
+         * <p>Ensures the idempotence of the request. You can generate a value for this parameter on your client to ensure that the value is unique across different requests. The ClientToken parameter can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</p>
          * 
          * <strong>example:</strong>
          * <p>6868E9A1-56E6-5FD7-9684-E2963BBAFB5F</p>
@@ -396,8 +396,8 @@ public class PutResourceMetricRuleRequest extends Request {
         /**
          * <p>Specifies whether to only precheck the request. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: sends a check request and does not bind a security group to the instance. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the check, the system returns an error. If the request passes the check, the system returns the error code <code>DryRunOperation</code>.</li>
-         * <li><strong>false</strong>: sends a normal request. If the request passes the check, the system returns an HTTP 2xx status code and performs the operation. This is the default value.</li>
+         * <li><strong>true</strong>: sends a check request. The system does not bind the security group to the instance. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, the system returns an error. If the check succeeds, the system returns the error code <code>DryRunOperation</code>.</li>
+         * <li><strong>false</strong>: sends a normal request. If the check succeeds, the system returns an HTTP 2xx status code and performs the operation. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -436,7 +436,7 @@ public class PutResourceMetricRuleRequest extends Request {
         /**
          * <p>The trigger epoch of the alert rule. Unit: seconds.</p>
          * <blockquote>
-         * <p>For more information about how to query the statistical period of a metric, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</p>
+         * <p>For more information about how to query the statistical epoch of a metric, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -461,9 +461,9 @@ public class PutResourceMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>The metric name. For more information about how to query the metric name, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</p>
+         * <p>The metric name. For more information about how to query the metric name, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</p>
          * <blockquote>
-         * <p>When you create a Prometheus alert rule for Hybrid CloudMonitor, this parameter specifies the metric repository name. For more information about how to obtain the metric repository name, see <a href="https://help.aliyun.com/document_detail/428880.html">DescribeHybridMonitorNamespaceList</a>.</p>
+         * <p>When you create a Prometheus alert rule for Hybrid Cloud Monitoring, this parameter specifies the name of the metric repository. For more information about how to obtain the name of the metric repository, see <a href="https://help.aliyun.com/document_detail/428880.html">DescribeHybridMonitorNamespaceList</a>.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -477,9 +477,9 @@ public class PutResourceMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>The data namespace of the Alibaba Cloud service. For more information about how to query the data namespace of an Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</p>
+         * <p>The data namespace of the Alibaba Cloud service. For more information about how to query the data namespace of an Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</p>
          * <blockquote>
-         * <p>When you create a Prometheus alert rule for Hybrid CloudMonitor, you must set this parameter to <code>acs_prometheus</code>.</p>
+         * <p>When you create a Prometheus alert rule for Hybrid Cloud Monitoring, you must set this parameter to <code>acs_prometheus</code>.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -510,7 +510,7 @@ public class PutResourceMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>The period during which the alert rule is inactive.</p>
+         * <p>The time range during which the alert rule is inactive.</p>
          * 
          * <strong>example:</strong>
          * <p>00:00-06:00</p>
@@ -522,9 +522,9 @@ public class PutResourceMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>The statistical period of the metric. Unit: seconds. The default value is the original reporting epoch of the metric.</p>
+         * <p>The statistical epoch of the metric. Unit: seconds. The default value is the original reporting epoch of the metric.</p>
          * <blockquote>
-         * <p>For more information about how to query the statistical period of a metric, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</p>
+         * <p>For more information about how to query the statistical epoch of a metric, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -537,7 +537,7 @@ public class PutResourceMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>The Prometheus alert.</p>
+         * <p>The Prometheus alert configurations.</p>
          * <blockquote>
          * <p>You need to configure this parameter only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.</p>
          * </blockquote>
@@ -551,7 +551,7 @@ public class PutResourceMetricRuleRequest extends Request {
 
         /**
          * <p>The resource information. Examples: <code>[{&quot;instanceId&quot;:&quot;i-uf6j91r34rnwawoo****&quot;}]</code> and <code>[{&quot;userId&quot;:&quot;100931896542****&quot;}]</code>.</p>
-         * <p>For more information about the dimensions supported by the resource information, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</p>
+         * <p>For more information about the dimensions supported by the resource information, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;instanceId&quot;:&quot;i-uf6j91r34rnwawoo****&quot;}]</p>
@@ -566,7 +566,7 @@ public class PutResourceMetricRuleRequest extends Request {
          * <p>The alert rule ID.</p>
          * <p>You can enter a new alert rule ID or use an existing alert rule ID in CloudMonitor. For more information about how to query the alert rule ID, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</p>
          * <blockquote>
-         * <p>Entering a new alert rule ID indicates that a threshold-based alert rule is created.</p>
+         * <p>Entering a new alert rule ID indicates that a threshold alert rule is created.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -583,7 +583,7 @@ public class PutResourceMetricRuleRequest extends Request {
          * <p>The alert rule name.</p>
          * <p>You can enter a new alert rule name or use an existing alert rule name in CloudMonitor. For more information about how to query the alert rule name, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</p>
          * <blockquote>
-         * <p>Entering a new alert rule name indicates that a threshold-based alert rule is created.</p>
+         * <p>Entering a new alert rule name indicates that a threshold alert rule is created.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -597,7 +597,7 @@ public class PutResourceMetricRuleRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to send a recovery notification.</p>
+         * <p>Specifies whether to send recovery notifications.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -721,14 +721,14 @@ public class PutResourceMetricRuleRequest extends Request {
             } 
 
             /**
-             * <p>The comparison operator for the Critical-level threshold. Valid values:</p>
+             * <p>The comparison operator for Critical-level thresholds. Valid values:</p>
              * <ul>
-             * <li>GreaterThanOrEqualToThreshold: greater than or equal to.</li>
-             * <li>GreaterThanThreshold: greater than.</li>
-             * <li>LessThanOrEqualToThreshold: less than or equal to.</li>
-             * <li>LessThanThreshold: less than.</li>
-             * <li>NotEqualToThreshold: not equal to.</li>
-             * <li>EqualToThreshold: equal to.</li>
+             * <li>GreaterThanOrEqualToThreshold: greater than or equal to the threshold.</li>
+             * <li>GreaterThanThreshold: greater than the threshold.</li>
+             * <li>LessThanOrEqualToThreshold: less than or equal to the threshold.</li>
+             * <li>LessThanThreshold: less than the threshold.</li>
+             * <li>NotEqualToThreshold: not equal to the threshold.</li>
+             * <li>EqualToThreshold: equal to the threshold.</li>
              * <li>GreaterThanYesterday: greater than the value at the same time yesterday.</li>
              * <li>LessThanYesterday: less than the value at the same time yesterday.</li>
              * <li>GreaterThanLastWeek: greater than the value at the same time last week.</li>
@@ -737,7 +737,7 @@ public class PutResourceMetricRuleRequest extends Request {
              * <li>LessThanLastPeriod: less than the value in the last period.</li>
              * </ul>
              * <blockquote>
-             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
+             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -749,10 +749,10 @@ public class PutResourceMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The statistical method for the Critical-level alert.</p>
-             * <p>The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</p>
+             * <p>The statistical method for Critical-level alerts.</p>
+             * <p>The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values for this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</p>
              * <blockquote>
-             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, the Settings for the Statistics, ComparisonOperator, Threshold, and Times parameters must be specified at the same time.</p>
+             * <p>You must configure the Settings for at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -764,9 +764,9 @@ public class PutResourceMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The Critical-level alert threshold.</p>
+             * <p>The threshold for Critical-level alerts.</p>
              * <blockquote>
-             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
+             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -778,9 +778,9 @@ public class PutResourceMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The number of retries for the Critical-level alert.</p>
+             * <p>The number of retries for Critical-level alerts.</p>
              * <blockquote>
-             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
+             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -877,14 +877,14 @@ public class PutResourceMetricRuleRequest extends Request {
             } 
 
             /**
-             * <p>The comparison operator for the Info-level threshold. Valid values:</p>
+             * <p>The comparison operator for Info-level thresholds. Valid values:</p>
              * <ul>
-             * <li>GreaterThanOrEqualToThreshold: greater than or equal to.</li>
-             * <li>GreaterThanThreshold: greater than.</li>
-             * <li>LessThanOrEqualToThreshold: less than or equal to.</li>
-             * <li>LessThanThreshold: less than.</li>
-             * <li>NotEqualToThreshold: not equal to.</li>
-             * <li>EqualToThreshold: equal to.</li>
+             * <li>GreaterThanOrEqualToThreshold: greater than or equal to the threshold.</li>
+             * <li>GreaterThanThreshold: greater than the threshold.</li>
+             * <li>LessThanOrEqualToThreshold: less than or equal to the threshold.</li>
+             * <li>LessThanThreshold: less than the threshold.</li>
+             * <li>NotEqualToThreshold: not equal to the threshold.</li>
+             * <li>EqualToThreshold: equal to the threshold.</li>
              * <li>GreaterThanYesterday: greater than the value at the same time yesterday.</li>
              * <li>LessThanYesterday: less than the value at the same time yesterday.</li>
              * <li>GreaterThanLastWeek: greater than the value at the same time last week.</li>
@@ -893,7 +893,7 @@ public class PutResourceMetricRuleRequest extends Request {
              * <li>LessThanLastPeriod: less than the value in the last period.</li>
              * </ul>
              * <blockquote>
-             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
+             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -905,10 +905,10 @@ public class PutResourceMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The statistical method for the Info-level alert.</p>
-             * <p>The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</p>
+             * <p>The statistical method for Info-level alerts.</p>
+             * <p>The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values for this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</p>
              * <blockquote>
-             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, the Settings for the Statistics, ComparisonOperator, Threshold, and Times parameters must be specified at the same time.</p>
+             * <p>You must configure the Settings for at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -920,9 +920,9 @@ public class PutResourceMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The Info-level alert threshold.</p>
+             * <p>The threshold for Info-level alerts.</p>
              * <blockquote>
-             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
+             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -934,9 +934,9 @@ public class PutResourceMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The number of retries for the Info-level alert.</p>
+             * <p>The number of retries for Info-level alerts.</p>
              * <blockquote>
-             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
+             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1033,14 +1033,14 @@ public class PutResourceMetricRuleRequest extends Request {
             } 
 
             /**
-             * <p>The comparison operator for the Warn-level threshold. Valid values:</p>
+             * <p>The comparison operator for Warn-level thresholds. Valid values:</p>
              * <ul>
-             * <li>GreaterThanOrEqualToThreshold: greater than or equal to.</li>
-             * <li>GreaterThanThreshold: greater than.</li>
-             * <li>LessThanOrEqualToThreshold: less than or equal to.</li>
-             * <li>LessThanThreshold: less than.</li>
-             * <li>NotEqualToThreshold: not equal to.</li>
-             * <li>EqualToThreshold: equal to.</li>
+             * <li>GreaterThanOrEqualToThreshold: greater than or equal to the threshold.</li>
+             * <li>GreaterThanThreshold: greater than the threshold.</li>
+             * <li>LessThanOrEqualToThreshold: less than or equal to the threshold.</li>
+             * <li>LessThanThreshold: less than the threshold.</li>
+             * <li>NotEqualToThreshold: not equal to the threshold.</li>
+             * <li>EqualToThreshold: equal to the threshold.</li>
              * <li>GreaterThanYesterday: greater than the value at the same time yesterday.</li>
              * <li>LessThanYesterday: less than the value at the same time yesterday.</li>
              * <li>GreaterThanLastWeek: greater than the value at the same time last week.</li>
@@ -1049,7 +1049,7 @@ public class PutResourceMetricRuleRequest extends Request {
              * <li>LessThanLastPeriod: less than the value in the last period.</li>
              * </ul>
              * <blockquote>
-             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
+             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1061,10 +1061,10 @@ public class PutResourceMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The statistical method for the Warn-level alert.</p>
-             * <p>The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</p>
+             * <p>The statistical method for Warn-level alerts.</p>
+             * <p>The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values for this parameter, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</p>
              * <blockquote>
-             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, the Settings for the Statistics, ComparisonOperator, Threshold, and Times parameters must be specified at the same time.</p>
+             * <p>You must configure the Settings for at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1076,9 +1076,9 @@ public class PutResourceMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The Warn-level alert threshold.</p>
+             * <p>The threshold for Warn-level alerts.</p>
              * <blockquote>
-             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
+             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1090,9 +1090,9 @@ public class PutResourceMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The number of retries for the Warn-level alert.</p>
+             * <p>The number of retries for Warn-level alerts.</p>
              * <blockquote>
-             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
+             * <p>You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1298,14 +1298,14 @@ public class PutResourceMetricRuleRequest extends Request {
             } 
 
             /**
-             * <p>The threshold comparison operator. Valid values:</p>
+             * <p>The comparison operator for the threshold. Valid values:</p>
              * <ul>
-             * <li>GreaterThanOrEqualToThreshold: greater than or equal to.</li>
-             * <li>GreaterThanThreshold: greater than.</li>
-             * <li>LessThanOrEqualToThreshold: less than or equal to.</li>
-             * <li>LessThanThreshold: less than.</li>
-             * <li>NotEqualToThreshold: not equal to.</li>
-             * <li>EqualToThreshold: equal to.</li>
+             * <li>GreaterThanOrEqualToThreshold: greater than or equal to the threshold.</li>
+             * <li>GreaterThanThreshold: greater than the threshold.</li>
+             * <li>LessThanOrEqualToThreshold: less than or equal to the threshold.</li>
+             * <li>LessThanThreshold: less than the threshold.</li>
+             * <li>NotEqualToThreshold: not equal to the threshold.</li>
+             * <li>EqualToThreshold: equal to the threshold.</li>
              * <li>GreaterThanYesterday: greater than the value at the same time yesterday.</li>
              * <li>LessThanYesterday: less than the value at the same time yesterday.</li>
              * <li>GreaterThanLastWeek: greater than the value at the same time last week.</li>
@@ -1351,10 +1351,10 @@ public class PutResourceMetricRuleRequest extends Request {
              * <li>$Maximum: the maximum value.</li>
              * <li>$Minimum: the minimum value.</li>
              * <li>$Average: the average value.</li>
-             * <li>$Availability: the active rate. This value is typically used for site monitoring.</li>
+             * <li>$Availability: the active rate. This is typically used for site monitoring.</li>
              * </ul>
              * <blockquote>
-             * <p><code>$</code> is the unified prefix for metrics. For more information about supported Alibaba Cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service monitoring metrics</a>.</p>
+             * <p><code>$</code> is the unified prefix for metrics. For supported Alibaba Cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Alibaba Cloud service metrics</a>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1475,7 +1475,7 @@ public class PutResourceMetricRuleRequest extends Request {
             } 
 
             /**
-             * <p>The list of alert conditions created by using the standard method.</p>
+             * <p>The list of standard alert conditions.</p>
              */
             public Builder expressionList(java.util.List<ExpressionList> expressionList) {
                 this.expressionList = expressionList;
@@ -1483,7 +1483,7 @@ public class PutResourceMetricRuleRequest extends Request {
             }
 
             /**
-             * <p>The relationship between the alert conditions for multiple metrics. Valid values: </p>
+             * <p>The logical relationship between multi-metric alert conditions. Valid values: </p>
              * <ul>
              * <li><p><code>&amp;&amp;</code>: triggers an alert only when all metrics meet the alert conditions. An alert is triggered only when all expressions in ExpressionList evaluate to <code>true</code>.</p>
              * </li>
@@ -1502,9 +1502,9 @@ public class PutResourceMetricRuleRequest extends Request {
             /**
              * <p>The alert conditions created by using expressions. This includes but is not limited to the following scenarios:</p>
              * <ul>
-             * <li>Set an alert blacklist for specific resources. Example: <code>$instanceId != \&quot;i-io8kfvcpp7x5****\&quot; &amp;&amp; $Average &gt; 50</code>. This indicates that no alert is triggered even if the <code>Average</code> value of the instance <code>i-io8kfvcpp7x5****</code> in the alert rule is greater than 50.</li>
-             * <li>Set a special alert threshold for a specific instance in the rule. Example: <code>$Average &gt; ($instanceId == \&quot;i-io8kfvcpp7x5****\&quot;? 80: 50)</code>. This indicates that an alert is triggered only when the <code>Average</code> value of the instance <code>i-io8kfvcpp7x5****</code> in the alert rule is greater than 80. For other instances, an alert is triggered when the <code>Average</code> value is greater than 50.</li>
-             * <li>Limit the number of instances that exceed the threshold in the rule. Example: <code>count($Average &gt; 20) &gt; 3</code>. This indicates that an alert is triggered only when the number of instances whose <code>Average</code> value is greater than 20 in the alert rule is greater than 3.</li>
+             * <li>Configure an alert blacklist for specific resources. Example: <code>$instanceId != \&quot;i-io8kfvcpp7x5****\&quot; ``&amp;&amp;`` $Average &gt; 50</code>. This indicates that no alert is triggered even if the <code>Average</code> value of the instance <code>i-io8kfvcpp7x5****</code> in the alert rule is greater than 50.</li>
+             * <li>Configure a special alert threshold for a specific instance in the rule. Example: <code>$Average &gt; ($instanceId == \&quot;i-io8kfvcpp7x5****\&quot;? 80: 50)</code>. This indicates that an alert is triggered only when the <code>Average</code> value of the instance <code>i-io8kfvcpp7x5****</code> in the alert rule is greater than 80. For other instances, an alert is triggered when the <code>Average</code> value is greater than 50.</li>
+             * <li>Limit the number of instances that exceed the threshold in the rule. Example: <code>count($Average &gt; 20) &gt; 3</code>. This indicates that an alert is triggered only when the number of instances whose <code>Average</code> value is greater than 20 exceeds 3.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1793,7 +1793,7 @@ public class PutResourceMetricRuleRequest extends Request {
             } 
 
             /**
-             * <p>The annotations whose keys and values are rendered during Prometheus alerts to help you understand the metrics or alert rules.</p>
+             * <p>The annotations that are rendered with their keys and values during Prometheus alerts to help you understand the metrics or alert rules.</p>
              * <blockquote>
              * <p>This feature is equivalent to the Annotation feature in Prometheus.</p>
              * </blockquote>

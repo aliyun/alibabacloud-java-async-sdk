@@ -95,7 +95,7 @@ public class CreateMetricRuleResourcesResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <blockquote>
-         * <p>The value 200 indicates success.</p>
+         * <p>A value of 200 indicates success.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -129,7 +129,7 @@ public class CreateMetricRuleResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. The value true indicates success, and the value false indicates failure.</p>
+         * <p>Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

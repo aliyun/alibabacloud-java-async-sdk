@@ -132,7 +132,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of alert history entries.</p>
+         * <p>The alert history list.</p>
          */
         public Builder alertLogList(java.util.List<AlertLogList> alertLogList) {
             this.alertLogList = alertLogList;
@@ -140,9 +140,9 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The status code.</p>
          * <blockquote>
-         * <p>The status code 200 indicates that the call was successful.</p>
+         * <p>A value of 200 indicates success.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -176,7 +176,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -198,11 +198,11 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The call was successful.</p>
+         * <li><p>true: Successful.</p>
          * </li>
-         * <li><p>false: The call failed.</p>
+         * <li><p>false: Failed.</p>
          * </li>
          * </ul>
          * 
@@ -273,7 +273,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The key of the alerting resource.</p>
+             * <p>The key of the alerted resource.</p>
              * 
              * <strong>example:</strong>
              * <p>instanceId</p>
@@ -284,7 +284,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the alerting resource.</p>
+             * <p>The value of the alerted resource.</p>
              * 
              * <strong>example:</strong>
              * <p>i-m5e1qg6uo38rztr4****</p>
@@ -367,9 +367,9 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the rule that triggers the alert.</p>
+             * <p>The description of the rule that triggered the alert.</p>
              * <blockquote>
-             * <p>The body of the alert rule. An alert rule is triggered when the monitoring data meets the alert conditions.</p>
+             * <p>This is the main body of the alert rule. When the monitoring data meets the alert conditions, the alert rule is triggered.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -381,15 +381,15 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alert level and notification methods. Valid values:</p>
-             * <p>&lt;props=&quot;china&quot;&gt;- P2: phone calls, text messages, emails, and DingTalk chatbots.</p>
-             * <p>&lt;props=&quot;china&quot;&gt;- P3: text messages, emails, and DingTalk chatbots.</p>
-             * <p>&lt;props=&quot;china&quot;&gt;- P4: emails and DingTalk chatbots.</p>
-             * <p>&lt;props=&quot;china&quot;&gt;- OK: no alerts.</p>
-             * <p>&lt;props=&quot;intl&quot;&gt;- P4: emails and DingTalk chatbots.</p>
-             * <p>&lt;props=&quot;intl&quot;&gt;- OK: no alerts.</p>
-             * <p>&lt;props=&quot;partner&quot;&gt;- P4: emails and DingTalk chatbots.</p>
-             * <p>&lt;props=&quot;partner&quot;&gt;- OK: no alerts.</p>
+             * <p>The alert level and alert notification method. Valid values:</p>
+             * <p>&lt;props=&quot;china&quot;&gt;- P2: Phone call, text message, email, and DingTalk chatbot.</p>
+             * <p>&lt;props=&quot;china&quot;&gt;- P3: Text message, email, and DingTalk chatbot.</p>
+             * <p>&lt;props=&quot;china&quot;&gt;- P4: Email and DingTalk chatbot.</p>
+             * <p>&lt;props=&quot;china&quot;&gt;- OK: No alert.</p>
+             * <p>&lt;props=&quot;intl&quot;&gt;- P4: Email and DingTalk chatbot.</p>
+             * <p>&lt;props=&quot;intl&quot;&gt;- OK: No alert.</p>
+             * <p>&lt;props=&quot;partner&quot;&gt;- P4: Email and DingTalk chatbot.</p>
+             * <p>&lt;props=&quot;partner&quot;&gt;- OK: No alert.</p>
              * 
              * <strong>example:</strong>
              * <p>P4</p>
@@ -400,7 +400,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of times that the alert is retried.</p>
+             * <p>The number of alert retries.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -470,7 +470,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the extension field.</p>
+             * <p>The name of the extended field.</p>
              * 
              * <strong>example:</strong>
              * <p>userId</p>
@@ -481,7 +481,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the extension field.</p>
+             * <p>The value of the extended field.</p>
              * 
              * <strong>example:</strong>
              * <p>100931896542****</p>
@@ -594,7 +594,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
              * <ul>
              * <li><p>If <code>Channel</code> is set to <code>WEBHOOK</code>, the status code is 200 or 500.</p>
              * </li>
-             * <li><p>If <code>Channel</code> is set to <code>MAIL</code>, <code>SMS</code>, <code>SLS</code>, <code>ONCALL</code>, <code>FC</code>, or <code>MNS</code>, this parameter is unavailable or empty.</p>
+             * <li><p>If <code>Channel</code> is set to <code>MAIL</code>, <code>SMS</code>, <code>SLS</code>, <code>ONCALL</code>, <code>FC</code>, or <code>MNS</code>, this parameter is not returned or is empty.</p>
              * </li>
              * </ul>
              * 
@@ -618,7 +618,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The request ID returned by calling another cloud service.</p>
+             * <p>The request ID returned when other Alibaba Cloud services are called.</p>
              * 
              * <strong>example:</strong>
              * <p>0BDAF8A8-04DC-5F0C-90E4-724D42C4****</p>
@@ -629,11 +629,11 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The result of calling the target.</p>
+             * <p>Indicates whether the call to the target is successful. Valid values:</p>
              * <ul>
-             * <li><p>true: The call was successful.</p>
+             * <li><p>true: Successful.</p>
              * </li>
-             * <li><p>false: The call failed.</p>
+             * <li><p>false: Failed.</p>
              * </li>
              * </ul>
              * 
@@ -646,7 +646,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of channel notifications.</p>
+             * <p>The list of notification targets for the channel.</p>
              */
             public Builder notifyTargetList(java.util.List<String> notifyTargetList) {
                 this.notifyTargetList = notifyTargetList;
@@ -713,21 +713,21 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alert pushing channel. Valid values:</p>
+             * <p>The alert push channel. Valid values:</p>
              * <ul>
-             * <li><p>MAIL: email.</p>
+             * <li><p>MAIL: Email.</p>
              * </li>
-             * <li><p>SMS: text message.</p>
+             * <li><p>SMS: Text message.</p>
              * </li>
-             * <li><p>WEBHOOK: alert callback.</p>
+             * <li><p>WEBHOOK: Alert callback.</p>
              * </li>
-             * <li><p>SLS: Log Service.</p>
+             * <li><p>SLS: Simple Log Service.</p>
              * </li>
-             * <li><p>ONCALL: phone call.</p>
+             * <li><p>ONCALL: Phone call.</p>
              * </li>
              * <li><p>FC: Function Compute.</p>
              * </li>
-             * <li><p>MNS: Message Service (MNS).</p>
+             * <li><p>MNS: MSMQ.</p>
              * </li>
              * </ul>
              * 
@@ -740,7 +740,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of alert information results that CloudMonitor sends to the alert channel.</p>
+             * <p>The list of alert notification results sent by CloudMonitor to the channel.</p>
              */
             public Builder resultList(java.util.List<ResultList> resultList) {
                 this.resultList = resultList;
@@ -807,7 +807,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of alert pushing results by alert channel.</p>
+             * <p>The list of alert notification results by channel.</p>
              */
             public Builder channelResultList(java.util.List<ChannelResultList> channelResultList) {
                 this.channelResultList = channelResultList;
@@ -815,11 +815,11 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pushing status of the alert information.</p>
+             * <p>The status of the alert notification. Valid values:</p>
              * <ul>
-             * <li><p>success: The alert was pushed.</p>
+             * <li><p>success: The notification is sent successfully.</p>
              * </li>
-             * <li><p>error code: If a configuration error occurs and the pushing list is empty, an error code is displayed.</p>
+             * <li><p>Error code: If a configuration error occurs, no notification list is generated and an error code is displayed.</p>
              * </li>
              * </ul>
              * 
@@ -891,14 +891,14 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The channel that sends the alert. Valid values:</p>
+             * <p>The alert notification channel. Valid values:</p>
              * <ul>
-             * <li>MAIL: email.</li>
-             * <li>ALIIM: Wangwang.</li>
-             * <li>SMS: text message.</li>
-             * <li>CALL: phone call.</li>
+             * <li>MAIL: Email.</li>
+             * <li>ALIIM: TradeManager.</li>
+             * <li>SMS: Text message.</li>
+             * <li>CALL: Phone call.</li>
              * <li>DING: DingTalk chatbot.</li>
-             * <li>Merged: alert combination.</li>
+             * <li>Merged: Merged alert.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -910,7 +910,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The notification target that corresponds to the alert channel.</p>
+             * <p>The Notification Recipient for the alert channel.</p>
              */
             public Builder value(java.util.List<String> value) {
                 this.value = value;
@@ -990,7 +990,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The status code returned for the alert callback.</p>
+             * <p>The status code of the alert callback.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -1001,7 +1001,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information returned for the alert callback.</p>
+             * <p>The response message of the alert callback.</p>
              * 
              * <strong>example:</strong>
              * <p>success</p>
@@ -1012,7 +1012,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL that is called back when the alert is triggered.</p>
+             * <p>The URL of the alert callback.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://www.aliyun.com/webhook.html">https://www.aliyun.com/webhook.html</a></p>
@@ -1472,7 +1472,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The timestamp when the alert was triggered.</p>
+             * <p>The timestamp when the alert is triggered.</p>
              * <p>Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
@@ -1517,7 +1517,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of Wangwang IDs of the alert contact.</p>
+             * <p>The list of alert contacts to be notified by TradeManager.</p>
              */
             public Builder contactALIIWWList(java.util.List<String> contactALIIWWList) {
                 this.contactALIIWWList = contactALIIWWList;
@@ -1525,7 +1525,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of DingTalk accounts of the alert contact.</p>
+             * <p>The list of alert contacts to be notified by DingTalk.</p>
              */
             public Builder contactDingList(java.util.List<String> contactDingList) {
                 this.contactDingList = contactDingList;
@@ -1541,7 +1541,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of email addresses of the alert contact.</p>
+             * <p>The list of alert contacts to be notified by email.</p>
              */
             public Builder contactMailList(java.util.List<String> contactMailList) {
                 this.contactMailList = contactMailList;
@@ -1549,7 +1549,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of phone numbers of the alert contact.</p>
+             * <p>The list of alert contacts to be notified by phone call.</p>
              */
             public Builder contactOnCallList(java.util.List<String> contactOnCallList) {
                 this.contactOnCallList = contactOnCallList;
@@ -1557,7 +1557,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of phone numbers that receive text messages of the alert contact.</p>
+             * <p>The list of alert contacts to be notified by text message.</p>
              */
             public Builder contactSMSList(java.util.List<String> contactSMSList) {
                 this.contactSMSList = contactSMSList;
@@ -1565,7 +1565,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The dimensions of the resource for which the alert is triggered.</p>
+             * <p>The dimensions of the alerted resource.</p>
              */
             public Builder dimensions(java.util.List<Dimensions> dimensions) {
                 this.dimensions = dimensions;
@@ -1573,7 +1573,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of webhook URLs of DingTalk chatbots for the alert contact.</p>
+             * <p>The list of webhook URLs for alert contacts.</p>
              */
             public Builder dingdingWebhookList(java.util.List<String> dingdingWebhookList) {
                 this.dingdingWebhookList = dingdingWebhookList;
@@ -1581,7 +1581,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rule that triggers the alert.</p>
+             * <p>The rule that triggered the alert.</p>
              */
             public Builder escalation(Escalation escalation) {
                 this.escalation = escalation;
@@ -1652,15 +1652,15 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alert level and notification methods. Valid values:</p>
-             * <p>&lt;props=&quot;china&quot;&gt;- P2: phone calls, text messages, emails, and DingTalk chatbots.</p>
-             * <p>&lt;props=&quot;china&quot;&gt;- P3: text messages, emails, and DingTalk chatbots.</p>
-             * <p>&lt;props=&quot;china&quot;&gt;- P4: emails and DingTalk chatbots.</p>
-             * <p>&lt;props=&quot;china&quot;&gt;- OK: no alerts.</p>
-             * <p>&lt;props=&quot;intl&quot;&gt;- P4: emails and DingTalk chatbots.</p>
-             * <p>&lt;props=&quot;intl&quot;&gt;- OK: no alerts.</p>
-             * <p>&lt;props=&quot;partner&quot;&gt;- P4: emails and DingTalk chatbots.</p>
-             * <p>&lt;props=&quot;partner&quot;&gt;- OK: no alerts.</p>
+             * <p>The alert level and alert notification method. Valid values:</p>
+             * <p>&lt;props=&quot;china&quot;&gt;- P2: Phone call, text message, email, and DingTalk chatbot.</p>
+             * <p>&lt;props=&quot;china&quot;&gt;- P3: Text message, email, and DingTalk chatbot.</p>
+             * <p>&lt;props=&quot;china&quot;&gt;- P4: Email and DingTalk chatbot.</p>
+             * <p>&lt;props=&quot;china&quot;&gt;- OK: No alert.</p>
+             * <p>&lt;props=&quot;intl&quot;&gt;- P4: Email and DingTalk chatbot.</p>
+             * <p>&lt;props=&quot;intl&quot;&gt;- OK: No alert.</p>
+             * <p>&lt;props=&quot;partner&quot;&gt;- P4: Email and DingTalk chatbot.</p>
+             * <p>&lt;props=&quot;partner&quot;&gt;- OK: No alert.</p>
              * 
              * <strong>example:</strong>
              * <p>P4</p>
@@ -1671,10 +1671,10 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The change of the alert level. Valid values:</p>
+             * <p>The change in the alert level. Valid values:</p>
              * <ul>
-             * <li><code>P4-&gt;OK</code>: The alert level changes from P4 to OK, which indicates that the alert is cleared.</li>
-             * <li><code>P4-&gt;P4</code>: indicates a P4-level alert.</li>
+             * <li><code>P4-&gt;OK</code>: The alert is cleared from the P4 level.</li>
+             * <li><code>P4-&gt;P4</code>: The alert is triggered at the P4 level.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1730,11 +1730,11 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cloud service identifier. Valid values:</p>
+             * <p>The identifier of the cloud service. Valid values:</p>
              * <ul>
-             * <li><p>For an Alibaba Cloud service, the value is the abbreviation of the cloud service name. Example: ECS.</p>
+             * <li><p>If the service is an Alibaba Cloud service, the value is the abbreviation of the service name, such as ECS.</p>
              * </li>
-             * <li><p>For a non-Alibaba Cloud service, the value is in the format of <code>acs_Product keyword</code>. Example: acs_networkmonitor.</p>
+             * <li><p>If the service is not an Alibaba Cloud service, the value is in the <code>acs_keyword</code> format, such as acs_networkmonitor.</p>
              * </li>
              * </ul>
              * 
@@ -1761,7 +1761,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
              * <p>The name of the alert rule.</p>
              * 
              * <strong>example:</strong>
-             * <p>CPU使用率</p>
+             * <p>CPU utilization</p>
              */
             public Builder ruleName(String ruleName) {
                 this.ruleName = ruleName;
@@ -1769,7 +1769,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the alert pushing result.</p>
+             * <p>The details of the alert notification result.</p>
              */
             public Builder sendDetail(SendDetail sendDetail) {
                 this.sendDetail = sendDetail;
@@ -1777,7 +1777,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of alert sending results.</p>
+             * <p>The list of alert notification results.</p>
              */
             public Builder sendResultList(java.util.List<SendResultList> sendResultList) {
                 this.sendResultList = sendResultList;
@@ -1787,15 +1787,15 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             /**
              * <p>The alert status. Valid values:</p>
              * <ul>
-             * <li>0: An alert is triggered or cleared.</li>
-             * <li>1: The current time is not within the effective period of the alert.</li>
-             * <li>2: The current time is within the channel silence period.</li>
-             * <li>3: The host is being restarted.</li>
-             * <li>4: No alerts are sent.</li>
+             * <li>0: An alert is triggered or recovers to Normal.</li>
+             * <li>1: Outside the effective period.</li>
+             * <li>2: Mute period.</li>
+             * <li>3: The host is restarting.</li>
+             * <li>4: The system does not send alert notifications.</li>
              * </ul>
-             * <p>&lt;props=&quot;china&quot;&gt;When the alert status is 0, an alert is triggered if Level is set to P2, P3, or P4; the alert is cleared if Level is set to OK.
-             * &lt;props=&quot;intl&quot;&gt;When the alert status is 0, an alert is triggered if Level is set to P4; the alert is cleared if Level is set to OK.
-             * &lt;props=&quot;partner&quot;&gt;When the alert status is 0, an alert is triggered if Level is set to P4; the alert is cleared if Level is set to OK.</p>
+             * <p>&lt;props=&quot;china&quot;&gt;If the alert status is 0 and the Level parameter is set to P2, P3, or P4, an alert is triggered. If the Level parameter is set to OK, the alert recovers to Normal.
+             * &lt;props=&quot;intl&quot;&gt;If the alert status is 0 and the Level parameter is set to P4, an alert is triggered. If the Level parameter is set to OK, the alert recovers to Normal.
+             * &lt;props=&quot;partner&quot;&gt;If the alert status is 0 and the Level parameter is set to P4, an alert is triggered. If the Level parameter is set to OK, the alert recovers to Normal.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1806,7 +1806,7 @@ public class DescribeAlertLogListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of URLs that are called back when the alert is triggered.</p>
+             * <p>The list of webhook URLs for the alert callback.</p>
              */
             public Builder webhookList(java.util.List<WebhookList> webhookList) {
                 this.webhookList = webhookList;

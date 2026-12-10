@@ -59,10 +59,10 @@ public class DescribeMonitorResourceQuotaAttributeRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether the response includes used quotas. Valid values:</p>
+         * <p>Specifies whether the response includes the used quotas. Valid values:</p>
          * <ul>
-         * <li>true (default): Included.</li>
-         * <li>false: Not included.</li>
+         * <li>true (default): The used quotas are included.</li>
+         * <li>false: The used quotas are not included.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -121,8 +121,8 @@ public class DescribeSiteMonitorStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query.</p>
-         * <p>Unit: milliseconds. Default value: 1 hour before the current time.</p>
+         * <p>The start timestamp.</p>
+         * <p>Unit: milliseconds. Default value: the time one hour before the current time.</p>
          * 
          * <strong>example:</strong>
          * <p>1576142850527</p>
@@ -135,7 +135,7 @@ public class DescribeSiteMonitorStatisticsRequest extends Request {
 
         /**
          * <p>The ID of the site monitoring task.</p>
-         * <p>For information about how to obtain the ID of a site monitoring task, see <a href="https://help.aliyun.com/document_detail/115052.html">DescribeSiteMonitorList</a>.</p>
+         * <p>For more information about how to obtain the ID of a site monitoring task, see <a href="https://help.aliyun.com/document_detail/115052.html">DescribeSiteMonitorList</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -149,7 +149,7 @@ public class DescribeSiteMonitorStatisticsRequest extends Request {
 
         /**
          * <p>The statistical period.</p>
-         * <p>Unit: minutes. Default value: 1440 (1 day). Maximum value: 43200 (30 days).</p>
+         * <p>Unit: minutes. Default value: 1440, which indicates one day. Maximum value: 43200, which indicates 30 days.</p>
          * 
          * <strong>example:</strong>
          * <p>1440</p>

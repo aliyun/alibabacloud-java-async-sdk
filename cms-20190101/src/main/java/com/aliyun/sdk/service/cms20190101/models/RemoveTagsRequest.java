@@ -75,11 +75,8 @@ public class RemoveTagsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the application group.</p>
+         * <p>The IDs of the application groups.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>12345</p>
          */
         public Builder groupIds(java.util.List<String> groupIds) {
             this.putQueryParameter("GroupIds", groupIds);

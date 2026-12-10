@@ -193,7 +193,7 @@ public class PutEventRuleTargetsRequest extends Request {
         }
 
         /**
-         * <p>The Simple Log Service notification method.</p>
+         * <p>The Simple Log Service (SLS) notification method.</p>
          */
         public Builder slsParameters(java.util.List<SlsParameters> slsParameters) {
             this.putQueryParameter("SlsParameters", slsParameters);
@@ -202,7 +202,7 @@ public class PutEventRuleTargetsRequest extends Request {
         }
 
         /**
-         * <p>The URL callback notification method.</p>
+         * <p>The webhook URL notification method.</p>
          */
         public Builder webhookParameters(java.util.List<WebhookParameters> webhookParameters) {
             this.putQueryParameter("WebhookParameters", webhookParameters);
@@ -286,7 +286,7 @@ public class PutEventRuleTargetsRequest extends Request {
              * <p>The name of the alert contact group. Valid values of N: 1 to 5.</p>
              * 
              * <strong>example:</strong>
-             * <p>默认报警联系组</p>
+             * <p>Default alert contact group</p>
              */
             public Builder contactGroupName(String contactGroupName) {
                 this.contactGroupName = contactGroupName;
@@ -294,7 +294,7 @@ public class PutEventRuleTargetsRequest extends Request {
             }
 
             /**
-             * <p>The unique identifier of the rule target. Valid values of N: 1 to 5.</p>
+             * <p>The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -310,7 +310,7 @@ public class PutEventRuleTargetsRequest extends Request {
              * <p>&lt;props=&quot;china&quot;&gt;- 3: text message, DingTalk, and email</p>
              * <p>&lt;props=&quot;china&quot;&gt;- 4: DingTalk and email</p>
              * <p>&lt;props=&quot;intl&quot;&gt;4: DingTalk and email</p>
-             * <p>&lt;props=&quot;partner&quot;&gt;4: DingTalk and email.</p>
+             * <p>&lt;props=&quot;partner&quot;&gt;4: DingTalk and email</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -417,7 +417,7 @@ public class PutEventRuleTargetsRequest extends Request {
             }
 
             /**
-             * <p>The unique identifier of the rule target. Valid values of N: 1 to 5.</p>
+             * <p>The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -535,7 +535,7 @@ public class PutEventRuleTargetsRequest extends Request {
             } 
 
             /**
-             * <p>The unique identifier of the rule target. Valid values of N: 1 to 5.</p>
+             * <p>The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -716,7 +716,7 @@ public class PutEventRuleTargetsRequest extends Request {
             } 
 
             /**
-             * <p>The API name.</p>
+             * <p>The name of the API operation.</p>
              * 
              * <strong>example:</strong>
              * <p>PutLogs</p>
@@ -727,7 +727,7 @@ public class PutEventRuleTargetsRequest extends Request {
             }
 
             /**
-             * <p>The Alibaba Cloud Resource Name (ARN) of the resource. Valid values of N: 1 to 5.
+             * <p>The ARN of the resource. Valid values of N: 1 to 5.
              * Format: <code>arn:acs:${Service}:${Region}:${Account}:${ResourceType}/${ResourceId}</code>. The fields are described as follows:</p>
              * <ul>
              * <li>Service: the Alibaba Cloud service.</li>
@@ -754,7 +754,7 @@ public class PutEventRuleTargetsRequest extends Request {
             }
 
             /**
-             * <p>The JSON-formatted parameters of the alert callback.</p>
+             * <p>The JSON-formatted parameters for the alert callback.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;customField1&quot;:&quot;value1&quot;,&quot;customField2&quot;:&quot;$.name&quot;}</p>
@@ -765,7 +765,7 @@ public class PutEventRuleTargetsRequest extends Request {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud service to which the API belongs.</p>
+             * <p>The ID of the Alibaba Cloud service corresponding to the API operation.</p>
              * 
              * <strong>example:</strong>
              * <p>log</p>
@@ -787,7 +787,7 @@ public class PutEventRuleTargetsRequest extends Request {
             }
 
             /**
-             * <p>The role name.</p>
+             * <p>The name of the role.</p>
              * 
              * <strong>example:</strong>
              * <p>MyRole</p>
@@ -798,7 +798,7 @@ public class PutEventRuleTargetsRequest extends Request {
             }
 
             /**
-             * <p>The API version.</p>
+             * <p>The version of the API operation.</p>
              * 
              * <strong>example:</strong>
              * <p>2019-01-01</p>
@@ -894,7 +894,7 @@ public class PutEventRuleTargetsRequest extends Request {
             } 
 
             /**
-             * <p>The unique identifier of the rule target. Valid values of N: 1 to 5.</p>
+             * <p>The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -1023,7 +1023,7 @@ public class PutEventRuleTargetsRequest extends Request {
             } 
 
             /**
-             * <p>The unique identifier of the rule target. Valid values of N: 1 to 5.</p>
+             * <p>The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -1034,7 +1034,7 @@ public class PutEventRuleTargetsRequest extends Request {
             }
 
             /**
-             * <p>The request method of the HTTP callback. Valid values of N: 1 to 5.</p>
+             * <p>The HTTP request method for the webhook. Valid values of N: 1 to 5.</p>
              * <p>Only GET and POST are supported.</p>
              * 
              * <strong>example:</strong>
@@ -1046,11 +1046,11 @@ public class PutEventRuleTargetsRequest extends Request {
             }
 
             /**
-             * <p>The protocol name. Valid values of N: 1 to 5. Valid values:</p>
+             * <p>The name of the protocol. Valid values of N: 1 to 5. Valid values:</p>
              * <ul>
              * <li>http</li>
              * <li>telnet</li>
-             * <li>ping.</li>
+             * <li>ping</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1062,7 +1062,7 @@ public class PutEventRuleTargetsRequest extends Request {
             }
 
             /**
-             * <p>The callback URL. Valid values of N: 1 to 5.</p>
+             * <p>The webhook URL. Valid values of N: 1 to 5.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://www.aliyun.com">http://www.aliyun.com</a></p>

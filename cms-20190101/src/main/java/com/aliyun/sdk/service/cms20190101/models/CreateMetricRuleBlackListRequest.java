@@ -189,7 +189,7 @@ public class CreateMetricRuleBlackListRequest extends Request {
         } 
 
         /**
-         * <p>The category of the Alibaba Cloud service. For example, Redis includes <code>kvstore_standard</code> (Standard Edition), <code>kvstore_sharding</code> (Cluster Edition), and <code>kvstore_splitrw</code> (Read/Write Splitting Edition).</p>
+         * <p>The category of the Alibaba Cloud service. For example, ApsaraDB for Redis has categories such as <code>kvstore_standard</code> (Standard Edition), <code>kvstore_sharding</code> (Cluster Edition), and <code>kvstore_splitrw</code> (Read/Write Splitting Edition).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -204,12 +204,12 @@ public class CreateMetricRuleBlackListRequest extends Request {
         /**
          * <p>The effective period of the alert blacklist policy.</p>
          * <ul>
-         * <li><p>If you do not specify this parameter, the alert blacklist policy is permanently valid.</p>
+         * <li><p>If you do not specify the Settings for this parameter, the alert blacklist policy is permanently valid.</p>
          * </li>
-         * <li><p>If you specify this parameter, the blacklist policy is valid only within the specified time range. This parameter supports the following two formats:</p>
+         * <li><p>If you specify the Settings for this parameter, the blacklist policy is valid only within the specified time range. This parameter supports the following two format examples:</p>
          * <ul>
          * <li><code>03:00-04:59</code>: The alert blacklist policy is valid from 03:00 to 04:59 (excluding 05:00) local time.</li>
-         * <li><code>03:00-04:59 UTC+0700</code>: The alert blacklist policy is valid from 03:00 to 04:59 (excluding 05:00) UTC+07:00.</li>
+         * <li><code>03:00-04:59 UTC+0700</code>: The alert blacklist policy is valid from 03:00 to 04:59 (excluding 05:00) UTC+7.</li>
          * </ul>
          * </li>
          * </ul>
@@ -260,11 +260,11 @@ public class CreateMetricRuleBlackListRequest extends Request {
         }
 
         /**
-         * <p>The metrics of the instances.</p>
+         * <p>The monitoring metrics of the instance.</p>
          * <ul>
-         * <li><p>If you do not specify this parameter, the alert blacklist policy applies to all metrics of the specified Alibaba Cloud service.</p>
+         * <li><p>If you do not specify the Settings for this parameter, the alert blacklist policy applies to all monitoring metrics of the specified Alibaba Cloud service.</p>
          * </li>
-         * <li><p>If you specify this parameter, the blacklist policy applies only to the specified metrics.</p>
+         * <li><p>If you specify the Settings for this parameter, the blacklist policy applies only to the current monitoring metrics.</p>
          * </li>
          * </ul>
          */
@@ -304,9 +304,9 @@ public class CreateMetricRuleBlackListRequest extends Request {
         /**
          * <p>The effective scope of the alert blacklist policy. Valid values:</p>
          * <ul>
-         * <li><p>USER: The alert blacklist policy takes effect only within the current Alibaba Cloud account. This is the default value.</p>
+         * <li><p>USER (default): The alert blacklist policy takes effect only within the current Alibaba Cloud account.</p>
          * </li>
-         * <li><p>GROUP: The alert blacklist policy takes effect within the specified application group. You must specify an application group. For more information about how to obtain the ID of an application group, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</p>
+         * <li><p>GROUP: The alert blacklist policy takes effect within the specified application group. You must select a specific application group. For more information about how to obtain the application group ID, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</p>
          * </li>
          * </ul>
          * 
@@ -395,7 +395,7 @@ public class CreateMetricRuleBlackListRequest extends Request {
             } 
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The name of the monitoring metrics.</p>
              * <p>Valid values of N: 1 to 10.</p>
              * <p>This parameter is required.</p>
              * 
@@ -408,7 +408,7 @@ public class CreateMetricRuleBlackListRequest extends Request {
             }
 
             /**
-             * <p>The extended dimension information of the instance. For example, <code>{&quot;device&quot;:&quot;C:&quot;}</code> indicates that the blacklist policy applies to all C drives of the ECS instance.</p>
+             * <p>The extension dimension information of the instance. For example, <code>{&quot;device&quot;:&quot;C:&quot;}</code> indicates that the blacklist policy applies to all C drives of the server in the ECS instance of the Alibaba Cloud service.</p>
              * <p>Valid values of N: 1 to 10.</p>
              * 
              * <strong>example:</strong>

@@ -171,7 +171,7 @@ public class DescribeSystemEventCountRequest extends Request {
         } 
 
         /**
-         * <p>The timestamp of the end time for the event query. Unit: milliseconds.</p>
+         * <p>The end timestamp of the events to query. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1635993921000</p>
@@ -184,7 +184,7 @@ public class DescribeSystemEventCountRequest extends Request {
 
         /**
          * <p>The event type.</p>
-         * <p>Call the DescribeSystemEventMetaList operation to obtain the value of the <code>EventType</code> response parameter, which provides the event types for all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation and obtain the value of the EventType response parameter to get the event types of all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>StatusNotification</p>
@@ -196,7 +196,7 @@ public class DescribeSystemEventCountRequest extends Request {
         }
 
         /**
-         * <p>The application group ID.</p>
+         * <p>The ID of the application group.</p>
          * 
          * <strong>example:</strong>
          * <p>17285****</p>
@@ -210,14 +210,14 @@ public class DescribeSystemEventCountRequest extends Request {
         /**
          * <p>The event level. Valid values:</p>
          * <ul>
-         * <li><p>Critical: critical.</p>
+         * <li><p>Critical: critical</p>
          * </li>
-         * <li><p>Warn: warning.</p>
+         * <li><p>Warn: warning</p>
          * </li>
-         * <li><p>Info: information.</p>
+         * <li><p>Info: info</p>
          * </li>
          * </ul>
-         * <p>Call the DescribeSystemEventMetaList operation to obtain the value of the <code>Level</code> response parameter, which provides the event levels for all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation and obtain the value of the Level response parameter to get the event levels of all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>Info</p>
@@ -230,7 +230,7 @@ public class DescribeSystemEventCountRequest extends Request {
 
         /**
          * <p>The event name.</p>
-         * <p>Call the DescribeSystemEventMetaList operation to obtain the value of the <code>Name</code> response parameter, which provides the event names for all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation and obtain the value of the Name response parameter to get the event names of all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>Instance:StateChange</p>
@@ -242,8 +242,8 @@ public class DescribeSystemEventCountRequest extends Request {
         }
 
         /**
-         * <p>The name of the Alibaba Cloud service.</p>
-         * <p>Call the DescribeSystemEventMetaList operation to obtain the value of the <code>Product</code> response parameter, which provides the Alibaba Cloud service names for all events under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
+         * <p>Service name of the Alibaba Cloud service.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation and obtain the value of the Product response parameter to get service names of all Alibaba Cloud services that have events under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>ECS</p>
@@ -255,11 +255,11 @@ public class DescribeSystemEventCountRequest extends Request {
         }
 
         /**
-         * <p>The keywords contained in the event content for searching. Valid values:</p>
+         * <p>The keywords used to search for event content. Valid values:</p>
          * <ul>
-         * <li><p>To search for event content that contains both a and b, search for <code>a and b</code>.</p>
+         * <li><p>If you want to search for events whose content includes both a and b, you can search for <code>a and b</code>.</p>
          * </li>
-         * <li><p>To search for event content that contains either a or b, search for <code>a or b</code>.</p>
+         * <li><p>If you want to search for events whose content includes either a or b, you can search for <code>a or b</code>.</p>
          * </li>
          * </ul>
          * 
@@ -273,7 +273,7 @@ public class DescribeSystemEventCountRequest extends Request {
         }
 
         /**
-         * <p>The timestamp of the start time for the event query. Unit: milliseconds.</p>
+         * <p>The start timestamp of the events to query. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1635993541000</p>
@@ -286,7 +286,7 @@ public class DescribeSystemEventCountRequest extends Request {
 
         /**
          * <p>The event status.</p>
-         * <p>Call the DescribeSystemEventMetaList operation to obtain the value of the <code>Status</code> response parameter, which provides the event statuses for all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation and obtain the value of the Status response parameter to get the event statuses of all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>Normal</p>

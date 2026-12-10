@@ -76,9 +76,8 @@ public class DescribeSiteMonitorAttributeRequest extends Request {
         /**
          * <p>Specifies whether the returned task details include alert rules. Valid values:</p>
          * <ul>
-         * <li>true: The alert rules are returned.</li>
-         * <li>false: The alert rules are not returned.
-         * Default value: false.</li>
+         * <li>true: The returned task details include alert rules.</li>
+         * <li>false: The returned task details do not include alert rules. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -91,7 +90,7 @@ public class DescribeSiteMonitorAttributeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the site monitoring task.</p>
+         * <p>The ID of the monitoring task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

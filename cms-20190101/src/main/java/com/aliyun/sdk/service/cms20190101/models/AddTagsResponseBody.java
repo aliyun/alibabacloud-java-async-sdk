@@ -93,9 +93,9 @@ public class AddTagsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The status code.</p>
          * <blockquote>
-         * <p>200 indicates success.</p>
+         * <p>A value of 200 indicates success.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -129,11 +129,11 @@ public class AddTagsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The call was successful.</p>
+         * <li><p>true: Successful.</p>
          * </li>
-         * <li><p>false: The call failed.</p>
+         * <li><p>false: Failed.</p>
          * </li>
          * </ul>
          * 

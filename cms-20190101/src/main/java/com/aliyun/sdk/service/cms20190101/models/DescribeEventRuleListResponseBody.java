@@ -119,7 +119,10 @@ public class DescribeEventRuleListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code. A value of 200 indicates success.</p>
+         * <p>The status code.</p>
+         * <blockquote>
+         * <p>200 indicates success.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -160,11 +163,11 @@ public class DescribeEventRuleListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The operation was successful.</p>
+         * <li><p>true: The operation is successful.</p>
          * </li>
-         * <li><p>false: The operation failed.</p>
+         * <li><p>false: The operation fails.</p>
          * </li>
          * </ul>
          * 
@@ -177,7 +180,7 @@ public class DescribeEventRuleListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>21</p>

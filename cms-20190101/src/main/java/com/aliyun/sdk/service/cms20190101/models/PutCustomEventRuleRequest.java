@@ -206,7 +206,7 @@ public class PutCustomEventRuleRequest extends Request {
         } 
 
         /**
-         * <p>The alert contact group. Separate multiple contact groups with commas (,).</p>
+         * <p>The alert contact groups. Separate multiple alert contact groups with commas (,).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -219,7 +219,7 @@ public class PutCustomEventRuleRequest extends Request {
         }
 
         /**
-         * <p>The time period during which the alert rule is effective. Valid values: 00:00-23:59.</p>
+         * <p>The time period during which the alert rule takes effect. Valid values: 00:00 to 23:59.</p>
          * 
          * <strong>example:</strong>
          * <p>00:00-23:59</p>
@@ -243,7 +243,7 @@ public class PutCustomEventRuleRequest extends Request {
         }
 
         /**
-         * <p>The name of the custom event. For information about how to obtain the name, see <a href="https://help.aliyun.com/document_detail/115262.html">DescribeCustomEventAttribute</a>.</p>
+         * <p>The name of the custom event. For more information about how to obtain the name, see <a href="https://help.aliyun.com/document_detail/115262.html">DescribeCustomEventAttribute</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -256,9 +256,9 @@ public class PutCustomEventRuleRequest extends Request {
         }
 
         /**
-         * <p>The ID of the application group. For information about how to obtain the ID, see <a href="https://help.aliyun.com/document_detail/115262.html">DescribeCustomEventAttribute</a>.</p>
+         * <p>The ID of the application group. For more information about how to obtain the ID, see <a href="https://help.aliyun.com/document_detail/115262.html">DescribeCustomEventAttribute</a>.</p>
          * <blockquote>
-         * <p>A value of 0 indicates that the reported custom event does not belong to any application group.</p>
+         * <p>0 indicates that the reported custom event does not belong to any application group.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -274,9 +274,9 @@ public class PutCustomEventRuleRequest extends Request {
         /**
          * <p>The alert level. Valid values:</p>
          * <ul>
-         * <li>CRITICAL</li>
-         * <li>WARN</li>
-         * <li>INFO</li>
+         * <li>CRITICAL: critical.</li>
+         * <li>WARN: warning.</li>
+         * <li>INFO: information.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -290,7 +290,7 @@ public class PutCustomEventRuleRequest extends Request {
         }
 
         /**
-         * <p>The aggregation period of the monitoring data for the custom event. Unit: seconds. The value must be 60 or a multiple of 60. Default value: 300.</p>
+         * <p>The aggregation period of the event monitoring data for custom events. Unit: seconds. The value must be 60 or a multiple of 60. Default value: 300.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -304,7 +304,7 @@ public class PutCustomEventRuleRequest extends Request {
         /**
          * <p>The ID of the alert rule.</p>
          * <blockquote>
-         * <p>If the alert rule ID already exists, the alert rule is modified. If the alert rule ID does not exist, an alert rule is created.</p>
+         * <p>If the specified alert rule ID already exists, the alert rule is modified. If the alert rule ID does not exist, an alert rule is created.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -344,7 +344,7 @@ public class PutCustomEventRuleRequest extends Request {
         }
 
         /**
-         * <p>The callback URL to which a POST request is sent when an alert is triggered.</p>
+         * <p>The webhook URL to which a POST request is sent when an alert is triggered.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://www.aliyun.com">https://www.aliyun.com</a></p>

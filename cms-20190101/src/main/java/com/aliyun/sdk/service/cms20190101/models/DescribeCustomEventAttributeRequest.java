@@ -158,7 +158,7 @@ public class DescribeCustomEventAttributeRequest extends Request {
 
         /**
          * <p>The end time.</p>
-         * <p>The value is a UNIX timestamp that indicates the number of milliseconds that have elapsed since January 1, 1970.</p>
+         * <p>The value is a UNIX timestamp, which indicates the number of milliseconds that have elapsed since January 1, 1970.</p>
          * 
          * <strong>example:</strong>
          * <p>1552227965971</p>
@@ -247,7 +247,7 @@ public class DescribeCustomEventAttributeRequest extends Request {
 
         /**
          * <p>The start time.</p>
-         * <p>The value is a UNIX timestamp that indicates the number of milliseconds that have elapsed since January 1, 1970.</p>
+         * <p>The value is a UNIX timestamp, which indicates the number of milliseconds that have elapsed since January 1, 1970.</p>
          * 
          * <strong>example:</strong>
          * <p>1552224365971</p>

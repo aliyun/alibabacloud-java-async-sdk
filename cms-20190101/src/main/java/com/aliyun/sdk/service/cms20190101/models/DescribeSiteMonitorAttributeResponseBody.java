@@ -171,11 +171,11 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation is successful. Valid values:</p>
+         * <p>Indicates whether the operation was successful. Valid values:</p>
          * <ul>
-         * <li><p>true: Successful.</p>
+         * <li><p>true: The operation was successful.</p>
          * </li>
-         * <li><p>false: Failed.</p>
+         * <li><p>false: The operation failed.</p>
          * </li>
          * </ul>
          * 
@@ -757,8 +757,8 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the custom detection.
-             * Unit: hours.</p>
+             * <p>The end time of the custom detection schedule.</p>
+             * <p>Unit: hours.</p>
              * 
              * <strong>example:</strong>
              * <p>18</p>
@@ -769,8 +769,8 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the custom detection.
-             * Unit: hours.</p>
+             * <p>The start time of the custom detection schedule.</p>
+             * <p>Unit: hours.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -781,7 +781,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time zone for the custom detection.</p>
+             * <p>The time zone for the custom detection schedule.</p>
              * 
              * <strong>example:</strong>
              * <p>local</p>
@@ -1476,7 +1476,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Supported only in multi-step monitoring. The AccessKey ID passed when using Alibaba Cloud authentication. Store it in an encrypted format.</p>
+             * <p>Supported only in multi-step monitoring. The AccessKey ID used for Alibaba Cloud authentication. We recommend that you store it in an encrypted format.</p>
              * 
              * <strong>example:</strong>
              * <p>testAk</p>
@@ -1487,7 +1487,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Supported only in multi-step monitoring. The AccessKey secret passed when using Alibaba Cloud authentication. Store it in an encrypted format.</p>
+             * <p>Supported only in multi-step monitoring. The AccessKey secret used for Alibaba Cloud authentication. We recommend that you store it in an encrypted format.</p>
              * 
              * <strong>example:</strong>
              * <p>testSk</p>
@@ -1498,7 +1498,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Supported only in multi-step monitoring. The requested API operation when using Alibaba Cloud operations.</p>
+             * <p>Supported only in multi-step monitoring. The API operation requested when using Alibaba Cloud operations.</p>
              * 
              * <strong>example:</strong>
              * <p>example_api</p>
@@ -1509,7 +1509,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Supported only in multi-step monitoring. The requested API version when using Alibaba Cloud operations.</p>
+             * <p>Supported only in multi-step monitoring. The API version requested when using Alibaba Cloud operations.</p>
              * 
              * <strong>example:</strong>
              * <p>2019-01-01</p>
@@ -1553,7 +1553,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The authentication type used in OAuth 2.0 authentication. Valid values: client_credentials and password.</p>
+             * <p>The grant type used in OAuth 2.0 authentication. Valid values: client_credentials and password.</p>
              * 
              * <strong>example:</strong>
              * <p>password</p>
@@ -1575,7 +1575,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Supported only in multi-step monitoring. The region ID of the request when using Alibaba Cloud authentication.</p>
+             * <p>Supported only in multi-step monitoring. The region ID requested when using Alibaba Cloud authentication.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -1594,7 +1594,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service name when using AWS authentication.</p>
+             * <p>The service name requested when AWS authentication is used.</p>
              * 
              * <strong>example:</strong>
              * <p>example_service_name</p>
@@ -1616,7 +1616,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The authentication server address in OAuth 2.0.</p>
+             * <p>The authorization server URL in OAuth 2.0.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://www.example.com">https://www.example.com</a></p>
@@ -1638,7 +1638,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>In digest authentication, this parameter specifies whether the key is stored in the cookie of the client.</p>
+             * <p>Specifies whether the key is stored in the client cookie during digest authentication.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1660,7 +1660,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Supported only in multi-step monitoring. Specifies whether the operation has additional resources when this step uses Alibaba Cloud authentication.</p>
+             * <p>Supported only in multi-step monitoring. Specifies whether the operation involves additional resources when Alibaba Cloud authentication is used in this step.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -3899,8 +3899,8 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             /**
              * <p>Specifies whether to ignore certificate errors. Valid values:</p>
              * <ul>
-             * <li>false: do not ignore certificate errors</li>
-             * <li>true: ignore certificate errors</li>
+             * <li>false: Do not ignore certificate errors.</li>
+             * <li>true: Ignore certificate errors.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3912,10 +3912,10 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The browser monitoring version. Valid values:</p>
+             * <p>The browser probing version. Valid values:</p>
              * <ul>
-             * <li>1: Single-page monitoring.</li>
-             * <li>2: Multi-page monitoring.</li>
+             * <li>1: Single-page probing.</li>
+             * <li>2: Multi-page probing.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3976,7 +3976,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DNS hijacking whitelist.</p>
+             * <p>The DNS hijacking configuration list.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://www.taobao.com:www.taobao.com.danuoyi.tbcache.com">www.taobao.com:www.taobao.com.danuoyi.tbcache.com</a></p>
@@ -4006,7 +4006,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             /**
              * <p>The IP address of the DNS server.</p>
              * <blockquote>
-             * <p>This parameter applies only to the DNS monitoring type.</p>
+             * <p>This parameter applies only to the DNS probing type.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -4018,9 +4018,9 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DNS record type. This parameter applies only to the DNS monitoring type. Valid values:</p>
+             * <p>The DNS resolution type. This parameter applies only to the DNS probing type. Valid values:</p>
              * <ul>
-             * <li>A: Specifies the IP address that corresponds to a hostname or domain name.</li>
+             * <li>A: Specifies the IP address corresponding to a hostname or domain name.</li>
              * <li>CNAME: Maps multiple domain names to another domain name.</li>
              * <li>NS: Specifies the DNS server that resolves a domain name.</li>
              * <li>MX: Points a domain name to a mail server address.</li>
@@ -4080,7 +4080,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             /**
              * <p>The alias or address to be resolved.</p>
              * <blockquote>
-             * <p>This parameter applies only to the DNS monitoring type.</p>
+             * <p>This parameter applies only to the DNS probing type.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -4094,7 +4094,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             /**
              * <p>The packet loss rate.</p>
              * <blockquote>
-             * <p>This parameter applies only to the PING monitoring type.</p>
+             * <p>This parameter applies only to the PING probing type.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -4106,7 +4106,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The HTTP request header.</p>
+             * <p>The HTTP request headers.</p>
              * 
              * <strong>example:</strong>
              * <p>testKey:testValue</p>
@@ -4128,7 +4128,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom host for an HTTP task. The format is ip1,ip2:address. You can configure multiple lines of mappings. The left side of the colon contains the A records or CNAMEs to which the domain name can be resolved, separated by commas. The right side of the colon is the domain name.</p>
+             * <p>The custom host for an HTTP task. The format is ip1,ip2:address. You can configure multiple lines of mappings. The left side of the colon contains the A records or CNAME records to which the domain name can be resolved, separated by commas. The right side of the colon is the domain name.</p>
              * 
              * <strong>example:</strong>
              * <p>127.0.0.1:<a href="http://www.aliyun.com">www.aliyun.com</a></p>
@@ -4139,7 +4139,11 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies the effective mode of the custom host. Valid values: 0: random. 1: round-robin.</p>
+             * <p>The effective method of the custom host. Valid values:</p>
+             * <ul>
+             * <li>0: Random.</li>
+             * <li>1: Round-robin.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -4177,7 +4181,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network type of the task. Valid values: v4, v6, and auto. Default value: v4.</p>
+             * <p>The network type of the task indicated by ip_network. Valid values: v4, v6, and auto. Default value: v4.</p>
              * 
              * <strong>example:</strong>
              * <p>v4</p>
@@ -4188,10 +4192,10 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to store the password in Base64 encoding. Valid values:</p>
+             * <p>Specifies whether to decode and store the password in Base64. Valid values:</p>
              * <ul>
-             * <li>true: The password is stored in Base64 encoding.</li>
-             * <li>false: The password is not stored in Base64 encoding.</li>
+             * <li>true: The password is decoded and stored in Base64.</li>
+             * <li>false: The password is not decoded and stored in Base64.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -4240,7 +4244,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The password for the SMTP, POP3, or FTP monitoring type.</p>
+             * <p>The password for the SMTP, POP3, or FTP probing type.</p>
              * 
              * <strong>example:</strong>
              * <p>123****</p>
@@ -4251,7 +4255,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The heartbeat for the PING monitoring type.</p>
+             * <p>The heartbeat for the PING probing type.</p>
              * 
              * <strong>example:</strong>
              * <p>29</p>
@@ -4289,7 +4293,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port for the TCP, UDP, SMTP, or POP3 monitoring type.</p>
+             * <p>The port for the TCP, UDP, SMTP, or POP3 probing type.</p>
              * 
              * <strong>example:</strong>
              * <p>110</p>
@@ -4311,7 +4315,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The monitoring protocol.</p>
+             * <p>The probing protocol.</p>
              * 
              * <strong>example:</strong>
              * <p>TCP</p>
@@ -4322,7 +4326,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the browser monitoring task uses the QUIC protocol. Valid values:</p>
+             * <p>Specifies whether the browser probing task uses the QUIC protocol. Valid values:</p>
              * <ul>
              * <li>true: The QUIC protocol is used.</li>
              * <li>false: The QUIC protocol is not used.
@@ -4346,7 +4350,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The request content for the HTTP monitoring type.</p>
+             * <p>The request content for the HTTP probing type.</p>
              * 
              * <strong>example:</strong>
              * <p>aa=bb</p>
@@ -4372,7 +4376,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expected response content to match.</p>
+             * <p>The matched response content.</p>
              * 
              * <strong>example:</strong>
              * <p>txt</p>
@@ -4398,7 +4402,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of retries after a monitoring task fails.</p>
+             * <p>The number of retries after a probing failure.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -4409,7 +4413,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter applies to SMTP tasks. If set to 1, a secure connection is used. Default value: 0.</p>
+             * <p>Specifies whether to use a secure connection. This parameter applies to SMTP tasks. If this parameter is set to 1, a secure connection is used. Default value: 0.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -4431,7 +4435,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to scroll to the bottom of the page after it is opened. This parameter applies only to browser monitoring tasks.</p>
+             * <p>Specifies whether to scroll to the bottom of the page after it is opened. This parameter applies when the task is a browser probing task.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -4499,7 +4503,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The deployment region of the target application when integrating with the OpenTelemetry edition of Tracing Analysis.</p>
+             * <p>The deployment region of the target application when integrating with the OpenTelemetry edition of Managed Service for Observability.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -4510,7 +4514,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tracing protocol used when integrating with the OpenTelemetry edition of Tracing Analysis. Valid values:</p>
+             * <p>The settings for the Tracing Analysis protocol used when integrating with the OpenTelemetry edition of Managed Service for Observability. Valid values:</p>
              * <ul>
              * <li>OpenTelemetry</li>
              * <li>Zipkin</li>
@@ -4564,7 +4568,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
              * <p>Specifies whether to use an SSL connection when executing a TCP task.</p>
              * 
              * <strong>example:</strong>
-             * <p>tlsv1.0</p>
+             * <p>true</p>
              */
             public Builder useSsl(Boolean useSsl) {
                 this.useSsl = useSsl;
@@ -4583,7 +4587,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The additional waiting time after the page is opened in a browser monitoring task.</p>
+             * <p>The additional waiting time after the page is opened in a browser probing task.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -4912,8 +4916,10 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             /**
              * <p>The type of the detection point. Default value: PC. Valid values:</p>
              * <ul>
-             * <li>PC: fixed network</li>
-             * <li>MOBILE: mobile network</li>
+             * <li><p>PC: Fixed broadband.</p>
+             * </li>
+             * <li><p>MOBILE: Mobile network.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -4925,7 +4931,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom detection period. You can only select a specific time period from Monday to Sunday for detection.</p>
+             * <p>The custom detection schedule. You can only select a specific time period from Monday to Sunday for detection.</p>
              */
             public Builder customSchedule(CustomSchedule customSchedule) {
                 this.customSchedule = customSchedule;
@@ -4960,7 +4966,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the site monitoring task.</p>
+             * <p>The ID of the monitoring task.</p>
              * 
              * <strong>example:</strong>
              * <p>cc641dff-c19d-45f3-ad0a-818a0c4f****</p>
@@ -4982,7 +4988,7 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the monitoring task. Valid values:</p>
+             * <p>The status of the monitoring task. Valid values:</p>
              * <ul>
              * <li>1: Enabled.</li>
              * <li>2: Disabled.</li>

@@ -106,9 +106,9 @@ public class DescribeSiteMonitorStatisticsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The status code.</p>
          * <blockquote>
-         * <p>The value 200 indicates that the call is successful.</p>
+         * <p>A value of 200 indicates success.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -120,7 +120,7 @@ public class DescribeSiteMonitorStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The statistical result.</p>
+         * <p>The statistical results.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -142,7 +142,7 @@ public class DescribeSiteMonitorStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>3AD2724D-E317-4BFB-B422-D6691D071BE1</p>
@@ -153,11 +153,11 @@ public class DescribeSiteMonitorStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful. Valid values:</p>
+         * <p>Indicates whether the operation was successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The call is successful.</p>
+         * <li><p>true: The operation was successful.</p>
          * </li>
-         * <li><p>false: The call failed.</p>
+         * <li><p>false: The operation failed.</p>
          * </li>
          * </ul>
          * 

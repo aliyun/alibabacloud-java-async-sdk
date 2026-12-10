@@ -145,9 +145,9 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code.</p>
+         * <p>The HTTP status code.</p>
          * <blockquote>
-         * <p>The status code 200 indicates that the request was successful.</p>
+         * <p>A status code of 200 indicates that the operation was successful.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -161,10 +161,8 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
         /**
          * <p>The returned message.</p>
          * <ul>
-         * <li><p>If the request was successful, the value <code>successful</code> is returned.</p>
-         * </li>
-         * <li><p>If the request failed, an error message is returned.</p>
-         * </li>
+         * <li>If the operation is successful, success is returned.</li>
+         * <li>If the operation fails, an error message is returned.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -187,7 +185,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -198,7 +196,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>11145B76-566A-5D80-A8A3-FAD98D310079</p>
@@ -209,11 +207,11 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the operation was successful. Valid values:</p>
          * <ul>
-         * <li><p>true</p>
+         * <li><p>true: The operation was successful.</p>
          * </li>
-         * <li><p>false</p>
+         * <li><p>false: The operation failed.</p>
          * </li>
          * </ul>
          * 
@@ -226,7 +224,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The metric import tasks.</p>
+         * <p>The list of monitoring tasks.</p>
          */
         public Builder taskList(java.util.List<TaskList> taskList) {
             this.taskList = taskList;
@@ -234,7 +232,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -397,20 +395,14 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The method that is used to match the instance name. Valid values:</p>
+             * <p>The matching method for the instance name. Valid values:</p>
              * <ul>
-             * <li><p>startWith: starts with a prefix</p>
-             * </li>
-             * <li><p>endWith: ends with a suffix</p>
-             * </li>
-             * <li><p>all: matches all</p>
-             * </li>
-             * <li><p>equals: equals</p>
-             * </li>
-             * <li><p>contains: contains</p>
-             * </li>
-             * <li><p>notContains: does not contain</p>
-             * </li>
+             * <li>startWith: prefix match.</li>
+             * <li>endWith: suffix match.</li>
+             * <li>all: matches all.</li>
+             * <li>equals: exact match.</li>
+             * <li>contains: includes.</li>
+             * <li>notContains: does not include.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -422,7 +414,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance name.</p>
+             * <p>The name of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>name</p>
@@ -433,7 +425,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The keyword that corresponds to the instance name.</p>
+             * <p>The value of the instance name.</p>
              * 
              * <strong>example:</strong>
              * <p>ECS_instance1</p>
@@ -503,7 +495,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alias of the extended field that indicates the result of basic operations that are performed on aggregation results.</p>
+             * <p>The alias of the arithmetic operation result of the extended fields in the SLS log statistical results.</p>
              * 
              * <strong>example:</strong>
              * <p>SuccRate</p>
@@ -514,7 +506,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended field that indicates the result of basic operations that are performed on aggregation results.</p>
+             * <p>The arithmetic operation result of the extended fields in the SLS log statistical results.</p>
              * 
              * <strong>example:</strong>
              * <p>success_count</p>
@@ -597,24 +589,22 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The method that is used to filter logs imported from Log Service. Valid values:</p>
+             * <p>The filtering method for the parameter value in SLS logs. Valid values:</p>
              * <ul>
-             * <li><p><code>contain</code>: contains</p>
+             * <li>contain: includes.</li>
+             * <li>notContain: does not include.</li>
+             * <li><blockquote>
+             * <p>: greater than.</p>
+             * </blockquote>
              * </li>
-             * <li><p><code>notContain</code>: does not contain</p>
+             * <li>&lt;: less than.</li>
+             * <li>=: equal to.</li>
+             * <li>!=: not equal to.</li>
+             * <li><blockquote>
+             * <p>=: greater than or equal to.</p>
+             * </blockquote>
              * </li>
-             * <li><p><code>&gt;</code>: greater than</p>
-             * </li>
-             * <li><p><code>&lt;</code>: less than</p>
-             * </li>
-             * <li><p><code>=</code>: equal to</p>
-             * </li>
-             * <li><p><code>! =</code>: not equal to</p>
-             * </li>
-             * <li><p><code>&gt;=</code>: greater than or equal to</p>
-             * </li>
-             * <li><p><code>&lt;=</code>: less than or equal to</p>
-             * </li>
+             * <li>&lt;=: less than or equal to.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -626,7 +616,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the key that is used to filter logs imported from Log Service.</p>
+             * <p>The name of the parameter to be filtered in SLS logs.</p>
              * 
              * <strong>example:</strong>
              * <p>host</p>
@@ -637,7 +627,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the key that is used to filter logs imported from Log Service.</p>
+             * <p>The filtering value of the parameter in SLS logs.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -707,7 +697,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The conditions that are used to filter logs imported from Log Service.</p>
+             * <p>The filtering conditions for parameters in SLS logs.</p>
              */
             public Builder filters(java.util.List<Filters> filters) {
                 this.filters = filters;
@@ -715,12 +705,10 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The relationship between multiple filter conditions. Valid values:</p>
+             * <p>The logical relationship between multiple parameter filtering conditions. Valid values:</p>
              * <ul>
-             * <li><p>and (default): Logs are processed only if all filter conditions are met.</p>
-             * </li>
-             * <li><p>or: Logs are processed if one of the filter conditions is met.</p>
-             * </li>
+             * <li>and: Logs are processed only when all filtering conditions are met. This is the default value.</li>
+             * <li>or: Logs are processed when any filtering condition is met.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -791,7 +779,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alias of the aggregation result.</p>
+             * <p>The alias of the SLS log statistical result.</p>
              * 
              * <strong>example:</strong>
              * <p>ApiResult</p>
@@ -802,7 +790,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the key that is used to aggregate logs imported from Log Service.</p>
+             * <p>The name of the parameter for SLS log statistics.</p>
              * 
              * <strong>example:</strong>
              * <p>code</p>
@@ -911,7 +899,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alias of the aggregation result.</p>
+             * <p>The alias of the SLS log statistical result.</p>
              * 
              * <strong>example:</strong>
              * <p>level_count</p>
@@ -922,30 +910,19 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The function that is used to aggregate log data within a statistical period. Valid values:</p>
+             * <p>The aggregation method used to process log data based on the selected statistical method within the calculation period. Valid values:</p>
              * <ul>
-             * <li><p>count: counts the number.</p>
-             * </li>
-             * <li><p>sum: calculates the total value.</p>
-             * </li>
-             * <li><p>avg: calculates the average value.</p>
-             * </li>
-             * <li><p>max: calculates the maximum value.</p>
-             * </li>
-             * <li><p>min: calculates the minimum value.</p>
-             * </li>
-             * <li><p>value: collects samples within the statistical period.</p>
-             * </li>
-             * <li><p>countps: calculates the average number of the specified field per second by using the following formula: Counted number of the specified field/Total number of seconds within the statistical period.</p>
-             * </li>
-             * <li><p>sumps: calculates the average number of the specified field per second by using the following formula: Total value of the specified field/Total number of seconds within the statistical period.</p>
-             * </li>
-             * <li><p>distinct: counts the number of logs where the specified field appears within the statistical period.</p>
-             * </li>
-             * <li><p>distribution: counts the number of logs that meet a specified condition within the statistical period.</p>
-             * </li>
-             * <li><p>percentile: sorts the values of the specified field in ascending order, and then returns the value that is at the specified percentile within the statistical period. Example: P50.</p>
-             * </li>
+             * <li>count: counts the occurrences.</li>
+             * <li>sum: calculates the sum.</li>
+             * <li>avg: calculates the average value.</li>
+             * <li>max: calculates the maximum value.</li>
+             * <li>min: calculates the minimum value.</li>
+             * <li>value: samples data within the period.</li>
+             * <li>countps: calculates the average number of occurrences per second for a specified field within the statistical period.</li>
+             * <li>sumps: calculates the average sum per second for a specified field within the statistical period.</li>
+             * <li>distinct: counts the number of times a specified field appears after deduplication within the statistical period.</li>
+             * <li>distribution: calculates the number of times a field value falls within a specific range.</li>
+             * <li>percentile: calculates the percentile of a field value, such as P50.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -957,11 +934,11 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the function that is used to aggregate logs imported from Log Service.</p>
+             * <p>The statistical value of SLS logs.</p>
              * <ul>
-             * <li><p>If the <code>Function</code> parameter is set to <code>distribution</code>, this parameter indicates the lower limit of the statistical interval. For example, 200 indicates that the number of HTTP requests whose status code is 2XX is calculated.</p>
+             * <li><p>If Function is distribution, this parameter specifies the lower limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 200.</p>
              * </li>
-             * <li><p>If the <code>Function</code> parameter is set to <code>percentile</code>, this parameter specifies the percentile at which the expected value is. For example, 0.5 specifies P50.</p>
+             * <li><p>If Function is percentile, this parameter specifies the percentile of the statistical distribution. For example, 0.5 represents P50.</p>
              * </li>
              * </ul>
              * 
@@ -974,9 +951,9 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the function that is used to aggregate logs imported from Log Service.</p>
+             * <p>The statistical value of SLS logs.</p>
              * <blockquote>
-             * <p>This parameter is returned only if the <code>Function</code> parameter is set to <code>distribution</code>. This parameter indicates the upper limit of the statistical interval. For example, 299 indicates that the number of HTTP requests whose status code is 2XX is calculated.</p>
+             * <p>This parameter is required only when Function is distribution. It specifies the upper limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 299.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -988,7 +965,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the key that is used to aggregate logs imported from Log Service.</p>
+             * <p>The name of the parameter for SLS log statistics.</p>
              * 
              * <strong>example:</strong>
              * <p>name</p>
@@ -1084,7 +1061,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The extended fields that indicate the results of basic operations that are performed on aggregation results.</p>
+             * <p>The arithmetic operation result of the extended fields in the SLS log statistical results.</p>
              */
             public Builder express(java.util.List<Express> express) {
                 this.express = express;
@@ -1092,7 +1069,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The conditions that are used to filter logs imported from Log Service.</p>
+             * <p>The filtering conditions for parameters in SLS logs.</p>
              */
             public Builder filter(Filter filter) {
                 this.filter = filter;
@@ -1100,7 +1077,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The dimensions based on which data is aggregated. This parameter is equivalent to the GROUP BY clause in SQL.</p>
+             * <p>Aggregates data by dimension, which is equivalent to the GROUP BY clause in SQL.</p>
              */
             public Builder groupBy(java.util.List<GroupBy> groupBy) {
                 this.groupBy = groupBy;
@@ -1108,7 +1085,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The methods that are used to aggregate logs imported from Log Service.</p>
+             * <p>The statistical method for SLS logs.</p>
              */
             public Builder statistics(java.util.List<Statistics> statistics) {
                 this.statistics = statistics;
@@ -1500,7 +1477,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The tags of the metric import task.</p>
+             * <p>The tags of the monitoring task.</p>
              */
             public Builder attachLabels(java.util.List<AttachLabels> attachLabels) {
                 this.attachLabels = attachLabels;
@@ -1510,12 +1487,9 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             /**
              * <p>The interval at which the CloudMonitor agent collects host monitoring data. Valid values:</p>
              * <ul>
-             * <li><p>15</p>
-             * </li>
-             * <li><p>30</p>
-             * </li>
-             * <li><p>60</p>
-             * </li>
+             * <li>15</li>
+             * <li>30</li>
+             * <li>60</li>
              * </ul>
              * <p>Unit: seconds.</p>
              * 
@@ -1528,7 +1502,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the destination from which the CloudMonitor agent collects host monitoring data.</p>
+             * <p>The endpoint from which the CloudMonitor agent collects host monitoring data.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://localhost">http://localhost</a></p>
@@ -1539,7 +1513,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The relative path from which the CloudMonitor agent collects monitoring data.</p>
+             * <p>The relative path used by the CloudMonitor agent for data collection.</p>
              * 
              * <strong>example:</strong>
              * <p>/metrics</p>
@@ -1550,7 +1524,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the monitoring data. Valid values: Spring, Tomcat, Nginx, Tengine, JVM, Redis, and MySQL.</p>
+             * <p>The type of the collection target, such as Spring, Tomcat, Nginx, Tengine, JVM, Redis, and MySQL.</p>
              * 
              * <strong>example:</strong>
              * <p>nginx</p>
@@ -1561,16 +1535,12 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period during which the CloudMonitor agent collects host monitoring data. Valid values:</p>
+             * <p>The timeout period for the CloudMonitor agent to collect host monitoring data. Valid values:</p>
              * <ul>
-             * <li><p>0</p>
-             * </li>
-             * <li><p>15</p>
-             * </li>
-             * <li><p>30</p>
-             * </li>
-             * <li><p>60</p>
-             * </li>
+             * <li>0</li>
+             * <li>15</li>
+             * <li>30</li>
+             * <li>60</li>
              * </ul>
              * <p>Unit: seconds.</p>
              * 
@@ -1583,7 +1553,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp when the metric import task was created.</p>
+             * <p>The timestamp when the monitoring task was created.</p>
              * <p>Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
@@ -1595,7 +1565,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the metric import task.</p>
+             * <p>The description of the monitoring task.</p>
              * 
              * <strong>example:</strong>
              * <p>aliyun</p>
@@ -1628,7 +1598,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instances where monitoring data is collected in batches.</p>
+             * <p>The list of instances from which monitoring data is collected in batches.</p>
              */
             public Builder instances(java.util.List<String> instances) {
                 this.instances = instances;
@@ -1644,7 +1614,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The method that is used to aggregate on-premises log data.</p>
+             * <p>The calculation method for local log monitoring.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;metric&quot;: &quot;metric1&quot;,&quot;filters&quot;: [{&quot;column&quot;: &quot;filed2&quot;,&quot;type&quot;: &quot;include&quot;,&quot;values&quot;: [&quot;222222&quot;]}],&quot;groupBys&quot;: [{&quot;column&quot;: &quot;filed3&quot;,&quot;name&quot;: &quot;filed3&quot;}],&quot;calculates&quot;: [{&quot;column&quot;: &quot;field1&quot;,&quot;name&quot;: &quot;avg&quot;,&quot;type&quot;: &quot;avg&quot;}]},{&quot;metric&quot;: &quot;metric2&quot;,&quot;filters&quot;: [{&quot;column&quot;: &quot;field1&quot;,&quot;type&quot;: &quot;include&quot;,&quot;values&quot;: [&quot;11111&quot;]}],&quot;groupBys&quot;: [{&quot;column&quot;: &quot;filed2&quot;,&quot;name&quot;: &quot;filed2&quot;}],&quot;calculates&quot;: [{&quot;column&quot;: &quot;field1&quot;,&quot;name&quot;: &quot;avg&quot;,&quot;type&quot;: &quot;avg&quot;}]}]</p>
@@ -1655,7 +1625,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sample on-premises log.</p>
+             * <p>The sample of local log data.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;logContent&quot;:&quot;100.116.134.26 1119 - [13/Aug/2019:16:55:46 +0800] POST metrichub-cn-hongkong.aliyun.com /agent/metrics/putLines 200 0 &quot;-&quot; &quot;127.0.0.1:7001&quot; &quot;Go-http-client/1.1&quot; &quot;-&quot; &quot;-&quot; &quot;0a98a21a15656865460656276e&quot;&quot;,&quot;addData&quot;:{&quot;field1&quot;:[&quot;1119&quot;,&quot;1119&quot;],&quot;filed2&quot;:[&quot;POSTx&quot;,&quot;POST&quot;],&quot;filed3&quot;:[&quot;true&quot;,&quot;200&quot;]}}</p>
@@ -1666,9 +1636,9 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The result that is returned after on-premises log data is split based on the specified matching mode.</p>
+             * <p>The splitting results of binary log data based on different matching modes.</p>
              * <blockquote>
-             * <p>The matching modes of on-premises log data include full regex mode, delimiter mode, and JSON mode.</p>
+             * <p>The matching modes for binary log data include the full regex mode, delimiter mode, and JSON mode.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1680,7 +1650,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The conditions that are used to match the instances in the application group.</p>
+             * <p>The matching conditions for instances in the application group.</p>
              */
             public Builder matchExpress(java.util.List<MatchExpress> matchExpress) {
                 this.matchExpress = matchExpress;
@@ -1688,12 +1658,10 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The relationship between the conditions that are used to filter metric import tasks. Valid values:</p>
+             * <p>The logical relationship between the instance filtering conditions of the monitoring task. Valid values:</p>
              * <ul>
-             * <li><p>or</p>
-             * </li>
-             * <li><p>and</p>
-             * </li>
+             * <li>or: OR.</li>
+             * <li>and: AND.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1718,10 +1686,8 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             /**
              * <p>The network type of the host. Valid values:</p>
              * <ul>
-             * <li><p><code>vpc</code></p>
-             * </li>
-             * <li><p><code>Internet</code></p>
-             * </li>
+             * <li>vpc: Virtual Private Cloud (VPC).</li>
+             * <li>Internet: Internet.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1733,7 +1699,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of the logs that are imported from Log Service.</p>
+             * <p>The configuration information of Simple Log Service (SLS) log data.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;express&quot;: [],&quot;filter&quot;: {&quot;filters&quot;: [{&quot;key&quot;: &quot;task_type&quot;,&quot;operator&quot;: &quot;=&quot;,&quot;value&quot;: &quot;1&quot;}]},&quot;groupby&quot;: [{&quot;alias&quot;: &quot;isp&quot;,&quot;key&quot;: &quot;isp&quot;,&quot;sqlKey&quot;: &quot;t.<code>isp</code>&quot;,&quot;valueKey&quot;: &quot;isp&quot;}],&quot;interval&quot;: 60,&quot;labels&quot;: [{&quot;name&quot;: &quot;<strong>cms_app</strong>&quot;,&quot;type&quot;: 0,&quot;value&quot;: &quot;sitemonitor&quot;}],&quot;statistics&quot;: [{&quot;alias&quot;: &quot;http_dns_time_avg&quot;,&quot;function&quot;: &quot;avg&quot;,&quot;key&quot;: &quot;http_dns_time&quot;}]}</p>
@@ -1744,9 +1710,9 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of the logs that are imported from Log Service.</p>
+             * <p>The SLS log configuration.</p>
              * <blockquote>
-             * <p>This parameter is returned only if the <code>TaskType</code> parameter is set to <code>aliyun_sls</code>.</p>
+             * <p>This parameter is returned only when TaskType is aliyun_sls.</p>
              * </blockquote>
              */
             public Builder SLSProcessConfig(SLSProcessConfig SLSProcessConfig) {
@@ -1755,9 +1721,9 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the member account.</p>
+             * <p>The ID of the member.</p>
              * <blockquote>
-             * <p>This parameter is displayed only when you call this operation by using a management account.</p>
+             * <p>This parameter is returned only when you use a management account to call this operation.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1769,7 +1735,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the metric import task.</p>
+             * <p>The ID of the monitoring task.</p>
              * 
              * <strong>example:</strong>
              * <p>36****</p>
@@ -1780,7 +1746,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric import task.</p>
+             * <p>The name of the monitoring task.</p>
              * 
              * <strong>example:</strong>
              * <p>aliyun_task</p>
@@ -1791,12 +1757,10 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the metric import task. Valid values:</p>
+             * <p>The type of the monitoring task. Valid values:</p>
              * <ul>
-             * <li><p>aliyun_fc: metric import tasks for Alibaba Cloud services</p>
-             * </li>
-             * <li><p>aliyun_sls: metrics for logs imported from Log Service</p>
-             * </li>
+             * <li>aliyun_fc: data import tasks for Alibaba Cloud services.</li>
+             * <li>aliyun_sls: metrics for Simple Log Service (SLS) logs.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1808,7 +1772,7 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region where the host resides.</p>
+             * <p>The region to which the host belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -1819,12 +1783,10 @@ public class DescribeHybridMonitorTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.</p>
+             * <p>The configuration file of the Alibaba Cloud service that is connected to Hybrid Cloud Monitoring.</p>
              * <ul>
-             * <li><p>namespace: the namespace of the Alibaba Cloud service.</p>
-             * </li>
-             * <li><p>metric_list: the metrics of the Alibaba Cloud service.</p>
-             * </li>
+             * <li>namespace: the namespace of the Alibaba Cloud service.</li>
+             * <li>metric_list: the metrics of the Alibaba Cloud service.</li>
              * </ul>
              * 
              * <strong>example:</strong>

@@ -88,8 +88,7 @@ public class DescribeTagValueListRequest extends Request {
         } 
 
         /**
-         * <p>The page number.</p>
-         * <p>Starts from 1. Default value: 1.</p>
+         * <p>The page number. Starting value: 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -101,7 +100,7 @@ public class DescribeTagValueListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The paging Settings for the number of entries per page in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -113,8 +112,7 @@ public class DescribeTagValueListRequest extends Request {
         }
 
         /**
-         * <p>The tag key.</p>
-         * <p>For more information about how to obtain the tag key, see <a href="https://help.aliyun.com/document_detail/145558.html">DescribeTagKeyList</a>.</p>
+         * <p>The tag key. For information about how to obtain a tag key, see <a href="https://help.aliyun.com/document_detail/145558.html">DescribeTagKeyList</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -74,7 +74,7 @@ public class ModifyHostInfoRequest extends Request {
         } 
 
         /**
-         * <p>The host name.</p>
+         * <p>The hostname.</p>
          * 
          * <strong>example:</strong>
          * <p>portalHost</p>
