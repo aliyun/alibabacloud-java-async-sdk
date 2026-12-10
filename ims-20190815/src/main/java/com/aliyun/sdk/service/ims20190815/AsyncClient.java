@@ -22,7 +22,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <h3>Usage notes</h3>
-     * <p>This topic provides an example on how to add client ID <code>598469743454717****</code> to the OIDC IdP named <code>TestOIDCProvider</code>.</p>
+     * <p>This topic provides an example of adding the client ID <code>598469743454717****</code> to the OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * @param request the request parameters of AddClientIdToOIDCProvider  AddClientIdToOIDCProviderRequest
      * @return AddClientIdToOIDCProviderResponse
@@ -31,8 +31,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to add the fingerprint <code>902ef2deeb3c5b13ea4c3d5193629309e231****</code> to the OIDC IdP named <code>TestOIDCProvider</code>.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example of adding a verification fingerprint <code>902ef2deeb3c5b13ea4c3d5193629309e231****</code> to an OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * @param request the request parameters of AddFingerprintToOIDCProvider  AddFingerprintToOIDCProviderRequest
      * @return AddFingerprintToOIDCProviderResponse
@@ -100,16 +100,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Prerequisites</h3>
-     * <p>Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.</p>
-     * <h3><a href="#"></a>Limits</h3>
+     * <h3>Before you begin</h3>
+     * <p>Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.</p>
+     * <h3>Limits</h3>
      * <ul>
-     * <li>You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.</li>
-     * <li>You can add a maximum of 50 client IDs to an OIDC IdP.</li>
-     * <li>You can add a maximum of five fingerprints to an OIDC IdP.</li>
+     * <li>Maximum number of OIDC identity providers per Alibaba Cloud account: 100.</li>
+     * <li>Maximum number of client IDs per OIDC identity provider: 50.</li>
+     * <li>Maximum number of verification fingerprints per OIDC identity provider: 5.</li>
      * </ul>
-     * <h3><a href="#"></a>Operation description</h3>
-     * <p>This topic provides an example on how to create an IdP named <code>TestOIDCProvider</code> to configure a trust relationship between the external IdP and Alibaba Cloud.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example on how to create an identity provider named <code>TestOIDCProvider</code> and configure the trust relationship between an OIDC IdP and Alibaba Cloud.</p>
      * 
      * @param request the request parameters of CreateOIDCProvider  CreateOIDCProviderRequest
      * @return CreateOIDCProviderResponse
@@ -209,8 +209,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3>使用说明</h3>
-     * <p>删除服务凭证前，必须先调用 <code>UpdateServiceCredential</code> 将目标服务凭证的 <code>Status</code> 设置为 <code>Inactive</code>，再调用本接口。<code>Active</code> 状态的服务凭证不能直接删除。</p>
+     * <h3>Usage notes</h3>
+     * <p>Before you delete a service credential, you must call <code>UpdateServiceCredential</code> to set the <code>Status</code> of the target service credential to <code>Inactive</code>, and then call this operation. Service credentials in the <code>Active</code> state cannot be directly deleted.</p>
      * 
      * @param request the request parameters of DeleteServiceCredential  DeleteServiceCredentialRequest
      * @return DeleteServiceCredentialResponse
@@ -387,8 +387,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named <code>TestOIDCProvider</code>.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example of querying the information about an OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * @param request the request parameters of GetOIDCProvider  GetOIDCProviderRequest
      * @return GetOIDCProviderResponse
@@ -514,8 +514,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named <code>TestOIDCProvider</code>.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * @param request the request parameters of ListOIDCProviders  ListOIDCProvidersRequest
      * @return ListOIDCProvidersResponse
@@ -636,8 +636,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to remove the fingerprint <code>6938fd4d98bab03faadb97b34396831e3780****</code> from the OIDC IdP named <code>TestOIDCProvider</code>.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example on how to remove the fingerprint used to authenticate <code>6938fd4d98bab03faadb97b34396831e3780****</code> from an OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * @param request the request parameters of RemoveFingerprintFromOIDCProvider  RemoveFingerprintFromOIDCProviderRequest
      * @return RemoveFingerprintFromOIDCProviderResponse
@@ -754,8 +754,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to change the description of the OIDC IdP named <code>TestOIDCProvider</code> to <code>This is a new OIDC Provider.</code></p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example on how to update the description of an OIDC IdP named <code>TestOIDCProvider</code> to <code>This is a new OIDC Provider.</code>.</p>
      * 
      * @param request the request parameters of UpdateOIDCProvider  UpdateOIDCProviderRequest
      * @return UpdateOIDCProviderResponse

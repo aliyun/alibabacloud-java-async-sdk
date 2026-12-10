@@ -60,6 +60,7 @@ public class GetVerificationInfoRequest extends Request {
 
         /**
          * <p>The logon name of the Resource Access Management (RAM) user.</p>
+         * <p>This parameter is required. If you do not specify this parameter, the call fails and returns the error code <code>InvalidParameter.UserPrincipalName</code> (400).</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></p>

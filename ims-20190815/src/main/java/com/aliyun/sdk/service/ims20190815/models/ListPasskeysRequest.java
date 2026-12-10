@@ -59,7 +59,7 @@ public class ListPasskeysRequest extends Request {
         } 
 
         /**
-         * <p>The logon name of the RAM user.</p>
+         * <p>The logon name of the RAM user. A user identifier is required when you call this operation. Specify this parameter when you use the parameters in this document. If this parameter is not provided, the operation returns <code>MissingUserIdOrUserPrincipalName</code>.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></p>

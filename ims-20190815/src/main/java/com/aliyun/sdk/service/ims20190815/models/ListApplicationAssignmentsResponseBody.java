@@ -101,7 +101,7 @@ public class ListApplicationAssignmentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of items per page.</p>
+         * <p>The maximum number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -112,7 +112,7 @@ public class ListApplicationAssignmentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>This parameter is returned only when the response is truncated. To retrieve the remaining content in subsequent API calls, use the NextToken value.</p>
+         * <p>This parameter is returned only when the results are truncated. To retrieve the remaining results, use the NextToken value in the next call.</p>
          * 
          * <strong>example:</strong>
          * <p>caeba0bbb2be03f84eb48b699f0a****</p>

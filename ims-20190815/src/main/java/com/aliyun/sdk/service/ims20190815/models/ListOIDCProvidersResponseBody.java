@@ -93,12 +93,11 @@ public class ListOIDCProvidersResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the response is truncated. Valid values:</p>
+         * <p>Specifies whether the response is truncated.</p>
+         * <p>Valid values:</p>
          * <ul>
-         * <li><p>true</p>
-         * </li>
-         * <li><p>false</p>
-         * </li>
+         * <li>true: The response is truncated.</li>
+         * <li>false: The response is not truncated.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -110,7 +109,7 @@ public class ListOIDCProvidersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The <code>marker</code>. This parameter is returned only if the value of <code>IsTruncated</code> is <code>true</code>. If the parameter is returned, you can call this operation again and set this parameter to obtain the truncated part.\<code>\\</code></p>
+         * <p>The marker for the next page of results. This parameter is returned only when <code>IsTruncated</code> is set to <code>true</code>. If this parameter is returned, you must call this operation again and use the <code>Marker</code> value to retrieve the remaining results.</p>
          * 
          * <strong>example:</strong>
          * <p>EXAMPLE</p>
@@ -129,7 +128,7 @@ public class ListOIDCProvidersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>D2148337-B86A-57F0-8B31-EB7BE0125226</p>
@@ -161,6 +160,9 @@ public class ListOIDCProvidersResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CreateDate")
         private String createDate;
 
+        @com.aliyun.core.annotation.NameInMap("CustomConditionClaims")
+        private String customConditionClaims;
+
         @com.aliyun.core.annotation.NameInMap("Description")
         private String description;
 
@@ -189,6 +191,7 @@ public class ListOIDCProvidersResponseBody extends TeaModel {
             this.arn = builder.arn;
             this.clientIds = builder.clientIds;
             this.createDate = builder.createDate;
+            this.customConditionClaims = builder.customConditionClaims;
             this.description = builder.description;
             this.fingerprints = builder.fingerprints;
             this.gmtCreate = builder.gmtCreate;
@@ -226,6 +229,13 @@ public class ListOIDCProvidersResponseBody extends TeaModel {
          */
         public String getCreateDate() {
             return this.createDate;
+        }
+
+        /**
+         * @return customConditionClaims
+         */
+        public String getCustomConditionClaims() {
+            return this.customConditionClaims;
         }
 
         /**
@@ -288,6 +298,7 @@ public class ListOIDCProvidersResponseBody extends TeaModel {
             private String arn; 
             private String clientIds; 
             private String createDate; 
+            private String customConditionClaims; 
             private String description; 
             private String fingerprints; 
             private String gmtCreate; 
@@ -304,6 +315,7 @@ public class ListOIDCProvidersResponseBody extends TeaModel {
                 this.arn = model.arn;
                 this.clientIds = model.clientIds;
                 this.createDate = model.createDate;
+                this.customConditionClaims = model.customConditionClaims;
                 this.description = model.description;
                 this.fingerprints = model.fingerprints;
                 this.gmtCreate = model.gmtCreate;
@@ -335,6 +347,14 @@ public class ListOIDCProvidersResponseBody extends TeaModel {
              */
             public Builder createDate(String createDate) {
                 this.createDate = createDate;
+                return this;
+            }
+
+            /**
+             * CustomConditionClaims.
+             */
+            public Builder customConditionClaims(String customConditionClaims) {
+                this.customConditionClaims = customConditionClaims;
                 return this;
             }
 

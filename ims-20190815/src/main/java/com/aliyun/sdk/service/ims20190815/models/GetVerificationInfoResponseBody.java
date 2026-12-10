@@ -92,6 +92,7 @@ public class GetVerificationInfoResponseBody extends TeaModel {
 
         /**
          * <p>The security email address information.</p>
+         * <p>This field is returned in the response only if the user has configured the security email address verification method. Otherwise, this field is not returned.</p>
          */
         public Builder securityEmailDevice(SecurityEmailDevice securityEmailDevice) {
             this.securityEmailDevice = securityEmailDevice;
@@ -100,6 +101,7 @@ public class GetVerificationInfoResponseBody extends TeaModel {
 
         /**
          * <p>The secure phone information.</p>
+         * <p>This field is returned in the response only if the user has configured the secure phone verification method. Otherwise, this field is not returned.</p>
          */
         public Builder securityPhoneDevice(SecurityPhoneDevice securityPhoneDevice) {
             this.securityPhoneDevice = securityPhoneDevice;

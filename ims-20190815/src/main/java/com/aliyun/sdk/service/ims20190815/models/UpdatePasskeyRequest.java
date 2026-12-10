@@ -88,6 +88,7 @@ public class UpdatePasskeyRequest extends Request {
 
         /**
          * <p>The ID of the passkey.</p>
+         * <p>This parameter is required. If you do not specify this parameter, the call fails and returns the error code <code>MissingPasskeyId</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>PASSKEY-CuZjEHhWcr7GIQOMGvkS</p>
@@ -112,6 +113,7 @@ public class UpdatePasskeyRequest extends Request {
 
         /**
          * <p>The logon name of the Resource Access Management (RAM) user.</p>
+         * <p>This parameter is required. If you do not specify this parameter, the invoke operation failed and a 400 fault is returned.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></p>

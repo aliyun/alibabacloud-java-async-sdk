@@ -210,7 +210,7 @@ public class GetServiceCredentialResponseBody extends TeaModel {
 
             /**
              * <p>The creation time.</p>
-             * <p>Format: RFC 3339 (UTC), for example, 2026-03-15T09:20:58Z.</p>
+             * <p>Format: RFC 3339 (UTC). Example: 2026-03-15T09:20:58Z.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-03-15T09:20:58Z</p>
@@ -221,9 +221,8 @@ public class GetServiceCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time.
-             * This field is not returned for permanent service credentials.</p>
-             * <p>Format: RFC 3339 (UTC), for example, 2026-04-15T09:20:58Z.</p>
+             * <p>The expiration time. This field is not returned for permanently valid service credentials.</p>
+             * <p>Format: RFC 3339 (UTC). Example: 2026-04-15T09:20:58Z.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-04-15T09:20:58Z</p>
@@ -234,7 +233,7 @@ public class GetServiceCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service credential ID.</p>
+             * <p>The ID of the service credential.</p>
              * 
              * <strong>example:</strong>
              * <p>SC***************</p>
@@ -245,7 +244,7 @@ public class GetServiceCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service credential name.</p>
+             * <p>The name of the service credential.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -267,7 +266,7 @@ public class GetServiceCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service credential status.</p>
+             * <p>The status of the service credential.</p>
              * 
              * <strong>example:</strong>
              * <p>Active</p>

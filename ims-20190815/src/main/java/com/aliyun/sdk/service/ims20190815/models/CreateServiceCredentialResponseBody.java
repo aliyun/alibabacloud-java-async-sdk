@@ -222,7 +222,7 @@ public class CreateServiceCredentialResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the service credential was created. The time follows RFC 3339 (UTC). Example: 2026-01-01T10:05:24Z.</p>
+             * <p>The creation time. The time is displayed in RFC 3339 format in UTC, for example, 2026-01-01T10:05:24Z.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-01-01T10:05:24Z</p>
@@ -233,7 +233,7 @@ public class CreateServiceCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of the service credential. This field is not returned for service credentials that never expire. The time follows RFC 3339 (UTC). Example: 2026-02-01T10:05:24Z.</p>
+             * <p>The expiration time. This field is not returned for service credentials that never expire. The time is displayed in RFC 3339 format in UTC, for example, 2026-02-01T10:05:24Z.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-02-01T10:05:24Z</p>
@@ -277,7 +277,7 @@ public class CreateServiceCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service name of the Alibaba Cloud service.</p>
+             * <p>The Alibaba Cloud service name.</p>
              * 
              * <strong>example:</strong>
              * <p>xxx.aliyuncs.com</p>
@@ -288,12 +288,7 @@ public class CreateServiceCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the service credential. Valid values:</p>
-             * <ul>
-             * <li>Active: enabled.</li>
-             * <li>Inactive: disabled.</li>
-             * <li>Expired: expired.</li>
-             * </ul>
+             * <p>The status of the service credential.</p>
              * 
              * <strong>example:</strong>
              * <p>Active</p>

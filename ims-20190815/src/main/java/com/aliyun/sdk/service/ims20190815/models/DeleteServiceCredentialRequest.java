@@ -74,7 +74,7 @@ public class DeleteServiceCredentialRequest extends Request {
         } 
 
         /**
-         * <p>The service credential ID.</p>
+         * <p>The ID of the service credential.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class DeleteServiceCredentialRequest extends Request {
         }
 
         /**
-         * <p>The logon name of the Resource Access Management (RAM) user. If this parameter is not specified, the service credential of the identity that invokes this operation is deleted.</p>
+         * <p>The logon name of the Resource Access Management (RAM) user. If you do not specify this parameter, the service credential under the identity used to invoke the operation is deleted.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></p>

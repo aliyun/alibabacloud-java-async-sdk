@@ -67,7 +67,7 @@ public class GetOIDCProviderResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the OIDC IdP.</p>
+         * <p>The OIDC IdP information.</p>
          */
         public Builder OIDCProvider(OIDCProvider OIDCProvider) {
             this.OIDCProvider = OIDCProvider;
@@ -107,6 +107,9 @@ public class GetOIDCProviderResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CreateDate")
         private String createDate;
 
+        @com.aliyun.core.annotation.NameInMap("CustomConditionClaims")
+        private String customConditionClaims;
+
         @com.aliyun.core.annotation.NameInMap("Description")
         private String description;
 
@@ -135,6 +138,7 @@ public class GetOIDCProviderResponseBody extends TeaModel {
             this.arn = builder.arn;
             this.clientIds = builder.clientIds;
             this.createDate = builder.createDate;
+            this.customConditionClaims = builder.customConditionClaims;
             this.description = builder.description;
             this.fingerprints = builder.fingerprints;
             this.gmtCreate = builder.gmtCreate;
@@ -172,6 +176,13 @@ public class GetOIDCProviderResponseBody extends TeaModel {
          */
         public String getCreateDate() {
             return this.createDate;
+        }
+
+        /**
+         * @return customConditionClaims
+         */
+        public String getCustomConditionClaims() {
+            return this.customConditionClaims;
         }
 
         /**
@@ -234,6 +245,7 @@ public class GetOIDCProviderResponseBody extends TeaModel {
             private String arn; 
             private String clientIds; 
             private String createDate; 
+            private String customConditionClaims; 
             private String description; 
             private String fingerprints; 
             private String gmtCreate; 
@@ -250,6 +262,7 @@ public class GetOIDCProviderResponseBody extends TeaModel {
                 this.arn = model.arn;
                 this.clientIds = model.clientIds;
                 this.createDate = model.createDate;
+                this.customConditionClaims = model.customConditionClaims;
                 this.description = model.description;
                 this.fingerprints = model.fingerprints;
                 this.gmtCreate = model.gmtCreate;
@@ -261,7 +274,7 @@ public class GetOIDCProviderResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Alibaba Cloud Resource Name (ARN) of the OIDC IdP.</p>
+             * <p>The ARN of the OIDC IdP.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:ram::177242285274****:oidc-provider/TestOIDCProvider</p>
@@ -272,7 +285,7 @@ public class GetOIDCProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the client. If multiple client IDs are returned, the client IDs are separated by commas (,).</p>
+             * <p>The client IDs. Multiple client IDs are separated by commas (,).</p>
              * 
              * <strong>example:</strong>
              * <p>498469743454717****</p>
@@ -283,13 +296,26 @@ public class GetOIDCProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the OIDC IdP was created. The time is displayed in UTC.</p>
+             * <p>The creation time in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-11-11T06:56:03Z</p>
              */
             public Builder createDate(String createDate) {
                 this.createDate = createDate;
+                return this;
+            }
+
+            /**
+             * <p>The custom claims used as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format, valid values: string and array) fields. You can specify up to 10 claims, and the claim names must be unique.</p>
+             * <p>Claim name: The name can contain letters, digits, and the special characters ., _, and -. Maximum length: 128 characters. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.</p>
+             * <p>Claim format: Valid values are string and array.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[{&quot;Name&quot;:&quot;groups&quot;,&quot;Format&quot;:&quot;array&quot;},{&quot;Name&quot;:&quot;department&quot;,&quot;Format&quot;:&quot;string&quot;}]</p>
+             */
+            public Builder customConditionClaims(String customConditionClaims) {
+                this.customConditionClaims = customConditionClaims;
                 return this;
             }
 
@@ -305,7 +331,7 @@ public class GetOIDCProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fingerprint of the HTTPS certificate. If multiple fingerprints are returned, the fingerprints are separated by commas (,).</p>
+             * <p>The verification fingerprints of the HTTPS CA certificate. Multiple fingerprints are separated by commas (,).</p>
              * 
              * <strong>example:</strong>
              * <p>902ef2deeb3c5b13ea4c3d5193629309e231****</p>
@@ -316,7 +342,7 @@ public class GetOIDCProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp when the OIDC IdP was created.</p>
+             * <p>The creation timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1636613763000</p>
@@ -327,7 +353,7 @@ public class GetOIDCProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp when the OIDC IdP was modified.</p>
+             * <p>The modification timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1636706309000</p>
@@ -338,7 +364,8 @@ public class GetOIDCProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The earliest time when an external IdP can issue an ID token. If the value of the iat field in the ID token is later than the current time, the request is rejected. Unit: hours. Valid values: 1 to 168.</p>
+             * <p>The earliest issuance time allowed for an external IdP to issue an ID token. If the time difference between the <code>iat</code> field in the ID token and the current time is greater than this value, the request is rejected.
+             * Unit: hours. Valid values: 1 to 168.</p>
              * 
              * <strong>example:</strong>
              * <p>12</p>
@@ -349,7 +376,7 @@ public class GetOIDCProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the issuer.</p>
+             * <p>The issuer URL of the OIDC IdP.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://xxxxxx.example.com">https://xxxxxx.example.com</a></p>
@@ -371,7 +398,7 @@ public class GetOIDCProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the OIDC IdP was modified. The time is displayed in UTC.</p>
+             * <p>The update time in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-11-12T08:38:29Z</p>
