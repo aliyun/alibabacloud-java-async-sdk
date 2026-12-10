@@ -125,7 +125,7 @@ public class RemoveAgentFromSkillGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -147,10 +147,10 @@ public class RemoveAgentFromSkillGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API operation is successful. Valid values:</p>
+         * <p>Indicates whether the API call is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The operation is successful.</li>
-         * <li><strong>false</strong>: The operation fails.</li>
+         * <li><strong>true</strong>: Successful.</li>
+         * <li><strong>false</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

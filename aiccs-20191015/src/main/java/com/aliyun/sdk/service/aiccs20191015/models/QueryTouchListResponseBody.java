@@ -139,7 +139,7 @@ public class QueryTouchListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data result.</p>
+         * <p>The result data.</p>
          */
         public Builder resultData(ResultData resultData) {
             this.resultData = resultData;
@@ -149,8 +149,8 @@ public class QueryTouchListResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the API call was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Successful.</li>
-         * <li><strong>false</strong>: Failed.</li>
+         * <li><strong>true</strong>: The call was successful.</li>
+         * <li><strong>false</strong>: The call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -322,7 +322,7 @@ public class QueryTouchListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The called number for both outbound and inbound calls.</p>
+             * <p>The called number for outbound and inbound calls.</p>
              * 
              * <strong>example:</strong>
              * <p>05712688****</p>
@@ -335,10 +335,10 @@ public class QueryTouchListResponseBody extends TeaModel {
             /**
              * <p>The satisfaction level. Valid values:</p>
              * <ul>
-             * <li><strong>2</strong>: 2-level satisfaction.</li>
-             * <li><strong>3</strong>: 3-level satisfaction.</li>
-             * <li><strong>4</strong>: 4-level satisfaction.</li>
-             * <li><strong>5</strong>: 5-level satisfaction.</li>
+             * <li><strong>2</strong>: Level 2 satisfaction.</li>
+             * <li><strong>3</strong>: Level 3 satisfaction.</li>
+             * <li><strong>4</strong>: Level 4 satisfaction.</li>
+             * <li><strong>5</strong>: Level 5 satisfaction.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -368,7 +368,7 @@ public class QueryTouchListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The evaluation Solutions.</p>
+             * <p>The evaluation solutions.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -395,7 +395,7 @@ public class QueryTouchListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The first response duration, in seconds.</p>
+             * <p>The first response duration in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -847,7 +847,7 @@ public class QueryTouchListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The touch channel.</p>
+             * <p>The contact channel.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -872,7 +872,7 @@ public class QueryTouchListResponseBody extends TeaModel {
              * <p>The skill group name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Test1</p>
+             * <p>Test 1</p>
              */
             public Builder commonQueueName(String commonQueueName) {
                 this.commonQueueName = commonQueueName;
@@ -891,7 +891,7 @@ public class QueryTouchListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended fields.</p>
+             * <p>The extended attributes.</p>
              */
             public Builder extAttrs(ExtAttrs extAttrs) {
                 this.extAttrs = extAttrs;
@@ -913,7 +913,7 @@ public class QueryTouchListResponseBody extends TeaModel {
              * <p>The feedback.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxxx</p>
+             * <p>Great service</p>
              */
             public Builder feedback(String feedback) {
                 this.feedback = feedback;
@@ -921,7 +921,7 @@ public class QueryTouchListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session pickup time. The value is a timestamp in milliseconds.</p>
+             * <p>The session answer time. The value is a timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1611209971000</p>
@@ -1009,7 +1009,7 @@ public class QueryTouchListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The agent ID.</p>
+             * <p>The customer service representative ID.</p>
              * 
              * <strong>example:</strong>
              * <p>67****</p>
@@ -1020,7 +1020,7 @@ public class QueryTouchListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The agent name.</p>
+             * <p>The customer service representative name.</p>
              * 
              * <strong>example:</strong>
              * <p>1390000****</p>
@@ -1033,9 +1033,9 @@ public class QueryTouchListResponseBody extends TeaModel {
             /**
              * <p>The touch status. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: Queued.</li>
+             * <li><strong>1</strong>: Entered the queue.</li>
              * <li><strong>2</strong>: Agent connected.</li>
-             * <li><strong>3</strong>: In call.</li>
+             * <li><strong>3</strong>: In progress.</li>
              * <li><strong>4</strong>: Ended.</li>
              * </ul>
              * 
@@ -1059,7 +1059,7 @@ public class QueryTouchListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session receiver.</p>
+             * <p>The session recipient.</p>
              * 
              * <strong>example:</strong>
              * <p>67****</p>
@@ -1073,12 +1073,12 @@ public class QueryTouchListResponseBody extends TeaModel {
              * <p>The session end reason. Valid values:</p>
              * <ul>
              * <li><strong>0</strong>: Unknown.</li>
-             * <li><strong>1</strong>: Touch unsuccessful.</li>
-             * <li><strong>2</strong>: Customer terminated.</li>
-             * <li><strong>3</strong>: Agent terminated.</li>
+             * <li><strong>1</strong>: Touch failed.</li>
+             * <li><strong>2</strong>: Terminated by customer.</li>
+             * <li><strong>3</strong>: Terminated by agent.</li>
              * <li><strong>4</strong>: Call abnormally interrupted.</li>
-             * <li><strong>5</strong>: Transfer terminated.</li>
-             * <li><strong>6</strong>: System terminated.</li>
+             * <li><strong>5</strong>: Terminated during transfer.</li>
+             * <li><strong>6</strong>: Terminated by system.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1101,7 +1101,7 @@ public class QueryTouchListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The contact ID.</p>
+             * <p>The touch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1386****</p>
@@ -1112,7 +1112,7 @@ public class QueryTouchListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session duration, in seconds.</p>
+             * <p>The session duration in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>111</p>
@@ -1125,8 +1125,8 @@ public class QueryTouchListResponseBody extends TeaModel {
             /**
              * <p>The touch type. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: Active touch.</li>
-             * <li><strong>2</strong>: Passive touch.</li>
+             * <li><strong>1</strong>: Outbound touch.</li>
+             * <li><strong>2</strong>: Inbound touch.</li>
              * </ul>
              * 
              * <strong>example:</strong>

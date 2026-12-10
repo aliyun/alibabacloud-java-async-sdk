@@ -373,7 +373,7 @@ public class UpdateAiCallTaskRequest extends Request {
         } 
 
         /**
-         * <p>The allowed call days.</p>
+         * <p>The allowed calling days.</p>
          * <p>This parameter is required.</p>
          */
         public Builder callDay(java.util.List<String> callDay) {
@@ -409,9 +409,9 @@ public class UpdateAiCallTaskRequest extends Request {
 
         /**
          * <p>The validity period type for outbound calls. Valid values:</p>
-         * <p>0: long-term validity</p>
-         * <p>1: valid for a specified period after import</p>
-         * <p>2: valid until a specified time</p>
+         * <p>0: Long-term validity.</p>
+         * <p>1: Valid for a specified period after import.</p>
+         * <p>2: Valid until a specified time.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -423,7 +423,7 @@ public class UpdateAiCallTaskRequest extends Request {
         }
 
         /**
-         * <p>The retry interval. Unit: minutes. The maximum value is 120.</p>
+         * <p>The retry interval. Unit: minutes. The value cannot exceed 120.</p>
          * 
          * <strong>example:</strong>
          * <p>25</p>
@@ -445,7 +445,7 @@ public class UpdateAiCallTaskRequest extends Request {
         }
 
         /**
-         * <p>The number of retries. The maximum value is 3.</p>
+         * <p>The maximum number of retries. The value cannot exceed 3.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -457,7 +457,7 @@ public class UpdateAiCallTaskRequest extends Request {
         }
 
         /**
-         * <p>The allowed call time.</p>
+         * <p>The allowed calling periods.</p>
          * <p>This parameter is required.</p>
          */
         public Builder callTime(java.util.List<String> callTime) {
@@ -468,7 +468,7 @@ public class UpdateAiCallTaskRequest extends Request {
         }
 
         /**
-         * <p>The list of allowed call time periods. Each element is represented as a JSON string that contains startTime and endTime.</p>
+         * <p>The list of allowed calling time periods. Each element is represented as a JSON string that contains startTime and endTime.</p>
          */
         public Builder callableTime(java.util.List<String> callableTime) {
             String callableTimeShrink = shrink(callableTime, "CallableTime", "json");
@@ -490,7 +490,7 @@ public class UpdateAiCallTaskRequest extends Request {
         }
 
         /**
-         * <p>The number of the customer-provided line.</p>
+         * <p>The phone number of the customer-provided line.</p>
          * 
          * <strong>example:</strong>
          * <p>152****3120</p>
@@ -502,11 +502,11 @@ public class UpdateAiCallTaskRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable retry. Valid values:</p>
+         * <p>Specifies whether to enable retries. Valid values:</p>
          * <ul>
-         * <li><p>true: enabled.</p>
+         * <li><p>true: Enables retries.</p>
          * </li>
-         * <li><p>false (default): disabled.</p>
+         * <li><p>false: Disables retries. This is the default value.</p>
          * </li>
          * </ul>
          * 
@@ -530,8 +530,8 @@ public class UpdateAiCallTaskRequest extends Request {
 
         /**
          * <p>The number type. This parameter is used when the creation source is engine creation. Valid values:</p>
-         * <p>0: Alibaba Cloud number</p>
-         * <p>1: customer-provided line</p>
+         * <p>0: Alibaba Cloud number.</p>
+         * <p>1: Customer-provided line.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -562,11 +562,12 @@ public class UpdateAiCallTaskRequest extends Request {
 
         /**
          * <p>The creation source. Valid values:</p>
-         * <p>0: created by an agent</p>
-         * <p>1: created by an engine</p>
+         * <p>0: Created by an agent.</p>
+         * <p>1: Created by an engine.</p>
+         * <p>This parameter cannot be modified and does not need to be specified.</p>
          * 
          * <strong>example:</strong>
-         * <p>Cannot be modified. Leave this parameter empty</p>
+         * <p>0</p>
          */
         public Builder source(Long source) {
             this.putQueryParameter("Source", source);
@@ -577,9 +578,9 @@ public class UpdateAiCallTaskRequest extends Request {
         /**
          * <p>The start mode. Valid values:</p>
          * <ul>
-         * <li><p>IMMEDIATE: immediate start.</p>
+         * <li><p>IMMEDIATE: Starts the task immediately.</p>
          * </li>
-         * <li><p>SCHEDULE: scheduled start.</p>
+         * <li><p>SCHEDULE: Starts the task at a scheduled time.</p>
          * </li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -594,7 +595,7 @@ public class UpdateAiCallTaskRequest extends Request {
         }
 
         /**
-         * <p>The task concurrency. The maximum value is 500.</p>
+         * <p>The task concurrency. The value cannot exceed 500.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -624,7 +625,7 @@ public class UpdateAiCallTaskRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>TestTask</p>
+         * <p>Test task</p>
          */
         public Builder taskName(String taskName) {
             this.putQueryParameter("TaskName", taskName);

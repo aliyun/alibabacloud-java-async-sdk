@@ -119,7 +119,7 @@ public class StartAiCallTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The detailed reason why access is denied.</p>
+         * <p>The details of the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -130,7 +130,7 @@ public class StartAiCallTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code. OK indicates that the request was successful.</p>
+         * <p>The request status code. A value of OK indicates that the request succeeded.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -141,12 +141,10 @@ public class StartAiCallTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the task was successfully started. Valid values:</p>
+         * <p>The start result. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Success.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Failure.</p>
-         * </li>
+         * <li><strong>true</strong>: Succeeded.</li>
+         * <li><strong>false</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -158,10 +156,10 @@ public class StartAiCallTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status message.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
-         * <p>成功</p>
+         * <p>Success</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -182,10 +180,8 @@ public class StartAiCallTaskResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the API call was successful. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Success.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Failure.</p>
-         * </li>
+         * <li><strong>true</strong>: Succeeded.</li>
+         * <li><strong>false</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

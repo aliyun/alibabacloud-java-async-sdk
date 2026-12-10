@@ -75,11 +75,11 @@ public class CreateDepartmentRequest extends Request {
         } 
 
         /**
-         * <p>Department name.</p>
+         * <p>The department name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>部门A</p>
+         * <p>Department A</p>
          */
         public Builder departmentName(String departmentName) {
             this.putQueryParameter("DepartmentName", departmentName);
@@ -88,7 +88,8 @@ public class CreateDepartmentRequest extends Request {
         }
 
         /**
-         * <p>Artificial Intelligence Cloud Call Service (AICCS) instance ID.<br>You can obtain it from <strong>Instance Management</strong> in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
+         * <p>The AICCS instance ID.
+         * You can obtain the instance ID in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a> by choosing <b>Instance Management</b>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

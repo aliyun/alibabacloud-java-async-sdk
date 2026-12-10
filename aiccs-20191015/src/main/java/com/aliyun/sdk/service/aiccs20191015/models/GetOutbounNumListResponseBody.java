@@ -119,7 +119,7 @@ public class GetOutbounNumListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Status code.</p>
+         * <p>The status code.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -130,7 +130,7 @@ public class GetOutbounNumListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Information about the number list.</p>
+         * <p>The information about the number list.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -138,7 +138,7 @@ public class GetOutbounNumListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>HTTP status code.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class GetOutbounNumListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Description of the status code.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -160,7 +160,7 @@ public class GetOutbounNumListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>EE338D98-9BD3-4413-B165</p>
@@ -171,7 +171,7 @@ public class GetOutbounNumListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API call succeeded.</p>
+         * <p>Indicates whether the API call was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -253,10 +253,10 @@ public class GetOutbounNumListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Description of the caller number (geographic location information).</p>
+             * <p>The description of the caller number, which indicates the location information.</p>
              * 
              * <strong>example:</strong>
-             * <p>浙江省杭州市</p>
+             * <p>Hangzhou, Zhejiang</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -264,10 +264,10 @@ public class GetOutbounNumListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Caller number type. Valid values:  </p>
+             * <p>The type of the caller number. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: Number.  </li>
-             * <li><strong>2</strong>: Number group.</li>
+             * <li><strong>1</strong>: number.</li>
+             * <li><strong>2</strong>: number group.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -279,7 +279,7 @@ public class GetOutbounNumListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Caller number.</p>
+             * <p>The caller number.</p>
              * 
              * <strong>example:</strong>
              * <p>07512234****</p>
@@ -362,7 +362,7 @@ public class GetOutbounNumListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Number group description (number group name).</p>
+             * <p>The description of the number group, which indicates the name of the number group.</p>
              * 
              * <strong>example:</strong>
              * <p>Jella</p>
@@ -373,10 +373,10 @@ public class GetOutbounNumListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Number group type. Valid values:  </p>
+             * <p>The type of the number group. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: Number.  </li>
-             * <li><strong>2</strong>: Number group.</li>
+             * <li><strong>1</strong>: number.</li>
+             * <li><strong>2</strong>: number group.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -388,7 +388,7 @@ public class GetOutbounNumListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Number group ID.</p>
+             * <p>The ID of the number group.</p>
              * 
              * <strong>example:</strong>
              * <p>7688****</p>
@@ -458,7 +458,7 @@ public class GetOutbounNumListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Caller number information.</p>
+             * <p>The information about the caller numbers.</p>
              */
             public Builder num(java.util.List<Num> num) {
                 this.num = num;
@@ -466,7 +466,7 @@ public class GetOutbounNumListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Number group information.</p>
+             * <p>The information about the number groups.</p>
              */
             public Builder numGroup(java.util.List<NumGroup> numGroup) {
                 this.numGroup = numGroup;

@@ -141,7 +141,7 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -149,7 +149,7 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status message.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -240,6 +240,12 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("EncryptionType")
         private Long encryptionType;
 
+        @com.aliyun.core.annotation.NameInMap("ExperimentGroupName")
+        private String experimentGroupName;
+
+        @com.aliyun.core.annotation.NameInMap("ExperimentName")
+        private String experimentName;
+
         @com.aliyun.core.annotation.NameInMap("FailedReason")
         private String failedReason;
 
@@ -285,6 +291,8 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
             this.conversationTurnCount = builder.conversationTurnCount;
             this.detailId = builder.detailId;
             this.encryptionType = builder.encryptionType;
+            this.experimentGroupName = builder.experimentGroupName;
+            this.experimentName = builder.experimentName;
             this.failedReason = builder.failedReason;
             this.importedTime = builder.importedTime;
             this.majorIntent = builder.majorIntent;
@@ -404,6 +412,20 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
         }
 
         /**
+         * @return experimentGroupName
+         */
+        public String getExperimentGroupName() {
+            return this.experimentGroupName;
+        }
+
+        /**
+         * @return experimentName
+         */
+        public String getExperimentName() {
+            return this.experimentName;
+        }
+
+        /**
          * @return failedReason
          */
         public String getFailedReason() {
@@ -488,6 +510,8 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
             private Long conversationTurnCount; 
             private String detailId; 
             private Long encryptionType; 
+            private String experimentGroupName; 
+            private String experimentName; 
             private String failedReason; 
             private Long importedTime; 
             private String majorIntent; 
@@ -517,6 +541,8 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
                 this.conversationTurnCount = model.conversationTurnCount;
                 this.detailId = model.detailId;
                 this.encryptionType = model.encryptionType;
+                this.experimentGroupName = model.experimentGroupName;
+                this.experimentName = model.experimentName;
                 this.failedReason = model.failedReason;
                 this.importedTime = model.importedTime;
                 this.majorIntent = model.majorIntent;
@@ -640,11 +666,11 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. Details:</p>
+             * <p>The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. Details are as follows:</p>
              * <pre><code class="language-json">[
              *     {
              *         &quot;content&quot;:&quot;Chat content&quot;,
-             *         &quot;role&quot;:&quot;Role&quot;,//Valid values: user (user), assistant (robot)
+             *         &quot;role&quot;:&quot;Role&quot;,// Valid values: user (user), assistant (bot)
              *     }
              * ]
              * </code></pre>
@@ -652,15 +678,15 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
              * <strong>example:</strong>
              * <p>[
              *     {
-             *         &quot;content&quot;: &quot;Hello 111, age 222, gender male. I am the official consultant for ** Motors. We have launched a new model, **. ** is now on the market with a starting price of ** 10,000 yuan. It sold * units in ** minutes. Would you like to learn more?&quot;,
+             *         &quot;content&quot;: &quot;Hello 111, age 222, male. I am the official consultant for ** Automobile. We have launched a new model called **; ** is now on the market, starting at ** 10,000 CNY, and * units were sold in ** minutes. Would you like to learn more about it?&quot;,
              *         &quot;role&quot;: &quot;assistant&quot;
              *     },
              *     {
-             *         &quot;content&quot;: &quot;<Customer interruption> Hey, who are you?&quot;,
+             *         &quot;content&quot;: &quot;<Customer interrupts> Hey, who are you?&quot;,
              *         &quot;role&quot;: &quot;user&quot;
              *     },
              *     {
-             *         &quot;content&quot;: &quot;<Customer interruption> Say that again.&quot;,
+             *         &quot;content&quot;: &quot;<Customer interrupts> Say that again.&quot;,
              *         &quot;role&quot;: &quot;user&quot;
              *     },
              *     {
@@ -676,15 +702,15 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
              *         &quot;role&quot;: &quot;assistant&quot;
              *     },
              *     {
-             *         &quot;content&quot;: &quot;I am a sales service consultant at ** Motors headquarters.&quot;,
+             *         &quot;content&quot;: &quot;I am the sales service consultant at ** Automobile headquarters.&quot;,
              *         &quot;role&quot;: &quot;assistant&quot;
              *     },
              *     {
-             *         &quot;content&quot;: &quot;We recently launched a new car, **. I would like to know if you are interested in this model.&quot;,
+             *         &quot;content&quot;: &quot;We recently launched a new car, **. Would you like to know if you are interested in this model?&quot;,
              *         &quot;role&quot;: &quot;assistant&quot;
              *     },
              *     {
-             *         &quot;content&quot;: &quot;<Customer interruption> Hey, then who am I?&quot;,
+             *         &quot;content&quot;: &quot;<Customer interrupts> Hey, then who am I?&quot;,
              *         &quot;role&quot;: &quot;user&quot;
              *     },
              *     {
@@ -696,7 +722,7 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
              *         &quot;role&quot;: &quot;assistant&quot;
              *     },
              *     {
-             *         &quot;content&quot;: &quot;Have a great day! Goodbye!&quot;,
+             *         &quot;content&quot;: &quot;Have a nice day! Goodbye!&quot;,
              *         &quot;role&quot;: &quot;assistant&quot;
              *     }
              * ]</p>
@@ -729,13 +755,41 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encryption method. Valid values: 0: No encryption. 1: MD5. 2: SHA256. 3: SM3.</p>
+             * <p>The encryption method. Valid values:</p>
+             * <ul>
+             * <li>0: No encryption.</li>
+             * <li>1: MD5.</li>
+             * <li>2: SHA256.</li>
+             * <li>3: SM3.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>1</p>
              */
             public Builder encryptionType(Long encryptionType) {
                 this.encryptionType = encryptionType;
+                return this;
+            }
+
+            /**
+             * <p>The experiment group name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Control group</p>
+             */
+            public Builder experimentGroupName(String experimentGroupName) {
+                this.experimentGroupName = experimentGroupName;
+                return this;
+            }
+
+            /**
+             * <p>The experiment name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AB test 1</p>
+             */
+            public Builder experimentName(String experimentName) {
+                this.experimentName = experimentName;
                 return this;
             }
 
@@ -792,7 +846,7 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom business transaction ID provided by the caller. You can use a unique ID to associate the business.</p>
+             * <p>The business transaction ID reserved for external input. You can use a unique ID for business association.</p>
              * 
              * <strong>example:</strong>
              * <p>outId</p>
@@ -952,7 +1006,7 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of task details.</p>
+             * <p>The list of task detail data.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;
@@ -971,7 +1025,7 @@ public class QueryAiCallDetailPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page size.</p>
+             * <p>The number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>

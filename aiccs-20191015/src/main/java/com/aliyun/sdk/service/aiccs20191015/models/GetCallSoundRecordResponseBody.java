@@ -106,7 +106,7 @@ public class GetCallSoundRecordResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Request status code. A return value of OK indicates that the request succeeded.</p>
+         * <p>The request status code. A value of OK indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -117,7 +117,7 @@ public class GetCallSoundRecordResponseBody extends TeaModel {
         }
 
         /**
-         * <p>URL of the call recording file.</p>
+         * <p>The URL of the call recording file.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://aliccrec-shvpc.oss-cn-shanghai.aliyuncs.com/accrec_tmp/1001067****.wav">http://aliccrec-shvpc.oss-cn-shanghai.aliyuncs.com/accrec_tmp/1001067****.wav</a></p>
@@ -128,7 +128,7 @@ public class GetCallSoundRecordResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Description of the status code.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -139,7 +139,7 @@ public class GetCallSoundRecordResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>D9CB3933-9FE3-4870-BA8E-2BEE91B69D23</p>
@@ -150,10 +150,10 @@ public class GetCallSoundRecordResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API invocation succeeded. Valid values:</p>
+         * <p>Indicates whether the operation was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Succeeded.</li>
-         * <li><strong>false</strong>: Failed.</li>
+         * <li><strong>true</strong>: The call was successful.</li>
+         * <li><strong>false</strong>: The call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

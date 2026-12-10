@@ -238,7 +238,7 @@ public class QueryTicketsRequest extends Request {
         } 
 
         /**
-         * <p>Ticket ID.</p>
+         * <p>The ticket ID.</p>
          * 
          * <strong>example:</strong>
          * <p>223468****</p>
@@ -250,7 +250,7 @@ public class QueryTicketsRequest extends Request {
         }
 
         /**
-         * <p>Ticket status code.</p>
+         * <p>The ticket status number.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -262,7 +262,7 @@ public class QueryTicketsRequest extends Request {
         }
 
         /**
-         * <p>Ticket type code (assigned by the system).</p>
+         * <p>The ticket type number, which is automatically assigned by the system.</p>
          * 
          * <strong>example:</strong>
          * <p>1223</p>
@@ -274,7 +274,7 @@ public class QueryTicketsRequest extends Request {
         }
 
         /**
-         * <p>Channel ID.</p>
+         * <p>The channel ID.</p>
          * 
          * <strong>example:</strong>
          * <p>02acfefd3fa14049826ac1a89e1xxxxx</p>
@@ -286,11 +286,11 @@ public class QueryTicketsRequest extends Request {
         }
 
         /**
-         * <p>Channel Type. Valid values:</p>
+         * <p>The channel type. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Not filled in</li>
-         * <li><strong>1</strong>: Hotline</li>
-         * <li><strong>2</strong>: Online</li>
+         * <li><strong>0</strong>: unspecified</li>
+         * <li><strong>1</strong>: hotline</li>
+         * <li><strong>2</strong>: online</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -303,7 +303,7 @@ public class QueryTicketsRequest extends Request {
         }
 
         /**
-         * <p>Current page. Default Value: <strong>1</strong>.</p>
+         * <p>The current page number. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -315,7 +315,7 @@ public class QueryTicketsRequest extends Request {
         }
 
         /**
-         * <p>Assignee ID.</p>
+         * <p>The handler ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -327,10 +327,10 @@ public class QueryTicketsRequest extends Request {
         }
 
         /**
-         * <p>Additional information.</p>
+         * <p>The additional information.</p>
          * 
          * <strong>example:</strong>
-         * <p>无</p>
+         * <p>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</p>
          */
         public Builder extra(java.util.Map<String, ?> extra) {
             String extraShrink = shrink(extra, "Extra", "json");
@@ -340,7 +340,7 @@ public class QueryTicketsRequest extends Request {
         }
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID.</p>
          * <p>Log on to the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a> and view the instance ID in <strong>Instance Management</strong>.</p>
          * <p>This parameter is required.</p>
          * 
@@ -354,7 +354,7 @@ public class QueryTicketsRequest extends Request {
         }
 
         /**
-         * <p>Page size. Default Value: <strong>10</strong>.</p>
+         * <p>The number of entries per page. Default value: <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -366,7 +366,7 @@ public class QueryTicketsRequest extends Request {
         }
 
         /**
-         * <p>Template ID.</p>
+         * <p>The ticket template ID.</p>
          * 
          * <strong>example:</strong>
          * <p>29506</p>
@@ -378,7 +378,7 @@ public class QueryTicketsRequest extends Request {
         }
 
         /**
-         * <p>Job status.</p>
+         * <p>The task status.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -390,7 +390,7 @@ public class QueryTicketsRequest extends Request {
         }
 
         /**
-         * <p>Touch ID.</p>
+         * <p>The touch ID.</p>
          * 
          * <strong>example:</strong>
          * <p>15030609</p>

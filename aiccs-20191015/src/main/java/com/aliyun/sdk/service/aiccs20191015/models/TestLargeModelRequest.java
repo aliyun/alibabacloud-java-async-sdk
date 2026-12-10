@@ -178,7 +178,7 @@ public class TestLargeModelRequest extends Request {
         }
 
         /**
-         * <p>The user dialog content.</p>
+         * <p>The user conversation content.</p>
          * 
          * <strong>example:</strong>
          * <p>Hello</p>

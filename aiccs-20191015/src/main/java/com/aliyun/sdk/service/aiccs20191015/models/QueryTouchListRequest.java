@@ -313,7 +313,7 @@ public class QueryTouchListRequest extends Request {
         } 
 
         /**
-         * <p>The list of session IDs to query exactly.</p>
+         * <p>The list of session IDs for exact match.</p>
          */
         public Builder channelId(java.util.List<String> channelId) {
             this.putBodyParameter("ChannelId", channelId);
@@ -331,7 +331,7 @@ public class QueryTouchListRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range for session end time. The value is a timestamp in milliseconds.</p>
+         * <p>The end time of the time range for the session end time. Specify a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1614600500000</p>
@@ -343,7 +343,7 @@ public class QueryTouchListRequest extends Request {
         }
 
         /**
-         * <p>The start of the time range for session end time. The value is a timestamp in milliseconds.</p>
+         * <p>The start time of the time range for the session end time. Specify a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1614600400000</p>
@@ -355,7 +355,7 @@ public class QueryTouchListRequest extends Request {
         }
 
         /**
-         * <p>The current page number. The value must be greater than <strong>0</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The current page number. Valid values: any integer greater than <strong>0</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -394,7 +394,7 @@ public class QueryTouchListRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range for session start time. The value is a timestamp in milliseconds.</p>
+         * <p>The end time of the time range for the session start time. Specify a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1614599400000</p>
@@ -406,7 +406,7 @@ public class QueryTouchListRequest extends Request {
         }
 
         /**
-         * <p>The start of the time range for session start time. The value is a timestamp in milliseconds.</p>
+         * <p>The start time of the time range for the session start time. Specify a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1614596400000</p>
@@ -418,8 +418,7 @@ public class QueryTouchListRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
-         * You can obtain the instance ID from <strong>Instance Management</strong> in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
+         * <p>The AICCS instance ID. You can obtain the ID in the <strong>Instances</strong> section of the left-side navigation pane in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -450,7 +449,7 @@ public class QueryTouchListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. The value must be greater than <strong>0</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The number of entries per page. Valid values: any integer greater than <strong>0</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -462,7 +461,7 @@ public class QueryTouchListRequest extends Request {
         }
 
         /**
-         * <p>The list of inbound skill group IDs.</p>
+         * <p>The list of routing queue IDs.</p>
          */
         public Builder queueId(java.util.List<Long> queueId) {
             this.putBodyParameter("QueueId", queueId);
@@ -471,7 +470,7 @@ public class QueryTouchListRequest extends Request {
         }
 
         /**
-         * <p>The list of agent IDs to query.</p>
+         * <p>The list of customer service representative IDs to query.</p>
          */
         public Builder servicerId(java.util.List<Long> servicerId) {
             this.putBodyParameter("ServicerId", servicerId);
@@ -480,7 +479,7 @@ public class QueryTouchListRequest extends Request {
         }
 
         /**
-         * <p>The list of agent names to query.</p>
+         * <p>The list of customer service representative names to query.</p>
          */
         public Builder servicerName(java.util.List<String> servicerName) {
             this.putBodyParameter("ServicerName", servicerName);
@@ -489,7 +488,7 @@ public class QueryTouchListRequest extends Request {
         }
 
         /**
-         * <p>The list of contact IDs to query exactly.</p>
+         * <p>The list of touch IDs for exact match.</p>
          */
         public Builder touchId(java.util.List<Long> touchId) {
             this.putBodyParameter("TouchId", touchId);
@@ -498,7 +497,7 @@ public class QueryTouchListRequest extends Request {
         }
 
         /**
-         * <p>The contact type.</p>
+         * <p>The touch type.</p>
          */
         public Builder touchType(java.util.List<Integer> touchType) {
             this.putBodyParameter("TouchType", touchType);

@@ -106,7 +106,7 @@ public class ListRobotNodeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Request status code. A return value of OK indicates that the request succeeded.</p>
+         * <p>The request status code. A value of OK indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -117,7 +117,7 @@ public class ListRobotNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>List of robot nodes.</p>
+         * <p>The list of robot nodes.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -125,7 +125,7 @@ public class ListRobotNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Description of the status code.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -136,7 +136,7 @@ public class ListRobotNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>D9CB3933-9FE3-4870-BA8E-2BEE91B69D23</p>
@@ -147,9 +147,9 @@ public class ListRobotNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Whether the API invocation succeeded. Valid values:</p>
+         * <p>Indicates whether the API call is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Succeeded.</li>
+         * <li><strong>true</strong>: Successful.</li>
          * <li><strong>false</strong>: Failed.</li>
          * </ul>
          * 
@@ -259,7 +259,7 @@ public class ListRobotNodeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Whether it is an output. Valid values:</p>
+             * <p>Specifies whether to output. Valid values:</p>
              * <ul>
              * <li><strong>1</strong>: Yes.</li>
              * <li><strong>0</strong>: No.</li>
@@ -274,10 +274,10 @@ public class ListRobotNodeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Model name.</p>
+             * <p>The model name.</p>
              * 
              * <strong>example:</strong>
-             * <p>模型一</p>
+             * <p>Model 1</p>
              */
             public Builder modelName(String modelName) {
                 this.modelName = modelName;
@@ -285,7 +285,7 @@ public class ListRobotNodeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Output ID.</p>
+             * <p>The output ID.</p>
              * 
              * <strong>example:</strong>
              * <p>12****</p>
@@ -296,10 +296,10 @@ public class ListRobotNodeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Node name.</p>
+             * <p>The node name.</p>
              * 
              * <strong>example:</strong>
-             * <p>理财</p>
+             * <p>Wealth management</p>
              */
             public Builder nodeName(String nodeName) {
                 this.nodeName = nodeName;
@@ -307,10 +307,10 @@ public class ListRobotNodeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Flow name.</p>
+             * <p>The process name.</p>
              * 
              * <strong>example:</strong>
-             * <p>开场白</p>
+             * <p>Opening</p>
              */
             public Builder processName(String processName) {
                 this.processName = processName;

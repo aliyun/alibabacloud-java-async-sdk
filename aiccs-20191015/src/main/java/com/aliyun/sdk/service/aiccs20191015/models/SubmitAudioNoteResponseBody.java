@@ -141,7 +141,7 @@ public class SubmitAudioNoteResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the audio note task returned after a successful submission, which is the CallId in the subsequent asynchronous audio note result callback.</p>
+         * <p>The ID of the audio note task returned after a successful submission. This ID is used as the CallId in the subsequent asynchronous callback for the audio note result.</p>
          * 
          * <strong>example:</strong>
          * <p>100000000000000001_100000000000000002</p>
@@ -174,7 +174,7 @@ public class SubmitAudioNoteResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API operation was successful.</p>
+         * <p>Indicates whether the API call was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

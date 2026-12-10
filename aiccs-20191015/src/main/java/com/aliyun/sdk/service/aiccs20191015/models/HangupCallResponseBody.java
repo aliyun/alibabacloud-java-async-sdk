@@ -93,7 +93,7 @@ public class HangupCallResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code. A value of Success indicates that the request succeeded.</p>
+         * <p>The status code. A value of Success indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -107,7 +107,7 @@ public class HangupCallResponseBody extends TeaModel {
          * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -126,7 +126,11 @@ public class HangupCallResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API operation was called successfully.</p>
+         * <p>Indicates whether the API operation is successful. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Successful.</li>
+         * <li><strong>false</strong>: Failed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>true</p>

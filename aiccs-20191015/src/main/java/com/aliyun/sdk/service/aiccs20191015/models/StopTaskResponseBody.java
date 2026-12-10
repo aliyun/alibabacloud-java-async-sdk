@@ -106,7 +106,7 @@ public class StopTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request status code. A value of OK indicates that the request succeeded.</p>
+         * <p>The request status code. A value of OK indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -117,9 +117,9 @@ public class StopTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation succeeded. Valid values:  </p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Succeeded.  </li>
+         * <li><strong>true</strong>: Successful.</li>
          * <li><strong>false</strong>: Failed.</li>
          * </ul>
          * 
@@ -132,7 +132,7 @@ public class StopTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Description of the status code.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -154,9 +154,9 @@ public class StopTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API call succeeded. Valid values:  </p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Succeeded.  </li>
+         * <li><strong>true</strong>: Successful.</li>
          * <li><strong>false</strong>: Failed.</li>
          * </ul>
          * 

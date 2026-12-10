@@ -106,7 +106,7 @@ public class GetIndexCurrentValueResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code. A value of 200 indicates that the request was successful.</p>
+         * <p>The status code. A value of 200 indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -125,7 +125,7 @@ public class GetIndexCurrentValueResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -147,7 +147,7 @@ public class GetIndexCurrentValueResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <p>Indicates whether the API call is successful. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Successful.</li>
          * <li><strong>false</strong>: Failed.</li>

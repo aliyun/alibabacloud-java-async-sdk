@@ -119,7 +119,7 @@ public class AddLargeModelResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The reason for the authentication failure.</p>
+         * <p>The cause of authentication failure.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -174,7 +174,7 @@ public class AddLargeModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API operation was called successfully. Valid values:</p>
+         * <p>Indicates whether the API operation was successful. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Successful.</li>
          * <li><strong>false</strong>: Failed.</li>

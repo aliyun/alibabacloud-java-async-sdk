@@ -145,7 +145,7 @@ public class SendCcoSmartCallOperateRequest extends Request {
         } 
 
         /**
-         * <p>The unique receipt ID of the call. You can obtain this ID from the response of the <a href="https://help.aliyun.com/document_detail/311247.html">SendCcoSmartCall</a> operation.</p>
+         * <p>The unique receipt ID of the call. You can obtain this ID from the response of the <a href="https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall">SendCcoSmartCall</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -160,7 +160,7 @@ public class SendCcoSmartCallOperateRequest extends Request {
         /**
          * <p>The action to be initiated by the called number during the intelligent outbound call.</p>
          * <blockquote>
-         * <p>Currently, only the <strong>parallelBridge</strong> value is supported, which specifies that the action is to bridge the called number with a call center agent.</p>
+         * <p>Currently, only the <strong>parallelBridge</strong> value is supported, which specifies that the called number is bridged with a call center agent.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -183,7 +183,7 @@ public class SendCcoSmartCallOperateRequest extends Request {
         }
 
         /**
-         * <p>The extended field.</p>
+         * <p>The extension field.</p>
          * 
          * <strong>example:</strong>
          * <p>Param</p>

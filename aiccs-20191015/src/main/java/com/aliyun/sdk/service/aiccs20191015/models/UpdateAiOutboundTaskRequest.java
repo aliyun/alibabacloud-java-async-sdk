@@ -220,10 +220,10 @@ public class UpdateAiOutboundTaskRequest extends Request {
         }
 
         /**
-         * <p>The task description. The description can be up to 100 characters in length.</p>
+         * <p>The task description. The description must be 0 to 100 characters in length.</p>
          * 
          * <strong>example:</strong>
-         * <p>PropertySales</p>
+         * <p>Real estate sales</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -232,7 +232,7 @@ public class UpdateAiOutboundTaskRequest extends Request {
         }
 
         /**
-         * <p>The task execution time. Use a JSON object to configure time periods by day of the week. The start and end values must be in the HH:mm format. The end time must be later than the start time.</p>
+         * <p>The task execution time. Use a JSON object to configure time periods by day of the week. The start and end times must be in the HH:mm format. The end time must be later than the start time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -245,7 +245,7 @@ public class UpdateAiOutboundTaskRequest extends Request {
         }
 
         /**
-         * <p>The fixed call ratio for predictive outbound calls. Valid values: <strong>≥ 1</strong>.</p>
+         * <p>The fixed outbound call ratio for predictive outbound calls. Valid values: <strong>≥1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1.2</p>
@@ -257,7 +257,7 @@ public class UpdateAiOutboundTaskRequest extends Request {
         }
 
         /**
-         * <p>The skill group ID for predictive outbound calls, or the IVR ID for automatic outbound calls.</p>
+         * <p>The skill group ID for predictive outbound calls or the IVR ID for automatic outbound calls.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -270,8 +270,8 @@ public class UpdateAiOutboundTaskRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
-         * You can obtain the instance ID from <strong>Instance Management</strong> in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
+         * <p>The AICCS instance ID.
+         * You can obtain the ID in the <b>Instance Management</b> section of the left-side navigation pane in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -288,7 +288,7 @@ public class UpdateAiOutboundTaskRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleOutboundCall</p>
+         * <p>xxxx outbound call</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -299,8 +299,8 @@ public class UpdateAiOutboundTaskRequest extends Request {
         /**
          * <p>The called number deduplication policy. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Deduplicate within the task.</li>
-         * <li><strong>1</strong>: Do not deduplicate within the task.</li>
+         * <li><strong>0</strong>: Deduplicates called numbers within the task.</li>
+         * <li><strong>1</strong>: Does not deduplicate called numbers within the task.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -314,7 +314,7 @@ public class UpdateAiOutboundTaskRequest extends Request {
         }
 
         /**
-         * <p>The outbound caller numbers.</p>
+         * <p>The outbound caller number.</p>
          * <p>This parameter is required.</p>
          */
         public Builder outboundNums(java.util.List<String> outboundNums) {
@@ -325,9 +325,9 @@ public class UpdateAiOutboundTaskRequest extends Request {
         }
 
         /**
-         * <p>The failed recall policy.</p>
+         * <p>The recall policy for failed calls.</p>
          * <blockquote>
-         * <p>If this parameter is left empty, the system does not recall when an outbound call fails.</p>
+         * <p>If this parameter is left empty, no recall is initiated when an outbound call fails.</p>
          * </blockquote>
          */
         public Builder recallRule(RecallRule recallRule) {
@@ -339,7 +339,7 @@ public class UpdateAiOutboundTaskRequest extends Request {
 
         /**
          * <p>The task ID.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/312260.html">CreateAiOutboundTask</a> operation and check the <strong>Data</strong> parameter in the response, or call the <a href="https://help.aliyun.com/document_detail/2718026.html">GetAiOutboundTaskList</a> operation and check the <strong>TaskId</strong> parameter in the response.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/312260.html">CreateAiOutboundTask</a> operation and view the <strong>Data</strong> response parameter, or call the <a href="https://help.aliyun.com/document_detail/2718026.html">GetAiOutboundTaskList</a> operation and view the <strong>TaskId</strong> response parameter to obtain the task ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -413,7 +413,7 @@ public class UpdateAiOutboundTaskRequest extends Request {
             } 
 
             /**
-             * <p>The number of failed recall attempts. Valid values: <strong>1 to 3</strong>.</p>
+             * <p>The number of recall attempts for failed calls. Valid values: <strong>1</strong> to <strong>3</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -424,7 +424,7 @@ public class UpdateAiOutboundTaskRequest extends Request {
             }
 
             /**
-             * <p>The interval between failed recall attempts. Valid values: <strong>1 to 60</strong>. Unit: minutes.</p>
+             * <p>The recall interval for failed calls. Valid values: <strong>1</strong> to <strong>60</strong>. Unit: minutes.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>

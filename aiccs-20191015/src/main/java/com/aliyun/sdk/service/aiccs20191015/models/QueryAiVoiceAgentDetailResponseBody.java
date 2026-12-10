@@ -171,10 +171,10 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API call is successful. Valid values:</p>
+         * <p>Indicates whether the API call was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Success.</li>
-         * <li><strong>false</strong>: Failure.</li>
+         * <li><strong>true</strong>: The call was successful.</li>
+         * <li><strong>false</strong>: The call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -307,7 +307,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable the recognition of AI call assistants.</p>
+             * <p>Specifies whether to enable AI call assistant detection.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -318,7 +318,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the first silence invokes the model.</p>
+             * <p>Specifies whether the first silence triggers the model.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -346,7 +346,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of consecutive silence events after which the call is actively disconnected.</p>
+             * <p>The number of consecutive silence events that trigger an automatic hang-up.</p>
              * <blockquote>
              * <ul>
              * <li>Maximum value: 5.</li>
@@ -363,7 +363,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum call duration. The call is automatically disconnected after a timeout. Unit: seconds.</p>
+             * <p>The maximum call duration. The call is automatically hung up after the timeout. Unit: seconds.</p>
              * <blockquote>
              * <ul>
              * <li>Maximum value: 3600.</li>
@@ -381,6 +381,156 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
 
             public EventConfig build() {
                 return new EventConfig(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link QueryAiVoiceAgentDetailResponseBody} extends {@link TeaModel}
+     *
+     * <p>QueryAiVoiceAgentDetailResponseBody</p>
+     */
+    public static class HangupConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AllowInterrupt")
+        private Boolean allowInterrupt;
+
+        @com.aliyun.core.annotation.NameInMap("CustomJudgePrompt")
+        private String customJudgePrompt;
+
+        @com.aliyun.core.annotation.NameInMap("JudgeMode")
+        private String judgeMode;
+
+        @com.aliyun.core.annotation.NameInMap("Keywords")
+        private java.util.List<String> keywords;
+
+        @com.aliyun.core.annotation.NameInMap("ModelJudgeTiming")
+        private String modelJudgeTiming;
+
+        private HangupConfig(Builder builder) {
+            this.allowInterrupt = builder.allowInterrupt;
+            this.customJudgePrompt = builder.customJudgePrompt;
+            this.judgeMode = builder.judgeMode;
+            this.keywords = builder.keywords;
+            this.modelJudgeTiming = builder.modelJudgeTiming;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static HangupConfig create() {
+            return builder().build();
+        }
+
+        /**
+         * @return allowInterrupt
+         */
+        public Boolean getAllowInterrupt() {
+            return this.allowInterrupt;
+        }
+
+        /**
+         * @return customJudgePrompt
+         */
+        public String getCustomJudgePrompt() {
+            return this.customJudgePrompt;
+        }
+
+        /**
+         * @return judgeMode
+         */
+        public String getJudgeMode() {
+            return this.judgeMode;
+        }
+
+        /**
+         * @return keywords
+         */
+        public java.util.List<String> getKeywords() {
+            return this.keywords;
+        }
+
+        /**
+         * @return modelJudgeTiming
+         */
+        public String getModelJudgeTiming() {
+            return this.modelJudgeTiming;
+        }
+
+        public static final class Builder {
+            private Boolean allowInterrupt; 
+            private String customJudgePrompt; 
+            private String judgeMode; 
+            private java.util.List<String> keywords; 
+            private String modelJudgeTiming; 
+
+            private Builder() {
+            } 
+
+            private Builder(HangupConfig model) {
+                this.allowInterrupt = model.allowInterrupt;
+                this.customJudgePrompt = model.customJudgePrompt;
+                this.judgeMode = model.judgeMode;
+                this.keywords = model.keywords;
+                this.modelJudgeTiming = model.modelJudgeTiming;
+            } 
+
+            /**
+             * <p>Specifies whether the hang-up can be interrupted and canceled by the user.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder allowInterrupt(Boolean allowInterrupt) {
+                this.allowInterrupt = allowInterrupt;
+                return this;
+            }
+
+            /**
+             * <p>The editable business judgment rule snippet.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Hang up at an appropriate time</p>
+             */
+            public Builder customJudgePrompt(String customJudgePrompt) {
+                this.customJudgePrompt = customJudgePrompt;
+                return this;
+            }
+
+            /**
+             * <p>The hang-up judgment mode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>KEYWORD_ONLY (hangs up immediately upon a keyword match) / KEYWORD_WITH_MODEL (keyword match combined with hang-up model review)</p>
+             */
+            public Builder judgeMode(String judgeMode) {
+                this.judgeMode = judgeMode;
+                return this;
+            }
+
+            /**
+             * <p>The hang-up keywords.</p>
+             */
+            public Builder keywords(java.util.List<String> keywords) {
+                this.keywords = keywords;
+                return this;
+            }
+
+            /**
+             * <p>The evaluation timing of the hang-up model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>IMMEDIATE / WAIT_USER_REPLY</p>
+             */
+            public Builder modelJudgeTiming(String modelJudgeTiming) {
+                this.modelJudgeTiming = modelJudgeTiming;
+                return this;
+            }
+
+            public HangupConfig build() {
+                return new HangupConfig(this);
             } 
 
         } 
@@ -602,7 +752,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
              * <blockquote>
              * <ul>
              * <li>Valid values: -200 to 200. Default value: 0.</li>
-             * <li>If you do not specify a value, the voice speed configured in the large model application is used by default.</li>
+             * <li>If you do not specify a value, the voice speed configured for the large language model application is used by default.</li>
              * </ul>
              * </blockquote>
              * 
@@ -630,7 +780,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
              * <blockquote>
              * <ul>
              * <li>Valid values: 0 to 100. Default value: 0.</li>
-             * <li>If you do not specify a value, the volume configured in the large model application is used by default.</li>
+             * <li>If you do not specify a value, the volume configured for the large language model application is used by default.</li>
              * </ul>
              * </blockquote>
              * 
@@ -681,6 +831,9 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("EventConfig")
         private EventConfig eventConfig;
 
+        @com.aliyun.core.annotation.NameInMap("HangupConfig")
+        private HangupConfig hangupConfig;
+
         @com.aliyun.core.annotation.NameInMap("TtsConfig")
         private TtsConfig ttsConfig;
 
@@ -689,6 +842,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
 
         private AiVoiceAgentCallConfig(Builder builder) {
             this.eventConfig = builder.eventConfig;
+            this.hangupConfig = builder.hangupConfig;
             this.ttsConfig = builder.ttsConfig;
             this.vocabId = builder.vocabId;
         }
@@ -709,6 +863,13 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
         }
 
         /**
+         * @return hangupConfig
+         */
+        public HangupConfig getHangupConfig() {
+            return this.hangupConfig;
+        }
+
+        /**
          * @return ttsConfig
          */
         public TtsConfig getTtsConfig() {
@@ -724,6 +885,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
 
         public static final class Builder {
             private EventConfig eventConfig; 
+            private HangupConfig hangupConfig; 
             private TtsConfig ttsConfig; 
             private String vocabId; 
 
@@ -732,6 +894,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
 
             private Builder(AiVoiceAgentCallConfig model) {
                 this.eventConfig = model.eventConfig;
+                this.hangupConfig = model.hangupConfig;
                 this.ttsConfig = model.ttsConfig;
                 this.vocabId = model.vocabId;
             } 
@@ -741,6 +904,14 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
              */
             public Builder eventConfig(EventConfig eventConfig) {
                 this.eventConfig = eventConfig;
+                return this;
+            }
+
+            /**
+             * <p>The hang-up configuration.</p>
+             */
+            public Builder hangupConfig(HangupConfig hangupConfig) {
+                this.hangupConfig = hangupConfig;
                 return this;
             }
 
@@ -839,7 +1010,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
              * <p>The child task description.</p>
              * 
              * <strong>example:</strong>
-             * <p>New user invitation: &quot;Hello, parent! I am Teacher Wang from *****. We currently have 100 trial spots for the ** course and would like to schedule a trial class for your child. When would be a convenient time for you?&quot;\</p>
+             * <p>New user invitation: &quot;Hello, parent! I am Teacher Wang from *****. We currently have 100 trial slots for the ** course. I would like to arrange a trial experience for your child. When would be convenient for you?&quot;</p>
              */
             public Builder childTaskDescription(String childTaskDescription) {
                 this.childTaskDescription = childTaskDescription;
@@ -954,7 +1125,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether it is output as an exception tag.</p>
+             * <p>Specifies whether to output as an exception tag.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1219,7 +1390,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
              * <p>The main intent description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Call performance rating: A, B, C, D (A is the best)</p>
+             * <p>Call quality rating: A, B, C, D (A is the best)</p>
              */
             public Builder mainPurposeDescription(String mainPurposeDescription) {
                 this.mainPurposeDescription = mainPurposeDescription;
@@ -1238,7 +1409,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
              * <p>The main intent name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Call performance rating</p>
+             * <p>Call quality rating</p>
              */
             public Builder mainPurposeName(String mainPurposeName) {
                 this.mainPurposeName = mainPurposeName;
@@ -1493,7 +1664,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
              * <p>The tag name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Customer intent level</p>
+             * <p>Customer intent</p>
              */
             public Builder outputTagName(String outputTagName) {
                 this.outputTagName = outputTagName;
@@ -1584,7 +1755,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the enumeration value.</p>
+             * <p>The description of the enumerated value.</p>
              * 
              * <strong>example:</strong>
              * <p>The customer completely refuses retention</p>
@@ -1606,7 +1777,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The enumeration value.</p>
+             * <p>The enumerated value.</p>
              * 
              * <strong>example:</strong>
              * <p>Completely unacceptable</p>
@@ -1768,7 +1939,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
              * <p>The variable description.</p>
              * 
              * <strong>example:</strong>
-             * <p>The vehicle series that the user is interested in</p>
+             * <p>The car series that the user is interested in</p>
              */
             public Builder phoneTagDescription(String phoneTagDescription) {
                 this.phoneTagDescription = phoneTagDescription;
@@ -1776,7 +1947,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of enumeration values for the variable. This field is available only when the variable value type is ENUM.</p>
+             * <p>The list of enumerated values for the variable. This field is available only when the variable value type is ENUM.</p>
              */
             public Builder phoneTagEnum(java.util.List<PhoneTagEnum> phoneTagEnum) {
                 this.phoneTagEnum = phoneTagEnum;
@@ -1798,7 +1969,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
              * <p>The Chinese name of the variable.</p>
              * 
              * <strong>example:</strong>
-             * <p>Intended vehicle series</p>
+             * <p>Preferred car series</p>
              */
             public Builder phoneTagName(String phoneTagName) {
                 this.phoneTagName = phoneTagName;
@@ -2247,7 +2418,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> This field is deprecated and will be removed in a future release.</p>
+             * <p><strong>[Deprecated]</strong> This field is deprecated and will be removed in the future.</p>
              */
             public Builder customExceptionList(java.util.List<CustomExceptionList> customExceptionList) {
                 this.customExceptionList = customExceptionList;
@@ -2255,7 +2426,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> This field is deprecated and will be removed in a future release.</p>
+             * <p><strong>[Deprecated]</strong> This field is deprecated and will be removed in the future.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -2306,7 +2477,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of original file names of the knowledge base documents.</p>
+             * <p>The list of original file names for knowledge base documents.</p>
              */
             public Builder knowledgeDocOriginalNameList(java.util.List<String> knowledgeDocOriginalNameList) {
                 this.knowledgeDocOriginalNameList = knowledgeDocOriginalNameList;
@@ -2360,7 +2531,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The opening speech.</p>
+             * <p>The opening remark.</p>
              * 
              * <strong>example:</strong>
              * <p>Hello, this is ******</p>
@@ -2382,7 +2553,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The opening speech type. Valid values: 0: Text. 1: Recording.</p>
+             * <p>The opening remark type. Valid values: 0: Text. 1: Recording.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2396,7 +2567,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
              * <p>The system role.</p>
              * 
              * <strong>example:</strong>
-             * <p>Course sales representative</p>
+             * <p>Course sales</p>
              */
             public Builder sysRole(String sysRole) {
                 this.sysRole = sysRole;
@@ -2576,7 +2747,7 @@ public class QueryAiVoiceAgentDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The agent ID.</p>
+             * <p>The ID of the agent.</p>
              * 
              * <strong>example:</strong>
              * <p>12311212******</p>

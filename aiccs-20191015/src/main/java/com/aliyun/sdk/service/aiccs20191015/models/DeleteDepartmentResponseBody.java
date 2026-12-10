@@ -119,7 +119,7 @@ public class DeleteDepartmentResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code. A value of 200 indicates that the request succeeded.</p>
+         * <p>The status code. A value of 200 indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -130,9 +130,9 @@ public class DeleteDepartmentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation succeeded. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Succeeded</li>
+         * <li><strong>true</strong>: Successful.</li>
          * <li><strong>false</strong>: Failed.</li>
          * </ul>
          * 
@@ -156,7 +156,7 @@ public class DeleteDepartmentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Description of the status code.</p>
+         * <p>The status message.</p>
          * 
          * <strong>example:</strong>
          * <p>seccessful</p>
@@ -178,9 +178,9 @@ public class DeleteDepartmentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API was invoked successfully. Valid values:</p>
+         * <p>Indicates whether the API call is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Succeeded.</li>
+         * <li><strong>true</strong>: Successful.</li>
          * <li><strong>false</strong>: Failed.</li>
          * </ul>
          * 

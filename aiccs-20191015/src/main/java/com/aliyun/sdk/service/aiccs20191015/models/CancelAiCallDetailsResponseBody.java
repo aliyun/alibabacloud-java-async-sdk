@@ -119,7 +119,7 @@ public class CancelAiCallDetailsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the access denial.</p>
+         * <p>The detailed reason for access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -149,7 +149,7 @@ public class CancelAiCallDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -171,10 +171,10 @@ public class CancelAiCallDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was called successfully. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The call was successful.</li>
-         * <li><strong>false</strong>: The call failed.</li>
+         * <li><strong>true</strong>: The request succeeded.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -283,7 +283,7 @@ public class CancelAiCallDetailsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of unsuccessful cancellations.</p>
+             * <p>The number of records that failed to be canceled.</p>
              * 
              * <strong>example:</strong>
              * <p>75</p>
@@ -294,11 +294,11 @@ public class CancelAiCallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of failed cancellations. This parameter is a map where the key is the ID or phone number of the failed detail record, and the value is the reason for the failure.</p>
+             * <p>The details of failed records. This is a map where the key is the ID or phone number of the failed record, and the value is the reason for the failure.</p>
              * 
              * <strong>example:</strong>
              * <p>{
-             *   &quot;176********&quot;: &quot;The detail record cannot be canceled in its current state&quot;
+             *   &quot;176********&quot;: &quot;The detail record cannot be canceled in its current status.&quot;
              * }</p>
              */
             public Builder failedDetails(java.util.Map<String, ?> failedDetails) {
@@ -323,7 +323,7 @@ public class CancelAiCallDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of successful cancellations.</p>
+             * <p>The number of records that were successfully canceled.</p>
              * 
              * <strong>example:</strong>
              * <p>81</p>

@@ -220,10 +220,10 @@ public class CreateAiOutboundTaskRequest extends Request {
         }
 
         /**
-         * <p>The task description. The description can be up to 100 characters in length.</p>
+         * <p>The task description. The description must be 0 to 100 characters in length.</p>
          * 
          * <strong>example:</strong>
-         * <p>RealEstateSales</p>
+         * <p>Real estate sales</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -248,7 +248,7 @@ public class CreateAiOutboundTaskRequest extends Request {
         }
 
         /**
-         * <p>The fixed call ratio for predictive outbound calls. Valid values: <strong>≥ 1</strong>.</p>
+         * <p>The fixed outbound call ratio for predictive outbound calls. Valid values: <strong>≥1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1.5</p>
@@ -260,7 +260,7 @@ public class CreateAiOutboundTaskRequest extends Request {
         }
 
         /**
-         * <p>The skill group ID (for predictive outbound calls) or IVR ID (for automatic outbound calls). You can obtain this information from the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
+         * <p>The ID of the corresponding skill group (for predictive outbound calls) or the IVR ID (for automatic outbound calls). You can obtain the information in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -273,8 +273,8 @@ public class CreateAiOutboundTaskRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
-         * You can obtain the instance ID from <strong>Instance Management</strong> in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
+         * <p>The AICCS instance ID.
+         * You can obtain the ID in the <strong>Instance management</strong> section of the left-side navigation pane in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -291,7 +291,7 @@ public class CreateAiOutboundTaskRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>TestTask</p>
+         * <p>Test task</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -303,7 +303,7 @@ public class CreateAiOutboundTaskRequest extends Request {
          * <p>The callee number deduplication policy. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: deduplicate within the task.</li>
-         * <li><strong>1</strong>: no deduplication.</li>
+         * <li><strong>1</strong>: do not deduplicate.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -317,7 +317,7 @@ public class CreateAiOutboundTaskRequest extends Request {
         }
 
         /**
-         * <p>The outbound caller numbers.</p>
+         * <p>The caller numbers for outbound calls.</p>
          * <blockquote>
          * <p>The numbers must be purchased numbers. Separate multiple numbers with commas (,).</p>
          * </blockquote>
@@ -331,9 +331,9 @@ public class CreateAiOutboundTaskRequest extends Request {
         }
 
         /**
-         * <p>The failed call retry policy.</p>
+         * <p>The recall policy for failed calls.</p>
          * <blockquote>
-         * <p>If the value is empty, no retry is performed.</p>
+         * <p>If this parameter is left empty, no recall is performed.</p>
          * </blockquote>
          */
         public Builder recallRule(RecallRule recallRule) {
@@ -422,7 +422,7 @@ public class CreateAiOutboundTaskRequest extends Request {
             } 
 
             /**
-             * <p>The number of retries. Valid values: <strong>1 to 3</strong>.</p>
+             * <p>The number of recalls. Valid values: <strong>1 to 3</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -433,7 +433,7 @@ public class CreateAiOutboundTaskRequest extends Request {
             }
 
             /**
-             * <p>The retry interval. Valid values: <strong>1 to 60</strong>. Unit: minutes.</p>
+             * <p>The recall interval. Valid values: <strong>1 to 60</strong>. Unit: minutes.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

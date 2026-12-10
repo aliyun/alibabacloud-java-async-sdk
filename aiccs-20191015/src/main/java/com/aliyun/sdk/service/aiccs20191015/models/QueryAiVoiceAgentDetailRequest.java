@@ -101,7 +101,7 @@ public class QueryAiVoiceAgentDetailRequest extends Request {
         } 
 
         /**
-         * <p>The agent ID.</p>
+         * <p>The ID of the agent.</p>
          * 
          * <strong>example:</strong>
          * <p>123123********</p>

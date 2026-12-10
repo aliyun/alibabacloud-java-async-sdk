@@ -119,7 +119,7 @@ public class GetAudioNoteUploadUrlResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The detailed reason why access is denied.</p>
+         * <p>The details of the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -149,7 +149,7 @@ public class GetAudioNoteUploadUrlResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code description.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -445,7 +445,7 @@ public class GetAudioNoteUploadUrlResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The authorization licensing key.</p>
+             * <p>The authorization key.</p>
              * 
              * <strong>example:</strong>
              * <p>text</p>
@@ -456,7 +456,7 @@ public class GetAudioNoteUploadUrlResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The signature of the temporary upload credential, used to verify legitimacy during upload.</p>
+             * <p>The signature information of the temporary credential for file upload, used to verify legitimacy during the upload.</p>
              * 
              * <strong>example:</strong>
              * <p>oss sig text</p>

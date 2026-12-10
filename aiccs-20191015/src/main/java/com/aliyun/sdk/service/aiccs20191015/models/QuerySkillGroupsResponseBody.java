@@ -149,7 +149,7 @@ public class QuerySkillGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>EE338D98-9BD3-4413-B165</p>
@@ -293,7 +293,7 @@ public class QuerySkillGroupsResponseBody extends TeaModel {
              * <p>The description of the skill group.</p>
              * 
              * <strong>example:</strong>
-             * <p>Automation skill group</p>
+             * <p>Automated skill group</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -304,7 +304,7 @@ public class QuerySkillGroupsResponseBody extends TeaModel {
              * <p>The display name of the skill group.</p>
              * 
              * <strong>example:</strong>
-             * <p>Automation skill group</p>
+             * <p>Automated skill group</p>
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
@@ -326,7 +326,7 @@ public class QuerySkillGroupsResponseBody extends TeaModel {
              * <p>The name of the skill group.</p>
              * 
              * <strong>example:</strong>
-             * <p>Automation skill group</p>
+             * <p>Automated skill group</p>
              */
             public Builder skillGroupName(String skillGroupName) {
                 this.skillGroupName = skillGroupName;

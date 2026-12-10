@@ -104,7 +104,7 @@ public class UpdateAiOutboundTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -126,10 +126,10 @@ public class UpdateAiOutboundTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <p>Indicates whether the operation was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The call was successful.</li>
-         * <li><strong>false</strong>: The call failed.</li>
+         * <li><strong>true</strong>: The operation was successful.</li>
+         * <li><strong>false</strong>: The operation failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

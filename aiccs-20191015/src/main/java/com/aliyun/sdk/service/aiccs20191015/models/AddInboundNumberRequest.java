@@ -146,7 +146,7 @@ public class AddInboundNumberRequest extends Request {
         } 
 
         /**
-         * <p>The code of the large language model application.</p>
+         * <p>The large language model application code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -170,11 +170,7 @@ public class AddInboundNumberRequest extends Request {
         }
 
         /**
-         * <p>The line type. Valid values:</p>
-         * <ul>
-         * <li>1: Cloud communication resource.</li>
-         * <li>2: Customer-provided line.</li>
-         * </ul>
+         * <p>The line type. Valid values: 1: Cloud communication resource. 2: Customer-provided line.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

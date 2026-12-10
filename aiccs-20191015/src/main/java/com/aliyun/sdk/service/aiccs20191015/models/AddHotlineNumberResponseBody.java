@@ -106,7 +106,7 @@ public class AddHotlineNumberResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code. A return value of Success indicates that the request succeeded.</p>
+         * <p>The status code. A value of Success indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -150,7 +150,7 @@ public class AddHotlineNumberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API call succeeded.</p>
+         * <p>Indicates whether the API call is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

@@ -106,7 +106,7 @@ public class ListSkillGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Status code. A value of &quot;Success&quot; indicates that the request succeeded.</p>
+         * <p>The status code. A value of Success indicates that the call is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -117,7 +117,7 @@ public class ListSkillGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Skill group information.</p>
+         * <p>The skill group information.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -125,7 +125,7 @@ public class ListSkillGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Description of the status code.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -136,7 +136,7 @@ public class ListSkillGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>EE338D98-9BD3-4413-B165</p>
@@ -147,9 +147,9 @@ public class ListSkillGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API call succeeded. Valid values:</p>
+         * <p>Indicates whether the API call is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Succeeded.</li>
+         * <li><strong>true</strong>: Successful.</li>
          * <li><strong>false</strong>: Failed.</li>
          * </ul>
          * 
@@ -259,7 +259,7 @@ public class ListSkillGroupResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Channel type of the skill group.</p>
+             * <p>The channel type of the skill group.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -270,10 +270,10 @@ public class ListSkillGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Skill group description.</p>
+             * <p>The description of the skill group.</p>
              * 
              * <strong>example:</strong>
-             * <p>自动化技能组</p>
+             * <p>Automated skill group</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -281,10 +281,10 @@ public class ListSkillGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Display name of the skill group.</p>
+             * <p>The display name of the skill group.</p>
              * 
              * <strong>example:</strong>
-             * <p>自动化技能组</p>
+             * <p>Automated skill group</p>
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
@@ -292,10 +292,10 @@ public class ListSkillGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Name of the skill group.</p>
+             * <p>The name of the skill group.</p>
              * 
              * <strong>example:</strong>
-             * <p>自动化技能组</p>
+             * <p>Automated skill group</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -303,7 +303,7 @@ public class ListSkillGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Skill group ID.</p>
+             * <p>The ID of the skill group.</p>
              * 
              * <strong>example:</strong>
              * <p>123456</p>

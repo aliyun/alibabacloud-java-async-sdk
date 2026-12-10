@@ -191,9 +191,9 @@ public class ImportTaskNumberDatasRequest extends Request {
         }
 
         /**
-         * <p>The Object Storage Service (OSS) file path. This parameter is optional.</p>
+         * <p>The OSS file path. This parameter is not required.</p>
          * <blockquote>
-         * <p>API calls do not currently support the Excel data type. Therefore, you cannot specify an OSS file path.</p>
+         * <p>API calls do not currently support the Excel data type. Therefore, the method of uploading an OSS file path is currently unavailable.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -215,7 +215,7 @@ public class ImportTaskNumberDatasRequest extends Request {
         }
 
         /**
-         * <p>If DataType is set to JSON, you must use this field to upload data. You can upload a maximum of 1,000 entries at a time.</p>
+         * <p>If DataType is set to JSON, you must use this field to upload data. A maximum of 1,000 entries can be uploaded in a single request.</p>
          */
         public Builder phoneNumberList(java.util.List<java.util.Map<String, ?>> phoneNumberList) {
             String phoneNumberListShrink = shrink(phoneNumberList, "PhoneNumberList", "json");
