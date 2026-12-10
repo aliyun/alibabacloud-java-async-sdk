@@ -23,6 +23,10 @@ public class ListDataSetRecordsRequest extends Request {
     private String dataSetId;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("DataSetRecordId")
+    private String dataSetRecordId;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Filter")
     private String filter;
 
@@ -48,12 +52,11 @@ public class ListDataSetRecordsRequest extends Request {
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("PageNumber")
-    @com.aliyun.core.annotation.Validation(required = true, minimum = 1)
     private Integer pageNumber;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("PageSize")
-    @com.aliyun.core.annotation.Validation(required = true, maximum = 100, minimum = 1)
+    @com.aliyun.core.annotation.Validation(maximum = 100, minimum = 1)
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Body
@@ -67,6 +70,7 @@ public class ListDataSetRecordsRequest extends Request {
     private ListDataSetRecordsRequest(Builder builder) {
         super(builder);
         this.dataSetId = builder.dataSetId;
+        this.dataSetRecordId = builder.dataSetRecordId;
         this.filter = builder.filter;
         this.lang = builder.lang;
         this.maxResults = builder.maxResults;
@@ -97,6 +101,13 @@ public class ListDataSetRecordsRequest extends Request {
      */
     public String getDataSetId() {
         return this.dataSetId;
+    }
+
+    /**
+     * @return dataSetRecordId
+     */
+    public String getDataSetRecordId() {
+        return this.dataSetRecordId;
     }
 
     /**
@@ -171,6 +182,7 @@ public class ListDataSetRecordsRequest extends Request {
 
     public static final class Builder extends Request.Builder<ListDataSetRecordsRequest, Builder> {
         private String dataSetId; 
+        private String dataSetRecordId; 
         private String filter; 
         private String lang; 
         private Integer maxResults; 
@@ -189,6 +201,7 @@ public class ListDataSetRecordsRequest extends Request {
         private Builder(ListDataSetRecordsRequest request) {
             super(request);
             this.dataSetId = request.dataSetId;
+            this.dataSetRecordId = request.dataSetRecordId;
             this.filter = request.filter;
             this.lang = request.lang;
             this.maxResults = request.maxResults;
@@ -215,7 +228,19 @@ public class ListDataSetRecordsRequest extends Request {
         }
 
         /**
-         * <p>The JSON string for field fuzzy match. Example:
+         * <p>The ID of the dataset record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>tf-t0-3-record</p>
+         */
+        public Builder dataSetRecordId(String dataSetRecordId) {
+            this.putBodyParameter("DataSetRecordId", dataSetRecordId);
+            this.dataSetRecordId = dataSetRecordId;
+            return this;
+        }
+
+        /**
+         * <p>The fuzzy match filter for fields. The value is a JSON string. Example:
          * {&quot;field1&quot;:&quot;value1&quot;,&quot;field2&quot;:&quot;value2&quot;}</p>
          * 
          * <strong>example:</strong>
@@ -270,8 +295,8 @@ public class ListDataSetRecordsRequest extends Request {
         /**
          * <p>The sort direction. Valid values:</p>
          * <ul>
-         * <li>&quot;desc&quot; (default): Descending order.</li>
-         * <li>&quot;asc&quot;: Ascending order.</li>
+         * <li>desc (default)</li>
+         * <li>asc</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -284,10 +309,10 @@ public class ListDataSetRecordsRequest extends Request {
         }
 
         /**
-         * <p>The field by which to sort. Valid values:</p>
+         * <p>The field by which to sort the results. Valid values:</p>
          * <ul>
-         * <li>&quot;updatetime&quot; (default): Update time.</li>
-         * <li>&quot;createtime&quot;: Creation time.</li>
+         * <li>updatetime (default)</li>
+         * <li>createtime</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -301,7 +326,6 @@ public class ListDataSetRecordsRequest extends Request {
 
         /**
          * <p>The current page number.</p>
-         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -314,7 +338,6 @@ public class ListDataSetRecordsRequest extends Request {
 
         /**
          * <p>The number of entries to return on each page.</p>
-         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -326,10 +349,10 @@ public class ListDataSetRecordsRequest extends Request {
         }
 
         /**
-         * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+         * <p>The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
          * <ul>
          * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
-         * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
+         * <li>ap-southeast-1: Assets are located outside China.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -88,6 +88,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Creates a record in a specified dataset.</p>
+     * 
+     * @param request the request parameters of CreateDataSetRecord  CreateDataSetRecordRequest
+     * @return CreateDataSetRecordResponse
+     */
+    CompletableFuture<CreateDataSetRecordResponse> createDataSetRecord(CreateDataSetRecordRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>The JsonConfig request parameter involves very complex JSON Configurations. We provide a supporting tool class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * @param request the request parameters of CreateDataSource  CreateDataSourceRequest
