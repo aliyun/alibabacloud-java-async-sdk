@@ -117,7 +117,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         }
 
         /**
-         * <p>AsyncResult&lt;DBLogRecords<SlowLogStat>&gt;</p>
+         * <p>The returned slow query log statistics.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -125,9 +125,9 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The response message.</p>
          * <blockquote>
-         * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message such as an error code is returned.</p>
+         * <p>If the request is successful, the value <strong>Successful</strong> is returned. If the request fails, an error message such as an error code is returned.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -576,7 +576,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum RT. Unit: milliseconds.</p>
+             * <p>The maximum response time. Unit: milliseconds.</p>
              */
             public Builder maxRt(java.util.List<Double> maxRt) {
                 this.maxRt = maxRt;
@@ -710,8 +710,8 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The remarks.
-             * The remarks must be 1 to 300 characters in length.</p>
+             * <p>The remarks.</p>
+             * <p>The value must be 1 to 300 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>DBA archiving</p>
@@ -722,7 +722,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL ID.</p>
+             * <p>The SQL statement ID.</p>
              * 
              * <strong>example:</strong>
              * <p>a3931d8c3a9315dd5ed016d71cf*****</p>
@@ -814,7 +814,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the filter key.</p>
+             * <p>The value of the filter parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>tf-testacc-oos-parameter</p>
@@ -2182,12 +2182,13 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong></p>
+             * <p>The average CPU time, in milliseconds.</p>
+             * <blockquote>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * </blockquote>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>0</p>
              */
             public Builder avgCPUTime(Double avgCPUTime) {
                 this.avgCPUTime = avgCPUTime;
@@ -2208,7 +2209,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The average number of documents scanned.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for MongoDB instances.</p>
+             * <p>Supported only by ApsaraDB for MongoDB instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2233,7 +2234,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The average number of I/O writes.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2247,7 +2248,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The average number of index entries scanned.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for MongoDB instances.</p>
+             * <p>Supported only by ApsaraDB for MongoDB instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2261,7 +2262,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The average number of rows affected by the last statement.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2273,12 +2274,13 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong></p>
+             * <p>The average lock wait time, in milliseconds.</p>
+             * <blockquote>
+             * <p>Supported only by MySQL and PostgreSQL editions.</p>
+             * </blockquote>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>0</p>
              */
             public Builder avgLockTime(Double avgLockTime) {
                 this.avgLockTime = avgLockTime;
@@ -2299,7 +2301,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The average number of logical reads.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2313,7 +2315,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The average number of physical reads.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2325,12 +2327,10 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong></p>
+             * <p>The average query time. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>0</p>
              */
             public Builder avgQueryTime(Double avgQueryTime) {
                 this.avgQueryTime = avgQueryTime;
@@ -2349,7 +2349,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average size of the request, in bytes (valid only for Redis).</p>
+             * <p>The average size of the request, in bytes. This parameter is valid only for Redis.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -2360,7 +2360,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average response size, in bytes (valid only for Redis).</p>
+             * <p>The average response size, in bytes. This parameter is valid only for Redis.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -2373,7 +2373,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The average number of returned rows.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for MongoDB instances.</p>
+             * <p>Supported only by ApsaraDB for MongoDB instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2398,7 +2398,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The average number of affected rows.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2454,12 +2454,13 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong></p>
+             * <p>The CPU time, in milliseconds.</p>
+             * <blockquote>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * </blockquote>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>0</p>
              */
             public Builder CPUTime(Double CPUTime) {
                 this.CPUTime = CPUTime;
@@ -2469,7 +2470,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The CPU query time, in seconds.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2481,7 +2482,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The client IP address in the query.</p>
+             * <p>The IP address of the client in the query.</p>
              * 
              * <strong>example:</strong>
              * <p>10.57.84.109</p>
@@ -2492,7 +2493,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The executed command (valid only for Redis).</p>
+             * <p>The executed command. This parameter is valid only for Redis.</p>
              * 
              * <strong>example:</strong>
              * <p>systemctl restart nginx.service</p>
@@ -2505,7 +2506,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The slow query statement.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for Tair (Redis OSS-Compatible) database instances.</p>
+             * <p>Supported only by ApsaraDB for Tair (Redis OSS-compatible) database instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2561,7 +2562,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database ID (valid only for Redis).</p>
+             * <p>The database ID. This parameter is valid only for Redis.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -2585,7 +2586,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The number of documents scanned.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for MongoDB instances.</p>
+             * <p>Supported only by ApsaraDB for MongoDB instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2597,7 +2598,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of documents scanned when the MongoDB operation is executed.</p>
+             * <p>The number of documents scanned when the MongoDB operation was executed.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2608,9 +2609,9 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows pulled by the compute node (CN) of the PolarDB-X 2.0 instance.</p>
+             * <p>The number of rows pulled by the compute node (CN) of the PolarDB-X 2.0 database.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for PolarDB-X 2.0 database instances.</p>
+             * <p>Supported only by ApsaraDB for PolarDB-X 2.0 instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2622,7 +2623,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trend chart data.</p>
+             * <p>The trend chart data. This parameter is assigned a value only when <code>doFillTrend=true</code> is explicitly passed in the filters. This parameter is not recommended.</p>
              */
             public Builder histogram(Histogram histogram) {
                 this.histogram = histogram;
@@ -2643,7 +2644,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The ID of the host instance.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for MongoDB instances.</p>
+             * <p>Supported only by ApsaraDB for MongoDB instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2657,7 +2658,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The number of I/O writes.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2680,9 +2681,9 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The role of the instance.</p>
+             * <p>The instance role.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for MongoDB instances.</p>
+             * <p>Supported only by ApsaraDB for MongoDB instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2707,7 +2708,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The number of rows affected by the last statement.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2719,12 +2720,13 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong></p>
+             * <p>The lock wait time, in milliseconds.</p>
+             * <blockquote>
+             * <p>Supported only by MySQL and PostgreSQL editions.</p>
+             * </blockquote>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>0</p>
              */
             public Builder lockTime(Double lockTime) {
                 this.lockTime = lockTime;
@@ -2745,7 +2747,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The number of logical reads.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2757,12 +2759,13 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong></p>
+             * <p>The maximum CPU time, in milliseconds.</p>
+             * <blockquote>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * </blockquote>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>0</p>
              */
             public Builder maxCPUTime(Double maxCPUTime) {
                 this.maxCPUTime = maxCPUTime;
@@ -2783,7 +2786,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The maximum number of documents scanned.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for MongoDB instances.</p>
+             * <p>Supported only by ApsaraDB for MongoDB instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2808,7 +2811,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The maximum number of I/O writes.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2822,7 +2825,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The maximum number of index entries scanned.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for MongoDB instances.</p>
+             * <p>Supported only by ApsaraDB for MongoDB instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2836,7 +2839,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The maximum number of rows affected by the last statement.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2848,12 +2851,10 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong></p>
+             * <p>The maximum lock wait time. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>0</p>
              */
             public Builder maxLockTime(Double maxLockTime) {
                 this.maxLockTime = maxLockTime;
@@ -2874,7 +2875,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The maximum number of logical reads.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2888,7 +2889,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The maximum number of physical reads.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2900,12 +2901,10 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong></p>
+             * <p>The maximum query time. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>0</p>
              */
             public Builder maxQueryTime(Double maxQueryTime) {
                 this.maxQueryTime = maxQueryTime;
@@ -2924,7 +2923,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum size of the request, in bytes (valid only for Redis).</p>
+             * <p>The maximum size of the request, in bytes. This parameter is valid only for Redis.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -2935,7 +2934,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum response size, in bytes (valid only for Redis).</p>
+             * <p>The maximum response size, in bytes. This parameter is valid only for Redis.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -2948,7 +2947,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The maximum number of returned rows.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for MongoDB instances.</p>
+             * <p>Supported only by ApsaraDB for MongoDB instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2973,7 +2972,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The maximum number of affected rows.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -3031,7 +3030,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The namespace.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for MongoDB instances.</p>
+             * <p>Supported only by ApsaraDB for MongoDB instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -3045,7 +3044,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The node type.</p>
              * <blockquote>
-             * <p>This field is currently supported by ApsaraDB for MongoDB and Tair (Redis OSS-Compatible).</p>
+             * <p>Databases that support this field: ApsaraDB for MongoDB and Tair (Redis OSS-compatible).</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -3059,7 +3058,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The operation type.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for MongoDB instances.</p>
+             * <p>Supported only by ApsaraDB for MongoDB instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -3084,7 +3083,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The number of physical reads.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -3109,7 +3108,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The query ID.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for MongoDB instances.</p>
+             * <p>Supported only by ApsaraDB for MongoDB instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -3121,7 +3120,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the query. Format: yyyy-MM-dd hh:mm:ss (UTC).</p>
+             * <p>The time when the query started. Format: yyyy-MM-dd hh:mm:ss (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>2024-12-25T03:00:00Z</p>
@@ -3132,10 +3131,10 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution time threshold of the query, in milliseconds.</p>
+             * <p>The query execution time threshold, in milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>272.444</p>
+             * <p>89813</p>
              */
             public Builder queryTime(Long queryTime) {
                 this.queryTime = queryTime;
@@ -3143,7 +3142,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion of query duration.</p>
+             * <p>The proportion of query time.</p>
              * 
              * <strong>example:</strong>
              * <p>0.1018</p>
@@ -3168,7 +3167,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
              * <p>The number of returned items.</p>
              * 
              * <strong>example:</strong>
-             * <p>None</p>
+             * <p>10</p>
              */
             public Builder returnItemNumbers(String returnItemNumbers) {
                 this.returnItemNumbers = returnItemNumbers;
@@ -3178,7 +3177,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The number of returned rows.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for MongoDB instances.</p>
+             * <p>Supported only by ApsaraDB for MongoDB instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -3192,7 +3191,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The total number of rows updated or returned by the compute node of the PolarDB-X 2.0 database instance.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for PolarDB-X 2.0 database instances.</p>
+             * <p>Supported only by ApsaraDB for PolarDB-X 2.0 instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -3206,7 +3205,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The number of affected rows.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB RDS for SQL Server instances.</p>
+             * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -3276,9 +3275,9 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of data node (DN) requests made by the compute node (CN) of the PolarDB-X 2.0 instance.</p>
+             * <p>The number of data node (DN) requests from the compute node (CN) of the PolarDB-X 2.0 database.</p>
              * <blockquote>
-             * <p>This parameter is supported only by ApsaraDB for PolarDB-X 2.0 database instances.</p>
+             * <p>Supported only by ApsaraDB for PolarDB-X 2.0 instances.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -3290,7 +3289,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL ID.</p>
+             * <p>The SQL statement ID.</p>
              * 
              * <strong>example:</strong>
              * <p>2dca88762ec6b3812504ab8a4b******</p>
@@ -3320,7 +3319,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The child instance ID.</p>
+             * <p>The sub-instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>r-8vba51c588ba3a94</p>
@@ -3342,7 +3341,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The thread ID. This parameter is available only for PolarDB for MySQL.</p>
+             * <p>The thread ID. This field is available only for PolarDB for MySQL.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -3364,7 +3363,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of records (valid only for the Redis engine).</p>
+             * <p>The total number of records. This parameter is valid only for the Redis engine.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -3560,7 +3559,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
              * <p>The numeric ID of the instance.</p>
              * 
              * <strong>example:</strong>
-             * <p>rm-k2ja51w7cnusg5a1x</p>
+             * <p>123456</p>
              */
             public Builder dbInstanceId(Long dbInstanceId) {
                 this.dbInstanceId = dbInstanceId;
@@ -3581,7 +3580,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The end time of the query task. The time is in the UNIX timestamp format. Unit: milliseconds.</p>
              * <blockquote>
-             * <p>The end time of the query task must be later than the start time.</p>
+             * <p>The end time of the query task must be later than the start time of the query task.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -3612,7 +3611,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of records per page for paging. Valid values: 5 to 100.</p>
+             * <p>The maximum number of records per page for the paged query. Valid values: 5 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -3623,15 +3622,15 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node ID.
-             * For an ApsaraDB for MongoDB instance, you can specify a node for storage analysis by using this parameter. You can call the <a href="https://help.aliyun.com/document_detail/123802.html">DescribeRoleZoneInfo</a> operation to query the details of each node in the ApsaraDB for MongoDB instance.</p>
+             * <p>The node ID.</p>
+             * <p>For ApsaraDB for MongoDB instances, you can specify a node for storage analysis by using this parameter. You can call the <a href="https://help.aliyun.com/document_detail/123802.html">DescribeRoleZoneInfo</a> operation to query the details of each node in an ApsaraDB for MongoDB instance.</p>
              * <ul>
-             * <li>If you specify the <strong>InsName</strong> (node ID) of the target node, such as <code>d-bp1872fa24d5****</code>, the operation analyzes the corresponding hidden node.</li>
-             * <li>If you specify the <code>InsName#RoleId</code> of the target node, such as <code>d-bp1872fa24d5****#299****5</code>, the operation analyzes the specified node.<blockquote>
-             * <p>Notice: If you do not specify this parameter for an ApsaraDB for MongoDB replica set instance, the operation analyzes the only hidden node by default. For an ApsaraDB for MongoDB sharded cluster instance, we recommend that you specify this parameter to identify the target node.</notice></p>
-             * </blockquote>
-             * </li>
+             * <li>If you specify the <strong>InsName</strong> (node ID) of the destination node, such as <code>d-bp1872fa24d5****</code>, the operation analyzes the corresponding hidden node.</li>
+             * <li>If you specify the <code>InsName#RoleId</code> of the destination node, such as <code>d-bp1872fa24d5****#299****5</code>, the operation analyzes the specified node.</li>
              * </ul>
+             * <blockquote>
+             * <p>Notice: For an ApsaraDB for MongoDB replica set instance, if you do not specify this parameter, the operation analyzes the only hidden node by default. For an ApsaraDB for MongoDB sharded cluster instance, specify this parameter to analyze the destination node.</notice></p>
+             * </blockquote>
              * 
              * <strong>example:</strong>
              * <p>pi-wz99g5rn7w1x8h0sf</p>
@@ -3642,7 +3641,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number for paging. Pages start from 1. Default value: 1.</p>
+             * <p>The page number for the paged query. Pages start from 1. Default value: 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -3877,9 +3876,12 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             /**
              * <p>The current state. Valid values:</p>
              * <ul>
-             * <li><strong>RUNNING</strong>: Running.</li>
-             * <li><strong>SUCCESS</strong>: Successful.</li>
-             * <li><strong>FAIL</strong>: Failed.</li>
+             * <li><p><strong>RUNNING</strong>: The task is running.</p>
+             * </li>
+             * <li><p><strong>SUCCESS</strong>: The task was successful.</p>
+             * </li>
+             * <li><p><strong>FAIL</strong>: The task failed.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3891,7 +3893,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The request time, in the format of a UNIX timestamp in milliseconds.</p>
+             * <p>The request time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1735104224250</p>

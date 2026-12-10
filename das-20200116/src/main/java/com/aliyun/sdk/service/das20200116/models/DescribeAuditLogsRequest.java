@@ -433,7 +433,7 @@ public class DescribeAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The client type.</p>
+         * <p>The type of the client.</p>
          * 
          * <strong>example:</strong>
          * <p>mysql</p>
@@ -535,7 +535,7 @@ public class DescribeAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The language type of the request and response messages. Default value: zh_cn. Valid values:</p>
+         * <p>The language of the request and response. Default value: zh_cn. Valid values:</p>
          * <ul>
          * <li>zh_cn: Chinese.</li>
          * <li>en_us: English.</li>
@@ -563,7 +563,15 @@ public class DescribeAuditLogsRequest extends Request {
         }
 
         /**
-         * LogQueryOpJson.
+         * <p>The search conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[
+         *     {
+         *         &quot;queryKey&quot;: &quot;ruleName&quot;,
+         *         &quot;isContain&quot;: true
+         *     }
+         * ]</p>
          */
         public Builder logQueryOpJson(String logQueryOpJson) {
             this.putQueryParameter("LogQueryOpJson", logQueryOpJson);
@@ -620,7 +628,7 @@ public class DescribeAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The name of the product to which the data asset belongs. Valid values include <strong>RDS</strong>, <strong>PolarDB</strong>, and <strong>PolarDB-X 2.0</strong>.</p>
+         * <p>The name of the service to which the data asset belongs, such as <strong>RDS</strong>, <strong>PolarDB</strong>, or <strong>PolarDB-X 2.0</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>RDS</p>
@@ -632,7 +640,7 @@ public class DescribeAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the product to which the data object belongs. Valid values:</p>
+         * <p>The ID of the service to which the data object belongs. Valid values:</p>
          * <ul>
          * <li>3: ADB-MYSQL</li>
          * <li>5: RDS</li>
@@ -653,7 +661,7 @@ public class DescribeAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform an aggregate query.</p>
+         * <p>Specifies whether it is an aggregate query for aggregation.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

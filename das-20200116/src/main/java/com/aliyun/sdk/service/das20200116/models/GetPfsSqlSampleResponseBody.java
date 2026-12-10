@@ -106,7 +106,7 @@ public class GetPfsSqlSampleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned status code.</p>
+         * <p>The status code returned.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -646,7 +646,7 @@ public class GetPfsSqlSampleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end event ID. This parameter is NULL by default when the event starts and is updated to the current event ID of the thread when the event ends.</p>
+             * <p>The end event ID. This parameter defaults to NULL at the start of an event and is updated to the current event ID of the thread at the end of the event.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -726,7 +726,7 @@ public class GetPfsSqlSampleResponseBody extends TeaModel {
              * <p>The logical database ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxxxx</p>
+             * <p>58275984</p>
              */
             public Builder logicId(String logicId) {
                 this.logicId = logicId;
@@ -813,7 +813,7 @@ public class GetPfsSqlSampleResponseBody extends TeaModel {
             /**
              * <p>The number of joins that perform table scans without using indexes.</p>
              * <blockquote>
-             * <p>Notice: This parameter counts the joins that do not use indexes during a join query. If the value is not 0, check the table indexes.</p>
+             * <p>Notice: This parameter counts the number of joins that do not use indexes. If the value is not 0, carefully check the table indexes.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -849,7 +849,7 @@ public class GetPfsSqlSampleResponseBody extends TeaModel {
             /**
              * <p>The number of joins without keys that check for key usage after each row.</p>
              * <blockquote>
-             * <p>Notice: This parameter counts the joins that do not use indexes during a join query. If the value is not 0, check the table indexes.</p>
+             * <p>Notice: This parameter counts the number of joins that do not use indexes. If the value is not 0, carefully check the table indexes.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -883,7 +883,7 @@ public class GetPfsSqlSampleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of sorts that use a range.</p>
+             * <p>The number of sorts performed using a range.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -927,7 +927,7 @@ public class GetPfsSqlSampleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL ID.</p>
+             * <p>The SQL statement ID.</p>
              * 
              * <strong>example:</strong>
              * <p>651b56fe9418d48edb8fdf0980ec****</p>

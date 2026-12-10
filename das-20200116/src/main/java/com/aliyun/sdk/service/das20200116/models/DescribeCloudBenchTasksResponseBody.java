@@ -117,7 +117,7 @@ public class DescribeCloudBenchTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The detailed information list, including the total number of entries and error codes.</p>
+         * <p>The list of detailed information, including the total number of entries and error codes.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -150,10 +150,10 @@ public class DescribeCloudBenchTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request is successful.</li>
-         * <li><strong>false</strong>: The request fails.</li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1240,7 +1240,7 @@ public class DescribeCloudBenchTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of records per page.</p>
+             * <p>The maximum number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

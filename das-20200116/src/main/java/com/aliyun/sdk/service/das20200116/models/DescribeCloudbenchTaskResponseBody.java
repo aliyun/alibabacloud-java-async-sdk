@@ -106,7 +106,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned status code.</p>
+         * <p>The status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The detailed information, including the total number of entries and error codes.</p>
+         * <p>The list of detailed information, including the total number of entries and error codes.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -125,9 +125,9 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The message returned for the request.</p>
          * <blockquote>
-         * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message is returned, such as an error code.</p>
+         * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message such as an error code is returned.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -150,10 +150,10 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request is successful.</li>
-         * <li><strong>false</strong>: The request fails.</li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -730,7 +730,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The archiving task ID.</p>
+             * <p>The ID of the archiving task.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;202105211430070112231480820340758****</p>
@@ -741,7 +741,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the archived OSS table.</p>
+             * <p>The name of the archived Object Storage Service (OSS) table.</p>
              * 
              * <strong>example:</strong>
              * <p>custins15546355_161604665****</p>
@@ -754,11 +754,11 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             /**
              * <p>The SQL archiving state. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: not started.</li>
-             * <li><strong>1</strong>: completed.</li>
-             * <li><strong>2</strong>: error.</li>
-             * <li><strong>3</strong>: running.</li>
-             * <li><strong>4</strong>: no download required.</li>
+             * <li><strong>0</strong>: Not started.</li>
+             * <li><strong>1</strong>: Completed.</li>
+             * <li><strong>2</strong>: Error.</li>
+             * <li><strong>3</strong>: Running.</li>
+             * <li><strong>4</strong>: No download required.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -770,7 +770,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The backup set ID. You can call the <a href="https://help.aliyun.com/document_detail/26273.html">DescribeBackups</a> operation to obtain the backup set ID.</p>
+             * <p>The ID of the backup set. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/26273.html">DescribeBackups</a> operation.</p>
              * 
              * <strong>example:</strong>
              * <p>229132</p>
@@ -783,8 +783,8 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             /**
              * <p>The backup type. Valid values:</p>
              * <ul>
-             * <li><strong>TIMESTAMP</strong>: by backup time.</li>
-             * <li><strong>BACKUPID</strong>: by backup set ID.</li>
+             * <li><strong>TIMESTAMP</strong>: By backup time.</li>
+             * <li><strong>BACKUPID</strong>: By backup set ID.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -798,18 +798,18 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             /**
              * <p>The substep of the stress testing task. Valid values:</p>
              * <ul>
-             * <li><strong>NEW</strong>: task initialization.</li>
-             * <li><strong>WAIT_BUY_ECS</strong>: purchasing an ECS instance.</li>
-             * <li><strong>WAIT_START_ECS</strong>: starting the ECS instance.</li>
-             * <li><strong>WAIT_INSTALL_JDK</strong>: installing JDK.</li>
-             * <li><strong>WAIT_INSTALL_DBGATEWAY</strong>: installing DBGateway.</li>
-             * <li><strong>ADD_SECURITY_IPS_STEP</strong>: configuring the security group whitelist.</li>
-             * <li><strong>ARCHIVE</strong>: archiving full SQL.</li>
-             * <li><strong>DOWNLOAD</strong>: downloading the full SQL file.</li>
-             * <li><strong>PROCEED</strong>: preprocessing the full SQL file.</li>
-             * <li><strong>PRE_LOAD</strong>: preloading the full SQL file.</li>
-             * <li><strong>VALIDATE</strong>: functional verification.</li>
-             * <li><strong>PRESSURE</strong>: performance stress testing.</li>
+             * <li><strong>NEW</strong>: Task initialization.</li>
+             * <li><strong>WAIT_BUY_ECS</strong>: Purchase an ECS instance.</li>
+             * <li><strong>WAIT_START_ECS</strong>: Start the ECS instance.</li>
+             * <li><strong>WAIT_INSTALL_JDK</strong>: Install JDK.</li>
+             * <li><strong>WAIT_INSTALL_DBGATEWAY</strong>: Install DBGateway.</li>
+             * <li><strong>ADD_SECURITY_IPS_STEP</strong>: Configure the security group whitelist.</li>
+             * <li><strong>ARCHIVE</strong>: Archive full SQL statements.</li>
+             * <li><strong>DOWNLOAD</strong>: Download the full SQL file.</li>
+             * <li><strong>PROCEED</strong>: Preprocess the full SQL file.</li>
+             * <li><strong>PRE_LOAD</strong>: Preload the full SQL file.</li>
+             * <li><strong>VALIDATE</strong>: Feature verification.</li>
+             * <li><strong>PRESSURE</strong>: Performance stress testing.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -821,14 +821,14 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the stress testing substep. Valid values:</p>
+             * <p>The state of the stress testing substep. Valid values:</p>
              * <ul>
-             * <li><strong>NEW</strong>: task initialization.</li>
-             * <li><strong>RUNNING</strong>: running.</li>
-             * <li><strong>FAILED</strong>: failed.</li>
-             * <li><strong>FINISHED</strong>: completed.</li>
-             * <li><strong>Terminated</strong>: terminated.</li>
-             * <li><strong>Deleted</strong>: deleted.</li>
+             * <li><strong>NEW</strong>: Task initialization.</li>
+             * <li><strong>RUNNING</strong>: Running.</li>
+             * <li><strong>FAILED</strong>: Failed.</li>
+             * <li><strong>FINISHED</strong>: Completed.</li>
+             * <li><strong>Terminated</strong>: Terminated.</li>
+             * <li><strong>Deleted</strong>: Deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -840,7 +840,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database gateway ID of the stress testing machine.</p>
+             * <p>The ID of the database gateway for the stress testing machine.</p>
              * 
              * <strong>example:</strong>
              * <p>58598b2af48a0193dfc16fc6964ef****</p>
@@ -853,8 +853,8 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             /**
              * <p>The type of the stress testing machine. Valid values:</p>
              * <ul>
-             * <li><strong>ECS</strong>: You need to prepare the <a href="https://help.aliyun.com/document_detail/64905.html">Database Gateway</a> on your own.</li>
-             * <li><strong>DAS_ECS</strong>: an ECS instance automatically purchased and deployed by DAS.</li>
+             * <li><strong>ECS</strong>: You must prepare your own <a href="https://help.aliyun.com/document_detail/64905.html">database gateway</a>.</li>
+             * <li><strong>DAS_ECS</strong>: The ECS instance automatically purchased and deployed by DAS.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -888,7 +888,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reserved parameter.</p>
+             * <p>A reserved parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>None</p>
@@ -910,10 +910,10 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the target instance. Valid values:</p>
+             * <p>The type of the destination instance. Valid values:</p>
              * <ul>
-             * <li><strong>Instance</strong> (default): instance ID.</li>
-             * <li><strong>ConnectionString</strong>: endpoint of the instance.</li>
+             * <li><strong>Instance</strong> (default): Target instance ID.</li>
+             * <li><strong>ConnectionString</strong>: The endpoint of target instance.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -925,7 +925,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DTS task specification.</p>
+             * <p>The specifications of the DTS task.</p>
              * 
              * <strong>example:</strong>
              * <p>medium</p>
@@ -958,27 +958,15 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DTS task state. Valid values:</p>
+             * <p>The state of the DTS task. Valid values:</p>
              * <ul>
-             * <li><strong>NOT_STARTED</strong>: not started.</li>
-             * <li><strong>PRE_CHECKING</strong>: precheck in progress.</li>
-             * <li><strong>PRE_CHECK_FAILED</strong>: precheck failed.</li>
-             * <li><strong>CHECKING</strong>: checking.</li>
-             * <li><strong>MIGRATING</strong>: migrating.</li>
-             * <li><strong>CATCHED</strong>: caught up.</li>
-             * <li><strong>SUSPENDING</strong>: suspending.</li>
-             * <li><strong>MIGRATION_FAILED</strong>: migration failed.</li>
-             * <li><strong>FINISHED</strong>: completed.</li>
-             * <li><strong>INITIALIZING</strong>: synchronization initializing.</li>
-             * <li><strong>INITIALIZE_FAILED</strong>: synchronization initialization failed.</li>
-             * <li><strong>SYNCHRONIZING</strong>: synchronizing.</li>
-             * <li><strong>MODIFYING</strong>: modifying synchronization objects.</li>
-             * <li><strong>SWITCHING</strong>: switching.</li>
-             * <li><strong>FAILED</strong>: failed.</li>
+             * <li><strong>0</strong>: No DTS migration task.</li>
+             * <li><strong>1</strong>: In progress.</li>
+             * <li><strong>2</strong>: Completed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>CHECKING</p>
+             * <p>1</p>
              */
             public Builder dtsJobState(Integer dtsJobState) {
                 this.dtsJobState = dtsJobState;
@@ -986,23 +974,23 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DTS task state. Valid values:</p>
+             * <p>The state of the DTS task. Valid values:</p>
              * <ul>
-             * <li><strong>NOT_STARTED</strong>: not started.</li>
-             * <li><strong>PRE_CHECKING</strong>: precheck in progress.</li>
-             * <li><strong>PRE_CHECK_FAILED</strong>: precheck failed.</li>
-             * <li><strong>CHECKING</strong>: checking.</li>
-             * <li><strong>MIGRATING</strong>: migrating.</li>
-             * <li><strong>CATCHED</strong>: caught up.</li>
-             * <li><strong>SUSPENDING</strong>: suspending.</li>
-             * <li><strong>MIGRATION_FAILED</strong>: migration failed.</li>
-             * <li><strong>FINISHED</strong>: completed.</li>
-             * <li><strong>INITIALIZING</strong>: synchronization initializing.</li>
-             * <li><strong>INITIALIZE_FAILED</strong>: synchronization initialization failed.</li>
-             * <li><strong>SYNCHRONIZING</strong>: synchronizing.</li>
-             * <li><strong>MODIFYING</strong>: modifying synchronization objects.</li>
-             * <li><strong>SWITCHING</strong>: switching.</li>
-             * <li><strong>FAILED</strong>: failed.</li>
+             * <li><strong>NOT_STARTED</strong>: Not started.</li>
+             * <li><strong>PRE_CHECKING</strong>: Prechecking.</li>
+             * <li><strong>PRE_CHECK_FAILED</strong>: Precheck failed.</li>
+             * <li><strong>CHECKING</strong>: Checking.</li>
+             * <li><strong>MIGRATING</strong>: Migrating.</li>
+             * <li><strong>CATCHED</strong>: Caught up.</li>
+             * <li><strong>SUSPENDING</strong>: Suspending.</li>
+             * <li><strong>MIGRATION_FAILED</strong>: Migration failed.</li>
+             * <li><strong>FINISHED</strong>: Completed.</li>
+             * <li><strong>INITIALIZING</strong>: Initializing synchronization.</li>
+             * <li><strong>INITIALIZE_FAILED</strong>: Synchronization initialization failed.</li>
+             * <li><strong>SYNCHRONIZING</strong>: Synchronizing.</li>
+             * <li><strong>MODIFYING</strong>: Modifying synchronization objects.</li>
+             * <li><strong>SWITCHING</strong>: Switching.</li>
+             * <li><strong>FAILED</strong>: Failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1025,15 +1013,15 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state after the stress testing task ends. Valid values:</p>
+             * <p>The state of the stress testing task after it ends. Valid values:</p>
              * <ul>
-             * <li><strong>WAIT_TARGET</strong>: preparing the target instance for stress testing.</li>
-             * <li><strong>WAIT_DBGATEWAY</strong>: preparing the stress testing deployment.</li>
-             * <li><strong>WAIT_SQL</strong>: preparing full SQL.</li>
-             * <li><strong>WAIT_LOGIC</strong>: preparing to start traffic replay.</li>
+             * <li><strong>WAIT_TARGET</strong>: Prepare the target instance for stress testing.</li>
+             * <li><strong>WAIT_DBGATEWAY</strong>: Prepare the stress testing deployment.</li>
+             * <li><strong>WAIT_SQL</strong>: Prepare full SQL statements.</li>
+             * <li><strong>WAIT_LOGIC</strong>: Prepare to start traffic replay.</li>
              * </ul>
              * <blockquote>
-             * <p>After the stress testing task executes the state specified by EndState, the task directly reaches the completed state.</p>
+             * <p>After the stress testing task reaches the state specified in EndState, the task directly reaches the completed state.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1078,7 +1066,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The stress testing rate multiplier. The replay rate must be a positive integer. Valid values: <strong>0</strong> to <strong>30</strong>. Default value: <strong>1</strong>.</p>
+             * <p>The stress testing multiplier. The replay multiplier must be a positive integer. Valid values: <strong>0</strong> to <strong>30</strong>. Default value: <strong>1</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1100,7 +1088,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The generated stress testing duration. Unit: milliseconds.</p>
+             * <p>The time taken to generate the stress test, in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>86400000</p>
@@ -1111,10 +1099,10 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task source. Valid values:</p>
+             * <p>The source of the task. Valid values:</p>
              * <ul>
-             * <li><strong>DAS</strong>.</li>
-             * <li><strong>OPEN_API</strong>.</li>
+             * <li><strong>DAS</strong></li>
+             * <li><strong>OPEN_API</strong></li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1126,7 +1114,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reuse information of the full SQL.</p>
+             * <p>The reuse information of full SQL statements.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;sqlUuid&quot;:&quot;task_a37d2f07-45cb-<strong><strong>-a2a6-c66c62</strong></strong>&quot;,&quot;metaUuid&quot;:&quot;task_211e2561-5c0c-486b-864c-56b511****&quot;,&quot;sqlFile&quot;:&quot;cl-1620057600000-1800626.sc&quot;,&quot;metaFile&quot;:&quot;cl-1620057600000-180****.meta&quot;}</p>
@@ -1159,7 +1147,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reserved parameter.</p>
+             * <p>A reserved parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>None</p>
@@ -1172,10 +1160,10 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             /**
              * <p>The current state of the stress testing task. Valid values:</p>
              * <ul>
-             * <li><strong>WAIT_TARGET</strong>: preparing the target instance for stress testing.</li>
-             * <li><strong>WAIT_DBGATEWAY</strong>: preparing the stress testing deployment.</li>
-             * <li><strong>WAIT_SQL</strong>: preparing full SQL.</li>
-             * <li><strong>WAIT_LOGIC</strong>: preparing to start traffic replay.</li>
+             * <li><strong>WAIT_TARGET</strong>: Prepare the target instance for stress testing.</li>
+             * <li><strong>WAIT_DBGATEWAY</strong>: Prepare the stress testing deployment.</li>
+             * <li><strong>WAIT_SQL</strong>: Prepare full SQL statements.</li>
+             * <li><strong>WAIT_LOGIC</strong>: Prepare to start traffic replay.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1187,12 +1175,12 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The running status of the stress testing task. Valid values:</p>
+             * <p>The running state of the stress testing task. Valid values:</p>
              * <ul>
-             * <li><strong>SUCCESS</strong>: successful.</li>
-             * <li><strong>IGNORED</strong>: ignored.</li>
-             * <li><strong>RUNNING</strong>: running.</li>
-             * <li><strong>EXCEPTION</strong>: abnormal.</li>
+             * <li><strong>SUCCESS</strong>: Successful.</li>
+             * <li><strong>IGNORED</strong>: Ignored.</li>
+             * <li><strong>RUNNING</strong>: Running.</li>
+             * <li><strong>EXCEPTION</strong>: Exception.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1204,7 +1192,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The table names involved in the stress testing task.</p>
+             * <p>The names of the tables involved in the stress test.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;TABLE_NAME&quot;:&quot;customer1&quot;,&quot;TABLE_SCHEMA&quot;:&quot;tpcc&quot;}]</p>
@@ -1228,8 +1216,8 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             /**
              * <p>The type of the stress testing task. Valid values:</p>
              * <ul>
-             * <li><strong>pressure test</strong> (default): intelligent stress testing. The traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.</li>
-             * <li><strong>smart pressure test</strong>: generated stress testing. By analyzing and learning the traffic captured from the target instance within a short period of time, traffic that is consistent with the business model and traffic distribution of the original traffic is generated for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.</li>
+             * <li><strong>pressure test</strong> (default): Intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.</li>
+             * <li><strong>smart pressure test</strong>: Generated stress testing. Traffic captured from the target instance within a short period is analyzed and learned to generate traffic that has basically the same business model and traffic distribution as the original traffic for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1241,7 +1229,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Kafka consumption topic.</p>
+             * <p>The consumption topic of Kafka.</p>
              * 
              * <strong>example:</strong>
              * <p>das</p>
@@ -1278,7 +1266,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The temporary directory generated by the stress testing task.</p>
+             * <p>The temporary directory generated for stress testing.</p>
              * 
              * <strong>example:</strong>
              * <p>/tmp/bench/</p>

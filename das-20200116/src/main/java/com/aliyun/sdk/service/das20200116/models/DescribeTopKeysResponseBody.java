@@ -106,7 +106,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         } 
 
         /**
-         * Code.
+         * <p>The response code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -114,7 +117,7 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The TopKey detail query result, which includes the total number of entries, pagination information, and the detail list.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -122,7 +125,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The response message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -130,7 +136,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID, which is used to troubleshoot issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A1B2C3D4-5678-9012-3456-7890ABCDEF12</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful. The value is true if the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(String success) {
             this.success = success;
@@ -360,7 +372,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             } 
 
             /**
-             * BlocksRead.
+             * <p>The number of data blocks read by the big call detail.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4</p>
              */
             public Builder blocksRead(Long blocksRead) {
                 this.blocksRead = blocksRead;
@@ -368,7 +383,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * ClientAddress.
+             * <p>The client address of the big call detail.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>192.0.2.10:52341</p>
              */
             public Builder clientAddress(String clientAddress) {
                 this.clientAddress = clientAddress;
@@ -376,7 +394,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * ClientVersion.
+             * <p>The client version of the big call detail.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2.7.0</p>
              */
             public Builder clientVersion(String clientVersion) {
                 this.clientVersion = clientVersion;
@@ -384,7 +405,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * ExecuteTime.
+             * <p>The UTC time string of the time when the event occurred. The format follows RFC 3339, such as 2026-12-06T10:13:20Z.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-12-06T10:13:20Z</p>
              */
             public Builder executeTime(String executeTime) {
                 this.executeTime = executeTime;
@@ -392,7 +416,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * Method.
+             * <p>The request method of the big call detail.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Get</p>
              */
             public Builder method(String method) {
                 this.method = method;
@@ -400,7 +427,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * Operation.
+             * <p>The operation type of the hotkey detail.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>GET</p>
              */
             public Builder operation(String operation) {
                 this.operation = operation;
@@ -408,7 +438,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * OriginTime.
+             * <p>The time when the event occurred. It is a UNIX timestamp in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1796552000000</p>
              */
             public Builder originTime(Long originTime) {
                 this.originTime = originTime;
@@ -416,7 +449,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * PrimaryKeys.
+             * <p>The primary key-value information of the hotkey detail.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>userId,1001</p>
              */
             public Builder primaryKeys(String primaryKeys) {
                 this.primaryKeys = primaryKeys;
@@ -424,7 +460,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * Qps.
+             * <p>The number of accesses per second for the hotkey detail.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>12.5</p>
              */
             public Builder qps(Double qps) {
                 this.qps = qps;
@@ -432,7 +471,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * Request.
+             * <p>The request content of the big call detail.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Get {&quot;row&quot;:&quot;user:1001&quot;}</p>
              */
             public Builder request(String request) {
                 this.request = request;
@@ -440,7 +482,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * RowKey.
+             * <p>The row primary key value of the hotkey detail. This field is not returned for big call details.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>user:1001</p>
              */
             public Builder rowKey(String rowKey) {
                 this.rowKey = rowKey;
@@ -448,7 +493,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * Rt.
+             * <p>The response time of the hotkey detail, in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3.2</p>
              */
             public Builder rt(Double rt) {
                 this.rt = rt;
@@ -456,7 +504,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * TableName.
+             * <p>The name of the data table, in the format of namespace.table.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>default.users</p>
              */
             public Builder tableName(String tableName) {
                 this.tableName = tableName;
@@ -464,7 +515,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * Throughput.
+             * <p>The throughput of the hotkey detail, in KB/s.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>64.0</p>
              */
             public Builder throughput(Double throughput) {
                 this.throughput = throughput;
@@ -557,7 +611,7 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             } 
 
             /**
-             * List.
+             * <p>The detail list, sorted in descending order of the time when the events occurred.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;
@@ -565,7 +619,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * PageNo.
+             * <p>The current page number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder pageNo(Integer pageNo) {
                 this.pageNo = pageNo;
@@ -573,7 +630,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * PageSize.
+             * <p>The number of entries returned on each page.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder pageSize(Integer pageSize) {
                 this.pageSize = pageSize;
@@ -581,7 +641,10 @@ public class DescribeTopKeysResponseBody extends TeaModel {
             }
 
             /**
-             * Total.
+             * <p>The total number of details that meet the filter conditions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>128</p>
              */
             public Builder total(Integer total) {
                 this.total = total;

@@ -38,6 +38,10 @@ public class GetDasSQLLogHotDataRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Fail")
     private String fail;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Filters")
+    private java.util.List<Filters> filters;
+
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("HostAddress")
     private String hostAddress;
@@ -139,6 +143,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         this.DBName = builder.DBName;
         this.end = builder.end;
         this.fail = builder.fail;
+        this.filters = builder.filters;
         this.hostAddress = builder.hostAddress;
         this.instanceId = builder.instanceId;
         this.logicalOperator = builder.logicalOperator;
@@ -210,6 +215,13 @@ public class GetDasSQLLogHotDataRequest extends Request {
      */
     public String getFail() {
         return this.fail;
+    }
+
+    /**
+     * @return filters
+     */
+    public java.util.List<Filters> getFilters() {
+        return this.filters;
     }
 
     /**
@@ -379,6 +391,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         private String DBName; 
         private Long end; 
         private String fail; 
+        private java.util.List<Filters> filters; 
         private String hostAddress; 
         private String instanceId; 
         private String logicalOperator; 
@@ -414,6 +427,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
             this.DBName = request.DBName;
             this.end = request.end;
             this.fail = request.fail;
+            this.filters = request.filters;
             this.hostAddress = request.hostAddress;
             this.instanceId = request.instanceId;
             this.logicalOperator = request.logicalOperator;
@@ -457,7 +471,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         /**
          * <p>The node ID.</p>
          * <blockquote>
-         * <p>For PolarDB for MySQL instances, you must specify the node ID.</p>
+         * <p>For a PolarDB for MySQL instance, you must specify the node ID.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -485,7 +499,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query. The time is a UNIX timestamp in milliseconds.</p>
+         * <p>The end time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.</p>
          * <blockquote>
          * <p>The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.</p>
          * </blockquote>
@@ -501,7 +515,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The error code returned for the SQL execution. You can call the <a href="https://help.aliyun.com/document_detail/409804.html">GetAsyncErrorRequestStatByCode</a> operation to obtain the error code.</p>
+         * <p>The error code of the SQL execution. You can call the <a href="https://help.aliyun.com/document_detail/409804.html">GetAsyncErrorRequestStatByCode</a> operation to obtain the error code.</p>
          * 
          * <strong>example:</strong>
          * <p>1064</p>
@@ -509,6 +523,15 @@ public class GetDasSQLLogHotDataRequest extends Request {
         public Builder fail(String fail) {
             this.putBodyParameter("Fail", fail);
             this.fail = fail;
+            return this;
+        }
+
+        /**
+         * <p>The list of filter conditions that use the same criteria as DescribeSqlLogRecords. The keys are not case-sensitive. If this parameter and flat filter parameters are specified at the same time, the flat filter parameters take precedence.</p>
+         */
+        public Builder filters(java.util.List<Filters> filters) {
+            this.putQueryParameter("Filters", filters);
+            this.filters = filters;
             return this;
         }
 
@@ -557,7 +580,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The maximum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.</p>
+         * <p>The maximum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -569,7 +592,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records per page for the paging query. Valid values: 5 to 100.</p>
+         * <p>The maximum number of records per page for the paged query. Valid values: 5 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -617,7 +640,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The minimum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.</p>
+         * <p>The minimum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -665,7 +688,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The page number for the paging query. Pages start from 1. Default value: 1.</p>
+         * <p>The page number for the paged query. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -679,7 +702,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         /**
          * <p>The keyword.</p>
          * <blockquote>
-         * <p>Fuzzy queries are supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.</p>
+         * <p>Fuzzy match is supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -756,7 +779,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query. The time is a UNIX timestamp in milliseconds.</p>
+         * <p>The start time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.</p>
          * <blockquote>
          * <p>You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be earlier than 7 days before the current time.</p>
          * </blockquote>
@@ -772,7 +795,7 @@ public class GetDasSQLLogHotDataRequest extends Request {
         }
 
         /**
-         * <p>The execution result. Enter <strong>0</strong> to query SQL statements that were successfully executed. You can also enter a specific error code to query the corresponding SQL statements.</p>
+         * <p>The execution result. Enter <strong>0</strong> to query successfully executed SQL statements. You can also enter a specific error code to query the corresponding SQL statements.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -829,4 +852,85 @@ public class GetDasSQLLogHotDataRequest extends Request {
 
     } 
 
+    /**
+     * 
+     * {@link GetDasSQLLogHotDataRequest} extends {@link TeaModel}
+     *
+     * <p>GetDasSQLLogHotDataRequest</p>
+     */
+    public static class Filters extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Key")
+        private String key;
+
+        @com.aliyun.core.annotation.NameInMap("Value")
+        private String value;
+
+        private Filters(Builder builder) {
+            this.key = builder.key;
+            this.value = builder.value;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Filters create() {
+            return builder().build();
+        }
+
+        /**
+         * @return key
+         */
+        public String getKey() {
+            return this.key;
+        }
+
+        /**
+         * @return value
+         */
+        public String getValue() {
+            return this.value;
+        }
+
+        public static final class Builder {
+            private String key; 
+            private String value; 
+
+            private Builder() {
+            } 
+
+            private Builder(Filters model) {
+                this.key = model.key;
+                this.value = model.value;
+            } 
+
+            /**
+             * <p>The key of the filter condition. The key is not case-sensitive. Examples: sqlType and state.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sqlType</p>
+             */
+            public Builder key(String key) {
+                this.key = key;
+                return this;
+            }
+
+            /**
+             * <p>The value of the filter condition. The value must match the corresponding key.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>select</p>
+             */
+            public Builder value(String value) {
+                this.value = value;
+                return this;
+            }
+
+            public Filters build() {
+                return new Filters(this);
+            } 
+
+        } 
+
+    }
 }

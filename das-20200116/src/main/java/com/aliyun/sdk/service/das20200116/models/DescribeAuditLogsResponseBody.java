@@ -149,7 +149,7 @@ public class DescribeAuditLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page in the paged query.</p>
+         * <p>The number of entries per page for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -652,7 +652,7 @@ public class DescribeAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The client type.</p>
+             * <p>The type of the client.</p>
              * 
              * <strong>example:</strong>
              * <p>mysql</p>
@@ -707,7 +707,11 @@ public class DescribeAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution status. Valid values: 0: Failed. 1: Successful.</p>
+             * <p>The execution status. Valid values:</p>
+             * <ul>
+             * <li>0: Failed.</li>
+             * <li>1: Succeeded.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -751,7 +755,7 @@ public class DescribeAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance audit status.</p>
+             * <p>The audit status of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -773,7 +777,7 @@ public class DescribeAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance alias.</p>
+             * <p>The alias of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>test-instance-003</p>
@@ -785,8 +789,12 @@ public class DescribeAuditLogsResponseBody extends TeaModel {
 
             /**
              * <p>The network type. Valid values:</p>
-             * <p><strong>default</strong>: Non-Alibaba Cloud services. This is the default value.</p>
-             * <p><strong>aliyun</strong>: Alibaba Cloud services.</p>
+             * <ul>
+             * <li><p><strong>default</strong>: Non-Alibaba Cloud services. This is the default value.</p>
+             * </li>
+             * <li><p><strong>aliyun</strong>: Alibaba Cloud services.</p>
+             * </li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>aliyun</p>
@@ -819,7 +827,7 @@ public class DescribeAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The raw log content.</p>
+             * <p>The content of the raw log.</p>
              * 
              * <strong>example:</strong>
              * <p>success</p>
@@ -852,7 +860,7 @@ public class DescribeAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The MaxCompute package name.</p>
+             * <p>The name of the MaxCompute package.</p>
              * 
              * <strong>example:</strong>
              * <p>test01</p>
@@ -863,7 +871,7 @@ public class DescribeAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the product to which the data asset belongs. Valid values include RDS, PolarDB, and PolarDB-X 2.0.</p>
+             * <p>The name of the service to which the data asset belongs, such as RDS, PolarDB, or PolarDB-X 2.0.</p>
              * 
              * <strong>example:</strong>
              * <p>RDS</p>
@@ -874,7 +882,7 @@ public class DescribeAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the product to which the data object belongs. Valid values:</p>
+             * <p>The ID of the service to which the data object belongs. Valid values:</p>
              * <ul>
              * <li>3: ADB-MYSQL</li>
              * <li>5: RDS</li>
@@ -905,7 +913,7 @@ public class DescribeAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The audit rule ID.</p>
+             * <p>The ID of the audit rule.</p>
              * 
              * <strong>example:</strong>
              * <p>9953411</p>
@@ -987,7 +995,7 @@ public class DescribeAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The risk level name. Valid values:</p>
+             * <p>The name of the risk level. Valid values:</p>
              * <ul>
              * <li>Low risk.</li>
              * <li>Medium risk.</li>
