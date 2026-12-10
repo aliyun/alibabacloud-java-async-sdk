@@ -125,7 +125,7 @@ public class QueryCashCouponsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The execution result message.</p>
+         * <p>The description of the execution result.</p>
          * 
          * <strong>example:</strong>
          * <p>Successful！</p>
@@ -136,7 +136,7 @@ public class QueryCashCouponsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>147B566E-DB4C-4E43-BDBB-5DB1D9D268DB</p>
@@ -147,7 +147,11 @@ public class QueryCashCouponsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful. Valid values: true (the call is successful) and false (the call fails).</p>
+         * <p>Indicates whether the call is successful. Valid values:</p>
+         * <ul>
+         * <li>true: The call is successful.</li>
+         * <li>false: The call failed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>true</p>

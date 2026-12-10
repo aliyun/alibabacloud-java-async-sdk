@@ -133,6 +133,9 @@ public class GetPayAsYouGoPriceRequest extends Request {
 
         /**
          * <p>The list of pricing modules.</p>
+         * <blockquote>
+         * <p>You can obtain the Module parameter by calling the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          */
         public Builder moduleList(java.util.List<ModuleList> moduleList) {
@@ -276,9 +279,9 @@ public class GetPayAsYouGoPriceRequest extends Request {
             } 
 
             /**
-             * <p>The configuration of the Nth pricing module. Valid values of N: 1 to 50. Format: AA:aa,BB:bb, where AA and BB are the identifiers of the pricing module attributes, and aa and bb are the attribute values of the pricing module attributes.</p>
+             * <p>The configuration of the Nth pricing module. Valid values of N: 1 to 50. Format: AA:aa,BB:bb, where AA and BB are the attribute codes of the pricing module, and aa and bb are the attribute values of the pricing module.</p>
              * <blockquote>
-             * <p>You can call the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation to retrieve the Module parameter.</p>
+             * <p>You can obtain the Module parameter by calling the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation.</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -291,9 +294,9 @@ public class GetPayAsYouGoPriceRequest extends Request {
             }
 
             /**
-             * <p>The identifier of the Nth pricing module.</p>
+             * <p>The module code of the Nth pricing module.</p>
              * <blockquote>
-             * <p>You can call the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation to retrieve the Module parameter.</p>
+             * <p>You can obtain the Module parameter by calling the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation.</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -314,7 +317,7 @@ public class GetPayAsYouGoPriceRequest extends Request {
              * <li>Year: yearly price.</li>
              * </ul>
              * <blockquote>
-             * <p>You can call the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation to retrieve the Module parameter.</p>
+             * <p>You can obtain the Module parameter by calling the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation.</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 

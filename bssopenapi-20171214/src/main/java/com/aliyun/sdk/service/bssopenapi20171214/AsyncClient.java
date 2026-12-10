@@ -21,8 +21,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For more information about a financial relationship, see &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/116383.html">Usage notes on the trusteeship</a>. 
-     * If enterprise names used by the management account and a member for real-name verification are the same, you do not need to call an API operation for confirmation. Otherwise, you must call the ConfirmRelation operation for confirmation.</p>
+     * <ol>
+     * <li>For the business rules of account linking, refer to &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/100376.html">Invite linked accounts</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/116383.html">Finance trusteeship agreement</a>.</li>
+     * <li>If the main account and the linked account have the same real-name verification information, the linked account does not need to confirm the invitation through OpenAPI. Otherwise, you must call ConfirmRelation to confirm the invitation.</li>
+     * </ol>
      * 
      * @param request the request parameters of AddAccountRelation  AddAccountRelationRequest
      * @return AddAccountRelationResponse
@@ -59,7 +61,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts is inconsistent. 2. To ensure a successful confirmation, the confirmed permissions must match the permissions specified in the invitation initiated by the primary account.</li>
+     * <li>Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts differs. 2. The permissions confirmed must match the permissions specified in the invitation initiated by the primary account for the confirmation to succeed.</li>
      * </ol>
      * 
      * @param request the request parameters of ConfirmRelation  ConfirmRelationRequest
@@ -89,6 +91,13 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateCostUnitResponse> createCostUnit(CreateCostUnitRequest request);
 
     /**
+     * <b>description</b> :
+     * <h3>API description</h3>
+     * <ol>
+     * <li>Call the QueryProductList operation to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</li>
+     * <li>Call the DescribePricingModule operation to obtain the module configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</li>
+     * </ol>
+     * 
      * @param request the request parameters of CreateInstance  CreateInstanceRequest
      * @return CreateInstanceResponse
      */
@@ -320,7 +329,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The system queries the list of associated end customer UIDs based on the AccessKey pair in the request.</p>
+     * <p>The system queries the associated end customer UIDs based on the AccessKey ID and AccessKey secret in the request.</p>
      * 
      * @param request the request parameters of GetCustomerList  GetCustomerListRequest
      * @return GetCustomerListResponse
@@ -338,8 +347,8 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <h3>API description</h3>
      * <ol>
      * <li>Call QueryProductList to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</li>
-     * <li>Call the DescribePricingModule operation to retrieve the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</li>
-     * <li>Call this operation to query the prices of pay-as-you-go products based on the retrieved configuration parameters.</li>
+     * <li>Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</li>
+     * <li>Call this operation to query the prices of pay-as-you-go products based on the obtained configuration parameters.</li>
      * </ol>
      * 
      * @param request the request parameters of GetPayAsYouGoPrice  GetPayAsYouGoPriceRequest
@@ -359,7 +368,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <li>Call QueryProductList to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</li>
      * <li>Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</li>
      * <li>Call this operation to query the prices of subscription products based on the obtained product configuration parameters.</li>
-     * <li>Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any parameters. Otherwise, an error occurs during the price inquiry.</li>
+     * <li>Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any items. Otherwise, an error occurs during the price query.</li>
      * </ol>
      * 
      * @param request the request parameters of GetSubscriptionPrice  GetSubscriptionPriceRequest
@@ -702,7 +711,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Releases <strong>expired and stopped</strong> <strong>upfront</strong> instances. After an instance expires and stops, you can use this operation to release it in advance instead of waiting for the automatic release after the retention period. <strong>Release operations are irrevocable. Confirm that the instance data and underlying resources are no longer needed before you invoke this operation.</strong></p>
+     * <p>Releases <strong>expired and stopped</strong> <strong>upfront</strong> instances. After an instance expires and is stopped, you can use this operation to release it in advance instead of waiting for the system\&quot;s automatic release after the retention period. <strong>The release operation is irrevocable. Before you invoke this operation, confirm that the instance data and underlying resources are no longer needed.</strong></p>
      * 
      * @param request the request parameters of ReleaseExpiredPrepaidInstance  ReleaseExpiredPrepaidInstanceRequest
      * @return ReleaseExpiredPrepaidInstanceResponse
@@ -756,7 +765,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Configures low-balance alert rules for quotas.</p>
+     * <p>Sets the low-balance alert rule for quotas.</p>
      * 
      * @param request the request parameters of SetResellerUserAlarmThreshold  SetResellerUserAlarmThresholdRequest
      * @return SetResellerUserAlarmThresholdResponse
@@ -764,6 +773,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SetResellerUserAlarmThresholdResponse> setResellerUserAlarmThreshold(SetResellerUserAlarmThresholdRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Sets the quota limit for a user quota ledger.</p>
+     * 
      * @param request the request parameters of SetResellerUserQuota  SetResellerUserQuotaRequest
      * @return SetResellerUserQuotaResponse
      */
@@ -771,7 +783,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Sets the status of a reseller\&quot;s user account, such as frozen or hosted.</p>
+     * <p>Sets the trusteeship and freeze status based on the specified parameters.</p>
      * 
      * @param request the request parameters of SetResellerUserStatus  SetResellerUserStatusRequest
      * @return SetResellerUserStatusResponse

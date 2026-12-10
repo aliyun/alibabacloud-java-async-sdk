@@ -201,7 +201,7 @@ public class CreateInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The client idempotency token. The server checks whether a request with the same ClientToken has been made. If yes, the server returns the result of the previous call.</p>
+         * <p>The client token that is used to ensure idempotence. The server checks whether a request with the same client token has been sent. If such a request exists, the server directly returns the result of the last call.</p>
          * 
          * <strong>example:</strong>
          * <p>JASIOFKVNVIXXXXXX</p>
@@ -213,10 +213,10 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The logistics address for this order. This parameter is typically valid for orders of physical products.</p>
+         * <p>The logistics address for the order. This parameter is generally valid only for orders of physical products.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;cityCode&quot;:&quot;330100&quot;,&quot;cityName&quot;:&quot;Hangzhou&quot;,&quot;contactName&quot;:&quot;Test&quot;,&quot;countryCode&quot;:&quot;&quot;,&quot;districtName&quot;:&quot;Puyan Street&quot;,&quot;email&quot;:&quot;**@example.com&quot;,&quot;mobilePhone&quot;:&quot;153564848844&quot;,&quot;phone&quot;:&quot;1234567&quot;,&quot;provCode&quot;:&quot;330000&quot;,&quot;provName&quot;:&quot;Zhejiang Province&quot;,&quot;streetCode&quot;:&quot;33010610&quot;,&quot;streetName&quot;:&quot;Zhuantang&quot;,&quot;zipCode&quot;:&quot;0000&quot;}</p>
+         * <p>{&quot;cityCode&quot;:&quot;330100&quot;,&quot;cityName&quot;:&quot;Hangzhou&quot;,&quot;contactName&quot;:&quot;Test&quot;,&quot;countryCode&quot;:&quot;&quot;,&quot;districtName&quot;:&quot;Puyan Subdistrict&quot;,&quot;email&quot;:&quot;**@example.com&quot;,&quot;mobilePhone&quot;:&quot;153564848844&quot;,&quot;phone&quot;:&quot;1234567&quot;,&quot;provCode&quot;:&quot;330000&quot;,&quot;provName&quot;:&quot;Zhejiang Province&quot;,&quot;streetCode&quot;:&quot;33010610&quot;,&quot;streetName&quot;:&quot;Zhuantang&quot;,&quot;zipCode&quot;:&quot;0000&quot;}</p>
          */
         public Builder logistics(String logistics) {
             this.putQueryParameter("Logistics", logistics);
@@ -234,7 +234,10 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The list of modules.</p>
+         * <p>The list of modules. You can call the <strong>DescribePricingModule</strong> operation to query the modules.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/96469.html">DescribePricingModule</a> operation to obtain the Module parameter.</p>
+         * </blockquote>
          */
         public Builder parameter(java.util.List<Parameter> parameter) {
             this.putQueryParameter("Parameter", parameter);
@@ -243,7 +246,7 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The subscription period. Unit: months. For yearly subscription products, specify a multiple of 12.</p>
+         * <p>The subscription period. Unit: months. For products billed by year, enter a multiple of 12.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -257,15 +260,15 @@ public class CreateInstanceRequest extends Request {
         /**
          * <p>The unit of the subscription period.</p>
          * <ul>
-         * <li><p>PricingCycle=1: The unit of the subscription period is year.</p>
+         * <li><p>PricingCycle=1: The unit is years.</p>
          * </li>
-         * <li><p>PricingCycle=2: The unit of the subscription period is month.</p>
+         * <li><p>PricingCycle=2: The unit is months.</p>
          * </li>
-         * <li><p>PricingCycle=3: The unit of the subscription period is day.</p>
+         * <li><p>PricingCycle=3: The unit is days.</p>
          * </li>
          * </ul>
          * <p>Default value: PricingCycle=2.</p>
-         * <p>This parameter is applicable only to specific product types (ProductType is ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, or ddoscoo_intl).</p>
+         * <p>This parameter is applicable only to specific product types, such as ddos_originpre_public_cn, ddosDip, ddoscoo, ddos_originpre_public_intl, ddosDip_intl, and ddoscoo_intl.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -302,9 +305,9 @@ public class CreateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The auto-renewal epoch. Unit: months.</p>
+         * <p>The auto-renewal cycle. Unit: months.</p>
          * <blockquote>
-         * <p>This parameter is required when you set <strong>RenewalStatus</strong> to <strong>AutoRenewal</strong> in Settings.</p>
+         * <p>This parameter is required when <strong>RenewalStatus</strong> is set to <strong>AutoRenewal</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -319,8 +322,8 @@ public class CreateInstanceRequest extends Request {
         /**
          * <p>The auto-renewal status. Valid values:</p>
          * <ul>
-         * <li>AutoRenewal: auto-renewal is enabled.</li>
-         * <li>ManualRenewal: manual renewal.</li>
+         * <li>AutoRenewal: Auto-renewal is enabled.</li>
+         * <li>ManualRenewal: Manual renewal is enabled.</li>
          * </ul>
          * <p>Default value: ManualRenewal.</p>
          * 
@@ -336,8 +339,8 @@ public class CreateInstanceRequest extends Request {
         /**
          * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li>Subscription: subscription.</li>
-         * <li>PayAsYouGo: pay-as-you-go.</li>
+         * <li>Subscription: subscription</li>
+         * <li>PayAsYouGo: pay-as-you-go</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -412,7 +415,7 @@ public class CreateInstanceRequest extends Request {
             } 
 
             /**
-             * <p>The code of the Nth module property. Valid values of N: 1 to 100. If multiple module properties exist, concatenate them in the format of N=1, 2, 3...N.</p>
+             * <p>The code of the nth module property. Valid values of n: 1 to 100. If multiple module property parameters exist, concatenate the parameters in the format of n=1,2,3...n.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -424,7 +427,7 @@ public class CreateInstanceRequest extends Request {
             }
 
             /**
-             * <p>The value of the Nth module property. Valid values of N: 1 to 100.</p>
+             * <p>The value of the nth module property. Valid values of n: 1 to 100.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

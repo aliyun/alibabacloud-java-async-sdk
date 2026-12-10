@@ -303,9 +303,9 @@ public class QueryAccountBalanceResponseBody extends TeaModel {
             /**
              * <p>The currency. Valid values:</p>
              * <ul>
-             * <li>CNY: Chinese yuan</li>
-             * <li>USD: US dollar</li>
-             * <li>JPY: Japanese yen</li>
+             * <li>CNY: Chinese yuan.</li>
+             * <li>USD: US dollar.</li>
+             * <li>JPY: Japanese yen.</li>
              * </ul>
              * 
              * <strong>example:</strong>

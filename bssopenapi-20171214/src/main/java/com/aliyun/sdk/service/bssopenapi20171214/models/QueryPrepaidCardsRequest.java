@@ -90,7 +90,7 @@ public class QueryPrepaidCardsRequest extends Request {
          * <p>Specifies whether the card package is effective. Valid values:</p>
          * <ul>
          * <li>true: Effective.</li>
-         * <li>false: Ineffective.</li>
+         * <li>false: Not effective.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class QueryPrepaidCardsRequest extends Request {
         }
 
         /**
-         * <p>The end time of card package expiration. Format: yyyy-MM-dd HH:mm:ss.</p>
+         * <p>The end time of the card package expiration range. Format: yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2018-08-01 00:00:00</p>
@@ -115,7 +115,7 @@ public class QueryPrepaidCardsRequest extends Request {
         }
 
         /**
-         * <p>The start time of card package expiration. Format: yyyy-MM-dd.</p>
+         * <p>The start time of the card package expiration range. Format: yyyy-MM-dd.</p>
          * 
          * <strong>example:</strong>
          * <p>2018-08-01 00:00:00</p>

@@ -74,7 +74,7 @@ public class QueryResellerAvailableQuotaRequest extends Request {
         } 
 
         /**
-         * <p>This parameter is not required.</p>
+         * <p>You do not need to specify this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>

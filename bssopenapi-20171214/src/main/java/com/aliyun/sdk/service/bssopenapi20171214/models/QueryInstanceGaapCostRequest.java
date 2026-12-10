@@ -130,7 +130,7 @@ public class QueryInstanceGaapCostRequest extends Request {
         } 
 
         /**
-         * <p>The billing cycle, in the YYYY-MM format.</p>
+         * <p>The billing cycle. Format: YYYY-MM.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -191,12 +191,10 @@ public class QueryInstanceGaapCostRequest extends Request {
         }
 
         /**
-         * <p>The billing method. Valid values:</p>
+         * <p>The subscription type. Valid values:</p>
          * <ul>
-         * <li><p><code>Subscription</code>: subscription</p>
-         * </li>
-         * <li><p><code>PayAsYouGo</code>: pay-as-you-go</p>
-         * </li>
+         * <li>Subscription: subscription.</li>
+         * <li>PayAsYouGo: pay-as-you-go.</li>
          * </ul>
          * 
          * <strong>example:</strong>

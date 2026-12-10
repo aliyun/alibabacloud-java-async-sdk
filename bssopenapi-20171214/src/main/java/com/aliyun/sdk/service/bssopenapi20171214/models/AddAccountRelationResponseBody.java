@@ -106,7 +106,7 @@ public class AddAccountRelationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code returned.</p>
+         * <p>The status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class AddAccountRelationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned.</p>
+         * <p>The data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -125,10 +125,10 @@ public class AddAccountRelationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned.</p>
+         * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Message returned</p>
+         * <p>Returned message</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -136,7 +136,7 @@ public class AddAccountRelationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>Request ID</p>
@@ -216,7 +216,7 @@ public class AddAccountRelationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The IP address of the request</p>
+             * <p>The source IP address of the request.</p>
              * 
              * <strong>example:</strong>
              * <p>HostId</p>
@@ -227,10 +227,10 @@ public class AddAccountRelationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the financial relationship.</p>
+             * <p>The ID of the account linking relationship.</p>
              * 
              * <strong>example:</strong>
-             * <p>RelationId</p>
+             * <p>123456789</p>
              */
             public Builder relationId(Long relationId) {
                 this.relationId = relationId;

@@ -167,7 +167,7 @@ public class ChangeResellerConsumeAmountRequest extends Request {
          * <p>The adjustment direction of the consumption amount. Valid values:</p>
          * <ul>
          * <li>increase: Increases the consumption amount.</li>
-         * <li>decrease: Decreases the consumption amount for user top-ups.
+         * <li>decrease: Decreases the recharge amount.
          * This parameter is required.</li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -221,7 +221,7 @@ public class ChangeResellerConsumeAmountRequest extends Request {
         }
 
         /**
-         * <p>The extended message fields.</p>
+         * <p>The message extension fields.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -233,7 +233,7 @@ public class ChangeResellerConsumeAmountRequest extends Request {
         }
 
         /**
-         * <p>The external business primary key ID used for idempotence verification.</p>
+         * <p>The external business primary key ID, used for idempotence verification.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

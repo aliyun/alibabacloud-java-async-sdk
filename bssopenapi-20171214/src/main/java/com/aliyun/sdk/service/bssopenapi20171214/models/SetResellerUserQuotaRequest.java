@@ -103,7 +103,7 @@ public class SetResellerUserQuotaRequest extends Request {
         } 
 
         /**
-         * <p>The quota of a quota ledger. Unit: CNY.</p>
+         * <p>The amount. Unit: yuan.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,10 +116,10 @@ public class SetResellerUserQuotaRequest extends Request {
         }
 
         /**
-         * <p>You do not need to set the parameter.</p>
+         * <p>The currency type.</p>
          * 
          * <strong>example:</strong>
-         * <p>N/A</p>
+         * <p>CNY: Chinese yuan. USD: US dollar</p>
          */
         public Builder currency(String currency) {
             this.putQueryParameter("Currency", currency);
@@ -128,7 +128,7 @@ public class SetResellerUserQuotaRequest extends Request {
         }
 
         /**
-         * <p>The ID of the business.</p>
+         * <p>The business ID.</p>
          * 
          * <strong>example:</strong>
          * <p>OD2022040818295234777795624764689</p>

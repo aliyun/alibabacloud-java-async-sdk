@@ -119,7 +119,7 @@ public class UpgradeResourcePackageResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code returned.</p>
+         * <p>The status code.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -130,7 +130,7 @@ public class UpgradeResourcePackageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -138,7 +138,7 @@ public class UpgradeResourcePackageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>Successful!</p>
@@ -149,7 +149,7 @@ public class UpgradeResourcePackageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the order.</p>
+         * <p>The order ID.</p>
          * 
          * <strong>example:</strong>
          * <p>73387246238746</p>
@@ -160,7 +160,7 @@ public class UpgradeResourcePackageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6000EE23-274B-4E07-A697-FF2E999520A4</p>
@@ -240,7 +240,7 @@ public class UpgradeResourcePackageResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the resource plan.</p>
+             * <p>The instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>OSSBAG-cn-0xl*****002</p>
@@ -251,7 +251,7 @@ public class UpgradeResourcePackageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the order.</p>
+             * <p>The order ID.</p>
              * 
              * <strong>example:</strong>
              * <p>73387246238746</p>

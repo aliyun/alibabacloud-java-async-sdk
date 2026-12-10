@@ -130,7 +130,7 @@ public class ReleaseExpiredPrepaidInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned when the call fails. For more information, see Error codes.</p>
+         * <p>The error code returned when the call fails. For more information, see error codes.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -171,7 +171,7 @@ public class ReleaseExpiredPrepaidInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful.</p>
+         * <p>Indicates whether the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -251,7 +251,7 @@ public class ReleaseExpiredPrepaidInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the operation was successful.</p>
+             * <p>Indicates whether the operation is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>True</p>
@@ -353,7 +353,7 @@ public class ReleaseExpiredPrepaidInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the release operation was successful.</p>
+             * <p>Indicates whether the release operation is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

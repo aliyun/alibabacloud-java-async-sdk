@@ -164,7 +164,7 @@ public class ConfirmRelationRequest extends Request {
          * <ul>
          * <li>child_agree: The secondary account agrees.</li>
          * <li>child_disagree: The secondary account rejects.</li>
-         * <li>parent_cancel: The primary account cancels the confirmation.</li>
+         * <li>主账号取消确认: The primary account cancels the confirmation.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -192,9 +192,9 @@ public class ConfirmRelationRequest extends Request {
         /**
          * <p>The permissions granted to the secondary account. Valid values:</p>
          * <ul>
-         * <li>SYNCHRONIZE_FINANCE_IDENTITY: Allows synchronization of the credit control identity to the linked account.</li>
-         * <li>SYNCHRONIZE_FINANCE_DISCOUNT_POLICY_TO_TARGET: Allows synchronization of discounts to the linked account.</li>
-         * <li>FORBID_WITHDRAW_CASH: Prohibits the linked account from withdrawing the balance.</li>
+         * <li>SYNCHRONIZE_FINANCE_IDENTITY: Allows synchronizing the credit-based payment identity to the linked account.</li>
+         * <li>SYNCHRONIZE_FINANCE_DISCOUNT_POLICY_TO_TARGET: Allows synchronizing discounts to the linked account.</li>
+         * <li>FORBID_WITHDRAW_CASH: Prohibits the linked account from withdrawing cash from its balance.</li>
          * <li>FORBID_MANAGE_INVOICE: Prohibits the linked account from managing invoices.</li>
          * <li>CHECK_FINANCE_INFO: Allows requesting to view account linking information.</li>
          * <li>MANAGE_TARGET_INVOICE: Allows managing invoices of the target account.</li>
@@ -203,7 +203,7 @@ public class ConfirmRelationRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>SYNCHRONIZE_FINANCE_IDENTITY</p>
+         * <p>[&quot;SYNCHRONIZE_FINANCE_IDENTITY&quot;]</p>
          */
         public Builder permissionCodes(java.util.List<String> permissionCodes) {
             this.putQueryParameter("PermissionCodes", permissionCodes);
@@ -224,7 +224,7 @@ public class ConfirmRelationRequest extends Request {
         }
 
         /**
-         * <p>The relationship type. Valid value: enterprise_group.</p>
+         * <p>The relationship type. Valid values: enterprise_group.</p>
          * 
          * <strong>example:</strong>
          * <p>enterprise_group</p>

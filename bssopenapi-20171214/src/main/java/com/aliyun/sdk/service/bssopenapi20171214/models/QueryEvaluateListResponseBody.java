@@ -818,6 +818,9 @@ public class QueryEvaluateListResponseBody extends TeaModel {
 
             /**
              * <p>The ID of the host.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>xm</p>
              */
             public Builder hostId(String hostId) {
                 this.hostId = hostId;

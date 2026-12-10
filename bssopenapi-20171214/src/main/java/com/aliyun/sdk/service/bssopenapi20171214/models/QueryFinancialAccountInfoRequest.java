@@ -60,7 +60,7 @@ public class QueryFinancialAccountInfoRequest extends Request {
         } 
 
         /**
-         * <p>The Alibaba Cloud account ID.</p>
+         * <p>The UID of the Alibaba Cloud account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

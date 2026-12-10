@@ -126,10 +126,10 @@ public class QueryRelationListRequest extends Request {
         }
 
         /**
-         * <p>The list of relationship statuses. The statuses are enumerated values of RelationshipStatusEnum. If you do not specify this parameter, the current effective statuses are queried by default.</p>
+         * <p>The list of relationship statuses. The statuses are enumerated values of RelationshipStatusEnum. If you do not specify this parameter, the system queries the currently effective statuses by default.</p>
          * 
          * <strong>example:</strong>
-         * <p>RELATED</p>
+         * <p>[&quot;RELATED&quot;]</p>
          */
         public Builder statusList(java.util.List<String> statusList) {
             this.putQueryParameter("StatusList", statusList);

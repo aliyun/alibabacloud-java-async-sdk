@@ -303,6 +303,9 @@ public class DescribeSavingsPlansCoverageDetailRequest extends Request {
 
             /**
              * <p>The dimension code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Type</p>
              */
             public Builder code(String code) {
                 this.code = code;
@@ -311,6 +314,9 @@ public class DescribeSavingsPlansCoverageDetailRequest extends Request {
 
             /**
              * <p>The selection method for dimension filtering.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Include</p>
              */
             public Builder selectType(String selectType) {
                 this.selectType = selectType;
@@ -399,6 +405,9 @@ public class DescribeSavingsPlansCoverageDetailRequest extends Request {
 
             /**
              * <p>The tag code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>my-test</p>
              */
             public Builder code(String code) {
                 this.code = code;
@@ -407,6 +416,9 @@ public class DescribeSavingsPlansCoverageDetailRequest extends Request {
 
             /**
              * <p>The selection method for tag filtering.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Include</p>
              */
             public Builder selectType(String selectType) {
                 this.selectType = selectType;

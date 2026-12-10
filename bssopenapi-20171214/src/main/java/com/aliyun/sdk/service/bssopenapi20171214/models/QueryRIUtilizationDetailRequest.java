@@ -172,7 +172,7 @@ public class QueryRIUtilizationDetailRequest extends Request {
         }
 
         /**
-         * <p>The end time. Specify the time in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The end time. Format: YYYY-MM-dd HH:mm:ss.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -185,7 +185,7 @@ public class QueryRIUtilizationDetailRequest extends Request {
         }
 
         /**
-         * <p>The instance type of the reserved instance.</p>
+         * <p>The instance type corresponding to the reserved instance.</p>
          * 
          * <strong>example:</strong>
          * <p>Instancetyp</p>
@@ -223,8 +223,8 @@ public class QueryRIUtilizationDetailRequest extends Request {
         /**
          * <p>Valid values:</p>
          * <ul>
-         * <li>ecsRi: ECS reserved instances. This is the default value.</li>
-         * <li>scu_bag: storage capacity units (SCUs).</li>
+         * <li>ecsRi (default): ECS reserved instances.</li>
+         * <li>scu_bag: storage capacity units.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -238,7 +238,7 @@ public class QueryRIUtilizationDetailRequest extends Request {
         }
 
         /**
-         * <p>The instance ID of the reserved instance for the filtered query. If this parameter is left empty, the details of all used reserved instances are returned.</p>
+         * <p>The reserved instance ID for the filtered query. If this parameter is left empty, the details of all used reserved instances are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>dsudfgdsjh</p>
@@ -250,7 +250,7 @@ public class QueryRIUtilizationDetailRequest extends Request {
         }
 
         /**
-         * <p>The start time. Specify the time in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The start time. Format: YYYY-MM-dd HH:mm:ss.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

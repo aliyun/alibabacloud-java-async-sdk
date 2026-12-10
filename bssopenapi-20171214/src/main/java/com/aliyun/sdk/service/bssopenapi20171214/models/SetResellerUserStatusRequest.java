@@ -104,9 +104,11 @@ public class SetResellerUserStatusRequest extends Request {
         } 
 
         /**
-         * <p>The type of business operation. Valid values:
-         * FREEZE: Freeze operations.
-         * TRUSTEESHIP: Hosting operations.</p>
+         * <p>The business type. Valid values:</p>
+         * <ul>
+         * <li>FREEZE: User freeze.</li>
+         * <li>TRUSTEESHIP: User trusteeship.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -128,11 +130,13 @@ public class SetResellerUserStatusRequest extends Request {
         }
 
         /**
-         * <p>The status to set for the user account. Valid values:
-         * Freeze: The user account is frozen.
-         * Thaw: The user account is restored.
-         * Trusteeship: The user account is hosted.
-         * TrusteeshipCancel: The user account is not hosted.</p>
+         * <p>The user status to set. Valid values:</p>
+         * <ul>
+         * <li>Freeze: The frozen status.</li>
+         * <li>Thaw: The unfrozen status.</li>
+         * <li>Trusteeship: The trusteeship status.</li>
+         * <li>TrusteeshipCancel: The non-trusteeship status.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -145,9 +149,11 @@ public class SetResellerUserStatusRequest extends Request {
         }
 
         /**
-         * <p>The stopping mode. Valid values:
-         * 0: Normal shutdown.
-         * 1: Immediate shutdown.</p>
+         * <p>The shutdown mode. Valid values:</p>
+         * <ul>
+         * <li>0: Normal shutdown.</li>
+         * <li>1: Immediate shutdown.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>0</p>

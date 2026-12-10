@@ -232,6 +232,9 @@ public class AttributeInfoDTO extends TeaModel {
 
         /**
          * <p>The attribute source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SELF_DEFINE</p>
          */
         public Builder attributeSource(String attributeSource) {
             this.attributeSource = attributeSource;
@@ -305,6 +308,9 @@ public class AttributeInfoDTO extends TeaModel {
 
         /**
          * <p>The O&amp;M attribute type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>VPC</p>
          */
         public Builder operationalAttributeType(String operationalAttributeType) {
             this.operationalAttributeType = operationalAttributeType;
@@ -332,6 +338,9 @@ public class AttributeInfoDTO extends TeaModel {
 
         /**
          * <p>The value type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>single_string</p>
          */
         public Builder valueType(String valueType) {
             this.valueType = valueType;

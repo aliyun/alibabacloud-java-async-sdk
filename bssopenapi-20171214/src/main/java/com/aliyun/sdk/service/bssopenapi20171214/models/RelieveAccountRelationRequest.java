@@ -118,7 +118,7 @@ public class RelieveAccountRelationRequest extends Request {
         } 
 
         /**
-         * <p>The UID of the RAM user. You must specify either the RelationId parameter, or the ParentUserId, ChildUserId, and RelationType parameters.</p>
+         * <p>The Alibaba Cloud UID of the linked account. You must specify either the combination of parentUserId, childUserId, and RelationType, or relationId.</p>
          * 
          * <strong>example:</strong>
          * <p>1512996702208737</p>
@@ -130,7 +130,7 @@ public class RelieveAccountRelationRequest extends Request {
         }
 
         /**
-         * <p>The UID of the Alibaba Cloud account. You must specify either the RelationId parameter, or the ParentUserId, ChildUserId, and RelationType parameters.</p>
+         * <p>The Alibaba Cloud UID of the main account. You must specify either the combination of parentUserId, childUserId, and RelationType, or relationId.</p>
          * 
          * <strong>example:</strong>
          * <p>1738376485192612</p>
@@ -142,7 +142,7 @@ public class RelieveAccountRelationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the account association. You must specify either the RelationId parameter, or the ParentUserId, ChildUserId, and RelationType parameters.</p>
+         * <p>The account association ID. You must specify either the combination of parentUserId, childUserId, and RelationType, or relationId.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -154,7 +154,7 @@ public class RelieveAccountRelationRequest extends Request {
         }
 
         /**
-         * <p>The relationship type. Only enterprise_group is supported.</p>
+         * <p>The relationship type. Currently, only enterprise_group is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>enterprise_group</p>
@@ -166,7 +166,7 @@ public class RelieveAccountRelationRequest extends Request {
         }
 
         /**
-         * <p>The unique ID of the request. This ID is used to troubleshoot issues.</p>
+         * <p>The unique identifier of the request, which is used to trace and troubleshoot issues.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

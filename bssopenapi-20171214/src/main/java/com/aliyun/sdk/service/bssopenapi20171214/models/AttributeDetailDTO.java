@@ -94,6 +94,9 @@ public class AttributeDetailDTO extends TeaModel {
 
         /**
          * <p>The property code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>subscription_spec</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -102,6 +105,9 @@ public class AttributeDetailDTO extends TeaModel {
 
         /**
          * <p>The default value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>lite</p>
          */
         public Builder defaultValue(String defaultValue) {
             this.defaultValue = defaultValue;
@@ -110,6 +116,9 @@ public class AttributeDetailDTO extends TeaModel {
 
         /**
          * <p>The property status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Available</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -192,6 +201,9 @@ public class AttributeDetailDTO extends TeaModel {
 
             /**
              * <p>The property value, which corresponds to the identifyKey in the property value definition.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>lite</p>
              */
             public Builder value(String value) {
                 this.value = value;

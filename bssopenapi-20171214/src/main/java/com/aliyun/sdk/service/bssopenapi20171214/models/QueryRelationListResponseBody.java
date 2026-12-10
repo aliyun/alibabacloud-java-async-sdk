@@ -125,7 +125,7 @@ public class QueryRelationListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message.</p>
+         * <p>The message description.</p>
          * 
          * <strong>example:</strong>
          * <p>Successful!</p>
@@ -386,7 +386,7 @@ public class QueryRelationListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The relationship policy. A value of FinancialManagement indicates financial management, and a value of FinancialTrusteeship indicates finance trusteeship.</p>
+             * <p>The relationship policy. Valid values: FinancialManagement (financial management) and FinancialTrusteeship (finance trusteeship).</p>
              * 
              * <strong>example:</strong>
              * <p>FinancialManagement</p>
@@ -397,7 +397,7 @@ public class QueryRelationListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the relationship is established. The time follows the ISO 8601 standard in the UTC format. Example: 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).</p>
+             * <p>The time when the relationship is established. The time follows the ISO 8601 standard and is displayed in UTC. Example: 2016-05-23T12:00:00Z, which indicates 20:00:00 on May 23, 2016 (UTC+8).</p>
              * 
              * <strong>example:</strong>
              * <p>2021-03-02T15:12Z</p>
@@ -408,7 +408,7 @@ public class QueryRelationListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective period of the relationship. The time follows the ISO 8601 standard in the UTC format. Example: 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).</p>
+             * <p>The effective period of the relationship. The time is in the UTC format that conforms to the ISO 8601 standard. Example: 2016-05-23T12:00:00Z, which indicates 20:00:00 on May 23, 2016 (UTC+8).</p>
              * 
              * <strong>example:</strong>
              * <p>2021-03-02T15:12Z</p>
@@ -419,7 +419,7 @@ public class QueryRelationListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The relationship status. Valid values are the enumerated values of RelationshipStatusEnum.</p>
+             * <p>The relationship status. Valid values are enumerated values of RelationshipStatusEnum.</p>
              * 
              * <strong>example:</strong>
              * <p>RELATED</p>

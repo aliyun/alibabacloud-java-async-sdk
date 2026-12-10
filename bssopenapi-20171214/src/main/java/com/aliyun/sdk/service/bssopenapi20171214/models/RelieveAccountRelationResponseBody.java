@@ -128,7 +128,7 @@ public class RelieveAccountRelationResponseBody extends TeaModel {
          * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
-         * <p>返回消息</p>
+         * <p>The returned message</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -136,7 +136,7 @@ public class RelieveAccountRelationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the request.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>request_id</p>
@@ -203,7 +203,7 @@ public class RelieveAccountRelationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the host.</p>
+             * <p>hostid</p>
              * 
              * <strong>example:</strong>
              * <p>HostId</p>

@@ -73,7 +73,7 @@ public class QueryResellerUserAlarmThresholdRequest extends Request {
         } 
 
         /**
-         * <p>The alert type. Required. Valid values: quota_low_balance: Quota low-balance alert.</p>
+         * <p>The alert type. This parameter is required. Valid values: quota_low_balance: low-balance alert for quotas.</p>
          * 
          * <strong>example:</strong>
          * <p>quota_low_balance</p>

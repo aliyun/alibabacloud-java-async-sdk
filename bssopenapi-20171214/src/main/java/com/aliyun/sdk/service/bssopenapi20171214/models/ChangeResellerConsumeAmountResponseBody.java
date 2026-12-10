@@ -117,7 +117,7 @@ public class ChangeResellerConsumeAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The consumption quota of the corresponding quota ledger after the update.</p>
+         * <p>The quota ledger consumption amount after the modification.</p>
          * 
          * <strong>example:</strong>
          * <p>300.00</p>
@@ -150,7 +150,11 @@ public class ChangeResellerConsumeAmountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. A value of true indicates that the call was successful. A value of false indicates that an error occurred.</p>
+         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <ul>
+         * <li>true: The call was successful.</li>
+         * <li>false: An error occurred.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>true</p>

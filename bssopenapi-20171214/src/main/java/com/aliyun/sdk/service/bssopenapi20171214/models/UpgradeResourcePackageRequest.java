@@ -102,8 +102,8 @@ public class UpgradeResourcePackageRequest extends Request {
         } 
 
         /**
-         * <p>The time when the resource plan takes effect. If you leave this parameter empty, the resource plan immediately takes effect by default.</p>
-         * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+         * <p>The effective period of the resource plan. If you do not specify this parameter, the resource plan takes effect in the next epoch by default.</p>
+         * <p>The date format follows the ISO 8601 standard and must be in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-02-02T12:00:00Z</p>
@@ -115,7 +115,7 @@ public class UpgradeResourcePackageRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource plan.</p>
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -137,7 +137,7 @@ public class UpgradeResourcePackageRequest extends Request {
         }
 
         /**
-         * <p>The specifications to which you want to upgrade the resource plan.</p>
+         * <p>The upgraded specification of the resource plan.</p>
          * 
          * <strong>example:</strong>
          * <p>51200</p>

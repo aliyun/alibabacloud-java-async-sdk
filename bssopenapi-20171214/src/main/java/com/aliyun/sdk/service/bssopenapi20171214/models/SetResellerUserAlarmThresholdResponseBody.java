@@ -150,7 +150,7 @@ public class SetResellerUserAlarmThresholdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. A value of true indicates that the call was completed. A value of false indicates that an error occurred.</p>
+         * <p>Indicates whether the call was successful. A value of true indicates that the call succeeded. A value of false indicates that an error occurred.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
