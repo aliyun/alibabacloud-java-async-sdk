@@ -131,6 +131,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。</p>
+     * 
+     * @param request the request parameters of GetTestObjectCase  GetTestObjectCaseRequest
+     * @return GetTestObjectCaseResponse
+     */
+    CompletableFuture<GetTestObjectCaseResponse> getTestObjectCase(GetTestObjectCaseRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>查询测试任务。</p>
      * 
      * @param request the request parameters of GetTestingTask  GetTestingTaskRequest
@@ -146,6 +155,24 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetWorkspaceResponse
      */
     CompletableFuture<GetWorkspaceResponse> getWorkspace(GetWorkspaceRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。</p>
+     * 
+     * @param request the request parameters of ListFeatureDesignCases  ListFeatureDesignCasesRequest
+     * @return ListFeatureDesignCasesResponse
+     */
+    CompletableFuture<ListFeatureDesignCasesResponse> listFeatureDesignCases(ListFeatureDesignCasesRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。</p>
+     * 
+     * @param request the request parameters of ListFeatureTestingReferences  ListFeatureTestingReferencesRequest
+     * @return ListFeatureTestingReferencesResponse
+     */
+    CompletableFuture<ListFeatureTestingReferencesResponse> listFeatureTestingReferences(ListFeatureTestingReferencesRequest request);
 
     /**
      * <b>description</b> :
@@ -185,6 +212,33 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。</p>
+     * 
+     * @param request the request parameters of ListTestObjectCaseSets  ListTestObjectCaseSetsRequest
+     * @return ListTestObjectCaseSetsResponse
+     */
+    CompletableFuture<ListTestObjectCaseSetsResponse> listTestObjectCaseSets(ListTestObjectCaseSetsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。</p>
+     * 
+     * @param request the request parameters of ListTestObjectCases  ListTestObjectCasesRequest
+     * @return ListTestObjectCasesResponse
+     */
+    CompletableFuture<ListTestObjectCasesResponse> listTestObjectCases(ListTestObjectCasesRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。</p>
+     * 
+     * @param request the request parameters of ListTestObjectFeatures  ListTestObjectFeaturesRequest
+     * @return ListTestObjectFeaturesResponse
+     */
+    CompletableFuture<ListTestObjectFeaturesResponse> listTestObjectFeatures(ListTestObjectFeaturesRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>查询工作空间中的测试对象及智能体快照。可按引用类型、对象类型或关键词筛选，返回的 TestObjectRef 可直接传给 GetTestObject。</p>
      * 
      * @param request the request parameters of ListTestObjects  ListTestObjectsRequest
@@ -193,6 +247,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListTestObjectsResponse> listTestObjects(ListTestObjectsRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。</p>
+     * 
      * @param request the request parameters of ListWorkspaces  ListWorkspacesRequest
      * @return ListWorkspacesResponse
      */

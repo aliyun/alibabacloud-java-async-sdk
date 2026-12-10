@@ -901,6 +901,9 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         @com.aliyun.core.annotation.Validation(required = true)
         private String regionId;
 
+        @com.aliyun.core.annotation.NameInMap("RuntimeStatus")
+        private String runtimeStatus;
+
         @com.aliyun.core.annotation.NameInMap("TestNetwork")
         private TestNetwork testNetwork;
 
@@ -914,6 +917,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             this.description = builder.description;
             this.name = builder.name;
             this.regionId = builder.regionId;
+            this.runtimeStatus = builder.runtimeStatus;
             this.testNetwork = builder.testNetwork;
             this.workspaceId = builder.workspaceId;
         }
@@ -962,6 +966,13 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         }
 
         /**
+         * @return runtimeStatus
+         */
+        public String getRuntimeStatus() {
+            return this.runtimeStatus;
+        }
+
+        /**
          * @return testNetwork
          */
         public TestNetwork getTestNetwork() {
@@ -981,6 +992,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             private String description; 
             private String name; 
             private String regionId; 
+            private String runtimeStatus; 
             private TestNetwork testNetwork; 
             private String workspaceId; 
 
@@ -993,6 +1005,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
                 this.description = model.description;
                 this.name = model.name;
                 this.regionId = model.regionId;
+                this.runtimeStatus = model.runtimeStatus;
                 this.testNetwork = model.testNetwork;
                 this.workspaceId = model.workspaceId;
             } 
@@ -1051,6 +1064,17 @@ public class CreateWorkspaceResponseBody extends TeaModel {
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
+                return this;
+            }
+
+            /**
+             * <p>工作空间运行环境的汇总状态。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>READY</p>
+             */
+            public Builder runtimeStatus(String runtimeStatus) {
+                this.runtimeStatus = runtimeStatus;
                 return this;
             }
 

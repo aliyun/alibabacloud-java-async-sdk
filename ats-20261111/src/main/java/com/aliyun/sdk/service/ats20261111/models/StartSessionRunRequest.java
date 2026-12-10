@@ -17,7 +17,7 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>StartSessionRunRequest</p>
  */
 public class StartSessionRunRequest extends Request {
-    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Message")
     private Message message;
 
@@ -136,7 +136,7 @@ public class StartSessionRunRequest extends Request {
          */
         public Builder message(Message message) {
             String messageShrink = shrink(message, "Message", "json");
-            this.putQueryParameter("Message", messageShrink);
+            this.putBodyParameter("Message", messageShrink);
             this.message = message;
             return this;
         }
@@ -218,7 +218,7 @@ public class StartSessionRunRequest extends Request {
         private String messageId;
 
         @com.aliyun.core.annotation.NameInMap("Text")
-        @com.aliyun.core.annotation.Validation(required = true, maxLength = 200000, minLength = 1)
+        @com.aliyun.core.annotation.Validation(required = true, minLength = 1)
         private String text;
 
         private Message(Builder builder) {
@@ -272,7 +272,7 @@ public class StartSessionRunRequest extends Request {
             }
 
             /**
-             * <p>用户的非空白问题，1–200000 个字符。</p>
+             * <p>用户的非空白问题，长度为 1–200000 个 UTF-16 码元。超长时返回 InvalidText。</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -490,6 +490,208 @@ public class StartSessionRunRequest extends Request {
      *
      * <p>StartSessionRunRequest</p>
      */
+    public static class FeatureRevisions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("FeatureId")
+        private String featureId;
+
+        @com.aliyun.core.annotation.NameInMap("Revision")
+        @com.aliyun.core.annotation.Validation(maximum = 9007199254740991D, minimum = 1)
+        private Long revision;
+
+        private FeatureRevisions(Builder builder) {
+            this.featureId = builder.featureId;
+            this.revision = builder.revision;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static FeatureRevisions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return featureId
+         */
+        public String getFeatureId() {
+            return this.featureId;
+        }
+
+        /**
+         * @return revision
+         */
+        public Long getRevision() {
+            return this.revision;
+        }
+
+        public static final class Builder {
+            private String featureId; 
+            private Long revision; 
+
+            private Builder() {
+            } 
+
+            private Builder(FeatureRevisions model) {
+                this.featureId = model.featureId;
+                this.revision = model.revision;
+            } 
+
+            /**
+             * <p>每个 FeatureRevisions 条目必填。填写要校验修订号的功能点 ID。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>124f1851-aa33-5046-9089-7cbf1149338e</p>
+             */
+            public Builder featureId(String featureId) {
+                this.featureId = featureId;
+                return this;
+            }
+
+            /**
+             * <p>每个 FeatureRevisions 条目必填。填写预期的功能点修订号。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
+             */
+            public Builder revision(Long revision) {
+                this.revision = revision;
+                return this;
+            }
+
+            public FeatureRevisions build() {
+                return new FeatureRevisions(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link StartSessionRunRequest} extends {@link TeaModel}
+     *
+     * <p>StartSessionRunRequest</p>
+     */
+    public static class Selection extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("FeatureIds")
+        private java.util.List<String> featureIds;
+
+        @com.aliyun.core.annotation.NameInMap("FeatureRevisions")
+        private java.util.List<FeatureRevisions> featureRevisions;
+
+        @com.aliyun.core.annotation.NameInMap("Mode")
+        private String mode;
+
+        @com.aliyun.core.annotation.NameInMap("ModuleIds")
+        private java.util.List<String> moduleIds;
+
+        private Selection(Builder builder) {
+            this.featureIds = builder.featureIds;
+            this.featureRevisions = builder.featureRevisions;
+            this.mode = builder.mode;
+            this.moduleIds = builder.moduleIds;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Selection create() {
+            return builder().build();
+        }
+
+        /**
+         * @return featureIds
+         */
+        public java.util.List<String> getFeatureIds() {
+            return this.featureIds;
+        }
+
+        /**
+         * @return featureRevisions
+         */
+        public java.util.List<FeatureRevisions> getFeatureRevisions() {
+            return this.featureRevisions;
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        /**
+         * @return moduleIds
+         */
+        public java.util.List<String> getModuleIds() {
+            return this.moduleIds;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> featureIds; 
+            private java.util.List<FeatureRevisions> featureRevisions; 
+            private String mode; 
+            private java.util.List<String> moduleIds; 
+
+            private Builder() {
+            } 
+
+            private Builder(Selection model) {
+                this.featureIds = model.featureIds;
+                this.featureRevisions = model.featureRevisions;
+                this.mode = model.mode;
+                this.moduleIds = model.moduleIds;
+            } 
+
+            /**
+             * <p>Mode 为 features 时使用。传入所选功能点的 ID 列表。</p>
+             */
+            public Builder featureIds(java.util.List<String> featureIds) {
+                this.featureIds = featureIds;
+                return this;
+            }
+
+            /**
+             * FeatureRevisions.
+             */
+            public Builder featureRevisions(java.util.List<FeatureRevisions> featureRevisions) {
+                this.featureRevisions = featureRevisions;
+                return this;
+            }
+
+            /**
+             * <p>提交 Selection 时必填。modules 按模块选择，features 按功能点选择。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>modules</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            /**
+             * <p>Mode 为 modules 时使用。传入所选模块的 ID 列表。</p>
+             */
+            public Builder moduleIds(java.util.List<String> moduleIds) {
+                this.moduleIds = moduleIds;
+                return this;
+            }
+
+            public Selection build() {
+                return new Selection(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link StartSessionRunRequest} extends {@link TeaModel}
+     *
+     * <p>StartSessionRunRequest</p>
+     */
     public static class TestObjectRefs extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Digest")
         private String digest;
@@ -509,12 +711,16 @@ public class StartSessionRunRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("Revision")
         private Long revision;
 
+        @com.aliyun.core.annotation.NameInMap("Selection")
+        private Selection selection;
+
         private TestObjectRefs(Builder builder) {
             this.digest = builder.digest;
             this.id = builder.id;
             this.objectType = builder.objectType;
             this.refType = builder.refType;
             this.revision = builder.revision;
+            this.selection = builder.selection;
         }
 
         public static Builder builder() {
@@ -560,12 +766,20 @@ public class StartSessionRunRequest extends Request {
             return this.revision;
         }
 
+        /**
+         * @return selection
+         */
+        public Selection getSelection() {
+            return this.selection;
+        }
+
         public static final class Builder {
             private String digest; 
             private String id; 
             private String objectType; 
             private String refType; 
             private Long revision; 
+            private Selection selection; 
 
             private Builder() {
             } 
@@ -576,6 +790,7 @@ public class StartSessionRunRequest extends Request {
                 this.objectType = model.objectType;
                 this.refType = model.refType;
                 this.revision = model.revision;
+                this.selection = model.selection;
             } 
 
             /**
@@ -633,6 +848,14 @@ public class StartSessionRunRequest extends Request {
              */
             public Builder revision(Long revision) {
                 this.revision = revision;
+                return this;
+            }
+
+            /**
+             * <p>为当前对象的新消息选择模块（含子模块）或功能，可提交预期功能修订。服务在受理时固定范围，执行仍需授权。</p>
+             */
+            public Builder selection(Selection selection) {
+                this.selection = selection;
                 return this;
             }
 

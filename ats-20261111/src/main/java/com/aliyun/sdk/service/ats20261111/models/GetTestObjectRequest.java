@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetTestObjectRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IncludeOverviewMetrics")
+    private Boolean includeOverviewMetrics;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TestObjectRef")
     @com.aliyun.core.annotation.Validation(required = true)
     private TestObjectRef testObjectRef;
@@ -29,6 +33,7 @@ public class GetTestObjectRequest extends Request {
 
     private GetTestObjectRequest(Builder builder) {
         super(builder);
+        this.includeOverviewMetrics = builder.includeOverviewMetrics;
         this.testObjectRef = builder.testObjectRef;
         this.workspaceId = builder.workspaceId;
     }
@@ -47,6 +52,13 @@ public class GetTestObjectRequest extends Request {
     }
 
     /**
+     * @return includeOverviewMetrics
+     */
+    public Boolean getIncludeOverviewMetrics() {
+        return this.includeOverviewMetrics;
+    }
+
+    /**
      * @return testObjectRef
      */
     public TestObjectRef getTestObjectRef() {
@@ -61,6 +73,7 @@ public class GetTestObjectRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetTestObjectRequest, Builder> {
+        private Boolean includeOverviewMetrics; 
         private TestObjectRef testObjectRef; 
         private String workspaceId; 
 
@@ -70,9 +83,22 @@ public class GetTestObjectRequest extends Request {
 
         private Builder(GetTestObjectRequest request) {
             super(request);
+            this.includeOverviewMetrics = request.includeOverviewMetrics;
             this.testObjectRef = request.testObjectRef;
             this.workspaceId = request.workspaceId;
         } 
+
+        /**
+         * <p>请求 current_object 所选目标类型的功能覆盖与最近可见终态测试摘要。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder includeOverviewMetrics(Boolean includeOverviewMetrics) {
+            this.putQueryParameter("IncludeOverviewMetrics", includeOverviewMetrics);
+            this.includeOverviewMetrics = includeOverviewMetrics;
+            return this;
+        }
 
         /**
          * <p>测试对象引用。可从 ListTestObjects 获取。查询当前对象时使用类型和 ID，引用智能体快照时同时提供版本和摘要。</p>

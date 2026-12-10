@@ -23,6 +23,14 @@ public class CreateSessionRequest extends Request {
     private String clientToken;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ModelTier")
+    private String modelTier;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ThinkingOption")
+    private String thinkingOption;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Title")
     @com.aliyun.core.annotation.Validation(maxLength = 255, minLength = 1)
     private String title;
@@ -35,6 +43,8 @@ public class CreateSessionRequest extends Request {
     private CreateSessionRequest(Builder builder) {
         super(builder);
         this.clientToken = builder.clientToken;
+        this.modelTier = builder.modelTier;
+        this.thinkingOption = builder.thinkingOption;
         this.title = builder.title;
         this.workspaceId = builder.workspaceId;
     }
@@ -60,6 +70,20 @@ public class CreateSessionRequest extends Request {
     }
 
     /**
+     * @return modelTier
+     */
+    public String getModelTier() {
+        return this.modelTier;
+    }
+
+    /**
+     * @return thinkingOption
+     */
+    public String getThinkingOption() {
+        return this.thinkingOption;
+    }
+
+    /**
      * @return title
      */
     public String getTitle() {
@@ -75,6 +99,8 @@ public class CreateSessionRequest extends Request {
 
     public static final class Builder extends Request.Builder<CreateSessionRequest, Builder> {
         private String clientToken; 
+        private String modelTier; 
+        private String thinkingOption; 
         private String title; 
         private String workspaceId; 
 
@@ -85,6 +111,8 @@ public class CreateSessionRequest extends Request {
         private Builder(CreateSessionRequest request) {
             super(request);
             this.clientToken = request.clientToken;
+            this.modelTier = request.modelTier;
+            this.thinkingOption = request.thinkingOption;
             this.title = request.title;
             this.workspaceId = request.workspaceId;
         } 
@@ -99,6 +127,30 @@ public class CreateSessionRequest extends Request {
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
             this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
+         * <p>会话的新任务使用的模型档位。省略时采用当前部署的默认档位。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>fast</p>
+         */
+        public Builder modelTier(String modelTier) {
+            this.putQueryParameter("ModelTier", modelTier);
+            this.modelTier = modelTier;
+            return this;
+        }
+
+        /**
+         * <p>模型档位下的思考选项。省略时采用该档默认值，可用组合由当前部署决定。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>high</p>
+         */
+        public Builder thinkingOption(String thinkingOption) {
+            this.putQueryParameter("ThinkingOption", thinkingOption);
+            this.thinkingOption = thinkingOption;
             return this;
         }
 

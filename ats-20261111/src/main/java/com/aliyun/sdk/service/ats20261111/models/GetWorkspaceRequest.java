@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetWorkspaceRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RefreshRuntime")
+    private Boolean refreshRuntime;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("WorkspaceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String workspaceId;
 
     private GetWorkspaceRequest(Builder builder) {
         super(builder);
+        this.refreshRuntime = builder.refreshRuntime;
         this.workspaceId = builder.workspaceId;
     }
 
@@ -41,6 +46,13 @@ public class GetWorkspaceRequest extends Request {
     }
 
     /**
+     * @return refreshRuntime
+     */
+    public Boolean getRefreshRuntime() {
+        return this.refreshRuntime;
+    }
+
+    /**
      * @return workspaceId
      */
     public String getWorkspaceId() {
@@ -48,6 +60,7 @@ public class GetWorkspaceRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetWorkspaceRequest, Builder> {
+        private Boolean refreshRuntime; 
         private String workspaceId; 
 
         private Builder() {
@@ -56,8 +69,21 @@ public class GetWorkspaceRequest extends Request {
 
         private Builder(GetWorkspaceRequest request) {
             super(request);
+            this.refreshRuntime = request.refreshRuntime;
             this.workspaceId = request.workspaceId;
         } 
+
+        /**
+         * <p>是否向云端重新核验运行环境状态。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder refreshRuntime(Boolean refreshRuntime) {
+            this.putQueryParameter("RefreshRuntime", refreshRuntime);
+            this.refreshRuntime = refreshRuntime;
+            return this;
+        }
 
         /**
          * <p>工作空间 ID。使用目标工作空间的标识，可从 ListWorkspaces 的返回结果获取。</p>

@@ -1643,6 +1643,1066 @@ public class GetSessionResponseBody extends TeaModel {
      *
      * <p>GetSessionResponseBody</p>
      */
+    public static class Apis extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AccessConfigKey")
+        private String accessConfigKey;
+
+        @com.aliyun.core.annotation.NameInMap("ConfigId")
+        private String configId;
+
+        @com.aliyun.core.annotation.NameInMap("DocumentedOnly")
+        private Boolean documentedOnly;
+
+        @com.aliyun.core.annotation.NameInMap("Method")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String method;
+
+        @com.aliyun.core.annotation.NameInMap("OperationId")
+        private String operationId;
+
+        @com.aliyun.core.annotation.NameInMap("Path")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String path;
+
+        @com.aliyun.core.annotation.NameInMap("TargetId")
+        private String targetId;
+
+        private Apis(Builder builder) {
+            this.accessConfigKey = builder.accessConfigKey;
+            this.configId = builder.configId;
+            this.documentedOnly = builder.documentedOnly;
+            this.method = builder.method;
+            this.operationId = builder.operationId;
+            this.path = builder.path;
+            this.targetId = builder.targetId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Apis create() {
+            return builder().build();
+        }
+
+        /**
+         * @return accessConfigKey
+         */
+        public String getAccessConfigKey() {
+            return this.accessConfigKey;
+        }
+
+        /**
+         * @return configId
+         */
+        public String getConfigId() {
+            return this.configId;
+        }
+
+        /**
+         * @return documentedOnly
+         */
+        public Boolean getDocumentedOnly() {
+            return this.documentedOnly;
+        }
+
+        /**
+         * @return method
+         */
+        public String getMethod() {
+            return this.method;
+        }
+
+        /**
+         * @return operationId
+         */
+        public String getOperationId() {
+            return this.operationId;
+        }
+
+        /**
+         * @return path
+         */
+        public String getPath() {
+            return this.path;
+        }
+
+        /**
+         * @return targetId
+         */
+        public String getTargetId() {
+            return this.targetId;
+        }
+
+        public static final class Builder {
+            private String accessConfigKey; 
+            private String configId; 
+            private Boolean documentedOnly; 
+            private String method; 
+            private String operationId; 
+            private String path; 
+            private String targetId; 
+
+            private Builder() {
+            } 
+
+            private Builder(Apis model) {
+                this.accessConfigKey = model.accessConfigKey;
+                this.configId = model.configId;
+                this.documentedOnly = model.documentedOnly;
+                this.method = model.method;
+                this.operationId = model.operationId;
+                this.path = model.path;
+                this.targetId = model.targetId;
+            } 
+
+            /**
+             * <p>该接口操作绑定的接入配置键，有值时返回。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>daily</p>
+             */
+            public Builder accessConfigKey(String accessConfigKey) {
+                this.accessConfigKey = accessConfigKey;
+                return this;
+            }
+
+            /**
+             * <p>该接口操作绑定的接入配置 ID，有值时返回。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>de608ced-5ecb-4bd9-94b4-6eb1f7613d10</p>
+             */
+            public Builder configId(String configId) {
+                this.configId = configId;
+                return this;
+            }
+
+            /**
+             * DocumentedOnly.
+             */
+            public Builder documentedOnly(Boolean documentedOnly) {
+                this.documentedOnly = documentedOnly;
+                return this;
+            }
+
+            /**
+             * <p>该接口操作的 HTTP 方法。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>GET</p>
+             */
+            public Builder method(String method) {
+                this.method = method;
+                return this;
+            }
+
+            /**
+             * <p>关联接口操作的标识，有值时返回。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>GetOrder</p>
+             */
+            public Builder operationId(String operationId) {
+                this.operationId = operationId;
+                return this;
+            }
+
+            /**
+             * <p>该接口操作的相对路径，可以包含路径参数。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/orders/{orderId}</p>
+             */
+            public Builder path(String path) {
+                this.path = path;
+                return this;
+            }
+
+            /**
+             * <p>该接口操作绑定的目标 ID，有值时返回。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>de608ced-5ecb-4b9b-94b4-6eb1f7613d09</p>
+             */
+            public Builder targetId(String targetId) {
+                this.targetId = targetId;
+                return this;
+            }
+
+            public Apis build() {
+                return new Apis(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetSessionResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetSessionResponseBody</p>
+     */
+    public static class Operations extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AccessConfigKey")
+        private String accessConfigKey;
+
+        @com.aliyun.core.annotation.NameInMap("ConfigId")
+        private String configId;
+
+        @com.aliyun.core.annotation.NameInMap("DocumentedOnly")
+        private Boolean documentedOnly;
+
+        @com.aliyun.core.annotation.NameInMap("Method")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String method;
+
+        @com.aliyun.core.annotation.NameInMap("OperationId")
+        private String operationId;
+
+        @com.aliyun.core.annotation.NameInMap("Path")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String path;
+
+        @com.aliyun.core.annotation.NameInMap("TargetId")
+        private String targetId;
+
+        private Operations(Builder builder) {
+            this.accessConfigKey = builder.accessConfigKey;
+            this.configId = builder.configId;
+            this.documentedOnly = builder.documentedOnly;
+            this.method = builder.method;
+            this.operationId = builder.operationId;
+            this.path = builder.path;
+            this.targetId = builder.targetId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Operations create() {
+            return builder().build();
+        }
+
+        /**
+         * @return accessConfigKey
+         */
+        public String getAccessConfigKey() {
+            return this.accessConfigKey;
+        }
+
+        /**
+         * @return configId
+         */
+        public String getConfigId() {
+            return this.configId;
+        }
+
+        /**
+         * @return documentedOnly
+         */
+        public Boolean getDocumentedOnly() {
+            return this.documentedOnly;
+        }
+
+        /**
+         * @return method
+         */
+        public String getMethod() {
+            return this.method;
+        }
+
+        /**
+         * @return operationId
+         */
+        public String getOperationId() {
+            return this.operationId;
+        }
+
+        /**
+         * @return path
+         */
+        public String getPath() {
+            return this.path;
+        }
+
+        /**
+         * @return targetId
+         */
+        public String getTargetId() {
+            return this.targetId;
+        }
+
+        public static final class Builder {
+            private String accessConfigKey; 
+            private String configId; 
+            private Boolean documentedOnly; 
+            private String method; 
+            private String operationId; 
+            private String path; 
+            private String targetId; 
+
+            private Builder() {
+            } 
+
+            private Builder(Operations model) {
+                this.accessConfigKey = model.accessConfigKey;
+                this.configId = model.configId;
+                this.documentedOnly = model.documentedOnly;
+                this.method = model.method;
+                this.operationId = model.operationId;
+                this.path = model.path;
+                this.targetId = model.targetId;
+            } 
+
+            /**
+             * <p>该接口操作绑定的接入配置键，有值时返回。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>daily</p>
+             */
+            public Builder accessConfigKey(String accessConfigKey) {
+                this.accessConfigKey = accessConfigKey;
+                return this;
+            }
+
+            /**
+             * <p>该接口操作绑定的接入配置 ID，有值时返回。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>de608ced-5ecb-4bd9-94b4-6eb1f7613d10</p>
+             */
+            public Builder configId(String configId) {
+                this.configId = configId;
+                return this;
+            }
+
+            /**
+             * DocumentedOnly.
+             */
+            public Builder documentedOnly(Boolean documentedOnly) {
+                this.documentedOnly = documentedOnly;
+                return this;
+            }
+
+            /**
+             * <p>该接口操作的 HTTP 方法。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>GET</p>
+             */
+            public Builder method(String method) {
+                this.method = method;
+                return this;
+            }
+
+            /**
+             * <p>关联接口操作的标识，有值时返回。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>GetOrder</p>
+             */
+            public Builder operationId(String operationId) {
+                this.operationId = operationId;
+                return this;
+            }
+
+            /**
+             * <p>该接口操作的相对路径，可以包含路径参数。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/orders/{orderId}</p>
+             */
+            public Builder path(String path) {
+                this.path = path;
+                return this;
+            }
+
+            /**
+             * <p>该接口操作绑定的目标 ID，有值时返回。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>de608ced-5ecb-4b9b-94b4-6eb1f7613d09</p>
+             */
+            public Builder targetId(String targetId) {
+                this.targetId = targetId;
+                return this;
+            }
+
+            public Operations build() {
+                return new Operations(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetSessionResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetSessionResponseBody</p>
+     */
+    public static class Scenarios extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Constraints")
+        private java.util.List<String> constraints;
+
+        @com.aliyun.core.annotation.NameInMap("Expected")
+        private String expected;
+
+        @com.aliyun.core.annotation.NameInMap("Id")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String id;
+
+        @com.aliyun.core.annotation.NameInMap("Name")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String name;
+
+        @com.aliyun.core.annotation.NameInMap("Operations")
+        private java.util.List<Operations> operations;
+
+        @com.aliyun.core.annotation.NameInMap("RequiredAssertions")
+        private java.util.List<String> requiredAssertions;
+
+        private Scenarios(Builder builder) {
+            this.constraints = builder.constraints;
+            this.expected = builder.expected;
+            this.id = builder.id;
+            this.name = builder.name;
+            this.operations = builder.operations;
+            this.requiredAssertions = builder.requiredAssertions;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Scenarios create() {
+            return builder().build();
+        }
+
+        /**
+         * @return constraints
+         */
+        public java.util.List<String> getConstraints() {
+            return this.constraints;
+        }
+
+        /**
+         * @return expected
+         */
+        public String getExpected() {
+            return this.expected;
+        }
+
+        /**
+         * @return id
+         */
+        public String getId() {
+            return this.id;
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        /**
+         * @return operations
+         */
+        public java.util.List<Operations> getOperations() {
+            return this.operations;
+        }
+
+        /**
+         * @return requiredAssertions
+         */
+        public java.util.List<String> getRequiredAssertions() {
+            return this.requiredAssertions;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> constraints; 
+            private String expected; 
+            private String id; 
+            private String name; 
+            private java.util.List<Operations> operations; 
+            private java.util.List<String> requiredAssertions; 
+
+            private Builder() {
+            } 
+
+            private Builder(Scenarios model) {
+                this.constraints = model.constraints;
+                this.expected = model.expected;
+                this.id = model.id;
+                this.name = model.name;
+                this.operations = model.operations;
+                this.requiredAssertions = model.requiredAssertions;
+            } 
+
+            /**
+             * <p>该业务场景的执行约束列表。</p>
+             */
+            public Builder constraints(java.util.List<String> constraints) {
+                this.constraints = constraints;
+                return this;
+            }
+
+            /**
+             * <p>业务场景的预期结果，有值时返回。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>返回指定订单的详情</p>
+             */
+            public Builder expected(String expected) {
+                this.expected = expected;
+                return this;
+            }
+
+            /**
+             * <p>本轮固定的业务场景 ID。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>order-query-by-id</p>
+             */
+            public Builder id(String id) {
+                this.id = id;
+                return this;
+            }
+
+            /**
+             * <p>本轮固定的业务场景名称。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>查询已存在的订单</p>
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            /**
+             * Operations.
+             */
+            public Builder operations(java.util.List<Operations> operations) {
+                this.operations = operations;
+                return this;
+            }
+
+            /**
+             * <p>该业务场景必须验证的断言列表。</p>
+             */
+            public Builder requiredAssertions(java.util.List<String> requiredAssertions) {
+                this.requiredAssertions = requiredAssertions;
+                return this;
+            }
+
+            public Scenarios build() {
+                return new Scenarios(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetSessionResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetSessionResponseBody</p>
+     */
+    public static class TargetScope extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Apis")
+        private java.util.List<Apis> apis;
+
+        @com.aliyun.core.annotation.NameInMap("ConfigIds")
+        private java.util.List<String> configIds;
+
+        @com.aliyun.core.annotation.NameInMap("Scenarios")
+        private java.util.List<Scenarios> scenarios;
+
+        @com.aliyun.core.annotation.NameInMap("TargetIds")
+        private java.util.List<String> targetIds;
+
+        private TargetScope(Builder builder) {
+            this.apis = builder.apis;
+            this.configIds = builder.configIds;
+            this.scenarios = builder.scenarios;
+            this.targetIds = builder.targetIds;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static TargetScope create() {
+            return builder().build();
+        }
+
+        /**
+         * @return apis
+         */
+        public java.util.List<Apis> getApis() {
+            return this.apis;
+        }
+
+        /**
+         * @return configIds
+         */
+        public java.util.List<String> getConfigIds() {
+            return this.configIds;
+        }
+
+        /**
+         * @return scenarios
+         */
+        public java.util.List<Scenarios> getScenarios() {
+            return this.scenarios;
+        }
+
+        /**
+         * @return targetIds
+         */
+        public java.util.List<String> getTargetIds() {
+            return this.targetIds;
+        }
+
+        public static final class Builder {
+            private java.util.List<Apis> apis; 
+            private java.util.List<String> configIds; 
+            private java.util.List<Scenarios> scenarios; 
+            private java.util.List<String> targetIds; 
+
+            private Builder() {
+            } 
+
+            private Builder(TargetScope model) {
+                this.apis = model.apis;
+                this.configIds = model.configIds;
+                this.scenarios = model.scenarios;
+                this.targetIds = model.targetIds;
+            } 
+
+            /**
+             * Apis.
+             */
+            public Builder apis(java.util.List<Apis> apis) {
+                this.apis = apis;
+                return this;
+            }
+
+            /**
+             * <p>固定范围引用的接入配置 ID 列表。</p>
+             */
+            public Builder configIds(java.util.List<String> configIds) {
+                this.configIds = configIds;
+                return this;
+            }
+
+            /**
+             * Scenarios.
+             */
+            public Builder scenarios(java.util.List<Scenarios> scenarios) {
+                this.scenarios = scenarios;
+                return this;
+            }
+
+            /**
+             * <p>固定范围引用的目标 ID 列表。</p>
+             */
+            public Builder targetIds(java.util.List<String> targetIds) {
+                this.targetIds = targetIds;
+                return this;
+            }
+
+            public TargetScope build() {
+                return new TargetScope(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetSessionResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetSessionResponseBody</p>
+     */
+    public static class Features extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("FeatureId")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String featureId;
+
+        @com.aliyun.core.annotation.NameInMap("ModuleId")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String moduleId;
+
+        @com.aliyun.core.annotation.NameInMap("ModuleName")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String moduleName;
+
+        @com.aliyun.core.annotation.NameInMap("Name")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String name;
+
+        @com.aliyun.core.annotation.NameInMap("Revision")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private Long revision;
+
+        @com.aliyun.core.annotation.NameInMap("TargetScope")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private TargetScope targetScope;
+
+        private Features(Builder builder) {
+            this.featureId = builder.featureId;
+            this.moduleId = builder.moduleId;
+            this.moduleName = builder.moduleName;
+            this.name = builder.name;
+            this.revision = builder.revision;
+            this.targetScope = builder.targetScope;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Features create() {
+            return builder().build();
+        }
+
+        /**
+         * @return featureId
+         */
+        public String getFeatureId() {
+            return this.featureId;
+        }
+
+        /**
+         * @return moduleId
+         */
+        public String getModuleId() {
+            return this.moduleId;
+        }
+
+        /**
+         * @return moduleName
+         */
+        public String getModuleName() {
+            return this.moduleName;
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        /**
+         * @return revision
+         */
+        public Long getRevision() {
+            return this.revision;
+        }
+
+        /**
+         * @return targetScope
+         */
+        public TargetScope getTargetScope() {
+            return this.targetScope;
+        }
+
+        public static final class Builder {
+            private String featureId; 
+            private String moduleId; 
+            private String moduleName; 
+            private String name; 
+            private Long revision; 
+            private TargetScope targetScope; 
+
+            private Builder() {
+            } 
+
+            private Builder(Features model) {
+                this.featureId = model.featureId;
+                this.moduleId = model.moduleId;
+                this.moduleName = model.moduleName;
+                this.name = model.name;
+                this.revision = model.revision;
+                this.targetScope = model.targetScope;
+            } 
+
+            /**
+             * <p>本轮固定的功能点 ID。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>124f1851-aa33-5046-9089-7cbf1149338e</p>
+             */
+            public Builder featureId(String featureId) {
+                this.featureId = featureId;
+                return this;
+            }
+
+            /**
+             * <p>该功能点所属的模块 ID。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>9a8f246e-2767-4c38-bf44-b20b617a51c6</p>
+             */
+            public Builder moduleId(String moduleId) {
+                this.moduleId = moduleId;
+                return this;
+            }
+
+            /**
+             * <p>本轮受理时记录的模块名称。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>订单查询</p>
+             */
+            public Builder moduleName(String moduleName) {
+                this.moduleName = moduleName;
+                return this;
+            }
+
+            /**
+             * <p>本轮受理时记录的功能点名称。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>按订单号查询</p>
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>本轮受理时固定的功能点修订号。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
+             */
+            public Builder revision(Long revision) {
+                this.revision = revision;
+                return this;
+            }
+
+            /**
+             * <p>This parameter is required.</p>
+             */
+            public Builder targetScope(TargetScope targetScope) {
+                this.targetScope = targetScope;
+                return this;
+            }
+
+            public Features build() {
+                return new Features(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetSessionResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetSessionResponseBody</p>
+     */
+    public static class ResolvedScopes extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("CatalogRevision")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private Long catalogRevision;
+
+        @com.aliyun.core.annotation.NameInMap("Features")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private java.util.List<Features> features;
+
+        @com.aliyun.core.annotation.NameInMap("Mode")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String mode;
+
+        @com.aliyun.core.annotation.NameInMap("ModuleIds")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private java.util.List<String> moduleIds;
+
+        @com.aliyun.core.annotation.NameInMap("ObjectId")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String objectId;
+
+        @com.aliyun.core.annotation.NameInMap("ObjectType")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String objectType;
+
+        private ResolvedScopes(Builder builder) {
+            this.catalogRevision = builder.catalogRevision;
+            this.features = builder.features;
+            this.mode = builder.mode;
+            this.moduleIds = builder.moduleIds;
+            this.objectId = builder.objectId;
+            this.objectType = builder.objectType;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ResolvedScopes create() {
+            return builder().build();
+        }
+
+        /**
+         * @return catalogRevision
+         */
+        public Long getCatalogRevision() {
+            return this.catalogRevision;
+        }
+
+        /**
+         * @return features
+         */
+        public java.util.List<Features> getFeatures() {
+            return this.features;
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        /**
+         * @return moduleIds
+         */
+        public java.util.List<String> getModuleIds() {
+            return this.moduleIds;
+        }
+
+        /**
+         * @return objectId
+         */
+        public String getObjectId() {
+            return this.objectId;
+        }
+
+        /**
+         * @return objectType
+         */
+        public String getObjectType() {
+            return this.objectType;
+        }
+
+        public static final class Builder {
+            private Long catalogRevision; 
+            private java.util.List<Features> features; 
+            private String mode; 
+            private java.util.List<String> moduleIds; 
+            private String objectId; 
+            private String objectType; 
+
+            private Builder() {
+            } 
+
+            private Builder(ResolvedScopes model) {
+                this.catalogRevision = model.catalogRevision;
+                this.features = model.features;
+                this.mode = model.mode;
+                this.moduleIds = model.moduleIds;
+                this.objectId = model.objectId;
+                this.objectType = model.objectType;
+            } 
+
+            /**
+             * <p>本轮受理时的对象功能目录修订号。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>12</p>
+             */
+            public Builder catalogRevision(Long catalogRevision) {
+                this.catalogRevision = catalogRevision;
+                return this;
+            }
+
+            /**
+             * <p>This parameter is required.</p>
+             */
+            public Builder features(java.util.List<Features> features) {
+                this.features = features;
+                return this;
+            }
+
+            /**
+             * <p>提交轮次时选用的范围模式，取值为 modules 或 features。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>modules</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            /**
+             * <p>固定范围包含的模块 ID 列表。</p>
+             * <p>This parameter is required.</p>
+             */
+            public Builder moduleIds(java.util.List<String> moduleIds) {
+                this.moduleIds = moduleIds;
+                return this;
+            }
+
+            /**
+             * <p>本轮固定范围所关联的测试对象 ID。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>de608ced-5ecb-48d9-94b4-6eb1f7613d12</p>
+             */
+            public Builder objectId(String objectId) {
+                this.objectId = objectId;
+                return this;
+            }
+
+            /**
+             * <p>本轮固定范围所关联的对象类型。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>service</p>
+             */
+            public Builder objectType(String objectType) {
+                this.objectType = objectType;
+                return this;
+            }
+
+            public ResolvedScopes build() {
+                return new ResolvedScopes(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetSessionResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetSessionResponseBody</p>
+     */
     public static class TaskRefs extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("BusinessTaskId")
         @com.aliyun.core.annotation.Validation(maxLength = 160, minLength = 1)
@@ -1789,6 +2849,9 @@ public class GetSessionResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Outcome")
         private String outcome;
 
+        @com.aliyun.core.annotation.NameInMap("ResolvedScopes")
+        private java.util.List<ResolvedScopes> resolvedScopes;
+
         @com.aliyun.core.annotation.NameInMap("RunId")
         @com.aliyun.core.annotation.Validation(required = true)
         private String runId;
@@ -1804,6 +2867,7 @@ public class GetSessionResponseBody extends TeaModel {
             this.businessTaskRefs = builder.businessTaskRefs;
             this.lastSequence = builder.lastSequence;
             this.outcome = builder.outcome;
+            this.resolvedScopes = builder.resolvedScopes;
             this.runId = builder.runId;
             this.status = builder.status;
             this.taskRefs = builder.taskRefs;
@@ -1839,6 +2903,13 @@ public class GetSessionResponseBody extends TeaModel {
         }
 
         /**
+         * @return resolvedScopes
+         */
+        public java.util.List<ResolvedScopes> getResolvedScopes() {
+            return this.resolvedScopes;
+        }
+
+        /**
          * @return runId
          */
         public String getRunId() {
@@ -1863,6 +2934,7 @@ public class GetSessionResponseBody extends TeaModel {
             private java.util.List<BusinessTaskRefs> businessTaskRefs; 
             private String lastSequence; 
             private String outcome; 
+            private java.util.List<ResolvedScopes> resolvedScopes; 
             private String runId; 
             private String status; 
             private java.util.List<TaskRefs> taskRefs; 
@@ -1874,6 +2946,7 @@ public class GetSessionResponseBody extends TeaModel {
                 this.businessTaskRefs = model.businessTaskRefs;
                 this.lastSequence = model.lastSequence;
                 this.outcome = model.outcome;
+                this.resolvedScopes = model.resolvedScopes;
                 this.runId = model.runId;
                 this.status = model.status;
                 this.taskRefs = model.taskRefs;
@@ -1908,6 +2981,14 @@ public class GetSessionResponseBody extends TeaModel {
              */
             public Builder outcome(String outcome) {
                 this.outcome = outcome;
+                return this;
+            }
+
+            /**
+             * <p>此轮受理时固定的目录范围与目标信息。仅提交结构化范围时返回。</p>
+             */
+            public Builder resolvedScopes(java.util.List<ResolvedScopes> resolvedScopes) {
+                this.resolvedScopes = resolvedScopes;
                 return this;
             }
 
@@ -2866,6 +3947,9 @@ public class GetSessionResponseBody extends TeaModel {
         @com.aliyun.core.annotation.Validation(required = true)
         private java.util.List<Messages> messages;
 
+        @com.aliyun.core.annotation.NameInMap("ModelTier")
+        private String modelTier;
+
         @com.aliyun.core.annotation.NameInMap("NextToken")
         private String nextToken;
 
@@ -2891,6 +3975,9 @@ public class GetSessionResponseBody extends TeaModel {
         @com.aliyun.core.annotation.Validation(required = true)
         private java.util.List<Tasks> tasks;
 
+        @com.aliyun.core.annotation.NameInMap("ThinkingOption")
+        private String thinkingOption;
+
         @com.aliyun.core.annotation.NameInMap("Title")
         @com.aliyun.core.annotation.Validation(required = true)
         private String title;
@@ -2910,6 +3997,7 @@ public class GetSessionResponseBody extends TeaModel {
             this.latestRunId = builder.latestRunId;
             this.lifecycleETag = builder.lifecycleETag;
             this.messages = builder.messages;
+            this.modelTier = builder.modelTier;
             this.nextToken = builder.nextToken;
             this.pendingInterrupt = builder.pendingInterrupt;
             this.requestedRun = builder.requestedRun;
@@ -2917,6 +4005,7 @@ public class GetSessionResponseBody extends TeaModel {
             this.revision = builder.revision;
             this.sessionId = builder.sessionId;
             this.tasks = builder.tasks;
+            this.thinkingOption = builder.thinkingOption;
             this.title = builder.title;
             this.updatedAt = builder.updatedAt;
         }
@@ -3000,6 +4089,13 @@ public class GetSessionResponseBody extends TeaModel {
         }
 
         /**
+         * @return modelTier
+         */
+        public String getModelTier() {
+            return this.modelTier;
+        }
+
+        /**
          * @return nextToken
          */
         public String getNextToken() {
@@ -3049,6 +4145,13 @@ public class GetSessionResponseBody extends TeaModel {
         }
 
         /**
+         * @return thinkingOption
+         */
+        public String getThinkingOption() {
+            return this.thinkingOption;
+        }
+
+        /**
          * @return title
          */
         public String getTitle() {
@@ -3073,6 +4176,7 @@ public class GetSessionResponseBody extends TeaModel {
             private String latestRunId; 
             private String lifecycleETag; 
             private java.util.List<Messages> messages; 
+            private String modelTier; 
             private String nextToken; 
             private PendingInterrupt pendingInterrupt; 
             private RequestedRun requestedRun; 
@@ -3080,6 +4184,7 @@ public class GetSessionResponseBody extends TeaModel {
             private Long revision; 
             private String sessionId; 
             private java.util.List<Tasks> tasks; 
+            private String thinkingOption; 
             private String title; 
             private String updatedAt; 
 
@@ -3097,6 +4202,7 @@ public class GetSessionResponseBody extends TeaModel {
                 this.latestRunId = model.latestRunId;
                 this.lifecycleETag = model.lifecycleETag;
                 this.messages = model.messages;
+                this.modelTier = model.modelTier;
                 this.nextToken = model.nextToken;
                 this.pendingInterrupt = model.pendingInterrupt;
                 this.requestedRun = model.requestedRun;
@@ -3104,6 +4210,7 @@ public class GetSessionResponseBody extends TeaModel {
                 this.revision = model.revision;
                 this.sessionId = model.sessionId;
                 this.tasks = model.tasks;
+                this.thinkingOption = model.thinkingOption;
                 this.title = model.title;
                 this.updatedAt = model.updatedAt;
             } 
@@ -3214,6 +4321,17 @@ public class GetSessionResponseBody extends TeaModel {
             }
 
             /**
+             * <p>会话的新任务使用的模型档位。无法确定时省略。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>fast</p>
+             */
+            public Builder modelTier(String modelTier) {
+                this.modelTier = modelTier;
+                return this;
+            }
+
+            /**
              * <p>HasMore 为 true 时返回。在同一会话或相同列表筛选条件下原样续页。</p>
              * 
              * <strong>example:</strong>
@@ -3279,6 +4397,17 @@ public class GetSessionResponseBody extends TeaModel {
              */
             public Builder tasks(java.util.List<Tasks> tasks) {
                 this.tasks = tasks;
+                return this;
+            }
+
+            /**
+             * <p>会话的新任务使用的思考选项。无法确定时省略。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>default</p>
+             */
+            public Builder thinkingOption(String thinkingOption) {
+                this.thinkingOption = thinkingOption;
                 return this;
             }
 

@@ -106,6 +106,10 @@ public class GetTestObjectResponseBody extends TeaModel {
         @com.aliyun.core.annotation.Validation(required = true)
         private String authType;
 
+        @com.aliyun.core.annotation.NameInMap("ConfigId")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String configId;
+
         @com.aliyun.core.annotation.NameInMap("Environment")
         @com.aliyun.core.annotation.Validation(required = true)
         private String environment;
@@ -126,13 +130,34 @@ public class GetTestObjectResponseBody extends TeaModel {
         @com.aliyun.core.annotation.Validation(required = true)
         private String name;
 
+        @com.aliyun.core.annotation.NameInMap("Revision")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private Long revision;
+
+        @com.aliyun.core.annotation.NameInMap("TargetId")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String targetId;
+
+        @com.aliyun.core.annotation.NameInMap("TargetName")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String targetName;
+
+        @com.aliyun.core.annotation.NameInMap("TargetType")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String targetType;
+
         private AccessConfigs(Builder builder) {
             this.authType = builder.authType;
+            this.configId = builder.configId;
             this.environment = builder.environment;
             this.hasCredentialRefs = builder.hasCredentialRefs;
             this.key = builder.key;
             this.method = builder.method;
             this.name = builder.name;
+            this.revision = builder.revision;
+            this.targetId = builder.targetId;
+            this.targetName = builder.targetName;
+            this.targetType = builder.targetType;
         }
 
         public static Builder builder() {
@@ -148,6 +173,13 @@ public class GetTestObjectResponseBody extends TeaModel {
          */
         public String getAuthType() {
             return this.authType;
+        }
+
+        /**
+         * @return configId
+         */
+        public String getConfigId() {
+            return this.configId;
         }
 
         /**
@@ -185,24 +217,62 @@ public class GetTestObjectResponseBody extends TeaModel {
             return this.name;
         }
 
+        /**
+         * @return revision
+         */
+        public Long getRevision() {
+            return this.revision;
+        }
+
+        /**
+         * @return targetId
+         */
+        public String getTargetId() {
+            return this.targetId;
+        }
+
+        /**
+         * @return targetName
+         */
+        public String getTargetName() {
+            return this.targetName;
+        }
+
+        /**
+         * @return targetType
+         */
+        public String getTargetType() {
+            return this.targetType;
+        }
+
         public static final class Builder {
             private String authType; 
+            private String configId; 
             private String environment; 
             private Boolean hasCredentialRefs; 
             private String key; 
             private String method; 
             private String name; 
+            private Long revision; 
+            private String targetId; 
+            private String targetName; 
+            private String targetType; 
 
             private Builder() {
             } 
 
             private Builder(AccessConfigs model) {
                 this.authType = model.authType;
+                this.configId = model.configId;
                 this.environment = model.environment;
                 this.hasCredentialRefs = model.hasCredentialRefs;
                 this.key = model.key;
                 this.method = model.method;
                 this.name = model.name;
+                this.revision = model.revision;
+                this.targetId = model.targetId;
+                this.targetName = model.targetName;
+                this.targetType = model.targetType;
             } 
 
             /**
@@ -214,6 +284,18 @@ public class GetTestObjectResponseBody extends TeaModel {
              */
             public Builder authType(String authType) {
                 this.authType = authType;
+                return this;
+            }
+
+            /**
+             * <p>接入配置 ID。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>9a8f246e-2767-4c38-bf44-b20b617a51c6</p>
+             */
+            public Builder configId(String configId) {
+                this.configId = configId;
                 return this;
             }
 
@@ -271,6 +353,54 @@ public class GetTestObjectResponseBody extends TeaModel {
              */
             public Builder name(String name) {
                 this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>该接入配置的修订号。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder revision(Long revision) {
+                this.revision = revision;
+                return this;
+            }
+
+            /**
+             * <p>接入配置所关联的目标 ID。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>9a8f246e-2767-4c38-bf44-b20b617a51c6</p>
+             */
+            public Builder targetId(String targetId) {
+                this.targetId = targetId;
+                return this;
+            }
+
+            /**
+             * <p>接入目标的显示名称。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>订单查询服务</p>
+             */
+            public Builder targetName(String targetName) {
+                this.targetName = targetName;
+                return this;
+            }
+
+            /**
+             * <p>接入目标的类型。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>service</p>
+             */
+            public Builder targetType(String targetType) {
+                this.targetType = targetType;
                 return this;
             }
 
@@ -404,6 +534,91 @@ public class GetTestObjectResponseBody extends TeaModel {
 
             public Capabilities build() {
                 return new Capabilities(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetTestObjectResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetTestObjectResponseBody</p>
+     */
+    public static class Coverage extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Covered")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private Long covered;
+
+        @com.aliyun.core.annotation.NameInMap("Total")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private Long total;
+
+        private Coverage(Builder builder) {
+            this.covered = builder.covered;
+            this.total = builder.total;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Coverage create() {
+            return builder().build();
+        }
+
+        /**
+         * @return covered
+         */
+        public Long getCovered() {
+            return this.covered;
+        }
+
+        /**
+         * @return total
+         */
+        public Long getTotal() {
+            return this.total;
+        }
+
+        public static final class Builder {
+            private Long covered; 
+            private Long total; 
+
+            private Builder() {
+            } 
+
+            private Builder(Coverage model) {
+                this.covered = model.covered;
+                this.total = model.total;
+            } 
+
+            /**
+             * <p>有可见的当前版本用例覆盖的有效功能点数。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>8</p>
+             */
+            public Builder covered(Long covered) {
+                this.covered = covered;
+                return this;
+            }
+
+            /**
+             * <p>所选目标的有效功能点总数。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>12</p>
+             */
+            public Builder total(Long total) {
+                this.total = total;
+                return this;
+            }
+
+            public Coverage build() {
+                return new Coverage(this);
             } 
 
         } 
@@ -684,6 +899,323 @@ public class GetTestObjectResponseBody extends TeaModel {
      *
      * <p>GetTestObjectResponseBody</p>
      */
+    public static class LatestTest extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("CaseCount")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private Long caseCount;
+
+        @com.aliyun.core.annotation.NameInMap("ConversationId")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String conversationId;
+
+        @com.aliyun.core.annotation.NameInMap("ExecutionFailed")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private Long executionFailed;
+
+        @com.aliyun.core.annotation.NameInMap("ExecutionId")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String executionId;
+
+        @com.aliyun.core.annotation.NameInMap("Failed")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private Long failed;
+
+        @com.aliyun.core.annotation.NameInMap("FinishedAt")
+        private String finishedAt;
+
+        @com.aliyun.core.annotation.NameInMap("NotEvaluated")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private Long notEvaluated;
+
+        @com.aliyun.core.annotation.NameInMap("Passed")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private Long passed;
+
+        @com.aliyun.core.annotation.NameInMap("Revision")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private Long revision;
+
+        @com.aliyun.core.annotation.NameInMap("TaskId")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String taskId;
+
+        @com.aliyun.core.annotation.NameInMap("Title")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String title;
+
+        private LatestTest(Builder builder) {
+            this.caseCount = builder.caseCount;
+            this.conversationId = builder.conversationId;
+            this.executionFailed = builder.executionFailed;
+            this.executionId = builder.executionId;
+            this.failed = builder.failed;
+            this.finishedAt = builder.finishedAt;
+            this.notEvaluated = builder.notEvaluated;
+            this.passed = builder.passed;
+            this.revision = builder.revision;
+            this.taskId = builder.taskId;
+            this.title = builder.title;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static LatestTest create() {
+            return builder().build();
+        }
+
+        /**
+         * @return caseCount
+         */
+        public Long getCaseCount() {
+            return this.caseCount;
+        }
+
+        /**
+         * @return conversationId
+         */
+        public String getConversationId() {
+            return this.conversationId;
+        }
+
+        /**
+         * @return executionFailed
+         */
+        public Long getExecutionFailed() {
+            return this.executionFailed;
+        }
+
+        /**
+         * @return executionId
+         */
+        public String getExecutionId() {
+            return this.executionId;
+        }
+
+        /**
+         * @return failed
+         */
+        public Long getFailed() {
+            return this.failed;
+        }
+
+        /**
+         * @return finishedAt
+         */
+        public String getFinishedAt() {
+            return this.finishedAt;
+        }
+
+        /**
+         * @return notEvaluated
+         */
+        public Long getNotEvaluated() {
+            return this.notEvaluated;
+        }
+
+        /**
+         * @return passed
+         */
+        public Long getPassed() {
+            return this.passed;
+        }
+
+        /**
+         * @return revision
+         */
+        public Long getRevision() {
+            return this.revision;
+        }
+
+        /**
+         * @return taskId
+         */
+        public String getTaskId() {
+            return this.taskId;
+        }
+
+        /**
+         * @return title
+         */
+        public String getTitle() {
+            return this.title;
+        }
+
+        public static final class Builder {
+            private Long caseCount; 
+            private String conversationId; 
+            private Long executionFailed; 
+            private String executionId; 
+            private Long failed; 
+            private String finishedAt; 
+            private Long notEvaluated; 
+            private Long passed; 
+            private Long revision; 
+            private String taskId; 
+            private String title; 
+
+            private Builder() {
+            } 
+
+            private Builder(LatestTest model) {
+                this.caseCount = model.caseCount;
+                this.conversationId = model.conversationId;
+                this.executionFailed = model.executionFailed;
+                this.executionId = model.executionId;
+                this.failed = model.failed;
+                this.finishedAt = model.finishedAt;
+                this.notEvaluated = model.notEvaluated;
+                this.passed = model.passed;
+                this.revision = model.revision;
+                this.taskId = model.taskId;
+                this.title = model.title;
+            } 
+
+            /**
+             * <p>报告中的用例总数。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>12</p>
+             */
+            public Builder caseCount(Long caseCount) {
+                this.caseCount = caseCount;
+                return this;
+            }
+
+            /**
+             * <p>报告所属的会话标识。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>b2a5b118-684c-513f-80c0-5265081790a8</p>
+             */
+            public Builder conversationId(String conversationId) {
+                this.conversationId = conversationId;
+                return this;
+            }
+
+            /**
+             * <p>执行异常的用例数。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder executionFailed(Long executionFailed) {
+                this.executionFailed = executionFailed;
+                return this;
+            }
+
+            /**
+             * <p>生成该报告的执行标识。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>83a60031-6fc3-4e6e-90f1-742ef5231e16</p>
+             */
+            public Builder executionId(String executionId) {
+                this.executionId = executionId;
+                return this;
+            }
+
+            /**
+             * <p>断言失败的用例数。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder failed(Long failed) {
+                this.failed = failed;
+                return this;
+            }
+
+            /**
+             * <p>报告记录的 UTC 结束时间，有值时返回。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-11-11T06:30:00Z</p>
+             */
+            public Builder finishedAt(String finishedAt) {
+                this.finishedAt = finishedAt;
+                return this;
+            }
+
+            /**
+             * <p>未评估的用例数。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder notEvaluated(Long notEvaluated) {
+                this.notEvaluated = notEvaluated;
+                return this;
+            }
+
+            /**
+             * <p>通过的用例数。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>8</p>
+             */
+            public Builder passed(Long passed) {
+                this.passed = passed;
+                return this;
+            }
+
+            /**
+             * <p>报告修订号。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
+             */
+            public Builder revision(Long revision) {
+                this.revision = revision;
+                return this;
+            }
+
+            /**
+             * <p>报告所属的会话任务标识。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5c8715e2-bc3d-46c8-bd08-c5028f32c77e</p>
+             */
+            public Builder taskId(String taskId) {
+                this.taskId = taskId;
+                return this;
+            }
+
+            /**
+             * <p>报告标题。</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>订单查询接口回归</p>
+             */
+            public Builder title(String title) {
+                this.title = title;
+                return this;
+            }
+
+            public LatestTest build() {
+                return new LatestTest(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetTestObjectResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetTestObjectResponseBody</p>
+     */
     public static class TestObjectRef extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Digest")
         private String digest;
@@ -852,6 +1384,9 @@ public class GetTestObjectResponseBody extends TeaModel {
         @com.aliyun.core.annotation.Validation(required = true)
         private Capabilities capabilities;
 
+        @com.aliyun.core.annotation.NameInMap("Coverage")
+        private Coverage coverage;
+
         @com.aliyun.core.annotation.NameInMap("Description")
         private String description;
 
@@ -862,8 +1397,14 @@ public class GetTestObjectResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ExecutionTargetRef")
         private ExecutionTargetRef executionTargetRef;
 
+        @com.aliyun.core.annotation.NameInMap("FeatureCatalogRevision")
+        private Long featureCatalogRevision;
+
         @com.aliyun.core.annotation.NameInMap("KnowledgeRefs")
         private java.util.List<KnowledgeRefs> knowledgeRefs;
+
+        @com.aliyun.core.annotation.NameInMap("LatestTest")
+        private LatestTest latestTest;
 
         @com.aliyun.core.annotation.NameInMap("Name")
         @com.aliyun.core.annotation.Validation(required = true)
@@ -877,20 +1418,19 @@ public class GetTestObjectResponseBody extends TeaModel {
         @com.aliyun.core.annotation.Validation(required = true)
         private TestObjectRef testObjectRef;
 
-        @com.aliyun.core.annotation.NameInMap("TestScope")
-        private java.util.Map<String, ?> testScope;
-
         private Data(Builder builder) {
             this.accessConfigs = builder.accessConfigs;
             this.capabilities = builder.capabilities;
+            this.coverage = builder.coverage;
             this.description = builder.description;
             this.digest = builder.digest;
             this.executionTargetRef = builder.executionTargetRef;
+            this.featureCatalogRevision = builder.featureCatalogRevision;
             this.knowledgeRefs = builder.knowledgeRefs;
+            this.latestTest = builder.latestTest;
             this.name = builder.name;
             this.revision = builder.revision;
             this.testObjectRef = builder.testObjectRef;
-            this.testScope = builder.testScope;
         }
 
         public static Builder builder() {
@@ -916,6 +1456,13 @@ public class GetTestObjectResponseBody extends TeaModel {
         }
 
         /**
+         * @return coverage
+         */
+        public Coverage getCoverage() {
+            return this.coverage;
+        }
+
+        /**
          * @return description
          */
         public String getDescription() {
@@ -937,10 +1484,24 @@ public class GetTestObjectResponseBody extends TeaModel {
         }
 
         /**
+         * @return featureCatalogRevision
+         */
+        public Long getFeatureCatalogRevision() {
+            return this.featureCatalogRevision;
+        }
+
+        /**
          * @return knowledgeRefs
          */
         public java.util.List<KnowledgeRefs> getKnowledgeRefs() {
             return this.knowledgeRefs;
+        }
+
+        /**
+         * @return latestTest
+         */
+        public LatestTest getLatestTest() {
+            return this.latestTest;
         }
 
         /**
@@ -964,24 +1525,19 @@ public class GetTestObjectResponseBody extends TeaModel {
             return this.testObjectRef;
         }
 
-        /**
-         * @return testScope
-         */
-        public java.util.Map<String, ?> getTestScope() {
-            return this.testScope;
-        }
-
         public static final class Builder {
             private java.util.List<AccessConfigs> accessConfigs; 
             private Capabilities capabilities; 
+            private Coverage coverage; 
             private String description; 
             private String digest; 
             private ExecutionTargetRef executionTargetRef; 
+            private Long featureCatalogRevision; 
             private java.util.List<KnowledgeRefs> knowledgeRefs; 
+            private LatestTest latestTest; 
             private String name; 
             private String revision; 
             private TestObjectRef testObjectRef; 
-            private java.util.Map<String, ?> testScope; 
 
             private Builder() {
             } 
@@ -989,14 +1545,16 @@ public class GetTestObjectResponseBody extends TeaModel {
             private Builder(Data model) {
                 this.accessConfigs = model.accessConfigs;
                 this.capabilities = model.capabilities;
+                this.coverage = model.coverage;
                 this.description = model.description;
                 this.digest = model.digest;
                 this.executionTargetRef = model.executionTargetRef;
+                this.featureCatalogRevision = model.featureCatalogRevision;
                 this.knowledgeRefs = model.knowledgeRefs;
+                this.latestTest = model.latestTest;
                 this.name = model.name;
                 this.revision = model.revision;
                 this.testObjectRef = model.testObjectRef;
-                this.testScope = model.testScope;
             } 
 
             /**
@@ -1013,6 +1571,14 @@ public class GetTestObjectResponseBody extends TeaModel {
              */
             public Builder capabilities(Capabilities capabilities) {
                 this.capabilities = capabilities;
+                return this;
+            }
+
+            /**
+             * <p>所选目标有有效功能点时返回覆盖计数。</p>
+             */
+            public Builder coverage(Coverage coverage) {
+                this.coverage = coverage;
                 return this;
             }
 
@@ -1048,10 +1614,29 @@ public class GetTestObjectResponseBody extends TeaModel {
             }
 
             /**
+             * <p>对象功能目录的修订号。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder featureCatalogRevision(Long featureCatalogRevision) {
+                this.featureCatalogRevision = featureCatalogRevision;
+                return this;
+            }
+
+            /**
              * <p>关联知识库中的文件或目录引用。</p>
              */
             public Builder knowledgeRefs(java.util.List<KnowledgeRefs> knowledgeRefs) {
                 this.knowledgeRefs = knowledgeRefs;
+                return this;
+            }
+
+            /**
+             * <p>所选目标最近一份调用者可见的终态报告。</p>
+             */
+            public Builder latestTest(LatestTest latestTest) {
+                this.latestTest = latestTest;
                 return this;
             }
 
@@ -1085,14 +1670,6 @@ public class GetTestObjectResponseBody extends TeaModel {
              */
             public Builder testObjectRef(TestObjectRef testObjectRef) {
                 this.testObjectRef = testObjectRef;
-                return this;
-            }
-
-            /**
-             * <p>本次测试覆盖的功能或对象范围。</p>
-             */
-            public Builder testScope(java.util.Map<String, ?> testScope) {
-                this.testScope = testScope;
                 return this;
             }
 

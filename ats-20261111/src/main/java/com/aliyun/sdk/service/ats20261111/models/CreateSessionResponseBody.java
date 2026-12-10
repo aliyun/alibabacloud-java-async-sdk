@@ -117,6 +117,9 @@ public class CreateSessionResponseBody extends TeaModel {
         @com.aliyun.core.annotation.Validation(required = true)
         private String lifecycleETag;
 
+        @com.aliyun.core.annotation.NameInMap("ModelTier")
+        private String modelTier;
+
         @com.aliyun.core.annotation.NameInMap("Revision")
         @com.aliyun.core.annotation.Validation(required = true)
         private Long revision;
@@ -124,6 +127,9 @@ public class CreateSessionResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SessionId")
         @com.aliyun.core.annotation.Validation(required = true)
         private String sessionId;
+
+        @com.aliyun.core.annotation.NameInMap("ThinkingOption")
+        private String thinkingOption;
 
         @com.aliyun.core.annotation.NameInMap("Title")
         @com.aliyun.core.annotation.Validation(required = true)
@@ -138,8 +144,10 @@ public class CreateSessionResponseBody extends TeaModel {
             this.archivedAt = builder.archivedAt;
             this.createdAt = builder.createdAt;
             this.lifecycleETag = builder.lifecycleETag;
+            this.modelTier = builder.modelTier;
             this.revision = builder.revision;
             this.sessionId = builder.sessionId;
+            this.thinkingOption = builder.thinkingOption;
             this.title = builder.title;
             this.updatedAt = builder.updatedAt;
         }
@@ -181,6 +189,13 @@ public class CreateSessionResponseBody extends TeaModel {
         }
 
         /**
+         * @return modelTier
+         */
+        public String getModelTier() {
+            return this.modelTier;
+        }
+
+        /**
          * @return revision
          */
         public Long getRevision() {
@@ -192,6 +207,13 @@ public class CreateSessionResponseBody extends TeaModel {
          */
         public String getSessionId() {
             return this.sessionId;
+        }
+
+        /**
+         * @return thinkingOption
+         */
+        public String getThinkingOption() {
+            return this.thinkingOption;
         }
 
         /**
@@ -213,8 +235,10 @@ public class CreateSessionResponseBody extends TeaModel {
             private String archivedAt; 
             private String createdAt; 
             private String lifecycleETag; 
+            private String modelTier; 
             private Long revision; 
             private String sessionId; 
+            private String thinkingOption; 
             private String title; 
             private String updatedAt; 
 
@@ -226,8 +250,10 @@ public class CreateSessionResponseBody extends TeaModel {
                 this.archivedAt = model.archivedAt;
                 this.createdAt = model.createdAt;
                 this.lifecycleETag = model.lifecycleETag;
+                this.modelTier = model.modelTier;
                 this.revision = model.revision;
                 this.sessionId = model.sessionId;
+                this.thinkingOption = model.thinkingOption;
                 this.title = model.title;
                 this.updatedAt = model.updatedAt;
             } 
@@ -277,6 +303,17 @@ public class CreateSessionResponseBody extends TeaModel {
             }
 
             /**
+             * <p>会话的新任务使用的模型档位。无法确定时省略。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>fast</p>
+             */
+            public Builder modelTier(String modelTier) {
+                this.modelTier = modelTier;
+                return this;
+            }
+
+            /**
              * <p>修订版本。</p>
              * <p>This parameter is required.</p>
              * 
@@ -297,6 +334,17 @@ public class CreateSessionResponseBody extends TeaModel {
              */
             public Builder sessionId(String sessionId) {
                 this.sessionId = sessionId;
+                return this;
+            }
+
+            /**
+             * <p>会话的新任务使用的思考选项。无法确定时省略。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>default</p>
+             */
+            public Builder thinkingOption(String thinkingOption) {
+                this.thinkingOption = thinkingOption;
                 return this;
             }
 
