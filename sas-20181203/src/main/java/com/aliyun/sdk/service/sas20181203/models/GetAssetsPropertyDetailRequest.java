@@ -47,6 +47,10 @@ public class GetAssetsPropertyDetailRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SearchCriteriaList")
     private java.util.List<SearchCriteriaList> searchCriteriaList;
 
@@ -67,6 +71,7 @@ public class GetAssetsPropertyDetailRequest extends Request {
         this.nextToken = builder.nextToken;
         this.pageSize = builder.pageSize;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.searchCriteriaList = builder.searchCriteriaList;
         this.useNextToken = builder.useNextToken;
         this.uuid = builder.uuid;
@@ -135,6 +140,13 @@ public class GetAssetsPropertyDetailRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return searchCriteriaList
      */
     public java.util.List<SearchCriteriaList> getSearchCriteriaList() {
@@ -163,6 +175,7 @@ public class GetAssetsPropertyDetailRequest extends Request {
         private String nextToken; 
         private Integer pageSize; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<SearchCriteriaList> searchCriteriaList; 
         private Boolean useNextToken; 
         private String uuid; 
@@ -180,6 +193,7 @@ public class GetAssetsPropertyDetailRequest extends Request {
             this.nextToken = request.nextToken;
             this.pageSize = request.pageSize;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.searchCriteriaList = request.searchCriteriaList;
             this.useNextToken = request.useNextToken;
             this.uuid = request.uuid;
@@ -190,7 +204,7 @@ public class GetAssetsPropertyDetailRequest extends Request {
          * <ul>
          * <li><strong>lkm</strong>: kernel module</li>
          * <li><strong>autorun</strong>: startup item</li>
-         * <li><strong>web_server</strong>: web site</li>
+         * <li><strong>web_server</strong>: website</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -247,9 +261,9 @@ public class GetAssetsPropertyDetailRequest extends Request {
         }
 
         /**
-         * <p>The token that marks the starting position of the current read operation. If this parameter is left empty, the read operation starts from the beginning.</p>
+         * <p>The token that marks the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.</p>
          * <blockquote>
-         * <p>You do not need to specify this parameter for the first call. The response to the first call contains the NextToken value for the second call, and the response to each subsequent call contains the NextToken value for the next call.</p>
+         * <p>You do not need to specify this parameter for the first call. The response to the first call contains the NextToken value for the second call. The response to each subsequent call contains the NextToken value for the next call.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -262,9 +276,9 @@ public class GetAssetsPropertyDetailRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned on each page during paging.</p>
+         * <p>Specifies the maximum number of entries to return on each page for a paged query. The default number of entries returned per page for paging is 20. If this parameter is left empty, 20 entries are returned.</p>
          * <blockquote>
-         * <p>Do not leave this parameter empty.</p>
+         * <p>Specify a value for this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -277,7 +291,7 @@ public class GetAssetsPropertyDetailRequest extends Request {
         }
 
         /**
-         * <p>The name or IP address of the server.</p>
+         * <p>The server name or IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>1.2.XX.XX</p>
@@ -289,7 +303,22 @@ public class GetAssetsPropertyDetailRequest extends Request {
         }
 
         /**
-         * <p>The collection of search criteria for querying Asset Fingerprints details.</p>
+         * <p>The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The collection of conditions for querying Asset Fingerprints details.</p>
          */
         public Builder searchCriteriaList(java.util.List<SearchCriteriaList> searchCriteriaList) {
             this.putQueryParameter("SearchCriteriaList", searchCriteriaList);
@@ -298,7 +327,7 @@ public class GetAssetsPropertyDetailRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to use the NextToken method to retrieve list data. If you use this parameter, TotalCount is not returned. Valid values:</p>
+         * <p>Specifies whether to use the NextToken method to retrieve the vulnerability list. If you use this method, TotalCount is not returned. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: uses the NextToken method.</li>
          * <li><strong>false</strong>: does not use the NextToken method.</li>
@@ -388,15 +417,15 @@ public class GetAssetsPropertyDetailRequest extends Request {
             } 
 
             /**
-             * <p>The name of the search criterion. Valid values:</p>
+             * <p>The name of the condition to query. Valid values:</p>
              * <ul>
              * <li><strong>remarkItemName</strong>: the name of the aggregation item for Asset Fingerprints. Fuzzy match is supported.</li>
              * </ul>
              * <blockquote>
              * <ul>
-             * <li>If <strong>Biz</strong> is set to <strong>web_server</strong>, <strong>remarkItemName</strong> specifies the domain name.</li>
-             * <li>If <strong>Biz</strong> is set to <strong>lkm</strong>, <strong>remarkItemName</strong> specifies the module name.</li>
-             * <li>If <strong>Biz</strong> is set to <strong>autorun</strong>, <strong>remarkItemName</strong> specifies the path of the startup item.</li>
+             * <li>If <strong>Biz</strong> is set to <strong>web_server</strong>, <strong>remarkItemName</strong> specifies that the search condition is the domain name.</li>
+             * <li>If <strong>Biz</strong> is set to <strong>lkm</strong>, <strong>remarkItemName</strong> specifies that the search condition is the module name.</li>
+             * <li>If <strong>Biz</strong> is set to <strong>autorun</strong>, <strong>remarkItemName</strong> specifies that the search condition is the path of the startup item.</li>
              * </ul>
              * </blockquote>
              * 
@@ -409,7 +438,7 @@ public class GetAssetsPropertyDetailRequest extends Request {
             }
 
             /**
-             * <p>The value of the search criterion.</p>
+             * <p>The value of the condition.</p>
              * 
              * <strong>example:</strong>
              * <p>virtio</p>

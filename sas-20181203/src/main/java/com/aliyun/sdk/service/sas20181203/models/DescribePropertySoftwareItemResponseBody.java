@@ -80,7 +80,7 @@ public class DescribePropertySoftwareItemResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The pagination information.</p>
+         * <p>The pagination information of the returned results.</p>
          */
         public Builder pageInfo(PageInfo pageInfo) {
             this.pageInfo = pageInfo;
@@ -88,7 +88,7 @@ public class DescribePropertySoftwareItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>An array that consists of the software assets returned.</p>
+         * <p>The returned list of software.</p>
          */
         public Builder propertyItems(java.util.List<PropertyItems> propertyItems) {
             this.propertyItems = propertyItems;
@@ -96,7 +96,7 @@ public class DescribePropertySoftwareItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>3A85CFCF-05C8-451A-9E41-C0D5E96BA407</p>
@@ -202,7 +202,7 @@ public class DescribePropertySoftwareItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the returned page.</p>
+             * <p>The current page number of the returned results.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -224,7 +224,7 @@ public class DescribePropertySoftwareItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of returned entries.</p>
              * 
              * <strong>example:</strong>
              * <p>5037</p>
@@ -294,7 +294,7 @@ public class DescribePropertySoftwareItemResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of servers on which the software is installed.</p>
+             * <p>The number of servers that correspond to the software asset in the returned results.</p>
              * 
              * <strong>example:</strong>
              * <p>23</p>
@@ -305,7 +305,7 @@ public class DescribePropertySoftwareItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the software.</p>
+             * <p>The name of the software asset.</p>
              * 
              * <strong>example:</strong>
              * <p>aaa_base</p>

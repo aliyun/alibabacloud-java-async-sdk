@@ -54,6 +54,10 @@ public class DescribePropertySoftwareDetailRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SoftwareVersion")
     private String softwareVersion;
 
@@ -76,6 +80,7 @@ public class DescribePropertySoftwareDetailRequest extends Request {
         this.pageSize = builder.pageSize;
         this.path = builder.path;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.softwareVersion = builder.softwareVersion;
         this.useNextToken = builder.useNextToken;
         this.uuid = builder.uuid;
@@ -158,6 +163,13 @@ public class DescribePropertySoftwareDetailRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return softwareVersion
      */
     public String getSoftwareVersion() {
@@ -188,6 +200,7 @@ public class DescribePropertySoftwareDetailRequest extends Request {
         private Integer pageSize; 
         private String path; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private String softwareVersion; 
         private Boolean useNextToken; 
         private String uuid; 
@@ -207,13 +220,14 @@ public class DescribePropertySoftwareDetailRequest extends Request {
             this.pageSize = request.pageSize;
             this.path = request.path;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.softwareVersion = request.softwareVersion;
             this.useNextToken = request.useNextToken;
             this.uuid = request.uuid;
         } 
 
         /**
-         * <p>Set which page of the returned results to start displaying the query results. The default value is <strong>1</strong>, indicating that the display starts from the first page.</p>
+         * <p>The page number of the returned results. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -225,7 +239,7 @@ public class DescribePropertySoftwareDetailRequest extends Request {
         }
 
         /**
-         * <p>Whether the software name supports fuzzy search. To enable fuzzy search, set the value of this parameter to 1; other values or an empty value indicate that fuzzy search is not supported.</p>
+         * <p>Specifies whether fuzzy match is supported for the software name. Set the value to 1 to enable fuzzy match. Any other value or an empty value disables fuzzy match.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -237,7 +251,7 @@ public class DescribePropertySoftwareDetailRequest extends Request {
         }
 
         /**
-         * <p>The timestamp when the software update ended. Unit: milliseconds.</p>
+         * <p>The end timestamp of the software update. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1650012695000</p>
@@ -249,7 +263,7 @@ public class DescribePropertySoftwareDetailRequest extends Request {
         }
 
         /**
-         * <p>The timestamp when the software update started. Unit: milliseconds.</p>
+         * <p>The start timestamp of the software update. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1649321495000</p>
@@ -261,7 +275,7 @@ public class DescribePropertySoftwareDetailRequest extends Request {
         }
 
         /**
-         * <p>The name of the software to be queried.</p>
+         * <p>The name of the software to query.</p>
          * 
          * <strong>example:</strong>
          * <p>kernel</p>
@@ -273,9 +287,9 @@ public class DescribePropertySoftwareDetailRequest extends Request {
         }
 
         /**
-         * <p>Used to mark the starting position for reading. Leave it blank to start from the beginning.</p>
+         * <p>The token that marks the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.</p>
          * <blockquote>
-         * <p>For the first call, you do not need to fill this in; the response will include the NextToken for the second call, and each subsequent call&quot;s response will contain the NextToken for the next call.</p>
+         * <p>You do not need to specify this parameter for the first call. The response will include a NextToken for the second call. Subsequent calls will also return a NextToken for the next call.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -288,7 +302,7 @@ public class DescribePropertySoftwareDetailRequest extends Request {
         }
 
         /**
-         * <p>Set the number of software asset fingerprint information items displayed per page during pagination. The default value is <strong>10</strong>, indicating that 10 items of software asset fingerprint information are displayed per page.</p>
+         * <p>The Settings for paging in a paged query. The number of Asset Fingerprints entries for software assets to return on each page. Default value: <strong>10</strong>, which indicates that 10 Asset Fingerprints entries for software assets are returned on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -312,7 +326,7 @@ public class DescribePropertySoftwareDetailRequest extends Request {
         }
 
         /**
-         * <p>The name or IP address of the server to be queried.</p>
+         * <p>The name or IP address of the server to query.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.XX.XX</p>
@@ -320,6 +334,21 @@ public class DescribePropertySoftwareDetailRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the Resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -336,10 +365,10 @@ public class DescribePropertySoftwareDetailRequest extends Request {
         }
 
         /**
-         * <p>Whether to use the NextToken method to pull asset list data. If this parameter is used, TotalCount will no longer be returned. Values:</p>
+         * <p>Specifies whether to use the NextToken method to retrieve the asset list. If this parameter is used, TotalCount is not returned. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Use the NextToken method.</li>
-         * <li><strong>false</strong>: Do not use the NextToken method.</li>
+         * <li><strong>true</strong>: uses the NextToken method.</li>
+         * <li><strong>false</strong>: does not use the NextToken method.</li>
          * </ul>
          * 
          * <strong>example:</strong>

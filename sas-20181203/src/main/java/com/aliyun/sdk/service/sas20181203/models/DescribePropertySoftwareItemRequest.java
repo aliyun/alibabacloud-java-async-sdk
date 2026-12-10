@@ -33,12 +33,17 @@ public class DescribePropertySoftwareItemRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribePropertySoftwareItemRequest(Builder builder) {
         super(builder);
         this.currentPage = builder.currentPage;
         this.forceFlush = builder.forceFlush;
         this.name = builder.name;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -82,11 +87,19 @@ public class DescribePropertySoftwareItemRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribePropertySoftwareItemRequest, Builder> {
         private Integer currentPage; 
         private Boolean forceFlush; 
         private String name; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -98,10 +111,11 @@ public class DescribePropertySoftwareItemRequest extends Request {
             this.forceFlush = request.forceFlush;
             this.name = request.name;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The number of the page to return.</p>
+         * <p>Specifies the current page number of the returned results.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -113,7 +127,7 @@ public class DescribePropertySoftwareItemRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to forcefully refresh the data that you want to query.</p>
+         * <p>Specifies whether to forcibly refresh the data to query.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -125,7 +139,7 @@ public class DescribePropertySoftwareItemRequest extends Request {
         }
 
         /**
-         * <p>The name of the software that you want to query.</p>
+         * <p>Specifies the name of the software to query.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -137,7 +151,7 @@ public class DescribePropertySoftwareItemRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>Specifies the number of entries to return on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -145,6 +159,21 @@ public class DescribePropertySoftwareItemRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
