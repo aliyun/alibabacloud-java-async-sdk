@@ -3,6 +3,7 @@ package com.aliyun.sdk.service.cms20240330;
 
 import com.aliyun.core.http.*;
 import com.aliyun.sdk.service.cms20240330.models.*;
+import darabonba.core.sse.SSEHttpResponseHandler;
 import darabonba.core.utils.*;
 import com.aliyun.sdk.gateway.pop.*;
 import darabonba.core.*;
@@ -285,6 +286,66 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Initiates a conversation.</p>
+     * 
+     * @param request the request parameters of CreateChat  CreateChatRequest
+     * @return CreateChatResponse
+     */
+    @Override
+    public CompletableFuture<CreateChatResponse> createChat(CreateChatRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateChat").setMethod(HttpMethod.POST).setPathRegex("/chat").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateChatResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateChatResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    @Override
+    public CompletableFuture<CreateChatResponse> createChatWithRequestBody(CreateChatRequest request, RequestBody requestBody) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateChat").setMethod(HttpMethod.POST).setPathRegex("/chat").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withRequestBody(requestBody).withOutput(CreateChatResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateChatResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    @Override
+    public <ReturnT> CompletableFuture<ReturnT> createChatWithAsyncResponseHandler(CreateChatRequest request, AsyncResponseHandler<CreateChatResponse, ReturnT> responseHandler) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateChat").setMethod(HttpMethod.POST).setPathRegex("/chat").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withResponseHandler(responseHandler).withOutput(CreateChatResponse.create());
+            return this.handler.execute(params)
+                    .thenCompose((output) -> CompletableFuture.completedFuture(responseHandler.transform((CreateChatResponse)output)));
+        } catch (Exception e) {
+            CompletableFuture<ReturnT> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    @Override
+    public ResponseIterable<CreateChatResponseBody> createChatWithResponseIterable(CreateChatRequest request) {
+        this.handler.validateRequestModel(request);
+        TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.SSE).setAction("CreateChat").setMethod(HttpMethod.POST).setPathRegex("/chat").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+        CreateChatResponseBodyIterator iterator = CreateChatResponseBodyIterator.create();
+        ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withHttpResponseHandler(new SSEHttpResponseHandler(iterator));
+        this.handler.execute(params);
+        return new ResponseIterable<>(iterator);
+    }
+
+    /**
      * @param request the request parameters of CreateCloudResource  CreateCloudResourceRequest
      * @return CreateCloudResourceResponse
      */
@@ -490,6 +551,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<CreateMaintainWindowResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a managed OpenTelemetry Collector in a specified workspace, and configures the runtime version, native YAML, customer VPC private endpoint, and optional self-monitoring delivery.</p>
+     * 
+     * @param request the request parameters of CreateManagedCollector  CreateManagedCollectorRequest
+     * @return CreateManagedCollectorResponse
+     */
+    @Override
+    public CompletableFuture<CreateManagedCollectorResponse> createManagedCollector(CreateManagedCollectorRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateManagedCollector").setMethod(HttpMethod.POST).setPathRegex("/workspace/{workspace}/managedcollector").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateManagedCollectorResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateManagedCollectorResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -831,6 +913,27 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Deletes an integration based on the specified integration ID.</p>
+     * 
+     * @param request the request parameters of DeleteAlertEventIntegrationPolicy  DeleteAlertEventIntegrationPolicyRequest
+     * @return DeleteAlertEventIntegrationPolicyResponse
+     */
+    @Override
+    public CompletableFuture<DeleteAlertEventIntegrationPolicyResponse> deleteAlertEventIntegrationPolicy(DeleteAlertEventIntegrationPolicyRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteAlertEventIntegrationPolicy").setMethod(HttpMethod.DELETE).setPathRegex("/alertEventIntegrationPolicies/{alertEventIntegrationPolicyId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteAlertEventIntegrationPolicyResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteAlertEventIntegrationPolicyResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of DeleteAlertNotifyTemplates  DeleteAlertNotifyTemplatesRequest
      * @return DeleteAlertNotifyTemplatesResponse
      */
@@ -1158,6 +1261,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<DeleteMaintainWindowResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</p>
+     * 
+     * @param request the request parameters of DeleteManagedCollector  DeleteManagedCollectorRequest
+     * @return DeleteManagedCollectorResponse
+     */
+    @Override
+    public CompletableFuture<DeleteManagedCollectorResponse> deleteManagedCollector(DeleteManagedCollectorRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteManagedCollector").setMethod(HttpMethod.DELETE).setPathRegex("/workspace/{workspace}/managedcollector/{collectorId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteManagedCollectorResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteManagedCollectorResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -2015,6 +2139,27 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Retrieves a skill.</p>
+     * 
+     * @param request the request parameters of GetDigitalEmployeeSkill  GetDigitalEmployeeSkillRequest
+     * @return GetDigitalEmployeeSkillResponse
+     */
+    @Override
+    public CompletableFuture<GetDigitalEmployeeSkillResponse> getDigitalEmployeeSkill(GetDigitalEmployeeSkillRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetDigitalEmployeeSkill").setMethod(HttpMethod.GET).setPathRegex("/digitalEmployee/{name}/skill/{skillName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetDigitalEmployeeSkillResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetDigitalEmployeeSkillResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</p>
      * 
      * @param request the request parameters of GetEntityPortrait  GetEntityPortraitRequest
@@ -2113,6 +2258,27 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Retrieves the details of a specified incident.</p>
+     * 
+     * @param request the request parameters of GetIncident  GetIncidentRequest
+     * @return GetIncidentResponse
+     */
+    @Override
+    public CompletableFuture<GetIncidentResponse> getIncident(GetIncidentRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetIncident").setMethod(HttpMethod.GET).setPathRegex("/incident/{uuid}/get").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetIncidentResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetIncidentResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetIntegrationPolicy  GetIntegrationPolicyRequest
      * @return GetIntegrationPolicyResponse
      */
@@ -2167,6 +2333,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetMaintainWindowResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</p>
+     * 
+     * @param request the request parameters of GetManagedCollector  GetManagedCollectorRequest
+     * @return GetManagedCollectorResponse
+     */
+    @Override
+    public CompletableFuture<GetManagedCollectorResponse> getManagedCollector(GetManagedCollectorRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetManagedCollector").setMethod(HttpMethod.GET).setPathRegex("/workspace/{workspace}/managedcollector/{collectorId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetManagedCollectorResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetManagedCollectorResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -2521,6 +2708,27 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Retrieves session data.</p>
+     * 
+     * @param request the request parameters of GetThreadData  GetThreadDataRequest
+     * @return GetThreadDataResponse
+     */
+    @Override
+    public CompletableFuture<GetThreadDataResponse> getThreadData(GetThreadDataRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetThreadData").setMethod(HttpMethod.GET).setPathRegex("/digitalEmployee/{name}/thread/{threadId}/data").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetThreadDataResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetThreadDataResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves Umodel configuration information.</p>
      * 
      * @param request the request parameters of GetUmodel  GetUmodelRequest
@@ -2670,6 +2878,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListAlertActionsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries a list of integrations.</p>
+     * 
+     * @param request the request parameters of ListAlertEventIntegrationPolicies  ListAlertEventIntegrationPoliciesRequest
+     * @return ListAlertEventIntegrationPoliciesResponse
+     */
+    @Override
+    public CompletableFuture<ListAlertEventIntegrationPoliciesResponse> listAlertEventIntegrationPolicies(ListAlertEventIntegrationPoliciesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAlertEventIntegrationPolicies").setMethod(HttpMethod.GET).setPathRegex("/alertEventIntegrationPolicies").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAlertEventIntegrationPoliciesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAlertEventIntegrationPoliciesResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -2914,6 +3143,84 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Lists skills.</p>
+     * 
+     * @param request the request parameters of ListDigitalEmployeeSkills  ListDigitalEmployeeSkillsRequest
+     * @return ListDigitalEmployeeSkillsResponse
+     */
+    @Override
+    public CompletableFuture<ListDigitalEmployeeSkillsResponse> listDigitalEmployeeSkills(ListDigitalEmployeeSkillsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListDigitalEmployeeSkills").setMethod(HttpMethod.GET).setPathRegex("/digitalEmployee/{name}/skills").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListDigitalEmployeeSkillsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListDigitalEmployeeSkillsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListEventLabelCacheKeys  ListEventLabelCacheKeysRequest
+     * @return ListEventLabelCacheKeysResponse
+     */
+    @Override
+    public CompletableFuture<ListEventLabelCacheKeysResponse> listEventLabelCacheKeys(ListEventLabelCacheKeysRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListEventLabelCacheKeys").setMethod(HttpMethod.GET).setPathRegex("/label/keys").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListEventLabelCacheKeysResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListEventLabelCacheKeysResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListEventLabelCacheValues  ListEventLabelCacheValuesRequest
+     * @return ListEventLabelCacheValuesResponse
+     */
+    @Override
+    public CompletableFuture<ListEventLabelCacheValuesResponse> listEventLabelCacheValues(ListEventLabelCacheValuesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListEventLabelCacheValues").setMethod(HttpMethod.GET).setPathRegex("/label/values").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListEventLabelCacheValuesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListEventLabelCacheValuesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the incident list.</p>
+     * 
+     * @param request the request parameters of ListIncidents  ListIncidentsRequest
+     * @return ListIncidentsResponse
+     */
+    @Override
+    public CompletableFuture<ListIncidentsResponse> listIncidents(ListIncidentsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListIncidents").setMethod(HttpMethod.GET).setPathRegex("/incident").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListIncidentsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListIncidentsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries the list of integrations.</p>
      * 
      * @param request the request parameters of ListIntegrationPolicies  ListIntegrationPoliciesRequest
@@ -3088,6 +3395,48 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListMaintainWindowsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</p>
+     * 
+     * @param request the request parameters of ListManagedCollectorRuntimeVersions  ListManagedCollectorRuntimeVersionsRequest
+     * @return ListManagedCollectorRuntimeVersionsResponse
+     */
+    @Override
+    public CompletableFuture<ListManagedCollectorRuntimeVersionsResponse> listManagedCollectorRuntimeVersions(ListManagedCollectorRuntimeVersionsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListManagedCollectorRuntimeVersions").setMethod(HttpMethod.GET).setPathRegex("/workspace/{workspace}/managedcollector/runtime/versions").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListManagedCollectorRuntimeVersionsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListManagedCollectorRuntimeVersionsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.</p>
+     * 
+     * @param request the request parameters of ListManagedCollectors  ListManagedCollectorsRequest
+     * @return ListManagedCollectorsResponse
+     */
+    @Override
+    public CompletableFuture<ListManagedCollectorsResponse> listManagedCollectors(ListManagedCollectorsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListManagedCollectors").setMethod(HttpMethod.GET).setPathRegex("/workspace/{workspace}/managedcollector").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListManagedCollectorsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListManagedCollectorsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3373,6 +3722,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ListTransformers  ListTransformersRequest
+     * @return ListTransformersResponse
+     */
+    @Override
+    public CompletableFuture<ListTransformersResponse> listTransformers(ListTransformersRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListTransformers").setMethod(HttpMethod.GET).setPathRegex("/transformers").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListTransformersResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListTransformersResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListUserNotifyHistories  ListUserNotifyHistoriesRequest
      * @return ListUserNotifyHistoriesResponse
      */
@@ -3562,6 +3929,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ReflectEntityPortraitResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of RenderAlertMetric  RenderAlertMetricRequest
+     * @return RenderAlertMetricResponse
+     */
+    @Override
+    public CompletableFuture<RenderAlertMetricResponse> renderAlertMetric(RenderAlertMetricRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RenderAlertMetric").setMethod(HttpMethod.GET).setPathRegex("/alertMetrics/{alertMetricId}/render").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RenderAlertMetricResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RenderAlertMetricResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3975,6 +4360,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpdateMaintainWindowResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。</p>
+     * 
+     * @param request the request parameters of UpdateManagedCollector  UpdateManagedCollectorRequest
+     * @return UpdateManagedCollectorResponse
+     */
+    @Override
+    public CompletableFuture<UpdateManagedCollectorResponse> updateManagedCollector(UpdateManagedCollectorRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateManagedCollector").setMethod(HttpMethod.PUT).setPathRegex("/workspace/{workspace}/managedcollector/{collectorId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateManagedCollectorResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateManagedCollectorResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

@@ -92,6 +92,21 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateBizTraceResponse> createBizTrace(CreateBizTraceRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Initiates a conversation.</p>
+     * 
+     * @param request the request parameters of CreateChat  CreateChatRequest
+     * @return CreateChatResponse
+     */
+    CompletableFuture<CreateChatResponse> createChat(CreateChatRequest request);
+
+    CompletableFuture<CreateChatResponse> createChatWithRequestBody(CreateChatRequest request, RequestBody requestBody);
+
+<ReturnT> CompletableFuture<ReturnT> createChatWithAsyncResponseHandler(CreateChatRequest request, AsyncResponseHandler<CreateChatResponse, ReturnT> responseHandler);
+
+    ResponseIterable<CreateChatResponseBody> createChatWithResponseIterable(CreateChatRequest request);
+
+    /**
      * @param request the request parameters of CreateCloudResource  CreateCloudResourceRequest
      * @return CreateCloudResourceResponse
      */
@@ -169,6 +184,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateMaintainWindowResponse
      */
     CompletableFuture<CreateMaintainWindowResponse> createMaintainWindow(CreateMaintainWindowRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a managed OpenTelemetry Collector in a specified workspace, and configures the runtime version, native YAML, customer VPC private endpoint, and optional self-monitoring delivery.</p>
+     * 
+     * @param request the request parameters of CreateManagedCollector  CreateManagedCollectorRequest
+     * @return CreateManagedCollectorResponse
+     */
+    CompletableFuture<CreateManagedCollectorResponse> createManagedCollector(CreateManagedCollectorRequest request);
 
     /**
      * @param request the request parameters of CreateMemoryStore  CreateMemoryStoreRequest
@@ -302,6 +326,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteAlertActionsResponse> deleteAlertActions(DeleteAlertActionsRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Deletes an integration based on the specified integration ID.</p>
+     * 
+     * @param request the request parameters of DeleteAlertEventIntegrationPolicy  DeleteAlertEventIntegrationPolicyRequest
+     * @return DeleteAlertEventIntegrationPolicyResponse
+     */
+    CompletableFuture<DeleteAlertEventIntegrationPolicyResponse> deleteAlertEventIntegrationPolicy(DeleteAlertEventIntegrationPolicyRequest request);
+
+    /**
      * @param request the request parameters of DeleteAlertNotifyTemplates  DeleteAlertNotifyTemplatesRequest
      * @return DeleteAlertNotifyTemplatesResponse
      */
@@ -417,6 +450,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteMaintainWindowResponse
      */
     CompletableFuture<DeleteMaintainWindowResponse> deleteMaintainWindow(DeleteMaintainWindowRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</p>
+     * 
+     * @param request the request parameters of DeleteManagedCollector  DeleteManagedCollectorRequest
+     * @return DeleteManagedCollectorResponse
+     */
+    CompletableFuture<DeleteManagedCollectorResponse> deleteManagedCollector(DeleteManagedCollectorRequest request);
 
     /**
      * @param request the request parameters of DeleteMemories  DeleteMemoriesRequest
@@ -754,6 +796,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Retrieves a skill.</p>
+     * 
+     * @param request the request parameters of GetDigitalEmployeeSkill  GetDigitalEmployeeSkillRequest
+     * @return GetDigitalEmployeeSkillResponse
+     */
+    CompletableFuture<GetDigitalEmployeeSkillResponse> getDigitalEmployeeSkill(GetDigitalEmployeeSkillRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</p>
      * 
      * @param request the request parameters of GetEntityPortrait  GetEntityPortraitRequest
@@ -792,6 +843,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetEntityStoreDataResponse> getEntityStoreData(GetEntityStoreDataRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Retrieves the details of a specified incident.</p>
+     * 
+     * @param request the request parameters of GetIncident  GetIncidentRequest
+     * @return GetIncidentResponse
+     */
+    CompletableFuture<GetIncidentResponse> getIncident(GetIncidentRequest request);
+
+    /**
      * @param request the request parameters of GetIntegrationPolicy  GetIntegrationPolicyRequest
      * @return GetIntegrationPolicyResponse
      */
@@ -814,6 +874,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetMaintainWindowResponse
      */
     CompletableFuture<GetMaintainWindowResponse> getMaintainWindow(GetMaintainWindowRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</p>
+     * 
+     * @param request the request parameters of GetManagedCollector  GetManagedCollectorRequest
+     * @return GetManagedCollectorResponse
+     */
+    CompletableFuture<GetManagedCollectorResponse> getManagedCollector(GetManagedCollectorRequest request);
 
     /**
      * @param request the request parameters of GetMemories  GetMemoriesRequest
@@ -948,6 +1017,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Retrieves session data.</p>
+     * 
+     * @param request the request parameters of GetThreadData  GetThreadDataRequest
+     * @return GetThreadDataResponse
+     */
+    CompletableFuture<GetThreadDataResponse> getThreadData(GetThreadDataRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves Umodel configuration information.</p>
      * 
      * @param request the request parameters of GetUmodel  GetUmodelRequest
@@ -1005,6 +1083,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListAlertActionsResponse
      */
     CompletableFuture<ListAlertActionsResponse> listAlertActions(ListAlertActionsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries a list of integrations.</p>
+     * 
+     * @param request the request parameters of ListAlertEventIntegrationPolicies  ListAlertEventIntegrationPoliciesRequest
+     * @return ListAlertEventIntegrationPoliciesResponse
+     */
+    CompletableFuture<ListAlertEventIntegrationPoliciesResponse> listAlertEventIntegrationPolicies(ListAlertEventIntegrationPoliciesRequest request);
 
     /**
      * <b>description</b> :
@@ -1101,6 +1188,36 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Lists skills.</p>
+     * 
+     * @param request the request parameters of ListDigitalEmployeeSkills  ListDigitalEmployeeSkillsRequest
+     * @return ListDigitalEmployeeSkillsResponse
+     */
+    CompletableFuture<ListDigitalEmployeeSkillsResponse> listDigitalEmployeeSkills(ListDigitalEmployeeSkillsRequest request);
+
+    /**
+     * @param request the request parameters of ListEventLabelCacheKeys  ListEventLabelCacheKeysRequest
+     * @return ListEventLabelCacheKeysResponse
+     */
+    CompletableFuture<ListEventLabelCacheKeysResponse> listEventLabelCacheKeys(ListEventLabelCacheKeysRequest request);
+
+    /**
+     * @param request the request parameters of ListEventLabelCacheValues  ListEventLabelCacheValuesRequest
+     * @return ListEventLabelCacheValuesResponse
+     */
+    CompletableFuture<ListEventLabelCacheValuesResponse> listEventLabelCacheValues(ListEventLabelCacheValuesRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the incident list.</p>
+     * 
+     * @param request the request parameters of ListIncidents  ListIncidentsRequest
+     * @return ListIncidentsResponse
+     */
+    CompletableFuture<ListIncidentsResponse> listIncidents(ListIncidentsRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Queries the list of integrations.</p>
      * 
      * @param request the request parameters of ListIntegrationPolicies  ListIntegrationPoliciesRequest
@@ -1171,6 +1288,24 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListMaintainWindowsResponse
      */
     CompletableFuture<ListMaintainWindowsResponse> listMaintainWindows(ListMaintainWindowsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</p>
+     * 
+     * @param request the request parameters of ListManagedCollectorRuntimeVersions  ListManagedCollectorRuntimeVersionsRequest
+     * @return ListManagedCollectorRuntimeVersionsResponse
+     */
+    CompletableFuture<ListManagedCollectorRuntimeVersionsResponse> listManagedCollectorRuntimeVersions(ListManagedCollectorRuntimeVersionsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.</p>
+     * 
+     * @param request the request parameters of ListManagedCollectors  ListManagedCollectorsRequest
+     * @return ListManagedCollectorsResponse
+     */
+    CompletableFuture<ListManagedCollectorsResponse> listManagedCollectors(ListManagedCollectorsRequest request);
 
     /**
      * @param request the request parameters of ListMemoryStores  ListMemoryStoresRequest
@@ -1284,6 +1419,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListTagResourcesResponse> listTagResources(ListTagResourcesRequest request);
 
     /**
+     * @param request the request parameters of ListTransformers  ListTransformersRequest
+     * @return ListTransformersResponse
+     */
+    CompletableFuture<ListTransformersResponse> listTransformers(ListTransformersRequest request);
+
+    /**
      * @param request the request parameters of ListUserNotifyHistories  ListUserNotifyHistoriesRequest
      * @return ListUserNotifyHistoriesResponse
      */
@@ -1357,6 +1498,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ReflectEntityPortraitResponse
      */
     CompletableFuture<ReflectEntityPortraitResponse> reflectEntityPortrait(ReflectEntityPortraitRequest request);
+
+    /**
+     * @param request the request parameters of RenderAlertMetric  RenderAlertMetricRequest
+     * @return RenderAlertMetricResponse
+     */
+    CompletableFuture<RenderAlertMetricResponse> renderAlertMetric(RenderAlertMetricRequest request);
 
     /**
      * @param request the request parameters of ResendVerifyActivate  ResendVerifyActivateRequest
@@ -1506,6 +1653,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateMaintainWindowResponse
      */
     CompletableFuture<UpdateMaintainWindowResponse> updateMaintainWindow(UpdateMaintainWindowRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。</p>
+     * 
+     * @param request the request parameters of UpdateManagedCollector  UpdateManagedCollectorRequest
+     * @return UpdateManagedCollectorResponse
+     */
+    CompletableFuture<UpdateManagedCollectorResponse> updateManagedCollector(UpdateManagedCollectorRequest request);
 
     /**
      * @param request the request parameters of UpdateMemory  UpdateMemoryRequest
