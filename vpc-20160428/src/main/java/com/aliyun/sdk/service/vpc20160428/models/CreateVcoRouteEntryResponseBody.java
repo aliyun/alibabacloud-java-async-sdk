@@ -158,8 +158,8 @@ public class CreateVcoRouteEntryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The timestamp when the destination route entry was created. Unit: milliseconds.</p>
-         * <p>The timestamp follows the UNIX timestamp format, which represents the total number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC to the time when the destination route entry was created.</p>
+         * <p>The timestamp when the route was created. Unit: milliseconds.</p>
+         * <p>The timestamp is in the UNIX format and indicates the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
          * 
          * <strong>example:</strong>
          * <p>1658387202664</p>
@@ -170,7 +170,7 @@ public class CreateVcoRouteEntryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the destination route entry.</p>
+         * <p>The description of the route.</p>
          * 
          * <strong>example:</strong>
          * <p>desctest</p>
@@ -181,7 +181,7 @@ public class CreateVcoRouteEntryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The next hop of the destination route entry.</p>
+         * <p>The next hop of the route.</p>
          * 
          * <strong>example:</strong>
          * <p>vco-p0w2jpkhi2eeop6q6****</p>
@@ -192,8 +192,8 @@ public class CreateVcoRouteEntryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tunneling protocol.</p>
-         * <p>The value is <strong>Ipsec</strong>, which specifies the IPsec tunneling protocol.</p>
+         * <p>The tunnel protocol.</p>
+         * <p>Valid value: <strong>Ipsec</strong>, which specifies the IPsec tunnel protocol.</p>
          * 
          * <strong>example:</strong>
          * <p>Ipsec</p>
@@ -215,7 +215,7 @@ public class CreateVcoRouteEntryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The destination CIDR block of the destination route entry.</p>
+         * <p>The destination CIDR block of the route.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.10.0/24</p>
@@ -226,8 +226,8 @@ public class CreateVcoRouteEntryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The publish status of the destination route entry.</p>
-         * <p>The value is <strong>published</strong>, which indicates that the route entry is published to the transit router instance.</p>
+         * <p>The publication status of the route.</p>
+         * <p>Valid value: <strong>published</strong>, which indicates that the route is published to the transit router instance.</p>
          * 
          * <strong>example:</strong>
          * <p>published</p>
@@ -249,7 +249,7 @@ public class CreateVcoRouteEntryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The weight of the destination route entry.</p>
+         * <p>The weight of the route.</p>
          * <ul>
          * <li><strong>0</strong>: low priority.</li>
          * <li><strong>100</strong>: high priority.</li>

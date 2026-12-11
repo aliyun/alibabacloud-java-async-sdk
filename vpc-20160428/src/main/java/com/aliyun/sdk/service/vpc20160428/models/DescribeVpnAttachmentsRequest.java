@@ -51,6 +51,10 @@ public class DescribeVpnAttachmentsRequest extends Request {
     private Long resourceOwnerId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("TunnelInsideIpVersion")
+    private String tunnelInsideIpVersion;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("VpnConnectionId")
     private String vpnConnectionId;
 
@@ -64,6 +68,7 @@ public class DescribeVpnAttachmentsRequest extends Request {
         this.regionId = builder.regionId;
         this.resourceOwnerAccount = builder.resourceOwnerAccount;
         this.resourceOwnerId = builder.resourceOwnerId;
+        this.tunnelInsideIpVersion = builder.tunnelInsideIpVersion;
         this.vpnConnectionId = builder.vpnConnectionId;
     }
 
@@ -137,6 +142,13 @@ public class DescribeVpnAttachmentsRequest extends Request {
     }
 
     /**
+     * @return tunnelInsideIpVersion
+     */
+    public String getTunnelInsideIpVersion() {
+        return this.tunnelInsideIpVersion;
+    }
+
+    /**
      * @return vpnConnectionId
      */
     public String getVpnConnectionId() {
@@ -152,6 +164,7 @@ public class DescribeVpnAttachmentsRequest extends Request {
         private String regionId; 
         private String resourceOwnerAccount; 
         private Long resourceOwnerId; 
+        private String tunnelInsideIpVersion; 
         private String vpnConnectionId; 
 
         private Builder() {
@@ -168,12 +181,13 @@ public class DescribeVpnAttachmentsRequest extends Request {
             this.regionId = request.regionId;
             this.resourceOwnerAccount = request.resourceOwnerAccount;
             this.resourceOwnerId = request.resourceOwnerId;
+            this.tunnelInsideIpVersion = request.tunnelInsideIpVersion;
             this.vpnConnectionId = request.vpnConnectionId;
         } 
 
         /**
          * <p>The type of resource to which the IPsec-VPN connection is attached. Default value: <strong>CEN</strong>.</p>
-         * <p>The value can only be <strong>CEN</strong>, which indicates that the system queries IPsec-VPN connections that are associated with transit router instances.</p>
+         * <p>Valid value: <strong>CEN</strong>, which indicates that the information about IPsec-VPN connections attached to transit router instances is queried.</p>
          * 
          * <strong>example:</strong>
          * <p>CEN</p>
@@ -215,7 +229,7 @@ public class DescribeVpnAttachmentsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page when using paging. Default value: <strong>10</strong>. Valid values: <strong>1</strong> to <strong>50</strong>.</p>
+         * <p>The number of entries per page for paging in a paged query. Default value: <strong>10</strong>. Valid values: <strong>1</strong> to <strong>50</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -228,7 +242,7 @@ public class DescribeVpnAttachmentsRequest extends Request {
 
         /**
          * <p>The region ID of the IPsec-VPN connection.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -259,9 +273,21 @@ public class DescribeVpnAttachmentsRequest extends Request {
         }
 
         /**
+         * <p>The inner IP protocol stack version of the tunnel. Valid values: <strong>ipv4</strong> (default) and <strong>ipv6</strong>. This parameter cannot be modified after the connection is created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ipv6</p>
+         */
+        public Builder tunnelInsideIpVersion(String tunnelInsideIpVersion) {
+            this.putQueryParameter("TunnelInsideIpVersion", tunnelInsideIpVersion);
+            this.tunnelInsideIpVersion = tunnelInsideIpVersion;
+            return this;
+        }
+
+        /**
          * <p>The ID of the IPsec-VPN connection.</p>
          * <blockquote>
-         * <p>If you do not specify the IPsec-VPN connection ID, the system queries all IPsec-VPN connections that are associated with transit router instances in the current region.</p>
+         * <p>If you do not specify an IPsec-VPN connection ID, the system queries all IPsec-VPN connections attached to transit router instances in the current region by default.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

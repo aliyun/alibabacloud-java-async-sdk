@@ -395,6 +395,9 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Ipv6CidrBlock")
         private String ipv6CidrBlock;
 
+        @com.aliyun.core.annotation.NameInMap("Ipv6Only")
+        private Boolean ipv6Only;
+
         @com.aliyun.core.annotation.NameInMap("IsDefault")
         private Boolean isDefault;
 
@@ -439,6 +442,7 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
             this.enableDns64 = builder.enableDns64;
             this.enabledIpv6 = builder.enabledIpv6;
             this.ipv6CidrBlock = builder.ipv6CidrBlock;
+            this.ipv6Only = builder.ipv6Only;
             this.isDefault = builder.isDefault;
             this.networkAclId = builder.networkAclId;
             this.ownerId = builder.ownerId;
@@ -508,6 +512,13 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
          */
         public String getIpv6CidrBlock() {
             return this.ipv6CidrBlock;
+        }
+
+        /**
+         * @return ipv6Only
+         */
+        public Boolean getIpv6Only() {
+            return this.ipv6Only;
         }
 
         /**
@@ -602,6 +613,7 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
             private Boolean enableDns64; 
             private Boolean enabledIpv6; 
             private String ipv6CidrBlock; 
+            private Boolean ipv6Only; 
             private Boolean isDefault; 
             private String networkAclId; 
             private Long ownerId; 
@@ -626,6 +638,7 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
                 this.enableDns64 = model.enableDns64;
                 this.enabledIpv6 = model.enabledIpv6;
                 this.ipv6CidrBlock = model.ipv6CidrBlock;
+                this.ipv6Only = model.ipv6Only;
                 this.isDefault = model.isDefault;
                 this.networkAclId = model.networkAclId;
                 this.ownerId = model.ownerId;
@@ -693,6 +706,14 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
              */
             public Builder ipv6CidrBlock(String ipv6CidrBlock) {
                 this.ipv6CidrBlock = ipv6CidrBlock;
+                return this;
+            }
+
+            /**
+             * Ipv6Only.
+             */
+            public Builder ipv6Only(Boolean ipv6Only) {
+                this.ipv6Only = ipv6Only;
                 return this;
             }
 

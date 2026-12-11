@@ -50,6 +50,9 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("IpsecConfig")
     private IpsecConfig ipsecConfig;
 
+    @com.aliyun.core.annotation.NameInMap("LocalIpv6Subnet")
+    private String localIpv6Subnet;
+
     @com.aliyun.core.annotation.NameInMap("LocalSubnet")
     private String localSubnet;
 
@@ -58,6 +61,9 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
 
     @com.aliyun.core.annotation.NameInMap("NetworkType")
     private String networkType;
+
+    @com.aliyun.core.annotation.NameInMap("RemoteIpv6Subnet")
+    private String remoteIpv6Subnet;
 
     @com.aliyun.core.annotation.NameInMap("RemoteSubnet")
     private String remoteSubnet;
@@ -73,6 +79,9 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
 
     @com.aliyun.core.annotation.NameInMap("Status")
     private String status;
+
+    @com.aliyun.core.annotation.NameInMap("TunnelInsideIpVersion")
+    private String tunnelInsideIpVersion;
 
     @com.aliyun.core.annotation.NameInMap("TunnelOptionsSpecification")
     private java.util.List<TunnelOptionsSpecification> tunnelOptionsSpecification;
@@ -101,14 +110,17 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         this.enableTunnelsBgp = builder.enableTunnelsBgp;
         this.ikeConfig = builder.ikeConfig;
         this.ipsecConfig = builder.ipsecConfig;
+        this.localIpv6Subnet = builder.localIpv6Subnet;
         this.localSubnet = builder.localSubnet;
         this.name = builder.name;
         this.networkType = builder.networkType;
+        this.remoteIpv6Subnet = builder.remoteIpv6Subnet;
         this.remoteSubnet = builder.remoteSubnet;
         this.requestId = builder.requestId;
         this.resourceGroupId = builder.resourceGroupId;
         this.spec = builder.spec;
         this.status = builder.status;
+        this.tunnelInsideIpVersion = builder.tunnelInsideIpVersion;
         this.tunnelOptionsSpecification = builder.tunnelOptionsSpecification;
         this.vcoHealthCheck = builder.vcoHealthCheck;
         this.vpnBgpConfig = builder.vpnBgpConfig;
@@ -206,6 +218,13 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
     }
 
     /**
+     * @return localIpv6Subnet
+     */
+    public String getLocalIpv6Subnet() {
+        return this.localIpv6Subnet;
+    }
+
+    /**
      * @return localSubnet
      */
     public String getLocalSubnet() {
@@ -224,6 +243,13 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
      */
     public String getNetworkType() {
         return this.networkType;
+    }
+
+    /**
+     * @return remoteIpv6Subnet
+     */
+    public String getRemoteIpv6Subnet() {
+        return this.remoteIpv6Subnet;
     }
 
     /**
@@ -259,6 +285,13 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
      */
     public String getStatus() {
         return this.status;
+    }
+
+    /**
+     * @return tunnelInsideIpVersion
+     */
+    public String getTunnelInsideIpVersion() {
+        return this.tunnelInsideIpVersion;
     }
 
     /**
@@ -308,14 +341,17 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         private Boolean enableTunnelsBgp; 
         private IkeConfig ikeConfig; 
         private IpsecConfig ipsecConfig; 
+        private String localIpv6Subnet; 
         private String localSubnet; 
         private String name; 
         private String networkType; 
+        private String remoteIpv6Subnet; 
         private String remoteSubnet; 
         private String requestId; 
         private String resourceGroupId; 
         private String spec; 
         private String status; 
+        private String tunnelInsideIpVersion; 
         private java.util.List<TunnelOptionsSpecification> tunnelOptionsSpecification; 
         private VcoHealthCheck vcoHealthCheck; 
         private VpnBgpConfig vpnBgpConfig; 
@@ -337,14 +373,17 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             this.enableTunnelsBgp = model.enableTunnelsBgp;
             this.ikeConfig = model.ikeConfig;
             this.ipsecConfig = model.ipsecConfig;
+            this.localIpv6Subnet = model.localIpv6Subnet;
             this.localSubnet = model.localSubnet;
             this.name = model.name;
             this.networkType = model.networkType;
+            this.remoteIpv6Subnet = model.remoteIpv6Subnet;
             this.remoteSubnet = model.remoteSubnet;
             this.requestId = model.requestId;
             this.resourceGroupId = model.resourceGroupId;
             this.spec = model.spec;
             this.status = model.status;
+            this.tunnelInsideIpVersion = model.tunnelInsideIpVersion;
             this.tunnelOptionsSpecification = model.tunnelOptionsSpecification;
             this.vcoHealthCheck = model.vcoHealthCheck;
             this.vpnBgpConfig = model.vpnBgpConfig;
@@ -353,7 +392,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The instance ID of the Cloud Enterprise Network (CEN) instance to which the forward routing vRouter instance attached to the IPsec-VPN connection belongs.</p>
+         * <p>The instance ID of the Cloud Enterprise Network (CEN) to which the forward routing vRouter instance attached to the IPsec-VPN connection belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>cen-c2r3m3zxkumoqz****</p>
@@ -364,12 +403,11 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of resource associated with the IPsec-VPN connection.</p>
-         * <p>Valid values:</p>
+         * <p>The type of the resource associated with the IPsec-VPN connection. Valid values:</p>
          * <ul>
-         * <li><strong>CEN</strong>: The IPsec-VPN connection is attached to a transit router instance.</li>
-         * <li><strong>VPNGW</strong>: The IPsec-VPN connection is attached to a VPN gateway instance.</li>
-         * <li><strong>NO_ASSOCIATED</strong>: The IPsec-VPN connection is not attached to any resource.</li>
+         * <li><strong>CEN</strong>: The IPsec-VPN connection is associated with a transit router instance.</li>
+         * <li><strong>VPNGW</strong>: The IPsec-VPN connection is associated with a VPN gateway instance.</li>
+         * <li><strong>NO_ASSOCIATED</strong>: The IPsec-VPN connection is not associated with any resource.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -381,8 +419,8 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The timestamp when the IPsec-VPN connection was created. Unit: milliseconds.</p>
-         * <p>The timestamp is in the Unix timestamp format, which represents the total number of milliseconds that have elapsed since January 1, 1970, 00:00:00 (UTC) to the time when the IPsec-VPN connection was created.</p>
+         * <p>The timestamp when the IPsec-VPN connection was created. Unit: milliseconds.
+         * The timestamp follows the UNIX timestamp format, which specifies the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>1658201810000</p>
@@ -393,7 +431,8 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the customer gateway associated with the IPsec-VPN connection.</p>
+         * <p>The ID of the customer gateway associated with the IPsec-VPN connection.
+         * This parameter is returned only for IPsec-VPN connections in single-tunnel mode.</p>
          * 
          * <strong>example:</strong>
          * <p>cgw-p0w2jemrcj5u61un8****</p>
@@ -415,11 +454,10 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the IPsec-VPN connection configuration takes effect immediately.</p>
-         * <p>Valid values:</p>
+         * <p>Specifies whether the configuration of the IPsec-VPN connection takes effect immediately. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes.</li>
-         * <li><strong>false</strong>: no.</li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -431,12 +469,12 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the Dead Peer Detection (DPD) feature is enabled for the IPsec-VPN connection.</p>
+         * <p>Specifies whether dead peer detection (DPD) is enabled for the IPsec-VPN connection. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Enabled.</li>
-         * <li><strong>false</strong>: Not enabled.</li>
+         * <li><strong>false</strong>: Disabled.
+         * This parameter is returned only for IPsec-VPN connections in single-tunnel mode.</li>
          * </ul>
-         * <p>This parameter is returned only for IPsec-VPN connections in single-tunnel mode.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -447,12 +485,12 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether NAT traversal is enabled for the IPsec-VPN connection.</p>
+         * <p>Specifies whether NAT traversal is enabled for the IPsec-VPN connection. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Enabled.</li>
-         * <li><strong>false</strong>: Not enabled.</li>
+         * <li><strong>false</strong>: Disabled.
+         * This parameter is returned only for IPsec-VPN connections in single-tunnel mode.</li>
          * </ul>
-         * <p>This parameter is returned only for IPsec-VPN connections in single-tunnel mode.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -463,12 +501,12 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The BGP status of the tunnel.</p>
+         * <p>The enabling status of BGP for the tunnel. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: enabled.</li>
-         * <li><strong>false</strong>: disabled.</li>
+         * <li><strong>true</strong>: Enabled.</li>
+         * <li><strong>false</strong>: Disabled.
+         * This parameter is returned only for IPsec-VPN connections in dual-tunnel mode.</li>
          * </ul>
-         * <p>This parameter is returned only for IPsec-VPN connections in dual-tunnel mode.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -479,8 +517,8 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The configuration of Phase 1 negotiations.</p>
-         * <p>Parameters in the <strong>IkeConfig</strong> array are returned only for IPsec-VPN connections in single-tunnel mode.</p>
+         * <p>The configuration of Phase 1 negotiations.
+         * The parameters in the <strong>IkeConfig</strong> array are returned only for IPsec-VPN connections in single-tunnel mode.</p>
          */
         public Builder ikeConfig(IkeConfig ikeConfig) {
             this.ikeConfig = ikeConfig;
@@ -488,8 +526,8 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The configuration of Phase 2 negotiations.</p>
-         * <p>Parameters in the <strong>IpsecConfig</strong> array are returned only for IPsec-VPN connections in single-tunnel mode.</p>
+         * <p>The configuration of Phase 2 negotiations.
+         * The parameters in the <strong>IpsecConfig</strong> array are returned only for IPsec-VPN connections in single-tunnel mode.</p>
          */
         public Builder ipsecConfig(IpsecConfig ipsecConfig) {
             this.ipsecConfig = ipsecConfig;
@@ -497,7 +535,18 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The CIDR block on the Alibaba Cloud side that needs to communicate with the on-premises data center, such as the VPC CIDR block.</p>
+         * <p>The IPv6 CIDR block on the local VPC side that needs to communicate with the peer in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with LocalSubnet.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2001:db8::/64</p>
+         */
+        public Builder localIpv6Subnet(String localIpv6Subnet) {
+            this.localIpv6Subnet = localIpv6Subnet;
+            return this;
+        }
+
+        /**
+         * <p>The CIDR block on the Alibaba Cloud side, such as the CIDR block of a VPC, that needs to communicate with the data center.</p>
          * 
          * <strong>example:</strong>
          * <p>10.1.1.0/24,10.1.2.0/24</p>
@@ -519,11 +568,10 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The network type of the IPsec-VPN connection.</p>
-         * <p>Valid values:</p>
+         * <p>The network type of the IPsec-VPN connection. Valid values:</p>
          * <ul>
-         * <li><strong>public</strong>: public network.</li>
-         * <li><strong>private</strong>: private network.</li>
+         * <li><strong>public</strong>: Internet.</li>
+         * <li><strong>private</strong>: Private network.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -535,7 +583,18 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The CIDR block on the on-premises data center side that needs to communicate with Alibaba Cloud.</p>
+         * <p>The IPv6 CIDR block on the peer IDC side that needs to communicate with the local end in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with RemoteSubnet.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2001:db8:1::/64</p>
+         */
+        public Builder remoteIpv6Subnet(String remoteIpv6Subnet) {
+            this.remoteIpv6Subnet = remoteIpv6Subnet;
+            return this;
+        }
+
+        /**
+         * <p>The CIDR block on the data center side that needs to communicate with Alibaba Cloud.</p>
          * 
          * <strong>example:</strong>
          * <p>10.1.3.0/24,10.1.4.0/24</p>
@@ -557,8 +616,8 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the resource group to which the IPsec-VPN connection belongs.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query resource group information.</p>
+         * <p>The ID of the resource group to which the IPsec-VPN connection belongs.
+         * You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query resource group information.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmzs372yg****</p>
@@ -569,7 +628,8 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The bandwidth specification of the IPsec-VPN connection.</p>
+         * <p>The bandwidth specification of the IPsec-VPN connection.
+         * In the return value, <strong>M</strong> indicates the unit <strong>Mbps</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1000M</p>
@@ -580,16 +640,12 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the IPsec-VPN connection.</p>
+         * <p>The status of the IPsec-VPN connection. Valid values:</p>
          * <ul>
-         * <li><p><strong>ike_sa_not_established</strong>: Phase 1 negotiation failed.</p>
-         * </li>
-         * <li><p><strong>ike_sa_established</strong>: Phase 1 negotiation succeeded.</p>
-         * </li>
-         * <li><p><strong>ipsec_sa_not_established</strong>: Phase 2 negotiation failed.</p>
-         * </li>
-         * <li><p><strong>ipsec_sa_established</strong>: Phase 2 negotiation succeeded.</p>
-         * </li>
+         * <li><strong>ike_sa_not_established</strong>: Phase 1 negotiations failed.</li>
+         * <li><strong>ike_sa_established</strong>: Phase 1 negotiations succeeded.</li>
+         * <li><strong>ipsec_sa_not_established</strong>: Phase 2 negotiations failed.</li>
+         * <li><strong>ipsec_sa_established</strong>: Phase 2 negotiations succeeded.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -601,7 +657,19 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tunnel configuration of the IPsec-VPN connection.</p>
+         * <p>The inner IP protocol stack version of the tunnel. Valid values: ipv4 (default) and ipv6. This parameter cannot be modified after the connection is created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ipv6</p>
+         */
+        public Builder tunnelInsideIpVersion(String tunnelInsideIpVersion) {
+            this.tunnelInsideIpVersion = tunnelInsideIpVersion;
+            return this;
+        }
+
+        /**
+         * <p>The tunnel configuration of the IPsec-VPN connection.
+         * The parameters in the <strong>TunnelOptionsSpecification</strong> array are returned only for IPsec-VPN connections in dual-tunnel mode.</p>
          */
         public Builder tunnelOptionsSpecification(java.util.List<TunnelOptionsSpecification> tunnelOptionsSpecification) {
             this.tunnelOptionsSpecification = tunnelOptionsSpecification;
@@ -609,8 +677,8 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The health check configuration of the IPsec-VPN connection.</p>
-         * <p>The parameters in the <strong>VcoHealthCheck</strong> array are returned only for IPsec-VPN connections in single-tunnel mode.</p>
+         * <p>The health check configuration of the IPsec-VPN connection.
+         * The parameters in the <strong>VcoHealthCheck</strong> array are returned only for IPsec-VPN connections in single-tunnel mode.</p>
          */
         public Builder vcoHealthCheck(VcoHealthCheck vcoHealthCheck) {
             this.vcoHealthCheck = vcoHealthCheck;
@@ -619,6 +687,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
 
         /**
          * <p>The BGP configuration of the IPsec-VPN connection.</p>
+         * <p>Parameters in the <strong>VpnBgpConfig</strong> array are returned only for IPsec-VPN connections in single-tunnel mode.</p>
          */
         public Builder vpnBgpConfig(VpnBgpConfig vpnBgpConfig) {
             this.vpnBgpConfig = vpnBgpConfig;
@@ -798,7 +867,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The authentication algorithm for Phase 1 negotiation.</p>
+             * <p>The authentication algorithm used in Phase 1 negotiations.</p>
              * 
              * <strong>example:</strong>
              * <p>sha1</p>
@@ -809,7 +878,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encryption algorithm for Phase 1 negotiation.</p>
+             * <p>The encryption algorithm used in Phase 1 negotiations.</p>
              * 
              * <strong>example:</strong>
              * <p>aes</p>
@@ -820,7 +889,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lifetime of the SA generated by Phase 1 negotiation. Unit: seconds.</p>
+             * <p>The lifetime of the security association (SA) established in Phase 1 negotiations. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>86400</p>
@@ -831,10 +900,10 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IKE negotiation mode.</p>
+             * <p>The Internet Key Exchange (IKE) negotiation mode. Valid values:</p>
              * <ul>
-             * <li><strong>main</strong>: Main mode. The negotiation process provides high security.</li>
-             * <li><strong>aggressive</strong>: Aggressive mode. Negotiations are fast and have a high success rate.</li>
+             * <li><strong>main</strong>: Main mode. This mode provides high security during negotiations.</li>
+             * <li><strong>aggressive</strong>: Aggressive mode. This mode accelerates negotiations and provides a higher success rate.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -846,7 +915,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Diffie-Hellman key exchange algorithm used in Phase 1 negotiation.</p>
+             * <p>The Diffie-Hellman key exchange algorithm used in Phase 1 negotiations.</p>
              * 
              * <strong>example:</strong>
              * <p>group2</p>
@@ -857,12 +926,12 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IKE protocol version.</p>
+             * <p>The IKE protocol version. Valid values:</p>
              * <ul>
              * <li><strong>ikev1</strong></li>
-             * <li><strong>ikev2</strong></li>
+             * <li><strong>ikev2</strong>
+             * Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multi-CIDR block scenarios.</li>
              * </ul>
-             * <p>Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multi-CIDR-block scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>ikev1</p>
@@ -873,7 +942,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier on the Alibaba Cloud side of the IPsec-VPN connection.</p>
+             * <p>The identifier of the Alibaba Cloud side of the IPsec-VPN connection.</p>
              * 
              * <strong>example:</strong>
              * <p>47.XX.XX.1</p>
@@ -884,9 +953,9 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pre-shared key, which is used for identity authentication between the Alibaba Cloud IPsec-VPN connection and the on-premises data center.</p>
+             * <p>The pre-shared key used for authentication between the Alibaba Cloud side of the IPsec-VPN connection and the data center.</p>
              * <blockquote>
-             * <p>The pre-shared key on the IPsec-VPN connection side must be the same as the authentication key on the on-premises data center side. Otherwise, a connection cannot be established between the on-premises data center and the VPN gateway.</p>
+             * <p>The pre-shared key on the IPsec-VPN connection side must be the same as the authentication key on the data center side. Otherwise, the connection between the data center and the VPN gateway cannot be established.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -898,7 +967,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier on the on-premises data center side of the IPsec-VPN connection.</p>
+             * <p>The identifier of the data center side of the IPsec-VPN connection.</p>
              * 
              * <strong>example:</strong>
              * <p>47.XX.XX.2</p>
@@ -994,7 +1063,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The authentication algorithm for Phase 2 negotiation.</p>
+             * <p>The authentication algorithm used in Phase 2 negotiations.</p>
              * 
              * <strong>example:</strong>
              * <p>md5</p>
@@ -1005,7 +1074,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encryption algorithm for Phase 2 negotiation.</p>
+             * <p>The encryption algorithm used in Phase 2 negotiations.</p>
              * 
              * <strong>example:</strong>
              * <p>aes</p>
@@ -1016,7 +1085,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lifetime of the SA generated by Phase 2 negotiation. Unit: seconds.</p>
+             * <p>The lifetime of the SA established in Phase 2 negotiations. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>86400</p>
@@ -1027,7 +1096,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Diffie-Hellman key exchange algorithm used in Phase 2 negotiation.</p>
+             * <p>The Diffie-Hellman key exchange algorithm used in Phase 2 negotiations.</p>
              * 
              * <strong>example:</strong>
              * <p>group2</p>
@@ -1057,21 +1126,33 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("LocalBgpIp")
         private String localBgpIp;
 
+        @com.aliyun.core.annotation.NameInMap("LocalBgpIpv6")
+        private String localBgpIpv6;
+
         @com.aliyun.core.annotation.NameInMap("PeerAsn")
         private Long peerAsn;
 
         @com.aliyun.core.annotation.NameInMap("PeerBgpIp")
         private String peerBgpIp;
 
+        @com.aliyun.core.annotation.NameInMap("PeerBgpIpv6")
+        private String peerBgpIpv6;
+
         @com.aliyun.core.annotation.NameInMap("TunnelCidr")
         private String tunnelCidr;
+
+        @com.aliyun.core.annotation.NameInMap("TunnelIpv6Cidr")
+        private String tunnelIpv6Cidr;
 
         private TunnelBgpConfig(Builder builder) {
             this.localAsn = builder.localAsn;
             this.localBgpIp = builder.localBgpIp;
+            this.localBgpIpv6 = builder.localBgpIpv6;
             this.peerAsn = builder.peerAsn;
             this.peerBgpIp = builder.peerBgpIp;
+            this.peerBgpIpv6 = builder.peerBgpIpv6;
             this.tunnelCidr = builder.tunnelCidr;
+            this.tunnelIpv6Cidr = builder.tunnelIpv6Cidr;
         }
 
         public static Builder builder() {
@@ -1097,6 +1178,13 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
+         * @return localBgpIpv6
+         */
+        public String getLocalBgpIpv6() {
+            return this.localBgpIpv6;
+        }
+
+        /**
          * @return peerAsn
          */
         public Long getPeerAsn() {
@@ -1111,18 +1199,35 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
         }
 
         /**
+         * @return peerBgpIpv6
+         */
+        public String getPeerBgpIpv6() {
+            return this.peerBgpIpv6;
+        }
+
+        /**
          * @return tunnelCidr
          */
         public String getTunnelCidr() {
             return this.tunnelCidr;
         }
 
+        /**
+         * @return tunnelIpv6Cidr
+         */
+        public String getTunnelIpv6Cidr() {
+            return this.tunnelIpv6Cidr;
+        }
+
         public static final class Builder {
             private Long localAsn; 
             private String localBgpIp; 
+            private String localBgpIpv6; 
             private Long peerAsn; 
             private String peerBgpIp; 
+            private String peerBgpIpv6; 
             private String tunnelCidr; 
+            private String tunnelIpv6Cidr; 
 
             private Builder() {
             } 
@@ -1130,13 +1235,16 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             private Builder(TunnelBgpConfig model) {
                 this.localAsn = model.localAsn;
                 this.localBgpIp = model.localBgpIp;
+                this.localBgpIpv6 = model.localBgpIpv6;
                 this.peerAsn = model.peerAsn;
                 this.peerBgpIp = model.peerBgpIp;
+                this.peerBgpIpv6 = model.peerBgpIpv6;
                 this.tunnelCidr = model.tunnelCidr;
+                this.tunnelIpv6Cidr = model.tunnelIpv6Cidr;
             } 
 
             /**
-             * <p>The autonomous system number on the local end (Alibaba Cloud side) of the tunnel.</p>
+             * <p>The autonomous system number (ASN) on the Alibaba Cloud side of the tunnel.</p>
              * 
              * <strong>example:</strong>
              * <p>65530</p>
@@ -1147,7 +1255,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The BGP address on the local end (Alibaba Cloud side) of the tunnel.</p>
+             * <p>The BGP IP address on the Alibaba Cloud side of the tunnel.</p>
              * 
              * <strong>example:</strong>
              * <p>169.254.10.1</p>
@@ -1158,7 +1266,18 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The autonomous system number on the peer end of the tunnel.</p>
+             * <p>The local BGP IPv6 address. It must be within the TunnelIpv6Cidr block.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>fd04::1/126</p>
+             */
+            public Builder localBgpIpv6(String localBgpIpv6) {
+                this.localBgpIpv6 = localBgpIpv6;
+                return this;
+            }
+
+            /**
+             * <p>The autonomous system number on the peer side of the tunnel.</p>
              * 
              * <strong>example:</strong>
              * <p>65531</p>
@@ -1169,13 +1288,24 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The BGP address on the peer end of the tunnel.</p>
+             * <p>The BGP IP address on the peer side of the tunnel.</p>
              * 
              * <strong>example:</strong>
              * <p>169.254.10.2</p>
              */
             public Builder peerBgpIp(String peerBgpIp) {
                 this.peerBgpIp = peerBgpIp;
+                return this;
+            }
+
+            /**
+             * <p>The peer BGP IPv6 address. It must be within the TunnelIpv6Cidr block.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>fd04::2/126</p>
+             */
+            public Builder peerBgpIpv6(String peerBgpIpv6) {
+                this.peerBgpIpv6 = peerBgpIpv6;
                 return this;
             }
 
@@ -1187,6 +1317,17 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
              */
             public Builder tunnelCidr(String tunnelCidr) {
                 this.tunnelCidr = tunnelCidr;
+                return this;
+            }
+
+            /**
+             * <p>The inner IPv6 CIDR block of the BGP tunnel. It must be a /126 subnet within the fd00::/8 range.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>fd04::/126</p>
+             */
+            public Builder tunnelIpv6Cidr(String tunnelIpv6Cidr) {
+                this.tunnelIpv6Cidr = tunnelIpv6Cidr;
                 return this;
             }
 
@@ -1341,7 +1482,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The authentication algorithm for the IKE phase.</p>
+             * <p>The IKE authentication algorithm.</p>
              * 
              * <strong>example:</strong>
              * <p>sha1</p>
@@ -1352,7 +1493,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encryption algorithm for the IKE phase.</p>
+             * <p>The IKE encryption algorithm.</p>
              * 
              * <strong>example:</strong>
              * <p>aes</p>
@@ -1363,7 +1504,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lifetime for the IKE phase. Unit: seconds.</p>
+             * <p>The IKE lifetime. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>86400</p>
@@ -1374,10 +1515,10 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The negotiation mode of the IKE version. Valid values:</p>
+             * <p>The IKE negotiation mode. Valid values:</p>
              * <ul>
-             * <li><strong>main</strong>: main mode. This mode ensures high security during negotiation.</li>
-             * <li><strong>aggressive</strong>: aggressive mode. This mode features fast negotiation and a high success rate.</li>
+             * <li><strong>main</strong>: Main mode. This mode provides high security during negotiations.</li>
+             * <li><strong>aggressive</strong>: Aggressive mode. This mode accelerates negotiations and provides a higher success rate.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1389,7 +1530,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DH group for the IKE phase.</p>
+             * <p>The IKE Diffie-Hellman (DH) group.</p>
              * 
              * <strong>example:</strong>
              * <p>group2</p>
@@ -1411,7 +1552,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier on the local end (Alibaba Cloud side) of the tunnel.</p>
+             * <p>The identifier on the Alibaba Cloud side of the tunnel.</p>
              * 
              * <strong>example:</strong>
              * <p>47.XX.XX.1</p>
@@ -1433,7 +1574,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier on the peer end of the tunnel.</p>
+             * <p>The identifier on the peer side of the tunnel.</p>
              * 
              * <strong>example:</strong>
              * <p>47.XX.XX.2</p>
@@ -1529,7 +1670,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The authentication algorithm for the IPsec phase.</p>
+             * <p>The IPsec authentication algorithm.</p>
              * 
              * <strong>example:</strong>
              * <p>sha1</p>
@@ -1540,7 +1681,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encryption algorithm for the IPsec phase.</p>
+             * <p>The IPsec encryption algorithm.</p>
              * 
              * <strong>example:</strong>
              * <p>aes</p>
@@ -1551,7 +1692,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lifetime for the IPsec phase. Unit: seconds.</p>
+             * <p>The IPsec lifetime. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>86400</p>
@@ -1562,7 +1703,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DH group for the IPsec phase.</p>
+             * <p>The IPsec DH group.</p>
              * 
              * <strong>example:</strong>
              * <p>group2</p>
@@ -1760,11 +1901,10 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the DPD feature is enabled for the tunnel.</p>
-             * <p>Valid values:</p>
+             * <p>Specifies whether DPD is enabled for the tunnel. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: enabled.</li>
-             * <li><strong>false</strong>: disabled.</li>
+             * <li><strong>true</strong>: Enabled.</li>
+             * <li><strong>false</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1776,11 +1916,10 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the NAT traversal feature is enabled for the tunnel.</p>
-             * <p>Valid values:</p>
+             * <p>Specifies whether NAT traversal is enabled for the tunnel. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: enabled.</li>
-             * <li><strong>false</strong>: disabled.</li>
+             * <li><strong>true</strong>: Enabled.</li>
+             * <li><strong>false</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1792,7 +1931,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The gateway IP address on the Alibaba Cloud side of the tunnel.</p>
+             * <p>The IP address of the gateway on the Alibaba Cloud side of the tunnel.</p>
              * 
              * <strong>example:</strong>
              * <p>47.XX.XX.66</p>
@@ -1803,11 +1942,10 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The role of the tunnel.</p>
-             * <p>Valid values:</p>
+             * <p>The role of the tunnel. Valid values:</p>
              * <ul>
-             * <li><strong>master</strong>: The tunnel is the master tunnel.</li>
-             * <li><strong>slave</strong>: The tunnel is the backup tunnel.</li>
+             * <li><strong>master</strong>: The tunnel is the primary tunnel.</li>
+             * <li><strong>slave</strong>: The tunnel is the secondary tunnel.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1819,11 +1957,11 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the tunnel.</p>
+             * <p>The state of the tunnel. Valid values:</p>
              * <ul>
              * <li><strong>active</strong>: Normal.</li>
-             * <li><strong>updating</strong>: Being updated.</li>
-             * <li><strong>deleting</strong>: Being deleted.</li>
+             * <li><strong>updating</strong>: Updating.</li>
+             * <li><strong>deleting</strong>: Deleting.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1843,7 +1981,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tunnel ID.</p>
+             * <p>The ID of the tunnel.</p>
              * 
              * <strong>example:</strong>
              * <p>tun-0jod7plwf2a0o9lvu****</p>
@@ -1854,7 +1992,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Phase 1 negotiation configuration.</p>
+             * <p>The configuration of Phase 1 negotiations.</p>
              */
             public Builder tunnelIkeConfig(TunnelIkeConfig tunnelIkeConfig) {
                 this.tunnelIkeConfig = tunnelIkeConfig;
@@ -1862,7 +2000,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation order of the tunnel.</p>
+             * <p>The creation sequence of the tunnel.</p>
              * <ul>
              * <li><strong>1</strong>: the first tunnel.</li>
              * <li><strong>2</strong>: the second tunnel.</li>
@@ -1877,7 +2015,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Phase 2 negotiation configuration.</p>
+             * <p>The configuration of Phase 2 negotiations.</p>
              */
             public Builder tunnelIpsecConfig(TunnelIpsecConfig tunnelIpsecConfig) {
                 this.tunnelIpsecConfig = tunnelIpsecConfig;
@@ -1996,7 +2134,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The destination IP address of the health check.</p>
+             * <p>The destination IP address for health checks.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.1.1</p>
@@ -2007,11 +2145,10 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the health check feature is enabled for the IPsec-VPN connection.</p>
-             * <p>Valid values:</p>
+             * <p>Specifies whether the health check feature is enabled for the IPsec-VPN connection. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: enabled.</li>
-             * <li><strong>false</strong>: disabled.</li>
+             * <li><strong>true</strong>: Enabled.</li>
+             * <li><strong>false</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2023,7 +2160,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The retry interval of the health check. Unit: seconds.</p>
+             * <p>The retry interval for health checks. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -2034,10 +2171,10 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to withdraw published routes when the health check fails.</p>
+             * <p>Specifies whether to revoke published routes when a health check fails.</p>
              * <ul>
-             * <li><strong>revoke_route</strong>: Withdraws published routes.</li>
-             * <li><strong>reserve_route</strong>: Does not withdraw published routes.</li>
+             * <li><strong>revoke_route</strong>: Revokes the published routes.</li>
+             * <li><strong>reserve_route</strong>: Retains the published routes.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2049,7 +2186,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of retry packets sent for the health check.</p>
+             * <p>The number of health check retries.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -2060,7 +2197,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source IP address of the health check.</p>
+             * <p>The source IP address for health checks.</p>
              * 
              * <strong>example:</strong>
              * <p>10.1.1.1</p>
@@ -2195,11 +2332,10 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the BGP feature is enabled for the IPsec-VPN connection.</p>
-             * <p>Valid values:</p>
+             * <p>Specifies whether BGP is enabled for the IPsec-VPN connection.</p>
              * <ul>
-             * <li><strong>true</strong>: enabled.</li>
-             * <li><strong>false</strong>: disabled.</li>
+             * <li><strong>true</strong>: Enabled.</li>
+             * <li><strong>false</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2211,7 +2347,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The autonomous system number on the Alibaba Cloud side.</p>
+             * <p>The autonomous system number (ASN) on the Alibaba Cloud side.</p>
              * 
              * <strong>example:</strong>
              * <p>45104</p>
@@ -2233,7 +2369,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The autonomous system number on the on-premises data center side.</p>
+             * <p>The autonomous system number (ASN) on the data center side.</p>
              * 
              * <strong>example:</strong>
              * <p>65535</p>
@@ -2244,7 +2380,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The BGP IP address on the on-premises data center side.</p>
+             * <p>The BGP IP address on the data center side.</p>
              * 
              * <strong>example:</strong>
              * <p>169.254.11.2</p>
@@ -2256,12 +2392,9 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
 
             /**
              * <p>The BGP negotiation status.</p>
-             * <p>Valid values:</p>
              * <ul>
-             * <li><p><strong>success</strong>: normal.</p>
-             * </li>
-             * <li><p><strong>false</strong>: abnormal.</p>
-             * </li>
+             * <li><strong>success</strong>: Normal.</li>
+             * <li><strong>false</strong>: Abnormal.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2273,7 +2406,7 @@ public class ModifyVpnAttachmentAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IPsec tunnel CIDR block.</p>
+             * <p>The CIDR block of the IPsec tunnel.</p>
              * 
              * <strong>example:</strong>
              * <p>169.254.11.0/30</p>
