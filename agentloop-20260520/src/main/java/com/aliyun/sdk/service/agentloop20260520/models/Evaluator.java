@@ -44,6 +44,9 @@ public class Evaluator extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("variableMapping")
     private java.util.Map<String, String> variableMapping;
 
+    @com.aliyun.core.annotation.NameInMap("variableValueMapping")
+    private java.util.Map<String, String> variableValueMapping;
+
     private Evaluator(Builder builder) {
         this.config = builder.config;
         this.evaluatorRef = builder.evaluatorRef;
@@ -54,6 +57,7 @@ public class Evaluator extends TeaModel {
         this.type = builder.type;
         this.variableExtractorMapping = builder.variableExtractorMapping;
         this.variableMapping = builder.variableMapping;
+        this.variableValueMapping = builder.variableValueMapping;
     }
 
     public static Builder builder() {
@@ -131,6 +135,13 @@ public class Evaluator extends TeaModel {
         return this.variableMapping;
     }
 
+    /**
+     * @return variableValueMapping
+     */
+    public java.util.Map<String, String> getVariableValueMapping() {
+        return this.variableValueMapping;
+    }
+
     public static final class Builder {
         private java.util.Map<String, ?> config; 
         private String evaluatorRef; 
@@ -141,6 +152,7 @@ public class Evaluator extends TeaModel {
         private String type; 
         private java.util.Map<String, EvaluatorVariableExtractorMappingValue> variableExtractorMapping; 
         private java.util.Map<String, String> variableMapping; 
+        private java.util.Map<String, String> variableValueMapping; 
 
         private Builder() {
         } 
@@ -155,10 +167,11 @@ public class Evaluator extends TeaModel {
             this.type = model.type;
             this.variableExtractorMapping = model.variableExtractorMapping;
             this.variableMapping = model.variableMapping;
+            this.variableValueMapping = model.variableValueMapping;
         } 
 
         /**
-         * <p>The runtime configuration of the evaluator. For inline LLM evaluators, this must include configurations such as prompt. When referencing an existing evaluator, this parameter is typically not required and should only be specified when runtime parameters such as version need to be set.</p>
+         * <p>The runtime configuration of the evaluator. For inline LLM evaluators, configurations such as prompt must be included. This parameter is usually not specified when referencing an existing evaluator, unless runtime parameters such as the version need to be specified.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;version&quot;:&quot;1.0.0&quot;}</p>
@@ -169,7 +182,7 @@ public class Evaluator extends TeaModel {
         }
 
         /**
-         * <p>The reference name of a registered evaluator. When specified, the evaluator definition is loaded by this reference with higher priority. Both built-in evaluators and custom evaluators are supported.</p>
+         * <p>The reference name of a registered evaluator. If specified, the evaluator definition is loaded based on this reference first. Both built-in and custom evaluators are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>Builtin.agent_task_completion</p>
@@ -180,7 +193,7 @@ public class Evaluator extends TeaModel {
         }
 
         /**
-         * <p>The evaluator-level data filter conditions. These take effect together with the task-level dataFilter.query.</p>
+         * <p>The evaluator-level data filtering conditions. These conditions take effect together with the task-level dataFilter.query.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;query&quot;:&quot;serviceName=&quot;checkout-service&quot;&quot;}</p>
@@ -191,7 +204,7 @@ public class Evaluator extends TeaModel {
         }
 
         /**
-         * <p>The evaluator name. Required for inline evaluators when evaluatorRef is not specified. The evaluatorRef or name must be unique within the same task.</p>
+         * <p>The name of the evaluator. This parameter is required for inline evaluators when evaluatorRef is not specified. The evaluatorRef or name must be unique within the same task.</p>
          * 
          * <strong>example:</strong>
          * <p>agent_task_completion</p>
@@ -202,7 +215,7 @@ public class Evaluator extends TeaModel {
         }
 
         /**
-         * <p>The field name for the evaluation result. Required for inline evaluators. When referencing an existing evaluator, the metricName defined in the evaluator definition is used if this parameter is not specified.</p>
+         * <p>The field name of the evaluation result. This parameter is required for inline evaluators. If not specified when referencing an existing evaluator, the metricName in the evaluator definition is used.</p>
          * 
          * <strong>example:</strong>
          * <p>agent_task_completion</p>
@@ -213,7 +226,7 @@ public class Evaluator extends TeaModel {
         }
 
         /**
-         * <p>The evaluation result type. Required for inline evaluators. When referencing an existing evaluator, defaults to score if not specified.</p>
+         * <p>The type of the evaluation result. This parameter is required for inline evaluators. If not specified when referencing an existing evaluator, the default value is score.</p>
          * 
          * <strong>example:</strong>
          * <p>score</p>
@@ -224,7 +237,7 @@ public class Evaluator extends TeaModel {
         }
 
         /**
-         * <p>The evaluator type. Defaults to LLM if not specified. Inline CODE evaluators are not currently supported. For the CODE type, reference a previously created evaluator by using evaluatorRef.</p>
+         * <p>The type of the evaluator. Default value: LLM. Inline CODE evaluators are not supported. For the CODE type, reference an existing evaluator by using evaluatorRef.</p>
          * 
          * <strong>example:</strong>
          * <p>AGENT</p>
@@ -235,7 +248,7 @@ public class Evaluator extends TeaModel {
         }
 
         /**
-         * <p>The variable extraction rule mapping that maps evaluator variables to a portion of the content within an evaluation data field. This is applicable when the variable value is not the entire field but a subset of the field content. This parameter shares the same variable name key space as variableMapping. Each variable can use only one of the two. Duplicate configurations cause an error. When referencing an existing evaluator, the variable names must exist in the evaluator definition. Call ListTraceFieldExtractionsPreview to perform a trial run for validation before saving.</p>
+         * <p>The mapping relationship of variable extraction rules, which maps evaluator variables to a portion of the evaluation data field content. This is applicable when the variable value is a small segment of the field content rather than the entire field. This parameter shares the same variable name key space with variableMapping. You can only choose one of them for the same variable. Duplicate configurations cause an error. When referencing an existing evaluator, the variable names must exist in the evaluator definition. You can call ListTraceFieldExtractionsPreview to run a test and verify the configuration before saving it.</p>
          */
         public Builder variableExtractorMapping(java.util.Map<String, EvaluatorVariableExtractorMappingValue> variableExtractorMapping) {
             this.variableExtractorMapping = variableExtractorMapping;
@@ -243,13 +256,24 @@ public class Evaluator extends TeaModel {
         }
 
         /**
-         * <p>The variable mapping that maps evaluator variables to evaluation data fields. Required for LLM/AGENT inline evaluators. When referencing an existing evaluator, the variable names must exist in the evaluator definition.</p>
+         * <p>The variable mapping relationship, which maps evaluator variables to evaluation data fields. This parameter is required for inline LLM or AGENT evaluators. When referencing an existing evaluator, the variable names must exist in the evaluator definition.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;input&quot;:&quot;trace.input&quot;,&quot;output&quot;:&quot;trace.output&quot;,&quot;agent_trajectory&quot;:&quot;trace.agent_trajectory&quot;}</p>
          */
         public Builder variableMapping(java.util.Map<String, String> variableMapping) {
             this.variableMapping = variableMapping;
+            return this;
+        }
+
+        /**
+         * <p>The fixed literal mapping of evaluator variables. The key is the variable name declared in the variables of the evaluator configuration, and the value is the string passed directly to the evaluator. For multi-select variables, encode the values of the selected options as a JSON array string, such as <code>{&quot;check_items&quot;:&quot;[\&quot;PIC-01\&quot;,\&quot;DLG-02\&quot;]&quot;}</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;check_items&quot;:&quot;[&quot;PIC-01&quot;,&quot;DLG-02&quot;]&quot;}</p>
+         */
+        public Builder variableValueMapping(java.util.Map<String, String> variableValueMapping) {
+            this.variableValueMapping = variableValueMapping;
             return this;
         }
 

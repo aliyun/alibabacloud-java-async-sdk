@@ -102,7 +102,7 @@ public class GetGymRequest extends Request {
         }
 
         /**
-         * <p>The gym ID. It is a canonical lowercase UUIDv4 and is immutable after creation.</p>
+         * <p>The gym ID. It is a canonical lowercase UUIDv4 that is immutable after creation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

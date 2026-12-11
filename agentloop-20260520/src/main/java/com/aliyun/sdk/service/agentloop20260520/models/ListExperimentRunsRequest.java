@@ -183,7 +183,7 @@ public class ListExperimentRunsRequest extends Request {
         }
 
         /**
-         * <p>Filters the results by exact dataset ID.</p>
+         * <p>Filters records by exact dataset ID.</p>
          * 
          * <strong>example:</strong>
          * <p>arms_customer_agent_level1</p>
@@ -195,7 +195,7 @@ public class ListExperimentRunsRequest extends Request {
         }
 
         /**
-         * <p>Filters the results by fuzzy match of the name in the experiment configuration.</p>
+         * <p>Filters records by fuzzy match on the name in the experiment configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>experimentA</p>
@@ -231,7 +231,7 @@ public class ListExperimentRunsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from 0. Default value: 0.</p>
+         * <p>The page number, starting from 0. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -255,7 +255,7 @@ public class ListExperimentRunsRequest extends Request {
         }
 
         /**
-         * <p>Filters the results by fuzzy match of the experiment plan name.</p>
+         * <p>Filters records by fuzzy match on the experiment plan name.</p>
          * 
          * <strong>example:</strong>
          * <p>arms_agent_experiment</p>
@@ -267,7 +267,7 @@ public class ListExperimentRunsRequest extends Request {
         }
 
         /**
-         * <p>Filters the results by status.</p>
+         * <p>Filters records by status.</p>
          * 
          * <strong>example:</strong>
          * <p>evaluating</p>

@@ -102,7 +102,7 @@ public class DeleteGymRequest extends Request {
         }
 
         /**
-         * <p>The ID of the gym. It is a canonical lowercase UUIDv4 and is immutable after creation.</p>
+         * <p>The gym ID. It is a canonical lowercase UUIDv4 and is immutable after creation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class DeleteGymRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to skip the occupation check before deletion. Default value: false. If there are in-flight tasks or unrestored baselines, a 409 GymInUse error is returned.</p>
+         * <p>Specifies whether to skip the occupancy check before deletion. Default value: false. If there are in-progress tasks or unrestored baselines, a 409 GymInUse error is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

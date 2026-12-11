@@ -90,7 +90,7 @@ public class AddAuditConversionSourceRequest extends Request {
         } 
 
         /**
-         * <p>The AgentSpace to which you want to add the transformation object. The service verifies access permissions and region matching based on the user identity and region passed by the gateway.</p>
+         * <p>The AgentSpace to which the transformation object is added. The service verifies access permissions and region matching based on the user identity and region passed by the gateway.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class AddAuditConversionSourceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the transformation object. If type is gateway, this parameter specifies the ID of the gateway instance. If type is trace, this parameter specifies the service name. The value must be encoded as a single URL path segment. After decoding, leading and trailing whitespace is removed, and intermediate spaces are retained. The normalized value cannot be empty, can be up to 256 UTF-8 bytes in length, and is case-sensitive. For example, cluster A must be encoded as cluster%20A. %20cluster%20A%20 is normalized to cluster A. A plus sign (+) in the path represents a plus sign and cannot be used as a space. If the value contains only whitespace or exceeds the byte limit, a 400 InvalidParameter.Config error is returned. The byte limit and normalization are verified by the backend.</p>
+         * <p>The ID of the transformation object. If the type is gateway, this parameter specifies the gateway instance ID. If the type is trace, this parameter specifies the service name. The value must be encoded as a single URL path segment. After decoding, leading and trailing whitespaces are removed, and intermediate spaces are retained. The normalized value cannot be empty, can be up to 256 UTF-8 bytes in length, and is case-sensitive. For example, cluster A must be encoded as cluster%20A. %20cluster%20A%20 is normalized to cluster A. A plus sign (+) in the path represents a plus sign and cannot replace a space. If the value contains only whitespaces or exceeds the byte limit, a 400 InvalidParameter.Config error is returned. The byte limit and normalization are verified by the backend.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -161,7 +161,7 @@ public class UpdateGymRequest extends Request {
         }
 
         /**
-         * <p>The gym ID. It is a canonical lowercase UUIDv4 and is immutable after creation.</p>
+         * <p>The ID of the gym. The ID is a canonical lowercase UUIDv4 and is immutable after creation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -174,7 +174,7 @@ public class UpdateGymRequest extends Request {
         }
 
         /**
-         * <p>The type-specific extended configuration. Explicit subfields are merged.</p>
+         * <p>The type-specific extended configuration. The configuration is merged by explicit subfields.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -186,7 +186,7 @@ public class UpdateGymRequest extends Request {
         }
 
         /**
-         * <p>The description of the gym. It can contain up to 512 characters.</p>
+         * <p>The description of the gym. The description can be up to 512 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>Linux gym for the Q&amp;A bot</p>
@@ -210,7 +210,7 @@ public class UpdateGymRequest extends Request {
         }
 
         /**
-         * <p>The display name of the gym. It must be 1 to 128 characters in length.</p>
+         * <p>The display name of the gym. The name must be 1 to 128 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>Q&amp;A bot gym</p>
@@ -222,7 +222,7 @@ public class UpdateGymRequest extends Request {
         }
 
         /**
-         * <p>The optional idempotency token. It can contain up to 64 ASCII characters.</p>
+         * <p>The optional idempotency token. The token can contain up to 64 ASCII characters.</p>
          * 
          * <strong>example:</strong>
          * <p>gym-request-001</p>

@@ -23,13 +23,13 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID}. This operation requires only three mandatory path parameters. It does not require a JSON request body or query parameters.</li>
-     * <li>Resources are isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</li>
+     * <li>PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.</li>
+     * <li>Isolation is based on the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</li>
      * <li>If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration are retained.</li>
-     * <li>You can select up to 100 different objects for each list. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. The limits are verified by the backend.</li>
+     * <li>Each list can contain up to 100 different objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. These limits are verified by the backend.</li>
      * <li>An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return 204 without duplicate writes.</li>
-     * <li>The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running healthily.</li>
-     * <li>The error response is ErrorResponse, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
+     * <li>The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running normally.</li>
+     * <li>The error response is an ErrorResponse object containing requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
      * </ul>
      * 
      * @param request the request parameters of AddAuditConversionSource  AddAuditConversionSourceRequest
@@ -258,6 +258,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeletePipelineResponse> deletePipeline(DeletePipelineRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.</p>
+     * 
+     * @param request the request parameters of DeletePipelineDraft  DeletePipelineDraftRequest
+     * @return DeletePipelineDraftResponse
+     */
+    CompletableFuture<DeletePipelineDraftResponse> deletePipelineDraft(DeletePipelineDraftRequest request);
+
+    /**
      * @param request the request parameters of DescribeRegions  DescribeRegionsRequest
      * @return DescribeRegionsResponse
      */
@@ -285,8 +294,8 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <ul>
      * <li>GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.</li>
      * <li>Isolates data by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</li>
-     * <li>Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.</li>
-     * <li>An HTTP 200 response returns id and selected, but does not include requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.</li>
+     * <li>Reads only the conversion list of the corresponding type. It does not create audit configurations or check whether the conversion object is online or the conversion task is healthy.</li>
+     * <li>An HTTP 200 response returns the id and selected fields, excluding requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.</li>
      * <li>An error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
      * </ul>
      * 
@@ -342,7 +351,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Calls GetExperimentPlan to retrieve the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.</p>
+     * <p>Retrieves the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.</p>
      * 
      * @param request the request parameters of GetExperimentPlan  GetExperimentPlanRequest
      * @return GetExperimentPlanResponse
@@ -381,6 +390,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetPipelineResponse
      */
     CompletableFuture<GetPipelineResponse> getPipeline(GetPipelineRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.</p>
+     * 
+     * @param request the request parameters of GetPipelineDraft  GetPipelineDraftRequest
+     * @return GetPipelineDraftResponse
+     */
+    CompletableFuture<GetPipelineDraftResponse> getPipelineDraft(GetPipelineDraftRequest request);
 
     /**
      * <b>description</b> :
@@ -478,7 +496,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. Supports filtering by status, dataset, plan name, and experiment name, and pagination by using <code>page</code> and <code>pageSize</code>.</p>
+     * <p>Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. You can filter records by status, dataset, plan name, and experiment name, and use <code>page</code> and <code>pageSize</code> for pagination.</p>
      * 
      * @param request the request parameters of ListExperimentRuns  ListExperimentRunsRequest
      * @return ListExperimentRunsResponse
@@ -502,6 +520,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListOptimizeTasksResponse
      */
     CompletableFuture<ListOptimizeTasksResponse> listOptimizeTasks(ListOptimizeTasksRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries draft or published snapshot summaries for a specified AgentSpace by associated pipeline name and draft type. The list does not return the full draft content.</p>
+     * 
+     * @param request the request parameters of ListPipelineDrafts  ListPipelineDraftsRequest
+     * @return ListPipelineDraftsResponse
+     */
+    CompletableFuture<ListPipelineDraftsResponse> listPipelineDrafts(ListPipelineDraftsRequest request);
 
     /**
      * <b>description</b> :
@@ -551,14 +578,23 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Creates or updates a draft by draft ID in the specified AgentSpace. To save a published snapshot, provide the pipeline name and use published:<pipelineName> as the draft ID.</p>
+     * 
+     * @param request the request parameters of PutPipelineDraft  PutPipelineDraftRequest
+     * @return PutPipelineDraftResponse
+     */
+    CompletableFuture<PutPipelineDraftResponse> putPipelineDraft(PutPipelineDraftRequest request);
+
+    /**
+     * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.</li>
+     * <li>DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} includes only three required path parameters and does not include a JSON request body or query parameters.</li>
      * <li>Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</li>
      * <li>If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed. Other configuration fields are retained.</li>
-     * <li>An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.</li>
-     * <li>The removal operation only modifies the membership of the list and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.</li>
-     * <li>The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
+     * <li>An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, a new configuration is not created for the delete operation.</li>
+     * <li>The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the change takes effect, the coordinator asynchronously processes the task changes.</li>
+     * <li>The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through from the backend as-is.</li>
      * </ul>
      * 
      * @param request the request parameters of RemoveAuditConversionSource  RemoveAuditConversionSourceRequest
