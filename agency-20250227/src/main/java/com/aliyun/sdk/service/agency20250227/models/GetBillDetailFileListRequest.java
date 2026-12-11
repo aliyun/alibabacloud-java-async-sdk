@@ -181,7 +181,7 @@ public class GetBillDetailFileListRequest extends Request {
         }
 
         /**
-         * <p>The OSS bucket.</p>
+         * <p>The name of the OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>yourBucketName</p>
@@ -205,7 +205,7 @@ public class GetBillDetailFileListRequest extends Request {
         }
 
         /**
-         * <p>The region where the OSS bucket is located.</p>
+         * <p>The region to which the current OSS bucket belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>

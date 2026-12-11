@@ -169,6 +169,15 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ol>
+     * <li>You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).</li>
+     * <li>The caller must be a valid ecosystem distribution partner.</li>
+     * <li>If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.</li>
+     * <li>If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.</li>
+     * <li>Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.</li>
+     * </ol>
+     * 
      * @param request the request parameters of GetBillDetailFileList  GetBillDetailFileListRequest
      * @return GetBillDetailFileListResponse
      */
@@ -293,6 +302,42 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetSubPartnerOrderListResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of VisitDetail  VisitDetailRequest
+     * @return VisitDetailResponse
+     */
+    @Override
+    public CompletableFuture<VisitDetailResponse> visitDetail(VisitDetailRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("VisitDetail").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(VisitDetailResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<VisitDetailResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of VisitList  VisitListRequest
+     * @return VisitListResponse
+     */
+    @Override
+    public CompletableFuture<VisitListResponse> visitList(VisitListRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("VisitList").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(VisitListResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<VisitListResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

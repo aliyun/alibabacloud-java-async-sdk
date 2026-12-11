@@ -44,6 +44,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CustomerNoteListDetailResponse> customerNoteListDetail(CustomerNoteListDetailRequest request);
 
     /**
+     * <b>description</b> :
+     * <ol>
+     * <li>You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).</li>
+     * <li>The caller must be a valid ecosystem distribution partner.</li>
+     * <li>If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.</li>
+     * <li>If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.</li>
+     * <li>Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.</li>
+     * </ol>
+     * 
      * @param request the request parameters of GetBillDetailFileList  GetBillDetailFileListRequest
      * @return GetBillDetailFileListResponse
      */
@@ -88,5 +97,17 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetSubPartnerOrderListResponse
      */
     CompletableFuture<GetSubPartnerOrderListResponse> getSubPartnerOrderList(GetSubPartnerOrderListRequest request);
+
+    /**
+     * @param request the request parameters of VisitDetail  VisitDetailRequest
+     * @return VisitDetailResponse
+     */
+    CompletableFuture<VisitDetailResponse> visitDetail(VisitDetailRequest request);
+
+    /**
+     * @param request the request parameters of VisitList  VisitListRequest
+     * @return VisitListResponse
+     */
+    CompletableFuture<VisitListResponse> visitList(VisitListRequest request);
 
 }

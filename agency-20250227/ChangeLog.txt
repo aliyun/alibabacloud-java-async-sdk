@@ -1,3 +1,6 @@
+2026-12-11 Version: 1.0.15
+- Generated java-async 2025-02-27 for Agency.
+
 2026-12-01 Version: 1.0.14
 - Generated java-async 2025-02-27 for Agency.
 
