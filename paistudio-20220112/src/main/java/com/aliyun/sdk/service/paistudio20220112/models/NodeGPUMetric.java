@@ -329,6 +329,9 @@ public class NodeGPUMetric extends TeaModel {
 
         /**
          * <p>The total memory.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>40</p>
          */
         public Builder totalMemory(Float totalMemory) {
             this.totalMemory = totalMemory;

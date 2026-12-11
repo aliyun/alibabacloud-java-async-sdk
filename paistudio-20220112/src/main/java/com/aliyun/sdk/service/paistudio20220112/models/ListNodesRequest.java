@@ -484,7 +484,7 @@ public class ListNodesRequest extends Request {
          * <li>CPU</li>
          * <li>GPU</li>
          * </ul>
-         * <p>If this parameter is left empty, all types are queried.</p>
+         * <p>Default value: empty, which indicates all types.</p>
          * 
          * <strong>example:</strong>
          * <p>CPU</p>
@@ -508,7 +508,10 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The clique ID.</p>
+         * <p>The Clique ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>abcdee-fffxxx</p>
          */
         public Builder cliqueID(String cliqueID) {
             this.putQueryParameter("CliqueID", cliqueID);
@@ -553,7 +556,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The GPU card type. Fuzzy match is supported.</p>
+         * <p>The GPU type. Fuzzy match is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>T4</p>
@@ -586,6 +589,9 @@ public class ListNodesRequest extends Request {
 
         /**
          * <p>The name of the hypernode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>lingjkn6xhnqja0z-mgre9zij72hpdug4-hyper</p>
          */
         public Builder hyperNode(String hyperNode) {
             this.putQueryParameter("HyperNode", hyperNode);
@@ -594,7 +600,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The hyperzone where the nodes reside.</p>
+         * <p>The HyperZone where the nodes reside.</p>
          * 
          * <strong>example:</strong>
          * <p>A0</p>
@@ -630,7 +636,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The names of the nodes to display. Separate multiple names with commas.</p>
+         * <p>The names of the nodes to display, separated by commas.</p>
          * 
          * <strong>example:</strong>
          * <p>lingjxxxx</p>
@@ -642,7 +648,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The status of the node. Separate multiple statuses with commas. If you do not specify this parameter, the system returns a list of nodes in all statuses.</p>
+         * <p>The status of the nodes. Separate multiple values with commas. If you do not specify this parameter, the system returns a list of nodes in all states.</p>
          * 
          * <strong>example:</strong>
          * <p>Ready</p>
@@ -654,7 +660,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The list of resource node specifications. Separate multiple specifications with commas. If you do not specify this parameter, the system returns a list of machines of all resource node specifications.</p>
+         * <p>The list of resource node specifications, separated by commas. If you do not specify this parameter, the system returns a list of machines of all resource node specifications.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.c6.xlarge</p>
@@ -666,7 +672,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The sort order. Valid values:</p>
+         * <p>The sorting order. Valid values:</p>
          * <ul>
          * <li>desc: descending order.</li>
          * <li>asc: ascending order.</li>
@@ -694,7 +700,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The order status of the node.</p>
+         * <p>The order status of the nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>Ready</p>
@@ -718,7 +724,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return per page in a paging query.</p>
+         * <p>The number of entries per page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -778,7 +784,12 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or the QuotaId parameter. Constraints: 1. The user ID of the specified resource group must be the same as the user ID of the request. 2. The specified resource groups must be of the same type. 3. The VPCs associated with the specified resource groups must be the same.</p>
+         * <p>The list of resource group IDs, separated by commas. You must specify either this parameter or QuotaId. Constraints:</p>
+         * <ol>
+         * <li>The user ID of the specified resource group must match the user ID of the request.</li>
+         * <li>The resource groups in the list must be of the same type.</li>
+         * <li>The VPCs recorded for the resource groups in the list must be the same.</li>
+         * </ol>
          * 
          * <strong>example:</strong>
          * <p>rg69rj0leslwdnbe</p>
@@ -802,7 +813,7 @@ public class ListNodesRequest extends Request {
         }
 
         /**
-         * <p>The field by which to sort the results.</p>
+         * <p>The sorting criterion.</p>
          * 
          * <strong>example:</strong>
          * <p>GmtCreateTime</p>
@@ -1001,7 +1012,7 @@ public class ListNodesRequest extends Request {
             }
 
             /**
-             * <p>The health rate threshold. Unit: percentage.</p>
+             * <p>The health rate threshold, in percentage.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>

@@ -55,6 +55,9 @@ public class ResizeDiskParameters extends TeaModel {
 
         /**
          * <p>The target disk capacity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>500</p>
          */
         public Builder newDiskSize(String newDiskSize) {
             this.newDiskSize = newDiskSize;

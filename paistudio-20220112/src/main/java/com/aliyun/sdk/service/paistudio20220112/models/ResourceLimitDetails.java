@@ -92,6 +92,12 @@ public class ResourceLimitDetails extends TeaModel {
 
         /**
          * <p>The resource limit details.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;ResourceLimitDetails&quot;: {
+         *     &quot;CPU&quot;: &quot;8&quot;,
+         *     &quot;GPU&quot;: &quot;2&quot;
+         *   },</p>
          */
         public Builder resourceLimit(java.util.Map<String, ?> resourceLimit) {
             this.resourceLimit = resourceLimit;
@@ -99,7 +105,7 @@ public class ResourceLimitDetails extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to ignore resource checks.</p>
+         * <p>Specifies whether to ignore the resource check.</p>
          */
         public Builder shouldIgnoreResourceCheck(Boolean shouldIgnoreResourceCheck) {
             this.shouldIgnoreResourceCheck = shouldIgnoreResourceCheck;

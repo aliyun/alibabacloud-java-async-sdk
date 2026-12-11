@@ -309,7 +309,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>The ID of the cluster where the quota resides.</p>
+         * <p>The cluster ID of the quota.</p>
          * 
          * <strong>example:</strong>
          * <p>ceeb3724255364***</p>
@@ -320,7 +320,10 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>The ID of the control plane cluster.</p>
+         * <p>The control plane cluster ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ceeb3724255364***</p>
          */
         public Builder controlPlaneClusterId(String controlPlaneClusterId) {
             this.controlPlaneClusterId = controlPlaneClusterId;
@@ -328,7 +331,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>The default driver version for the resource quota.</p>
+         * <p>The default GPU driver version of the resource quota.</p>
          * 
          * <strong>example:</strong>
          * <p>470.199.02</p>
@@ -347,7 +350,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether subquota resources can be preempted.</p>
+         * <p>Specifies whether sub-quota resources can be preempted.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -358,7 +361,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether guaranteed resource preemption within the quota is enabled.</p>
+         * <p>Specifies whether self-quota guaranteed resource preemption is enabled.</p>
          */
         public Builder enableSelfQuotaPreemption(Boolean enableSelfQuotaPreemption) {
             this.enableSelfQuotaPreemption = enableSelfQuotaPreemption;
@@ -366,7 +369,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether subquota resources can be preempted.</p>
+         * <p>Specifies whether sub-quota resources can be preempted.</p>
          */
         public Builder enableSubQuotaPreemption(Boolean enableSubQuotaPreemption) {
             this.enableSubQuotaPreemption = enableSubQuotaPreemption;
@@ -383,6 +386,9 @@ public class QuotaConfig extends TeaModel {
 
         /**
          * <p>Specifies whether the resource is encrypted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>False</p>
          */
         public Builder isEncryptedResource(Boolean isEncryptedResource) {
             this.isEncryptedResource = isEncryptedResource;
@@ -390,7 +396,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>The off-peak resource usage configuration.</p>
+         * <p>The oversold resource usage configuration.</p>
          */
         public Builder oversoldUsageConfig(OversoldUsageConfig oversoldUsageConfig) {
             this.oversoldUsageConfig = oversoldUsageConfig;
@@ -398,7 +404,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>The resource specification template.</p>
+         * <p>The resource specification templates.</p>
          */
         public Builder resourceSpecs(java.util.List<WorkspaceSpecs> resourceSpecs) {
             this.resourceSpecs = resourceSpecs;
@@ -414,7 +420,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>The preemption configuration for the current quota.</p>
+         * <p>The self-quota preemption configuration.</p>
          */
         public Builder selfQuotaPreemptionConfig(SelfQuotaPreemptionConfig selfQuotaPreemptionConfig) {
             this.selfQuotaPreemptionConfig = selfQuotaPreemptionConfig;
@@ -422,7 +428,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>The subquota workload preemption configuration.</p>
+         * <p>The sub-quota task preemption configuration.</p>
          */
         public Builder subQuotaPreemptionConfig(SubQuotaPreemptionConfig subQuotaPreemptionConfig) {
             this.subQuotaPreemptionConfig = subQuotaPreemptionConfig;
@@ -430,7 +436,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>The driver versions supported by the resource quota.</p>
+         * <p>The GPU driver versions supported by the resource quota.</p>
          */
         public Builder supportGPUDrivers(java.util.List<String> supportGPUDrivers) {
             this.supportGPUDrivers = supportGPUDrivers;
@@ -449,7 +455,10 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>The scenarios for the resource quota.</p>
+         * <p>The usage scenarios of the resource quota.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Normal</p>
          */
         public Builder useCase(String useCase) {
             this.useCase = useCase;

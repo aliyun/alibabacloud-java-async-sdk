@@ -344,6 +344,9 @@ public class EcsSpec extends TeaModel {
 
         /**
          * <p>The GPU computing unit specifications.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A100</p>
          */
         public Builder gpuGUSpec(String gpuGUSpec) {
             this.gpuGUSpec = gpuGUSpec;
@@ -393,6 +396,9 @@ public class EcsSpec extends TeaModel {
 
         /**
          * <p>The machine model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ml.gu7xf.8xlarge-gu108</p>
          */
         public Builder machineModel(String machineModel) {
             this.machineModel = machineModel;
@@ -412,6 +418,9 @@ public class EcsSpec extends TeaModel {
 
         /**
          * <p>The network mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DPU</p>
          */
         public Builder networkMode(String networkMode) {
             this.networkMode = networkMode;
@@ -431,6 +440,9 @@ public class EcsSpec extends TeaModel {
 
         /**
          * <p>The planned memory size.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>92</p>
          */
         public Builder plannedMemory(Integer plannedMemory) {
             this.plannedMemory = plannedMemory;
@@ -450,6 +462,9 @@ public class EcsSpec extends TeaModel {
 
         /**
          * <p>Specifies whether GPU sharing is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>False</p>
          */
         public Builder supportGPUShare(Boolean supportGPUShare) {
             this.supportGPUShare = supportGPUShare;
@@ -466,6 +481,9 @@ public class EcsSpec extends TeaModel {
 
         /**
          * <p>Specifies whether setting the network interface controller index is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>False</p>
          */
         public Builder supportSetNetworkCardIndex(Boolean supportSetNetworkCardIndex) {
             this.supportSetNetworkCardIndex = supportSetNetworkCardIndex;

@@ -205,6 +205,9 @@ public class ResourceInfos extends TeaModel {
 
         /**
          * <p>The machine model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ml.gu7xf.8xlarge-gu108</p>
          */
         public Builder machineModel(String machineModel) {
             this.machineModel = machineModel;
@@ -223,7 +226,10 @@ public class ResourceInfos extends TeaModel {
         }
 
         /**
-         * <p>The network pod ID.</p>
+         * <p>The network Pod ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>VM13</p>
          */
         public Builder networkPodId(String networkPodId) {
             this.networkPodId = networkPodId;

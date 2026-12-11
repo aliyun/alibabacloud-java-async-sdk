@@ -140,7 +140,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -233,7 +233,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the root directory. The original NAS value is retained.</p>
+             * <p>The status of the root directory. The original NAS value is preserved.</p>
              * 
              * <strong>example:</strong>
              * <p>Ready</p>
@@ -303,7 +303,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The key of the tag.</p>
+             * <p>The tag key.</p>
              * 
              * <strong>example:</strong>
              * <p>team</p>
@@ -314,7 +314,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the tag.</p>
+             * <p>The tag value.</p>
              * 
              * <strong>example:</strong>
              * <p>ml</p>
@@ -517,7 +517,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The access point ARN returned by NAS, which is consistent with AccessPointArn.</p>
+             * <p>The access point ARN returned by NAS, which is the same as AccessPointArn.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:nas:cn-hangzhou:1042612830144667:filesystem/bmcpfs-290tacda0jlotrqhssi:cpfsaccesspoint/ap-2hp2f5qo8qm4hhv5c</p>
@@ -540,7 +540,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the access point.</p>
+             * <p>The access point ID.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -564,7 +564,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the NAS resource was created. The value is a UTC ISO 8601 string.</p>
+             * <p>The time when the NAS resource was created, in UTC ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-29T14:35:00Z</p>
@@ -586,7 +586,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the file system.</p>
+             * <p>The file system ID.</p>
              * 
              * <strong>example:</strong>
              * <p>bmcpfs-290tacda0jlotrqhssi</p>
@@ -597,7 +597,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the NAS resource was modified. The value is a UTC ISO 8601 string.</p>
+             * <p>The time when the NAS resource was modified, in UTC ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-29T14:35:01Z</p>
@@ -627,7 +627,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the NAS access point. The original value and case are retained and remain unchanged regardless of the CanWrite value.</p>
+             * <p>The status of the NAS access point. The original value and case are preserved and are not changed based on CanWrite.</p>
              * 
              * <strong>example:</strong>
              * <p>Active</p>

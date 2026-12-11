@@ -67,7 +67,7 @@ public class Location extends TeaModel {
         } 
 
         /**
-         * <p>The code location type. Valid values: OSS and NAS.</p>
+         * <p>The code address type. Valid values: OSS and NAS.</p>
          * 
          * <strong>example:</strong>
          * <p>OSS</p>
@@ -81,7 +81,7 @@ public class Location extends TeaModel {
          * <p>The code path.</p>
          * 
          * <strong>example:</strong>
-         * <p>oss://${bucket_name}.oss-${region}.aliyuncs.com/oss/location/path/</p>
+         * <p>{&quot;Endpoint&quot;:&quot;oss-cn-hangzhou.aliyuncs.com&quot;,&quot;Bucket&quot;:&quot;bucket-name&quot;,&quot;Key&quot;:&quot;/code/&quot;}</p>
          */
         public Builder locationValue(java.util.Map<String, ?> locationValue) {
             this.locationValue = locationValue;

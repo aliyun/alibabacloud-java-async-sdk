@@ -313,6 +313,9 @@ public class CapacityLock extends TeaModel {
 
         /**
          * <p>The ID of the capacity reservation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>crs-res-456</p>
          */
         public Builder crsReservationId(String crsReservationId) {
             this.crsReservationId = crsReservationId;
@@ -332,6 +335,9 @@ public class CapacityLock extends TeaModel {
 
         /**
          * <p>The expiration time of the capacity reservation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-31T08:00:00Z</p>
          */
         public Builder expireTime(String expireTime) {
             this.expireTime = expireTime;
@@ -340,6 +346,9 @@ public class CapacityLock extends TeaModel {
 
         /**
          * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-01T08:00:00Z</p>
          */
         public Builder gmtCreated(String gmtCreated) {
             this.gmtCreated = gmtCreated;
@@ -348,6 +357,9 @@ public class CapacityLock extends TeaModel {
 
         /**
          * <p>The modification time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-01T08:05:10Z</p>
          */
         public Builder gmtModified(String gmtModified) {
             this.gmtModified = gmtModified;
@@ -356,6 +368,9 @@ public class CapacityLock extends TeaModel {
 
         /**
          * <p>The ID of the capacity reservation lock record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12345</p>
          */
         public Builder id(String id) {
             this.id = id;
@@ -375,6 +390,9 @@ public class CapacityLock extends TeaModel {
 
         /**
          * <p>The time of the last reconciliation attempt.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-01T08:05:00Z</p>
          */
         public Builder lastReconcileAttemptTime(String lastReconcileAttemptTime) {
             this.lastReconcileAttemptTime = lastReconcileAttemptTime;
@@ -383,6 +401,9 @@ public class CapacityLock extends TeaModel {
 
         /**
          * <p>The last synchronization time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-01T08:05:10Z</p>
          */
         public Builder lastSyncTime(String lastSyncTime) {
             this.lastSyncTime = lastSyncTime;
@@ -391,6 +412,9 @@ public class CapacityLock extends TeaModel {
 
         /**
          * <p>The lock service provider.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ICR</p>
          */
         public Builder lockProvider(String lockProvider) {
             this.lockProvider = lockProvider;
@@ -410,6 +434,9 @@ public class CapacityLock extends TeaModel {
 
         /**
          * <p>The operator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>user-admin</p>
          */
         public Builder operator(String operator) {
             this.operator = operator;
@@ -418,6 +445,9 @@ public class CapacityLock extends TeaModel {
 
         /**
          * <p>The billing method.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>postpaid</p>
          */
         public Builder paymentType(String paymentType) {
             this.paymentType = paymentType;
@@ -448,6 +478,9 @@ public class CapacityLock extends TeaModel {
 
         /**
          * <p>The status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ACTIVE</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -456,6 +489,9 @@ public class CapacityLock extends TeaModel {
 
         /**
          * <p>The ID of the tenant.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
          */
         public Builder tenantId(String tenantId) {
             this.tenantId = tenantId;
