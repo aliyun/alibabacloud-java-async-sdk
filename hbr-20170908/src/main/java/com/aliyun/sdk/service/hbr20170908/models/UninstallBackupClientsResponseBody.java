@@ -130,7 +130,7 @@ public class UninstallBackupClientsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ECS instance statuses.</p>
+         * <p>The ECS instance status.</p>
          */
         public Builder instanceStatuses(java.util.List<InstanceStatuses> instanceStatuses) {
             this.instanceStatuses = instanceStatuses;
@@ -138,7 +138,7 @@ public class UninstallBackupClientsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.</p>
+         * <p>The returned message. If the request is successful, successful is returned. If the request fails, an error message is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -175,7 +175,7 @@ public class UninstallBackupClientsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.</p>
+         * <p>The ID of the asynchronous task. You can call the DescribeTask operation to query the task result.</p>
          * 
          * <strong>example:</strong>
          * <p>t-*********************</p>

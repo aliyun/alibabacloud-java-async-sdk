@@ -19,6 +19,7 @@ import com.aliyun.sdk.gateway.pop.models.*;
 public class UninstallBackupClientsRequest extends Request {
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ClientIds")
+    @Deprecated
     private java.util.Map<String, ?> clientIds;
 
     @com.aliyun.core.annotation.Query
@@ -35,6 +36,7 @@ public class UninstallBackupClientsRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceIds")
+    @Deprecated
     private java.util.Map<String, ?> instanceIds;
 
     private UninstallBackupClientsRequest(Builder builder) {
@@ -115,7 +117,7 @@ public class UninstallBackupClientsRequest extends Request {
         } 
 
         /**
-         * <p>The IDs of the backup clients. The total number of client IDs and ECS instance IDs cannot exceed 20. Otherwise, an error is reported.</p>
+         * <p>The list of backup client IDs. The total number of client IDs and ECS instance IDs cannot exceed 20. Otherwise, an error is reported. The actual data type of this parameter is a list of strings. Pass the value in JSON array format, such as [&quot;c-xxx1&quot;,&quot;c-xxx2&quot;]. If you pass the value in object format, a BadRequest error is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;c-*********************&quot;]</p>
@@ -128,7 +130,7 @@ public class UninstallBackupClientsRequest extends Request {
         }
 
         /**
-         * <p>The name of the role created in Resource Access Management (RAM) of the source account for cross-account backup.</p>
+         * <p>The name of the RAM role created in the source account for cross-account backup.</p>
          * 
          * <strong>example:</strong>
          * <p>BackupRole</p>
@@ -142,7 +144,7 @@ public class UninstallBackupClientsRequest extends Request {
         /**
          * <p>The cross-account backup type. Valid values: </p>
          * <ul>
-         * <li>SELF_ACCOUNT: backup within the current account</li>
+         * <li>SELF_ACCOUNT: current account backup</li>
          * <li>CROSS_ACCOUNT: cross-account backup</li>
          * </ul>
          * 
@@ -156,7 +158,7 @@ public class UninstallBackupClientsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the source account used for the cross-account backup feature.</p>
+         * <p>The ID of the source account used for cross-account backup.</p>
          * 
          * <strong>example:</strong>
          * <p>129349237xxxxx</p>
@@ -168,7 +170,7 @@ public class UninstallBackupClientsRequest extends Request {
         }
 
         /**
-         * <p>The ECS instance IDs. You can specify up to 20 instance IDs.</p>
+         * <p>The list of ECS instance IDs. The total number of ECS instance IDs and backup client IDs cannot exceed 20. Otherwise, an error is reported. The actual data type of this parameter is a list of strings. Pass the value in JSON array format, such as [&quot;i-xxx1&quot;,&quot;i-xxx2&quot;]. If you pass the value in object format, a BadRequest error is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;i-0xi5wj5*****v3j3bh2gj5&quot;]</p>

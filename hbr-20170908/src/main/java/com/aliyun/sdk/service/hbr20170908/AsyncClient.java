@@ -617,6 +617,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetBasicStatisticsResponse> getBasicStatistics(GetBasicStatisticsRequest request);
 
     /**
+     * @param request the request parameters of GetSnapshotErrorFileDownloadLink  GetSnapshotErrorFileDownloadLinkRequest
+     * @return GetSnapshotErrorFileDownloadLinkResponse
+     */
+    CompletableFuture<GetSnapshotErrorFileDownloadLinkResponse> getSnapshotErrorFileDownloadLink(GetSnapshotErrorFileDownloadLinkRequest request);
+
+    /**
      * @param request the request parameters of GetTempFileDownloadLink  GetTempFileDownloadLinkRequest
      * @return GetTempFileDownloadLinkResponse
      */
@@ -631,8 +637,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.</li>
-     * <li>You can call <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> to obtain the task result.</li>
+     * <li>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on ECS instances.</li>
+     * <li>You can obtain the task result by calling <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a>.</li>
      * <li>The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.</li>
      * </ul>
      * 
@@ -698,8 +704,8 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <ul>
      * <li>This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.</li>
-     * <li>You can call the DescribeTask operation to obtain the task result.</li>
-     * <li>The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.</li>
+     * <li>You can call the DescribeTask operation to query the task result.</li>
+     * <li>The task timeout period is 15 minutes. Wait 30 seconds after the task is created before you query the result for the first time, and then query the result every 30 seconds.</li>
      * </ul>
      * 
      * @param request the request parameters of UninstallBackupClients  UninstallBackupClientsRequest
@@ -809,7 +815,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <ul>
      * <li>This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.</li>
-     * <li>You can call DescribeTask to obtain the task result.</li>
+     * <li>You can call the DescribeTask operation to obtain the task result.</li>
      * <li>The task timeout period is 15 minutes.</li>
      * </ul>
      * 

@@ -19,6 +19,7 @@ import com.aliyun.sdk.gateway.pop.models.*;
 public class UpgradeBackupClientsRequest extends Request {
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ClientIds")
+    @Deprecated
     private java.util.Map<String, ?> clientIds;
 
     @com.aliyun.core.annotation.Query
@@ -35,6 +36,7 @@ public class UpgradeBackupClientsRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceIds")
+    @Deprecated
     private java.util.Map<String, ?> instanceIds;
 
     private UpgradeBackupClientsRequest(Builder builder) {
@@ -115,10 +117,10 @@ public class UpgradeBackupClientsRequest extends Request {
         } 
 
         /**
-         * <p>The IDs of the backup clients. The sum of the number of backup client IDs and ECS instance IDs cannot exceed 100.</p>
+         * <p>The list of backup client IDs. The total number of backup client IDs and ECS instance IDs cannot exceed 100. The actual data type of this parameter is a list of strings. Pass the value as a JSON array, such as [&quot;c-xxx1&quot;,&quot;c-xxx2&quot;]. If you pass the value as an object, a BadRequest error is returned.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;i-0xi5wj******3j3bh2gj5&quot;]</p>
+         * <p>[&quot;c-*********************&quot;]</p>
          */
         public Builder clientIds(java.util.Map<String, ?> clientIds) {
             String clientIdsShrink = shrink(clientIds, "ClientIds", "json");
@@ -128,7 +130,7 @@ public class UpgradeBackupClientsRequest extends Request {
         }
 
         /**
-         * <p>The name of the role created in the RAM of the source account for cross-account backup.</p>
+         * <p>The name of the RAM role created in the source account for cross-account backup.</p>
          * 
          * <strong>example:</strong>
          * <p>hbrcrossrole</p>
@@ -142,8 +144,8 @@ public class UpgradeBackupClientsRequest extends Request {
         /**
          * <p>The cross-account backup type. Valid values: </p>
          * <ul>
-         * <li>SELF_ACCOUNT: backup within the current account</li>
-         * <li>CROSS_ACCOUNT: cross-account backup</li>
+         * <li>SELF_ACCOUNT: Backs up data within the current account.</li>
+         * <li>CROSS_ACCOUNT: Backs up data across accounts.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -156,7 +158,7 @@ public class UpgradeBackupClientsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the source account used for the cross-account backup feature.</p>
+         * <p>The ID of the source account used for cross-account backup.</p>
          * 
          * <strong>example:</strong>
          * <p>1283948272xxxxx</p>
@@ -168,10 +170,10 @@ public class UpgradeBackupClientsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the ECS instances. The sum of the number of ECS instance IDs and backup client IDs cannot exceed 100.</p>
+         * <p>The list of ECS instance IDs. The total number of ECS instance IDs and backup client IDs cannot exceed 100. The actual data type of this parameter is a list of strings. Pass the value as a JSON array, such as [&quot;i-xxx1&quot;,&quot;i-xxx2&quot;]. If you pass the value as an object, a BadRequest error is returned.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;c-*********************&quot;]</p>
+         * <p>[&quot;i-0xi5wj******3j3bh2gj5&quot;]</p>
          */
         public Builder instanceIds(java.util.Map<String, ?> instanceIds) {
             String instanceIdsShrink = shrink(instanceIds, "InstanceIds", "json");

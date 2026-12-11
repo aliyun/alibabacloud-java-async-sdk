@@ -31,6 +31,7 @@ public class InstallBackupClientsRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceIds")
+    @Deprecated
     @com.aliyun.core.annotation.Validation(required = true)
     private java.util.Map<String, ?> instanceIds;
 
@@ -116,7 +117,7 @@ public class InstallBackupClientsRequest extends Request {
         /**
          * <p>The cross-account backup type. Valid values: </p>
          * <ul>
-         * <li>SELF_ACCOUNT: backup within the current account </li>
+         * <li>SELF_ACCOUNT: current account backup </li>
          * <li>CROSS_ACCOUNT: cross-account backup</li>
          * </ul>
          * 
@@ -142,7 +143,7 @@ public class InstallBackupClientsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the ECS instances. Up to 20 instance IDs are supported.</p>
+         * <p>The list of ECS instance IDs. You can specify up to 20 instance IDs. The actual data type of this parameter is a list of strings. Pass the value in JSON array format, such as [&quot;i-xxx1&quot;,&quot;i-xxx2&quot;]. If you pass the value in object format, a BadRequest error is returned.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -119,7 +119,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code. A value of 200 indicates that the request was successful.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -130,7 +130,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message that is returned. If the request was successful, <strong>successful</strong> is returned. If the request failed, an error message is returned.</p>
+         * <p>The returned message. A value of successful is returned for successful calls, and an error message is returned for failed calls.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -152,7 +152,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the snapshots.</p>
+         * <p>The collection of snapshot details.</p>
          */
         public Builder snapshots(java.util.List<Snapshots> snapshots) {
             this.snapshots = snapshots;
@@ -160,12 +160,10 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The request was successful.</p>
-         * </li>
-         * <li><p>false: The request failed.</p>
-         * </li>
+         * <li>true: Successful.</li>
+         * <li>false: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -517,7 +515,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the system disk is included.</p>
+             * <p>Indicates whether the system cloud disk is included.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -528,7 +526,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the source disk.</p>
+             * <p>The category of the source disk.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_essd</p>
@@ -539,7 +537,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the disk device.</p>
+             * <p>The name of the disk.</p>
              * 
              * <strong>example:</strong>
              * <p>/dev/xvdb</p>
@@ -550,7 +548,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mapping between devices and backup point IDs.</p>
+             * <p>The mapping between devices and restore point IDs.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -564,7 +562,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of disk IDs that are included in the backup point.</p>
+             * <p>The list of cloud disk IDs backed up by the restore point.</p>
              */
             public Builder diskIdList(java.util.List<String> diskIdList) {
                 this.diskIdList = diskIdList;
@@ -572,7 +570,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason for the downgrade.</p>
+             * <p>The reason for downgrade.</p>
              * 
              * <strong>example:</strong>
              * <p>HBR.NoRamRoleBound</p>
@@ -594,13 +592,10 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mapping between instance IDs and disk IDs.</p>
+             * <p>The mapping between instance IDs and cloud disk IDs.</p>
              * 
              * <strong>example:</strong>
-             * <p>{
-             *     &quot;i-bp1dlp0keohh7ids4uo6&quot;:&quot;d-bp1e6427vhd320hifvs&quot;,					 
-             *     &quot;i-bp1dlp0keohh7ids4uo6&quot;:&quot;d-bp1e6427vhd320hifvd&quot;
-             * }</p>
+             * <p>{&quot;i-bp1dlp0keohh7ids4uo6&quot;:&quot;d-bp1e6427vhd320hifvs&quot;}</p>
              */
             public Builder instanceIdWithDiskIdListMap(java.util.Map<String, ?> instanceIdWithDiskIdListMap) {
                 this.instanceIdWithDiskIdListMap = instanceIdWithDiskIdListMap;
@@ -630,7 +625,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the backup is created for the instant clone feature.</p>
+             * <p>Indicates whether the backup is created by the instant clone feature.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -641,7 +636,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of native snapshot IDs. The native snapshot IDs in this list have a one-to-one correspondence with the disk IDs in the DiskIdList.</p>
+             * <p>The list of snapshot IDs, which correspond one-to-one with DiskIdList.</p>
              */
             public Builder nativeSnapshotIdList(java.util.List<String> nativeSnapshotIdList) {
                 this.nativeSnapshotIdList = nativeSnapshotIdList;
@@ -649,7 +644,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the system disk.</p>
+             * <p>The ID of the system cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>d-bp1e6427vhd320hifvc</p>
@@ -682,7 +677,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the operating system. Valid values: linux, windows.</p>
+             * <p>The operating system type, such as Linux or Windows.</p>
              * 
              * <strong>example:</strong>
              * <p>windows</p>
@@ -704,7 +699,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operating system.</p>
+             * <p>The system platform.</p>
              * 
              * <strong>example:</strong>
              * <p>CentOS</p>
@@ -726,7 +721,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the disk is a system disk.</p>
+             * <p>Indicates whether the disk is a system cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1156,14 +1151,11 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The special retention type. This parameter is valid only for special retention backups. Valid values:</p>
+             * <p>The advanced retention type. This parameter is valid only for backups with advanced retention. Valid values:</p>
              * <ul>
-             * <li><p><strong>WEEKLY</strong>: weekly special retention backup</p>
-             * </li>
-             * <li><p><strong>MONTHLY</strong>: monthly special retention backup</p>
-             * </li>
-             * <li><p><strong>YEARLY</strong>: yearly special retention backup</p>
-             * </li>
+             * <li><strong>WEEKLY</strong>: Weekly advanced retention backup.</li>
+             * <li><strong>MONTHLY</strong>: Monthly advanced retention backup.</li>
+             * <li><strong>YEARLY</strong>: Yearly advanced retention backup.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1175,7 +1167,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message that is returned if the archiving fails.</p>
+             * <p>The archive error message.</p>
              * 
              * <strong>example:</strong>
              * <p>InternalError</p>
@@ -1186,7 +1178,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The archiving status.</p>
+             * <p>The archive status.</p>
              * 
              * <strong>example:</strong>
              * <p>ARCHIVED</p>
@@ -1197,7 +1189,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the archiving was triggered.</p>
+             * <p>The time when the archive is triggered.</p>
              * 
              * <strong>example:</strong>
              * <p>1763373304</p>
@@ -1208,7 +1200,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The backup type. The value <strong>COMPLETE</strong> indicates a full backup.</p>
+             * <p>The backup type. A value of <strong>COMPLETE</strong> indicates a full backup.</p>
              * 
              * <strong>example:</strong>
              * <p>COMPLETE</p>
@@ -1230,7 +1222,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the disk backup point can be deleted. This parameter is valid only if <strong>SourceType</strong> is set to <strong>UDM_ECS_DISK</strong>.</p>
+             * <p>Indicates whether the cloud disk backup point can be deleted. This parameter is valid only when SourceType is set to UDM_ECS_DISK.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1241,7 +1233,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the backup snapshot was completed. This value is a UNIX timestamp in seconds.</p>
+             * <p>The completion time of the backup snapshot. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1646895666</p>
@@ -1263,7 +1255,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the backup snapshot was created. This value is a UNIX timestamp in seconds.</p>
+             * <p>The creation time of the backup snapshot. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1642496679</p>
@@ -1274,7 +1266,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the snapshot.</p>
+             * <p>The snapshot details.</p>
              */
             public Builder detail(Detail detail) {
                 this.detail = detail;
@@ -1282,7 +1274,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the disk. The disk can be a cloud disk or a local disk.</p>
+             * <p>The ID of the cloud disk or local disk.</p>
              * 
              * <strong>example:</strong>
              * <p>d-2ze86h5fga5rfwxxa8ef</p>
@@ -1293,7 +1285,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the backup expires.</p>
+             * <p>The expiration time of the backup.</p>
              * 
              * <strong>example:</strong>
              * <p>1640334062</p>
@@ -1304,7 +1296,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the ECS instance.</p>
+             * <p>The ECS instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>i-bp1f0pe78dxizrsdcgxd</p>
@@ -1326,7 +1318,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the native snapshot.</p>
+             * <p>The ID of the snapshot.</p>
              * 
              * <strong>example:</strong>
              * <p>s-00047mg17p26x*****b</p>
@@ -1337,7 +1329,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the native snapshot.</p>
+             * <p>The snapshot information.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -1396,7 +1388,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp of the snapshot. This value is a UNIX timestamp in seconds.</p>
+             * <p>The timestamp of the snapshot. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1642496679</p>
@@ -1407,7 +1399,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The retention period of the snapshot in days.</p>
+             * <p>The retention period of the snapshot. Unit: days.</p>
              * 
              * <strong>example:</strong>
              * <p>7</p>
@@ -1440,14 +1432,11 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the data source. Valid values:</p>
+             * <p>The data source type. Valid values:</p>
              * <ul>
-             * <li><p><strong>UDM_ECS</strong>: ECS instance backup</p>
-             * </li>
-             * <li><p><strong>UDM_ECS_DISK</strong>: a disk backup subtask of an ECS instance backup</p>
-             * </li>
-             * <li><p><strong>UDM_DISK</strong>: disk backup</p>
-             * </li>
+             * <li><strong>UDM_ECS</strong>: Instance backup.</li>
+             * <li><strong>UDM_ECS_DISK</strong>: Cloud disk subtask for instance backup.</li>
+             * <li><strong>UDM_DISK</strong>: Cloud disk backup.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1459,7 +1448,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the snapshot was started. This value is a UNIX timestamp in seconds.</p>
+             * <p>The start time of the snapshot. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1554347313</p>
@@ -1470,14 +1459,11 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the backup snapshot. Valid values:</p>
+             * <p>The status of the backup snapshot job. Valid values:</p>
              * <ul>
-             * <li><p><strong>COMPLETE</strong>: The backup is successful.</p>
-             * </li>
-             * <li><p><strong>PARTIAL_COMPLETE</strong>: The backup is partially successful.</p>
-             * </li>
-             * <li><p><strong>FAILED</strong>: The backup failed.</p>
-             * </li>
+             * <li><strong>COMPLETE</strong>: Successful.</li>
+             * <li><strong>PARTIAL_COMPLETE</strong>: Partially successful.</li>
+             * <li><strong>FAILED</strong>: Failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1489,7 +1475,7 @@ public class DescribeUdmSnapshotsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the backup snapshot was updated. This value is a UNIX timestamp in seconds.</p>
+             * <p>The update time of the backup snapshot. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1642496679</p>

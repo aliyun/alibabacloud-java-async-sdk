@@ -145,7 +145,7 @@ public class DescribeRestoreJobs2ResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code. A status code of 200 indicates that the request is successful.</p>
+         * <p>The return code. A value of 200 indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -156,7 +156,7 @@ public class DescribeRestoreJobs2ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned. If the request is successful, successful is returned. If the request fails, an error message is returned.</p>
+         * <p>The return message. If the request is successful, &quot;successful&quot; is returned. If the request fails, an error message is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -189,7 +189,7 @@ public class DescribeRestoreJobs2ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -223,7 +223,7 @@ public class DescribeRestoreJobs2ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
