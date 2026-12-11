@@ -122,6 +122,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("OrderStartTime")
     private Long orderStartTime;
 
+    @com.aliyun.core.annotation.NameInMap("OwnerUserId")
+    private Long ownerUserId;
+
     @com.aliyun.core.annotation.NameInMap("PendingResult")
     private String pendingResult;
 
@@ -197,6 +200,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         this.orderEndTime = builder.orderEndTime;
         this.orderProgress = builder.orderProgress;
         this.orderStartTime = builder.orderStartTime;
+        this.ownerUserId = builder.ownerUserId;
         this.pendingResult = builder.pendingResult;
         this.province = builder.province;
         this.requestId = builder.requestId;
@@ -470,6 +474,13 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     }
 
     /**
+     * @return ownerUserId
+     */
+    public Long getOwnerUserId() {
+        return this.ownerUserId;
+    }
+
+    /**
      * @return pendingResult
      */
     public String getPendingResult() {
@@ -596,6 +607,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         private Long orderEndTime; 
         private String orderProgress; 
         private Long orderStartTime; 
+        private Long ownerUserId; 
         private String pendingResult; 
         private String province; 
         private String requestId; 
@@ -649,6 +661,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             this.orderEndTime = model.orderEndTime;
             this.orderProgress = model.orderProgress;
             this.orderStartTime = model.orderStartTime;
+            this.ownerUserId = model.ownerUserId;
             this.pendingResult = model.pendingResult;
             this.province = model.province;
             this.requestId = model.requestId;
@@ -680,7 +693,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the current version includes automatic hosting. Valid values:</p>
+         * <p>Specifies whether the current version includes automatic hosting. Valid values:</p>
          * <ul>
          * <li>1: Included.</li>
          * <li>0: Not included.</li>
@@ -710,7 +723,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The average waiting time for issuing a certificate of this specification, in seconds.</p>
+         * <p>The average waiting time for issuing a certificate of this specification. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -732,7 +745,12 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The global certificate ID. The format is Certificate ID + &quot;-&quot; + Site region ID. This ID is commonly used across various Alibaba Cloud services. For the China site, the format is Certificate ID + &quot;-cn-hangzhou&quot;. For the international site, the format is Certificate ID + &quot;-ap-southeast-1&quot;. For example, if the certificate ID is 123, the CertIdentifier for the China site is &quot;123-cn-hangzhou&quot;, and for the international site, it is &quot;123-ap-southeast-1&quot;.</p>
+         * <p>The global certificate ID. The format is Certificate ID + &quot;-&quot; + Site region ID. This ID is commonly used across various Alibaba Cloud services.</p>
+         * <ul>
+         * <li>For the Chinese site, the format is Certificate ID + &quot;-cn-hangzhou&quot;.</li>
+         * <li>For the international site, the format is Certificate ID + &quot;-ap-southeast-1&quot;.
+         * For example, if the certificate ID is 123, the CertIdentifier for the Chinese site is &quot;123-cn-hangzhou&quot;, and for the international site, it is &quot;123-ap-southeast-1&quot;.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>22783111-cn-hangzhou</p>
@@ -743,7 +761,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the certificate.</p>
+         * <p>The certificate ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890</p>
@@ -765,7 +783,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The expiration time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.</p>
+         * <p>The end time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>1801324800000</p>
@@ -798,11 +816,11 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the certificate. Valid values:</p>
+         * <p>The certificate status. Valid values:</p>
          * <ul>
          * <li><strong>issued</strong>: Issued.</li>
          * <li><strong>revoked</strong>: Revoked.</li>
-         * <li><strong>willExpire</strong>: Expiring soon.</li>
+         * <li><strong>willExpire</strong>: About to expire.</li>
          * <li><strong>expired</strong>: Expired.</li>
          * </ul>
          * 
@@ -815,7 +833,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the certificate. Valid values: DV, OV, and EV.</p>
+         * <p>The certificate type. Valid values: DV, OV, and EV.</p>
          * 
          * <strong>example:</strong>
          * <p>DV</p>
@@ -837,7 +855,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the company information.</p>
+         * <p>The company information ID.</p>
          * 
          * <strong>example:</strong>
          * <p>47305</p>
@@ -938,7 +956,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The method used to generate the CSR. Valid values:</p>
+         * <p>The CSR generation method. Valid values:</p>
          * <ul>
          * <li>online: Generated by the system. The Csr field is ignored.</li>
          * <li>upload: Uploaded by the user. The Csr field is required.</li>
@@ -986,9 +1004,9 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the instance. Valid values:</p>
+         * <p>The instance type. Valid values:</p>
          * <ul>
-         * <li>BUY: Official certificate.</li>
+         * <li>BUY: Formal certificate.</li>
          * <li>TEST: Test certificate.</li>
          * </ul>
          * 
@@ -1001,7 +1019,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The algorithm of the certificate. Valid values:</p>
+         * <p>The certificate algorithm. Valid values:</p>
          * <ul>
          * <li><strong>RSA_2048</strong></li>
          * <li><strong>RSA_3072</strong></li>
@@ -1019,7 +1037,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the domain name monitoring quota can be expanded. Valid values:</p>
+         * <p>Specifies whether the domain name monitoring quota can be expanded. Valid values:</p>
          * <ul>
          * <li>1: Yes.</li>
          * <li>0: No.</li>
@@ -1056,7 +1074,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The progress of the order.</p>
+         * <p>The order progress.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -1081,13 +1099,24 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The start time of the instance purchase. The value is a timestamp accurate to seconds, used to determine the time limit for refunds.</p>
+         * <p>The start time of the instance purchase. The value is a timestamp accurate to seconds and is used to determine the refund time limit.</p>
          * 
          * <strong>example:</strong>
          * <p>1801324800000</p>
          */
         public Builder orderStartTime(Long orderStartTime) {
             this.orderStartTime = orderStartTime;
+            return this;
+        }
+
+        /**
+         * <p>The account ID of the sharer. This parameter is returned only for shared resources, not for self-owned resources.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        public Builder ownerUserId(Long ownerUserId) {
+            this.ownerUserId = ownerUserId;
             return this;
         }
 
@@ -1114,7 +1143,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</p>
+         * <p>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</p>
          * 
          * <strong>example:</strong>
          * <p>B2CE1D02-6D5E-56E5-A9BD-EE288255C7F9</p>
@@ -1125,7 +1154,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-aek****wia</p>
@@ -1136,7 +1165,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The specifications of the purchased instance.</p>
+         * <p>The purchased instance specifications.</p>
          * 
          * <strong>example:</strong>
          * <p>ss.dv.t</p>
@@ -1149,13 +1178,13 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         /**
          * <p>The instance status. Valid values:</p>
          * <ul>
-         * <li><strong>inactive</strong>: Pending use.</li>
-         * <li><strong>pending</strong>: Under review. The latest certificate is committed for review.</li>
-         * <li><strong>willExpire</strong>: The instance is expiring soon.</li>
+         * <li><strong>inactive</strong>: Unused.</li>
+         * <li><strong>pending</strong>: Under review. The latest certificate is submitted for review.</li>
+         * <li><strong>willExpire</strong>: The instance is about to expire.</li>
          * <li><strong>expired</strong>: The instance has expired.</li>
          * <li><strong>refund</strong>: Refunded.</li>
          * <li><strong>normal</strong>: Normal.</li>
-         * <li><strong>closed</strong>: Shutdown and unavailable.</li>
+         * <li><strong>closed</strong>: Closed and unavailable.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1197,14 +1226,11 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The upgrade status of the instance. Valid values:</p>
+         * <p>The instance upgrade status. Valid values:</p>
          * <ul>
-         * <li><p>none: The instance is not upgraded.</p>
-         * </li>
-         * <li><p>payed: The instance upgrade has been paid.</p>
-         * </li>
-         * <li><p>issued: The latest certificate has been issued for the instance upgrade.</p>
-         * </li>
+         * <li>none: The instance is not upgraded.</li>
+         * <li>payed: The instance upgrade is paid.</li>
+         * <li>issued: The latest certificate for the instance upgrade is issued.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1366,7 +1392,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
              * <p>The type of the DingTalk group for expert services. Valid values:</p>
              * <ul>
              * <li>expedite: Application assistance.</li>
-             * <li>remote: Offline deployment.</li>
+             * <li>remote: On-premises deployment.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1513,7 +1539,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The CNAME record value for validation-free authorization. This value may be empty.</p>
+             * <p>The CNAME record value for validation-free authorization. This parameter may be empty.</p>
              * 
              * <strong>example:</strong>
              * <p>123.com</p>
@@ -1557,7 +1583,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The host record.</p>
+             * <p>The DNS record name.</p>
              * 
              * <strong>example:</strong>
              * <p>@</p>
@@ -1579,7 +1605,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the host record for validation.</p>
+             * <p>The value of the DNS record for validation.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -1649,7 +1675,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The key of the tag.</p>
+             * <p>The tag key.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -1660,7 +1686,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the tag.</p>
+             * <p>The tag value.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>

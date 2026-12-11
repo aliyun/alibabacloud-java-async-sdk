@@ -87,7 +87,7 @@ public class AddCloudAccessRequest extends Request {
         } 
 
         /**
-         * <p>The cloud service provider. Currently, only Tencent Cloud (<strong>Tencent</strong>) is supported. Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.</p>
+         * <p>The cloud service provider. Currently, only Tencent Cloud (<strong>Tencent</strong>) is supported. Note: This parameter is actually required. If it is not provided, the API returns a MissingParameter (400) error.</p>
          * 
          * <strong>example:</strong>
          * <p>Tencent</p>
@@ -99,10 +99,10 @@ public class AddCloudAccessRequest extends Request {
         }
 
         /**
-         * <p>The secret ID for accessing the cloud resource set. Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.</p>
+         * <p>The secret ID for accessing cloud resource sets. Note: This parameter is actually required. If it is not provided, the API returns a MissingParameter (400) error.</p>
          * 
          * <strong>example:</strong>
-         * <p>xcxx</p>
+         * <p>SecretId</p>
          */
         public Builder secretId(String secretId) {
             this.putQueryParameter("SecretId", secretId);
@@ -111,23 +111,23 @@ public class AddCloudAccessRequest extends Request {
         }
 
         /**
-         * <p>The access key secret. Valid values:</p>
+         * <p>The secret of the access key. Valid values:</p>
          * <ol>
          * <li>If AkType is set to primary:</li>
          * </ol>
          * <ul>
-         * <li><strong>Tencent</strong>: The SecretAccessKey of the primary account.</li>
+         * <li><strong>Tencent</strong>: the SecretAccessKey of the primary account</li>
          * </ul>
          * <ol start="2">
          * <li>If AkType is set to sub:</li>
          * </ol>
          * <ul>
-         * <li><strong>Tencent</strong>: The SecretAccessKey of the sub-account.</li>
+         * <li><strong>Tencent</strong>: the SecretAccessKey of the sub-account</li>
          * </ul>
-         * <p>Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.</p>
+         * <p>Note: This parameter is actually required. If it is not provided, the API returns a MissingParameter (400) error.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>SecretKey</p>
          */
         public Builder secretKey(String secretKey) {
             this.putQueryParameter("SecretKey", secretKey);

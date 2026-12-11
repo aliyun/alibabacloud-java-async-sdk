@@ -145,9 +145,9 @@ public class ListCertificatesRequest extends Request {
         /**
          * <p>The source of the certificate. Valid values:</p>
          * <ul>
-         * <li>BUY: a formal certificate.</li>
-         * <li>TEST: a test certificate.</li>
-         * <li>UPLOAD: an uploaded certificate.</li>
+         * <li>BUY: Purchased certificate.</li>
+         * <li>TEST: Test certificate.</li>
+         * <li>UPLOAD: Uploaded certificate.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -164,7 +164,7 @@ public class ListCertificatesRequest extends Request {
          * <ul>
          * <li><strong>issued</strong>: Issued.</li>
          * <li><strong>revoked</strong>: Revoked.</li>
-         * <li><strong>willExpire</strong>: About to expire.</li>
+         * <li><strong>willExpire</strong>: Expiring soon.</li>
          * <li><strong>expired</strong>: Expired.</li>
          * </ul>
          * 
@@ -178,7 +178,7 @@ public class ListCertificatesRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -202,7 +202,7 @@ public class ListCertificatesRequest extends Request {
         }
 
         /**
-         * <p>The keyword for fuzzy match. The keyword is matched against domain names, names, and corresponding resource IDs.</p>
+         * <p>The keyword for fuzzy match. It matches domain names, certificate names, and corresponding resource IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

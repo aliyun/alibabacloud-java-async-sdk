@@ -59,7 +59,7 @@ public class GetInstanceSummaryRequest extends Request {
         } 
 
         /**
-         * <p>The instance type. Valid values: BUY: a paid certificate. TEST: a test certificate.</p>
+         * <p>The instance type. Valid values: BUY: official certificate. TEST: test certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>TEST</p>

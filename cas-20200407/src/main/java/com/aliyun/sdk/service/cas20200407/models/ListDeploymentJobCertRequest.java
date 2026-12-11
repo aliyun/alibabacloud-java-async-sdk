@@ -60,7 +60,7 @@ public class ListDeploymentJobCertRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the deployment task. You can call the <a href="https://help.aliyun.com/document_detail/2712234.html">CreateDeploymentJob</a> operation to obtain the ID of a deployment task from the <strong>JobId</strong> parameter. You can also call the <a href="https://help.aliyun.com/document_detail/2712223.html">ListDeploymentJob</a> operation to obtain the ID of a deployment task.</p>
+         * <p>The ID of the deployment task. The ID is the task <strong>ID</strong> returned by <a href="https://help.aliyun.com/document_detail/2712234.html">CreateDeploymentJob</a>. You can also obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2712223.html">ListDeploymentJob</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

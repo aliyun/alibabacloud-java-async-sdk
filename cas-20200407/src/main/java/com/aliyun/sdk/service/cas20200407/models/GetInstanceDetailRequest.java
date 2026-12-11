@@ -22,9 +22,14 @@ public class GetInstanceDetailRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String instanceId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("OwnerUserId")
+    private Long ownerUserId;
+
     private GetInstanceDetailRequest(Builder builder) {
         super(builder);
         this.instanceId = builder.instanceId;
+        this.ownerUserId = builder.ownerUserId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class GetInstanceDetailRequest extends Request {
         return this.instanceId;
     }
 
+    /**
+     * @return ownerUserId
+     */
+    public Long getOwnerUserId() {
+        return this.ownerUserId;
+    }
+
     public static final class Builder extends Request.Builder<GetInstanceDetailRequest, Builder> {
         private String instanceId; 
+        private Long ownerUserId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class GetInstanceDetailRequest extends Request {
         private Builder(GetInstanceDetailRequest request) {
             super(request);
             this.instanceId = request.instanceId;
+            this.ownerUserId = request.ownerUserId;
         } 
 
         /**
@@ -69,6 +83,18 @@ public class GetInstanceDetailRequest extends Request {
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
             this.instanceId = instanceId;
+            return this;
+        }
+
+        /**
+         * <p>The Alibaba Cloud account ID of the instance owner. When you query a shared instance, you can specify the account ID of the sharer. If this parameter is not specified, the server identifies the instance ownership based on the instance ID and the current identity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        public Builder ownerUserId(Long ownerUserId) {
+            this.putQueryParameter("OwnerUserId", ownerUserId);
+            this.ownerUserId = ownerUserId;
             return this;
         }
 

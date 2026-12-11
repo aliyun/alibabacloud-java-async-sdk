@@ -213,7 +213,7 @@ public class ListInstancesRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether the instance is managed. Valid values:</p>
+         * <p>The hosting status. Valid values:</p>
          * <ul>
          * <li>1: Managed.</li>
          * <li>0: Unmanaged.</li>
@@ -245,7 +245,7 @@ public class ListInstancesRequest extends Request {
          * <ul>
          * <li><strong>issued</strong>: Issued.</li>
          * <li><strong>revoked</strong>: Revoked.</li>
-         * <li><strong>willExpire</strong>: Expiring soon.</li>
+         * <li><strong>willExpire</strong>: About to expire.</li>
          * <li><strong>expired</strong>: Expired.</li>
          * </ul>
          * 
@@ -271,7 +271,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The paging Settings for the current page number in a paged query. Default value: <strong>1</strong>.</p>
+         * <p>The paging Settings for the page number of the current page in a paged query. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -283,11 +283,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The instance type. Valid values:</p>
-         * <ul>
-         * <li>BUY: Official certificate.</li>
-         * <li>TEST: Test certificate.</li>
-         * </ul>
+         * <p>The instance type. Valid values: BUY (formal certificate) and TEST (test certificate).</p>
          * 
          * <strong>example:</strong>
          * <p>BUY</p>
@@ -299,7 +295,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The keyword for fuzzy search. It matches domain names, instance names, or corresponding resource IDs.</p>
+         * <p>The keyword for fuzzy match. It matches domain names, instance names, or resource IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -311,7 +307,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-ae******4wia</p>
@@ -355,11 +351,11 @@ public class ListInstancesRequest extends Request {
          * <ul>
          * <li><strong>inactive</strong>: Pending.</li>
          * <li><strong>pending</strong>: Under review. The latest certificate is submitted for review.</li>
-         * <li><strong>willExpire</strong>: Expiring soon.</li>
-         * <li><strong>expired</strong>: Expired.</li>
+         * <li><strong>willExpire</strong>: The instance is about to expire.</li>
+         * <li><strong>expired</strong>: The instance has expired.</li>
          * <li><strong>refund</strong>: Refunded.</li>
          * <li><strong>normal</strong>: Normal.</li>
-         * <li><strong>closed</strong>: Closed. The instance cannot be used.</li>
+         * <li><strong>closed</strong>: Closed and unavailable.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -372,7 +368,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The edition. Valid values: basic, standard, professional, and ultimate.</p>
+         * <p>The edition type. Valid values: basic (Basic Edition), standard (Standard Edition), professional (Professional Edition), and ultimate (Ultimate Edition).</p>
          * 
          * <strong>example:</strong>
          * <p>professional</p>

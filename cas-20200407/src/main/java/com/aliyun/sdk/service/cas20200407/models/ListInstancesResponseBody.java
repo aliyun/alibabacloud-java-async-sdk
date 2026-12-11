@@ -132,7 +132,7 @@ public class ListInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The current page number displayed during paging in a paged query.</p>
+         * <p>The current page number for paging in the paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -143,7 +143,7 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of unmanaged instances.</p>
+         * <p>The number of instances for which hosting is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -154,7 +154,7 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of managed instances.</p>
+         * <p>The number of instances for which hosting is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -184,7 +184,7 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of records returned on each page.</p>
+         * <p>The number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -281,6 +281,9 @@ public class ListInstancesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("OrderStartTime")
         private Long orderStartTime;
 
+        @com.aliyun.core.annotation.NameInMap("OwnerUserId")
+        private Long ownerUserId;
+
         @com.aliyun.core.annotation.NameInMap("PendingResult")
         private String pendingResult;
 
@@ -324,6 +327,7 @@ public class ListInstancesResponseBody extends TeaModel {
             this.keyAlgorithm = builder.keyAlgorithm;
             this.orderEndTime = builder.orderEndTime;
             this.orderStartTime = builder.orderStartTime;
+            this.ownerUserId = builder.ownerUserId;
             this.pendingResult = builder.pendingResult;
             this.resourceGroupId = builder.resourceGroupId;
             this.spec = builder.spec;
@@ -489,6 +493,13 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
+         * @return ownerUserId
+         */
+        public Long getOwnerUserId() {
+            return this.ownerUserId;
+        }
+
+        /**
          * @return pendingResult
          */
         public String getPendingResult() {
@@ -559,6 +570,7 @@ public class ListInstancesResponseBody extends TeaModel {
             private String keyAlgorithm; 
             private Long orderEndTime; 
             private Long orderStartTime; 
+            private Long ownerUserId; 
             private String pendingResult; 
             private String resourceGroupId; 
             private String spec; 
@@ -592,6 +604,7 @@ public class ListInstancesResponseBody extends TeaModel {
                 this.keyAlgorithm = model.keyAlgorithm;
                 this.orderEndTime = model.orderEndTime;
                 this.orderStartTime = model.orderStartTime;
+                this.ownerUserId = model.ownerUserId;
                 this.pendingResult = model.pendingResult;
                 this.resourceGroupId = model.resourceGroupId;
                 this.spec = model.spec;
@@ -602,7 +615,7 @@ public class ListInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether automatic management is enabled. Valid values:</p>
+             * <p>Specifies whether automatic hosting is enabled. Valid values:</p>
              * <ul>
              * <li>enable: Enabled.</li>
              * <li>disable: Disabled.</li>
@@ -620,7 +633,7 @@ public class ListInstancesResponseBody extends TeaModel {
              * <p>The auto-renewal status. Valid values:</p>
              * <ul>
              * <li><strong>enable</strong>: Auto-renewal.</li>
-             * <li><strong>disable</strong>: Manual renewal. You will receive a notification in the console before the instance expires.</li>
+             * <li><strong>disable</strong>: Manual renewal. An internal message is sent before the instance expires.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -632,7 +645,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The CA brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.</p>
+             * <p>The certification authority (CA) brand, such as WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, or Alibaba.</p>
              * 
              * <strong>example:</strong>
              * <p>DigiCert</p>
@@ -643,12 +656,12 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The global certificate ID. The format is Certificate ID + &quot;-&quot; + Site region ID. It is commonly used in various Alibaba Cloud services.</p>
+             * <p>The global certificate ID. The format is Certificate ID + &quot;-&quot; + Site region ID. This ID is commonly used across Alibaba Cloud services.</p>
              * <ul>
              * <li>For the China site, the format is Certificate ID + &quot;-cn-hangzhou&quot;.</li>
-             * <li>For the international site, the format is Certificate ID + &quot;-ap-southeast-1&quot;.</li>
+             * <li>For the International site, the format is Certificate ID + &quot;-ap-southeast-1&quot;.</li>
              * </ul>
-             * <p>For example, if the certificate ID is 123, the CertIdentifier for the China site is &quot;123-cn-hangzhou&quot;, and for the international site, it is &quot;123-ap-southeast-1&quot;.</p>
+             * <p>For example, if the certificate ID is 123, the CertIdentifier for the China site is &quot;123-cn-hangzhou&quot;, and the CertIdentifier for the International site is &quot;123-ap-southeast-1&quot;.</p>
              * 
              * <strong>example:</strong>
              * <p>21795675-cn-hangzhou</p>
@@ -670,7 +683,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The certificate ID.</p>
+             * <p>The ID of the certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>18541349</p>
@@ -681,7 +694,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The certificate name.</p>
+             * <p>The name of the certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>cert-13216408</p>
@@ -692,7 +705,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of the latest certificate. The value is a timestamp accurate to seconds. If the certificate is not issued, this parameter is empty.</p>
+             * <p>The end time of the latest certificate. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, an empty value is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>1801324800000</p>
@@ -703,7 +716,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the latest certificate. The value is a timestamp accurate to seconds. If the certificate is not issued, this parameter is empty.</p>
+             * <p>The start time of the latest certificate. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, an empty value is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>1776988800000</p>
@@ -714,7 +727,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The revocation time of the latest certificate. The value is a timestamp accurate to seconds.</p>
+             * <p>The revocation time of the latest certificate. The value is a UNIX timestamp accurate to seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1801324800000</p>
@@ -729,7 +742,7 @@ public class ListInstancesResponseBody extends TeaModel {
              * <ul>
              * <li><strong>issued</strong>: Issued.</li>
              * <li><strong>revoked</strong>: Revoked.</li>
-             * <li><strong>willExpire</strong>: Expiring soon.</li>
+             * <li><strong>willExpire</strong>: About to expire.</li>
              * <li><strong>expired</strong>: Expired.</li>
              * </ul>
              * 
@@ -775,7 +788,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.</p>
+             * <p>The expiration time of the instance. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, an empty value is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>1801324800000</p>
@@ -786,7 +799,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID.</p>
+             * <p>The ID of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>cas_dv-cn-123</p>
@@ -797,7 +810,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.</p>
+             * <p>The start time of the instance. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, an empty value is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>1801324800000</p>
@@ -808,11 +821,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance type. Valid values:</p>
-             * <ul>
-             * <li>BUY: Official certificate.</li>
-             * <li>TEST: Test certificate.</li>
-             * </ul>
+             * <p>The instance type. Valid values: BUY (formal certificate) and TEST (test certificate).</p>
              * 
              * <strong>example:</strong>
              * <p>BUY</p>
@@ -841,7 +850,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the instance purchase. The value is a timestamp accurate to seconds. This parameter is used to determine the purchase duration of the instance.</p>
+             * <p>The end time of the instance purchase. The value is a UNIX timestamp accurate to seconds. This parameter is used to determine the purchase duration of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1801324800000</p>
@@ -852,13 +861,24 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the instance purchase. The value is a timestamp accurate to seconds. This parameter is used to determine the refund time limit.</p>
+             * <p>The start time of the instance purchase. The value is a UNIX timestamp accurate to seconds. This parameter is used to determine the refund time limit.</p>
              * 
              * <strong>example:</strong>
              * <p>1801324800000</p>
              */
             public Builder orderStartTime(Long orderStartTime) {
                 this.orderStartTime = orderStartTime;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the source account for sharing. This parameter is returned only for shared resources, not for self-owned resources.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
+             */
+            public Builder ownerUserId(Long ownerUserId) {
+                this.ownerUserId = ownerUserId;
                 return this;
             }
 
@@ -874,7 +894,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group.</p>
+             * <p>The resource group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -900,11 +920,11 @@ public class ListInstancesResponseBody extends TeaModel {
              * <ul>
              * <li><strong>inactive</strong>: Pending.</li>
              * <li><strong>pending</strong>: Under review. The latest certificate is submitted for review.</li>
-             * <li><strong>willExpire</strong>: Expiring soon.</li>
-             * <li><strong>expired</strong>: Expired.</li>
+             * <li><strong>willExpire</strong>: The instance is about to expire.</li>
+             * <li><strong>expired</strong>: The instance has expired.</li>
              * <li><strong>refund</strong>: Refunded.</li>
              * <li><strong>normal</strong>: Normal.</li>
-             * <li><strong>closed</strong>: Closed. The instance cannot be used.</li>
+             * <li><strong>closed</strong>: Closed and unavailable.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -916,7 +936,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of cloud services where the latest certificate is deployed.</p>
+             * <p>The list of cloud services to which the latest certificate is deployed.</p>
              */
             public Builder usingProductList(java.util.List<String> usingProductList) {
                 this.usingProductList = usingProductList;
@@ -924,7 +944,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The edition. Valid values: basic, standard, professional, and ultimate.</p>
+             * <p>The edition type. Valid values: basic, standard, professional, and ultimate.</p>
              * 
              * <strong>example:</strong>
              * <p>professional</p>
