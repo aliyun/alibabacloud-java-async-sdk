@@ -90,7 +90,7 @@ public class ReportNodeStatusRequest extends Request {
         } 
 
         /**
-         * <p>The detailed description of the exception.</p>
+         * <p>The detailed description of the issue.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,11 +103,7 @@ public class ReportNodeStatusRequest extends Request {
         }
 
         /**
-         * <p>The diagnosis type. Valid values:</p>
-         * <ul>
-         * <li>QUICK: quick diagnosis</li>
-         * <li>COMPREHENSIVE: comprehensive diagnosis</li>
-         * </ul>
+         * <p>The diagnosis type. Currently, only COMPREHENSIVE (comprehensive diagnosis) is supported. Specifying QUICK returns a 400 error (Only COMPREHENSIVE diagnosis type is supported). The actual supported values are subject to the server.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -120,11 +116,11 @@ public class ReportNodeStatusRequest extends Request {
         }
 
         /**
-         * <p>The node ID.</p>
+         * <p>The node ID. You can report multiple nodes at a time by separating node IDs with commas, such as e01-eowpxmsldd,e01-eowpxmslxx. A maximum of 20 nodes can be reported at a time. If only one ID is specified, a single node is reported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>e01-eowpxmsldd</p>
+         * <p>e01-eowpxmsldd,e01-eowpxmslxx</p>
          */
         public Builder nodeId(String nodeId) {
             this.putBodyParameter("NodeId", nodeId);

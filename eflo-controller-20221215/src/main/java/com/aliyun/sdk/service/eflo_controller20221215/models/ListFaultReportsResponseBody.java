@@ -104,7 +104,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token.</p>
+         * <p>The NextToken pagination parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>DA4F08D</p>
@@ -115,7 +115,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The fault report details.</p>
+         * <p>The report details.</p>
          */
         public Builder reports(java.util.List<Reports> reports) {
             this.reports = reports;
@@ -123,7 +123,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>DA4F08D4-DA54-5407-84B9-108C71D75B17</p>
@@ -152,6 +152,9 @@ public class ListFaultReportsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Description")
         private String description;
 
+        @com.aliyun.core.annotation.NameInMap("DiagnosisResult")
+        private String diagnosisResult;
+
         @com.aliyun.core.annotation.NameInMap("DiagnosisType")
         private String diagnosisType;
 
@@ -170,6 +173,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
         private Reports(Builder builder) {
             this.createTime = builder.createTime;
             this.description = builder.description;
+            this.diagnosisResult = builder.diagnosisResult;
             this.diagnosisType = builder.diagnosisType;
             this.finishTime = builder.finishTime;
             this.nodeId = builder.nodeId;
@@ -197,6 +201,13 @@ public class ListFaultReportsResponseBody extends TeaModel {
          */
         public String getDescription() {
             return this.description;
+        }
+
+        /**
+         * @return diagnosisResult
+         */
+        public String getDiagnosisResult() {
+            return this.diagnosisResult;
         }
 
         /**
@@ -237,6 +248,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
         public static final class Builder {
             private String createTime; 
             private String description; 
+            private String diagnosisResult; 
             private String diagnosisType; 
             private String finishTime; 
             private String nodeId; 
@@ -249,6 +261,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
             private Builder(Reports model) {
                 this.createTime = model.createTime;
                 this.description = model.description;
+                this.diagnosisResult = model.diagnosisResult;
                 this.diagnosisType = model.diagnosisType;
                 this.finishTime = model.finishTime;
                 this.nodeId = model.nodeId;
@@ -257,7 +270,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the fault report was created. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the fault report was created. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-11-07 17:41:33</p>
@@ -279,7 +292,18 @@ public class ListFaultReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The diagnosis type.</p>
+             * <p>The fault type in the diagnosis result. The value is in Chinese for the China site and in English for the international site.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>主板故障</p>
+             */
+            public Builder diagnosisResult(String diagnosisResult) {
+                this.diagnosisResult = diagnosisResult;
+                return this;
+            }
+
+            /**
+             * <p>The type of diagnosis.</p>
              * 
              * <strong>example:</strong>
              * <p>QUICK</p>
@@ -290,7 +314,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the fault report was resolved. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the processing of the fault report was completed. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-11-07 17:41:33</p>
@@ -301,7 +325,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node ID.</p>
+             * <p>The ID of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>e01-3A244BE3</p>
@@ -312,7 +336,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fault report ID.</p>
+             * <p>The ID of the fault report.</p>
              * 
              * <strong>example:</strong>
              * <p>100184932123</p>

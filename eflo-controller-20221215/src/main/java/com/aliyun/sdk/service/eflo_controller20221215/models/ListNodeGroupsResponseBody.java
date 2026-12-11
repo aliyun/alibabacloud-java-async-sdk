@@ -80,7 +80,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The node group information in the cluster.</p>
+         * <p>The node group information of the cluster.</p>
          */
         public Builder groups(java.util.List<Groups> groups) {
             this.groups = groups;
@@ -88,7 +88,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next page. Include this token in the request to retrieve the next page.</p>
+         * <p>The pagination token for the next page. Include this value in the request to retrieve the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>563d42ae0b17572449ec8c97f7f66069</p>
@@ -346,7 +346,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time in the ISO 8601 format.</p>
+             * <p>The creation time in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-02-27T13:16:31.599</p>
@@ -368,7 +368,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether file system mounting is supported.</p>
+             * <p>Indicates whether file storage mounting is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -423,7 +423,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The machine type.</p>
+             * <p>The instance type.</p>
              * 
              * <strong>example:</strong>
              * <p>efg1.nvga1n</p>
@@ -445,7 +445,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time in the ISO 8601 format.</p>
+             * <p>The update time in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-09-22T00:03:05.114</p>
@@ -456,7 +456,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether GPU virtualization splitting is supported.</p>
+             * <p>Indicates whether vGPU splitting is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>

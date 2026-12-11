@@ -383,7 +383,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.</p>
+     * <p>Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.</p>
      * 
      * @param request the request parameters of DescribeFaultReport  DescribeFaultReportRequest
      * @return DescribeFaultReportResponse
@@ -1078,7 +1078,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</p>
+     * <ol>
+     * <li>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</li>
+     * <li>When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.</li>
+     * </ol>
      * 
      * @param request the request parameters of ReportNodeStatus  ReportNodeStatusRequest
      * @return ReportNodeStatusResponse

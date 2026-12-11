@@ -136,12 +136,12 @@ public class ListNodeGroupsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page during paging in a paged query. Maximum value: 100.</p>
+         * <p>The maximum number of entries to return per page in a paged query. This parameter is used for paging. Maximum value: 100.</p>
          * <p>Default value:</p>
          * <ul>
-         * <li><p>If no Settings are specified or the Settings value is less than 20, the default value is 20.</p>
+         * <li><p>If no value is specified in the Settings or the specified value is less than 20, the default value is 20.</p>
          * </li>
-         * <li><p>If the Settings value is greater than 100, the default value is 100.</p>
+         * <li><p>If the specified value is greater than 100, the default value is 100.</p>
          * </li>
          * </ul>
          * 
@@ -155,7 +155,7 @@ public class ListNodeGroupsRequest extends Request {
         }
 
         /**
-         * <p>The token for the next page. Include this token in the request to retrieve the next page.</p>
+         * <p>The pagination token for the next page. Include this value in the request to retrieve the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>a3f2224a5ec7224116c4f5246120abe4</p>

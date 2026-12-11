@@ -60,7 +60,7 @@ public class DescribeFaultReportRequest extends Request {
         } 
 
         /**
-         * <p>The report ID.</p>
+         * <p>The ID of the fault report.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

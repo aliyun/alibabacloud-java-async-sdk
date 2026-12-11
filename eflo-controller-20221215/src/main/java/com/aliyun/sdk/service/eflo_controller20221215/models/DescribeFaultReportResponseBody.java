@@ -26,6 +26,9 @@ public class DescribeFaultReportResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Description")
     private String description;
 
+    @com.aliyun.core.annotation.NameInMap("DiagnosisResult")
+    private String diagnosisResult;
+
     @com.aliyun.core.annotation.NameInMap("DiagnosisType")
     private String diagnosisType;
 
@@ -48,6 +51,7 @@ public class DescribeFaultReportResponseBody extends TeaModel {
         this.accessDeniedDetail = builder.accessDeniedDetail;
         this.createTime = builder.createTime;
         this.description = builder.description;
+        this.diagnosisResult = builder.diagnosisResult;
         this.diagnosisType = builder.diagnosisType;
         this.errorMessage = builder.errorMessage;
         this.finishTime = builder.finishTime;
@@ -87,6 +91,13 @@ public class DescribeFaultReportResponseBody extends TeaModel {
      */
     public String getDescription() {
         return this.description;
+    }
+
+    /**
+     * @return diagnosisResult
+     */
+    public String getDiagnosisResult() {
+        return this.diagnosisResult;
     }
 
     /**
@@ -135,6 +146,7 @@ public class DescribeFaultReportResponseBody extends TeaModel {
         private String accessDeniedDetail; 
         private String createTime; 
         private String description; 
+        private String diagnosisResult; 
         private String diagnosisType; 
         private String errorMessage; 
         private String finishTime; 
@@ -149,6 +161,7 @@ public class DescribeFaultReportResponseBody extends TeaModel {
             this.accessDeniedDetail = model.accessDeniedDetail;
             this.createTime = model.createTime;
             this.description = model.description;
+            this.diagnosisResult = model.diagnosisResult;
             this.diagnosisType = model.diagnosisType;
             this.errorMessage = model.errorMessage;
             this.finishTime = model.finishTime;
@@ -158,7 +171,7 @@ public class DescribeFaultReportResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The access denial details.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -191,6 +204,17 @@ public class DescribeFaultReportResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The fault type in the diagnosis result. The value is displayed in Chinese on the China site and in English on the international site.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Motherboard failure</p>
+         */
+        public Builder diagnosisResult(String diagnosisResult) {
+            this.diagnosisResult = diagnosisResult;
+            return this;
+        }
+
+        /**
          * <p>The diagnosis type.</p>
          * 
          * <strong>example:</strong>
@@ -213,7 +237,7 @@ public class DescribeFaultReportResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the fault report was processed. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the fault report was completed. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-11-07 17:41:33</p>
@@ -224,7 +248,7 @@ public class DescribeFaultReportResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The report ID.</p>
+         * <p>The ID of the fault report.</p>
          * 
          * <strong>example:</strong>
          * <p>100184932123</p>
@@ -235,7 +259,7 @@ public class DescribeFaultReportResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>DA4F08D4-DA54-5407-84B9-108C71D75B17</p>

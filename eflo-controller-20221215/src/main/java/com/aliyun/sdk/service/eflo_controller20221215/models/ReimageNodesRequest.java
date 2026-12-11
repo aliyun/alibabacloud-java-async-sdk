@@ -136,7 +136,7 @@ public class ReimageNodesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to allow skipping failed nodes. Default value: false.</p>
+         * <p>Specifies whether to skip failed nodes. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -279,17 +279,17 @@ public class ReimageNodesRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to encrypt the system disk. Valid values:</p>
+             * <p>Specifies whether to encrypt the system cloud disk. Valid values:</p>
              * <ul>
-             * <li>true: Encrypts the system disk.</li>
-             * <li>false: Does not encrypt the system disk.</li>
+             * <li>true: Encrypts the system cloud disk.</li>
+             * <li>false: Does not encrypt the system cloud disk.</li>
              * </ul>
              * <p>Default value: false.</p>
              * <blockquote>
-             * <p>Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk to ensure that the created cloud disk is encrypted by using the key of the recipient account.</p>
+             * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk is encrypted by using the key of the shared image recipient.</p>
              * </blockquote>
              * <blockquote>
-             * <p>System disk encryption during instance creation is not supported in Hong Kong (China) active zone D and Singapore active zone A.</p>
+             * <p>System cloud disk encryption during instance creation is not supported in Hong Kong (China) zone D and Singapore zone A.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -301,8 +301,8 @@ public class ReimageNodesRequest extends Request {
             }
 
             /**
-             * <p>The KMS key ID for the system disk.</p>
-             * <p>If the Encrypted Settings is true but KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+             * <p>The KMS key ID of the system cloud disk.</p>
+             * <p>If Encrypted is set to true but KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
              * <ul>
              * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
              * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
@@ -320,6 +320,9 @@ public class ReimageNodesRequest extends Request {
 
             /**
              * <p>The performance level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PL0</p>
              */
             public Builder performanceLevel(String performanceLevel) {
                 this.performanceLevel = performanceLevel;
@@ -327,7 +330,7 @@ public class ReimageNodesRequest extends Request {
             }
 
             /**
-             * <p>The disk size.</p>
+             * <p>The size of the cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -480,7 +483,7 @@ public class ReimageNodesRequest extends Request {
             }
 
             /**
-             * <p>The system disk configuration.</p>
+             * <p>The system cloud disk configuration.</p>
              */
             public Builder systemDisk(SystemDisk systemDisk) {
                 this.systemDisk = systemDisk;
