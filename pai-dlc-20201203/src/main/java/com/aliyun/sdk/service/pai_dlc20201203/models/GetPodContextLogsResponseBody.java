@@ -93,7 +93,7 @@ public class GetPodContextLogsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The job ID.</p>
+         * <p>The ID of the job.</p>
          * 
          * <strong>example:</strong>
          * <p>dlcxxxxxx</p>
@@ -104,7 +104,7 @@ public class GetPodContextLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of DLC job logs returned in this query.</p>
+         * <p>The list of DLC job logs returned by this query.</p>
          */
         public Builder logs(java.util.List<LogInfo> logs) {
             this.logs = logs;
@@ -112,7 +112,7 @@ public class GetPodContextLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the task node to which the log to be queried belongs.</p>
+         * <p>The ID of the node to which the log to be queried belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>dlcxxxxxx-master-0</p>
@@ -123,7 +123,7 @@ public class GetPodContextLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request, which is used for diagnostics and troubleshooting.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>

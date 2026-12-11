@@ -197,7 +197,7 @@ public class GetJobPagedLogsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the containers that may be involved in the node.</p>
+         * <p>The container information associated with the node.</p>
          */
         public Builder containerInfo(ContainerInfo containerInfo) {
             this.containerInfo = containerInfo;
@@ -257,7 +257,7 @@ public class GetJobPagedLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of log entries returned in the current query.</p>
+         * <p>The number of logs returned in the current query.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -287,7 +287,7 @@ public class GetJobPagedLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the logs are sorted in descending order. Valid values:</p>
+         * <p>Indicates whether the logs are sorted in descending order. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: The logs are sorted in descending order.</li>
          * <li><strong>false</strong>: The logs are sorted in ascending order.</li>

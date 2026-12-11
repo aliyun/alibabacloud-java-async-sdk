@@ -221,7 +221,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the containers that may be associated with the node.</p>
+         * <p>The container information that may be associated with the node.</p>
          */
         public Builder containerInfo(ContainerInfo containerInfo) {
             this.containerInfo = containerInfo;
@@ -262,7 +262,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of DLC job logs returned in the current query.</p>
+         * <p>The list of DLC job logs returned in this query.</p>
          */
         public Builder logs(java.util.List<LogInfo> logs) {
             this.logs = logs;
@@ -270,7 +270,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of log entries returned in the current query.</p>
+         * <p>The number of log lines returned in the current query.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -281,7 +281,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the task node that contains the logs to query.</p>
+         * <p>The ID of the pod that generates the logs to be queried.</p>
          * 
          * <strong>example:</strong>
          * <p>dlcxxxxxx-master-0</p>
@@ -292,7 +292,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The UIDs of the requested pods.</p>
+         * <p>The list of requested pod UIDs.</p>
          */
         public Builder podUids(java.util.List<String> podUids) {
             this.podUids = podUids;
@@ -300,7 +300,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID used for diagnostics and troubleshooting.</p>
+         * <p>The request ID used for troubleshooting and diagnostics.</p>
          * 
          * <strong>example:</strong>
          * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -311,7 +311,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the logs are sorted in descending order. Valid values:</p>
+         * <p>Specifies whether the logs are sorted in descending order. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: The logs are sorted in descending order.</li>
          * <li><strong>false</strong>: The logs are sorted in ascending order.</li>
@@ -334,7 +334,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of aggregated log entries in the current query.</p>
+         * <p>The total number of aggregated logs in the current query.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
