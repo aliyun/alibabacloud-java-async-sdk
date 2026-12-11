@@ -244,7 +244,7 @@ public class CreateGroupAliDingChatRequest extends Request {
         } 
 
         /**
-         * <p>The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
+         * <p>The platform application token issued by the console. If specified, the operation is performed with the identity of the user specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -272,7 +272,7 @@ public class CreateGroupAliDingChatRequest extends Request {
          * <p>The name of the group chat.</p>
          * 
          * <strong>example:</strong>
-         * <p>Customer Project Group</p>
+         * <p>Customer project group</p>
          */
         public Builder chatName(String chatName) {
             this.putBodyParameter("chatName", chatName);
@@ -318,7 +318,7 @@ public class CreateGroupAliDingChatRequest extends Request {
         }
 
         /**
-         * <p>The start time for collecting chat records.</p>
+         * <p>The start time of chat history collection.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -331,10 +331,10 @@ public class CreateGroupAliDingChatRequest extends Request {
         }
 
         /**
-         * <p>The content of the meeting notes. This parameter is optional and will be used for auxiliary analysis.</p>
+         * <p>The content of the meeting notes (optional), which is used for auxiliary analysis.</p>
          * 
          * <strong>example:</strong>
-         * <p>Focus on identifying customer demands and to-dos</p>
+         * <p>Focus on identifying customer demands and to-do items</p>
          */
         public Builder notes(String notes) {
             this.putBodyParameter("notes", notes);
@@ -343,7 +343,7 @@ public class CreateGroupAliDingChatRequest extends Request {
         }
 
         /**
-         * <p>The name of the digital employee, which is the name of the operating object. This parameter is optional.</p>
+         * <p>The name of the digital employee (the name of the operating object, optional).</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent</p>
@@ -355,7 +355,7 @@ public class CreateGroupAliDingChatRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -367,7 +367,7 @@ public class CreateGroupAliDingChatRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -379,7 +379,7 @@ public class CreateGroupAliDingChatRequest extends Request {
         }
 
         /**
-         * <p>The resource tags. This parameter is optional. The value is a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
+         * <p>The resource tags (optional). The value is a JSON array of strings, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;Customer&quot;,&quot;Group chat&quot;]</p>
@@ -391,7 +391,7 @@ public class CreateGroupAliDingChatRequest extends Request {
         }
 
         /**
-         * <p>The effective tenant ID.</p>
+         * <p>The ID of the tenant.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -403,7 +403,7 @@ public class CreateGroupAliDingChatRequest extends Request {
         }
 
         /**
-         * <p>The feature update frequency.</p>
+         * <p>The update frequency.</p>
          */
         public Builder updateFrequency(UpdateFrequency updateFrequency) {
             String updateFrequencyShrink = shrink(updateFrequency, "updateFrequency", "json");

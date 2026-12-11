@@ -253,7 +253,7 @@ public class CreateGroupAliDingChatResponseBody extends TeaModel {
          * <p>The name of the bot.</p>
          * 
          * <strong>example:</strong>
-         * <p>Customer Project Group</p>
+         * <p>Customer project group</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -283,7 +283,7 @@ public class CreateGroupAliDingChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier in the business system, which is the business ID.</p>
+         * <p>The unique identifier on the business system side, which is the business ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSourceId</p>

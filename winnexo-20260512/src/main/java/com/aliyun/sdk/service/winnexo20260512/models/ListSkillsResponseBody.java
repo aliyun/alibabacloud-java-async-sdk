@@ -151,7 +151,7 @@ public class ListSkillsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The prompt message.</p>
+         * <p>The message.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -440,7 +440,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether global access is allowed.</p>
+             * <p>Specifies whether the skill is globally accessible.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -451,7 +451,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether unpublished draft modifications exist.</p>
+             * <p>Specifies whether unpublished draft changes exist.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -465,7 +465,7 @@ public class ListSkillsResponseBody extends TeaModel {
              * <p>The file name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sample name.pdf</p>
+             * <p>SampleName.pdf</p>
              */
             public Builder name(String name) {
                 this.name = name;

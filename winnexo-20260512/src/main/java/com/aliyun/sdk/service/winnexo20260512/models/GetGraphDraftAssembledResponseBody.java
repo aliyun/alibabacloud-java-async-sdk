@@ -175,7 +175,7 @@ public class GetGraphDraftAssembledResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The raw YAML text of the graph schema trimmed based on READ permissions, which retains $ref within the authorized subgraph.</p>
+         * <p>The raw YAML text of the graph schema trimmed by READ permissions, which retains $ref within the authorized subgraph.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

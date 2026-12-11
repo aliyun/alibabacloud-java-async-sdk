@@ -262,7 +262,7 @@ public class CreatePersonalDingtalkMeetingRequest extends Request {
         }
 
         /**
-         * <p>The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.</p>
+         * <p>The meeting notes content (optional). This parameter is used for auxiliary analysis.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -274,7 +274,7 @@ public class CreatePersonalDingtalkMeetingRequest extends Request {
         }
 
         /**
-         * <p>The name of the digital worker, which is the name of the operating object. This parameter is optional.</p>
+         * <p>The name of the digital employee (operating object name, optional).</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -286,7 +286,7 @@ public class CreatePersonalDingtalkMeetingRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -298,7 +298,7 @@ public class CreatePersonalDingtalkMeetingRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>

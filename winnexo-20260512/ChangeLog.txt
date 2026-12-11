@@ -1,3 +1,6 @@
+2026-12-11 Version: 1.0.15
+- Generated java-async 2026-05-12 for WinNexo.
+
 2026-12-07 Version: 1.0.14
 - Generated java-async 2026-05-12 for WinNexo.
 

@@ -290,7 +290,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the bound object.</p>
+             * <p>The bound object ID.</p>
              * 
              * <strong>example:</strong>
              * <p>exampleObjectId</p>
@@ -301,7 +301,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the object.</p>
+             * <p>The object name.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -312,7 +312,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The object type of the attached object, such as customer or project.</p>
+             * <p>The bound object type, such as customer or project.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -323,7 +323,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the object type, such as &quot;Customer&quot;. This name is parsed from the graph schema. If the cache is missing, the value is null.</p>
+             * <p>The display name of the object type, such as Customer. This name is parsed from the graph schema. If the cache is missing, the value is null.</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>
@@ -669,7 +669,7 @@ public class ListPersonalDirectoryContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ownership type of the knowledge base. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).</p>
+             * <p>The knowledge base ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).</p>
              * 
              * <strong>example:</strong>
              * <p>string_value</p>

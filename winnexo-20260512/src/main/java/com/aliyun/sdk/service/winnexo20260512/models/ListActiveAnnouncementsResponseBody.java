@@ -132,7 +132,7 @@ public class ListActiveAnnouncementsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.</p>
+         * <p>The business status code. A value of 200 indicates success. A value of a backend error code (ERR.* or InvalidParameter.*) indicates failure.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -173,7 +173,7 @@ public class ListActiveAnnouncementsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -447,7 +447,7 @@ public class ListActiveAnnouncementsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective start time in ISO 8601 format with a time zone. If not specified, the announcement takes effect immediately.</p>
+             * <p>The effective start time in ISO 8601 format with a time zone. If this parameter is not specified, the announcement takes effect immediately.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-08-20T14:00:00+08:00</p>
@@ -475,7 +475,7 @@ public class ListActiveAnnouncementsResponseBody extends TeaModel {
              * </ul>
              * <p><img src="https://img.alicdn.com/imgextra/i1/O1CN01hNuSPz25juCzgxhmW_!!6000000007563-2-tps-2682-1304.png" alt=""></p>
              * <ul>
-             * <li>Custom priority defined by the user, as shown in the following figure, with &quot;Generally urgent&quot; added.</li>
+             * <li>User-defined priorities, as shown in the following figure, where Generally urgent is added.</li>
              * </ul>
              * <p>The actual value of this parameter is subject to the API call result. A larger value indicates a higher priority.</p>
              * <p><img src="https://img.alicdn.com/imgextra/i1/O1CN01V67b3i1mkNvJiW8D1_!!6000000004992-2-tps-2128-1126.png" alt=""></p>
@@ -514,7 +514,7 @@ public class ListActiveAnnouncementsResponseBody extends TeaModel {
              * <p>The title of the scheduled meeting.</p>
              * 
              * <strong>example:</strong>
-             * <p>System Maintenance Notice</p>
+             * <p>System maintenance notice</p>
              */
             public Builder title(String title) {
                 this.title = title;

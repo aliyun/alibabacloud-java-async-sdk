@@ -229,7 +229,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         } 
 
         /**
-         * <p>The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
+         * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -266,7 +266,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The URL of the document.</p>
+         * <p>The document URL.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -291,7 +291,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The content of the meeting notes (optional), which is used for auxiliary analysis.</p>
+         * <p>The meeting notes content (optional), which is used for auxiliary analysis.</p>
          * 
          * <strong>example:</strong>
          * <p>Extract the scope of application and key clauses</p>
@@ -313,7 +313,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The name of the digital employee (operating object name, optional).</p>
+         * <p>The name of the digital employee (the name of the operating object, optional).</p>
          * 
          * <strong>example:</strong>
          * <p>Enterprise Knowledge Assistant</p>
@@ -325,7 +325,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -337,7 +337,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -349,7 +349,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The resource tags (optional). The value is a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
+         * <p>The resource tags (optional). The value is a JSON string array, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;Policies&quot;]</p>
@@ -576,7 +576,7 @@ public class CreateKnowledgeBaseFeishuDocRequest extends Request {
             }
 
             /**
-             * <p><strong>Enable/Disable</strong></p>
+             * <p>Specifies whether to <strong>enable or disable</strong> the feature.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

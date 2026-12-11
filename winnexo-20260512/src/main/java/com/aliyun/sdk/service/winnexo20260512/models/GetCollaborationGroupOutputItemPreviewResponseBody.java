@@ -195,7 +195,7 @@ public class GetCollaborationGroupOutputItemPreviewResponseBody extends TeaModel
         }
 
         /**
-         * <p>The text content or preview prompt. This field can be empty.</p>
+         * <p>The text body or preview prompt. This field can be empty.</p>
          * 
          * <strong>example:</strong>
          * <h1>Technical solution</h1>
@@ -264,7 +264,7 @@ public class GetCollaborationGroupOutputItemPreviewResponseBody extends TeaModel
          * <p>The common error description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Access denied to tenant 2147483647. The user does not belong to this tenant</p>
+         * <p>Access to tenant 2147483647 is denied because the user does not belong to the tenant</p>
          */
         public Builder message(String message) {
             this.message = message;

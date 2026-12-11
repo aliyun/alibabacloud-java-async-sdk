@@ -178,7 +178,7 @@ public class CheckHealthResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the active digital employee. This parameter is empty if not configured.</p>
+         * <p>The name of the current effective digital employee. This field is empty if no digital employee is configured.</p>
          * 
          * <strong>example:</strong>
          * <p>pcitc-magent</p>

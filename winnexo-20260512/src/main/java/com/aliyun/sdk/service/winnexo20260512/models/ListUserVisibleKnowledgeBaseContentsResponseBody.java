@@ -151,7 +151,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -162,7 +162,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number. Default value: 1. The pages start from page 1.</p>
+         * <p>The page number. Default value: 1. Pages start from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -340,7 +340,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID of the submitter.</p>
+             * <p>The user ID of the timesheet submitter.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -362,7 +362,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the target directory.</p>
+             * <p>The target directory ID.</p>
              * 
              * <strong>example:</strong>
              * <p>dir_target</p>
@@ -373,7 +373,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the target directory.</p>
+             * <p>The target directory name.</p>
              * 
              * <strong>example:</strong>
              * <p>Shared directory</p>
@@ -384,7 +384,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the root directory of the target enterprise knowledge base.</p>
+             * <p>The target enterprise knowledge base root directory ID.</p>
              * 
              * <strong>example:</strong>
              * <p>dir_kb_root</p>
@@ -395,7 +395,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the target enterprise knowledge base.</p>
+             * <p>The target enterprise knowledge base name.</p>
              * 
              * <strong>example:</strong>
              * <p>Product knowledge base</p>
@@ -739,7 +739,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
              * <p>The description of the to-do card type.</p>
              * 
              * <strong>example:</strong>
-             * <p>Product materials and instructions</p>
+             * <p>Product materials and user guide</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -813,7 +813,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the resource has a pending knowledge base submission record for approval.</p>
+             * <p>Specifies whether the resource has a pending knowledge base submission record for approval.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -854,7 +854,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The visibility mode of the knowledge base for digital workers.</p>
+             * <p>The visibility mode of the knowledge base for digital employees.</p>
              * 
              * <strong>example:</strong>
              * <p>PUBLIC</p>
@@ -865,7 +865,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the resource is read-only.</p>
+             * <p>Specifies whether the resource is read-only.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -884,7 +884,7 @@ public class ListUserVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether shared access is allowed.</p>
+             * <p>Specifies whether shared access is allowed.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>

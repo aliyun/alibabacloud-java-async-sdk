@@ -299,7 +299,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The text content. This parameter is used for the CONTENT type.</p>
+         * <p>The text content. This parameter is used when the preview type is CONTENT.</p>
          * 
          * <strong>example:</strong>
          * <h1>Quarterly Review</h1>
@@ -310,7 +310,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the preview is degraded to a download. A value of true indicates that the preview is degraded to a download and cannot be opened in an online previewer.</p>
+         * <p>Indicates whether the preview is downgraded to a download. A value of true indicates that the preview is downgraded to a download and cannot be opened in the online previewer.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -343,7 +343,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The file name extension. This parameter is used for the OSS_IMM type.</p>
+         * <p>The file name extension. This parameter is used when the preview type is OSS_IMM.</p>
          * 
          * <strong>example:</strong>
          * <p>pptx</p>
@@ -354,7 +354,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The modification time in ISO 8601 format.</p>
+         * <p>The modification time in ISO8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-16T13:00:00+00:00</p>
@@ -368,7 +368,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
          * <p>The output name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Quarterly_Review.pptx</p>
+         * <p>Quarterly Review.pptx</p>
          */
         public Builder itemName(String itemName) {
             this.itemName = itemName;
@@ -387,10 +387,10 @@ public class PreviewOutputFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message.</p>
+         * <p>The prompt message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Invalid request parameter</p>
+         * <p>Invalid request parameters</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -431,7 +431,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The preview URL. This parameter is used for OSS_IMM, DING_TALK, and VOICE_MEETING.</p>
+         * <p>The preview URL. This parameter is used when the preview type is OSS_IMM, DING_TALK, or VOICE_MEETING.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/preview/document">https://example.com/preview/document</a></p>
@@ -635,7 +635,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The signing status. Valid values:</p>
+             * <p>The contract signing status. Valid values:</p>
              * <ul>
              * <li>CREATED: Created but not signed.</li>
              * <li>SUCCESS: Signed.</li>
@@ -762,7 +762,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether the version can be opened in a browser.</p>
+             * <p>Indicates whether the version can be opened in a browser.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -773,7 +773,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the version can be downloaded.</p>
+             * <p>Indicates whether the version can be downloaded.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -784,7 +784,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the course can be edited or deleted.</p>
+             * <p>Indicates whether the course can be edited or deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -795,7 +795,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the version can be restored to the latest version.</p>
+             * <p>Indicates whether the version can be restored to the latest version.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -806,7 +806,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the version can be saved as knowledge.</p>
+             * <p>Indicates whether the version can be saved as knowledge.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -817,7 +817,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the version can be shared.</p>
+             * <p>Indicates whether the version can be shared.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -991,7 +991,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of remaining seats.</p>
+             * <p>The number of available seats.</p>
              * 
              * <strong>example:</strong>
              * <p>AVAILABLE</p>
@@ -1002,7 +1002,7 @@ public class PreviewOutputFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the model supports initiating multiple tool calls in a single response.</p>
+             * <p>Specifies whether the model supports multiple tool calls in a single response.</p>
              */
             public Builder capabilities(Capabilities capabilities) {
                 this.capabilities = capabilities;

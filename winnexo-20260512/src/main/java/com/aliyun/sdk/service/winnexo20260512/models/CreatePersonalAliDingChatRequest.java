@@ -229,7 +229,7 @@ public class CreatePersonalAliDingChatRequest extends Request {
         } 
 
         /**
-         * <p>The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
+         * <p>The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -241,7 +241,7 @@ public class CreatePersonalAliDingChatRequest extends Request {
         }
 
         /**
-         * <p>The ID of the DingTalk group chat session.</p>
+         * <p>The ID of the group chat session in DingTalk.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -303,10 +303,10 @@ public class CreatePersonalAliDingChatRequest extends Request {
         }
 
         /**
-         * <p>The content of meeting notes (optional), which is used for auxiliary analysis.</p>
+         * <p>The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.</p>
          * 
          * <strong>example:</strong>
-         * <p>Focus on identifying customer requirements and to-do items</p>
+         * <p>Focus on identifying customer demands and to-do items</p>
          */
         public Builder notes(String notes) {
             this.putBodyParameter("notes", notes);
@@ -327,7 +327,7 @@ public class CreatePersonalAliDingChatRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -339,7 +339,7 @@ public class CreatePersonalAliDingChatRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -351,7 +351,7 @@ public class CreatePersonalAliDingChatRequest extends Request {
         }
 
         /**
-         * <p>The resource tags (optional). The value is a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
+         * <p>The resource tags. This parameter is optional and accepts a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;Customer&quot;,&quot;Group chat&quot;]</p>
@@ -363,7 +363,7 @@ public class CreatePersonalAliDingChatRequest extends Request {
         }
 
         /**
-         * <p>The tenant ID. This is a common parameter and is explicitly passed by using the --tenant-id option in winnexo-cli.</p>
+         * <p>The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -468,7 +468,7 @@ public class CreatePersonalAliDingChatRequest extends Request {
             }
 
             /**
-             * <p><strong>Enable or disable</strong></p>
+             * <p><strong>Enable/Disable</strong></p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -479,7 +479,7 @@ public class CreatePersonalAliDingChatRequest extends Request {
             }
 
             /**
-             * <p>The preset mode, which can be ignored.</p>
+             * <p>The preset mode. You can ignore this parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>hourly</p>

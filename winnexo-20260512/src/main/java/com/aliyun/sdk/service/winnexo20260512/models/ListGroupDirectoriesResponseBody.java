@@ -150,7 +150,7 @@ public class ListGroupDirectoriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of returned directories, which is equal to the length of the directories array.</p>
+         * <p>The number of returned directories, which equals the length of the directories array.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -293,7 +293,7 @@ public class ListGroupDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original directory type. The value is GROUP for physical directories in the workspace. Referenced directories retain their original types.</p>
+             * <p>The original directory type. The type is GROUP for physical directories in the workspace. Referenced directories retain their original types.</p>
              * 
              * <strong>example:</strong>
              * <p>GROUP</p>
@@ -307,7 +307,7 @@ public class ListGroupDirectoriesResponseBody extends TeaModel {
              * <p>The directory name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Project Materials</p>
+             * <p>Project materials</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -315,7 +315,7 @@ public class ListGroupDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parent directory ID. This value is empty for the internal root directory of the workspace.</p>
+             * <p>The parent directory ID. This parameter is empty for the internal root of the workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>dir_parent</p>
@@ -326,7 +326,7 @@ public class ListGroupDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the directory is a read-only referenced directory. If the value is false, creator or administrator permissions are still required to modify the directory. The internal root directory is always unmodifiable.</p>
+             * <p>Specifies whether the directory is a read-only referenced directory. A value of false indicates that creator or administrator permissions are still required for modifications. The internal root is always unmodifiable.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>

@@ -152,7 +152,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message.</p>
+         * <p>The error description.</p>
          * 
          * <strong>example:</strong>
          * <p>The requested resource does not exist</p>
@@ -163,7 +163,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -174,7 +174,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the template.</p>
+         * <p>The template ID.</p>
          * 
          * <strong>example:</strong>
          * <p>tpl_example</p>
@@ -399,7 +399,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The user ID of the creator of this version.</p>
+             * <p>The user ID of the version creator.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -410,7 +410,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The template description for this version. This can be used for display when v1 has no version description.</p>
+             * <p>The template description of this version. This can be displayed when v1 has no version description.</p>
              * 
              * <strong>example:</strong>
              * <p>Automatically generate weekly reports</p>
@@ -421,7 +421,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the version was created, in ISO 8601 format.</p>
+             * <p>The version creation time in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-19T10:00:00+08:00</p>
@@ -432,7 +432,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the version was last modified, in ISO 8601 format.</p>
+             * <p>The version modification time in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-19T10:00:00+08:00</p>
@@ -443,7 +443,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the version was submitted, in ISO 8601 format. This is empty for drafts.</p>
+             * <p>The version submission time in ISO 8601 format. This is empty for drafts.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-19T10:00:00+08:00</p>
@@ -465,7 +465,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The template name for this version.</p>
+             * <p>The template name of this version.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -476,7 +476,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The submitted version number on which this version is based. This is empty when v1 is created. Saving or submitting a draft retains the original source version.</p>
+             * <p>The submitted version number on which this version is based. This is empty for a newly created v1. Saving or submitting a draft retains the original source version.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>
@@ -487,11 +487,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version status. Valid values:</p>
-             * <ul>
-             * <li>DRAFT: draft</li>
-             * <li>SUBMITTED: submitted</li>
-             * </ul>
+             * <p>The version status. Valid values: DRAFT (draft) and SUBMITTED (submitted).</p>
              * 
              * <strong>example:</strong>
              * <p>DRAFT</p>
@@ -513,7 +509,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID of the user who submitted this version. This is empty for drafts.</p>
+             * <p>The user ID of the version submitter. This is empty for drafts.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -524,7 +520,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID of the user who last modified this version.</p>
+             * <p>The user ID of the user who last modified the version.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

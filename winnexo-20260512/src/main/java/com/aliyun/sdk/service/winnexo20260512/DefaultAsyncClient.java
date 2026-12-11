@@ -42,12 +42,54 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Incrementally binds digital employees that the caller is authorized to use to the workspace. Already bound items are not included in the affected count.</p>
+     * 
+     * @param request the request parameters of AddCollaborationGroupAgents  AddCollaborationGroupAgentsRequest
+     * @return AddCollaborationGroupAgentsResponse
+     */
+    @Override
+    public CompletableFuture<AddCollaborationGroupAgentsResponse> addCollaborationGroupAgents(AddCollaborationGroupAgentsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("AddCollaborationGroupAgents").setMethod(HttpMethod.POST).setPathRegex("/openapi/addCollaborationGroupAgents").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AddCollaborationGroupAgentsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<AddCollaborationGroupAgentsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Adds real users in the current tenant as regular members in batches and returns the number of members that are actually added.</p>
+     * 
+     * @param request the request parameters of AddCollaborationGroupMembers  AddCollaborationGroupMembersRequest
+     * @return AddCollaborationGroupMembersResponse
+     */
+    @Override
+    public CompletableFuture<AddCollaborationGroupMembersResponse> addCollaborationGroupMembers(AddCollaborationGroupMembersRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("AddCollaborationGroupMembers").setMethod(HttpMethod.POST).setPathRegex("/openapi/addCollaborationGroupMembers").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AddCollaborationGroupMembersResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<AddCollaborationGroupMembersResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation supports adding members in batches by providing a user group ID and one or more user IDs.</li>
-     * <li>Duplicate items in the user ID list do not cause a fault. The system automatically processes the list to ensure that each user is added only once.</li>
+     * <li>This operation supports the batch addition of members by providing a user group ID and one or more user IDs.</li>
+     * <li>Duplicate items in the user ID list do not cause faults. The system automatically processes the list to ensure that each user is added only once.</li>
      * <li>The invoker must have the required permissions to execute this operation.</li>
-     * <li>This API operation is applicable to scenarios where you need to quickly manage team structures or adjust an access control policy.</li>
+     * <li>This API operation is suitable for scenarios where you need to quickly manage team structures or adjust access control policy.</li>
      * </ul>
      * 
      * @param request the request parameters of AddUserGroupMembers  AddUserGroupMembersRequest
@@ -69,7 +111,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Invalidates to-do items in batches by a collection of IDs. No error is returned for completed or non-existent items, ensuring idempotence.</p>
+     * <p>Invalidates to-do items in bulk by a list of IDs. No error is reported for completed or non-existent items to ensure idempotence.</p>
      * 
      * @param request the request parameters of BatchCancelTodos  BatchCancelTodosRequest
      * @return BatchCancelTodosResponse
@@ -174,7 +216,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Authenticates applications in a batch and reuses constant-time service queries.</p>
+     * <p>Reuses constant-time service queries after authenticating applications in batches.</p>
      * 
      * @param request the request parameters of CheckAppResourcePermissionsBatch  CheckAppResourcePermissionsBatchRequest
      * @return CheckAppResourcePermissionsBatchResponse
@@ -234,7 +276,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Clears all persistent subscriptions of the current calling user across three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in the list. The API does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.</p>
+     * <p>Clears all persistent follow records of the current calling user based on three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in lists. The operation does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.</p>
      * 
      * @param request the request parameters of ClearOperatingObjectFavorites  ClearOperatingObjectFavoritesRequest
      * @return ClearOperatingObjectFavoritesResponse
@@ -255,7 +297,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Closes to-do items in batches by workflow. This operation matches all PENDING to-do items for the specified workflow run in the workspace and is idempotent.</p>
+     * <p>Closes to-do items in batches by workflow. This operation targets all PENDING to-do items of the specified workflow run in the workspace and is idempotent.</p>
      * 
      * @param request the request parameters of CloseWorkflowTodos  CloseWorkflowTodosRequest
      * @return CloseWorkflowTodosResponse
@@ -318,13 +360,34 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Creates a digital employee based on business configurations and returns the digital employee ID. The creator is granted usage and management permissions, and can query the details by ID later.</p>
+     * 
+     * @param request the request parameters of CreateAgent  CreateAgentRequest
+     * @return CreateAgentResponse
+     */
+    @Override
+    public CompletableFuture<CreateAgentResponse> createAgent(CreateAgentRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateAgent").setMethod(HttpMethod.POST).setPathRegex("/openapi/createAgent").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateAgentResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateAgentResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>Creates a platform announcement. The caller identity must be mapped to a real platform user in the system O&amp;M tenant and have the announcement management permission.</p>
+     * <p>Creates a platform announcement. The calling identity must be mapped to a real platform user in the system O&amp;M tenant and have the announcement management permission.</p>
      * <ul>
      * <li><code>priority</code>: the importance of the announcement. Valid values: URGENT, IMPORTANT, and GENERAL.</li>
-     * <li><code>targetTenantIds</code> or <code>targetRoleCodes</code>: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.</li>
-     * <li><code>effectiveStart</code> or <code>effectiveEnd</code>: the time in ISO 8601 format with a time zone.</li>
-     * <li><code>publishNow</code>: specifies whether to publish the announcement immediately after creation. If set to true, the announcement is published immediately. Otherwise, it is saved as a draft.</li>
+     * <li><code>targetTenantIds</code> / <code>targetRoleCodes</code>: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.</li>
+     * <li><code>effectiveStart</code> / <code>effectiveEnd</code>: the time in ISO 8601 format with a time zone.</li>
+     * <li><code>publishNow</code>: if set to true, the announcement is published immediately after creation. Otherwise, it is saved as a draft.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateAnnouncement  CreateAnnouncementRequest
@@ -339,6 +402,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<CreateAnnouncementResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Binds initial digital employees and optional human members. The creator automatically becomes the primary administrator, and the initial scope version is 0.</p>
+     * 
+     * @param request the request parameters of CreateCollaborationGroup  CreateCollaborationGroupRequest
+     * @return CreateCollaborationGroupResponse
+     */
+    @Override
+    public CompletableFuture<CreateCollaborationGroupResponse> createCollaborationGroup(CreateCollaborationGroupRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateCollaborationGroup").setMethod(HttpMethod.POST).setPathRegex("/openapi/createCollaborationGroup").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateCollaborationGroupResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateCollaborationGroupResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -390,7 +474,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.</p>
+     * <p>Creates a free exploration work item and a group topic consistent with the page, and configures digital employees and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.</p>
      * 
      * @param request the request parameters of CreateFreeExplorationWorkItem  CreateFreeExplorationWorkItemRequest
      * @return CreateFreeExplorationWorkItemResponse
@@ -411,17 +495,17 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Creates a semantic graph through OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source upon creation.
-     *     Edit content by using the personal draft API, and publish it officially by using the product console.
+     * <p>Creates a semantic graph by using OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source during creation.
+     *     Content editing is performed by using the personal draft API, and official publishing is performed in the product console.
      *     Business orchestration:
-     *     1. Permission check: verifies semantic management permissions for personal tokens and allows deployment or system-level tokens.
-     *     2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. This step does not write to history or trigger runtime rebuilding.
+     *     1. Permission verification: verifies semantic management permissions for personal tokens, and allows deployment or system-level tokens.
+     *     2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. History is not written, and runtime reconstruction is not triggered.
      *     3. The graph content is subsequently edited through personal drafts and officially published in the console.
      *     Error codes:
      *     - ERR.GraphSchema.GraphNameInvalid: The graph name is invalid.
      *     - ERR.GraphSchema.GraphNameDuplicated: The graph name already exists.
      *     - ERR.GraphSchema.DisplayNameInvalid: The display name is invalid or duplicated.
-     *     - ERR.GraphDataSource.*: The data source does not exist, or it cannot be bound because it is not an RDB type.</p>
+     *     - ERR.GraphDataSource.*: The data source does not exist or cannot be bound because it is not of the RDB type.</p>
      * 
      * @param request the request parameters of CreateGraph  CreateGraphRequest
      * @return CreateGraphResponse
@@ -448,7 +532,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <li>The resource type is fixed to ALI_DING, the scope is fixed to GROUP, and the owning user is parsed from the gateway authentication identity.</li>
      * <li>groupId, chatId, and historyStartTime are required.</li>
      * <li>You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.</li>
-     * <li>The server verifies the caller\&quot;s group member identity, the target group directory permissions, and the uniqueness of the chatId within the scope.</li>
+     * <li>The server verifies the group membership of the caller, the directory permissions of the target group, and the uniqueness of the chatId within the scope.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateGroupAliDingChat  CreateGroupAliDingChatRequest
@@ -493,11 +577,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>Connects a specified common DingTalk group chat to the group knowledge base that the caller has joined.</li>
+     * <li>Connects a specified standard DingTalk group chat to the group knowledge base that the caller has joined.</li>
      * <li>The resource type is fixed to DINGTALK, the scope is fixed to GROUP, and the owning user is parsed from the gateway authentication identity.</li>
      * <li>groupId, chatId, and historyStartTime are required.</li>
-     * <li>You can configure the subsequent synchronization frequency for updateFrequency by using a preset or a five-part cron expression.</li>
-     * <li>The server verifies the caller\&quot;s group member identity and the target group directory permissions. The same group chat can be created as different sources.</li>
+     * <li>You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.</li>
+     * <li>The server verifies the group member identity of the caller and the target group directory permissions. The same group chat can be created as different sources.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateGroupDingtalkChat  CreateGroupDingtalkChatRequest
@@ -603,7 +687,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Allows valid members to collect web pages into a physical directory of the workspace. The resource type is fixed to PUBLIC_URL or GROUP. Use the getGroupSource operation to query the backend status.</p>
+     * <p>Allows valid members to collect web pages into the physical directory of a workspace. Uses a fixed PUBLIC_URL or GROUP and the getGroupSource operation to query the backend status.</p>
      * 
      * @param request the request parameters of CreateGroupPublicUrl  CreateGroupPublicUrlRequest
      * @return CreateGroupPublicUrlResponse
@@ -645,15 +729,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>Adds an AliDing online document to a specified enterprise knowledge base.</li>
-     * <li>The caller must have the <code>DEVELOPMENT_KB_MANAGE</code> feature permission.</li>
-     * <li>The <code>source_type</code> parameter is fixed to <code>ONLINE_DOC</code>, <code>platform</code> is fixed to <code>ALI_DING</code>, and <code>scope</code> is fixed to <code>TENANT</code>.</li>
-     * <li>If <code>directoryId</code> is not provided, the document is bound to the root directory of the current digital employee by default. If provided, it must be a valid directory ID under the current tenant.</li>
-     * <li>The <code>filePublicUrl</code> parameter is required and specifies the public access URL of the AliDing online document to be uploaded.</li>
-     * <li>Optional parameters include <code>operatingObjectName</code> (digital employee name), <code>description</code> (resource description), <code>knowledgeId</code> (knowledge base ID), and <code>sourceTags</code> (resource tags).</li>
-     * <li>A successful response returns information about the newly created resource, such as <code>sourceId</code>, <code>name</code>, <code>status</code>, <code>directoryId</code>, and creation time.</li>
+     * <li>This operation adds an Ali Ding online document to a specified enterprise knowledge base.</li>
+     * <li>The caller must have the DEVELOPMENT_KB_MANAGE feature permission.</li>
+     * <li>Set source_type to ONLINE_DOC, platform to ALI_DING, and scope to TENANT.</li>
+     * <li>If directoryId is not provided, the document is bound to the root directory of the current digital employee by default. If provided, it must be a valid directory ID under the current tenant.</li>
+     * <li>The filePublicUrl parameter is required and specifies the public access URL of the Ali Ding online document to be uploaded.</li>
+     * <li>Optional parameters include operatingObjectName (digital employee name), description (resource description), knowledgeId (knowledge base ID), and sourceTags (resource tags).</li>
+     * <li>A successful response returns information about the newly created resource, such as sourceId, name, status, directoryId, and creation time.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateKnowledgeBaseAliDingDoc  CreateKnowledgeBaseAliDingDocRequest
@@ -677,11 +761,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation allows users with the <code>DEVELOPMENT_KB_MANAGE</code> permission to create a new category for the enterprise knowledge base.</li>
+     * <li>This operation allows users with the DEVELOPMENT_KB_MANAGE permission to create a new category for the enterprise knowledge base.</li>
      * <li>You can specify a parent category ID during creation. If not specified, the new category is mounted directly under the root directory of the enterprise knowledge base.</li>
      * <li>The system automatically checks for issues such as name conflicts and directory depth limits.</li>
-     * <li>The <code>tenant_id</code> and <code>user_id</code> are obtained only through the authenticated identity. Even if provided in the request body, they are ignored.</li>
-     * <li>Ensure that the provided <code>parentDirectoryId</code>, if any, belongs to the current tenant.</li>
+     * <li>The tenant_id and user_id are obtained only through the authenticated identity. Even if provided in the request body, they are ignored.</li>
+     * <li>Ensure that the provided parentDirectoryId, if any, belongs to the current tenant.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateKnowledgeBaseDirectory  CreateKnowledgeBaseDirectoryRequest
@@ -754,7 +838,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>Request description\n\nThe PUBLIC_URL + TENANT combination is fixed, and the user is determined by the trusted OpenAPI identity. A successful creation only indicates that the request is accepted. Invoke getKnowledgeBaseSource to query the background collection status. directoryId is required, and the caller must have knowledge base management permissions on the target knowledge base.</h2>
+     * <h2>Request description\n\nThe scope is fixed to <code>PUBLIC_URL + TENANT</code>, and the user is determined by the trusted OpenAPI identity. A successful creation only indicates that the request is accepted. You can invoke the getKnowledgeBaseSource operation to query the background ingestion status. The <code>directoryId</code> parameter is required, and the caller must have knowledge base management permissions for the target knowledge base.</h2>
      * 
      * @param request the request parameters of CreateKnowledgeBasePublicUrl  CreateKnowledgeBasePublicUrlRequest
      * @return CreateKnowledgeBasePublicUrlResponse
@@ -777,12 +861,12 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API operation uploads plain text information to an enterprise knowledge base. The caller must have the corresponding management permissions.</li>
-     * <li>The <code>textContent</code> field is required and specifies the plain text content to be uploaded.</li>
-     * <li>Optional parameters include the digital employee name (<code>operatingObjectName</code>) and resource description (<code>description</code>), which allow you to customize more details.</li>
-     * <li>If <code>directoryId</code> is provided, the uploaded text is attached to the specified knowledge base folder. If it is not provided, the text is attached to the root folder of the current digital employee by default.</li>
-     * <li>You can use <code>sourceTags</code> to label resources for subsequent management and to retrieve them.</li>
-     * <li>Before you invoke this operation, ensure that the method used to authenticate your identity (AK, BearerToken, or APP authentication) is correctly configured and that you have the <code>DEVELOPMENT_KB_MANAGE</code> permission.</li>
+     * <li>This API operation is used to upload plain text information to an enterprise knowledge base. The invoker must have the corresponding management permissions.</li>
+     * <li>The textContent field is required and represents the plain text content to be uploaded.</li>
+     * <li>Optional parameters include the digital employee name (operatingObjectName) and resource description (description), which allow users to customize more details.</li>
+     * <li>If directoryId is provided, the uploaded text is attached to the specified knowledge base folder. If not provided, it is attached to the root folder of the current digital employee by default.</li>
+     * <li>You can use sourceTags to label resources, making it easier to manage and retrieve them later.</li>
+     * <li>Before invoking this API operation, ensure that the identity verification method is correctly configured to authenticate via AK, BearerToken, or APP, and that you have the DEVELOPMENT_KB_MANAGE permission.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateKnowledgeBaseText  CreateKnowledgeBaseTextRequest
@@ -827,10 +911,10 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>Integrates a specified DingTalk group chat into the personal knowledge base of the current user.</li>
+     * <li>Connects a specified Alibaba DingTalk group chat to the personal knowledge base of the current user.</li>
      * <li>The resource type is fixed to ALI_DING, the scope is fixed to PERSONAL, and the owning user is parsed from the gateway authentication identity.</li>
      * <li>historyStartTime is required and supports the YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format.</li>
-     * <li>updateFrequency can be configured with a preset or a five-part cron expression for subsequent synchronization frequency.</li>
+     * <li>updateFrequency allows you to configure the subsequent synchronization frequency by using a preset or a five-part cron expression.</li>
      * <li>chatId must be unique within the target personal scope.</li>
      * </ul>
      * 
@@ -855,11 +939,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the &quot;My Resources&quot; section of a specified digital employee.</li>
-     * <li>The <code>source_type</code> is fixed to <code>ALI_DING_MEETING</code>, and the <code>scope</code> is fixed to <code>PERSONAL</code>.</li>
-     * <li>You must provide a public audio and video OSS URL (<code>ossUrl</code>) and the original Shanji link (<code>shanjiUrl</code>).</li>
-     * <li>Optionally, you can specify the target personal directory ID (<code>directoryId</code>). If not specified, the files are automatically bound to the default root directory of the current digital employee.</li>
-     * <li>You can add a resource description (<code>description</code>) and meeting notes (<code>notes</code>). The meeting notes can be used for auxiliary analysis.</li>
+     * <li>This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the My Resources section of a specified digital employee.</li>
+     * <li>The source_type is fixed to ALI_DING_MEETING, and the scope is fixed to PERSONAL.</li>
+     * <li>You must provide a public audio and video OSS URL (ossUrl) and the original Shanji link (shanjiUrl).</li>
+     * <li>Optionally, you can specify the target personal directory ID (directoryId). If not specified, it is automatically bound to the default root directory of the current digital employee.</li>
+     * <li>You can add a resource description (description) and meeting notes (notes). The meeting notes can be used for auxiliary analysis.</li>
      * <li>This operation requires appropriate authentication. It supports one of the following three authentication methods: AK, BearerToken, and APP.</li>
      * </ul>
      * 
@@ -914,10 +998,10 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API creates a DingTalk knowledge base and mounts it to the personal resource directory of a specified digital employee.</li>
-     * <li>The <code>platform</code> parameter is fixed to <code>ALI_DING</code>, and the <code>directory_type</code> parameter is fixed to <code>PERSONAL</code>.</li>
-     * <li>If <code>directoryId</code> is provided, the system verifies whether the directory exists, belongs to the current tenant, and is of the personal type.</li>
-     * <li>During creation, the root directory of the knowledge base is initialized with the status set to <code>RUNNING</code>. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.</li>
-     * <li>For security purposes, <code>tenant_id</code> and <code>user_id</code> are obtained only from the authenticated identity. These fields in the request body are ignored.</li>
+     * <li>The platform parameter is fixed to ALI_DING, and the directory_type parameter is fixed to PERSONAL.</li>
+     * <li>If directoryId is provided, the system verifies whether the directory exists and belongs to the current tenant and the personal type.</li>
+     * <li>During creation, the root directory of the knowledge base is initialized with the status set to RUNNING. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.</li>
+     * <li>For security purposes, tenant_id and user_id are obtained only from the authenticated identity. These fields in the request body are ignored.</li>
      * <li>The synchronization configuration is optional. If enabled, a cron expression must be provided. If not provided or disabled, scheduled synchronization is not performed by default.</li>
      * <li>The knowledge base name can be customized. If not provided, it is automatically populated after background synchronization.</li>
      * <li>Multi-value object binding is supported. Related information is serialized and stored in the knowledge base metadata.</li>
@@ -970,10 +1054,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * @deprecated OpenAPI CreatePersonalDingtalkMeeting is deprecated  * @description ## Request description
-     * - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital worker.
+     * - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital employee.
      * - The source_type parameter is fixed to DINGTALK_MEETING, and the scope parameter is fixed to PERSONAL.
      * - If credentialId is not provided, the system default configurations are used.
-     * - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital worker. If specified, it must be an existing personal folder of the invoker under the digital worker.
+     * - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital employee. If specified, it must be an existing personal folder of the invoker under the digital employee.
      * - The optional parameters description and notes are used to describe the resource and record meeting notes, respectively. The notes parameter is used for auxiliary analysis.
      * 
      * @param request the request parameters of CreatePersonalDingtalkMeeting  CreatePersonalDingtalkMeetingRequest
@@ -1027,10 +1111,10 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation creates a personal directory (category) under My Resources.</li>
-     * <li>If <code>parentDirectoryId</code> is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.</li>
-     * <li>If <code>parentDirectoryId</code> is provided, it must be an existing personal directory of the current user under the current digital employee.</li>
-     * <li>The <code>tenant_id</code> and <code>user_id</code> are obtained only from the authenticated identity. If the caller passes these fields in the request body, they are ignored.</li>
+     * <li>This API creates a personal directory (category) under My Resources.</li>
+     * <li>If parentDirectoryId is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.</li>
+     * <li>If parentDirectoryId is provided, it must be an existing personal directory of the current user under the current digital employee.</li>
+     * <li>tenant_id and user_id are derived only from the authenticated identity. These fields are ignored if passed in the request body by the caller.</li>
      * </ul>
      * 
      * @param request the request parameters of CreatePersonalDirectory  CreatePersonalDirectoryRequest
@@ -1082,7 +1166,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>Request description\n\nFixed to <code>ONLINE_DOC + FEISHU + PERSONAL</code>. The Lark connector user is determined by the trusted OpenAPI identity. If <code>directoryId</code> is omitted, the default personal root directory of the current user is used.</h2>
+     * <h2>Request description\n\nThe value is fixed to <code>ONLINE_DOC + FEISHU + PERSONAL</code>. The user of the Lark connector is determined by the trusted OpenAPI identity. If <code>directoryId</code> is omitted, the default personal root directory of the current user is used.</h2>
      * 
      * @param request the request parameters of CreatePersonalFeishuDoc  CreatePersonalFeishuDocRequest
      * @return CreatePersonalFeishuDocResponse
@@ -1104,17 +1188,17 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API is used to upload meeting records from Lark Minutes to the My Resources section of a specified digital employee. By providing required parameters such as the unique identifier of the Lark Minutes (minuteToken) and the credential ID (credentialId), you can migrate and save meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital employee by default.</p>
+     * <p>This API uploads meeting records from Lark Minutes to the My Resources section of a specified digital worker. By providing required parameters such as the unique identifier of the Lark Minutes record (<code>minuteToken</code>) and the credential ID (<code>credentialId</code>), you can migrate and save the meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital worker by default.</p>
      * <ul>
-     * <li>operatingObjectName: The name of the digital employee that performs the operation.</li>
-     * <li>name: The display name of the resource in the system after it is uploaded.</li>
-     * <li>minuteToken: The unique identifier of the meeting from the Lark Minutes platform.</li>
-     * <li>credentialId: The ID associated with specific authentication information, used to verify the validity of the request.</li>
-     * <li>directoryId (optional): The ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.</li>
-     * <li>description (optional): A short description or remark for the uploaded resource.
+     * <li><code>operatingObjectName</code>: the name of the digital worker that performs the operation.</li>
+     * <li><code>name</code>: the display name of the uploaded resource in the system.</li>
+     * <li><code>minuteToken</code>: the unique identifier of the meeting from the Lark Minutes platform.</li>
+     * <li><code>credentialId</code>: the ID associated with specific authentication information, used to verify the validity of the request.</li>
+     * <li><code>directoryId</code> (optional): the ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.</li>
+     * <li><code>description</code> (optional): a short description or remark for the uploaded resource.
      * Precautions:</li>
-     * <li>Ensure the validity of the provided minuteToken and credentialId.</li>
-     * <li>When directoryId is specified, make sure it belongs to one of the available personal directories for the caller in the current digital employee environment.</li>
+     * <li>Ensure the validity of the provided <code>minuteToken</code> and <code>credentialId</code>.</li>
+     * <li>When <code>directoryId</code> is specified, make sure it belongs to one of the available personal directories for the caller in the current digital worker environment.</li>
      * </ul>
      * 
      * @param request the request parameters of CreatePersonalFeishuMinute  CreatePersonalFeishuMinuteRequest
@@ -1219,11 +1303,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation uploads an audio file of an offline meeting to My Resources of a specified digital employee.</li>
-     * <li>The <code>source_type</code> parameter is fixed to <code>VOICE_MEETING</code>, the <code>scope</code> parameter is fixed to <code>PERSONAL</code>, and the <code>voice_meeting_type</code> parameter is fixed to <code>OFFLINE</code>.</li>
-     * <li>If <code>directoryId</code> is not provided in the request body, the resource is automatically bound to the default root directory. If <code>directoryId</code> is provided, it must be an existing personal directory of the current user under the current digital employee.</li>
+     * <li>The source_type parameter is fixed to VOICE_MEETING, the scope parameter is fixed to PERSONAL, and the voice_meeting_type parameter is fixed to OFFLINE.</li>
+     * <li>If directoryId is not provided in the request body, the resource is automatically bound to the default root directory. If directoryId is provided, it must be an existing personal directory of the current user under the current digital employee.</li>
      * <li>Calling this API operation starts a background process to transcribe the audio file and returns the information about the newly created resource.</li>
-     * <li>For security purposes, <code>tenant_id</code> and <code>user_id</code> are obtained only from the authenticated identity. These fields are ignored even if they are included in the request body.</li>
-     * <li>Any validation or execution failure throws an <code>RobjectException</code>, which is converted into a POP error code by the global middleware.</li>
+     * <li>For security purposes, tenant_id and user_id are obtained only from the authenticated identity. Even if these fields are included in the request body, they are ignored.</li>
+     * <li>Any validation or execution failure throws an RobjectException, which is converted into a POP error code by the global middleware.</li>
      * </ul>
      * 
      * @param request the request parameters of CreatePersonalVoiceMeeting  CreatePersonalVoiceMeetingRequest
@@ -1489,7 +1573,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>按 ID 删除数字员工及其专属关联。此操作会物理删除记录，已删除的 ID 再次请求时返回资源不存在。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。</p>
+     * <p>Deletes a digital employee and their exclusive associations by ID. This operation physically deletes the record. If a deleted ID is requested again, a resource not found error is returned. The caller must be a valid member of the current tenant. Otherwise, ERR.Robject.Auth.PermissionDenied is returned.</p>
      * 
      * @param request the request parameters of DeleteAgent  DeleteAgentRequest
      * @return DeleteAgentResponse
@@ -1583,9 +1667,9 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><code>tenantId</code> is derived only from the authenticated identity. Any value passed by the caller is ignored.</li>
-     * <li><code>sourceId</code> is passed in the request body. The registered path is the flat <code>/openapi/deleteSource</code>, which does not contain the <code>{sourceId}</code> path template. Do not append the resource ID as a path segment. The gateway routes requests based on the exact flat URI and returns <code>InvalidAction.NotFound</code> if a path segment is appended.</li>
-     * <li>Deletion is an irreversible operation. The parsing results and bindings associated with the resource will also become invalid.</li>
+     * <li><code>tenantId</code> is obtained only from the authenticated identity. Any value passed by the caller is ignored.</li>
+     * <li><code>sourceId</code> is passed in the request body. The registered path is the flat <code>/openapi/deleteSource</code> and does not contain the <code>{sourceId}</code> path template. Do not append the resource ID as a path segment. The gateway routes requests based on exact matches of flat URIs and returns <code>InvalidAction.NotFound</code> if the path is modified.</li>
+     * <li>Deletion is an irreversible operation. The parsing results and bindings associated with the resource also become invalid.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteSource  DeleteSourceRequest
@@ -1676,7 +1760,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system will deny requests to delete the active version or the last version of the template with a 409 error. A list of remaining versions is returned after the deletion.</p>
+     * <p>A workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system denies requests to delete the active version or the last version of the template with a 409 error. After deletion, a list of the remaining versions is returned.</p>
      * 
      * @param request the request parameters of DeleteWorkflowTemplateVersion  DeleteWorkflowTemplateVersionRequest
      * @return DeleteWorkflowTemplateVersionResponse
@@ -1787,7 +1871,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Enables sharing for an output item owned by the current calling user and returns the share link. You can locate the output item by outputItemId, or precisely locate it by sessionId and outputItemName. If both methods are provided simultaneously, outputItemId takes precedence.</p>
+     * <p>Enables sharing for output item details owned by the current calling user and returns a share link. You can locate the output item by outputItemId, or precisely locate it by using sessionId and outputItemName. If both methods are provided, outputItemId takes precedence.</p>
      * 
      * @param request the request parameters of EnableOutputItemShare  EnableOutputItemShareRequest
      * @return EnableOutputItemShareResponse
@@ -1897,6 +1981,27 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Queries the configuration details of a digital worker by ID or technical name. When querying by technical name, you can specify a graph name to distinguish historical records with the same name.</p>
+     * 
+     * @param request the request parameters of GetAgent  GetAgentRequest
+     * @return GetAgentResponse
+     */
+    @Override
+    public CompletableFuture<GetAgentResponse> getAgent(GetAgentRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAgent").setMethod(HttpMethod.POST).setPathRegex("/openapi/getAgent").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAgentResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAgentResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries the operation logs of a workflow agent.</p>
      * 
      * @param request the request parameters of GetAgentWorkLog  GetAgentWorkLogRequest
@@ -1973,7 +2078,49 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation. Supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.</p>
+     * <p>Queries the basic information, digital worker list, and visible business scope of the workspace for version confirmation and rereading after conflicts.</p>
+     * 
+     * @param request the request parameters of GetCollaborationGroup  GetCollaborationGroupRequest
+     * @return GetCollaborationGroupResponse
+     */
+    @Override
+    public CompletableFuture<GetCollaborationGroupResponse> getCollaborationGroup(GetCollaborationGroupRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetCollaborationGroup").setMethod(HttpMethod.POST).setPathRegex("/openapi/getCollaborationGroup").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetCollaborationGroupResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetCollaborationGroupResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the graphs, core object types, direct associates, two-hop associates, analysis views, and property candidates required to configure the business scope. This operation is read-only and can only be queried by storage management administrators. The invoker must be a valid member of the current tenant. Otherwise, ERR.Robject.Auth.PermissionDenied is returned.</p>
+     * 
+     * @param request the request parameters of GetCollaborationGroupBusinessScopeOptions  GetCollaborationGroupBusinessScopeOptionsRequest
+     * @return GetCollaborationGroupBusinessScopeOptionsResponse
+     */
+    @Override
+    public CompletableFuture<GetCollaborationGroupBusinessScopeOptionsResponse> getCollaborationGroupBusinessScopeOptions(GetCollaborationGroupBusinessScopeOptionsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetCollaborationGroupBusinessScopeOptions").setMethod(HttpMethod.POST).setPathRegex("/openapi/getCollaborationGroupBusinessScopeOptions").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetCollaborationGroupBusinessScopeOptionsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetCollaborationGroupBusinessScopeOptionsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the body, preview URL, or short-term download URL of a file generated by a digital employee conversation. This operation supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.</p>
      * 
      * @param request the request parameters of GetCollaborationGroupOutputItemPreview  GetCollaborationGroupOutputItemPreviewRequest
      * @return GetCollaborationGroupOutputItemPreviewResponse
@@ -1994,10 +2141,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the full schema YAML that overlays the active schema with the personal draft (personal token only).
-     *     Business orchestration:
-     *     1. Draft domain identity verification (personal token only. Deployment or system-level tokens are rejected) and semantic view permission verification.
-     *     2. If no personal draft exists, the full active YAML is returned (underlying short path). If a draft exists, the overlaid full YAML is returned for editor display and pre-release preview.
+     * <p>This OpenAPI operation retrieves the full Schema YAML by merging the active schema with the user\&quot;s personal draft (personal token only).
+     *     Workflow:
+     *     1. Identity verification in the draft domain (personal token only; deployment or system-level tokens are rejected) and semantic view permission check.
+     *     2. Returns the full active YAML if no personal draft exists (underlying short path); returns the merged full YAML if a draft exists for editor display and pre-publish preview.
      *     Error codes:
      *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
      *     - ERR.GraphSchema.*: The graph does not exist.</p>
@@ -2021,7 +2168,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Reads the active schema content and applies security trimming based on the READ permissions of the token user for semantic resources.</p>
+     * <p>Reads the active schema_content and securely trims it based on the READ permissions for semantic resources of the token user.</p>
      * 
      * @param request the request parameters of GetGraphSchema  GetGraphSchemaRequest
      * @return GetGraphSchemaResponse
@@ -2043,7 +2190,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <p>Retrieves the complete active schema of a graph from the management perspective through OpenAPI. This operation does not perform resource-level permission trimming and requires semantic view permissions at the entry point.
-     *     The graphStatus and hasDraft fields reflect the personal draft and publishing status from the perspective of the current caller.
+     *     The graphStatus and hasDraft fields reflect the personal draft and publish status from the perspective of the current caller.
      *     Deployment or system-level tokens do not have personal identities, so hasDraft is always false.
      *     Error codes:
      *     - ERR.GraphSchema.GraphSchemaNotFound: The graph does not exist.</p>
@@ -2188,7 +2335,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. In workspace mode, the permissions of active members are inherited.</p>
+     * <p>Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. The workspace mode inherits the permissions of active members.</p>
      * 
      * @param request the request parameters of GetMemoryAutoExtractionSwitch  GetMemoryAutoExtractionSwitchRequest
      * @return GetMemoryAutoExtractionSwitchResponse
@@ -2209,7 +2356,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. The workspace mode inherits the permissions of active members.</p>
+     * <p>Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. In workspace mode, the permissions of active members are applied.</p>
      * 
      * @param request the request parameters of GetMemoryDetail  GetMemoryDetailRequest
      * @return GetMemoryDetailResponse
@@ -2284,12 +2431,12 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation is used to upload files to the enterprise knowledge base.</li>
-     * <li>You must have the <code>DEVELOPMENT_KB_MANAGE</code> feature permission to call this API operation.</li>
-     * <li>When uploading a file, you must provide the OSS persistence address of the file (<code>filePath</code>).</li>
-     * <li>Optional parameters include the public access URL and original file name of the file to enhance the integrity of the file information.</li>
-     * <li>If <code>directoryId</code> is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.</li>
-     * <li>You can add tags to resources by using <code>sourceTags</code> for subsequent management and retrieval.</li>
-     * <li>This operation triggers a billing bill (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.</li>
+     * <li>You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API operation.</li>
+     * <li>When uploading a file, you must provide the OSS persistence address of the file (filePath).</li>
+     * <li>Optional parameters include the public access URL of the file and the original file name to enhance the completeness of the file information.</li>
+     * <li>If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.</li>
+     * <li>You can add tags to resources by using sourceTags for subsequent management and retrieval.</li>
+     * <li>This operation starts a billing bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.</li>
      * </ul>
      * 
      * @param request the request parameters of GetScheduledTaskExecutionDetail  GetScheduledTaskExecutionDetailRequest
@@ -2313,13 +2460,13 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation uploads files to the enterprise knowledge base.</li>
-     * <li>You must have the <code>DEVELOPMENT_KB_MANAGE</code> feature permission to call this API.</li>
-     * <li>When uploading a file, you must provide the OSS persistence address of the file (<code>filePath</code>).</li>
-     * <li>Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.</li>
-     * <li>If <code>directoryId</code> is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.</li>
+     * <li>This API operation uploads files to the enterprise knowledge base.</li>
+     * <li>You must have the <code>DEVELOPMENT_KB_MANAGE</code> feature permission to call this API operation.</li>
+     * <li>You must provide the OSS persistence address (<code>filePath</code>) of the file when uploading a file.</li>
+     * <li>Optional parameters include the public access URL and original file name to improve the completeness of file information.</li>
+     * <li>If you specify <code>directoryId</code>, the file is placed in the specified enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.</li>
      * <li>You can use <code>sourceTags</code> to add tags to resources for subsequent management and retrieval.</li>
-     * <li>This operation triggers a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.</li>
+     * <li>This operation generates a bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.</li>
      * </ul>
      * 
      * @param request the request parameters of GetScheduledTaskExecutionRecords  GetScheduledTaskExecutionRecordsRequest
@@ -2363,12 +2510,12 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * @deprecated OpenAPI GetScheduledTaskUnderstandDetail is deprecated  * @description ## Request description
      * - This operation uploads files to the enterprise knowledge base.
-     * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
-     * - You must provide the OSS persistence address (`filePath`) of the file when uploading it.
-     * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of file information.
-     * - If you specify `directoryId`, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
-     * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
-     * - This operation generates a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+     * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API.
+     * - When uploading a file, you must provide the OSS persistence address of the file (filePath).
+     * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
+     * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+     * - You can use sourceTags to add tags to resources for subsequent management and retrieval.
+     * - This operation triggers a bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
      * 
      * @param request the request parameters of GetScheduledTaskUnderstandDetail  GetScheduledTaskUnderstandDetailRequest
      * @return GetScheduledTaskUnderstandDetailResponse
@@ -2422,10 +2569,10 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <h2>Request description</h2>
      * <p>Queries the current status and result of an asynchronous task by using RunId.</p>
      * <ul>
-     * <li><strong>State machine</strong>: Running (PENDING/RUNNING) → Succeeded, Failed, or Cancelled.</li>
-     * <li><strong>TenantId</strong>: An optional common parameter passed through by the gateway. The backend verifies that the RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.</li>
+     * <li><strong>State machine</strong>: Running (PENDING/RUNNING) → Succeeded / Failed / Cancelled</li>
+     * <li><strong>TenantId</strong>: Optional common parameter passed through by the gateway. The backend verifies that RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.</li>
      * <li><strong>IncludeLogs</strong>: Optional. Specifies whether to return execution logs. Default value: false.
-     * If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text, File, or Image).</li>
+     * If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text / File / Image).</li>
      * </ul>
      * 
      * @param request the request parameters of GetSkillRun  GetSkillRunRequest
@@ -2449,9 +2596,9 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>The <code>tenant_id</code> parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.</li>
-     * <li>The response does not expose audit fields such as <code>creator</code> or <code>modifier</code>. The <code>unstructured_docs[].content</code> field is not returned by default to avoid large response payloads.</li>
-     * <li>You can obtain more detailed information, including <code>settings</code>, <code>notes</code>, <code>structuredTables</code>, and <code>unstructuredDocs</code>, by setting the <code>includeDetails</code> parameter to <code>True</code>.</li>
+     * <li>The tenant_id parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.</li>
+     * <li>The response does not expose audit fields such as creator or modifier. The unstructured_docs[].content field is not returned by default to avoid large response payloads.</li>
+     * <li>Set the includeDetails parameter to true to retrieve additional details, including settings, notes, structuredTables, and unstructuredDocs.</li>
      * </ul>
      * 
      * @param request the request parameters of GetSource  GetSourceRequest
@@ -2474,12 +2621,12 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API allows the caller to obtain a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on information such as the file name. By using this URL, users can upload files directly to the specified OSS location without routing through an intermediate server, thereby improving efficiency and security.</p>
+     * <p>This API generates a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on provided information such as the file name. Users can upload files directly to the specified OSS location without routing through an intermediate server, which improves efficiency and security.</p>
      * <ul>
-     * <li><strong>Security constraints</strong>: The <code>tenant_id</code> and <code>user_id</code> are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.</li>
-     * <li><strong>Default value</strong>: If the <code>expires</code> parameter is not specified, the default expiration time is 3,600 seconds (1 hour).</li>
-     * <li><strong>Content-Type</strong>: If <code>contentType</code> is not provided, the system attempts to automatically infer the file type.</li>
-     * <li><strong>Scope</strong>: The <code>scope</code> parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.</li>
+     * <li><strong>Security constraints</strong>: The tenant_id and user_id are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.</li>
+     * <li><strong>Default value</strong>: If the expires parameter is not specified, the default expiration time is 3600 seconds (1 hour).</li>
+     * <li><strong>Content-Type</strong>: If contentType is not provided, the system attempts to automatically infer the file type.</li>
+     * <li><strong>Scope</strong>: The scope parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.</li>
      * </ul>
      * 
      * @param request the request parameters of GetSourceUploadSignature  GetSourceUploadSignatureRequest
@@ -2600,19 +2747,15 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <p>Queries user details by using OpenAPI.
-     * Service orchestration:</p>
-     * <ol>
-     * <li>Locate the user by wnUserId or accountId.</li>
-     * <li>Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.</li>
-     * <li>Query the list of roles of the user in the current tenant.</li>
-     * <li>Query the list of user groups to which the user belongs in the current tenant.</li>
-     * <li>Assemble the response.
-     * Error codes:</li>
-     * </ol>
-     * <ul>
-     * <li>ERR.User.NotFound: The user does not exist.</li>
-     * <li>ERR.User.NotInTenant: The user is not in the current tenant.</li>
-     * </ul>
+     *     Business orchestration:
+     *     1. Locate the user by wnUserId or accountId.
+     *     2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
+     *     3. Query the list of roles assigned to the user in the current tenant.
+     *     4. Query the list of user groups to which the user belongs in the current tenant.
+     *     5. Assemble the response.
+     *     Error codes:
+     *     - ERR.User.NotFound: The user does not exist.
+     *     - ERR.User.NotInTenant: The user does not belong to the current tenant.</p>
      * 
      * @param request the request parameters of GetUser  GetUserRequest
      * @return GetUserResponse
@@ -2666,7 +2809,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <li><code>userGroupId</code> is a required parameter and must be provided in the request body.</li>
      * <li><code>tenantId</code> is an optional parameter and can be passed as a query string.</li>
      * <li>The operation supports multiple authentication methods, including AK, BearerToken, and APP authentication.</li>
-     * <li>The content type for both the request and response is <code>application/json</code>.</li>
+     * <li>The content type for both requests and responses is <code>application/json</code>.</li>
      * <li>Make sure you have the required permissions, such as <code>winnexo:GetUserGroup</code>, to successfully call this operation.</li>
      * </ul>
      * 
@@ -2758,7 +2901,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Validates the caller\&quot;s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.</p>
+     * <p>Redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code after validating the caller\&quot;s work item permissions.</p>
      * 
      * @param request the request parameters of GetWorkItemAttachmentAccess  GetWorkItemAttachmentAccessRequest
      * @return GetWorkItemAttachmentAccessResponse
@@ -2857,7 +3000,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the current configuration of a workflow template in a collaboration space.</p>
+     * <p>Retrieves the current configuration of a workflow template in a collaboration space as a valid member.</p>
      * 
      * @param request the request parameters of GetWorkflowTemplate  GetWorkflowTemplateRequest
      * @return GetWorkflowTemplateResponse
@@ -2927,7 +3070,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>Performs a paging query to retrieve published platform announcements that are active within the current database time window. The identity used to invoke the operation must be an actual user with the announcement viewing permission in the system O&amp;M tenant.</p>
+     * <p>Uses paging to query published platform announcements that are effective within the current database time window. The identity used to invoke the operation must be a real user with the announcement viewing permission in the system O&amp;M tenant.</p>
      * 
      * @param request the request parameters of ListActiveAnnouncements  ListActiveAnnouncementsRequest
      * @return ListActiveAnnouncementsResponse
@@ -2977,15 +3120,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the full list of digital employees under a tenant, including deactivated ones.
-     * Business logic:</p>
-     * <ol>
-     * <li>Constructs an AuthContext from the identity.</li>
-     * <li>Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).</li>
-     * <li>Returns the rich fields of all digital employees in the tenant (operatingObjectName, displayName, authMode, and isActive).</li>
-     * <li>System-level tokens are automatically allowed through ctx.skip_permission.
-     * Differences from listAuthorizedAgents: This operation returns all digital employees in the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.</li>
-     * </ol>
+     * <p>Queries all digital employees of a tenant, including deactivated ones.
+     *     Business logic:
+     *     1. Constructs an AuthContext from the identity.
+     *     2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
+     *     3. Returns the rich fields of all digital employees of the tenant (operatingObjectName, displayName, authMode, and isActive).
+     *     4. System-level tokens are automatically allowed through ctx.skip_permission.
+     *     Difference from listAuthorizedAgents: This operation returns all digital employees of the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.</p>
      * 
      * @param request the request parameters of ListAgents  ListAgentsRequest
      * @return ListAgentsResponse
@@ -3008,7 +3149,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>Only for use in the Winnexo lightweight workspace.</li>
+     * <li>For use only with the Winnexo lightweight workspace.</li>
      * <li>Uses the existing time, direction, and pageSize time watermark protocol to read messages in a specified group chat.</li>
      * <li>Does not add start and end time ranges. The response does not include DWS raw objects, attachment locators, or temporary download URLs.</li>
      * </ul>
@@ -3128,12 +3269,14 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the list of authorized users and user groups for a specific digital worker.
-     *     Business logic:
-     *     1. Constructs an AuthContext from the identity.
-     *     2. Delegates the query to AgentAuthorizationAuthorizedService.list_authorized_users.
-     *     3. Permission verification is handled by the AuthorizedService layer with @require_permission(APPLICATION_AGENT_VIEW).
-     *     4. When auth_mode is ALL_USERS, only records with MANAGE permissions are displayed.</p>
+     * <p>Queries the list of users and user groups authorized for a specific digital employee.
+     * Business logic:</p>
+     * <ol>
+     * <li>Constructs an AuthContext from the identity.</li>
+     * <li>Delegates the query execution to AgentAuthorizationAuthorizedService.list_authorized_users.</li>
+     * <li>Performs permission verification at the AuthorizedService layer by using @require_permission(APPLICATION_AGENT_VIEW).</li>
+     * <li>Displays only records with MANAGE permissions when auth_mode is set to ALL_USERS.</li>
+     * </ol>
      * 
      * @param request the request parameters of ListAuthorizedUsers  ListAuthorizedUsersRequest
      * @return ListAuthorizedUsersResponse
@@ -3353,7 +3496,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <p>Lists the published graphs under an identity tenant.
      *     The CLI mapping is <code>winnexo graph list</code>. <code>tenantId</code> is a required common parameter and is not included in the request body.
      *     The returned <code>graphName</code> can be directly used in <code>querySemanticKnowledge</code>. This query is consistent with the existing frontend graph list and does not filter by digital employee permissions. Specific semantic queries still verify the agent USE permission.
-     *     Database exceptions are directly routed to unified 5xx error handling and are not disguised as a successful empty list.</p>
+     *     Database exceptions are directly handled by the unified 5xx error handling and are not masked as a successful empty list.</p>
      * 
      * @param request the request parameters of ListGraphs  ListGraphsRequest
      * @return ListGraphsResponse
@@ -3374,7 +3517,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Valid members can list the root directory and all its descendant directories, including visible referenced directories marked as read-only. The results are not paginated and do not include resources. For the first query, the existing service is used to initialize the internal root directory.</p>
+     * <p>Allows valid members to list the root directory and all its descendant directories, including visible referenced directories marked as read-only. Results are not paginated and do not include resources. For the initial query, the internal root is initialized by using the existing service.</p>
      * 
      * @param request the request parameters of ListGroupDirectories  ListGroupDirectoriesRequest
      * @return ListGroupDirectoriesResponse
@@ -3395,7 +3538,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Corresponds to the list-resources operation of a workspace. Valid members query direct child directories and resources based on the visibility scope of the directory. The results are paginated in a unified manner, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.</p>
+     * <p>Corresponds to the list-resources operation of the workspace. Valid members query direct child directories and resources based on the directory visibility scope. The results are paginated uniformly, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.</p>
      * 
      * @param request the request parameters of ListGroupDirectory  ListGroupDirectoryRequest
      * @return ListGroupDirectoryResponse
@@ -3416,7 +3559,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>按 Winnexo 会话 ID 查询已绑定 IM 群的站内可见消息。调用方须具备对应协作空间的成员权限，可读取完整历史或从最新消息向更早的消息翻页。</p>
+     * <p>Queries the in-site visible messages of an IM group bound to a Winnexo conversation by conversation ID. The caller must have member permissions for the corresponding workspace to read the complete history or paginate from the latest messages to older ones.</p>
      * 
      * @param request the request parameters of ListImGroupConversationMessages  ListImGroupConversationMessagesRequest
      * @return ListImGroupConversationMessagesResponse
@@ -3437,7 +3580,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the nodes of an instance.</p>
+     * <p>Queries the node list of an instance.</p>
      * 
      * @param request the request parameters of ListInstanceNodes  ListInstanceNodesRequest
      * @return ListInstanceNodesResponse
@@ -3578,12 +3721,12 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API is used to drill down and query the subdirectories and resources under the &quot;My Resources&quot; directory.</li>
-     * <li>When directoryId is set to \&quot;root\&quot;, the service automatically parses and returns the content under the default root directory of the current digital employee. If a specific directory ID is provided, the subdirectories and resources under that directory are returned.</li>
-     * <li>Security constraint: tenant_id and user_id can only be derived from the authenticated identity information. These fields provided by the caller in the request body will be ignored.</li>
-     * <li>You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the type conditions are returned, and subdirectories are excluded.</li>
-     * <li>Sorting is supported by name (name), creation time (gmt_create), or modification time (gmt_modified) in ascending or descending order.</li>
-     * <li>Pagination allows you to customize the number of items displayed per page (up to 100) and the current page number.</li>
+     * <li>This API drills down to query the subdirectories and resources in the My Resources directory.</li>
+     * <li>When directoryId is set to \&quot;root\&quot;, the service automatically parses and returns the content in the default root directory of the current digital employee. If a specific directory ID is provided, the service returns the subdirectories and resources in that directory.</li>
+     * <li>Security constraint: tenant_id and user_id must be derived from the authenticated identity information. These fields provided in the request body are ignored.</li>
+     * <li>You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the specified types are returned, and subdirectories are excluded.</li>
+     * <li>Results can be sorted in ascending or descending order by the name, gmt_create, or gmt_modified field.</li>
+     * <li>Pagination allows you to specify the number of items per page (up to 100) and the current page number.</li>
      * </ul>
      * 
      * @param request the request parameters of ListPersonalDirectoryContents  ListPersonalDirectoryContentsRequest
@@ -3659,12 +3802,12 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation is used to upload files to the enterprise knowledge base.</li>
-     * <li>You must have the <code>DEVELOPMENT_KB_MANAGE</code> feature permission to call this API operation.</li>
+     * <li>You must have the <code>DEVELOPMENT_KB_MANAGE</code> feature permission to call this API.</li>
      * <li>When uploading a file, you must provide the OSS persistence address of the file (<code>filePath</code>).</li>
-     * <li>Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.</li>
-     * <li>If <code>directoryId</code> is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.</li>
+     * <li>Optional parameters include the public access URL and original file name to enhance the completeness of file information.</li>
+     * <li>If <code>directoryId</code> is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.</li>
      * <li>You can use <code>sourceTags</code> to add tags to resources for subsequent management and retrieval.</li>
-     * <li>This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.</li>
+     * <li>This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.</li>
      * </ul>
      * 
      * @param request the request parameters of ListScheduledTasks  ListScheduledTasksRequest
@@ -3687,20 +3830,20 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>Retrieves a list of all skills visible to the current tenant. Supports filtering by digital employee bindings, skill sources, tags, and keywords, and supports pagination.</p>
+     * <p>This API retrieves a list of all skills visible to the current tenant. It supports filtering by digital worker binding relationship, skill source, tags, and keywords, and supports pagination.</p>
      * <h3>Request parameters</h3>
      * <ul>
      * <li><strong>TenantId</strong>: Optional. Common parameter. Passed through to the backend header by the gateway. If not specified, the default tenant of the current caller is used.</li>
-     * <li><strong>FilterType</strong>: Optional. The skill filtering dimension. Valid values: <code>ALL</code> (all published skills), <code>BUILTIN</code> (published built-in skills), <code>CUSTOM</code> (published custom skills), and <code>DRAFT</code> (drafts, including published skills with unpublished modifications). Default value: <code>ALL</code>.</li>
+     * <li><strong>FilterType</strong>: Optional. The skill filtering dimension. Valid values: <code>ALL</code> (all published skills), <code>BUILTIN</code> (published built-in skills), <code>CUSTOM</code> (published custom skills), and <code>DRAFT</code> (drafts, including published skills with unpublished changes). Default value: <code>ALL</code>.</li>
      * <li><strong>Tags</strong>: Optional. Filters by tags. A match occurs if any tag in the array is hit.</li>
-     * <li><strong>Keyword</strong>: Optional. Performs a fuzzy match by skill name or description.</li>
+     * <li><strong>Keyword</strong>: Optional. Performs fuzzy matching by skill name or description.</li>
      * <li><strong>Page</strong>: Optional. The page number. Minimum value: 1. Default value: 1.</li>
      * <li><strong>PageSize</strong>: Optional. The number of entries per page. Valid values: 1 to 100. Default value: 20.</li>
-     * <li><strong>OperatingObjectName</strong>: Optional. The name of the digital employee. If specified, filters by binding relationship. Must be used together with <code>BindStatus</code>.</li>
+     * <li><strong>OperatingObjectName</strong>: Optional. The name of the digital worker. If specified, filters by binding relationship. Must be used together with BindStatus.</li>
      * <li><strong>BindStatus</strong>: Optional. The binding status. Valid values: <code>BOUND</code> (bound) and <code>UNBOUND</code> (unbound global skills).</li>
      * </ul>
      * <h3>Response parameters</h3>
-     * <p>The response includes the skill list <code>items</code>, the total count <code>total</code>, the current page number <code>page</code>, and the number of entries per page <code>pageSize</code>.</p>
+     * <p>The response includes the skill list <code>items</code>, the total count <code>total</code>, the current page <code>page</code>, and the number of entries per page <code>pageSize</code>.</p>
      * 
      * @param request the request parameters of ListSkills  ListSkillsRequest
      * @return ListSkillsResponse
@@ -3744,10 +3887,10 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API uses paging to query the folder contents and resources in an enterprise knowledge base.</li>
-     * <li>You can filter and perform sorting on results by using parameters such as directoryId, page, pageSize, sortField, and sortOrder.</li>
+     * <li>This API performs a paged query of folder contents and resources in an enterprise knowledge base with paging support.</li>
+     * <li>It supports filtering and sorting by multiple parameters, such as directoryId, page, pageSize, sortField, and sortOrder.</li>
      * <li>The sourceTypes parameter allows you to filter by resource type. Separate multiple types with commas.</li>
-     * <li>If you do not specify directoryId or set it to root, the system queries the root folder list of the knowledge base by default.</li>
+     * <li>If directoryId is not provided or is set to root, the root folder list of the knowledge base is queried by default.</li>
      * <li>The default sorting field is name, and the default sorting order is ascending (asc).</li>
      * </ul>
      * 
@@ -3792,11 +3935,11 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API operation queries the complete user group hierarchy under a specified tenant, including the basic information of each user group and its list of direct child user groups. You can use the <code>tenantId</code> parameter to specify the ID of the tenant to query. If this parameter is not provided, the tenant ID of the caller is used by default.</p>
-     * <h3>Important notes</h3>
+     * <p>This operation queries the complete user group hierarchy for a specified tenant, including the basic information of each user group and the list of its direct child user groups. You can use the <code>tenantId</code> parameter to specify the ID of the tenant that you want to query. If you do not specify this parameter, the tenant ID of the caller is used by default.</p>
+     * <h3>Considerations</h3>
      * <ul>
      * <li>This operation returns only the number of direct members and the number of direct child user groups. It does not include information about indirect members or child groups.</li>
-     * <li>The external synchronization status field is empty when data is normal. It is populated with relevant information only when data is out of sync between an external system (such as WeCom) and the internal system.</li>
+     * <li>The external synchronization status field is empty when data is normal. It is populated only when data is out of sync between an external system, such as WeCom, and the internal system.</li>
      * </ul>
      * 
      * @param request the request parameters of ListUserGroups  ListUserGroupsRequest
@@ -3822,7 +3965,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <ul>
      * <li>This operation returns the subdirectories and READY resources of a specified directory based on the frontend criteria of the enterprise knowledge base.</li>
      * <li>The user identity and directory visibility scope are derived from the OpenAPI authentication context.</li>
-     * <li>If sourceTypes is specified, only resources are returned. keyword searches only the current directory level.</li>
+     * <li>If sourceTypes is specified, only resources are returned. The keyword parameter only searches the current directory level.</li>
      * </ul>
      * 
      * @param request the request parameters of ListUserVisibleKnowledgeBaseContents  ListUserVisibleKnowledgeBaseContentsRequest
@@ -3870,13 +4013,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for the tenant member list by using OpenAPI.
+     * <p>Performs a paging query for the list of tenant members by using OpenAPI.
      *     Business orchestration:
-     *     1. Parse the filter conditions (roleCodes to role_ids).
-     *     2. Invoke UserTenantMappingRepository.query_paged_tenant_members to perform a paged query.
+     *     1. Parse filter conditions (roleCodes → role_ids).
+     *     2. Invoke UserTenantMappingRepository.query_paged_tenant_members to perform a paging query.
      *     3. Convert role_id in the result to roleCode and assemble the response.
      *     Error codes:
-     *     - A fault is thrown when an invalid roleCode parameter is provided.</p>
+     *     - Throws a fault when the roleCode parameter is invalid.</p>
      * 
      * @param request the request parameters of ListUsers  ListUsersRequest
      * @return ListUsersResponse
@@ -3971,7 +4114,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries work items visible to valid members in the current workspace with pagination. Both page/pageSize and nextToken/maxResults are supported, but tokens take precedence.</p>
+     * <p>Lists work items visible to valid members in the current workspace with pagination. Supports both page/pageSize and nextToken/maxResults parameters, with token-based pagination taking precedence.</p>
      * 
      * @param request the request parameters of ListWorkItems  ListWorkItemsRequest
      * @return ListWorkItemsResponse
@@ -4013,7 +4156,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves all versions of a workflow template for authorized members. Returns draft and submitted versions in descending order by version number and marks the single effective version.</p>
+     * <p>Queries all versions of a workflow template for valid members. Returns draft and submitted versions in descending order of version number, and marks the unique effective version.</p>
      * 
      * @param request the request parameters of ListWorkflowTemplateVersions  ListWorkflowTemplateVersionsRequest
      * @return ListWorkflowTemplateVersionsResponse
@@ -4100,22 +4243,22 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <h2>Request description</h2>
      * <ul>
      * <li><strong>Authentication process</strong>:<ol>
-     * <li>Basic authentication is uniformly handled by the root router (<code>request.state.openapi_identity</code>).</li>
+     * <li>Basic authentication is handled uniformly by the root router (<code>request.state.openapi_identity</code>).</li>
      * <li>This handler verifies the <code>DEVELOPMENT_KB_MANAGE</code> feature permission.</li>
      * </ol>
      * </li>
-     * <li><strong>Procedure</strong>:<ol>
-     * <li>Check that the source directory and the target directory are not the same.</li>
+     * <li><strong>Operation steps</strong>:<ol>
+     * <li>Check that the source directory and target directory are not the same.</li>
      * <li>Confirm that the target directory exists.</li>
-     * <li>Verify that the resource to be moved is located in the source directory.</li>
+     * <li>Verify that the resource to be moved is actually located in the source directory.</li>
      * <li>Update the directory binding relationship of the resource.</li>
      * <li>Make a best-effort attempt to update <code>source.settings[&quot;knowledge_id&quot;]</code> to the target knowledge base ID.</li>
      * <li>Make a best-effort attempt to notify DocumentAgent to synchronize <code>knowledge_id</code> and <code>update_time</code>.</li>
      * </ol>
      * </li>
      * <li><strong>Security constraints</strong>:<ul>
-     * <li><code>tenant_id</code> and <code>user_id</code> must be derived from the authenticated identity.</li>
-     * <li>The caller must have knowledge base management permissions.</li>
+     * <li><code>tenant_id</code> and <code>user_id</code> must come from the authenticated identity.</li>
+     * <li>The caller must have KB management permissions.</li>
      * </ul>
      * </li>
      * </ul>
@@ -4168,8 +4311,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>Idempotently takes a platform announcement offline based on the announcement ID. Returns changed=true when a PUBLISHED announcement is taken offline for the first time. Returns changed=false if the announcement is already offline or expired.
-     * The caller identity must belong to the system O&amp;M tenant and have announcement management permissions.</p>
+     * <p>Takes a platform announcement offline idempotently based on the announcement ID. Returns <code>changed=true</code> when a PUBLISHED announcement is taken offline for the first time. Returns <code>changed=false</code> if the announcement is already offline or expired.
+     * The calling identity must belong to the system O&amp;M tenant and have announcement management permissions.</p>
      * 
      * @param request the request parameters of OfflineAnnouncement  OfflineAnnouncementRequest
      * @return OfflineAnnouncementResponse
@@ -4211,7 +4354,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Valid members can preview physical or referenced resources in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible resources.</p>
+     * <p>Valid members can preview physical or referenced materials in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible materials.</p>
      * 
      * @param request the request parameters of PreviewGroupSource  PreviewGroupSourceRequest
      * @return PreviewGroupSourceResponse
@@ -4260,7 +4403,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Previews the output that the current calling user has permission to access based on the output item ID. Supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call the API again after it expires.</p>
+     * <p>Previews the outputs that the current calling user has permission to access based on the output item ID. This operation supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call this operation again after the URL expires.</p>
      * 
      * @param request the request parameters of PreviewOutputFile  PreviewOutputFileRequest
      * @return PreviewOutputFileResponse
@@ -4283,9 +4426,9 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation allows users to preview only resources in their own personal directories.</li>
-     * <li>The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only knowledge in their personal directories.</li>
-     * <li>When making a request, you must provide the unique identifier of the knowledge, <code>sourceId</code>. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.</li>
+     * <li>This operation allows users to preview only resources in their own personal directory.</li>
+     * <li>The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only the knowledge in their personal directory.</li>
+     * <li>You must provide the unique identifier of the knowledge, sourceId, in the request. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.</li>
      * <li>Multiple preview types are supported, such as images, audio, and video. The system returns the corresponding preview URL or direct content display based on the type.</li>
      * </ul>
      * 
@@ -4310,9 +4453,9 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API performs a paged query for related primary object data based on a specified operating object name, such as <code>customer_1</code>, and supports paging.</li>
-     * <li>Supports keyword search and provides Settings to specify whether to return only objects marked as favorites.</li>
-     * <li>Complex filter conditions can be used to further refine results, including logical operators such as equal to, not equal to, greater than, and less than.</li>
+     * <li>This API is used to perform a paged query for related primary object data with paging based on a given operating object name (such as customer_1).</li>
+     * <li>Supports searching by keyword and allows you to configure the Settings for whether to return only objects marked as favorites.</li>
+     * <li>You can use complex filter conditions to further filter the results, including but not limited to logical operators such as equal to, not equal to, greater than, and less than.</li>
      * <li>If the primary object type is not configured, an empty result set is returned.</li>
      * <li>The data included in the request undergoes authentication and filtering to ensure security and accuracy.</li>
      * </ul>
@@ -4336,11 +4479,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Exposes only the schema_knowledge semantic recall capability of smart-query.
-     *     The CLI maps to <code>winnexo semantic query</code>. The <code>tenantId</code> is passed as a common parameter, and the <code>userId</code>
-     *     is read only from the token identity. Overriding it in the request body is prohibited. The service verifies the ownership of <code>graphName + agentName</code>,
-     *     the active graph, the enabled status of the agent, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails,
-     *     and <code>outputs=[schema_knowledge]</code> is fixed.</p>
+     * <p>Exposes only the schema_knowledge semantic recall capability of smart-query. The CLI maps to <code>winnexo semantic query</code>. The <code>tenantId</code> is passed as a common parameter, and the <code>userId</code> is read only from the token identity. Overriding it in the request body is prohibited. The service validates the ownership of <code>graphName + agentName</code>, the active graph, the agent enablement status, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails and closes, and then <code>outputs=[schema_knowledge]</code> is fixed.</p>
      * 
      * @param request the request parameters of QuerySemanticKnowledge  QuerySemanticKnowledgeRequest
      * @return QuerySemanticKnowledgeResponse
@@ -4361,7 +4500,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the overview of source retrieve and usage. Returns only the data for the current query purpose without other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, workspace administrators responsible for storage management or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time range is based on the ingestion time, inclusive of the start time and exclusive of the end time, with a maximum span of 366 days. Knowledge bases are filtered based on the current attach. The three API operations do not guarantee the same snapshot across requests.</p>
+     * <p>Queries the overview of source retrieve and usage. Returns only the data for the current query purpose without other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, storage management administrators or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time range is based on the reporting and ingestion time, which is left-closed and right-open, with a maximum span of 366 days. Knowledge bases are filtered based on the current attach. The three APIs do not guarantee the same snapshot across requests.</p>
      * 
      * @param request the request parameters of QuerySourceUsageSummary  QuerySourceUsageSummaryRequest
      * @return QuerySourceUsageSummaryResponse
@@ -4403,7 +4542,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the execution status and results of an organization synchronization task by task ID.
+     * <p>Queries the execution status and results of an organization synchronization task based on the task ID.
      *     Task status transitions: PENDING → RUNNING → COMPLETED / FAILED / TIMEOUT / CANCELED.
      *     Recommended client polling interval: 3 to 5 seconds.</p>
      * 
@@ -4490,6 +4629,48 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<RegisterAppResourcePermissionsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Removes the bindings of digital employees in the workspace and retains the graph employees required by the configured business scope.</p>
+     * 
+     * @param request the request parameters of RemoveCollaborationGroupAgents  RemoveCollaborationGroupAgentsRequest
+     * @return RemoveCollaborationGroupAgentsResponse
+     */
+    @Override
+    public CompletableFuture<RemoveCollaborationGroupAgentsResponse> removeCollaborationGroupAgents(RemoveCollaborationGroupAgentsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RemoveCollaborationGroupAgents").setMethod(HttpMethod.POST).setPathRegex("/openapi/removeCollaborationGroupAgents").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RemoveCollaborationGroupAgentsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RemoveCollaborationGroupAgentsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Removes human members in batches. Primary administrators and the caller are protected.</p>
+     * 
+     * @param request the request parameters of RemoveCollaborationGroupMembers  RemoveCollaborationGroupMembersRequest
+     * @return RemoveCollaborationGroupMembersResponse
+     */
+    @Override
+    public CompletableFuture<RemoveCollaborationGroupMembersResponse> removeCollaborationGroupMembers(RemoveCollaborationGroupMembersRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RemoveCollaborationGroupMembers").setMethod(HttpMethod.POST).setPathRegex("/openapi/removeCollaborationGroupMembers").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RemoveCollaborationGroupMembersResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RemoveCollaborationGroupMembersResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -4613,7 +4794,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Valid members who are the creator or a storage management administrator can reparse physical materials. References are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document is unchanged, the operation may return immediately.</p>
+     * <p>Valid members who are the creator or a storage management administrator can reparse physical materials. Referenced materials are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document remains unchanged, the system may return the result directly.</p>
      * 
      * @param request the request parameters of ReparseGroupSource  ReparseGroupSourceRequest
      * @return ReparseGroupSourceResponse
@@ -4635,9 +4816,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the parsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the <code>tenantId</code> parameter, but this parameter is optional.</p>
+     * <p>This operation reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the reparsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the <code>tenantId</code> parameter, which is optional.</p>
      * <ul>
-     * <li><strong>forceSync</strong>: If set to <code>true</code>, the system synchronously waits for the reparsing operation to complete. Default value: <code>false</code>, which indicates that the request is processed asynchronously.</li>
+     * <li><strong>forceSync</strong>: If you set this parameter to <code>true</code>, the operation synchronously waits for the reparsing to complete. Default value: <code>false</code>, which indicates that the request is processed asynchronously.</li>
      * <li>If the service returns <code>None</code>, it is converted into a <code>SourceNotFound</code> exception. Other exceptions are handled by the global exception chain of OpenAPI.</li>
      * </ul>
      * 
@@ -4753,7 +4934,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Manages personal or specified collaborative writing workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.</p>
+     * <p>Manages personal or specified writing workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.</p>
      * 
      * @param request the request parameters of ReplaceManualMemory  ReplaceManualMemoryRequest
      * @return ReplaceManualMemoryResponse
@@ -4823,9 +5004,9 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation replaces a personal FILE resource created by the current platform user and triggers the system to reparse the file.</li>
-     * <li>The <code>tenant_id</code>, operator, and creator constraints read only the authenticated identity. Requests are rejected if a platform user is missing to prevent bypassing ownership verification.</li>
+     * <li>The <code>tenant_id</code>, operator, and creator constraints only read the authenticated identity. Requests are rejected when the platform user is missing to prevent bypassing ownership verification.</li>
      * <li>If the server returns <code>None</code>, it is converted to a <code>NotFound</code> exception. Other exceptions are handled by the OpenAPI global exception chain.</li>
-     * <li>This operation supports synchronous or asynchronous waiting for the reparsing to complete. By default, it uses asynchronous queuing, which is controlled by the <code>forceSync</code> parameter.</li>
+     * <li>This API operation supports synchronous or asynchronous waiting for reparsing to complete. By default, it uses asynchronous queuing, which is controlled by setting the <code>forceSync</code> parameter.</li>
      * </ul>
      * 
      * @param request the request parameters of ReplaceSourceFile  ReplaceSourceFileRequest
@@ -4868,7 +5049,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status validations. Acceptance of the command does not indicate that the asynchronous execution is complete.</p>
+     * <p>Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status checks. Acceptance of the command does not indicate that the asynchronous execution is complete.</p>
      * 
      * @param request the request parameters of RerunWorkflowNode  RerunWorkflowNodeRequest
      * @return RerunWorkflowNodeResponse
@@ -5124,13 +5305,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Revokes the permissions of users or user groups to use a specified digital employee.
+     * <p>Revokes the permissions of users or user groups to use a specified agent.
      *     Business logic:
      *     1. Construct an AuthContext from the identity.
-     *     2. Perform mutually exclusive validation on the request body: specify either userIds or userGroupIds.
+     *     2. Validate mutual exclusivity in the request body: either userIds or userGroupIds must be specified.
      *     3. Delegate the execution to AgentAuthorizationAuthorizedService.revoke_authorization.
-     *     4. Perform pre-validation: check the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
-     *     5. After the direct authorization of a user is revoked, the user may still retain authorization through a user group.</p>
+     *     4. Perform pre-validation for the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
+     *     5. After direct authorization is revoked for a user, the user may still be authorized through a user group.</p>
      * 
      * @param request the request parameters of RevokeAgentUsers  RevokeAgentUsersRequest
      * @return RevokeAgentUsersResponse
@@ -5180,11 +5361,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Saves personal semantic drafts in batches through OpenAPI (personal tokens only).
+     * <p>Saves personal semantic drafts in batches. Only personal tokens are supported.
      *     Business orchestration:
-     *     1. Identity verification in the draft domain (only personal tokens are allowed, and deployment or system-level tokens are rejected) and permission verification for semantic management.
-     *     2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph, including discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
-     *     3. The diff baseline is always read from the online active version by the backend (the input base parameter is not trusted).
+     *     1. Identity verification in the draft domain (only personal tokens are supported; deployment or system-level tokens are rejected) and semantic management permission verification.
+     *     2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph. This includes discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
+     *     3. The diff baseline is always read from the online active version by the backend. The base parameter in the request is not trusted.
      *     Error codes:
      *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
      *     - ERR.Robject.Global.InvalidParameter: The saveMode parameter is invalid, or draftChangeIds is not provided for PARTIAL_YAML.
@@ -5471,6 +5652,27 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Saves the business scope in bulk based on the scope version, verifies the permissions of the creator and the configurator, and synchronizes row and column permission mappings.</p>
+     * 
+     * @param request the request parameters of SetCollaborationGroupBusinessScope  SetCollaborationGroupBusinessScopeRequest
+     * @return SetCollaborationGroupBusinessScopeResponse
+     */
+    @Override
+    public CompletableFuture<SetCollaborationGroupBusinessScopeResponse> setCollaborationGroupBusinessScope(SetCollaborationGroupBusinessScopeRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("SetCollaborationGroupBusinessScope").setMethod(HttpMethod.POST).setPathRegex("/openapi/setCollaborationGroupBusinessScope").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SetCollaborationGroupBusinessScopeResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SetCollaborationGroupBusinessScopeResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Configures the Settings for the read access scope of a knowledge base, folder, or resource. To invoke this operation, you must have knowledge base management permissions on the target knowledge base, because knowledge base management permissions do not automatically grant read access to the content.</p>
      * 
      * @param request the request parameters of SetKnowledgeBaseVisibility  SetKnowledgeBaseVisibilityRequest
@@ -5492,7 +5694,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Sets the personal pin status of a work item for a member.</p>
+     * <p>Pins a work item for a valid member.</p>
      * 
      * @param request the request parameters of SetWorkItemPinned  SetWorkItemPinnedRequest
      * @return SetWorkItemPinnedResponse
@@ -5619,7 +5821,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>向指定工作流节点已有可写会话提交一条文本消息，入队后返回回执。调用者须具有节点查看权限及话题发送权限。可继续查询节点详情查看后台执行过程。</p>
+     * <p>Submits a text message to an existing writable session of a specified workflow node and returns a receipt after the message is queued. The caller must have permissions to view the node and send messages. You can query the node details to track the background execution process.</p>
      * 
      * @param request the request parameters of SubmitWorkflowNodeMessage  SubmitWorkflowNodeMessageRequest
      * @return SubmitWorkflowNodeMessageResponse
@@ -5640,14 +5842,14 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Receives the department tree and member relationships pushed by the client and creates an asynchronous synchronization task.
+     * <p>Receives the department tree and member relationships pushed by the client, and creates an asynchronous synchronization task.
      *     Processing flow:
      *     1. Validates platformType (only saml, oauth2, and custom are allowed).
      *     2. Validates the data volume limit (departments + members &lt;= 50000).
      *     3. Validates the compatibility between syncMembers and platformType.
      *     4. SAML/OAuth2 scenarios: parses or automatically derives ssoSettingsId.
-     *     5. Custom scenario: validates that corpId is registered through createCustomOrg.
-     *     6. Delegates task creation to OrgSyncAuthorizedService (includes permission validation).
+     *     5. Custom scenario: validates that corpId has been registered through createCustomOrg.
+     *     6. Delegates to OrgSyncAuthorizedService to create the task (includes permission validation).
      *     7. Returns taskId for polling.</p>
      * 
      * @param request the request parameters of SyncOrgStructure  SyncOrgStructureRequest
@@ -5693,16 +5895,16 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <h2>Request description</h2>
      * <ul>
      * <li><strong>Precheck</strong>:<ol>
-     * <li>When adding a follow: The system checks whether the primary object is already followed to prevent duplicates, and authenticates whether the primary object exists.</li>
-     * <li>When unfollowing: This is an idempotent operation. It returns <code>success=true</code> regardless of whether the user previously followed the object.</li>
+     * <li>When adding a favorite: The system checks whether the primary object is already favorited to prevent duplicates, and authenticates whether the primary object exists.</li>
+     * <li>When removing a favorite: This is an idempotent operation. The system returns <code>success=true</code> regardless of whether the user has previously favorited the object.</li>
      * </ol>
      * </li>
-     * <li><strong>Security</strong>: Supports three authentication methods: AK, BearerToken, and APP.</li>
-     * <li><strong>Request frequency limit</strong>: You can send a maximum of 100 requests per second.</li>
-     * <li><strong>Response logging</strong>: Enables the response log record feature.</li>
-     * <li><strong>Tenant relevance</strong>: This API is associated with a specific tenant and uses the tenant ID of the user who invokes the API by default.</li>
+     * <li><strong>Security</strong>: Supports AK, Bearer token, and APP authentication methods.</li>
+     * <li><strong>Request frequency limit</strong>: You can send up to 100 requests per second.</li>
+     * <li><strong>Response logging</strong>: The response log record feature is enabled.</li>
+     * <li><strong>Tenant relevance</strong>: This API is associated with a specific tenant. By default, the tenant ID used to invoke the API is that of the caller.</li>
      * <li><strong>Operation type</strong>: Write operation.</li>
-     * <li><strong>Backend service</strong>: Requests are forwarded to an internal service for processing with a timeout of 3 seconds.</li>
+     * <li><strong>Backend service</strong>: Requests are forwarded to an internal service for processing. The timeout period is 3 seconds.</li>
      * </ul>
      * 
      * @param request the request parameters of TogglePrimaryObjectFavorite  TogglePrimaryObjectFavoriteRequest
@@ -5745,15 +5947,34 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Switches the authorization mode of usage permissions for a digital employee.
-     * Business logic:</p>
-     * <ol>
-     * <li>Constructs an AuthContext from the identity.</li>
-     * <li>Delegates the execution to AgentAuthorizationAuthorizedService.update_auth_mode.</li>
-     * <li>Pre-checks: MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which performs authentication before exposing the existence of the agent.</li>
-     * <li>SPECIFIED_USERS: Explicit authorization is required for usage.</li>
-     * <li>ALL_USERS: All users can use the digital employee without authorization. Management permissions remain unaffected.</li>
-     * </ol>
+     * <p>Modifies the configuration by digital employee ID. Unprovided fields retain their original values. You can pass an empty array to remove bindings of a specified category.</p>
+     * 
+     * @param request the request parameters of UpdateAgent  UpdateAgentRequest
+     * @return UpdateAgentResponse
+     */
+    @Override
+    public CompletableFuture<UpdateAgentResponse> updateAgent(UpdateAgentRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateAgent").setMethod(HttpMethod.POST).setPathRegex("/openapi/updateAgent").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateAgentResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateAgentResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Switches the authorization mode for digital employee usage permissions.
+     *     Business logic:
+     *     1. Constructs an AuthContext from the identity.
+     *     2. Delegates the execution to AgentAuthorizationAuthorizedService.update_auth_mode.
+     *     3. Pre-checks: MANAGE permission and agent existence (executed by the AuthorizedService layer, authenticating before exposing existence).
+     *     4. SPECIFIED_USERS: Requires explicit authorization for usage.
+     *     5. ALL_USERS: All users can use it without authorization (management permissions are not affected).</p>
      * 
      * @param request the request parameters of UpdateAgentAuthMode  UpdateAgentAuthModeRequest
      * @return UpdateAgentAuthModeResponse
@@ -5795,6 +6016,48 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Edits the name and goal based on the workspace version. Omitted fields retain their existing values. Pass an empty string for the goal to clear it.</p>
+     * 
+     * @param request the request parameters of UpdateCollaborationGroup  UpdateCollaborationGroupRequest
+     * @return UpdateCollaborationGroupResponse
+     */
+    @Override
+    public CompletableFuture<UpdateCollaborationGroupResponse> updateCollaborationGroup(UpdateCollaborationGroupRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateCollaborationGroup").setMethod(HttpMethod.POST).setPathRegex("/openapi/updateCollaborationGroup").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateCollaborationGroupResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateCollaborationGroupResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Replaces the entire list of bound digital employees based on the workspace version. Bound digital employees omitted from the list are unbound.</p>
+     * 
+     * @param request the request parameters of UpdateCollaborationGroupAgents  UpdateCollaborationGroupAgentsRequest
+     * @return UpdateCollaborationGroupAgentsResponse
+     */
+    @Override
+    public CompletableFuture<UpdateCollaborationGroupAgentsResponse> updateCollaborationGroupAgents(UpdateCollaborationGroupAgentsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateCollaborationGroupAgents").setMethod(HttpMethod.POST).setPathRegex("/openapi/updateCollaborationGroupAgents").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateCollaborationGroupAgentsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateCollaborationGroupAgentsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <h2>Request description</h2>
      * <p>This API operation updates the personal directory information of a specified user, including the name, description, and parent directory. When making a request, ensure that the directory corresponding to the provided directoryId exists and belongs to the current user. Additionally, if the name or path of the directory is changed, the system automatically and recursively updates the paths of all subdirectories to maintain consistency. Note that when adjusting the parent directory, you must ensure the validity of the new parent directory. Specifically, the new parent directory cannot be the directory itself or cause a circular reference.</p>
      * <ul>
@@ -5829,7 +6092,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Quickly updates the metadata (displayName or businessProfile) of a graph and synchronously updates the active record.
+     * <p>Quickly updates the metadata (displayName or businessProfile) of a graph through OpenAPI and synchronously updates the active record.
      *     You must specify at least one of displayName and businessProfile. Otherwise, the ERR.GraphSchema.QuickUpdateNoFieldsToUpdate error is returned.
      *     Error codes:
      *     - ERR.GraphSchema.QuickUpdateNoFieldsToUpdate: No updatable fields are specified.
@@ -5898,14 +6161,14 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This operation modifies a directory in the enterprise knowledge base.</li>
-     * <li>You must have the <code>DEVELOPMENT_KB_MANAGE</code> permission to call this operation.</li>
-     * <li>The tenantId parameter is optional. If you do not specify this parameter, the tenant ID of the caller is used by default.</li>
-     * <li>You must specify the directoryId of the directory to be modified. The name, description, and parentDirectoryId parameters are optional. If you do not specify these parameters, the corresponding fields remain unchanged.</li>
-     * <li>If you specify a new parentDirectoryId, the system checks whether the new parent directory belongs to the current tenant and whether the change causes circular references.</li>
-     * <li>For security, this operation supports multiple authentication methods, such as AK, BearerToken, and APP. It also supports Resource Access Management (RAM) permission control and operation auditing.</li>
+     * <li>This operation is used to modify a directory in the enterprise knowledge base.</li>
+     * <li>You must have the <code>DEVELOPMENT_KB_MANAGE</code> feature permission to call this API operation.</li>
+     * <li>The <code>tenantId</code> parameter is optional. If it is not provided, the tenant ID of the caller is used by default.</li>
+     * <li>The <code>directoryId</code> of the directory to be modified is required. The <code>name</code>, <code>description</code>, and <code>parentDirectoryId</code> parameters are optional. If they are not provided, these fields remain unchanged.</li>
+     * <li>When a new <code>parentDirectoryId</code> is specified, the system checks whether the new parent directory belongs to the current tenant and does not cause circular reference issues.</li>
+     * <li>For security, this API operation supports multiple authentication methods (AK, BearerToken, and APP) and enables RAM permission control and operation auditing.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateKnowledgeBaseDirectory  UpdateKnowledgeBaseDirectoryRequest
@@ -5952,7 +6215,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <p>This operation allows you to update the content of a specified data source in an enterprise knowledge base and choose whether to wait synchronously for the parsing to complete. By setting the <code>forceSync</code> parameter, you can control whether the parsing process is executed synchronously or asynchronously. The default value is asynchronous processing.</p>
      * <ul>
      * <li><strong>Note</strong>: When the <code>content</code> field is an empty string, the original content is cleared.</li>
-     * <li><strong>Permission requirements</strong>: To call this operation, you must have the corresponding RAM operation permissions (<code>winnexo:UpdateKnowledgeBaseSourceContent</code>).</li>
+     * <li><strong>Permission requirements</strong>: To call this operation, you must have the corresponding RAM operation permission (<code>winnexo:UpdateKnowledgeBaseSourceContent</code>).</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateKnowledgeBaseSourceContent  UpdateKnowledgeBaseSourceContentRequest
@@ -5976,13 +6239,13 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation updates the tags of a specific data source in an enterprise knowledge base.</li>
-     * <li>You must have knowledge base management permissions to call this operation.</li>
-     * <li>The <code>sourceTags</code> parameter accepts a list of JSON strings, such as <code>[&quot;tagA&quot;, &quot;tagB&quot;]</code>. If you pass <code>null</code>, all existing tags are cleared.</li>
-     * <li>The update operation only affects the <code>sourceTags</code> and <code>gmt_modified</code> fields and does not trigger the <code>process_source</code> process.</li>
-     * <li>If the specified data source does not exist, the <code>ERR.Robject.Source.NotFound</code> error is thrown.</li>
-     * <li>This operation supports authentication through AK, BearerToken, or APP.</li>
-     * <li>When calling this operation, ensure that <code>tenant_id</code> and <code>user_id</code> are derived from valid authentication identity information.</li>
+     * <li>This API operation is used to update the labels of a specific data source in an enterprise knowledge base.</li>
+     * <li>Knowledge base management permissions are required to invoke this API operation.</li>
+     * <li>The sourceTags parameter accepts a list of JSON character strings, such as <code>[&quot;tagA&quot;, &quot;tagB&quot;]</code>. If <code>null</code> is passed, all existing labels are cleared.</li>
+     * <li>The update operation only affects the sourceTags and gmt_modified fields and does not trigger the process_source flow.</li>
+     * <li>If the specified data source does not exist, an ERR.Robject.Source.NotFound fault is thrown.</li>
+     * <li>This API operation uses AK, BearerToken, or APP to authenticate identities.</li>
+     * <li>When invoking this API operation, ensure that tenant_id and user_id are derived from valid authentication identity information.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateKnowledgeBaseSourceTags  UpdateKnowledgeBaseSourceTagsRequest
@@ -6004,7 +6267,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Manages personal or specified writing collaboration workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.</p>
+     * <p>Manages personal or specified writing collaborative workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.</p>
      * 
      * @param request the request parameters of UpdateMemoryAutoExtractionSwitch  UpdateMemoryAutoExtractionSwitchRequest
      * @return UpdateMemoryAutoExtractionSwitchResponse
@@ -6147,7 +6410,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This operation atomically updates the information of a user group, including but not limited to the user group name, description, and its position in the organizational structure (by setting a new parent user group ID or moving it to the root node). Note that when attempting to move a user group to the root node, you must not provide a non-null <code>parentId</code> value at the same time. Additionally, if you do not want to modify certain fields such as <code>userGroupName</code> or <code>description</code>, you can omit these parameters.</p>
+     * <p>This operation supports atomic updates to user group information, including but not limited to the user group name, description, and its position in the organizational structure (by setting a new parent user group ID or moving it to the root node). Note that when attempting to move a user group to the root node, you must not provide a non-null <code>parentId</code> value at the same time. Additionally, if you do not want to modify certain fields (such as <code>userGroupName</code> or <code>description</code>), you can omit these parameters.</p>
      * 
      * @param request the request parameters of UpdateUserGroup  UpdateUserGroupRequest
      * @return UpdateUserGroupResponse

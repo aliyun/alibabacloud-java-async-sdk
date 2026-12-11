@@ -234,7 +234,7 @@ public class SyncOrgStructureRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -246,7 +246,7 @@ public class SyncOrgStructureRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -283,7 +283,7 @@ public class SyncOrgStructureRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to synchronize member relationships. In custom mode, this parameter is forcibly set to false.</p>
+         * <p>Specifies whether to synchronize member relationships. This parameter is forcibly set to false in custom mode.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -508,7 +508,7 @@ public class SyncOrgStructureRequest extends Request {
             } 
 
             /**
-             * <p>The user identifier. In SAML scenarios, this is the email address or UPN, which must match rbj_user_account.account_id.</p>
+             * <p>The user identifier. In SAML scenarios, this is the email address or UPN, and it must match rbj_user_account.account_id.</p>
              * 
              * <strong>example:</strong>
              * <p>exampleAccountId</p>
@@ -530,7 +530,7 @@ public class SyncOrgStructureRequest extends Request {
             }
 
             /**
-             * <p>The user display name. This parameter is optional.</p>
+             * <p>The user name. This parameter is optional and used for display purposes.</p>
              * 
              * <strong>example:</strong>
              * <p>SampleName.pdf</p>

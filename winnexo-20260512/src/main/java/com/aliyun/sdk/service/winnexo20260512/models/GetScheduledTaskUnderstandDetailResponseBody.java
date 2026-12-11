@@ -154,7 +154,7 @@ public class GetScheduledTaskUnderstandDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The related objects.</p>
+         * <p>The associated objects.</p>
          */
         public Builder relatedObjects(java.util.List<RelatedObjects> relatedObjects) {
             this.relatedObjects = relatedObjects;
@@ -162,7 +162,7 @@ public class GetScheduledTaskUnderstandDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The related semantics.</p>
+         * <p>The associated semantics.</p>
          */
         public Builder relatedSemantics(java.util.List<RelatedSemantics> relatedSemantics) {
             this.relatedSemantics = relatedSemantics;
@@ -170,7 +170,7 @@ public class GetScheduledTaskUnderstandDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The related skills.</p>
+         * <p>The associated skills.</p>
          */
         public Builder relatedSkills(java.util.List<RelatedSkills> relatedSkills) {
             this.relatedSkills = relatedSkills;
@@ -298,7 +298,7 @@ public class GetScheduledTaskUnderstandDetailResponseBody extends TeaModel {
              * <p>The name.</p>
              * 
              * <strong>example:</strong>
-             * <p>SampleName.pdf</p>
+             * <p>Sample name.pdf</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -514,7 +514,7 @@ public class GetScheduledTaskUnderstandDetailResponseBody extends TeaModel {
              * <p>The name.</p>
              * 
              * <strong>example:</strong>
-             * <p>SampleName.pdf</p>
+             * <p>Sample name.pdf</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -533,7 +533,7 @@ public class GetScheduledTaskUnderstandDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source ID list of the related skill.</p>
+             * <p>The list of associated skill source IDs.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;10013,10024&quot;]</p>

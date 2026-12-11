@@ -364,7 +364,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The completion time (ISO8601).</p>
+         * <p>The completion time in ISO8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -375,7 +375,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The full execution content.</p>
+         * <p>The full content of the execution.</p>
          * 
          * <strong>example:</strong>
          * <p>Sample content</p>
@@ -449,7 +449,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation time (ISO8601).</p>
+         * <p>The creation time in ISO8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -534,7 +534,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The start time (ISO8601).</p>
+         * <p>The start time in ISO8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -669,7 +669,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
              * <p>The file name.</p>
              * 
              * <strong>example:</strong>
-             * <p>SampleName.pdf</p>
+             * <p>Sample name.pdf</p>
              */
             public Builder name(String name) {
                 this.name = name;

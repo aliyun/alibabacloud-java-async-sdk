@@ -184,7 +184,7 @@ public class CreateGroupFeishuChatResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The group chat ID.</p>
+         * <p>The DingTalk group chat ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cidxxxxxxxx</p>
@@ -283,7 +283,7 @@ public class CreateGroupFeishuChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The source project ID.</p>
+         * <p>The original project ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSourceId</p>
@@ -294,7 +294,7 @@ public class CreateGroupFeishuChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The signing status. Valid values:</p>
+         * <p>The signing status.</p>
          * <ul>
          * <li>CREATED: Created but not signed.</li>
          * <li>SUCCESS: Signed successfully.</li>

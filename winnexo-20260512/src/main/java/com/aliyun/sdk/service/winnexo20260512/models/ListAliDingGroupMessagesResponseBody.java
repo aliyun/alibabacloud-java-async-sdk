@@ -130,7 +130,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether there is a next page.</p>
+         * <p>Specifies whether there is a next page.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -351,7 +351,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The new file name. This parameter is optional. If this parameter is not specified or is an empty string, the original file name is retained.</p>
+             * <p>The new file name. This parameter is optional. If it is not specified or is an empty string, the original file name is retained.</p>
              * 
              * <strong>example:</strong>
              * <p>Plan.pdf</p>
@@ -362,7 +362,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file size in <strong>bytes</strong>.</p>
+             * <p>The file size in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>102400</p>
@@ -384,7 +384,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, and XLSX.</p>
+             * <p>The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, or XLSX.</p>
              * 
              * <strong>example:</strong>
              * <p>application/pdf</p>
@@ -541,7 +541,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
              * <p>The returned content.</p>
              * 
              * <strong>example:</strong>
-             * <p>See the attachment</p>
+             * <p>See the attached file</p>
              */
             public Builder content(String content) {
                 this.content = content;
@@ -577,7 +577,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
              * <li><strong>ACTIONCARD</strong>: Card message.</li>
              * </ul>
              * <blockquote>
-             * <p>Message buttons are not supported in Markdown messages.</p>
+             * <p>Markdown messages cannot use message buttons.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -589,7 +589,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DingTalk ID of the enterprise customer service representative.</p>
+             * <p>The DingTalk ID of the customer service representative.</p>
              * 
              * <strong>example:</strong>
              * <p>user-example</p>

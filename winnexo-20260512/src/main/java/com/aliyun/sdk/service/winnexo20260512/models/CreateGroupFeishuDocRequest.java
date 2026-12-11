@@ -305,7 +305,7 @@ public class CreateGroupFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The mirror name.</p>
+         * <p>The name.</p>
          * 
          * <strong>example:</strong>
          * <p>Project plan</p>
@@ -351,7 +351,7 @@ public class CreateGroupFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -363,7 +363,7 @@ public class CreateGroupFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -375,7 +375,7 @@ public class CreateGroupFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The resource tags. This parameter is optional and accepts a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
+         * <p>The resource tags. This parameter is optional. Specify a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;R&amp;D&quot;]</p>
@@ -397,7 +397,7 @@ public class CreateGroupFeishuDocRequest extends Request {
         }
 
         /**
-         * <p>The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using the --tenant-id option.</p>
+         * <p>The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>

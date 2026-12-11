@@ -184,7 +184,7 @@ public class ReplaceSourceFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The OSS persistence address of the file after the replacement.</p>
+         * <p>The OSS persistence address of the file after replacement.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -195,7 +195,7 @@ public class ReplaceSourceFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The OSS persistence address of the file after the replacement.</p>
+         * <p>The OSS persistence address of the file after replacement.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>
@@ -206,7 +206,7 @@ public class ReplaceSourceFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The file record ID after the replacement.</p>
+         * <p>The file record ID after replacement.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleFileRecordId</p>
@@ -263,7 +263,7 @@ public class ReplaceSourceFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data source type. The value is fixed as FILE.</p>
+         * <p>The data source type. The value is fixed to FILE.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>

@@ -502,7 +502,7 @@ public class GetSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The user name.</p>
+         * <p>The username.</p>
          * 
          * <strong>example:</strong>
          * <p>SampleName.pdf</p>
@@ -598,7 +598,7 @@ public class GetSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The skill output ID, which is included when the output is saved as a resource.</p>
+         * <p>The ID of the skill output. This field is included when the output is saved as a resource.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSkillOutputId</p>
@@ -620,7 +620,11 @@ public class GetSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ownership type of the knowledge base. Valid values: aliding_kb_doc (Alibaba DingTalk knowledge base document) and normal (common knowledge).</p>
+         * <p>The ownership type of the knowledge base. Valid values:</p>
+         * <ul>
+         * <li>aliding_kb_doc: Alibaba DingTalk knowledge base document.</li>
+         * <li>normal: Common knowledge.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -631,7 +635,7 @@ public class GetSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The resource tags. This field is optional and is a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
+         * <p>The resource tags. This field is optional and contains a list of JSON strings, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -765,7 +769,7 @@ public class GetSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the recommended item, which can be a <strong>feedId</strong> or a mini-app ID.</p>
+             * <p>The ID of the recommended item, which can be a <strong>feedId</strong> or a micro-application ID.</p>
              * 
              * <strong>example:</strong>
              * <p>exampleObjectId</p>
@@ -946,7 +950,7 @@ public class GetSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session analysis result in the form of an OSS URL. The URL expires in one hour.</p>
+             * <p>The session analysis result in the form of an OSS URL. The URL expires after one hour.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>
@@ -957,7 +961,7 @@ public class GetSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DocumentAgent semantic ID.</p>
+             * <p>The semantic ID of DocumentAgent.</p>
              * 
              * <strong>example:</strong>
              * <p>exampleSemanticsId</p>

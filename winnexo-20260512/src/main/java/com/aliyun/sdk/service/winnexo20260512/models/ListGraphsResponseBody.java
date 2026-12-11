@@ -224,7 +224,7 @@ public class ListGraphsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The business description of the graph. This is an empty string if not configured.</p>
+             * <p>The business description of the graph. If not configured, an empty string is returned.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -236,7 +236,7 @@ public class ListGraphsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tool display name.</p>
+             * <p>The display name of the tool.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -260,7 +260,7 @@ public class ListGraphsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether it is the default group.</p>
+             * <p>Indicates whether this is the default group.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

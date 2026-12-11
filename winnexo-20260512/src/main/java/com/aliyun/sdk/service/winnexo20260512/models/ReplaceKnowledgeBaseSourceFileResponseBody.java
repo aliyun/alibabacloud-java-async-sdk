@@ -182,7 +182,7 @@ public class ReplaceKnowledgeBaseSourceFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The OSS persistent storage address of the replacement file.</p>
+         * <p>The OSS persistence address of the replacement file.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -193,7 +193,7 @@ public class ReplaceKnowledgeBaseSourceFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The OSS persistent storage address of the replacement file.</p>
+         * <p>The OSS persistence address of the replacement file.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>

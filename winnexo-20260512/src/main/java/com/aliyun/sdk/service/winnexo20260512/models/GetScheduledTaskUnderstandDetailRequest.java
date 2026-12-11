@@ -158,7 +158,7 @@ public class GetScheduledTaskUnderstandDetailRequest extends Request {
         } 
 
         /**
-         * <p>The platform application token issued by the console. If you pass this parameter, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
+         * <p>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -170,7 +170,7 @@ public class GetScheduledTaskUnderstandDetailRequest extends Request {
         }
 
         /**
-         * <p>The ID of the collaboration group to which the task belongs, such as cg_101. If you pass this parameter, a group space task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.</p>
+         * <p>The ID of the associated collaboration group, such as cg_101. If this parameter is passed, a group workspace task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleCollaborationGroupId</p>
@@ -182,7 +182,7 @@ public class GetScheduledTaskUnderstandDetailRequest extends Request {
         }
 
         /**
-         * <p>The name of the active digital employee. This parameter is empty if no digital employee is configured.</p>
+         * <p>The name of the currently effective digital employee. This parameter is empty if it is not configured.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -196,7 +196,7 @@ public class GetScheduledTaskUnderstandDetailRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -208,7 +208,7 @@ public class GetScheduledTaskUnderstandDetailRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -230,7 +230,7 @@ public class GetScheduledTaskUnderstandDetailRequest extends Request {
         }
 
         /**
-         * <p>The ID of the effective tenant.</p>
+         * <p>The effective tenant ID.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -390,7 +390,7 @@ public class GetScheduledTaskUnderstandDetailRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable the backfill policy. If this parameter is not passed or is set to true, the policy is enabled. If this parameter is set to false, the policy is disabled but the configuration is retained.</p>
+             * <p>Specifies whether to enable the backfill policy. If this parameter is not passed or is set to true, the policy is enabled. If it is set to false, the policy is disabled but the configuration is retained.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -404,7 +404,7 @@ public class GetScheduledTaskUnderstandDetailRequest extends Request {
              * <p>The name.</p>
              * 
              * <strong>example:</strong>
-             * <p>SampleName.pdf</p>
+             * <p>Sample name.pdf</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -412,7 +412,7 @@ public class GetScheduledTaskUnderstandDetailRequest extends Request {
             }
 
             /**
-             * <p>The ID of the recommended item, which can be a <strong>feedId</strong> or a micro-application ID.</p>
+             * <p>The ID of the recommended item, which can be a feedId or a micro-application ID.</p>
              * 
              * <strong>example:</strong>
              * <p>exampleObjectId</p>

@@ -197,7 +197,7 @@ public class CreatePersonalDirectoryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
+         * <p>The result code. SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -285,7 +285,7 @@ public class CreatePersonalDirectoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the digital employee (the name of the operating object, optional).</p>
+         * <p>The name of the digital employee (operating object name, optional).</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>

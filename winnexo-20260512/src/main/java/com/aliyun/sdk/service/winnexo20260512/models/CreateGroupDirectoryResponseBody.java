@@ -171,7 +171,7 @@ public class CreateGroupDirectoryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
+         * <p>The response status code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -185,7 +185,7 @@ public class CreateGroupDirectoryResponseBody extends TeaModel {
          * <p>The description of the AI assistant.</p>
          * 
          * <strong>example:</strong>
-         * <p>Project Description</p>
+         * <p>Project description</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -251,7 +251,7 @@ public class CreateGroupDirectoryResponseBody extends TeaModel {
          * <p>The name of the worksheet.</p>
          * 
          * <strong>example:</strong>
-         * <p>Project Materials</p>
+         * <p>Project materials</p>
          */
         public Builder name(String name) {
             this.name = name;

@@ -130,7 +130,7 @@ public class ListInstanceNodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The physical workflow instance ID, which is the planId.</p>
+         * <p>The physical workflow instance ID (planId).</p>
          * 
          * <strong>example:</strong>
          * <p>plan_example</p>
@@ -386,7 +386,7 @@ public class ListInstanceNodesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The conclusion of the node result. This parameter is empty if there is no conclusion.</p>
+             * <p>The conclusion of the node result. Empty if there is no conclusion.</p>
              * 
              * <strong>example:</strong>
              * <p>Analysis completed</p>
@@ -397,7 +397,7 @@ public class ListInstanceNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of seconds from the first execution to the terminal state. This parameter is empty if the time is missing.</p>
+             * <p>The total number of seconds from the first run to the terminal state. Empty if the time is missing.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -408,7 +408,7 @@ public class ListInstanceNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the node was first executed. This parameter is empty for historical or unexecuted nodes.</p>
+             * <p>The time when the node was first run. Empty for historical or unrun nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-14T08:00:00Z</p>
@@ -419,7 +419,7 @@ public class ListInstanceNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the node actually entered the terminal state. This parameter is empty if the node has not finished.</p>
+             * <p>The time when the node actually entered the terminal state. Empty if the node has not finished.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-14T08:02:03Z</p>
@@ -430,7 +430,7 @@ public class ListInstanceNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the node handler. This parameter is empty if the handler is unknown.</p>
+             * <p>The display name of the node owner. Empty if unknown.</p>
              * 
              * <strong>example:</strong>
              * <p>Customer Success Manager (CSM) Assistant</p>
@@ -466,7 +466,7 @@ public class ListInstanceNodesResponseBody extends TeaModel {
              * <p>The display name of the node.</p>
              * 
              * <strong>example:</strong>
-             * <p>Query the signed amount</p>
+             * <p>Query signed amount</p>
              */
             public Builder nodeName(String nodeName) {
                 this.nodeName = nodeName;
@@ -518,7 +518,7 @@ public class ListInstanceNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason for waiting, such as HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. This parameter is empty if the node is not waiting.</p>
+             * <p>The wait reason, such as HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. Empty if the node is not waiting.</p>
              * 
              * <strong>example:</strong>
              * <p>REVIEW</p>

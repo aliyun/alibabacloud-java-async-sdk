@@ -200,7 +200,7 @@ public class ListPersonalDirectoryContentsRequest extends Request {
         } 
 
         /**
-         * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
+         * <p>The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -237,7 +237,7 @@ public class ListPersonalDirectoryContentsRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The proxy user identifier, which corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -249,7 +249,7 @@ public class ListPersonalDirectoryContentsRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The proxy user identifier, which corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -273,7 +273,7 @@ public class ListPersonalDirectoryContentsRequest extends Request {
         }
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of items per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -287,9 +287,9 @@ public class ListPersonalDirectoryContentsRequest extends Request {
         /**
          * <p>The field by which to sort the returned results. Valid values:</p>
          * <ul>
-         * <li>event_time: the event creation time</li>
-         * <li>event_execute_start_time: the event execution time</li>
-         * <li>event_execute_finish_time: the event completion time</li>
+         * <li>event_time: the event creation time.</li>
+         * <li>event_execute_start_time: the event execution time.</li>
+         * <li>event_execute_finish_time: the event completion time.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -302,7 +302,7 @@ public class ListPersonalDirectoryContentsRequest extends Request {
         }
 
         /**
-         * <p>The sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC. The values are case-insensitive.</p>
+         * <p>The sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC (case-insensitive).</p>
          * 
          * <strong>example:</strong>
          * <p>asc</p>

@@ -242,7 +242,7 @@ public class ListWorkItemsRequest extends Request {
         } 
 
         /**
-         * <p>The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
+         * <p>The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -254,7 +254,7 @@ public class ListWorkItemsRequest extends Request {
         }
 
         /**
-         * <p>The business status filter, which supports seven states.</p>
+         * <p>The business statuses to filter by.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;PROCESSING&quot;]</p>
@@ -280,7 +280,7 @@ public class ListWorkItemsRequest extends Request {
         }
 
         /**
-         * <p>The work item type filter.</p>
+         * <p>The work item types to filter by.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;WORKFLOW&quot;]</p>
@@ -305,7 +305,7 @@ public class ListWorkItemsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page. Valid values: 1 to 100. This parameter takes precedence over pageSize if both are specified.</p>
+         * <p>The maximum number of entries to return per page. Valid values: 1 to 100. This parameter takes precedence over pageSize if both are provided.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -317,7 +317,7 @@ public class ListWorkItemsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token, which is obtained from the nextToken value returned in the previous response. This parameter takes precedence over page if both are specified.</p>
+         * <p>The pagination token returned from the previous response. This parameter takes precedence over page if both are provided.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -329,7 +329,7 @@ public class ListWorkItemsRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Pass either this parameter or opsUserId. If both are provided, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -341,7 +341,7 @@ public class ListWorkItemsRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Pass either this parameter or opsUserCode. If both are provided, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -353,7 +353,7 @@ public class ListWorkItemsRequest extends Request {
         }
 
         /**
-         * <p>The page number. This parameter is ignored if nextToken is specified.</p>
+         * <p>The page number. This parameter is ignored if nextToken is provided.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -377,7 +377,7 @@ public class ListWorkItemsRequest extends Request {
         }
 
         /**
-         * <p>The priority filter.</p>
+         * <p>The priorities to filter by.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;HIGH&quot;]</p>
@@ -390,7 +390,7 @@ public class ListWorkItemsRequest extends Request {
         }
 
         /**
-         * <p>The personal scope filter.</p>
+         * <p>The personal scope to filter by.</p>
          * 
          * <strong>example:</strong>
          * <p>ASSIGNED_TO_ME</p>

@@ -184,7 +184,7 @@ public class CreateGroupDingtalkChatResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The chat ID, which is generally used for JSSDK.</p>
+         * <p>The chat ID. This parameter is typically used for JSSDK.</p>
          * 
          * <strong>example:</strong>
          * <p>cidxxxxxxxx</p>
@@ -239,7 +239,7 @@ public class CreateGroupDingtalkChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the status code.</p>
+         * <p>The status code description.</p>
          * 
          * <strong>example:</strong>
          * <p>The current zone list is illegal.</p>
@@ -253,7 +253,7 @@ public class CreateGroupDingtalkChatResponseBody extends TeaModel {
          * <p>The image name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Customer project group</p>
+         * <p>Customer Project Group</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -283,7 +283,7 @@ public class CreateGroupDingtalkChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data source ID, which is unique within the tenant.</p>
+         * <p>The data source ID. The ID is unique within the tenant.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSourceId</p>

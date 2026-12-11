@@ -117,7 +117,7 @@ public class SyncOrgStructureResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error description. This field is empty when the request is successful.</p>
+         * <p>The error description. This parameter is empty when the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -150,7 +150,7 @@ public class SyncOrgStructureResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the asynchronous synchronization task. You can use this ID to poll the status by calling querySyncResult.</p>
+         * <p>The ID of the asynchronous synchronization task. You can use this ID to call querySyncResult to poll the task status.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

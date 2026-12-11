@@ -143,7 +143,7 @@ public class CloseWorkflowTodosRequest extends Request {
         }
 
         /**
-         * <p>The collaboration workspace ID. The match scope is limited to this workspace.</p>
+         * <p>The ID of the collaboration workspace. The operation scope is limited to this workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -156,7 +156,7 @@ public class CloseWorkflowTodosRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -168,7 +168,7 @@ public class CloseWorkflowTodosRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -180,7 +180,7 @@ public class CloseWorkflowTodosRequest extends Request {
         }
 
         /**
-         * <p>The workflow ID at the run granularity.</p>
+         * <p>The workflow ID at the run level.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

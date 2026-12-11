@@ -143,7 +143,7 @@ public class MoveKnowledgeBaseResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The target knowledge base ID, which is echoed back from the request parameters.</p>
+         * <p>The target knowledge base ID, echoed from the request parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleKnowledgeId</p>
@@ -176,7 +176,7 @@ public class MoveKnowledgeBaseResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The source directory ID, which is echoed back from the request parameters.</p>
+         * <p>The source directory ID, echoed from the request parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSourceDirectoryId</p>
@@ -198,7 +198,7 @@ public class MoveKnowledgeBaseResourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The target directory ID, which is echoed back from the request parameters.</p>
+         * <p>The target directory ID, echoed from the request parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleTargetDirectoryId</p>

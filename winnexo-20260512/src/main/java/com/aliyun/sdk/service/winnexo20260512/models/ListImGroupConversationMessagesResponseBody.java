@@ -132,7 +132,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>调用失败时返回的业务错误码。</p>
+         * <p>The business error code returned when the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>ERR.Robject.Chat.ConversationNotFound</p>
@@ -143,7 +143,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次查询的 Winnexo 会话 ID。</p>
+         * <p>The ID of the Winnexo conversation queried in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -154,7 +154,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>分页时返回。true 表示还有更早一页，即使当前页消息数组为空也可继续翻页。</p>
+         * <p>Returned during pagination. A value of true indicates that an older page exists. You can continue to paginate even if the message array on the current page is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -165,10 +165,10 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>调用失败时返回的错误说明。</p>
+         * <p>The error message returned when the call fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>对话未找到</p>
+         * <p>Conversation not found</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -176,7 +176,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>不传分页参数时返回完整可见历史。分页时返回当前页，页内按时间线正序排列。当页可见消息为空时仍可能有更早的数据，请以 hasMore 为准。</p>
+         * <p>The visible message history. If no pagination parameters are passed, the complete visible history is returned. If pagination is used, the current page is returned, with entries sorted in chronological order. Even if the visible messages on the current page are empty, older data may still exist. Refer to the hasMore field to determine whether more data exists.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -187,7 +187,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>分页时返回。将该值作为下一次查询的 cursor，以读取同一会话更早一页。最后一页为空。</p>
+         * <p>Returned during pagination. Pass this value as the cursor in the next query to read the older page of the same conversation. This field is empty on the last page.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJ2IjoxLCJzZXEiOjEwMH0</p>
@@ -198,7 +198,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次 API 请求的标识，用于排查调用问题。</p>
+         * <p>The ID of the API request. Used to troubleshoot call issues.</p>
          * 
          * <strong>example:</strong>
          * <p>59D96E2A-9E21-4DF2-839D-20E57B1B4F77</p>
@@ -293,7 +293,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>来源对象是否仍存在且可被当前调用方访问。</p>
+             * <p>Specifies whether the source object still exists and is accessible to the current caller.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -304,7 +304,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>继承来源对象的 ID。</p>
+             * <p>The ID of the inheritance source object.</p>
              * 
              * <strong>example:</strong>
              * <p>00000000-0000-4000-8000-000000000002</p>
@@ -315,10 +315,10 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>继承来源对象的标题。未记录时为空。</p>
+             * <p>The title of the inheritance source object. Empty if not recorded.</p>
              * 
              * <strong>example:</strong>
-             * <p>每日销售分析</p>
+             * <p>Daily Sales Analysis</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -326,7 +326,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>继承来源类型，可为会话、任务执行或技能输出。</p>
+             * <p>The type of the inheritance source, which can be a conversation, task execution, or skill output.</p>
              * 
              * <strong>example:</strong>
              * <p>conversation</p>
@@ -409,7 +409,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>用量统计状态。pending 表示统计中，ready 表示已就绪，unavailable 表示不可用。</p>
+             * <p>The usage statistics status. A value of pending indicates that statistics are being calculated, ready indicates that statistics are ready, and unavailable indicates that statistics are unavailable.</p>
              * 
              * <strong>example:</strong>
              * <p>ready</p>
@@ -420,7 +420,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>本轮消耗的 Credit 数量，以十进制字符串返回。</p>
+             * <p>The number of credits consumed in this turn, returned as a decimal string.</p>
              * 
              * <strong>example:</strong>
              * <p>1.20</p>
@@ -431,7 +431,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>本轮使用的模型标识列表。</p>
+             * <p>The list of model identifiers used in this turn.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;standard&quot;]</p>
@@ -735,10 +735,10 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>站内原始消息正文。助手消息可能是包含问数过程、工具调用和最终回答的 JSON 字符串。</p>
+             * <p>The original in-site message body. For assistant messages, this may be a JSON string containing the data querying procedure, tool invocation, and final answer.</p>
              * 
              * <strong>example:</strong>
-             * <p>已完成销售额查询。</p>
+             * <p>Sales query completed</p>
              */
             public Builder content(String content) {
                 this.content = content;
@@ -746,7 +746,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>是否在此消息之后清空过模型会话上下文。</p>
+             * <p>Specifies whether the model conversation context was cleared after this message.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -757,7 +757,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>智能排查会话的分段标记。carried_context 表示从原会话带入的历史上下文，diagnosis 表示本次排查产生的消息。</p>
+             * <p>The segment marker for intelligent troubleshooting conversations. A value of carried_context indicates the historical context carried over from the original conversation, and diagnosis indicates the messages generated during this troubleshooting session.</p>
              * 
              * <strong>example:</strong>
              * <p>diagnosis</p>
@@ -768,10 +768,10 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>当前会话继承历史的直接来源。</p>
+             * <p>The direct source of the inherited history for the current conversation.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;type&quot;:&quot;conversation&quot;,&quot;id&quot;:&quot;00000000-0000-4000-8000-000000000002&quot;,&quot;title&quot;:&quot;每日销售分析&quot;,&quot;available&quot;:true}</p>
+             * <p>{&quot;type&quot;:&quot;conversation&quot;,&quot;id&quot;:&quot;00000000-0000-4000-8000-000000000002&quot;,&quot;title&quot;:&quot;Daily Sales Analysis&quot;,&quot;available&quot;:true}</p>
              */
             public Builder forkSource(ForkSource forkSource) {
                 this.forkSource = forkSource;
@@ -779,7 +779,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>是否为分享续聊时复制的历史消息。</p>
+             * <p>Specifies whether the message is a historical message copied when continuing a shared conversation.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -790,7 +790,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>消息 ID。</p>
+             * <p>The message ID.</p>
              * 
              * <strong>example:</strong>
              * <p>msg_sales_reply_01</p>
@@ -801,7 +801,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>此消息是否为继承历史中的最后一条消息。</p>
+             * <p>Specifies whether this message is the last message in the inherited history.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -812,7 +812,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>消息扩展信息。用户消息的 segments 和 context_items 可携带用于历史回显的引用与批注。</p>
+             * <p>The extended information of the message. The segments and context_items fields of user messages can carry references and annotations for history display.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;segments&quot;:[],&quot;context_items&quot;:[]}</p>
@@ -823,7 +823,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>消息对象类型。</p>
+             * <p>The message object type.</p>
              * 
              * <strong>example:</strong>
              * <p>chat.completion</p>
@@ -834,7 +834,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>消息在会话中的角色。</p>
+             * <p>The role of the message in the conversation.</p>
              * 
              * <strong>example:</strong>
              * <p>assistant</p>
@@ -845,7 +845,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>对应助手轮次的用量摘要。</p>
+             * <p>The usage summary for the corresponding assistant turn.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;status&quot;:&quot;ready&quot;,&quot;totalCreditCost&quot;:&quot;1.20&quot;,&quot;usedModels&quot;:[&quot;standard&quot;]}</p>
@@ -856,7 +856,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>消息发送者的头像地址。没有头像时为空。</p>
+             * <p>The avatar URL of the message sender. Empty if no avatar is available.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.com/avatars/sales-assistant.png">https://example.com/avatars/sales-assistant.png</a></p>
@@ -867,7 +867,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>消息发送者的标识。</p>
+             * <p>The identifier of the message sender.</p>
              * 
              * <strong>example:</strong>
              * <p>sales-assistant</p>
@@ -878,10 +878,10 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>消息发送者的展示名。</p>
+             * <p>The display name of the message sender.</p>
              * 
              * <strong>example:</strong>
-             * <p>销售助手</p>
+             * <p>Sales Assistant</p>
              */
             public Builder senderName(String senderName) {
                 this.senderName = senderName;
@@ -889,7 +889,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>发送者类别。user 表示用户，assistant 表示助手，system 表示系统，unknown 表示未知。</p>
+             * <p>The sender type. A value of user indicates a user, assistant indicates an assistant, system indicates the system, and unknown indicates an unknown sender.</p>
              * 
              * <strong>example:</strong>
              * <p>assistant</p>
@@ -900,10 +900,10 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>分享来源用户的展示名。</p>
+             * <p>The display name of the user who shared the conversation.</p>
              * 
              * <strong>example:</strong>
-             * <p>销售分析员</p>
+             * <p>Sales Analyst</p>
              */
             public Builder shareUserName(String shareUserName) {
                 this.shareUserName = shareUserName;
@@ -911,7 +911,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>消息处理状态。completed 表示消息已处理完成。</p>
+             * <p>The processing status of the message. A value of completed indicates that the message has been processed.</p>
              * 
              * <strong>example:</strong>
              * <p>completed</p>
@@ -922,7 +922,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>消息处理链路的追踪 ID。未记录时为空。</p>
+             * <p>The trace ID of the message processing pipeline. Empty if not recorded.</p>
              * 
              * <strong>example:</strong>
              * <p>exampleTraceId</p>
@@ -933,7 +933,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>消息更新时间，使用 Unix 时间戳，单位为秒。</p>
+             * <p>The update time of the message. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1795670400</p>
@@ -944,7 +944,7 @@ public class ListImGroupConversationMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>当前用户对消息的反馈类型。LIKE 表示点赞，DISLIKE 表示点踩，CANCEL 表示取消反馈。</p>
+             * <p>The feedback type of the current user on the message. A value of LIKE indicates a thumbs-up, DISLIKE indicates a thumbs-down, and CANCEL indicates canceled feedback.</p>
              * 
              * <strong>example:</strong>
              * <p>LIKE</p>

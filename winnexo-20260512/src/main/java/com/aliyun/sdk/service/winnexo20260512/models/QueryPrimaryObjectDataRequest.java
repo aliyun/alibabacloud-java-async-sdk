@@ -184,7 +184,7 @@ public class QueryPrimaryObjectDataRequest extends Request {
         }
 
         /**
-         * <p>The keyword for search. It matches the name field by default. If the description field is defined in the schema, it also matches the description field.</p>
+         * <p>The keyword for search. The keyword always matches the name field. If the description field is defined in the schema, the keyword also matches the description field.</p>
          * 
          * <strong>example:</strong>
          * <p>Sample keyword</p>
@@ -196,7 +196,7 @@ public class QueryPrimaryObjectDataRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return only favorited primary objects. If this parameter is set to false or not specified, all objects are returned, including the isFavorited identifier.</p>
+         * <p>Specifies whether to return only favorited primary objects. If this parameter is set to false or not specified, all objects are returned, including the isFavorited flag.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -221,7 +221,7 @@ public class QueryPrimaryObjectDataRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -233,7 +233,7 @@ public class QueryPrimaryObjectDataRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -245,7 +245,7 @@ public class QueryPrimaryObjectDataRequest extends Request {
         }
 
         /**
-         * <p>The page number, starting from 1.</p>
+         * <p>The page number. Pages start from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

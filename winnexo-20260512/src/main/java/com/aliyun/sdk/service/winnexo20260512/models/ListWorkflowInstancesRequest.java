@@ -231,7 +231,7 @@ public class ListWorkflowInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
+         * <p>The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -255,7 +255,7 @@ public class ListWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the collaboration space.</p>
+         * <p>The collaboration space ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -268,7 +268,7 @@ public class ListWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The exact external initiator tag.</p>
+         * <p>The exact external initiator label.</p>
          * 
          * <strong>example:</strong>
          * <p>External initiator Zhang San</p>
@@ -283,7 +283,7 @@ public class ListWorkflowInstancesRequest extends Request {
          * <p>The keyword used to search titles or requirement IDs.</p>
          * 
          * <strong>example:</strong>
-         * <p>Quarterly report</p>
+         * <p>Quarterly Report</p>
          */
         public Builder keyword(String keyword) {
             this.putBodyParameter("keyword", keyword);
@@ -292,7 +292,7 @@ public class ListWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -304,7 +304,7 @@ public class ListWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -352,7 +352,7 @@ public class ListWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The sorting direction.</p>
+         * <p>The sort direction.</p>
          * 
          * <strong>example:</strong>
          * <p>desc</p>
@@ -364,7 +364,7 @@ public class ListWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The status used for filtering. Valid values: Running, Completed, Failed, and Terminated.</p>
+         * <p>The status used to filter instances. Valid values: Running, Completed, Failed, and Terminated.</p>
          * 
          * <strong>example:</strong>
          * <p>Running</p>

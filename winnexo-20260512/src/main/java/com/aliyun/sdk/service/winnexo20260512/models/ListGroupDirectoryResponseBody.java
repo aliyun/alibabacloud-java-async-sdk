@@ -198,7 +198,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of items before pagination after filtering, including matched physical content and referenced content.</p>
+         * <p>The total number of entries before pagination after filtering, including matched physical content and referenced content.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -576,7 +576,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the directory creator or the resource submitter.</p>
+             * <p>The name of the user who created the directory or submitted the resource.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -587,7 +587,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The directory ownership category. The output of the service is used, such as normal.</p>
+             * <p>The category to which the directory belongs. The output of the service is used, such as normal.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -653,7 +653,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the user who last modified the item.</p>
+             * <p>The name of the user who last modified the content.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -697,7 +697,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ownership category. The output of the service is used.</p>
+             * <p>The category to which the resource belongs. The output of the service is used.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -708,7 +708,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource parsing status. This parameter has a value for resource items.</p>
+             * <p>The parsing status of the resource. This parameter has a value only for resource items.</p>
              * 
              * <strong>example:</strong>
              * <p>READY</p>
@@ -719,7 +719,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource type. This parameter has a value for resource items. The type display rules of the service are used.</p>
+             * <p>The resource type. This parameter has a value only for resource items. The type display rules of the service are used.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>

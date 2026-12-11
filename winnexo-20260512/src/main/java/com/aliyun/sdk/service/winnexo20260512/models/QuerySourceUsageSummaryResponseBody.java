@@ -211,7 +211,7 @@ public class QuerySourceUsageSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of times the source has been used in agents.</p>
+         * <p>The number of times the source is used in agents.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>

@@ -229,7 +229,7 @@ public class CreateGroupFeishuChatRequest extends Request {
         } 
 
         /**
-         * <p>The platform application token issued by the console. If you specify this parameter, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
+         * <p>The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.</p>
          * 
          * <strong>example:</strong>
          * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -241,7 +241,7 @@ public class CreateGroupFeishuChatRequest extends Request {
         }
 
         /**
-         * <p>The group chat ID.</p>
+         * <p>The DingTalk group chat ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -291,7 +291,7 @@ public class CreateGroupFeishuChatRequest extends Request {
         }
 
         /**
-         * <p>The start time of historical messages. The format can be YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. If you do not specify this parameter, all visible historical messages are retrieved.</p>
+         * <p>The start time of historical messages. The format is YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. If you do not specify this parameter, all visible historical messages are pulled.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-01</p>
@@ -303,10 +303,10 @@ public class CreateGroupFeishuChatRequest extends Request {
         }
 
         /**
-         * <p>The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.</p>
+         * <p>The meeting notes content (optional). This content is used for auxiliary analysis.</p>
          * 
          * <strong>example:</strong>
-         * <p>Focus on identifying customer demands and to-do items</p>
+         * <p>Focus on identifying customer requirements and to-do items</p>
          */
         public Builder notes(String notes) {
             this.putBodyParameter("notes", notes);
@@ -315,7 +315,7 @@ public class CreateGroupFeishuChatRequest extends Request {
         }
 
         /**
-         * <p>The name of the digital employee, which is the name of the operating object. This parameter is optional.</p>
+         * <p>The name of the digital worker (the name of the operating object, optional).</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -327,7 +327,7 @@ public class CreateGroupFeishuChatRequest extends Request {
         }
 
         /**
-         * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+         * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>
@@ -339,7 +339,7 @@ public class CreateGroupFeishuChatRequest extends Request {
         }
 
         /**
-         * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+         * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -354,7 +354,7 @@ public class CreateGroupFeishuChatRequest extends Request {
          * <p>The source tags.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;Key&quot;, &quot;File&quot;]</p>
+         * <p>[&quot;Important&quot;, &quot;Document&quot;]</p>
          */
         public Builder sourceTags(String sourceTags) {
             this.putBodyParameter("sourceTags", sourceTags);
@@ -468,7 +468,7 @@ public class CreateGroupFeishuChatRequest extends Request {
             }
 
             /**
-             * <p><strong>Enable or disable</strong>.</p>
+             * <p><strong>Specifies whether to enable or disable the feature.</strong></p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -479,7 +479,7 @@ public class CreateGroupFeishuChatRequest extends Request {
             }
 
             /**
-             * <p>The synchronization preset. Valid values: hourly and daily_2am.</p>
+             * <p>The synchronization preset. Valid values: hourly, daily_2am.</p>
              * 
              * <strong>example:</strong>
              * <p>hourly</p>
