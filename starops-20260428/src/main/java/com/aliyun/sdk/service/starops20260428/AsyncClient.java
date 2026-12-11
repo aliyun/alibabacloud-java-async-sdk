@@ -72,7 +72,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</p>
+     * <p>Creates a mission under a specified digital employee. You can configure cron-based or event-triggered blueprint scheduling, runtime parameters, and notification channels.</p>
+     * 
+     * @param request the request parameters of CreateMission  CreateMissionRequest
+     * @return CreateMissionResponse
+     */
+    CompletableFuture<CreateMissionResponse> createMission(CreateMissionRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Creates an environment agent (Satellite) under a specified digital worker and returns a token used to bind a machine.</p>
      * 
      * @param request the request parameters of CreateSatellite  CreateSatelliteRequest
      * @return CreateSatelliteResponse
@@ -135,7 +144,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</p>
+     * <p>Deletes a specified mission and its associated scheduling configurations.</p>
+     * 
+     * @param request the request parameters of DeleteMission  DeleteMissionRequest
+     * @return DeleteMissionResponse
+     */
+    CompletableFuture<DeleteMissionResponse> deleteMission(DeleteMissionRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes an environment agent under a specified digital employee, dissociates the bound machines, and clears the associated extension configurations.</p>
      * 
      * @param request the request parameters of DeleteSatellite  DeleteSatelliteRequest
      * @return DeleteSatelliteResponse
@@ -171,7 +189,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</p>
+     * <p>Temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters before saving the configuration.</p>
      * 
      * @param request the request parameters of FetchSatelliteExtensionTools  FetchSatelliteExtensionToolsRequest
      * @return FetchSatelliteExtensionToolsResponse
@@ -240,6 +258,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</p>
+     * 
+     * @param request the request parameters of GetMission  GetMissionRequest
+     * @return GetMissionResponse
+     */
+    CompletableFuture<GetMissionResponse> getMission(GetMissionRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Queries the configuration information and binding token of an environment agent under a specified digital worker.</p>
      * 
      * @param request the request parameters of GetSatellite  GetSatelliteRequest
@@ -249,7 +276,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</p>
+     * <p>Queries the configuration information, synchronization status, and runtime reported tool catalog of a specified environment agent extension.</p>
      * 
      * @param request the request parameters of GetSatelliteExtension  GetSatelliteExtensionRequest
      * @return GetSatelliteExtensionResponse
@@ -267,7 +294,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Gets session data.</p>
+     * <p>Retrieves session data.</p>
      * 
      * @param request the request parameters of GetThreadData  GetThreadDataRequest
      * @return GetThreadDataResponse
@@ -321,6 +348,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.</p>
+     * 
+     * @param request the request parameters of ListMissions  ListMissionsRequest
+     * @return ListMissionsResponse
+     */
+    CompletableFuture<ListMissionsResponse> listMissions(ListMissionsRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.</p>
      * 
      * @param request the request parameters of ListSatelliteExtensions  ListSatelliteExtensionsRequest
@@ -330,7 +366,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</p>
+     * <p>Queries the information, capabilities, and online status of the machines bound to a specified environment agent.</p>
      * 
      * @param request the request parameters of ListSatelliteMachines  ListSatelliteMachinesRequest
      * @return ListSatelliteMachinesResponse
@@ -339,7 +375,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</p>
+     * <p>Performs a paged query to list the satellites for a specified digital employee. The list response does not return bound tokens.</p>
      * 
      * @param request the request parameters of ListSatellites  ListSatellitesRequest
      * @return ListSatellitesResponse
@@ -366,7 +402,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Dissociates the specified machine from the environment proxy.</p>
+     * <p>Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.</p>
+     * 
+     * @param request the request parameters of RunMissionTask  RunMissionTaskRequest
+     * @return RunMissionTaskResponse
+     */
+    CompletableFuture<RunMissionTaskResponse> runMissionTask(RunMissionTaskRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Dissociates a specified machine from an environment agent.</p>
      * 
      * @param request the request parameters of UnbindSatelliteMachine  UnbindSatelliteMachineRequest
      * @return UnbindSatelliteMachineResponse
@@ -408,7 +453,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</p>
+     * <p>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.</p>
+     * 
+     * @param request the request parameters of UpdateMission  UpdateMissionRequest
+     * @return UpdateMissionResponse
+     */
+    CompletableFuture<UpdateMissionResponse> updateMission(UpdateMissionRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Modifies the name or description of a specified environment agent. Fields that are not specified remain unchanged.</p>
      * 
      * @param request the request parameters of UpdateSatellite  UpdateSatelliteRequest
      * @return UpdateSatelliteResponse
@@ -417,7 +471,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</p>
+     * <p>Replaces the entire configuration and tool policies of a specified satellite extension. Optional fields that are not provided are restored to their default values.</p>
      * 
      * @param request the request parameters of UpdateSatelliteExtension  UpdateSatelliteExtensionRequest
      * @return UpdateSatelliteExtensionResponse

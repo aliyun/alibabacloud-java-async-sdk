@@ -67,7 +67,7 @@ public class DeleteSatelliteExtensionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The extension configuration version after deletion.</p>
+         * <p>The version of the extension configuration after the deletion.</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>

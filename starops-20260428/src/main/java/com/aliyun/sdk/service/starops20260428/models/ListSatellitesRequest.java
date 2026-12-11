@@ -88,7 +88,7 @@ public class ListSatellitesRequest extends Request {
         } 
 
         /**
-         * <p>The name of the digital worker. It must start with a lowercase letter or a digit, and can contain only lowercase letters, digits, underscores (_), and hyphens (-). The name can be up to 64 characters in length.</p>
+         * <p>The name of the digital employee. The name must start with a lowercase letter or a digit, and can contain only lowercase letters, digits, underscores (_), and hyphens (-). The name can be up to 64 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +101,7 @@ public class ListSatellitesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page. Valid values: 1 to 500. Default value: 20.</p>
+         * <p>The maximum number of entries to return on a single page. Valid values: 1 to 500. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -113,7 +113,7 @@ public class ListSatellitesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Leave this parameter empty for the first request. To query the next page, specify the nextToken value returned in the previous response.</p>
+         * <p>The pagination token. Leave this parameter empty for the first request. To retrieve the next page, specify the nextToken value returned in the previous response.</p>
          * 
          * <strong>example:</strong>
          * <p>example-next-token</p>

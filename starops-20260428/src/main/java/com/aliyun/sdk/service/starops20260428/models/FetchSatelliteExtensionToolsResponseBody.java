@@ -158,7 +158,7 @@ public class FetchSatelliteExtensionToolsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code. Examples: STARTUP_TIMEOUT (retrieval timed out), FETCH_BUSY (too many ongoing retrievals on the machine). If the retrieval is successful, an empty string is returned.</p>
+         * <p>The error code, such as STARTUP_TIMEOUT (retrieval timed out) or FETCH_BUSY (too many ongoing retrievals on the machine). This field is an empty string if the retrieval succeeds.</p>
          * 
          * <strong>example:</strong>
          * <p>STARTUP_TIMEOUT</p>
@@ -169,7 +169,7 @@ public class FetchSatelliteExtensionToolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message. It is an English technical message of up to 2 KiB in size, in which credentials are replaced with ***. Callers must not parse its content. If the retrieval is successful, an empty string is returned.</p>
+         * <p>The error message. It is an English technical message of up to 2 KiB, where credentials are replaced with ***. Callers must not parse its content. This field is an empty string if the retrieval succeeds.</p>
          * 
          * <strong>example:</strong>
          * <p>failed to connect to the MCP server: connection refused</p>
@@ -218,7 +218,7 @@ public class FetchSatelliteExtensionToolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The stage where the failure occurred. Valid values: CONFIG, START, INITIALIZE, LIST_TOOLS. If the retrieval is successful, an empty string is returned.</p>
+         * <p>The stage of the failure: CONFIG, START, INITIALIZE, or LIST_TOOLS. This field is an empty string if the retrieval succeeds.</p>
          * 
          * <strong>example:</strong>
          * <p>INITIALIZE</p>
@@ -229,7 +229,7 @@ public class FetchSatelliteExtensionToolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The retrieval result. Valid values: READY (retrieval succeeded), ERROR (retrieval failed), UNSUPPORTED_TYPE (the machine does not support the extension type). Failures on the MCP server side, such as connection or authentication failures, are returned in this field while the HTTP status code remains 200.</p>
+         * <p>The retrieval result: READY (retrieval succeeded), ERROR (retrieval failed), or UNSUPPORTED_TYPE (the machine does not support the extension type). Failures on the MCP server side (such as connection failures or authentication failures) are returned in this field, and the HTTP status code is still 200.</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>
@@ -240,7 +240,7 @@ public class FetchSatelliteExtensionToolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The retrieved tool catalog. If the retrieval fails, an empty array is returned.</p>
+         * <p>The retrieved tool catalog. An empty array is returned if the retrieval fails.</p>
          */
         public Builder tools(java.util.List<Tools> tools) {
             this.tools = tools;
@@ -400,7 +400,7 @@ public class FetchSatelliteExtensionToolsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The MCP protocol version actually used.</p>
+             * <p>The actual MCP protocol version used.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-06-18</p>
@@ -411,7 +411,7 @@ public class FetchSatelliteExtensionToolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service information self-reported by the MCP server.</p>
+             * <p>The service information reported by the MCP server.</p>
              */
             public Builder serverInfo(ServerInfo serverInfo) {
                 this.serverInfo = serverInfo;
@@ -419,7 +419,7 @@ public class FetchSatelliteExtensionToolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The transport method actually used. Valid values: streamable-http, sse.</p>
+             * <p>The actual transport method used: streamable-http or sse.</p>
              * 
              * <strong>example:</strong>
              * <p>streamable-http</p>
@@ -500,7 +500,7 @@ public class FetchSatelliteExtensionToolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason why the tool is not provided. Valid values: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, TOO_LARGE.</p>
+             * <p>The reason why the tool is not provided: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, or TOO_LARGE.</p>
              * 
              * <strong>example:</strong>
              * <p>TASK_REQUIRED</p>
@@ -581,7 +581,7 @@ public class FetchSatelliteExtensionToolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tool definition in the JSON text format of the MCP Tool object. Original numbers must be preserved during parsing.</p>
+             * <p>The tool definition, which is the JSON text of the MCP Tool object. The original numbers must be preserved during parsing.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;name&quot;:&quot;search_issues&quot;,&quot;description&quot;:&quot;Search issues.&quot;,&quot;inputSchema&quot;:{&quot;type&quot;:&quot;object&quot;}}</p>

@@ -80,7 +80,7 @@ public class CreateSatelliteExtensionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The version of the extension configuration after creation. You can compare this version with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied the configuration.</p>
+         * <p>The version of the extension configuration after creation. You can compare it with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied this configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -179,7 +179,7 @@ public class CreateSatelliteExtensionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The authentication method. Valid values: bearer and basic.</p>
+             * <p>The authentication method: bearer or basic.</p>
              * 
              * <strong>example:</strong>
              * <p>bearer</p>
@@ -618,7 +618,7 @@ public class CreateSatelliteExtensionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the extension. The current value is mcp.</p>
+             * <p>The type of the extension. Currently, the value is mcp.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp</p>

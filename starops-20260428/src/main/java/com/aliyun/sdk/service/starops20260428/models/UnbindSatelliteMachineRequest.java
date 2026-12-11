@@ -103,7 +103,7 @@ public class UnbindSatelliteMachineRequest extends Request {
         }
 
         /**
-         * <p>The ID of the environment proxy (Satellite). The ID is in the format of sat- followed by 16 lowercase hexadecimal characters.</p>
+         * <p>The ID of the environment agent (Satellite). The format is sat- followed by 16 lowercase hexadecimal characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class UnbindSatelliteMachineRequest extends Request {
         }
 
         /**
-         * <p>The ID of the machine to be dissociated. The ID is in the format of c- followed by 16 lowercase hexadecimal characters. You can obtain the ID by calling the ListSatelliteMachines operation. After the machine is dissociated, you can use the same binding token to reassociate a machine.</p>
+         * <p>The ID of the machine to dissociate. The format is c- followed by 16 lowercase hexadecimal characters. You can obtain the ID by calling ListSatelliteMachines. After the machine is dissociated, you can use the same binding token to reassociate a machine.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -116,7 +116,7 @@ public class RecheckSatelliteExtensionRequest extends Request {
         }
 
         /**
-         * <p>The name of the extension to recheck. You cannot recheck an extension if it is disabled (enabled is set to false). The interval between two consecutive rechecks of the same extension must be at least 5 seconds.</p>
+         * <p>The name of the extension to recheck. You cannot recheck an extension if it is disabled (enabled is set to false). The interval between two rechecks for the same extension must be at least 5 seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

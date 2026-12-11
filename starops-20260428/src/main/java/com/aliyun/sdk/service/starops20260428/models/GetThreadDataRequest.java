@@ -116,7 +116,7 @@ public class GetThreadDataRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier for the thread.</p>
+         * <p>The session ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -129,7 +129,7 @@ public class GetThreadDataRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of session entries to return. The maximum value is 100.</p>
+         * <p>The maximum number of session data items to return. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

@@ -89,7 +89,7 @@ public class CreateSatelliteRequest extends Request {
         } 
 
         /**
-         * <p>The name of the digital worker. It must start with a lowercase letter or a digit, and can contain only lowercase letters, digits, underscores (_), and hyphens (-). It can be up to 64 characters in length.</p>
+         * <p>The name of the digital worker. It must start with a lowercase letter or a digit, and can contain only lowercase letters, digits, underscores (_), and hyphens (-). It cannot exceed 64 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class CreateSatelliteRequest extends Request {
         }
 
         /**
-         * <p>The description of the environment agent. It can be up to 1024 bytes in length and does not support 4-byte characters such as emojis. Default value: an empty string.</p>
+         * <p>The description of the environment agent. It cannot exceed 1,024 bytes in length and does not support 4-byte characters such as emojis. Default value: an empty string.</p>
          * 
          * <strong>example:</strong>
          * <p>Environment agent in the production network</p>
@@ -114,7 +114,7 @@ public class CreateSatelliteRequest extends Request {
         }
 
         /**
-         * <p>The name of the environment agent. It cannot be empty or contain only whitespace characters. It can be up to 256 bytes in length and does not support 4-byte characters such as emojis.</p>
+         * <p>The name of the environment agent. It cannot be empty or contain only whitespace characters. It cannot exceed 256 bytes in length and does not support 4-byte characters such as emojis.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

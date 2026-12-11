@@ -75,7 +75,7 @@ public class ListSatelliteExtensionsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the digital worker. It must start with a lowercase letter or a digit, contain only lowercase letters, digits, underscores (_), and hyphens (-), and be up to 64 characters in length.</p>
+         * <p>The name of the digital employee. It must start with a lowercase letter or a digit, and can contain only lowercase letters, digits, underscores (_), and hyphens (-). The name can be up to 64 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class ListSatelliteExtensionsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the environment agent (Satellite). The format is sat- followed by 16 lowercase hexadecimal characters.</p>
+         * <p>The ID of the environment agent (satellite). The format is sat- followed by 16 lowercase hexadecimal characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

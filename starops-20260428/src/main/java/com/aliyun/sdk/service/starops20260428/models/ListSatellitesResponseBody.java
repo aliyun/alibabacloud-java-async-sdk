@@ -106,7 +106,7 @@ public class ListSatellitesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of entries per page used for this query.</p>
+         * <p>The maximum number of entries returned on a single page for this request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -139,7 +139,7 @@ public class ListSatellitesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of environment agents. Bound tokens are not included.</p>
+         * <p>The list of satellites. Bound tokens are not included.</p>
          */
         public Builder satellites(java.util.List<Satellites> satellites) {
             this.satellites = satellites;
@@ -147,7 +147,7 @@ public class ListSatellitesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of environment agents.</p>
+         * <p>The total number of satellites.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -255,7 +255,7 @@ public class ListSatellitesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time in ISO 8601 format (UTC), accurate to seconds.</p>
+             * <p>The creation time in ISO 8601 format (UTC), accurate to the second.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-13T08:00:00Z</p>
@@ -266,10 +266,10 @@ public class ListSatellitesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the environment agent. If not set, the value is an empty string.</p>
+             * <p>The description of the satellite. If no description is set, an empty string is returned.</p>
              * 
              * <strong>example:</strong>
-             * <p>Environment agent in the production network</p>
+             * <p>Satellite in the production network</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -277,7 +277,7 @@ public class ListSatellitesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the environment agent.</p>
+             * <p>The satellite ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sat-0123456789abcdef</p>
@@ -288,7 +288,7 @@ public class ListSatellitesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the environment agent.</p>
+             * <p>The satellite name.</p>
              * 
              * <strong>example:</strong>
              * <p>prod-network</p>
@@ -299,7 +299,7 @@ public class ListSatellitesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last update time in ISO 8601 format (UTC), accurate to seconds.</p>
+             * <p>The last update time in ISO 8601 format (UTC), accurate to the second.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-13T08:00:00Z</p>
