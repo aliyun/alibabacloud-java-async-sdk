@@ -191,7 +191,7 @@ public class DescribeTasksRequest extends Request {
         } 
 
         /**
-         * <p>The instance ID.</p>
+         * <p>The ID of the instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -204,7 +204,7 @@ public class DescribeTasksRequest extends Request {
         }
 
         /**
-         * <p>The end time of the task. The format is YYYY-MM-DD.</p>
+         * <p>The end time of the task. Format: YYYY-MM-DD.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -290,7 +290,7 @@ public class DescribeTasksRequest extends Request {
         }
 
         /**
-         * <p>The start time of the task. The format is YYYY-MM-DD.</p>
+         * <p>The start time of the task. Format: YYYY-MM-DD.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

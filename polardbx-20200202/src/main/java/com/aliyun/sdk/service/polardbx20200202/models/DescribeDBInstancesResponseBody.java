@@ -322,6 +322,231 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
      *
      * <p>DescribeDBInstancesResponseBody</p>
      */
+    public static class ServerlessSummary extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("ConfigVersion")
+        private Long configVersion;
+
+        @com.aliyun.core.annotation.NameInMap("CurrentObservedAt")
+        private String currentObservedAt;
+
+        @com.aliyun.core.annotation.NameInMap("CurrentPcu")
+        private Double currentPcu;
+
+        @com.aliyun.core.annotation.NameInMap("DnBaselinePcu")
+        private Double dnBaselinePcu;
+
+        @com.aliyun.core.annotation.NameInMap("DnMaxPcu")
+        private Double dnMaxPcu;
+
+        @com.aliyun.core.annotation.NameInMap("ServerlessMode")
+        private String serverlessMode;
+
+        @com.aliyun.core.annotation.NameInMap("ServerlessType")
+        private String serverlessType;
+
+        @com.aliyun.core.annotation.NameInMap("Status")
+        private String status;
+
+        private ServerlessSummary(Builder builder) {
+            this.configVersion = builder.configVersion;
+            this.currentObservedAt = builder.currentObservedAt;
+            this.currentPcu = builder.currentPcu;
+            this.dnBaselinePcu = builder.dnBaselinePcu;
+            this.dnMaxPcu = builder.dnMaxPcu;
+            this.serverlessMode = builder.serverlessMode;
+            this.serverlessType = builder.serverlessType;
+            this.status = builder.status;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ServerlessSummary create() {
+            return builder().build();
+        }
+
+        /**
+         * @return configVersion
+         */
+        public Long getConfigVersion() {
+            return this.configVersion;
+        }
+
+        /**
+         * @return currentObservedAt
+         */
+        public String getCurrentObservedAt() {
+            return this.currentObservedAt;
+        }
+
+        /**
+         * @return currentPcu
+         */
+        public Double getCurrentPcu() {
+            return this.currentPcu;
+        }
+
+        /**
+         * @return dnBaselinePcu
+         */
+        public Double getDnBaselinePcu() {
+            return this.dnBaselinePcu;
+        }
+
+        /**
+         * @return dnMaxPcu
+         */
+        public Double getDnMaxPcu() {
+            return this.dnMaxPcu;
+        }
+
+        /**
+         * @return serverlessMode
+         */
+        public String getServerlessMode() {
+            return this.serverlessMode;
+        }
+
+        /**
+         * @return serverlessType
+         */
+        public String getServerlessType() {
+            return this.serverlessType;
+        }
+
+        /**
+         * @return status
+         */
+        public String getStatus() {
+            return this.status;
+        }
+
+        public static final class Builder {
+            private Long configVersion; 
+            private String currentObservedAt; 
+            private Double currentPcu; 
+            private Double dnBaselinePcu; 
+            private Double dnMaxPcu; 
+            private String serverlessMode; 
+            private String serverlessType; 
+            private String status; 
+
+            private Builder() {
+            } 
+
+            private Builder(ServerlessSummary model) {
+                this.configVersion = model.configVersion;
+                this.currentObservedAt = model.currentObservedAt;
+                this.currentPcu = model.currentPcu;
+                this.dnBaselinePcu = model.dnBaselinePcu;
+                this.dnMaxPcu = model.dnMaxPcu;
+                this.serverlessMode = model.serverlessMode;
+                this.serverlessType = model.serverlessType;
+                this.status = model.status;
+            } 
+
+            /**
+             * <p>The Serverless configuration version number. It increments after a configuration change.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder configVersion(Long configVersion) {
+                this.configVersion = configVersion;
+                return this;
+            }
+
+            /**
+             * <p>The time when the current PCU was observed, in UTC format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-12-10T00:00:00Z</p>
+             */
+            public Builder currentObservedAt(String currentObservedAt) {
+                this.currentObservedAt = currentObservedAt;
+                return this;
+            }
+
+            /**
+             * <p>The most recently observed effective PCU for the DN.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder currentPcu(Double currentPcu) {
+                this.currentPcu = currentPcu;
+                return this;
+            }
+
+            /**
+             * <p>The baseline PCU for the DN. Valid values: 0 to 32, in increments of 0.5.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder dnBaselinePcu(Double dnBaselinePcu) {
+                this.dnBaselinePcu = dnBaselinePcu;
+                return this;
+            }
+
+            /**
+             * <p>The maximum PCU for the DN. Valid values: 0.5 to 32. The value must be greater than the baseline PCU.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4</p>
+             */
+            public Builder dnMaxPcu(Double dnMaxPcu) {
+                this.dnMaxPcu = dnMaxPcu;
+                return this;
+            }
+
+            /**
+             * <p>The Serverless mode. Currently, only the sensitive mode for the Standard Edition is supported.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SENSITIVE</p>
+             */
+            public Builder serverlessMode(String serverlessMode) {
+                this.serverlessMode = serverlessMode;
+                return this;
+            }
+
+            /**
+             * <p>The Serverless commercial type. The value for the sensitive mode is sensitive.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sensitive</p>
+             */
+            public Builder serverlessType(String serverlessType) {
+                this.serverlessType = serverlessType;
+                return this;
+            }
+
+            /**
+             * <p>The current status of the Serverless operation or configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ACTIVE</p>
+             */
+            public Builder status(String status) {
+                this.status = status;
+                return this;
+            }
+
+            public ServerlessSummary build() {
+                return new ServerlessSummary(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeDBInstancesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeDBInstancesResponseBody</p>
+     */
     public static class TagSet extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Key")
         private String key;
@@ -510,6 +735,9 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Series")
         private String series;
 
+        @com.aliyun.core.annotation.NameInMap("ServerlessSummary")
+        private ServerlessSummary serverlessSummary;
+
         @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
 
@@ -583,6 +811,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             this.resourceGroupId = builder.resourceGroupId;
             this.secondaryZone = builder.secondaryZone;
             this.series = builder.series;
+            this.serverlessSummary = builder.serverlessSummary;
             this.status = builder.status;
             this.storageType = builder.storageType;
             this.storageUsed = builder.storageUsed;
@@ -851,6 +1080,13 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
         }
 
         /**
+         * @return serverlessSummary
+         */
+        public ServerlessSummary getServerlessSummary() {
+            return this.serverlessSummary;
+        }
+
+        /**
          * @return status
          */
         public String getStatus() {
@@ -970,6 +1206,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             private String resourceGroupId; 
             private String secondaryZone; 
             private String series; 
+            private ServerlessSummary serverlessSummary; 
             private String status; 
             private String storageType; 
             private Long storageUsed; 
@@ -1022,6 +1259,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
                 this.resourceGroupId = model.resourceGroupId;
                 this.secondaryZone = model.secondaryZone;
                 this.series = model.series;
+                this.serverlessSummary = model.serverlessSummary;
                 this.status = model.status;
                 this.storageType = model.storageType;
                 this.storageUsed = model.storageUsed;
@@ -1037,7 +1275,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the log node.</p>
+             * <p>The name of the CDC node.</p>
              * 
              * <strong>example:</strong>
              * <p>pxc-c-dmlgit****</p>
@@ -1048,19 +1286,19 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node specifications of the CN node. Valid values:</p>
+             * <p>The CN node specifications. Valid values:</p>
              * <ul>
-             * <li><strong>polarx.x4.medium.2e</strong>: 2 cores and 8 GB memory</li>
-             * <li><strong>polarx.x4.large.2e</strong>: 4 cores and 16 GB memory</li>
-             * <li><strong>polarx.x8.large.2e</strong>: 4 cores and 32 GB memory</li>
-             * <li><strong>polarx.x4.xlarge.2e</strong>: 8 cores and 32 GB memory</li>
-             * <li><strong>polarx.x8.xlarge.2e</strong>: 8 cores and 64 GB memory</li>
-             * <li><strong>polarx.x4.2xlarge.2e</strong>: 16 cores and 64 GB memory</li>
-             * <li><strong>polarx.x8.2xlarge.2e</strong>: 16 cores and 128 GB memory</li>
-             * <li><strong>polarx.x4.4xlarge.2e</strong>: 32 cores and 128 GB memory</li>
-             * <li><strong>polarx.x8.4xlarge.2e</strong>: 32 cores and 256 GB memory</li>
-             * <li><strong>polarx.st.8xlarge.2e</strong>: 60 cores and 470 GB memory</li>
-             * <li><strong>polarx.st.12xlarge.2e</strong>: 90 cores and 720 GB memory</li>
+             * <li><strong>polarx.x4.medium.2e</strong>: 2 cores, 8 GB.</li>
+             * <li><strong>polarx.x4.large.2e</strong>: 4 cores, 16 GB.</li>
+             * <li><strong>polarx.x8.large.2e</strong>: 4 cores, 32 GB.</li>
+             * <li><strong>polarx.x4.xlarge.2e</strong>: 8 cores, 32 GB.</li>
+             * <li><strong>polarx.x8.xlarge.2e</strong>: 8 cores, 64 GB.</li>
+             * <li><strong>polarx.x4.2xlarge.2e</strong>: 16 cores, 64 GB.</li>
+             * <li><strong>polarx.x8.2xlarge.2e</strong>: 16 cores, 128 GB.</li>
+             * <li><strong>polarx.x4.4xlarge.2e</strong>: 32 cores, 128 GB.</li>
+             * <li><strong>polarx.x8.4xlarge.2e</strong>: 32 cores, 256 GB.</li>
+             * <li><strong>polarx.st.8xlarge.2e</strong>: 60 cores, 470 GB.</li>
+             * <li><strong>polarx.st.12xlarge.2e</strong>: 90 cores, 720 GB.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1086,7 +1324,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
              * <p>The name of the column store engine instance.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxxxxxxx</p>
+             * <p>pxc-columnar-demo****</p>
              */
             public Builder columnarInstanceName(String columnarInstanceName) {
                 this.columnarInstanceName = columnarInstanceName;
@@ -1102,7 +1340,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The commodity type.</p>
+             * <p>The commodity code.</p>
              * 
              * <strong>example:</strong>
              * <p>drds_polarxpre_public_cn</p>
@@ -1113,10 +1351,10 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the multi-stream log service is included. Valid values:</p>
+             * <p>Indicates whether the multi-flow log service is included. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: yes</li>
-             * <li><strong>false</strong>: no</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1150,7 +1388,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database instance name.</p>
+             * <p>The name of the database instance.</p>
              * 
              * <strong>example:</strong>
              * <p>pxc-xxxxx</p>
@@ -1183,7 +1421,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database description.</p>
+             * <p>The description of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>Test</p>
@@ -1194,23 +1432,23 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node specifications of the DN node. Valid values:</p>
+             * <p>The DN node specifications. Valid values:</p>
              * <ul>
-             * <li><strong>mysql.n2.medium.25</strong>: 2 cores and 4 GB memory</li>
-             * <li><strong>mysql.n4.medium.25</strong>: 2 cores and 8 GB memory</li>
-             * <li><strong>mysql.x8.medium.25</strong>: 2 cores and 16 GB memory</li>
-             * <li><strong>mysql.n2.large.25</strong>: 4 cores and 8 GB memory</li>
-             * <li><strong>mysql.n4.large.25</strong>: 4 cores and 16 GB memory</li>
-             * <li><strong>mysql.x8.large.25</strong>: 4 cores and 32 GB memory</li>
-             * <li><strong>mysql.n2.xlarge.25</strong>: 8 cores and 16 GB memory</li>
-             * <li><strong>mysql.n4.xlarge.25</strong>: 8 cores and 32 GB memory</li>
-             * <li><strong>mysql.x8.xlarge.25</strong>: 8 cores and 64 GB memory</li>
-             * <li><strong>mysql.n4.2xlarge.25</strong>: 16 cores and 64 GB memory</li>
-             * <li><strong>mysql.x8.2xlarge.25</strong>: 16 cores and 128 GB memory</li>
-             * <li><strong>mysql.x4.4xlarge.25</strong>: 32 cores and 128 GB memory</li>
-             * <li><strong>mysql.x8.4xlarge.25</strong>: 32 cores and 256 GB memory</li>
-             * <li><strong>mysql.st.8xlarge.25</strong>: 60 cores and 470 GB memory</li>
-             * <li><strong>mysql.st.12xlarge.25</strong>: 90 cores and 720 GB memory</li>
+             * <li><strong>mysql.n2.medium.25</strong>: 2 cores, 4 GB.</li>
+             * <li><strong>mysql.n4.medium.25</strong>: 2 cores, 8 GB.</li>
+             * <li><strong>mysql.x8.medium.25</strong>: 2 cores, 16 GB.</li>
+             * <li><strong>mysql.n2.large.25</strong>: 4 cores, 8 GB.</li>
+             * <li><strong>mysql.n4.large.25</strong>: 4 cores, 16 GB.</li>
+             * <li><strong>mysql.x8.large.25</strong>: 4 cores, 32 GB.</li>
+             * <li><strong>mysql.n2.xlarge.25</strong>: 8 cores, 16 GB.</li>
+             * <li><strong>mysql.n4.xlarge.25</strong>: 8 cores, 32 GB.</li>
+             * <li><strong>mysql.x8.xlarge.25</strong>: 8 cores, 64 GB.</li>
+             * <li><strong>mysql.n4.2xlarge.25</strong>: 16 cores, 64 GB.</li>
+             * <li><strong>mysql.x8.2xlarge.25</strong>: 16 cores, 128 GB.</li>
+             * <li><strong>mysql.x4.4xlarge.25</strong>: 32 cores, 128 GB.</li>
+             * <li><strong>mysql.x8.4xlarge.25</strong>: 32 cores, 256 GB.</li>
+             * <li><strong>mysql.st.8xlarge.25</strong>: 60 cores, 470 GB.</li>
+             * <li><strong>mysql.st.12xlarge.25</strong>: 90 cores, 720 GB.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1233,7 +1471,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The engine type.</p>
+             * <p>The database engine.</p>
              * 
              * <strong>example:</strong>
              * <p>polarx</p>
@@ -1244,7 +1482,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database engine version.</p>
+             * <p>The DPI engine version.</p>
              * 
              * <strong>example:</strong>
              * <p>8.0</p>
@@ -1299,10 +1537,10 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lock reason.</p>
+             * <p>The reason why the instance is locked.</p>
              * 
              * <strong>example:</strong>
-             * <p>Overdue payment</p>
+             * <p>Overdue payments</p>
              */
             public Builder lockReason(String lockReason) {
                 this.lockReason = lockReason;
@@ -1310,7 +1548,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current kernel version.</p>
+             * <p>The current Milvus version.</p>
              * 
              * <strong>example:</strong>
              * <p>polarx-kernel_5.4.12-16349923_xcluster-20210926</p>
@@ -1364,8 +1602,8 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             /**
              * <p>The billing method of the instance. Valid values:</p>
              * <ul>
-             * <li><strong>Postpaid</strong>: pay-as-you-go</li>
-             * <li><strong>Prepaid</strong>: subscription</li>
+             * <li><strong>Postpaid</strong>: Pay-as-you-go.</li>
+             * <li><strong>Prepaid</strong>: Subscription.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1456,7 +1694,15 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance status. For more information, see the following table.</p>
+             * <p>The Serverless configuration and current resource summary. This field is not returned for instances with defined specifications.</p>
+             */
+            public Builder serverlessSummary(ServerlessSummary serverlessSummary) {
+                this.serverlessSummary = serverlessSummary;
+                return this;
+            }
+
+            /**
+             * <p>The instance status. For more information, see the following description.</p>
              * 
              * <strong>example:</strong>
              * <p>Running</p>
@@ -1478,7 +1724,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The used storage.</p>
+             * <p>The used storage capacity.</p>
              * 
              * <strong>example:</strong>
              * <p>40658534400</p>
@@ -1491,8 +1737,8 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             /**
              * <p>Indicates whether the current instance supports multi-stream. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: yes</li>
-             * <li><strong>false</strong>: no</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1512,7 +1758,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The third zone in a Three-zone deployment.</p>
+             * <p>The tertiary zone in a Three-zone deployment when the instance is active.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-k</p>
@@ -1525,8 +1771,8 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             /**
              * <p>The topology type. Valid values:</p>
              * <ul>
-             * <li><strong>3azones</strong>: Three-zone deployment</li>
-             * <li><strong>1azone</strong>: Single zone</li>
+             * <li><strong>3azones</strong>: Three-zone deployment.</li>
+             * <li><strong>1azone</strong>: Single-zone deployment.</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -1541,8 +1787,8 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             /**
              * <p>The instance type. Valid values:</p>
              * <ul>
-             * <li><strong>ReadWrite</strong>: primary instance</li>
-             * <li><strong>ReadOnly</strong>: read-only instance</li>
+             * <li><strong>ReadWrite</strong>: Primary instance.</li>
+             * <li><strong>ReadOnly</strong>: Read-only instance.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1554,7 +1800,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC ID.</p>
+             * <p>The ID of the virtual private cloud (VPC).</p>
              * 
              * <strong>example:</strong>
              * <p>VPCID</p>
@@ -1587,7 +1833,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the instance belongs to a GDN.</p>
+             * <p>Indicates whether the instance belongs to a global database network (GDN).</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>

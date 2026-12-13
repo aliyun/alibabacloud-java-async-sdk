@@ -17,10 +17,14 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>DeleteDBInstanceResponseBody</p>
  */
 public class DeleteDBInstanceResponseBody extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("Data")
+    private Data data;
+
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
     private DeleteDBInstanceResponseBody(Builder builder) {
+        this.data = builder.data;
         this.requestId = builder.requestId;
     }
 
@@ -37,6 +41,13 @@ public class DeleteDBInstanceResponseBody extends TeaModel {
     }
 
     /**
+     * @return data
+     */
+    public Data getData() {
+        return this.data;
+    }
+
+    /**
      * @return requestId
      */
     public String getRequestId() {
@@ -44,14 +55,24 @@ public class DeleteDBInstanceResponseBody extends TeaModel {
     }
 
     public static final class Builder {
+        private Data data; 
         private String requestId; 
 
         private Builder() {
         } 
 
         private Builder(DeleteDBInstanceResponseBody model) {
+            this.data = model.data;
             this.requestId = model.requestId;
         } 
+
+        /**
+         * <p>The operation result.</p>
+         */
+        public Builder data(Data data) {
+            this.data = data;
+            return this;
+        }
 
         /**
          * <p>The request ID.</p>
@@ -70,4 +91,61 @@ public class DeleteDBInstanceResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DeleteDBInstanceResponseBody} extends {@link TeaModel}
+     *
+     * <p>DeleteDBInstanceResponseBody</p>
+     */
+    public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("TaskId")
+        private Long taskId;
+
+        private Data(Builder builder) {
+            this.taskId = builder.taskId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Data create() {
+            return builder().build();
+        }
+
+        /**
+         * @return taskId
+         */
+        public Long getTaskId() {
+            return this.taskId;
+        }
+
+        public static final class Builder {
+            private Long taskId; 
+
+            private Builder() {
+            } 
+
+            private Builder(Data model) {
+                this.taskId = model.taskId;
+            } 
+
+            /**
+             * <p>The ID of the submitted resource deletion task. This ID is used only to associate the task and does not indicate that the resource deletion is complete or that the billing contract is terminated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3797497</p>
+             */
+            public Builder taskId(Long taskId) {
+                this.taskId = taskId;
+                return this;
+            }
+
+            public Data build() {
+                return new Data(this);
+            } 
+
+        } 
+
+    }
 }

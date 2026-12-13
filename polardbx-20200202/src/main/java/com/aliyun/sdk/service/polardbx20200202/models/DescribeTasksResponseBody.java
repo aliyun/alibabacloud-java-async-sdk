@@ -106,7 +106,7 @@ public class DescribeTasksResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of items.</p>
+         * <p>The list of result items.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -203,6 +203,9 @@ public class DescribeTasksResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("TaskId")
         private String taskId;
 
+        @com.aliyun.core.annotation.NameInMap("WorkflowId")
+        private String workflowId;
+
         private Items(Builder builder) {
             this.beginTime = builder.beginTime;
             this.DBName = builder.DBName;
@@ -215,6 +218,7 @@ public class DescribeTasksResponseBody extends TeaModel {
             this.taskErrorCode = builder.taskErrorCode;
             this.taskErrorMessage = builder.taskErrorMessage;
             this.taskId = builder.taskId;
+            this.workflowId = builder.workflowId;
         }
 
         public static Builder builder() {
@@ -302,6 +306,13 @@ public class DescribeTasksResponseBody extends TeaModel {
             return this.taskId;
         }
 
+        /**
+         * @return workflowId
+         */
+        public String getWorkflowId() {
+            return this.workflowId;
+        }
+
         public static final class Builder {
             private String beginTime; 
             private String DBName; 
@@ -314,6 +325,7 @@ public class DescribeTasksResponseBody extends TeaModel {
             private String taskErrorCode; 
             private String taskErrorMessage; 
             private String taskId; 
+            private String workflowId; 
 
             private Builder() {
             } 
@@ -330,10 +342,11 @@ public class DescribeTasksResponseBody extends TeaModel {
                 this.taskErrorCode = model.taskErrorCode;
                 this.taskErrorMessage = model.taskErrorMessage;
                 this.taskId = model.taskId;
+                this.workflowId = model.workflowId;
             } 
 
             /**
-             * <p>The start time of the task. The format is yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot;.</p>
+             * <p>The start time of the task. Format: yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot;.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-10-20T19:40:00Z</p>
@@ -344,7 +357,7 @@ public class DescribeTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database associated with the task. This parameter is usually empty.</p>
+             * <p>The name of the database associated with the task. This field is usually empty.</p>
              * 
              * <strong>example:</strong>
              * <p>DBName</p>
@@ -355,7 +368,7 @@ public class DescribeTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the task. The format is yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot;.</p>
+             * <p>The end time of the task. Format: yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot;.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-10-20T20:00:00Z</p>
@@ -366,7 +379,7 @@ public class DescribeTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task progress, in percentage.</p>
+             * <p>The progress of the task, in percentage.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -377,7 +390,7 @@ public class DescribeTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The detailed task progress. This parameter is usually empty.</p>
+             * <p>The detailed progress of the task. This field is usually empty.</p>
              * 
              * <strong>example:</strong>
              * <p>ProgressInfo</p>
@@ -388,7 +401,7 @@ public class DescribeTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scale-out ID, which is a unique backend key. This parameter is returned only for scale-out tasks.</p>
+             * <p>The scale-out ID, which is a unique backend key. This field is returned only for scale-out tasks.</p>
              * 
              * <strong>example:</strong>
              * <p>FEA5DC20-6D8A-5979-97AA-FC57546ADC20</p>
@@ -454,6 +467,17 @@ public class DescribeTasksResponseBody extends TeaModel {
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
+                return this;
+            }
+
+            /**
+             * <p>The identifier of the workflow associated with the task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>enable_polardbx_stable_serverless</p>
+             */
+            public Builder workflowId(String workflowId) {
+                this.workflowId = workflowId;
                 return this;
             }
 

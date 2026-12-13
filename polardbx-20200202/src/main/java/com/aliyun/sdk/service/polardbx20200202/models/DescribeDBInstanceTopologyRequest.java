@@ -130,7 +130,7 @@ public class DescribeDBInstanceTopologyRequest extends Request {
         }
 
         /**
-         * <p>The end time of the historical instance range for the topology query, in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The end time of the query range for historical instances in the topology, in the yyyy-MM-dd HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-10-22T10:30:45Z 04:00:00</p>
@@ -167,7 +167,7 @@ public class DescribeDBInstanceTopologyRequest extends Request {
         }
 
         /**
-         * <p>The start time of the historical instance range for the topology query, in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The start time of the query range for historical instances in the topology, in the yyyy-MM-dd HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-10-21T10:30:45Z 04:00:00</p>

@@ -87,7 +87,7 @@ public class DescribeTransformStatusRequest extends Request {
         } 
 
         /**
-         * <p>The instance name.</p>
+         * <p>The name of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>pxc-xxx</p>
@@ -99,7 +99,7 @@ public class DescribeTransformStatusRequest extends Request {
         }
 
         /**
-         * <p>The validation report.</p>
+         * <p>The check report.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

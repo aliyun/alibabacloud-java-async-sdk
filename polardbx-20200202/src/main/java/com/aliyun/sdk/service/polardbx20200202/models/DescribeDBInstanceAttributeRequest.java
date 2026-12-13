@@ -102,7 +102,7 @@ public class DescribeDBInstanceAttributeRequest extends Request {
         }
 
         /**
-         * <p>The region of the instance.</p>
+         * <p>The region where the instance resides.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class DescribeDBInstanceAttributeRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-aekzaxhezhs5***</p>

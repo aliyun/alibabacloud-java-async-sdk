@@ -35,6 +35,10 @@ public class CreateDBInstanceRequest extends Request {
     private String cnClass;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CpuType")
+    private String cpuType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DBNodeClass")
     private String DBNodeClass;
 
@@ -120,6 +124,18 @@ public class CreateDBInstanceRequest extends Request {
     private String series;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ServerlessConfiguration")
+    private ServerlessConfiguration serverlessConfiguration;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SpecCategory")
+    private String specCategory;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SpecificationComplete")
+    private Boolean specificationComplete;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StorageType")
     private String storageType;
 
@@ -154,6 +170,7 @@ public class CreateDBInstanceRequest extends Request {
         this.CNNodeCount = builder.CNNodeCount;
         this.clientToken = builder.clientToken;
         this.cnClass = builder.cnClass;
+        this.cpuType = builder.cpuType;
         this.DBNodeClass = builder.DBNodeClass;
         this.DBNodeCount = builder.DBNodeCount;
         this.DNNodeCount = builder.DNNodeCount;
@@ -174,6 +191,9 @@ public class CreateDBInstanceRequest extends Request {
         this.resourceGroupId = builder.resourceGroupId;
         this.secondaryZone = builder.secondaryZone;
         this.series = builder.series;
+        this.serverlessConfiguration = builder.serverlessConfiguration;
+        this.specCategory = builder.specCategory;
+        this.specificationComplete = builder.specificationComplete;
         this.storageType = builder.storageType;
         this.tertiaryZone = builder.tertiaryZone;
         this.topologyType = builder.topologyType;
@@ -222,6 +242,13 @@ public class CreateDBInstanceRequest extends Request {
      */
     public String getCnClass() {
         return this.cnClass;
+    }
+
+    /**
+     * @return cpuType
+     */
+    public String getCpuType() {
+        return this.cpuType;
     }
 
     /**
@@ -365,6 +392,27 @@ public class CreateDBInstanceRequest extends Request {
     }
 
     /**
+     * @return serverlessConfiguration
+     */
+    public ServerlessConfiguration getServerlessConfiguration() {
+        return this.serverlessConfiguration;
+    }
+
+    /**
+     * @return specCategory
+     */
+    public String getSpecCategory() {
+        return this.specCategory;
+    }
+
+    /**
+     * @return specificationComplete
+     */
+    public Boolean getSpecificationComplete() {
+        return this.specificationComplete;
+    }
+
+    /**
      * @return storageType
      */
     public String getStorageType() {
@@ -418,6 +466,7 @@ public class CreateDBInstanceRequest extends Request {
         private Integer CNNodeCount; 
         private String clientToken; 
         private String cnClass; 
+        private String cpuType; 
         private String DBNodeClass; 
         private Integer DBNodeCount; 
         private Integer DNNodeCount; 
@@ -438,6 +487,9 @@ public class CreateDBInstanceRequest extends Request {
         private String resourceGroupId; 
         private String secondaryZone; 
         private String series; 
+        private ServerlessConfiguration serverlessConfiguration; 
+        private String specCategory; 
+        private Boolean specificationComplete; 
         private String storageType; 
         private String tertiaryZone; 
         private String topologyType; 
@@ -456,6 +508,7 @@ public class CreateDBInstanceRequest extends Request {
             this.CNNodeCount = request.CNNodeCount;
             this.clientToken = request.clientToken;
             this.cnClass = request.cnClass;
+            this.cpuType = request.cpuType;
             this.DBNodeClass = request.DBNodeClass;
             this.DBNodeCount = request.DBNodeCount;
             this.DNNodeCount = request.DNNodeCount;
@@ -476,6 +529,9 @@ public class CreateDBInstanceRequest extends Request {
             this.resourceGroupId = request.resourceGroupId;
             this.secondaryZone = request.secondaryZone;
             this.series = request.series;
+            this.serverlessConfiguration = request.serverlessConfiguration;
+            this.specCategory = request.specCategory;
+            this.specificationComplete = request.specificationComplete;
             this.storageType = request.storageType;
             this.tertiaryZone = request.tertiaryZone;
             this.topologyType = request.topologyType;
@@ -488,8 +544,8 @@ public class CreateDBInstanceRequest extends Request {
         /**
          * <p>Specifies whether to enable auto-renewal. Default value: true. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes</li>
-         * <li><strong>false</strong>: no</li>
+         * <li><strong>true</strong>: Enables auto-renewal.</li>
+         * <li><strong>false</strong>: Disables auto-renewal.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -514,7 +570,7 @@ public class CreateDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can generate a unique value for each request.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can specify a unique value for each request.</p>
          * 
          * <strong>example:</strong>
          * <p>xxxxxx-xxx</p>
@@ -526,38 +582,38 @@ public class CreateDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</p>
-         * <p>Local disk specifications for Enterprise Edition:</p>
+         * <p>The compute node class. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</p>
+         * <p>Enterprise Edition local node specifications:</p>
          * <ul>
-         * <li><strong>polarx.x4.medium.2e</strong>: 2 cores, 8 GB (general-purpose)</li>
-         * <li><strong>polarx.x4.large.2e</strong>: 4 cores, 16 GB (general-purpose)</li>
-         * <li><strong>polarx.x4.xlarge.2e</strong>: 8 cores, 32 GB (general-purpose)</li>
-         * <li><strong>polarx.x4.2xlarge.2e</strong>: 16 cores, 64 GB (general-purpose)</li>
-         * <li><strong>polarx.x8.large.2e</strong>: 4 cores, 32 GB (dedicated)</li>
-         * <li><strong>polarx.x2.large.2x</strong>: 8 cores, 16 GB (dedicated)</li>
-         * <li><strong>polarx.x4.xlarge.2x</strong>: 8 cores, 32 GB (dedicated)</li>
-         * <li><strong>polarx.x8.xlarge.2e</strong>: 8 cores, 64 GB (dedicated)</li>
-         * <li><strong>polarx.x8.2xlarge.2e</strong>: 16 cores, 128 GB (dedicated)</li>
-         * <li><strong>polarx.x4.4xlarge.2e</strong>: 32 cores, 128 GB (dedicated)</li>
-         * <li><strong>polarx.x8.4xlarge.2e</strong>: 32 cores, 256 GB (dedicated)</li>
-         * <li><strong>polarx.st.8xlarge.2e</strong>: 60 cores, 470 GB (dedicated)</li>
-         * <li><strong>polarx.st.12xlarge.2e</strong>: 90 cores, 720 GB (dedicated)</li>
+         * <li><strong>polarx.x4.medium.2e</strong>: 2 vCPUs, 8 GB (general-purpose)</li>
+         * <li><strong>polarx.x4.large.2e</strong>: 4 vCPUs, 16 GB (general-purpose)</li>
+         * <li><strong>polarx.x4.xlarge.2e</strong>: 8 vCPUs, 32 GB (general-purpose)</li>
+         * <li><strong>polarx.x4.2xlarge.2e</strong>: 16 vCPUs, 64 GB (general-purpose)</li>
+         * <li><strong>polarx.x8.large.2e</strong>: 4 vCPUs, 32 GB (dedicated)</li>
+         * <li><strong>polarx.x2.large.2x</strong>: 8 vCPUs, 16 GB (dedicated)</li>
+         * <li><strong>polarx.x4.xlarge.2x</strong>: 8 vCPUs, 32 GB (dedicated)</li>
+         * <li><strong>polarx.x8.xlarge.2e</strong>: 8 vCPUs, 64 GB (dedicated)</li>
+         * <li><strong>polarx.x8.2xlarge.2e</strong>: 16 vCPUs, 128 GB (dedicated)</li>
+         * <li><strong>polarx.x4.4xlarge.2e</strong>: 32 vCPUs, 128 GB (dedicated)</li>
+         * <li><strong>polarx.x8.4xlarge.2e</strong>: 32 vCPUs, 256 GB (dedicated)</li>
+         * <li><strong>polarx.st.8xlarge.2e</strong>: 60 vCPUs, 470 GB (dedicated)</li>
+         * <li><strong>polarx.st.12xlarge.2e</strong>: 90 vCPUs, 720 GB (dedicated)</li>
          * </ul>
-         * <p>Cloud disk specifications for Enterprise Edition:</p>
+         * <p>Enterprise Edition cloud node specifications:</p>
          * <ul>
-         * <li><strong>polarx.x4.medium.c2e</strong>: 2 cores, 8 GB (general-purpose)</li>
-         * <li><strong>polarx.x4.large.c2e</strong>: 4 cores, 16 GB (general-purpose)</li>
-         * <li><strong>polarx.x4.xlarge.c2e</strong>: 8 cores, 32 GB (general-purpose)</li>
-         * <li><strong>polarx.x4.2xlarge.c2e</strong>: 16 cores, 64 GB (general-purpose)</li>
-         * <li><strong>polarx.x8.large.c2e</strong>: 4 cores, 32 GB (dedicated)</li>
-         * <li><strong>polarx.x2.large.c2x</strong>: 8 cores, 16 GB (dedicated)</li>
-         * <li><strong>polarx.x4.xlarge.c2x</strong>: 8 cores, 32 GB (dedicated)</li>
-         * <li><strong>polarx.x8.xlarge.c2e</strong>: 8 cores, 64 GB (dedicated)</li>
-         * <li><strong>polarx.x8.2xlarge.c2e</strong>: 16 cores, 128 GB (dedicated)</li>
-         * <li><strong>polarx.x4.4xlarge.c2e</strong>: 32 cores, 128 GB (dedicated)</li>
-         * <li><strong>polarx.x8.4xlarge.c2e</strong>: 32 cores, 256 GB (dedicated)</li>
-         * <li><strong>polarx.st.8xlarge.c2e</strong>: 60 cores, 470 GB (dedicated)</li>
-         * <li><strong>polarx.st.12xlarge.c2e</strong>: 90 cores, 720 GB (dedicated)</li>
+         * <li><strong>polarx.x4.medium.c2e</strong>: 2 vCPUs, 8 GB (general-purpose)</li>
+         * <li><strong>polarx.x4.large.c2e</strong>: 4 vCPUs, 16 GB (general-purpose)</li>
+         * <li><strong>polarx.x4.xlarge.c2e</strong>: 8 vCPUs, 32 GB (general-purpose)</li>
+         * <li><strong>polarx.x4.2xlarge.c2e</strong>: 16 vCPUs, 64 GB (general-purpose)</li>
+         * <li><strong>polarx.x8.large.c2e</strong>: 4 vCPUs, 32 GB (dedicated)</li>
+         * <li><strong>polarx.x2.large.c2x</strong>: 8 vCPUs, 16 GB (dedicated)</li>
+         * <li><strong>polarx.x4.xlarge.c2x</strong>: 8 vCPUs, 32 GB (dedicated)</li>
+         * <li><strong>polarx.x8.xlarge.c2e</strong>: 8 vCPUs, 64 GB (dedicated)</li>
+         * <li><strong>polarx.x8.2xlarge.c2e</strong>: 16 vCPUs, 128 GB (dedicated)</li>
+         * <li><strong>polarx.x4.4xlarge.c2e</strong>: 32 vCPUs, 128 GB (dedicated)</li>
+         * <li><strong>polarx.x8.4xlarge.c2e</strong>: 32 vCPUs, 256 GB (dedicated)</li>
+         * <li><strong>polarx.st.8xlarge.c2e</strong>: 60 vCPUs, 470 GB (dedicated)</li>
+         * <li><strong>polarx.st.12xlarge.c2e</strong>: 90 vCPUs, 720 GB (dedicated)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -570,69 +626,81 @@ public class CreateDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The node specifications. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.</p>
-         * <p>Local disk specifications for Standard Edition:</p>
+         * <p>The CPU architecture type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>x86</p>
+         */
+        public Builder cpuType(String cpuType) {
+            this.putQueryParameter("CpuType", cpuType);
+            this.cpuType = cpuType;
+            return this;
+        }
+
+        /**
+         * <p>The node class for the Standard Edition. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.</p>
+         * <p>Standard Edition local disk specifications:</p>
          * <ul>
-         * <li><strong>mysql.n8.small.25</strong>: 1 core, 8 GB (general-purpose)</li>
-         * <li><strong>mysql.n2.medium.25</strong>: 2 cores, 4 GB (general-purpose)</li>
-         * <li><strong>mysql.n4.medium.25</strong>: 2 cores, 8 GB (general-purpose)</li>
-         * <li><strong>mysql.n8.medium.25</strong>: 2 cores, 16 GB (general-purpose)</li>
-         * <li><strong>mysql.n2.large.25</strong>: 4 cores, 8 GB (general-purpose)</li>
-         * <li><strong>mysql.n4.large.25</strong>: 4 cores, 16 GB (general-purpose)</li>
-         * <li><strong>mysql.n8.large.25</strong>: 4 cores, 32 GB (general-purpose)</li>
-         * <li><strong>mysql.n2.xlarge.25</strong>: 8 cores, 16 GB (general-purpose)</li>
-         * <li><strong>mysql.n4.xlarge.25</strong>: 8 cores, 32 GB (general-purpose)</li>
-         * <li><strong>mysql.n8.xlarge.25</strong>: 8 cores, 64 GB (general-purpose)</li>
-         * <li><strong>mysql.n2.2xlarge.25</strong>: 16 cores, 32 GB (general-purpose)</li>
-         * <li><strong>mysql.n4.2xlarge.25</strong>: 16 cores, 64 GB (general-purpose)</li>
-         * <li><strong>mysql.n8.2xlarge.25</strong>: 16 cores, 128 GB (general-purpose)</li>
-         * <li><strong>mysql.x2.medium.25</strong>: 2 cores, 4 GB (dedicated)</li>
-         * <li><strong>mysql.x4.medium.25</strong>: 2 cores, 8 GB (dedicated)</li>
-         * <li><strong>mysql.x8.medium.25</strong>: 2 cores, 16 GB (dedicated)</li>
-         * <li><strong>mysql.x2.large.25</strong>: 4 cores, 8 GB (dedicated)</li>
-         * <li><strong>mysql.x4.large.25</strong>: 4 cores, 16 GB (dedicated)</li>
-         * <li><strong>mysql.x8.large.25</strong>: 4 cores, 32 GB (dedicated)</li>
-         * <li><strong>mysql.x2.xlarge.25</strong>: 8 cores, 16 GB (dedicated)</li>
-         * <li><strong>mysql.x4.xlarge.25</strong>: 8 cores, 32 GB (dedicated)</li>
-         * <li><strong>mysql.x8.xlarge.25</strong>: 8 cores, 64 GB (dedicated)</li>
-         * <li><strong>mysql.x2.2xlarge.25</strong>: 16 cores, 32 GB (dedicated)</li>
-         * <li><strong>mysql.x4.2xlarge.25</strong>: 16 cores, 64 GB (dedicated)</li>
-         * <li><strong>mysql.x8.2xlarge.25</strong>: 16 cores, 128 GB (dedicated)</li>
-         * <li><strong>mysql.x4.4xlarge.25</strong>: 32 cores, 128 GB (dedicated)</li>
-         * <li><strong>mysql.x8.4xlarge.25</strong>: 32 cores, 256 GB (dedicated)</li>
-         * <li><strong>mysql.x4.8xlarge.25</strong>: 64 cores, 256 GB (dedicated)</li>
-         * <li><strong>mysql.x8.8xlarge.25</strong>: 64 cores, 512 GB (dedicated)</li>
-         * <li><strong>mysql.st.12xlarge.25</strong>: 90 cores, 720 GB (dedicated)</li>
+         * <li><strong>mysql.n8.small.25</strong>: 1 vCPU, 8 GB (general-purpose)</li>
+         * <li><strong>mysql.n2.medium.25</strong>: 2 vCPUs, 4 GB (general-purpose)</li>
+         * <li><strong>mysql.n4.medium.25</strong>: 2 vCPUs, 8 GB (general-purpose)</li>
+         * <li><strong>mysql.n8.medium.25</strong>: 2 vCPUs, 16 GB (general-purpose)</li>
+         * <li><strong>mysql.n2.large.25</strong>: 4 vCPUs, 8 GB (general-purpose)</li>
+         * <li><strong>mysql.n4.large.25</strong>: 4 vCPUs, 16 GB (general-purpose)</li>
+         * <li><strong>mysql.n8.large.25</strong>: 4 vCPUs, 32 GB (general-purpose)</li>
+         * <li><strong>mysql.n2.xlarge.25</strong>: 8 vCPUs, 16 GB (general-purpose)</li>
+         * <li><strong>mysql.n4.xlarge.25</strong>: 8 vCPUs, 32 GB (general-purpose)</li>
+         * <li><strong>mysql.n8.xlarge.25</strong>: 8 vCPUs, 64 GB (general-purpose)</li>
+         * <li><strong>mysql.n2.2xlarge.25</strong>: 16 vCPUs, 32 GB (general-purpose)</li>
+         * <li><strong>mysql.n4.2xlarge.25</strong>: 16 vCPUs, 64 GB (general-purpose)</li>
+         * <li><strong>mysql.n8.2xlarge.25</strong>: 16 vCPUs, 128 GB (general-purpose)</li>
+         * <li><strong>mysql.x2.medium.25</strong>: 2 vCPUs, 4 GB (dedicated)</li>
+         * <li><strong>mysql.x4.medium.25</strong>: 2 vCPUs, 8 GB (dedicated)</li>
+         * <li><strong>mysql.x8.medium.25</strong>: 2 vCPUs, 16 GB (dedicated)</li>
+         * <li><strong>mysql.x2.large.25</strong>: 4 vCPUs, 8 GB (dedicated)</li>
+         * <li><strong>mysql.x4.large.25</strong>: 4 vCPUs, 16 GB (dedicated)</li>
+         * <li><strong>mysql.x8.large.25</strong>: 4 vCPUs, 32 GB (dedicated)</li>
+         * <li><strong>mysql.x2.xlarge.25</strong>: 8 vCPUs, 16 GB (dedicated)</li>
+         * <li><strong>mysql.x4.xlarge.25</strong>: 8 vCPUs, 32 GB (dedicated)</li>
+         * <li><strong>mysql.x8.xlarge.25</strong>: 8 vCPUs, 64 GB (dedicated)</li>
+         * <li><strong>mysql.x2.2xlarge.25</strong>: 16 vCPUs, 32 GB (dedicated)</li>
+         * <li><strong>mysql.x4.2xlarge.25</strong>: 16 vCPUs, 64 GB (dedicated)</li>
+         * <li><strong>mysql.x8.2xlarge.25</strong>: 16 vCPUs, 128 GB (dedicated)</li>
+         * <li><strong>mysql.x4.4xlarge.25</strong>: 32 vCPUs, 128 GB (dedicated)</li>
+         * <li><strong>mysql.x8.4xlarge.25</strong>: 32 vCPUs, 256 GB (dedicated)</li>
+         * <li><strong>mysql.x4.8xlarge.25</strong>: 64 vCPUs, 256 GB (dedicated)</li>
+         * <li><strong>mysql.x8.8xlarge.25</strong>: 64 vCPUs, 512 GB (dedicated)</li>
+         * <li><strong>mysql.st.12xlarge.25</strong>: 90 vCPUs, 720 GB (dedicated)</li>
          * </ul>
-         * <p>Cloud disk specifications for Standard Edition:</p>
+         * <p>Standard Edition cloud disk specifications:</p>
          * <ul>
-         * <li><strong>polarx.mysql.n2.medium.c25</strong>: 2 cores, 4 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.n4.medium.c25</strong>: 2 cores, 8 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.n8.medium.c25</strong>: 2 cores, 16 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.n2.large.c25</strong>: 4 cores, 8 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.n4.large.c25</strong>: 4 cores, 16 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.n8.large.c25</strong>: 4 cores, 32 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.n2.xlarge.c25</strong>: 8 cores, 16 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.n4.xlarge.c25</strong>: 8 cores, 32 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.n8.xlarge.c25</strong>: 8 cores, 64 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.x2.medium.c25</strong>: 2 cores, 4 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x4.medium.c25</strong>: 2 cores, 8 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x8.medium.c25</strong>: 2 cores, 16 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x2.large.c25</strong>: 4 cores, 8 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x4.large.c25</strong>: 4 cores, 16 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x8.large.c25</strong>: 4 cores, 32 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x2.xlarge.c25</strong>: 8 cores, 16 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x4.xlarge.c25</strong>: 8 cores, 32 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x8.xlarge.c25</strong>: 8 cores, 64 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x2.2xlarge.c25</strong>: 16 cores, 32 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x4.2xlarge.c25</strong>: 16 cores, 64 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x8.2xlarge.c25</strong>: 16 cores, 128 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x2.4xlarge.c25</strong>: 32 cores, 64 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x4.4xlarge.c25</strong>: 32 cores, 128 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x8.4xlarge.c25</strong>: 32 cores, 256 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x2.8xlarge.c25</strong>: 64 cores, 128 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x4.8xlarge.c25</strong>: 64 cores, 256 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x8.8xlarge.c25</strong>: 64 cores, 512 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.n2.medium.c25</strong>: 2 vCPUs, 4 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.n4.medium.c25</strong>: 2 vCPUs, 8 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.n8.medium.c25</strong>: 2 vCPUs, 16 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.n2.large.c25</strong>: 4 vCPUs, 8 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.n4.large.c25</strong>: 4 vCPUs, 16 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.n8.large.c25</strong>: 4 vCPUs, 32 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.n2.xlarge.c25</strong>: 8 vCPUs, 16 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.n4.xlarge.c25</strong>: 8 vCPUs, 32 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.n8.xlarge.c25</strong>: 8 vCPUs, 64 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.x2.medium.c25</strong>: 2 vCPUs, 4 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x4.medium.c25</strong>: 2 vCPUs, 8 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x8.medium.c25</strong>: 2 vCPUs, 16 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x2.large.c25</strong>: 4 vCPUs, 8 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x4.large.c25</strong>: 4 vCPUs, 16 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x8.large.c25</strong>: 4 vCPUs, 32 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x2.xlarge.c25</strong>: 8 vCPUs, 16 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x4.xlarge.c25</strong>: 8 vCPUs, 32 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x8.xlarge.c25</strong>: 8 vCPUs, 64 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x2.2xlarge.c25</strong>: 16 vCPUs, 32 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x4.2xlarge.c25</strong>: 16 vCPUs, 64 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x8.2xlarge.c25</strong>: 16 vCPUs, 128 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x2.4xlarge.c25</strong>: 32 vCPUs, 64 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x4.4xlarge.c25</strong>: 32 vCPUs, 128 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x8.4xlarge.c25</strong>: 32 vCPUs, 256 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x2.8xlarge.c25</strong>: 64 vCPUs, 128 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x4.8xlarge.c25</strong>: 64 vCPUs, 256 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x8.8xlarge.c25</strong>: 64 vCPUs, 512 GB (dedicated)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -647,8 +715,8 @@ public class CreateDBInstanceRequest extends Request {
         /**
          * <p>The number of nodes in the instance. Valid values:</p>
          * <ul>
-         * <li>Standard Edition: 1</li>
-         * <li>Enterprise Edition: &gt;=2</li>
+         * <li>Standard Edition: 1.</li>
+         * <li>Enterprise Edition: A value greater than or equal to 2.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -685,46 +753,46 @@ public class CreateDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</p>
-         * <p>Local disk specifications for Enterprise Edition:</p>
+         * <p>The storage node class. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</p>
+         * <p>Enterprise Edition local node specifications:</p>
          * <ul>
-         * <li><strong>mysql.n2.medium.25</strong>: 2 cores, 4 GB (general-purpose)</li>
-         * <li><strong>mysql.n4.medium.25</strong>: 2 cores, 8 GB (general-purpose)</li>
-         * <li><strong>mysql.n2.large.25</strong>: 4 cores, 8 GB (general-purpose)</li>
-         * <li><strong>mysql.n4.large.25</strong>: 4 cores, 16 GB (general-purpose)</li>
-         * <li><strong>mysql.n4.xlarge.25</strong>: 8 cores, 32 GB (general-purpose)</li>
-         * <li><strong>mysql.n4.2xlarge.25</strong>: 16 cores, 64 GB (general-purpose)</li>
-         * <li><strong>mysql.x4.large.25</strong>: 4 cores, 16 GB (dedicated)</li>
-         * <li><strong>mysql.x8.large.25</strong>: 4 cores, 32 GB (dedicated)</li>
-         * <li><strong>mysql.x2.xlarge.25</strong>: 8 cores, 16 GB (dedicated)</li>
-         * <li><strong>mysql.x8.xlarge.25</strong>: 8 cores, 64 GB (dedicated)</li>
-         * <li><strong>mysql.x8.2xlarge.25</strong>: 16 cores, 128 GB (dedicated)</li>
-         * <li><strong>mysql.x4.4xlarge.25</strong>: 32 cores, 128 GB (dedicated)</li>
-         * <li><strong>mysql.x8.4xlarge.25</strong>: 32 cores, 256 GB (dedicated)</li>
-         * <li><strong>mysql.st.8xlarge.25</strong>: 60 cores, 470 GB (dedicated)</li>
-         * <li><strong>mysql.st.12xlarge.25</strong>: 90 cores, 720 GB (dedicated)</li>
-         * <li><strong>mysql.x8.45xlarge.25</strong>: 180 cores, 1440 GB (dedicated)</li>
-         * <li><strong>mysql.x8.60xlarge.25</strong>: 240 cores, 1920 GB (dedicated)</li>
+         * <li><strong>mysql.n2.medium.25</strong>: 2 vCPUs, 4 GB (general-purpose)</li>
+         * <li><strong>mysql.n4.medium.25</strong>: 2 vCPUs, 8 GB (general-purpose)</li>
+         * <li><strong>mysql.n2.large.25</strong>: 4 vCPUs, 8 GB (general-purpose)</li>
+         * <li><strong>mysql.n4.large.25</strong>: 4 vCPUs, 16 GB (general-purpose)</li>
+         * <li><strong>mysql.n4.xlarge.25</strong>: 8 vCPUs, 32 GB (general-purpose)</li>
+         * <li><strong>mysql.n4.2xlarge.25</strong>: 16 vCPUs, 64 GB (general-purpose)</li>
+         * <li><strong>mysql.x4.large.25</strong>: 4 vCPUs, 16 GB (dedicated)</li>
+         * <li><strong>mysql.x8.large.25</strong>: 4 vCPUs, 32 GB (dedicated)</li>
+         * <li><strong>mysql.x2.xlarge.25</strong>: 8 vCPUs, 16 GB (dedicated)</li>
+         * <li><strong>mysql.x8.xlarge.25</strong>: 8 vCPUs, 64 GB (dedicated)</li>
+         * <li><strong>mysql.x8.2xlarge.25</strong>: 16 vCPUs, 128 GB (dedicated)</li>
+         * <li><strong>mysql.x4.4xlarge.25</strong>: 32 vCPUs, 128 GB (dedicated)</li>
+         * <li><strong>mysql.x8.4xlarge.25</strong>: 32 vCPUs, 256 GB (dedicated)</li>
+         * <li><strong>mysql.st.8xlarge.25</strong>: 60 vCPUs, 470 GB (dedicated)</li>
+         * <li><strong>mysql.st.12xlarge.25</strong>: 90 vCPUs, 720 GB (dedicated)</li>
+         * <li><strong>mysql.x8.45xlarge.25</strong>: 180 vCPUs, 1440 GB (dedicated)</li>
+         * <li><strong>mysql.x8.60xlarge.25</strong>: 240 vCPUs, 1920 GB (dedicated)</li>
          * </ul>
-         * <p>Cloud disk specifications for Enterprise Edition:</p>
+         * <p>Enterprise Edition cloud node specifications:</p>
          * <ul>
-         * <li><strong>polarx.mysql.n2.medium.c25</strong>: 2 cores, 4 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.n4.medium.c25</strong>: 2 cores, 8 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.n2.large.c25</strong>: 4 cores, 8 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.n4.large.c25</strong>: 4 cores, 16 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.n4.xlarge.c25</strong>: 8 cores, 32 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.n4.2xlarge.c25</strong>: 16 cores, 64 GB (general-purpose)</li>
-         * <li><strong>polarx.mysql.x4.large.c25</strong>: 4 cores, 16 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x8.large.c25</strong>: 4 cores, 32 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x2.xlarge.c25</strong>: 8 cores, 16 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x8.xlarge.c25</strong>: 8 cores, 64 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x8.2xlarge.c25</strong>: 16 cores, 128 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x4.4xlarge.c25</strong>: 32 cores, 128 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x8.4xlarge.c25</strong>: 32 cores, 256 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.st.8xlarge.c25</strong>: 60 cores, 470 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.st.12xlarge.c25</strong>: 90 cores, 720 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x8.45xlarge.c25</strong>: 180 cores, 1440 GB (dedicated)</li>
-         * <li><strong>polarx.mysql.x8.60xlarge.c25</strong>: 240 cores, 1920 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.n2.medium.c25</strong>: 2 vCPUs, 4 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.n4.medium.c25</strong>: 2 vCPUs, 8 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.n2.large.c25</strong>: 4 vCPUs, 8 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.n4.large.c25</strong>: 4 vCPUs, 16 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.n4.xlarge.c25</strong>: 8 vCPUs, 32 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.n4.2xlarge.c25</strong>: 16 vCPUs, 64 GB (general-purpose)</li>
+         * <li><strong>polarx.mysql.x4.large.c25</strong>: 4 vCPUs, 16 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x8.large.c25</strong>: 4 vCPUs, 32 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x2.xlarge.c25</strong>: 8 vCPUs, 16 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x8.xlarge.c25</strong>: 8 vCPUs, 64 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x8.2xlarge.c25</strong>: 16 vCPUs, 128 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x4.4xlarge.c25</strong>: 32 vCPUs, 128 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x8.4xlarge.c25</strong>: 32 vCPUs, 256 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.st.8xlarge.c25</strong>: 60 vCPUs, 470 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.st.12xlarge.c25</strong>: 90 vCPUs, 720 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x8.45xlarge.c25</strong>: 180 vCPUs, 1440 GB (dedicated)</li>
+         * <li><strong>polarx.mysql.x8.60xlarge.c25</strong>: 240 vCPUs, 1920 GB (dedicated)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -737,7 +805,7 @@ public class CreateDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The disk space of the storage node.</p>
+         * <p>The disk space size of the storage node.</p>
          * 
          * <strong>example:</strong>
          * <p>1500</p>
@@ -762,7 +830,7 @@ public class CreateDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The additional parameters.</p>
+         * <p>The extra parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -775,7 +843,7 @@ public class CreateDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the instance to be created is a column store read-only instance.</p>
+         * <p>Specifies whether the created instance is a column store read-only instance.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -789,8 +857,8 @@ public class CreateDBInstanceRequest extends Request {
         /**
          * <p>Specifies whether the instance is a read-only instance. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes</li>
-         * <li><strong>false</strong>: no</li>
+         * <li><strong>true</strong>: The instance is a read-only instance.</li>
+         * <li><strong>false</strong>: The instance is not a read-only instance.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -829,8 +897,8 @@ public class CreateDBInstanceRequest extends Request {
         /**
          * <p>The billing method of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>PREPAY</strong>: subscription</li>
-         * <li><strong>POSTPAY</strong>: pay-as-you-go</li>
+         * <li><strong>PREPAY</strong>: Subscription.</li>
+         * <li><strong>POSTPAY</strong>: Pay-as-you-go.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -844,7 +912,7 @@ public class CreateDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.</p>
+         * <p>The billing cycle. For subscription instances, valid values are Year and Month. For pay-as-you-go instances, the default value is Hour.</p>
          * 
          * <strong>example:</strong>
          * <p>Month</p>
@@ -893,7 +961,7 @@ public class CreateDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID. This parameter can be left empty. Resource groups are not supported.</p>
+         * <p>The resource group ID. This parameter can be left empty and is currently not supported.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -917,10 +985,10 @@ public class CreateDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The instance edition. Valid values:</p>
+         * <p>The edition of the instance. Valid values:</p>
          * <ul>
-         * <li>enterprise: Enterprise Edition</li>
-         * <li>standard: Standard Edition</li>
+         * <li>enterprise: Enterprise Edition.</li>
+         * <li>standard: Standard Edition.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -933,10 +1001,44 @@ public class CreateDBInstanceRequest extends Request {
         }
 
         /**
+         * <p>The Serverless configuration. This parameter is required when PayType is set to Serverless. Only the Standard Edition with agile DN Serverless is supported. The CN PCU field is not supported. The classCode uses 1 PCU as the resource unit. DnBaselinePcu is configured independently, and the initial resources are calculated by multiplying the unit resources by DnBaselinePcu. The valid range for users is 0.5 to 32 PCUs. The scale-to-zero feature is not available.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;ServerlessMode&quot;:&quot;SENSITIVE&quot;,&quot;DnBaselinePcu&quot;:2,&quot;DnMaxPcu&quot;:4,&quot;RuleTemplateVersion&quot;:&quot;standard-sensitive-v1&quot;,&quot;Rules&quot;:[{&quot;category&quot;:&quot;enlarge&quot;,&quot;rule_num&quot;:1,&quot;window&quot;:3,&quot;silence_period&quot;:10,&quot;metric_expressions&quot;:[{&quot;metric&quot;:&quot;cpu_usage&quot;,&quot;operator&quot;:&quot;&gt;&quot;,&quot;threshold&quot;:80}]}]}</p>
+         */
+        public Builder serverlessConfiguration(ServerlessConfiguration serverlessConfiguration) {
+            String serverlessConfigurationShrink = shrink(serverlessConfiguration, "ServerlessConfiguration", "json");
+            this.putQueryParameter("ServerlessConfiguration", serverlessConfigurationShrink);
+            this.serverlessConfiguration = serverlessConfiguration;
+            return this;
+        }
+
+        /**
+         * <p>The specification category. Valid values: general, exclusive, col_general, and col_exclusive. This parameter is required when SpecificationComplete is set to true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>general</p>
+         */
+        public Builder specCategory(String specCategory) {
+            this.putQueryParameter("SpecCategory", specCategory);
+            this.specCategory = specCategory;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable the complete specification selection mode. If this parameter is set to true, the backend uses the SpecCategory and all specification parameters provided by the caller, and no longer performs server-side specification inference.</p>
+         */
+        public Builder specificationComplete(Boolean specificationComplete) {
+            this.putQueryParameter("SpecificationComplete", specificationComplete);
+            this.specificationComplete = specificationComplete;
+            return this;
+        }
+
+        /**
          * <p>The storage type. Valid values:</p>
          * <ul>
-         * <li>custom_local_ssd: local disk</li>
-         * <li>cloud_auto: cloud disk</li>
+         * <li>custom_local_ssd: Local disk.</li>
+         * <li>cloud_auto: Cloud disk.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -949,7 +1051,7 @@ public class CreateDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The third active zone in a Three-zone deployment.</p>
+         * <p>The tertiary active zone in a Three-zone deployment.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shenzhen-e</p>
@@ -978,7 +1080,7 @@ public class CreateDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The subscription duration. This parameter is valid when the billing method is subscription.</p>
+         * <p>The subscription duration when the billing method is subscription. You can specify a duration in months or years.</p>
          * <blockquote>
          * <p>If Period is set to Year, valid values are 1, 2, and 3.</p>
          * </blockquote>
@@ -1035,4 +1137,416 @@ public class CreateDBInstanceRequest extends Request {
 
     } 
 
+    /**
+     * 
+     * {@link CreateDBInstanceRequest} extends {@link TeaModel}
+     *
+     * <p>CreateDBInstanceRequest</p>
+     */
+    public static class MetricExpressions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Metric")
+        private String metric;
+
+        @com.aliyun.core.annotation.NameInMap("Operator")
+        private String operator;
+
+        @com.aliyun.core.annotation.NameInMap("Threshold")
+        private Double threshold;
+
+        private MetricExpressions(Builder builder) {
+            this.metric = builder.metric;
+            this.operator = builder.operator;
+            this.threshold = builder.threshold;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static MetricExpressions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return metric
+         */
+        public String getMetric() {
+            return this.metric;
+        }
+
+        /**
+         * @return operator
+         */
+        public String getOperator() {
+            return this.operator;
+        }
+
+        /**
+         * @return threshold
+         */
+        public Double getThreshold() {
+            return this.threshold;
+        }
+
+        public static final class Builder {
+            private String metric; 
+            private String operator; 
+            private Double threshold; 
+
+            private Builder() {
+            } 
+
+            private Builder(MetricExpressions model) {
+                this.metric = model.metric;
+                this.operator = model.operator;
+                this.threshold = model.threshold;
+            } 
+
+            /**
+             * <p>The name of the metric, such as cpu_usage.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cpu_usage</p>
+             */
+            public Builder metric(String metric) {
+                this.metric = metric;
+                return this;
+            }
+
+            /**
+             * <p>The comparison operator for the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <blockquote>
+             * </blockquote>
+             */
+            public Builder operator(String operator) {
+                this.operator = operator;
+                return this;
+            }
+
+            /**
+             * <p>The threshold that triggers the metric. The CPU utilization is expressed as a percentage.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>80</p>
+             */
+            public Builder threshold(Double threshold) {
+                this.threshold = threshold;
+                return this;
+            }
+
+            public MetricExpressions build() {
+                return new MetricExpressions(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateDBInstanceRequest} extends {@link TeaModel}
+     *
+     * <p>CreateDBInstanceRequest</p>
+     */
+    public static class Rules extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Category")
+        private String category;
+
+        @com.aliyun.core.annotation.NameInMap("MetricExpressions")
+        private java.util.List<MetricExpressions> metricExpressions;
+
+        @com.aliyun.core.annotation.NameInMap("RuleNum")
+        private Integer ruleNum;
+
+        @com.aliyun.core.annotation.NameInMap("SilencePeriod")
+        private Integer silencePeriod;
+
+        @com.aliyun.core.annotation.NameInMap("Window")
+        private Integer window;
+
+        private Rules(Builder builder) {
+            this.category = builder.category;
+            this.metricExpressions = builder.metricExpressions;
+            this.ruleNum = builder.ruleNum;
+            this.silencePeriod = builder.silencePeriod;
+            this.window = builder.window;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Rules create() {
+            return builder().build();
+        }
+
+        /**
+         * @return category
+         */
+        public String getCategory() {
+            return this.category;
+        }
+
+        /**
+         * @return metricExpressions
+         */
+        public java.util.List<MetricExpressions> getMetricExpressions() {
+            return this.metricExpressions;
+        }
+
+        /**
+         * @return ruleNum
+         */
+        public Integer getRuleNum() {
+            return this.ruleNum;
+        }
+
+        /**
+         * @return silencePeriod
+         */
+        public Integer getSilencePeriod() {
+            return this.silencePeriod;
+        }
+
+        /**
+         * @return window
+         */
+        public Integer getWindow() {
+            return this.window;
+        }
+
+        public static final class Builder {
+            private String category; 
+            private java.util.List<MetricExpressions> metricExpressions; 
+            private Integer ruleNum; 
+            private Integer silencePeriod; 
+            private Integer window; 
+
+            private Builder() {
+            } 
+
+            private Builder(Rules model) {
+                this.category = model.category;
+                this.metricExpressions = model.metricExpressions;
+                this.ruleNum = model.ruleNum;
+                this.silencePeriod = model.silencePeriod;
+                this.window = model.window;
+            } 
+
+            /**
+             * <p>The category of the elastic scaling rule. Valid values:</p>
+             * <ul>
+             * <li>enlarge: scale-out.</li>
+             * <li>shrink: scale-in.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>enlarge</p>
+             */
+            public Builder category(String category) {
+                this.category = category;
+                return this;
+            }
+
+            /**
+             * <p>The list of metric expressions that trigger the rule.</p>
+             */
+            public Builder metricExpressions(java.util.List<MetricExpressions> metricExpressions) {
+                this.metricExpressions = metricExpressions;
+                return this;
+            }
+
+            /**
+             * <p>The rule number, which must be a positive integer.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder ruleNum(Integer ruleNum) {
+                this.ruleNum = ruleNum;
+                return this;
+            }
+
+            /**
+             * <p>The silence period after the rule is triggered, in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
+             */
+            public Builder silencePeriod(Integer silencePeriod) {
+                this.silencePeriod = silencePeriod;
+                return this;
+            }
+
+            /**
+             * <p>The size of the calculation window for the rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
+             */
+            public Builder window(Integer window) {
+                this.window = window;
+                return this;
+            }
+
+            public Rules build() {
+                return new Rules(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateDBInstanceRequest} extends {@link TeaModel}
+     *
+     * <p>CreateDBInstanceRequest</p>
+     */
+    public static class ServerlessConfiguration extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("DnBaselinePcu")
+        @com.aliyun.core.annotation.Validation(maximum = 32)
+        private Double dnBaselinePcu;
+
+        @com.aliyun.core.annotation.NameInMap("DnMaxPcu")
+        @com.aliyun.core.annotation.Validation(maximum = 32)
+        private Double dnMaxPcu;
+
+        @com.aliyun.core.annotation.NameInMap("RuleTemplateVersion")
+        private String ruleTemplateVersion;
+
+        @com.aliyun.core.annotation.NameInMap("Rules")
+        private java.util.List<Rules> rules;
+
+        @com.aliyun.core.annotation.NameInMap("ServerlessMode")
+        private String serverlessMode;
+
+        private ServerlessConfiguration(Builder builder) {
+            this.dnBaselinePcu = builder.dnBaselinePcu;
+            this.dnMaxPcu = builder.dnMaxPcu;
+            this.ruleTemplateVersion = builder.ruleTemplateVersion;
+            this.rules = builder.rules;
+            this.serverlessMode = builder.serverlessMode;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ServerlessConfiguration create() {
+            return builder().build();
+        }
+
+        /**
+         * @return dnBaselinePcu
+         */
+        public Double getDnBaselinePcu() {
+            return this.dnBaselinePcu;
+        }
+
+        /**
+         * @return dnMaxPcu
+         */
+        public Double getDnMaxPcu() {
+            return this.dnMaxPcu;
+        }
+
+        /**
+         * @return ruleTemplateVersion
+         */
+        public String getRuleTemplateVersion() {
+            return this.ruleTemplateVersion;
+        }
+
+        /**
+         * @return rules
+         */
+        public java.util.List<Rules> getRules() {
+            return this.rules;
+        }
+
+        /**
+         * @return serverlessMode
+         */
+        public String getServerlessMode() {
+            return this.serverlessMode;
+        }
+
+        public static final class Builder {
+            private Double dnBaselinePcu; 
+            private Double dnMaxPcu; 
+            private String ruleTemplateVersion; 
+            private java.util.List<Rules> rules; 
+            private String serverlessMode; 
+
+            private Builder() {
+            } 
+
+            private Builder(ServerlessConfiguration model) {
+                this.dnBaselinePcu = model.dnBaselinePcu;
+                this.dnMaxPcu = model.dnMaxPcu;
+                this.ruleTemplateVersion = model.ruleTemplateVersion;
+                this.rules = model.rules;
+                this.serverlessMode = model.serverlessMode;
+            } 
+
+            /**
+             * <p>The baseline PCU for the data node (DN). Valid values: 0.5 to 32, in increments of 0.5. The value is strictly verified by the backend. The agile mode only supports DN elastic scaling, and scale-to-zero is not available.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder dnBaselinePcu(Double dnBaselinePcu) {
+                this.dnBaselinePcu = dnBaselinePcu;
+                return this;
+            }
+
+            /**
+             * <p>The maximum PCU for the DN. Valid values: 0.5 to 32, in increments of 0.5. The value must be greater than DnBaselinePcu and is strictly verified by the backend.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4</p>
+             */
+            public Builder dnMaxPcu(Double dnMaxPcu) {
+                this.dnMaxPcu = dnMaxPcu;
+                return this;
+            }
+
+            /**
+             * <p>The version of the elastic scaling rule template. This parameter must be provided together with a non-empty Rules list.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>standard-sensitive-v1</p>
+             */
+            public Builder ruleTemplateVersion(String ruleTemplateVersion) {
+                this.ruleTemplateVersion = ruleTemplateVersion;
+                return this;
+            }
+
+            /**
+             * <p>The list of elastic scaling rules. You must specify at least one valid rule.</p>
+             */
+            public Builder rules(java.util.List<Rules> rules) {
+                this.rules = rules;
+                return this;
+            }
+
+            /**
+             * <p>The Serverless mode. Currently, only SENSITIVE for the Standard Edition agile mode is supported.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SENSITIVE</p>
+             */
+            public Builder serverlessMode(String serverlessMode) {
+                this.serverlessMode = serverlessMode;
+                return this;
+            }
+
+            public ServerlessConfiguration build() {
+                return new ServerlessConfiguration(this);
+            } 
+
+        } 
+
+    }
 }

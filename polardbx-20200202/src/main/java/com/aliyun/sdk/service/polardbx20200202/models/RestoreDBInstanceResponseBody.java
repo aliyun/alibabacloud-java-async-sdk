@@ -17,6 +17,9 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>RestoreDBInstanceResponseBody</p>
  */
 public class RestoreDBInstanceResponseBody extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("ConfigVersion")
+    private Long configVersion;
+
     @com.aliyun.core.annotation.NameInMap("DBInstanceName")
     private String DBInstanceName;
 
@@ -26,10 +29,15 @@ public class RestoreDBInstanceResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
+    @com.aliyun.core.annotation.NameInMap("Status")
+    private String status;
+
     private RestoreDBInstanceResponseBody(Builder builder) {
+        this.configVersion = builder.configVersion;
         this.DBInstanceName = builder.DBInstanceName;
         this.orderId = builder.orderId;
         this.requestId = builder.requestId;
+        this.status = builder.status;
     }
 
     public static Builder builder() {
@@ -42,6 +50,13 @@ public class RestoreDBInstanceResponseBody extends TeaModel {
 
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return configVersion
+     */
+    public Long getConfigVersion() {
+        return this.configVersion;
     }
 
     /**
@@ -65,22 +80,44 @@ public class RestoreDBInstanceResponseBody extends TeaModel {
         return this.requestId;
     }
 
+    /**
+     * @return status
+     */
+    public String getStatus() {
+        return this.status;
+    }
+
     public static final class Builder {
+        private Long configVersion; 
         private String DBInstanceName; 
         private String orderId; 
         private String requestId; 
+        private String status; 
 
         private Builder() {
         } 
 
         private Builder(RestoreDBInstanceResponseBody model) {
+            this.configVersion = model.configVersion;
             this.DBInstanceName = model.DBInstanceName;
             this.orderId = model.orderId;
             this.requestId = model.requestId;
+            this.status = model.status;
         } 
 
         /**
-         * <p>The instance name.</p>
+         * <p>The version number of the serverless configuration. The version number increments after the configuration is changed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        public Builder configVersion(Long configVersion) {
+            this.configVersion = configVersion;
+            return this;
+        }
+
+        /**
+         * <p>The name of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>pxc-*********</p>
@@ -109,6 +146,17 @@ public class RestoreDBInstanceResponseBody extends TeaModel {
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
+            return this;
+        }
+
+        /**
+         * <p>The current status of the serverless operation or configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ACTIVE</p>
+         */
+        public Builder status(String status) {
+            this.status = status;
             return this;
         }
 
