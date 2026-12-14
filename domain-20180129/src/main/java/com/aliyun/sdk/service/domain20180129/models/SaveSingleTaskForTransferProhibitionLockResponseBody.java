@@ -67,7 +67,7 @@ public class SaveSingleTaskForTransferProhibitionLockResponseBody extends TeaMod
         } 
 
         /**
-         * <p>Unique request access token.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>F51977F9-2B40-462B-BCCD-CF5BB1E9DB56</p>

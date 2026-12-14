@@ -67,7 +67,7 @@ public class SaveRegistrantProfileRealNameVerificationResponseBody extends TeaMo
         } 
 
         /**
-         * <p>The ID of the retrieved information template.</p>
+         * <p>The ID of the registrant profile.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567</p>
@@ -78,7 +78,7 @@ public class SaveRegistrantProfileRealNameVerificationResponseBody extends TeaMo
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>4D73432C-7600-****-ACBB-C3B5CA145D32</p>

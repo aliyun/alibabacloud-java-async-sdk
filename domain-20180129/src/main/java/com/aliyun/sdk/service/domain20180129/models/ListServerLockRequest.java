@@ -227,10 +227,10 @@ public class ListServerLockRequest extends Request {
         } 
 
         /**
-         * <p>The start of the time range to query.</p>
+         * <p>The start time for the query. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2021-07-10 17:37:36</p>
+         * <p>1594373856000</p>
          */
         public Builder beginStartDate(Long beginStartDate) {
             this.putQueryParameter("BeginStartDate", beginStartDate);
@@ -239,7 +239,7 @@ public class ListServerLockRequest extends Request {
         }
 
         /**
-         * <p>The domain name for which you want to query the enabled registry lock.</p>
+         * <p>The domain name to query.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -251,10 +251,10 @@ public class ListServerLockRequest extends Request {
         }
 
         /**
-         * <p>The end of the expiration time.</p>
+         * <p>The end of the expiration time range. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2021-07-10 17:37:36</p>
+         * <p>1625909856000</p>
          */
         public Builder endExpireDate(Long endExpireDate) {
             this.putQueryParameter("EndExpireDate", endExpireDate);
@@ -263,10 +263,10 @@ public class ListServerLockRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query.</p>
+         * <p>The end time for the query. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2020-07-10 17:37:36</p>
+         * <p>1625909856000</p>
          */
         public Builder endStartDate(Long endStartDate) {
             this.putQueryParameter("EndStartDate", endStartDate);
@@ -275,10 +275,10 @@ public class ListServerLockRequest extends Request {
         }
 
         /**
-         * <p>The language of the error message to return if the request fails. Valid values:</p>
+         * <p>The language of the error message returned by the API. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li>zh: Chinese.</li>
+         * <li>en: English.</li>
          * </ul>
          * <p>Default value: en.</p>
          * 
@@ -292,7 +292,7 @@ public class ListServerLockRequest extends Request {
         }
 
         /**
-         * <p>The ID of the product to which the domain name with the registry lock enabled belongs.</p>
+         * <p>The ID of the lock product.</p>
          * 
          * <strong>example:</strong>
          * <p>1807**</p>
@@ -304,11 +304,7 @@ public class ListServerLockRequest extends Request {
         }
 
         /**
-         * <p>The field that you use to sort the query results.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li>EXPIRE_DATE</li>
-         * </ul>
+         * <p>The field by which to sort the results.</p>
          * 
          * <strong>example:</strong>
          * <p>EXPIRE_DATE</p>
@@ -320,7 +316,7 @@ public class ListServerLockRequest extends Request {
         }
 
         /**
-         * <p>The order of the information based on which you want to sort the domain names, such as the registration date and expiration date. Valid values: ASC and DESC. The value ASC specifies the ascending order. The value DESC specifies the descending order. If this parameter is not configured, the default value DESC is used.</p>
+         * <p>The sort order for business content, such as registration time or expiration time. Valid values: ASC: ascending order. DESC: descending order. Default value: DESC.</p>
          * 
          * <strong>example:</strong>
          * <p>DESC</p>
@@ -332,7 +328,7 @@ public class ListServerLockRequest extends Request {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The page number of the domain name list.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -356,11 +352,11 @@ public class ListServerLockRequest extends Request {
         }
 
         /**
-         * <p>The status of the registry lock. Valid values:</p>
+         * <p>The registry lock status. Valid values:</p>
          * <ul>
-         * <li>1: The registry lock is not enabled.</li>
-         * <li>2: The registry lock is enabled.</li>
-         * <li>3: The registry lock is disabled.</li>
+         * <li>1: Not enabled.</li>
+         * <li>2: Enabled.</li>
+         * <li>3: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -373,10 +369,10 @@ public class ListServerLockRequest extends Request {
         }
 
         /**
-         * <p>The start of the expiration time.</p>
+         * <p>The start of the expiration time range. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2020-07-10 17:37:36</p>
+         * <p>1594373856000</p>
          */
         public Builder startExpireDate(Long startExpireDate) {
             this.putQueryParameter("StartExpireDate", startExpireDate);
@@ -385,7 +381,7 @@ public class ListServerLockRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the client. For example, you can set the value to <strong>127.0.0.1</strong>.</p>
+         * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

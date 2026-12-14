@@ -506,7 +506,7 @@ public class SaveRegistrantProfileRequest extends Request {
         /**
          * <p>Information template type. Valid values:</p>
          * <ul>
-         * <li><strong>common</strong>: Common template.</li>
+         * <li><strong>common</strong>: General template.</li>
          * <li><strong>cnnic</strong>: CNNIC template.</li>
          * </ul>
          * <blockquote>
@@ -602,7 +602,7 @@ public class SaveRegistrantProfileRequest extends Request {
         /**
          * <p>City (in Chinese). Enter the name of the city where the registrant resides.</p>
          * <blockquote>
-         * <p>Include the word &quot;City&quot; in the city name. For example, if the registrant is in Hangzhou, enter &quot;杭州市&quot; for this parameter.</p>
+         * <p>Include the Chinese character &quot;市&quot; in the city name. For example, if the registrant is in Hangzhou, enter &quot;杭州市&quot; for this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -118,7 +118,7 @@ public class SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest exten
         } 
 
         /**
-         * <p>A list of domain names. If you specify multiple domain names, pass them as a <strong>list</strong>. Call the <a href="https://help.aliyun.com/document_detail/69362.htm?spm=a2c4g.11186623.0.0.33f4253cSJy3m8">QueryDomainList</a> API to obtain a list of your domain names.</p>
+         * <p>The list of domain names. If multiple domain names are specified, pass them in a <strong>list</strong>. You can call the <a href="https://help.aliyun.com/document_detail/69362.htm?spm=a2c4g.11186623.0.0.33f4253cSJy3m8">QueryDomainList</a> operation to obtain the domain name list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,12 +131,10 @@ public class SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest exten
         }
 
         /**
-         * <p>The language of error messages returned by the API. Valid values:</p>
+         * <p>The language of the error message returned by the API operation. Valid values:</p>
          * <ul>
-         * <li><p><strong>zh</strong>: Chinese.</p>
-         * </li>
-         * <li><p><strong>en</strong>: English.</p>
-         * </li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * <p>Default value: <strong>en</strong>.</p>
          * 
@@ -150,7 +148,7 @@ public class SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest exten
         }
 
         /**
-         * <p>The registrant profile ID. Call the <a href="https://help.aliyun.com/document_detail/67701.htm?spm=a2c4g.11186623.0.0.33f420daTwRQaO">QueryRegistrantProfiles</a> API to query the registrant profile ID.</p>
+         * <p>The ID of the domain name registrant profile. You can call the <a href="https://help.aliyun.com/document_detail/67701.htm?spm=a2c4g.11186623.0.0.33f420daTwRQaO">QueryRegistrantProfiles</a> operation to query the profile ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -163,12 +161,10 @@ public class SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest exten
         }
 
         /**
-         * <p>Specifies whether to enable a 60-day transfer lock on the domain name after its registrant information is updated. Valid values:</p>
+         * <p>Specifies whether to add a transfer prohibition lock, which restricts the domain name from being transferred out within 60 days after the registrant is modified. Valid values:</p>
          * <ul>
-         * <li><p><strong>false</strong>: Do not apply the lock.</p>
-         * </li>
-         * <li><p><strong>true</strong>: Apply the lock.</p>
-         * </li>
+         * <li><strong>false</strong>: Does not add the lock.</li>
+         * <li><strong>true</strong>: Adds the lock.</li>
          * </ul>
          * <p>Default value: <strong>false</strong>.</p>
          * <p>This parameter is required.</p>

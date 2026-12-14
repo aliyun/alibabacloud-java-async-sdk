@@ -54,7 +54,7 @@ public class CancelDomainVerificationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>0AC0AF67-D303-4EB9-B20E-B4D4B2C3F97B</p>

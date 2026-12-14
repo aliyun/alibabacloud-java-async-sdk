@@ -59,7 +59,7 @@ public class GetIntlFixPriceDomainListUrlRequest extends Request {
         } 
 
         /**
-         * <p>The date when the list is exported.</p>
+         * <p>The date of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>20240809</p>

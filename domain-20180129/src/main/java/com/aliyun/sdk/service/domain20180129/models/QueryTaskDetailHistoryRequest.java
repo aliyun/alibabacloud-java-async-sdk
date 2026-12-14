@@ -159,7 +159,7 @@ public class QueryTaskDetailHistoryRequest extends Request {
         } 
 
         /**
-         * <p>Domain name.</p>
+         * <p>The domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -171,7 +171,7 @@ public class QueryTaskDetailHistoryRequest extends Request {
         }
 
         /**
-         * <p>Domain name cursor.</p>
+         * <p>The domain name cursor.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -183,7 +183,7 @@ public class QueryTaskDetailHistoryRequest extends Request {
         }
 
         /**
-         * <p>Language of error messages returned by the API. Valid values:</p>
+         * <p>The language of the error message returned by the API. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
@@ -200,7 +200,7 @@ public class QueryTaskDetailHistoryRequest extends Request {
         }
 
         /**
-         * <p>Page size.</p>
+         * <p>The page size.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -213,7 +213,7 @@ public class QueryTaskDetailHistoryRequest extends Request {
         }
 
         /**
-         * <p>Task detail cursor.</p>
+         * <p>The task detail cursor.</p>
          * 
          * <strong>example:</strong>
          * <p>75addb07-28a3-450e-b5ec</p>
@@ -225,9 +225,9 @@ public class QueryTaskDetailHistoryRequest extends Request {
         }
 
         /**
-         * <p>Job number.</p>
+         * <p>The task ID.</p>
          * <blockquote>
-         * <p>You can obtain the job number by calling the <a href="https://help.aliyun.com/document_detail/67709.html">QueryTaskList</a> API.</p>
+         * <p>You can obtain the task ID by calling the <a href="https://help.aliyun.com/document_detail/67709.html">QueryTaskList</a> operation.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -241,12 +241,12 @@ public class QueryTaskDetailHistoryRequest extends Request {
         }
 
         /**
-         * <p>Job status. Valid values:</p>
+         * <p>The task status. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Waiting to execute.</li>
-         * <li><strong>1</strong>: Executing.</li>
-         * <li><strong>2</strong>: Succeeded.</li>
-         * <li><strong>3</strong>: Failed.</li>
+         * <li><strong>0</strong>: pending execution</li>
+         * <li><strong>1</strong>: executing</li>
+         * <li><strong>2</strong>: succeeded</li>
+         * <li><strong>3</strong>: failed</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -259,7 +259,7 @@ public class QueryTaskDetailHistoryRequest extends Request {
         }
 
         /**
-         * <p>User IP address.</p>
+         * <p>The IP address of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

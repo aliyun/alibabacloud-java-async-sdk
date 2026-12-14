@@ -103,10 +103,10 @@ public class CancelDomainVerificationRequest extends Request {
         } 
 
         /**
-         * <p>The action type. Valid values:</p>
+         * <p>The type of the operation. Valid values:</p>
          * <ul>
-         * <li><strong>DOMAINAUDIT</strong>: review a domain name review.</li>
-         * <li><strong>AUDITCONTACT</strong>: review a contact.</li>
+         * <li><strong>DOMAINAUDIT</strong>: Domain name audit.</li>
+         * <li><strong>AUDITCONTACT</strong>: Contact audit.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -120,7 +120,7 @@ public class CancelDomainVerificationRequest extends Request {
         }
 
         /**
-         * <p>Thee instance ID of the domain name. You can call the <a href="https://help.aliyun.com/document_detail/67712.html">QueryDomainList</a> operation to query the instance ID.</p>
+         * <p>The ID of the domain name instance. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/67712.html">QueryDomainList</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -133,7 +133,7 @@ public class CancelDomainVerificationRequest extends Request {
         }
 
         /**
-         * <p>The language of the error message to return if the request fails. Valid values:</p>
+         * <p>The language of the error message returned by the API operation. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
@@ -150,7 +150,7 @@ public class CancelDomainVerificationRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the client. Set the value to <strong>127.0.0.1</strong>.</p>
+         * <p>The user IP address. You can set this parameter to <strong>127.0.0.1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

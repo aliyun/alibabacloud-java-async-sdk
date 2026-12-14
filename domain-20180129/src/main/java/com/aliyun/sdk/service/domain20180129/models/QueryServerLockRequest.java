@@ -87,7 +87,7 @@ public class QueryServerLockRequest extends Request {
         } 
 
         /**
-         * <p>Domain instance ID.</p>
+         * <p>The domain name instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>S20181*****85212</p>
@@ -99,7 +99,7 @@ public class QueryServerLockRequest extends Request {
         }
 
         /**
-         * <p>Language of error messages returned by the API. Valid values:</p>
+         * <p>The language of the error message returned by the API operation. Valid values:</p>
          * <ul>
          * <li>zh: Chinese</li>
          * <li>en: English</li>
@@ -116,7 +116,7 @@ public class QueryServerLockRequest extends Request {
         }
 
         /**
-         * <p>User IP address. You can set it to <strong>127.0.0.1</strong>.</p>
+         * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

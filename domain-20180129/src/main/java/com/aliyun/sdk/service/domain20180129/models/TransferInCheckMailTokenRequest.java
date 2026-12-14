@@ -88,7 +88,7 @@ public class TransferInCheckMailTokenRequest extends Request {
         } 
 
         /**
-         * <p>The language of the error message returned by the operation. Valid values:</p>
+         * <p>The language of the error message returned by the API operation. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>

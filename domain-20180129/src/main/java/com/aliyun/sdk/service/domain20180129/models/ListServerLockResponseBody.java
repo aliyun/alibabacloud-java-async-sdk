@@ -145,7 +145,7 @@ public class ListServerLockResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The page number.</p>
+         * <p>The current page number of the domain name list.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -156,7 +156,7 @@ public class ListServerLockResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response parameters.</p>
+         * <p>The domain name list.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -164,7 +164,7 @@ public class ListServerLockResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the current page is followed by a page.</p>
+         * <p>Indicates whether a next page exists.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -186,7 +186,7 @@ public class ListServerLockResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the current page is preceded by a page.</p>
+         * <p>Indicates whether a previous page exists.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -208,7 +208,7 @@ public class ListServerLockResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of domain name records.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -219,7 +219,7 @@ public class ListServerLockResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of pages in the domain name list.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -392,7 +392,7 @@ public class ListServerLockResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The instance ID of the domain name.</p>
+             * <p>The domain name instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>S20190N1DAI4****</p>
@@ -414,7 +414,7 @@ public class ListServerLockResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time.</p>
+             * <p>The expiration time. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>2030-07-10 17:37:36</p>
@@ -436,7 +436,7 @@ public class ListServerLockResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the domain name was last modified.</p>
+             * <p>The last modification time.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-02-19 16:40:38</p>
@@ -447,7 +447,7 @@ public class ListServerLockResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID of the domain name for which the registry lock is enabled.</p>
+             * <p>The registry lock instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>S2021591IQ28****</p>
@@ -458,7 +458,7 @@ public class ListServerLockResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the product to which the domain name with the registry lock enabled belongs.</p>
+             * <p>The ID of the lock product.</p>
              * 
              * <strong>example:</strong>
              * <p>1807**</p>
@@ -469,7 +469,12 @@ public class ListServerLockResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the registry lock.</p>
+             * <p>The registry lock status. Valid values:</p>
+             * <ul>
+             * <li>1: Not enabled.</li>
+             * <li>2: Enabled.</li>
+             * <li>3: Disabled.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -480,7 +485,7 @@ public class ListServerLockResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time.</p>
+             * <p>The start time. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>2021-07-10 17:37:36</p>
@@ -491,7 +496,7 @@ public class ListServerLockResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID.</p>
+             * <p>The ID of the Alibaba Cloud user.</p>
              * 
              * <strong>example:</strong>
              * <p>121000000****</p>

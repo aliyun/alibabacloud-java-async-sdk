@@ -67,7 +67,7 @@ public class QueryFailReasonForDomainRealNameVerificationResponseBody extends Te
         } 
 
         /**
-         * <p>List of reasons for identity verification failure.</p>
+         * <p>The list of reasons for domain name real-name verification failures.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class QueryFailReasonForDomainRealNameVerificationResponseBody extends Te
         }
 
         /**
-         * <p>Unique request access token.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>1F1BA893-AD33-4248-8CB8-1657E3733052</p>
@@ -157,7 +157,7 @@ public class QueryFailReasonForDomainRealNameVerificationResponseBody extends Te
             } 
 
             /**
-             * <p>Date.</p>
+             * <p>The date. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2017-03-17 11:08:02</p>
@@ -168,11 +168,11 @@ public class QueryFailReasonForDomainRealNameVerificationResponseBody extends Te
             }
 
             /**
-             * <p>Review Status. Valid values:  </p>
+             * <p>The naming review status. Valid values:</p>
              * <ul>
-             * <li><strong>NONAUDIT</strong>: Not authenticated.  </li>
-             * <li><strong>SUCCEED</strong>: Succeeded.  </li>
-             * <li><strong>FAILED</strong>: Review failed.  </li>
+             * <li><strong>NONAUDIT</strong>: Not verified.</li>
+             * <li><strong>SUCCEED</strong>: Succeeded.</li>
+             * <li><strong>FAILED</strong>: Review failed.</li>
              * <li><strong>AUDITING</strong>: Under review.</li>
              * </ul>
              * 
@@ -185,10 +185,10 @@ public class QueryFailReasonForDomainRealNameVerificationResponseBody extends Te
             }
 
             /**
-             * <p>Reason for real-name verification failure.</p>
+             * <p>The reason for the domain name real-name verification failure.</p>
              * 
              * <strong>example:</strong>
-             * <p>审核失败，所有者（中文）字段必须包含中文字符。</p>
+             * <p>Review failed. The registrant (Chinese) field must contain Chinese characters</p>
              */
             public Builder failReason(String failReason) {
                 this.failReason = failReason;

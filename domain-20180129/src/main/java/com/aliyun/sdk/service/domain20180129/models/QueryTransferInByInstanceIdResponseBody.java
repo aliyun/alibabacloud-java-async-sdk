@@ -327,7 +327,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Domain name.</p>
+         * <p>The domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -338,7 +338,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Mailbox to which the domain name transfer-in confirmation email was sent.</p>
+         * <p>The email address to which the domain name transfer-in confirmation email is sent.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:username@example.com">username@example.com</a></p>
@@ -349,7 +349,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The expiration time of the domain name transfer-in.</p>
+         * <p>The time when the domain name transfer-in expires. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2018-03-28 00:41:42</p>
@@ -360,7 +360,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The UNIX timestamp indicating when the transfer-in expires.</p>
+         * <p>The timestamp when the transfer-in expires.</p>
          * 
          * <strong>example:</strong>
          * <p>1514428524669</p>
@@ -371,7 +371,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>S20181T0WLI85212</p>
@@ -382,7 +382,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The update time of the transfer-in information.</p>
+         * <p>The time when the transfer-in information was updated. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2018-03-28 00:41:42</p>
@@ -393,7 +393,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The UNIX timestamp indicating when the transfer-in information was updated.</p>
+         * <p>The timestamp when the transfer-in information was updated.</p>
          * 
          * <strong>example:</strong>
          * <p>1514428524669</p>
@@ -404,7 +404,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether email verification is required.</p>
+         * <p>Specifies whether email verification is required.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -415,11 +415,11 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Progress bar chart type for the transfer procedure. Valid values:  </p>
+         * <p>The type of the progress bar for the transfer process. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Both email verification and naming review are required;  </li>
-         * <li><strong>1</strong>: Email verification is required, but naming review is not;  </li>
-         * <li><strong>2</strong>: Naming review is required, but email verification is not;  </li>
+         * <li><strong>0</strong>: Both email verification and naming review are required.</li>
+         * <li><strong>1</strong>: Email verification is required, but naming review is not required.</li>
+         * <li><strong>2</strong>: Naming review is required, but email verification is not required.</li>
          * <li><strong>3</strong>: Neither email verification nor naming review is required.</li>
          * </ul>
          * 
@@ -432,7 +432,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Unique request access token.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>AF7D4DCE-0776-47F2-A9B2-6FB85A87AA60</p>
@@ -443,15 +443,15 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code indicating the reason for transfer failure. Valid values:</p>
+         * <p>The error code for the failure cause when the transfer fails. Valid values:</p>
          * <ul>
-         * <li><strong>clientCancelled</strong>: You canceled the domain transfer-in.</li>
-         * <li><strong>clientRejected</strong>: The original registrar rejected the domain transfer-in (or you performed a rejection operation through the original registrar).</li>
-         * <li><strong>serverCancelled</strong>: The domain name registry canceled the transfer.</li>
-         * <li><strong>transferProhibited</strong>: The domain is in a transfer-prohibited status.</li>
-         * <li><strong>transferExpired</strong>: You did not complete the required transfer confirmation within the validity period.</li>
-         * <li><strong>nameVerificationFailed</strong>: The domain naming review did not pass.</li>
-         * <li><strong>transferSubmitted</strong>: Another user has already submitted a transfer request for this domain.</li>
+         * <li><strong>clientCancelled</strong>: You canceled the domain name transfer-in.</li>
+         * <li><strong>clientRejected</strong>: The original domain name registrar rejected the domain name transfer-in, or you rejected the transfer-in through the original registrar.</li>
+         * <li><strong>serverCancelled</strong>: The registry canceled the transfer-in.</li>
+         * <li><strong>transferProhibited</strong>: The domain name is in the transfer-prohibited status.</li>
+         * <li><strong>transferExpired</strong>: You did not complete the transfer-in confirmation within the validity period.</li>
+         * <li><strong>nameVerificationFailed</strong>: The domain name failed the naming review.</li>
+         * <li><strong>transferSubmitted</strong>: Another user has already submitted a transfer-in request for the domain name.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -463,7 +463,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the transfer succeeded or failed.</p>
+         * <p>The time when the transfer succeeded or failed. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2018-03-28 00:41:42</p>
@@ -474,7 +474,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The UNIX timestamp indicating when the transfer succeeded or failed.</p>
+         * <p>The timestamp when the transfer succeeded or failed.</p>
          * 
          * <strong>example:</strong>
          * <p>1514428524669</p>
@@ -485,10 +485,10 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Description of the failure reason when the transfer failed.</p>
+         * <p>The description of the failure cause when the transfer fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>您取消了此次域名转入</p>
+         * <p>You canceled this domain name transfer-in</p>
          */
         public Builder resultMsg(String resultMsg) {
             this.resultMsg = resultMsg;
@@ -496,15 +496,15 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Transfer status. Valid values:  </p>
+         * <p>The transfer status. Valid values:</p>
          * <ul>
-         * <li><strong>INIT</strong>: Transfer-in submitted;  </li>
-         * <li><strong>AUTHORIZATION</strong>: Authorization for transfer-in (email verification);  </li>
-         * <li><strong>NAME_VERIFICATION</strong>: Naming review;  </li>
-         * <li><strong>PASSWORD_VERIFICATION</strong>: Transfer password verification;  </li>
-         * <li><strong>PENDING</strong>: Transfer-in in progress;  </li>
-         * <li><strong>SUCCESS</strong>: Transfer-in succeeded;  </li>
-         * <li><strong>FAIL</strong>: Transfer-in failed.</li>
+         * <li><strong>INIT</strong>: The transfer-in is submitted.</li>
+         * <li><strong>AUTHORIZATION</strong>: The transfer-in is authorized (email verification).</li>
+         * <li><strong>NAME_VERIFICATION</strong>: The naming review is in progress.</li>
+         * <li><strong>PASSWORD_VERIFICATION</strong>: The transfer authorization code is being verified.</li>
+         * <li><strong>PENDING</strong>: The transfer-in is being processed.</li>
+         * <li><strong>SUCCESS</strong>: The transfer-in succeeds.</li>
+         * <li><strong>FAIL</strong>: The transfer-in fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -516,20 +516,20 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Detailed domain name transfer-in status. Valid values:  </p>
+         * <p>The detailed status of the domain name transfer-in. Valid values:</p>
          * <ul>
-         * <li><strong>10</strong>: Initial status;  </li>
-         * <li><strong>11</strong>: Email verification token link has been sent;  </li>
-         * <li><strong>19</strong>: Token link has been successfully verified;  </li>
-         * <li><strong>20</strong>: Naming review has been submitted;  </li>
-         * <li><strong>21</strong>: Naming review failed;  </li>
-         * <li><strong>29</strong>: Naming review succeeded;  </li>
-         * <li><strong>31</strong>: Transfer password is incorrect;  </li>
-         * <li><strong>39</strong>: Transfer-in submission succeeded;  </li>
-         * <li><strong>50</strong>: Customer canceled the transfer-in;  </li>
-         * <li><strong>51</strong>: Transfer-in failed;  </li>
-         * <li><strong>52</strong>: Transfer-in expired;  </li>
-         * <li><strong>59</strong>: Transfer-in succeeded.</li>
+         * <li><strong>10</strong>: Initial status.</li>
+         * <li><strong>11</strong>: The email verification token link is sent.</li>
+         * <li><strong>19</strong>: The token link is verified.</li>
+         * <li><strong>20</strong>: The naming review is submitted.</li>
+         * <li><strong>21</strong>: The naming review fails.</li>
+         * <li><strong>29</strong>: The naming review succeeds.</li>
+         * <li><strong>31</strong>: The transfer authorization code is incorrect.</li>
+         * <li><strong>39</strong>: The transfer-in is successfully submitted.</li>
+         * <li><strong>50</strong>: The customer cancels the transfer-in.</li>
+         * <li><strong>51</strong>: The transfer-in fails.</li>
+         * <li><strong>52</strong>: The transfer-in expires.</li>
+         * <li><strong>59</strong>: The transfer-in succeeds.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -541,7 +541,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Transfer request submission time.</p>
+         * <p>The time when the transfer request was submitted. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2018-03-28 00:41:42</p>
@@ -552,7 +552,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>UNIX timestamp of the transfer request submission time.</p>
+         * <p>The timestamp when the transfer request was submitted.</p>
          * 
          * <strong>example:</strong>
          * <p>1514428524669</p>
@@ -563,7 +563,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Time when the transfer password was successfully submitted.</p>
+         * <p>The time when the transfer authorization code was successfully submitted. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2018-03-28 00:41:42</p>
@@ -574,7 +574,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>UNIX timestamp of the time when the transfer password was successfully submitted.</p>
+         * <p>The timestamp when the transfer authorization code was successfully submitted.</p>
          * 
          * <strong>example:</strong>
          * <p>1514428524669</p>
@@ -585,7 +585,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>User ID.</p>
+         * <p>The user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -596,7 +596,7 @@ public class QueryTransferInByInstanceIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the registrant\&quot;s mailbox was scraped from WHOIS. When the domain transfer-in is in the authorization (email verification) phase and this field is <strong>false</strong>, it means the registrant\&quot;s mailbox was not obtained via WHOIS scraping, and manual processing is required.</p>
+         * <p>Specifies whether the email address of the domain name registrant is obtained through WHOIS lookup. If the domain name transfer-in is in the authorization (email verification) stage and this field is set to <strong>false</strong>, the email address of the domain name registrant is not obtained through WHOIS lookup, and manual processing is required.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

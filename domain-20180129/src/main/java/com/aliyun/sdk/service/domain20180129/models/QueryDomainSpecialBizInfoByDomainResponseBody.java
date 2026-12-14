@@ -208,7 +208,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the application for which the error code is returned.</p>
+         * <p>The name of the application that generated the error code.</p>
          * 
          * <strong>example:</strong>
          * <p>test-com</p>
@@ -222,9 +222,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
          * <p>The dynamic error code.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>PARAMETER.ILLEGALL</p>
          */
         public Builder dynamicCode(String dynamicCode) {
             this.dynamicCode = dynamicCode;
@@ -233,11 +231,6 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
 
         /**
          * <p>The dynamic error message.</p>
-         * 
-         * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
          */
         public Builder dynamicMessage(String dynamicMessage) {
             this.dynamicMessage = dynamicMessage;
@@ -245,7 +238,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The array of error parameters that are returned.</p>
+         * <p>The array of returned error parameters.</p>
          */
         public Builder errorArgs(java.util.List<?> errorArgs) {
             this.errorArgs = errorArgs;
@@ -256,7 +249,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
          * <p>The error code.</p>
          * 
          * <strong>example:</strong>
-         * <p>参数错误</p>
+         * <p>Invalid parameter</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -275,7 +268,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code that is directly returned.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -286,7 +279,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The returned object.</p>
          */
         public Builder module(Module module) {
             this.module = module;
@@ -294,7 +287,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>97663DFF-D24D-55AE-A577-6CC5AF20B732</p>
@@ -305,7 +298,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values: true and false</p>
+         * <p>Indicates whether the call was successful. Valid values: - true: The call was successful. - false: The call failed.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -316,7 +309,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether to perform synchronous processing.</p>
+         * <p>Indicates whether the request is processed synchronously.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -698,7 +691,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
              * <p>The city.</p>
              * 
              * <strong>example:</strong>
-             * <p>鞍山市</p>
+             * <p>Anshan</p>
              */
             public Builder cCity(String cCity) {
                 this.cCity = cCity;
@@ -709,7 +702,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
              * <p>The organization name.</p>
              * 
              * <strong>example:</strong>
-             * <p>河北易迪管道制造有限公司</p>
+             * <p>Hebei Yidi Pipeline Manufacturing Co., Ltd</p>
              */
             public Builder cCompany(String cCompany) {
                 this.cCompany = cCompany;
@@ -731,7 +724,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
              * <p>The contact name.</p>
              * 
              * <strong>example:</strong>
-             * <p>佟大伟</p>
+             * <p>Tong Dawei</p>
              */
             public Builder cName(String cName) {
                 this.cName = cName;
@@ -742,7 +735,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
              * <p>The province.</p>
              * 
              * <strong>example:</strong>
-             * <p>辽宁</p>
+             * <p>Liaoning</p>
              */
             public Builder cProvince(String cProvince) {
                 this.cProvince = cProvince;
@@ -753,7 +746,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
              * <p>The address.</p>
              * 
              * <strong>example:</strong>
-             * <p>铁西区新开街59栋1单元4号</p>
+             * <p>Room 4, Unit 1, Building 59, Xinkai Street, Tiexi District</p>
              */
             public Builder cVenu(String cVenu) {
                 this.cVenu = cVenu;
@@ -830,9 +823,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
              * <p>The extended information.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>{&quot;bid&quot;:123456}</p>
              */
             public Builder extend(String extend) {
                 this.extend = extend;
@@ -840,7 +831,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fax country code.</p>
+             * <p>The country code of the fax number.</p>
              * 
              * <strong>example:</strong>
              * <p>86</p>
@@ -862,7 +853,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fax number with an area code or mobile number.</p>
+             * <p>The area code and fax or mobile phone number.</p>
              * 
              * <strong>example:</strong>
              * <p>16604121234</p>
@@ -873,7 +864,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mobile number.</p>
+             * <p>The mobile phone number.</p>
              * 
              * <strong>example:</strong>
              * <p>156********</p>
@@ -884,7 +875,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zip code.</p>
+             * <p>The postal code.</p>
              * 
              * <strong>example:</strong>
              * <p>100000</p>
@@ -895,7 +886,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The contact type. Valid values: 1: individual. 2: enterprise.</p>
+             * <p>The type. Valid values: - 1: Individual. - 2: Enterprise.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -917,7 +908,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The calling code of the country or region where the domain name contact is located.</p>
+             * <p>The country code of the phone number.</p>
              * 
              * <strong>example:</strong>
              * <p>86</p>
@@ -928,7 +919,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The telephone extension number.</p>
+             * <p>The phone extension number.</p>
              * 
              * <strong>example:</strong>
              * <p>2756</p>
@@ -939,7 +930,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The landline number with an area code or mobile number.</p>
+             * <p>The area code and landline or mobile phone number.</p>
              * 
              * <strong>example:</strong>
              * <p>16604121234</p>
@@ -1085,10 +1076,10 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the associated workflow.</p>
+             * <p>The associated flow ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>T20220831150014000001</p>
+             * <p>123456</p>
              */
             public Builder bizId(Long bizId) {
                 this.bizId = bizId;
@@ -1442,10 +1433,10 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The review information.</p>
+             * <p>The audit message.</p>
              * 
              * <strong>example:</strong>
-             * <p>审核通过</p>
+             * <p>Approved</p>
              */
             public Builder auditMsg(String auditMsg) {
                 this.auditMsg = auditMsg;
@@ -1456,7 +1447,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
              * <p>The business name.</p>
              * 
              * <strong>example:</strong>
-             * <p>GOV.CN域名注册(test003.cn)</p>
+             * <p>GOV.CN domain name registration (test003.cn)</p>
              */
             public Builder bizName(String bizName) {
                 this.bizName = bizName;
@@ -1464,7 +1455,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business ID.</p>
+             * <p>The business number.</p>
              * 
              * <strong>example:</strong>
              * <p>A83E1D74-E46B-505C-947A-8C6B7E41C012</p>
@@ -1486,7 +1477,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business type.</p>
+             * <p>The service type.</p>
              * 
              * <strong>example:</strong>
              * <p>govRegister</p>
@@ -1497,10 +1488,10 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the business was created.</p>
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>2023-01-17 11:31:10</p>
+             * <p>1673926270000</p>
              */
             public Builder createTime(Long createTime) {
                 this.createTime = createTime;
@@ -1535,7 +1526,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the business was created.</p>
+             * <p>The creation time.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-21 15:10:04.0</p>
@@ -1546,7 +1537,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the business was modified.</p>
+             * <p>The modification time.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-21 15:10:04.0</p>
@@ -1579,7 +1570,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service ID.</p>
+             * <p>The product ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1601,7 +1592,7 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business status.</p>
+             * <p>The business status for frontend use.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1612,10 +1603,10 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of business status.</p>
+             * <p>The business status description for frontend use.</p>
              * 
              * <strong>example:</strong>
-             * <p>信息审核成功</p>
+             * <p>Information review succeeded</p>
              */
             public Builder statusDesc(String statusDesc) {
                 this.statusDesc = statusDesc;
@@ -1623,10 +1614,10 @@ public class QueryDomainSpecialBizInfoByDomainResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the business was updated.</p>
+             * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
-             * <p>2020-11-17 18:11:15</p>
+             * <p>1605607875000</p>
              */
             public Builder updateTime(Long updateTime) {
                 this.updateTime = updateTime;

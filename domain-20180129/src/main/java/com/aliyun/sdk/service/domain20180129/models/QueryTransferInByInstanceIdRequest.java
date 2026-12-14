@@ -88,7 +88,7 @@ public class QueryTransferInByInstanceIdRequest extends Request {
         } 
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID. You can obtain the instance ID by calling the <a href="https://api.aliyun.com/api/Domain/2018-01-29/QueryTransferInList">QueryTransferInList</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,9 +101,9 @@ public class QueryTransferInByInstanceIdRequest extends Request {
         }
 
         /**
-         * <p>Language of the error message returned by the API. Valid values:</p>
+         * <p>The language of the error message returned by the API operation. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese;</li>
+         * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
          * </ul>
          * <p>Default value: <strong>en</strong>.</p>
@@ -118,7 +118,7 @@ public class QueryTransferInByInstanceIdRequest extends Request {
         }
 
         /**
-         * <p>User IP address.</p>
+         * <p>The IP address of the client.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

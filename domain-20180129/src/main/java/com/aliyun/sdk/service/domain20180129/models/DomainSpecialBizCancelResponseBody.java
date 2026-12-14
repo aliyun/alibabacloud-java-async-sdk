@@ -208,7 +208,7 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the application for which the error code is returned.</p>
+         * <p>The name of the application that generates the error code.</p>
          * 
          * <strong>example:</strong>
          * <p>test-com</p>
@@ -220,11 +220,6 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
 
         /**
          * <p>The dynamic error code.</p>
-         * 
-         * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
          */
         public Builder dynamicCode(String dynamicCode) {
             this.dynamicCode = dynamicCode;
@@ -233,11 +228,6 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
 
         /**
          * <p>The dynamic error message.</p>
-         * 
-         * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
          */
         public Builder dynamicMessage(String dynamicMessage) {
             this.dynamicMessage = dynamicMessage;
@@ -245,7 +235,7 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The array of error parameters that are returned.</p>
+         * <p>The array of returned error parameters.</p>
          */
         public Builder errorArgs(java.util.List<?> errorArgs) {
             this.errorArgs = errorArgs;
@@ -256,7 +246,7 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
          * <p>The error code.</p>
          * 
          * <strong>example:</strong>
-         * <p>参数错误</p>
+         * <p>Invalid parameter</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -275,7 +265,7 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code that is directly returned.</p>
+         * <p>The HTTP status code returned.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -286,12 +276,7 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
-         * 
-         * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>The returned object.</p>
          */
         public Builder module(Object module) {
             this.module = module;
@@ -299,7 +284,7 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>096DCF79-A89A-5CED-B7DE-1B04761023B9</p>
@@ -310,7 +295,7 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values: true and false.</p>
+         * <p>Indicates whether the call is successful. Valid values: - true: The call is successful. - false: The call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -321,7 +306,7 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether to perform synchronous processing.</p>
+         * <p>Indicates whether the request is processed synchronously.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>

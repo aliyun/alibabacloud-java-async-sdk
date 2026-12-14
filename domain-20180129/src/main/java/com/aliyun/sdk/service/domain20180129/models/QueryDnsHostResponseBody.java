@@ -67,7 +67,7 @@ public class QueryDnsHostResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>A list of DNS hosts.</p>
+         * <p>The DNS host information.</p>
          */
         public Builder dnsHostList(java.util.List<DnsHostList> dnsHostList) {
             this.dnsHostList = dnsHostList;
@@ -75,7 +75,7 @@ public class QueryDnsHostResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A unique ID for the request.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>18A313DD-3AF3-40AA-84F9-56BA45DC511F</p>
@@ -155,7 +155,7 @@ public class QueryDnsHostResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A list of IP addresses.</p>
+             * <p>The list of IP addresses corresponding to the DNS host.</p>
              */
             public Builder ipList(java.util.List<String> ipList) {
                 this.ipList = ipList;

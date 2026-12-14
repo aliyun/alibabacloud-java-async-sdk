@@ -327,7 +327,11 @@ public class QueryDomainListRequest extends Request {
         } 
 
         /**
-         * AutoRenewEnabled.
+         * <p>The auto-renewal status. Valid values:</p>
+         * <ul>
+         * <li>true: enabled</li>
+         * <li>false: disabled</li>
+         * </ul>
          */
         public Builder autoRenewEnabled(Boolean autoRenewEnabled) {
             this.putQueryParameter("AutoRenewEnabled", autoRenewEnabled);
@@ -336,10 +340,10 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>The name of the domain owner.</p>
+         * <p>The name of the domain name registrant.</p>
          * 
          * <strong>example:</strong>
-         * <p>广州金烨再生资源回收有限公司</p>
+         * <p>Guangzhou Jinye Renewable Resources Recycling Co., Ltd</p>
          */
         public Builder ccompany(String ccompany) {
             this.putQueryParameter("Ccompany", ccompany);
@@ -348,7 +352,10 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * Dns.
+         * <p>Filters domain names by DNS server name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dns1.hichina.com</p>
          */
         public Builder dns(String dns) {
             this.putQueryParameter("Dns", dns);
@@ -357,8 +364,8 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>&lt;props=&quot;china&quot;&gt;The ID of the domain group. You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/69362.html">QueryDomainGroupList</a> operation.
-         * &lt;props=&quot;intl&quot;&gt;The ID of the domain group.</p>
+         * <p>&lt;props=&quot;china&quot;&gt;The ID of the domain name group. You can call the <a href="https://help.aliyun.com/document_detail/69362.html">QueryDomainGroupList</a> operation to query the ID.
+         * &lt;props=&quot;intl&quot;&gt;The ID of the domain name group.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -370,7 +377,7 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>The domain name to query.</p>
+         * <p>The domain name. You can search for the domain name in the domain name list.</p>
          * 
          * <strong>example:</strong>
          * <p>test.com</p>
@@ -382,7 +389,7 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>The end of the expiration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.</p>
+         * <p>The end time for querying the expiration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>1522080000000</p>
@@ -394,7 +401,7 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>The end of the registration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.</p>
+         * <p>The end time for querying the registration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>1522080000000</p>
@@ -406,14 +413,12 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>The language for API error messages. Valid values:</p>
+         * <p>The language of the error message returned by the API operation. Valid values:</p>
          * <ul>
-         * <li><p><strong>zh</strong>: Chinese.</p>
-         * </li>
-         * <li><p><strong>en</strong>: English.</p>
-         * </li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
-         * <p>The default value is <strong>en</strong>.</p>
+         * <p>Default value: <strong>en</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -425,16 +430,14 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>The sort order for the results. Valid values:</p>
+         * <p>The sort order of the business content, such as the registration time and expiration time. Valid values:</p>
          * <ul>
-         * <li><p><strong>ASC</strong>: Ascending.</p>
-         * </li>
-         * <li><p><strong>DESC</strong>: Descending.</p>
+         * <li><strong>ASC</strong>: ascending order</li>
+         * <li><strong>DESC</strong>: descending order<blockquote>
+         * <p>If you do not specify this parameter, the default value is <strong>DESC</strong>.</p>
+         * </blockquote>
          * </li>
          * </ul>
-         * <blockquote>
-         * <p>The default value is <strong>DESC</strong>.</p>
-         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>ASC</p>
@@ -446,15 +449,13 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>The field to use for sorting. Valid values:</p>
+         * <p>The sort field. Valid values:</p>
          * <ul>
-         * <li><p><strong>RegistrationDate</strong>: Sorts by registration date.</p>
-         * </li>
-         * <li><p><strong>ExpirationDate</strong>: Sorts by expiration date.</p>
-         * </li>
+         * <li><strong>RegistrationDate</strong>: sorts by registration time</li>
+         * <li><strong>ExpirationDate</strong>: sorts by expiration time</li>
          * </ul>
          * <blockquote>
-         * <p>By default, the results are sorted by the time they were added to the system.</p>
+         * <p>If you do not specify this parameter, the default sort field is the creation time.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -467,7 +468,7 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>The page number for the paginated results.</p>
+         * <p>The page number of the domain name list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -480,7 +481,7 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The number of entries per page in the domain name list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -493,14 +494,11 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>The domain type. Valid values:</p>
+         * <p>The domain name type. Valid values:</p>
          * <ul>
-         * <li><p><strong>New gTLD</strong>: new generic top-level domain.</p>
-         * </li>
-         * <li><p><strong>gTLD</strong>: generic top-level domain.</p>
-         * </li>
-         * <li><p><strong>ccTLD</strong>: country-code top-level domain.</p>
-         * </li>
+         * <li><strong>New gTLD</strong>: new generic top-level domain</li>
+         * <li><strong>gTLD</strong>: generic top-level domain</li>
+         * <li><strong>ccTLD</strong>: country code top-level domain</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -513,12 +511,10 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>The type of list to return. Valid values:</p>
+         * <p>The type of the list query. Valid values:</p>
          * <ul>
-         * <li><p><strong>1</strong>: Domain names that require urgent renewal.</p>
-         * </li>
-         * <li><p><strong>2</strong>: Domain names that require urgent redemption.</p>
-         * </li>
+         * <li><strong>1</strong>: urgent renewal list</li>
+         * <li><strong>2</strong>: urgent redemption list</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -531,7 +527,10 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * Registrar.
+         * <p>Filters domain names by domain name registrar.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>aliyun</p>
          */
         public Builder registrar(String registrar) {
             this.putQueryParameter("Registrar", registrar);
@@ -552,7 +551,7 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>The start of the expiration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.</p>
+         * <p>The start time for querying the expiration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>1522080000000</p>
@@ -564,7 +563,7 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>The start of the registration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.</p>
+         * <p>The start time for querying the registration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>1522080000000</p>
@@ -576,7 +575,7 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>A list of tags.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -585,7 +584,7 @@ public class QueryDomainListRequest extends Request {
         }
 
         /**
-         * <p>The user\&quot;s client IP address. You can set this parameter to <strong>127.0.0.1</strong>.</p>
+         * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>
@@ -656,10 +655,10 @@ public class QueryDomainListRequest extends Request {
             } 
 
             /**
-             * <p>The key of the tag.</p>
+             * <p>The tag key.</p>
              * 
              * <strong>example:</strong>
-             * <p>备注</p>
+             * <p>Remark</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -667,10 +666,10 @@ public class QueryDomainListRequest extends Request {
             }
 
             /**
-             * <p>The value of the tag.</p>
+             * <p>The tag value.</p>
              * 
              * <strong>example:</strong>
-             * <p>标签1</p>
+             * <p>Tag1</p>
              */
             public Builder value(String value) {
                 this.value = value;

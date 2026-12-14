@@ -133,8 +133,11 @@ public class SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredential
         } 
 
         /**
-         * <p>The domain names to be verified in bulk.</p>
+         * <p>The list of domain names.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>aliyun.com,alibabacloud.com</p>
          */
         public Builder domainName(java.util.List<String> domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -143,8 +146,15 @@ public class SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredential
         }
 
         /**
-         * <p>The Base64-encoded content of the identity credential file.</p>
+         * <p>The Base64-encoded image of the real-name verification material. The image must meet the following requirements:</p>
+         * <ul>
+         * <li>The image is in <strong>JPG</strong> or <strong>BMP</strong> format.</li>
+         * <li>The size of the original image is <strong>55 KB to 1 MB</strong>.</li>
+         * </ul>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>base64Img</p>
          */
         public Builder identityCredential(String identityCredential) {
             this.putBodyParameter("IdentityCredential", identityCredential);
@@ -153,8 +163,11 @@ public class SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredential
         }
 
         /**
-         * <p>The ID number of the identity credential.</p>
+         * <p>The certificate number of the real-name verification material, such as the ID card number or Unified Social Credit Code.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>000000000000000000</p>
          */
         public Builder identityCredentialNo(String identityCredentialNo) {
             this.putQueryParameter("IdentityCredentialNo", identityCredentialNo);
@@ -163,8 +176,23 @@ public class SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredential
         }
 
         /**
-         * <p>The type of the identity credential. Valid values: IDC, Passport, and OfficerAcademy.</p>
+         * <p>The type of the certificate used for real-name verification. Valid values:</p>
+         * <ul>
+         * <li><strong>SFZ</strong>: ID card.</li>
+         * <li><strong>HZ</strong>: Passport.</li>
+         * <li><strong>YYZZ</strong>: Business license.</li>
+         * <li><strong>ORG</strong>: Organization code certificate.</li>
+         * <li><strong>XYDM</strong>: Unified Social Credit Code certificate.</li>
+         * <li><strong>TXZ</strong>: Mainland Travel Permit for Hong Kong and Macao Residents.</li>
+         * </ul>
+         * <p>If the certificate you use is not listed above, refer to the <a href="https://help.aliyun.com/document_detail/72209.html">Certificate types supported for real-name verification</a> section to view the value of the corresponding certificate type.</p>
+         * <blockquote>
+         * <p>Make sure that the selected certificate type matches the certificate you provide.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SFZ</p>
          */
         public Builder identityCredentialType(String identityCredentialType) {
             this.putQueryParameter("IdentityCredentialType", identityCredentialType);
@@ -173,7 +201,15 @@ public class SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredential
         }
 
         /**
-         * <p>The response language. Valid values: zh-CN and en-US. The default is en-US.</p>
+         * <p>The language of the error message returned by the operation. Valid values:</p>
+         * <ul>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
+         * </ul>
+         * <p>Default value: <strong>en</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>en</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -182,7 +218,10 @@ public class SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredential
         }
 
         /**
-         * <p>The client IP address.</p>
+         * <p>The IP address of the user.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127.0.0.1</p>
          */
         public Builder userClientIp(String userClientIp) {
             this.putQueryParameter("UserClientIp", userClientIp);

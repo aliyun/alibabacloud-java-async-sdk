@@ -80,7 +80,7 @@ public class DeleteEmailVerificationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>List of email addresses for which deletion failed.</p>
+         * <p>The list of email addresses that failed to be deleted.</p>
          */
         public Builder failList(java.util.List<FailList> failList) {
             this.failList = failList;
@@ -88,7 +88,7 @@ public class DeleteEmailVerificationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>7A3D0E4A-0D4B-4BD0-90D7-A61DF8DD26AE</p>
@@ -99,7 +99,7 @@ public class DeleteEmailVerificationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>List of successfully deleted email addresses.</p>
+         * <p>The list of email addresses that were successfully deleted.</p>
          */
         public Builder successList(java.util.List<SuccessList> successList) {
             this.successList = successList;
@@ -178,7 +178,7 @@ public class DeleteEmailVerificationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Returned code.</p>
+             * <p>The returned code.</p>
              * 
              * <strong>example:</strong>
              * <p>ParameterIllegall</p>
@@ -189,7 +189,7 @@ public class DeleteEmailVerificationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Email address for which deletion failed.</p>
+             * <p>The email address that failed to be deleted.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="mailto:test1@aliyun.com">test1@aliyun.com</a></p>
@@ -200,7 +200,7 @@ public class DeleteEmailVerificationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Message returned upon failure to delete the email address.</p>
+             * <p>The message returned when the email address fails to be deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>Parameter error</p>
@@ -283,7 +283,7 @@ public class DeleteEmailVerificationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Returned code.</p>
+             * <p>The returned code.</p>
              * 
              * <strong>example:</strong>
              * <p>Success</p>
@@ -294,7 +294,7 @@ public class DeleteEmailVerificationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Email address that was successfully deleted.</p>
+             * <p>The email address that was successfully deleted.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="mailto:test2@aliyun.com">test2@aliyun.com</a></p>
@@ -305,7 +305,7 @@ public class DeleteEmailVerificationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Message returned upon successful deletion of the email address.</p>
+             * <p>The message returned when the email address is successfully deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>Success</p>

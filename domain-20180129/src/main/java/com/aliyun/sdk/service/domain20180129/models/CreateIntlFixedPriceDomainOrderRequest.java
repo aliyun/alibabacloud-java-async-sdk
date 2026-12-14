@@ -117,9 +117,9 @@ public class CreateIntlFixedPriceDomainOrderRequest extends Request {
         /**
          * <p>Specifies whether to enable automatic payment. Valid values:</p>
          * <ul>
-         * <li><p>false (default): manual payment.</p>
+         * <li><p>false: Manual payment. This is the default value.</p>
          * </li>
-         * <li><p>true: automatic payment.</p>
+         * <li><p>true: Automatic payment.</p>
          * </li>
          * </ul>
          * 
@@ -133,7 +133,7 @@ public class CreateIntlFixedPriceDomainOrderRequest extends Request {
         }
 
         /**
-         * <p>The contact ID.</p>
+         * <p>The ID of the contact.</p>
          * 
          * <strong>example:</strong>
          * <p>13350500</p>
@@ -169,7 +169,10 @@ public class CreateIntlFixedPriceDomainOrderRequest extends Request {
         }
 
         /**
-         * ProductType.
+         * <p>The product type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
          */
         public Builder productType(Integer productType) {
             this.putQueryParameter("ProductType", productType);

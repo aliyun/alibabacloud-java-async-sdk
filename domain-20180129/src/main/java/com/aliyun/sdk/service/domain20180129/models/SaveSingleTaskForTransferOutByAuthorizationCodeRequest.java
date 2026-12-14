@@ -75,7 +75,7 @@ public class SaveSingleTaskForTransferOutByAuthorizationCodeRequest extends Requ
         } 
 
         /**
-         * <p>Schema of Response</p>
+         * <p>The authorization code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class SaveSingleTaskForTransferOutByAuthorizationCodeRequest extends Requ
         }
 
         /**
-         * <p>The transfer key.</p>
+         * <p>The domain name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

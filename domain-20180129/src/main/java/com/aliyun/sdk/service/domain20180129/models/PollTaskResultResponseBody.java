@@ -145,7 +145,7 @@ public class PollTaskResultResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Current page number.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -164,7 +164,7 @@ public class PollTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether there is a next page.</p>
+         * <p>Indicates whether a next page exists.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -175,7 +175,7 @@ public class PollTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Paging size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -197,7 +197,7 @@ public class PollTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Unique request access token.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>E879DC07-38EE-4408-9F33-73B30CD965CD</p>
@@ -208,7 +208,7 @@ public class PollTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of items.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -219,7 +219,7 @@ public class PollTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of pages.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

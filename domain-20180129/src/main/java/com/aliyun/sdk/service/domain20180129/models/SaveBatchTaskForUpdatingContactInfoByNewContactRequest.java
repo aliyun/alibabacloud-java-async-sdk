@@ -356,7 +356,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         } 
 
         /**
-         * <p>Specific address.</p>
+         * <p>The detailed address.</p>
          * 
          * <strong>example:</strong>
          * <p>chao yang qu</p>
@@ -368,7 +368,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>City.</p>
+         * <p>The city.</p>
          * 
          * <strong>example:</strong>
          * <p>bei jing shi</p>
@@ -380,11 +380,11 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Contact type. Valid values:  </p>
+         * <p>The contact type. Valid values:</p>
          * <ul>
-         * <li><strong>registrant</strong>: Registrant.  </li>
-         * <li><strong>admin</strong>: Administrator.  </li>
-         * <li><strong>billing</strong>: Billing contact.  </li>
+         * <li><strong>registrant</strong>: Domain name registrant.</li>
+         * <li><strong>admin</strong>: Administrator.</li>
+         * <li><strong>billing</strong>: Billing contact.</li>
          * <li><strong>tech</strong>: Technical contact.</li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -399,7 +399,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Country code, such as <strong>CN</strong> or <strong>US</strong>.</p>
+         * <p>The country code, such as <strong>CN</strong> or <strong>US</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>CN</p>
@@ -411,7 +411,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Domain name list.</p>
+         * <p>The list of domain names.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -424,7 +424,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Mailbox.</p>
+         * <p>The email address.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:test@aliyun.com">test@aliyun.com</a></p>
@@ -436,9 +436,9 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Language of error messages returned by the API. Valid values:  </p>
+         * <p>The language of the error message returned by the API operation. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.  </li>
+         * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
          * </ul>
          * <p>Default value: <strong>en</strong>.</p>
@@ -453,7 +453,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Postal code.</p>
+         * <p>The postal code.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -465,7 +465,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Province.</p>
+         * <p>The province.</p>
          * 
          * <strong>example:</strong>
          * <p>bei jing</p>
@@ -477,7 +477,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Contact name.</p>
+         * <p>The name of the contact.</p>
          * 
          * <strong>example:</strong>
          * <p>ce shi</p>
@@ -489,7 +489,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Registrant organization name.</p>
+         * <p>The name of the registrant.</p>
          * 
          * <strong>example:</strong>
          * <p>ce shi</p>
@@ -501,9 +501,9 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Domain registrant type. Valid values:  </p>
+         * <p>The registrant type. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Individual.  </li>
+         * <li><strong>1</strong>: Individual.</li>
          * <li><strong>2</strong>: Enterprise.</li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -518,7 +518,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Telephone country code.</p>
+         * <p>The country code of the phone number.</p>
          * 
          * <strong>example:</strong>
          * <p>86</p>
@@ -530,7 +530,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Extension number.</p>
+         * <p>The extension number.</p>
          * 
          * <strong>example:</strong>
          * <p>1235</p>
@@ -542,7 +542,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Telephone number.</p>
+         * <p>The phone number.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890</p>
@@ -554,7 +554,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Whether to add a transfer-out prohibition restriction. This parameter only takes effect when <strong>ContactType</strong> is <strong>registrant</strong>, indicating whether the domain name is restricted from transfer-out for 60 days after the registrant is modified. The default value is <strong>false</strong>, which means transfer-out is not restricted.</p>
+         * <p>Specifies whether to add a transfer prohibition lock. This parameter takes effect only when <strong>ContactType</strong> is set to <strong>registrant</strong>, and specifies whether to restrict the domain name from being transferred out within 60 days after the registrant is modified. Default value: <strong>false</strong>, which indicates that the transfer-out is not restricted.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -566,7 +566,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>User IP.</p>
+         * <p>The IP address of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>
@@ -578,7 +578,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Chinese address.</p>
+         * <p>The address in Chinese.</p>
          * 
          * <strong>example:</strong>
          * <p>朝阳区</p>
@@ -590,7 +590,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Chinese city.</p>
+         * <p>The city name in Chinese.</p>
          * 
          * <strong>example:</strong>
          * <p>北京市</p>
@@ -602,7 +602,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Chinese province.</p>
+         * <p>The province name in Chinese.</p>
          * 
          * <strong>example:</strong>
          * <p>北京</p>
@@ -614,7 +614,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Chinese contact name.</p>
+         * <p>The contact name in Chinese.</p>
          * 
          * <strong>example:</strong>
          * <p>测试</p>
@@ -626,7 +626,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends Requ
         }
 
         /**
-         * <p>Chinese registrant organization name.</p>
+         * <p>The registrant name in Chinese.</p>
          * 
          * <strong>example:</strong>
          * <p>测试</p>

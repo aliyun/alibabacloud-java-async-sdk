@@ -145,7 +145,7 @@ public class QueryTaskListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Current page number.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -175,7 +175,7 @@ public class QueryTaskListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -186,7 +186,7 @@ public class QueryTaskListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether there is a previous page.</p>
+         * <p>Indicates whether a previous page exists.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -197,7 +197,7 @@ public class QueryTaskListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Unique request access token.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>8D7D294A-8E99-481F-B64C-017EFC793059</p>
@@ -208,7 +208,7 @@ public class QueryTaskListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of entries.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>43</p>
@@ -219,7 +219,7 @@ public class QueryTaskListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of pages.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>22</p>

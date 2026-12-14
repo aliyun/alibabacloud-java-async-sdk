@@ -145,7 +145,7 @@ public class QueryChangeLogListRequest extends Request {
         } 
 
         /**
-         * <p>The domain name for which to query change logs.</p>
+         * <p>The domain name for which you want to query operation logs.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -157,7 +157,7 @@ public class QueryChangeLogListRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query, specified as a Unix timestamp in milliseconds.</p>
+         * <p>The end time of the time range to query. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1522080000000</p>
@@ -169,14 +169,12 @@ public class QueryChangeLogListRequest extends Request {
         }
 
         /**
-         * <p>The language for API error messages. Valid values:</p>
+         * <p>The language of the error message returned by the API operation. Valid values:</p>
          * <ul>
-         * <li><p><strong>zh</strong>: Chinese.</p>
-         * </li>
-         * <li><p><strong>en</strong>: English.</p>
-         * </li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
-         * <p>Defaults to <strong>en</strong>.</p>
+         * <p>Default value: <strong>en</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -188,7 +186,7 @@ public class QueryChangeLogListRequest extends Request {
         }
 
         /**
-         * <p>The page number. The minimum value is <strong>1</strong>.</p>
+         * <p>The page number. Minimum value: <strong>1</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -201,7 +199,7 @@ public class QueryChangeLogListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return per page. The value must be between <strong>1</strong> and <strong>100</strong>.</p>
+         * <p>The number of entries per page. Minimum value: <strong>1</strong>. Maximum value: <strong>100</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -214,7 +212,7 @@ public class QueryChangeLogListRequest extends Request {
         }
 
         /**
-         * <p>The start of the time range to query, specified as a Unix timestamp in milliseconds.</p>
+         * <p>The start time of the time range to query. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1522080000000</p>
@@ -226,7 +224,7 @@ public class QueryChangeLogListRequest extends Request {
         }
 
         /**
-         * <p>The user\&quot;s IP address. You can set this parameter to <strong>127.0.0.1</strong>.</p>
+         * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

@@ -129,9 +129,9 @@ public class QueryOperationAuditInfoListRequest extends Request {
         } 
 
         /**
-         * <p>Review status. Valid values:</p>
+         * <p>The audit status. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Information pending completion.</li>
+         * <li><strong>0</strong>: Pending information completion.</li>
          * <li><strong>1</strong>, <strong>2</strong>, <strong>3</strong>, <strong>4</strong>: Under review.</li>
          * <li><strong>5</strong>: Review failed.</li>
          * <li><strong>6</strong>: Review succeeded.</li>
@@ -148,7 +148,7 @@ public class QueryOperationAuditInfoListRequest extends Request {
         }
 
         /**
-         * <p>Review type. Valid value:</p>
+         * <p>The audit type. Valid values:</p>
          * <p><strong>1</strong>: Offline domain name transfer.</p>
          * 
          * <strong>example:</strong>
@@ -161,7 +161,7 @@ public class QueryOperationAuditInfoListRequest extends Request {
         }
 
         /**
-         * <p>Domain name to query.</p>
+         * <p>The domain name to query.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -173,7 +173,7 @@ public class QueryOperationAuditInfoListRequest extends Request {
         }
 
         /**
-         * <p>Language of error messages returned by the API. Valid values:</p>
+         * <p>The language of the error message returned by the API operation. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
@@ -190,7 +190,7 @@ public class QueryOperationAuditInfoListRequest extends Request {
         }
 
         /**
-         * <p>Page number.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -202,7 +202,7 @@ public class QueryOperationAuditInfoListRequest extends Request {
         }
 
         /**
-         * <p>Number of records per page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

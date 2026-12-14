@@ -67,7 +67,7 @@ public class ChangeResourceGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The unique ID of this request.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>4EA05A10-D4BC-47EA-AD9E-370A46BB4FB9</p>
@@ -78,10 +78,10 @@ public class ChangeResourceGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Operation result. Valid values:</p>
+         * <p>The result of the operation. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The operation succeeded.</li>
-         * <li><strong>false</strong>: The operation failed.</li>
+         * <li><strong>true</strong>: The operation is successful.</li>
+         * <li><strong>false</strong>: The operation fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -67,7 +67,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactResponseBody extends
         } 
 
         /**
-         * <p>Unique request access token.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>464AF466-CA8E-43A8-B61D-test</p>
@@ -78,7 +78,7 @@ public class SaveBatchTaskForUpdatingContactInfoByNewContactResponseBody extends
         }
 
         /**
-         * <p>Job number.</p>
+         * <p>The task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>65de2165-ca09-491f-9fe0-test</p>

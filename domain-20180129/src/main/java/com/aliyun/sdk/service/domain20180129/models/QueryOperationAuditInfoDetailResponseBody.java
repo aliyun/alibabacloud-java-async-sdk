@@ -171,10 +171,10 @@ public class QueryOperationAuditInfoDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Review information.</p>
+         * <p>The audit information.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;regType&quot;:1,&quot;registrantName&quot;:&quot;张三&quot;,&quot;telephone&quot;:&quot;1390123****&quot;,&quot;account&quot;:&quot;<a href="mailto:username@example.com">username@example.com</a>&quot;,&quot;reason&quot;:1,&quot;remark&quot;:&quot;账号丢失&quot;}</p>
+         * <p>{&quot;regType&quot;:1,&quot;registrantName&quot;:&quot;Zhang San&quot;,&quot;telephone&quot;:&quot;1390123****&quot;,&quot;account&quot;:&quot;<a href="mailto:username@example.com">username@example.com</a>&quot;,&quot;reason&quot;:1,&quot;remark&quot;:&quot;Account lost&quot;}</p>
          */
         public Builder auditInfo(String auditInfo) {
             this.auditInfo = auditInfo;
@@ -182,12 +182,12 @@ public class QueryOperationAuditInfoDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Review Status. Valid values:  </p>
+         * <p>The audit status. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Pending supplementary information.  </li>
-         * <li><strong>1</strong>, <strong>2</strong>, <strong>3</strong>, <strong>4</strong>: Under review.  </li>
-         * <li><strong>5</strong>: Review failed.  </li>
-         * <li><strong>6</strong>: Review succeeded.  </li>
+         * <li><strong>0</strong>: Pending supplementary information.</li>
+         * <li><strong>1</strong>, <strong>2</strong>, <strong>3</strong>, <strong>4</strong>: Under review.</li>
+         * <li><strong>5</strong>: Review failed.</li>
+         * <li><strong>6</strong>: Review succeeded.</li>
          * <li><strong>7</strong>: Review canceled.</li>
          * </ul>
          * 
@@ -200,7 +200,7 @@ public class QueryOperationAuditInfoDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Review Type. Valid value:  </p>
+         * <p>The audit type. Valid values:</p>
          * <p><strong>1</strong>: Offline domain name transfer.</p>
          * 
          * <strong>example:</strong>
@@ -212,10 +212,10 @@ public class QueryOperationAuditInfoDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Name of the reviewed business.</p>
+         * <p>The name of the audited business.</p>
          * 
          * <strong>example:</strong>
-         * <p>example.com等域名线下转移</p>
+         * <p>Offline transfer of domain names such as example.com</p>
          */
         public Builder businessName(String businessName) {
             this.businessName = businessName;
@@ -223,7 +223,7 @@ public class QueryOperationAuditInfoDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Record creation time.</p>
+         * <p>The time when the record was created. This value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1581919010100</p>
@@ -234,7 +234,7 @@ public class QueryOperationAuditInfoDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Domain name.</p>
+         * <p>The domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com,aliyundoc.com</p>
@@ -245,7 +245,7 @@ public class QueryOperationAuditInfoDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Review record ID.</p>
+         * <p>The ID of the audit record.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -256,10 +256,10 @@ public class QueryOperationAuditInfoDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Review remark.</p>
+         * <p>The audit remark.</p>
          * 
          * <strong>example:</strong>
-         * <p>审核通过</p>
+         * <p>Approved</p>
          */
         public Builder remark(String remark) {
             this.remark = remark;
@@ -267,7 +267,7 @@ public class QueryOperationAuditInfoDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>9DFCF6F8-243C-40EC-8035-4B12FEFD7D1L</p>
@@ -278,7 +278,7 @@ public class QueryOperationAuditInfoDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Record update time.</p>
+         * <p>The time when the record was updated. This value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1581919010101</p>

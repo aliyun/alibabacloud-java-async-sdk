@@ -145,14 +145,14 @@ public class CheckDomainResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the domain name can be registered. Valid values:  </p>
+         * <p>Indicates whether the domain name can be registered. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Registrable.  </li>
-         * <li><strong>3</strong>: Pre-registration.  </li>
-         * <li><strong>4</strong>: Deletion reservation available.  </li>
-         * <li><strong>0</strong>: Not registrable.  </li>
-         * <li><strong>-1</strong>: Abnormal.  </li>
-         * <li><strong>-2</strong>: Registration paused.  </li>
+         * <li><strong>1</strong>: Available for registration.</li>
+         * <li><strong>3</strong>: Pre-registration.</li>
+         * <li><strong>4</strong>: Available for deletion back-order.</li>
+         * <li><strong>0</strong>: Unavailable for registration.</li>
+         * <li><strong>-1</strong>: Exception.</li>
+         * <li><strong>-2</strong>: Registration suspended.</li>
          * <li><strong>-3</strong>: Blacklisted.</li>
          * </ul>
          * 
@@ -176,9 +176,9 @@ public class CheckDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether dynamic pricing is enabled. Valid values:  </p>
+         * <p>Indicates whether dynamic pricing is enabled. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.  </li>
+         * <li><strong>true</strong>: Yes.</li>
          * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
@@ -191,9 +191,9 @@ public class CheckDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the domain name is a premium term. Valid values:  </p>
+         * <p>Indicates whether the domain name is a premium domain name. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.  </li>
+         * <li><strong>true</strong>: Yes.</li>
          * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
@@ -206,7 +206,7 @@ public class CheckDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Registration price for premium domain names.</p>
+         * <p>The registration price of the premium domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>1286</p>
@@ -217,9 +217,9 @@ public class CheckDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The reason for non-registrability returned by the domain name registry.  </p>
+         * <p>The reason why the domain name cannot be registered, returned by the domain name registry.</p>
          * <blockquote>
-         * <p>The reason may vary depending on the domain name registry.</p>
+         * <p>The reason varies depending on the domain name registry.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -231,7 +231,7 @@ public class CheckDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Unique request access token.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>BA7A4FD4-EB9A-4A20-BB0C-9AEB15634DC1</p>

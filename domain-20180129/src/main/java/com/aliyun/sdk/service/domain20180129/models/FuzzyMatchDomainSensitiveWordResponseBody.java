@@ -93,9 +93,9 @@ public class FuzzyMatchDomainSensitiveWordResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the domain name contains sensitive words. Valid values:  </p>
+         * <p>Indicates whether the domain name contains sensitive words. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The domain name contains sensitive words.  </li>
+         * <li><strong>true</strong>: The domain name contains sensitive words.</li>
          * <li><strong>false</strong>: The domain name does not contain sensitive words.</li>
          * </ul>
          * 
@@ -108,7 +108,7 @@ public class FuzzyMatchDomainSensitiveWordResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The domain name keyword that was passed in.</p>
+         * <p>The input domain name keyword.</p>
          * 
          * <strong>example:</strong>
          * <p>xxx**</p>

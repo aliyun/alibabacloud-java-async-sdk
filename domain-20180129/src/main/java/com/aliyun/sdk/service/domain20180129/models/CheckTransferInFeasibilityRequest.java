@@ -102,7 +102,7 @@ public class CheckTransferInFeasibilityRequest extends Request {
         } 
 
         /**
-         * <p>The domain name to be validated.</p>
+         * <p>The domain name to be checked.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,10 +115,10 @@ public class CheckTransferInFeasibilityRequest extends Request {
         }
 
         /**
-         * <p>The language of the error message returned by the API. Valid values:</p>
+         * <p>The language of the error message returned by the API operation. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * <p>Default value: <strong>en</strong>.</p>
          * 
@@ -132,7 +132,7 @@ public class CheckTransferInFeasibilityRequest extends Request {
         }
 
         /**
-         * <p>The transfer-in password for the domain name.</p>
+         * <p>The transfer authorization code of the domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -144,7 +144,7 @@ public class CheckTransferInFeasibilityRequest extends Request {
         }
 
         /**
-         * <p>The user IP address. You can set it to <strong>127.0.0.1</strong>.</p>
+         * <p>The IP address of the client. You can set this parameter to <strong>127.0.0.1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

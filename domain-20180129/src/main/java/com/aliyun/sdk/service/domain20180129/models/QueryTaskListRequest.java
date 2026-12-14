@@ -131,7 +131,7 @@ public class QueryTaskListRequest extends Request {
         } 
 
         /**
-         * <p>Start time of the creation date range for the query, expressed as the number of milliseconds since 00:00 on January 1, 1970, UTC. Currently, queries are supported only by day.</p>
+         * <p>The start time of the creation date range to query. The value is a timestamp in milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>1522080000000</p>
@@ -143,7 +143,7 @@ public class QueryTaskListRequest extends Request {
         }
 
         /**
-         * <p>End time of the creation date range for the query, expressed as the number of milliseconds since 00:00 on January 1, 1970, UTC. Currently, queries are supported only by day.</p>
+         * <p>The end time of the creation date range to query. The value is a timestamp in milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>1522080000000</p>
@@ -155,9 +155,9 @@ public class QueryTaskListRequest extends Request {
         }
 
         /**
-         * <p>Language for API error messages. Valid values:  </p>
+         * <p>The language of the error message returned by the API. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.  </li>
+         * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
          * </ul>
          * <p>Default value: <strong>en</strong>.</p>
@@ -172,7 +172,7 @@ public class QueryTaskListRequest extends Request {
         }
 
         /**
-         * <p>Page number for paging.</p>
+         * <p>The page number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -185,7 +185,7 @@ public class QueryTaskListRequest extends Request {
         }
 
         /**
-         * <p>Page size for paging.</p>
+         * <p>The number of entries per page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -198,7 +198,7 @@ public class QueryTaskListRequest extends Request {
         }
 
         /**
-         * <p>User IP address.</p>
+         * <p>The IP address of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

@@ -91,7 +91,7 @@ public class CheckDomainSunriseClaimResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Unique request access token.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>BA7A4FD4-EB9A-4A20-BB0C-9AEB15634DC1</p>

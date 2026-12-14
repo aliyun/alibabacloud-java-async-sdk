@@ -644,7 +644,7 @@ public class QueryDomainByDomainNameResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The registrant\&quot;s email.</p>
+         * <p>The registrant&quot;s email.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:username@example.com">username@example.com</a></p>
@@ -844,6 +844,9 @@ public class QueryDomainByDomainNameResponseBody extends TeaModel {
 
         /**
          * <p>The registrar of the domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>aliyun</p>
          */
         public Builder registrar(String registrar) {
             this.registrar = registrar;

@@ -132,7 +132,7 @@ public class CheckTransferInFeasibilityResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error description returned when the domain name cannot be transferred in.</p>
+         * <p>The error message returned when the domain name cannot be transferred in.</p>
          * 
          * <strong>example:</strong>
          * <p>This domain name is in transfer prohibited status, so it cannot be transferred. You can contact your original registrar to change its status.</p>
@@ -143,7 +143,7 @@ public class CheckTransferInFeasibilityResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The product ID of the domain name.</p>
+         * <p>The ID of the domain name product.</p>
          * 
          * <strong>example:</strong>
          * <p>2a</p>
@@ -154,7 +154,7 @@ public class CheckTransferInFeasibilityResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique request access token.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>FC0D6B89-2353-4D64-BD80-6606A7DBD7C1</p>

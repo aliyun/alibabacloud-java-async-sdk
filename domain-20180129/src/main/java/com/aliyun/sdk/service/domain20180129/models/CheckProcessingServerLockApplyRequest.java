@@ -115,7 +115,7 @@ public class CheckProcessingServerLockApplyRequest extends Request {
         }
 
         /**
-         * <p>Registration period in years. Unit: <strong>year(s)</strong>. Valid range: <strong>1 to 10</strong> years.</p>
+         * <p>The subscription period. Unit: <strong>year</strong>. Valid values: <strong>1</strong> to <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -127,7 +127,7 @@ public class CheckProcessingServerLockApplyRequest extends Request {
         }
 
         /**
-         * <p>Language of error messages returned by the API. Valid values:</p>
+         * <p>The language of the error message returned by the API operation. Valid values:</p>
          * <ul>
          * <li>zh: Chinese</li>
          * <li>en: English</li>
@@ -144,7 +144,7 @@ public class CheckProcessingServerLockApplyRequest extends Request {
         }
 
         /**
-         * <p>User IP address. You can set it to <strong>127.0.0.1</strong>.</p>
+         * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

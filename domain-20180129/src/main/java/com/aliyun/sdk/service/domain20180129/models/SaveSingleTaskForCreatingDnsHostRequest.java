@@ -118,7 +118,7 @@ public class SaveSingleTaskForCreatingDnsHostRequest extends Request {
         } 
 
         /**
-         * <p>DNS name.</p>
+         * <p>The DNS name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class SaveSingleTaskForCreatingDnsHostRequest extends Request {
         }
 
         /**
-         * <p>Domain instance ID, which can be obtained by calling the <a href="https://help.aliyun.com/document_detail/67712.html">QueryDomainList</a> API.</p>
+         * <p>The domain name instance ID. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/67712.html">QueryDomainList</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,11 +144,11 @@ public class SaveSingleTaskForCreatingDnsHostRequest extends Request {
         }
 
         /**
-         * <p>List of IP addresses. You can specify up to 13 IP addresses. When specifying multiple IP addresses, pass them as a <strong>list</strong>.</p>
+         * <p>The list of IP addresses. You can specify up to 13 IP addresses. If you specify multiple IP addresses, pass them as a <strong>list</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>218.xx.xx.236</p>
+         * <p>[&quot;218.xx.xx.236&quot;]</p>
          */
         public Builder ip(java.util.List<String> ip) {
             this.putQueryParameter("Ip", ip);
@@ -157,10 +157,10 @@ public class SaveSingleTaskForCreatingDnsHostRequest extends Request {
         }
 
         /**
-         * <p>Language of the error message returned by the API. Valid values:  </p>
+         * <p>The language of the error message returned by the API operation. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese  </li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * <p>Default value: <strong>en</strong>.</p>
          * 
@@ -174,7 +174,7 @@ public class SaveSingleTaskForCreatingDnsHostRequest extends Request {
         }
 
         /**
-         * <p>User IP address, which can be set to <strong>127.0.0.1</strong>.</p>
+         * <p>The IP address of the client. You can set this parameter to <strong>127.0.0.1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

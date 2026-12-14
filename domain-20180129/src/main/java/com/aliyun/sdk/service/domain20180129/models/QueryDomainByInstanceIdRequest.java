@@ -88,7 +88,7 @@ public class QueryDomainByInstanceIdRequest extends Request {
         } 
 
         /**
-         * <p>The domain instance ID. Call the <a href="https://help.aliyun.com/document_detail/67712.html">QueryDomainList</a> API to get this ID.</p>
+         * <p>The instance ID of the domain name. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/67712.html">QueryDomainList</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,12 +101,10 @@ public class QueryDomainByInstanceIdRequest extends Request {
         }
 
         /**
-         * <p>The language of API error messages. Valid values:</p>
+         * <p>The language of the error message returned by the API operation. Valid values:</p>
          * <ul>
-         * <li><p><strong>zh</strong>: Chinese.</p>
-         * </li>
-         * <li><p><strong>en</strong>: English.</p>
-         * </li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * <p>Default value: <strong>en</strong>.</p>
          * 
@@ -120,7 +118,7 @@ public class QueryDomainByInstanceIdRequest extends Request {
         }
 
         /**
-         * <p>The user\&quot;s IP address. You can use <strong>127.0.0.1</strong>.</p>
+         * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

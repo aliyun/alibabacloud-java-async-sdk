@@ -125,7 +125,7 @@ public class ScrollDomainListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>722AB7F5-61F0-408C-A012-4784AFD34083</p>
@@ -147,7 +147,7 @@ public class ScrollDomainListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of remaining domain names to be queried.</p>
+         * <p>The total number of remaining entries.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>

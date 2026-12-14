@@ -66,9 +66,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the legitimacy requirements of domain names, see <a href="https://help.aliyun.com/document_detail/67788.html">Domain Name Legitimacy</a>.</p>
+     * <p>For domain name validity requirements, see <a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>.</p>
      * <blockquote>
-     * <p>The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.</p>
+     * <p>When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.</p>
      * </blockquote>
      * 
      * @param request the request parameters of CheckDomain  CheckDomainRequest
@@ -108,7 +108,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Directly confirm the transfer-in mailbox.</p>
+     * <p>Directly confirms the transfer-in email address.</p>
      * 
      * @param request the request parameters of ConfirmTransferInEmail  ConfirmTransferInEmailRequest
      * @return ConfirmTransferInEmailResponse
@@ -136,7 +136,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>If you want to use the email address again after deletion, you must complete email verification again.</p>
+     * <p>To continue using an email address after it is deleted, you must complete email verification again.</p>
      * </blockquote>
      * 
      * @param request the request parameters of DeleteEmailVerification  DeleteEmailVerificationRequest
@@ -217,7 +217,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API must be used together with <a href="~~AcknowledgeTaskResult~~">AcknowledgeTaskResult</a> to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.</p>
+     * <p>This operation must be used together with <a href="~~AcknowledgeTaskResult~~">AcknowledgeTaskResult</a> to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.</p>
      * 
      * @param request the request parameters of PollTaskResult  PollTaskResultRequest
      * @return PollTaskResultResponse
@@ -391,10 +391,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can pass in optional parameters to help you find registrant profiles more precisely. For example:</p>
+     * <p>You can specify optional parameters to search for registrant profiles more accurately. Examples:</p>
      * <ul>
-     * <li>If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.</li>
-     * <li>If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.</li>
+     * <li>If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.</li>
+     * <li>If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.</li>
      * </ul>
      * 
      * @param request the request parameters of QueryRegistrantProfiles  QueryRegistrantProfilesRequest
@@ -494,16 +494,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
-     * To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.</p>
+     * <p>Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
+     * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.</p>
      * <blockquote>
      * <ul>
      * <li>The total number of domain names registered per week cannot exceed 100,000.</li>
-     * <li>Registration payments can only be made by using the account cash balance. Credit limits are not supported.</li>
+     * <li>Registration fees can be paid only by using the account cash balance. Credit limits are not supported.</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>The request parameter format for the <strong>SaveBatchTaskForCreatingOrderActivate</strong> operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+     * <li>In the <strong>SaveBatchTaskForCreatingOrderActivate</strong> operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
      * To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</li>
      * </ul>
      * 
@@ -514,7 +514,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</p>
+     * <p>To query the task execution results, call the <a href="https://help.aliyun.com/document_detail/67710.html">Query task detail list</a> operation.</p>
      * 
      * @param request the request parameters of SaveBatchTaskForCreatingOrderRedeem  SaveBatchTaskForCreatingOrderRedeemRequest
      * @return SaveBatchTaskForCreatingOrderRedeemResponse
@@ -523,7 +523,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>To query the task result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</p>
+     * <p>Call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * @param request the request parameters of SaveBatchTaskForCreatingOrderRenew  SaveBatchTaskForCreatingOrderRenewRequest
      * @return SaveBatchTaskForCreatingOrderRenewResponse
@@ -541,7 +541,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
+     * <p>Query the task execution results by calling the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</p>
      * 
      * @param request the request parameters of SaveBatchTaskForDomainNameProxyService  SaveBatchTaskForDomainNameProxyServiceRequest
      * @return SaveBatchTaskForDomainNameProxyServiceResponse
@@ -556,7 +556,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>To query the task result, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
+     * <p>To query the task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</p>
      * 
      * @param request the request parameters of SaveBatchTaskForModifyingDomainDns  SaveBatchTaskForModifyingDomainDnsRequest
      * @return SaveBatchTaskForModifyingDomainDnsResponse
@@ -565,7 +565,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>To query task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
+     * <p>To query the task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</p>
      * 
      * @param request the request parameters of SaveBatchTaskForReserveDropListDomain  SaveBatchTaskForReserveDropListDomainRequest
      * @return SaveBatchTaskForReserveDropListDomainResponse
@@ -574,7 +574,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This is an asynchronous operation. After submitting the task, call <code>QueryTaskDetailList</code> to check its status.</p>
+     * <p>Query the task execution results by calling the QueryTaskDetailList operation.</p>
      * 
      * @param request the request parameters of SaveBatchTaskForTransferOutByAuthorizationCode  SaveBatchTaskForTransferOutByAuthorizationCodeRequest
      * @return SaveBatchTaskForTransferOutByAuthorizationCodeResponse
@@ -583,7 +583,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>To check the result of the task, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution results.</p>
      * 
      * @param request the request parameters of SaveBatchTaskForTransferProhibitionLock  SaveBatchTaskForTransferProhibitionLockRequest
      * @return SaveBatchTaskForTransferProhibitionLockResponse
@@ -592,7 +592,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>To check the status of the task, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</p>
+     * <p>Call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * @param request the request parameters of SaveBatchTaskForUpdateProhibitionLock  SaveBatchTaskForUpdateProhibitionLockRequest
      * @return SaveBatchTaskForUpdateProhibitionLockResponse
@@ -601,7 +601,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</p>
+     * <p>To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">Query task detail list</a> operation.</p>
      * 
      * @param request the request parameters of SaveBatchTaskForUpdatingContactInfoByNewContact  SaveBatchTaskForUpdatingContactInfoByNewContactRequest
      * @return SaveBatchTaskForUpdatingContactInfoByNewContactResponse
@@ -610,7 +610,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>To check the task result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * @param request the request parameters of SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId  SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdRequest
      * @return SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdResponse
@@ -649,7 +649,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This is an asynchronous operation. To check the task\&quot;s status, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
+     * <p>Call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * @param request the request parameters of SaveSingleTaskForApplyQuickTransferOutOpenly  SaveSingleTaskForApplyQuickTransferOutOpenlyRequest
      * @return SaveSingleTaskForApplyQuickTransferOutOpenlyResponse
@@ -691,7 +691,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * @param request the request parameters of SaveSingleTaskForCreatingDnsHost  SaveSingleTaskForCreatingDnsHostRequest
      * @return SaveSingleTaskForCreatingDnsHostResponse
@@ -701,8 +701,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <p>Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
-     * To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
-     * You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
+     * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+     * To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</p>
      * 
      * @param request the request parameters of SaveSingleTaskForCreatingOrderActivate  SaveSingleTaskForCreatingOrderActivateRequest
      * @return SaveSingleTaskForCreatingOrderActivateResponse
@@ -720,7 +720,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>To check the execution results of the task, call <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a>.</p>
+     * <p>You can query the task execution result by calling the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</p>
      * 
      * @param request the request parameters of SaveSingleTaskForCreatingOrderRenew  SaveSingleTaskForCreatingOrderRenewRequest
      * @return SaveSingleTaskForCreatingOrderRenewResponse
@@ -765,7 +765,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.</p>
+     * <p>Submits a domain name privacy protection service task.</p>
      * 
      * @param request the request parameters of SaveSingleTaskForDomainNameProxyService  SaveSingleTaskForDomainNameProxyServiceRequest
      * @return SaveSingleTaskForDomainNameProxyServiceResponse
@@ -840,7 +840,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The task ID.</p>
+     * <p>To query the task execution result, call the QueryTaskDetailList operation.</p>
      * 
      * @param request the request parameters of SaveSingleTaskForTransferOutByAuthorizationCode  SaveSingleTaskForTransferOutByAuthorizationCodeRequest
      * @return SaveSingleTaskForTransferOutByAuthorizationCodeResponse
@@ -884,6 +884,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SaveTaskForSubmittingDomainDeleteResponse> saveTaskForSubmittingDomainDelete(SaveTaskForSubmittingDomainDeleteRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>You can query the task execution result by calling the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.</p>
+     * <blockquote>
+     * <p>You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.</p>
+     * </blockquote>
+     * 
      * @param request the request parameters of SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredential  SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
      * @return SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialResponse
      */
@@ -897,7 +903,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * @param request the request parameters of SaveTaskForUpdatingRegistrantInfoByIdentityCredential  SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest
      * @return SaveTaskForUpdatingRegistrantInfoByIdentityCredentialResponse
@@ -906,7 +912,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Call the <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx">QueryTaskDetailList</a> API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.</p>
+     * <p>To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx">QueryTaskDetailList</a> operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.</p>
      * 
      * @param request the request parameters of SaveTaskForUpdatingRegistrantInfoByRegistrantProfileID  SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest
      * @return SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDResponse
@@ -915,7 +921,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.</p>
+     * <p>For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.</p>
      * 
      * @param request the request parameters of ScrollDomainList  ScrollDomainListRequest
      * @return ScrollDomainListResponse
@@ -946,7 +952,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the <a href="https://help.aliyun.com/document_detail/67734.html">ResendEmailVerification</a> API to resend the verification email.</p>
+     * <p>After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the <a href="https://help.aliyun.com/document_detail/67734.html">ResendEmailVerification</a> operation to resend the verification email.</p>
      * 
      * @param request the request parameters of SubmitEmailVerification  SubmitEmailVerificationRequest
      * @return SubmitEmailVerificationResponse

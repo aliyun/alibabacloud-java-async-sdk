@@ -73,7 +73,7 @@ public class QueryDomainSpecialBizDetailRequest extends Request {
         } 
 
         /**
-         * <p>The business ID.</p>
+         * <p>The service ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -85,7 +85,7 @@ public class QueryDomainSpecialBizDetailRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the client.</p>
+         * <p>The client IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

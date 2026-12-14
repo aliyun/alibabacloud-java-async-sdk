@@ -73,12 +73,10 @@ public class QueryDomainSuffixRequest extends Request {
         } 
 
         /**
-         * <p>The language of the error message in the API response. Valid values:</p>
+         * <p>The language of the error message returned by the API. Valid values:</p>
          * <ul>
-         * <li><p><strong>zh</strong>: Chinese.</p>
-         * </li>
-         * <li><p><strong>en</strong>: English.</p>
-         * </li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * <p>Default value: <strong>en</strong>.</p>
          * 
@@ -92,7 +90,7 @@ public class QueryDomainSuffixRequest extends Request {
         }
 
         /**
-         * <p>The user IP address.</p>
+         * <p>The IP address of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>

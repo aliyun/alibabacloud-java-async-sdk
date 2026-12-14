@@ -67,7 +67,7 @@ public class SaveSingleTaskForDomainNameProxyServiceResponseBody extends TeaMode
         } 
 
         /**
-         * <p>Unique request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>F51977F9-2B40-462B-BCCD-CF5BB1E9DB56</p>
@@ -78,7 +78,7 @@ public class SaveSingleTaskForDomainNameProxyServiceResponseBody extends TeaMode
         }
 
         /**
-         * <p>Job number.</p>
+         * <p>The task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>3cb1adc3-20e8-44ae-9e76-e812fa6fc9d8</p>

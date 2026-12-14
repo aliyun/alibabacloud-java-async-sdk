@@ -54,7 +54,7 @@ public class ResetQualificationVerificationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Unique request access token.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>D6CB3623-4726-4947-AC2B-2C6E673B447C</p>

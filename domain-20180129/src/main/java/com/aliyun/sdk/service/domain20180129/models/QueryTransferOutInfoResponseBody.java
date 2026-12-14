@@ -178,7 +178,7 @@ public class QueryTransferOutInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Unique request access token.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>BBEC5A50-DFDF-482E-8343-B4EB0105E055</p>

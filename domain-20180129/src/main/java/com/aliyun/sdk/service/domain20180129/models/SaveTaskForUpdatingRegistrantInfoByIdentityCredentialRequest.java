@@ -389,7 +389,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         } 
 
         /**
-         * <p>Specific address.</p>
+         * <p>The detailed address.</p>
          * 
          * <strong>example:</strong>
          * <p>chao yang qu</p>
@@ -401,7 +401,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>City.</p>
+         * <p>The city.</p>
          * 
          * <strong>example:</strong>
          * <p>bei jing shi</p>
@@ -413,7 +413,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Country code, such as <strong>CN</strong> or <strong>US</strong>.</p>
+         * <p>The country code, such as <strong>CN</strong> and <strong>US</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>CN</p>
@@ -425,7 +425,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>List of domain names.</p>
+         * <p>The list of domain names.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -438,7 +438,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Mailbox.</p>
+         * <p>The email address.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:test@aliyun.com">test@aliyun.com</a></p>
@@ -450,10 +450,10 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Base64-encoded image of the identity verification document. Image requirements:</p>
+         * <p>The Base64-encoded image of the identity verification certificate. The image must meet the following requirements:</p>
          * <ul>
-         * <li>Format must be <strong>jpg</strong> or <strong>bmp</strong>.</li>
-         * <li>Original image size must be between <strong>55 KB and 1 MB</strong>.</li>
+         * <li>The image is in <strong>jpg</strong> or <strong>bmp</strong> format.</li>
+         * <li>The size of the original image is <strong>55 KB to 1 MB</strong>.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -467,7 +467,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Certificate number used for identity verification, such as an ID card number or Unified Social Credit Code.</p>
+         * <p>The number of the identity verification certificate, such as the ID card number or Unified Social Credit Code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -480,18 +480,18 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Identity verification certificate type. Valid values:</p>
+         * <p>The type of the identity verification certificate. Valid values:</p>
          * <ul>
-         * <li><strong>SFZ</strong>: Identity card.</li>
+         * <li><strong>SFZ</strong>: ID card.</li>
          * <li><strong>HZ</strong>: Passport.</li>
          * <li><strong>YYZZ</strong>: Business license.</li>
          * <li><strong>ORG</strong>: Organization code certificate.</li>
          * <li><strong>XYDM</strong>: Unified Social Credit Code certificate.</li>
-         * <li><strong>TXZ</strong>: Mainland Travel Permits for Hong Kong and Macao Residents.</li>
+         * <li><strong>TXZ</strong>: Mainland Travel Permit for Hong Kong and Macao Residents.</li>
          * </ul>
-         * <p>If your certificate type is not listed above, see <a href="https://help.aliyun.com/document_detail/72209.html">Supported identity verification certificate types</a> for valid values of other certificate types.</p>
+         * <p>If the certificate you use is not listed above, see <a href="https://help.aliyun.com/document_detail/72209.html">Supported identity verification certificate types</a> for the values of the corresponding certificate types.</p>
          * <blockquote>
-         * <p>You must select the certificate type that matches the document you are submitting.</p>
+         * <p>Make sure that the selected certificate type matches the certificate you provide.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -505,7 +505,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Language of the error message returned by the API. Valid values:</p>
+         * <p>The language of the error message returned by the API operation. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
@@ -522,7 +522,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Postal code.</p>
+         * <p>The postal code.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -534,7 +534,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Province.</p>
+         * <p>The province.</p>
          * 
          * <strong>example:</strong>
          * <p>bei jing</p>
@@ -546,7 +546,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Contact name.</p>
+         * <p>The name of the contact.</p>
          * 
          * <strong>example:</strong>
          * <p>ce shi</p>
@@ -558,7 +558,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Registrant organization name.</p>
+         * <p>The name of the domain name registrant.</p>
          * 
          * <strong>example:</strong>
          * <p>ce shi</p>
@@ -570,10 +570,10 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Domain registrant type. Valid values:</p>
+         * <p>The type of the domain name registrant. Valid values:</p>
          * <ul>
          * <li><strong>1</strong>: Individual.</li>
-         * <li><strong>2</strong>: Organization.</li>
+         * <li><strong>2</strong>: Enterprise.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -587,7 +587,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Telephone country code.</p>
+         * <p>The country code for the telephone number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -600,7 +600,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Telephone extension number.</p>
+         * <p>The extension number.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>
@@ -612,7 +612,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Telephone number.</p>
+         * <p>The telephone number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -625,7 +625,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Whether to add a transfer-out prohibition restriction. This indicates whether modifying the registrant imposes a 60-day restriction on domain name transfer-out. Default value: <strong>false</strong>, which means transfer-out is not restricted.</p>
+         * <p>Specifies whether to add a transfer prohibition lock, which restricts the domain name from being transferred out within 60 days after the registrant information is updated. Default value: <strong>false</strong>, which indicates that the transfer-out is not restricted.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -638,7 +638,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>User IP address.</p>
+         * <p>The IP address of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>
@@ -650,7 +650,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Chinese address.</p>
+         * <p>The address in Chinese.</p>
          * 
          * <strong>example:</strong>
          * <p>朝阳区</p>
@@ -662,7 +662,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Chinese city name.</p>
+         * <p>The city name in Chinese.</p>
          * 
          * <strong>example:</strong>
          * <p>北京市</p>
@@ -674,7 +674,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Chinese province name.</p>
+         * <p>The province name in Chinese.</p>
          * 
          * <strong>example:</strong>
          * <p>北京</p>
@@ -686,7 +686,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Chinese contact name.</p>
+         * <p>The name of the contact in Chinese.</p>
          * 
          * <strong>example:</strong>
          * <p>测试</p>
@@ -698,7 +698,7 @@ public class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
         }
 
         /**
-         * <p>Chinese registrant organization name.</p>
+         * <p>The name of the domain name registrant in Chinese.</p>
          * 
          * <strong>example:</strong>
          * <p>测试</p>

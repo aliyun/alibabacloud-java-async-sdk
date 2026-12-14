@@ -119,7 +119,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Cursor for the current page.</p>
+         * <p>The cursor of the current page.</p>
          */
         public Builder currentPageCursor(CurrentPageCursor currentPageCursor) {
             this.currentPageCursor = currentPageCursor;
@@ -127,7 +127,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Cursor for the next page.</p>
+         * <p>The cursor of the next page.</p>
          */
         public Builder nextPageCursor(NextPageCursor nextPageCursor) {
             this.nextPageCursor = nextPageCursor;
@@ -135,7 +135,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Job information.</p>
+         * <p>The task information.</p>
          */
         public Builder objects(java.util.List<Objects> objects) {
             this.objects = objects;
@@ -143,7 +143,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -154,7 +154,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Cursor for the previous page.</p>
+         * <p>The cursor of the previous page.</p>
          */
         public Builder prePageCursor(PrePageCursor prePageCursor) {
             this.prePageCursor = prePageCursor;
@@ -162,7 +162,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Unique request access token.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>EB3FCCBA-CA1F-4D31-9F34-test</p>
@@ -322,7 +322,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>User IP address when the job was submitted.</p>
+             * <p>The IP address of the user when the task was submitted.</p>
              * 
              * <strong>example:</strong>
              * <p>127.0.0.1</p>
@@ -333,7 +333,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Job creation time.</p>
+             * <p>The time when the task was created. The time format is determined by the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>2017-11-01 17:22:51</p>
@@ -344,7 +344,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Job creation UNIX timestamp.</p>
+             * <p>The timestamp when the task was created.</p>
              * 
              * <strong>example:</strong>
              * <p>1509528171000</p>
@@ -355,7 +355,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Job number.</p>
+             * <p>The task number.</p>
              * 
              * <strong>example:</strong>
              * <p>aa634d3f-927e-4d17-9d2c-test</p>
@@ -366,7 +366,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Number of domain names included in the job.</p>
+             * <p>The number of domain names included in the task.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -377,11 +377,11 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task Status. Valid values:</p>
+             * <p>The task status. Valid values:</p>
              * <ul>
-             * <li><strong>WAITING_EXECUTE</strong>: Waiting for execution;</li>
-             * <li><strong>EXECUTING</strong>: Executing;</li>
-             * <li><strong>COMPLETE</strong>: Execution completed.</li>
+             * <li><strong>WAITING_EXECUTE</strong>: Pending.</li>
+             * <li><strong>EXECUTING</strong>: In progress.</li>
+             * <li><strong>COMPLETE</strong>: Completed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -393,11 +393,11 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Job status code. Valid values:  </p>
+             * <p>The task status code. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: Waiting for execution  </li>
-             * <li><strong>2</strong>: Executing  </li>
-             * <li><strong>3</strong>: Execution completed</li>
+             * <li><strong>1</strong>: Pending.</li>
+             * <li><strong>2</strong>: In progress.</li>
+             * <li><strong>3</strong>: Completed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -409,24 +409,24 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Job type. Valid values:  </p>
+             * <p>The node type. Valid values:</p>
              * <ul>
-             * <li><strong>CHG_HOLDER</strong>: Modify registrant information  </li>
-             * <li><strong>CHG_DNS</strong>: Modify DNS  </li>
-             * <li><strong>SET_WHOIS_PROTECT</strong>: Enable privacy protection  </li>
-             * <li><strong>UPDATE_ADMIN_CONTACT</strong>: Modify administrator contact information  </li>
-             * <li><strong>UPDATE_BILLING_CONTACT</strong>: Modify billing contact information  </li>
-             * <li><strong>UPDATE_TECH_CONTACT</strong>: Modify technical contact information  </li>
-             * <li><strong>SET_UPDATE_PROHIBITED</strong>: Enable domain name edit lock  </li>
-             * <li><strong>SET_TRANSFER_PROHIBITED</strong>: Enable domain name transfer lock  </li>
-             * <li><strong>ORDER_ACTIVATE</strong>: Create registration order  </li>
-             * <li><strong>ORDER_RENEW</strong>: Create renewal order  </li>
-             * <li><strong>ORDER_REDEEM</strong>: Create redemption order  </li>
-             * <li><strong>CREATE_DNSHOST</strong>: Create DNS host  </li>
-             * <li><strong>UPDATE_DNSHOST</strong>: Update DNS host  </li>
-             * <li><strong>UPDATE_REGISTRANT_CONTACT</strong>: Modify registrant contact  </li>
-             * <li><strong>DELETE_DOMAIN</strong>: Delete domain name  </li>
-             * <li><strong>SYNC_DNSHOST</strong>: Synchronize DNS host</li>
+             * <li><strong>CHG_HOLDER</strong>: Modifies registrant information.</li>
+             * <li><strong>CHG_DNS</strong>: Modifies DNS settings.</li>
+             * <li><strong>SET_WHOIS_PROTECT</strong>: Enables privacy protection.</li>
+             * <li><strong>UPDATE_ADMIN_CONTACT</strong>: Modifies administrator contact information.</li>
+             * <li><strong>UPDATE_BILLING_CONTACT</strong>: Modifies billing contact information.</li>
+             * <li><strong>UPDATE_TECH_CONTACT</strong>: Modifies technical contact information.</li>
+             * <li><strong>SET_UPDATE_PROHIBITED</strong>: Enables the domain name security lock.</li>
+             * <li><strong>SET_TRANSFER_PROHIBITED</strong>: Enables the lock to transfer a domain name to another Alibaba Cloud account.</li>
+             * <li><strong>ORDER_ACTIVATE</strong>: Creates a registration order.</li>
+             * <li><strong>ORDER_RENEW</strong>: Creates a renewal order.</li>
+             * <li><strong>ORDER_REDEEM</strong>: Creates a redemption order.</li>
+             * <li><strong>CREATE_DNSHOST</strong>: Creates a DNS host.</li>
+             * <li><strong>UPDATE_DNSHOST</strong>: Updates a DNS host.</li>
+             * <li><strong>UPDATE_REGISTRANT_CONTACT</strong>: Modifies registrant contact information.</li>
+             * <li><strong>DELETE_DOMAIN</strong>: Deletes a domain name.</li>
+             * <li><strong>SYNC_DNSHOST</strong>: DNS host synchronization.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -438,10 +438,10 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task Type description.</p>
+             * <p>The description of the task type.</p>
              * 
              * <strong>example:</strong>
-             * <p>修改DNS</p>
+             * <p>Modify DNS</p>
              */
             public Builder taskTypeDescription(String taskTypeDescription) {
                 this.taskTypeDescription = taskTypeDescription;
@@ -599,7 +599,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>User IP address when the job was submitted.</p>
+             * <p>The IP address of the user when the task was submitted.</p>
              * 
              * <strong>example:</strong>
              * <p>127.0.0.1</p>
@@ -610,7 +610,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Creation Time of the job.</p>
+             * <p>The time when the task was created. The time format is determined by the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>2017-10-27 13:07:07</p>
@@ -621,7 +621,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Creation Time of the job.</p>
+             * <p>The time when the task was created.</p>
              * 
              * <strong>example:</strong>
              * <p>1509080827000</p>
@@ -632,7 +632,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Job number.</p>
+             * <p>The task number.</p>
              * 
              * <strong>example:</strong>
              * <p>8f112aa1-98be-48c3-82f8-test</p>
@@ -643,7 +643,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Number of domain names included in the job.</p>
+             * <p>The number of domain names included in the task.</p>
              * 
              * <strong>example:</strong>
              * <p>15</p>
@@ -654,11 +654,11 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task Status. Valid values:  </p>
+             * <p>The task status. Valid values:</p>
              * <ul>
-             * <li><strong>WAITING_EXECUTE</strong>: Waiting to execute;  </li>
-             * <li><strong>EXECUTING</strong>: Executing;  </li>
-             * <li><strong>COMPLETE</strong>: Execution completed.</li>
+             * <li><strong>WAITING_EXECUTE</strong>: Pending.</li>
+             * <li><strong>EXECUTING</strong>: In progress.</li>
+             * <li><strong>COMPLETE</strong>: Completed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -670,11 +670,11 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Job status code. Valid values:  </p>
+             * <p>The task status code. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: Waiting to execute;  </li>
-             * <li><strong>2</strong>: Executing;  </li>
-             * <li><strong>3</strong>: Execution completed.</li>
+             * <li><strong>1</strong>: Pending.</li>
+             * <li><strong>2</strong>: In progress.</li>
+             * <li><strong>3</strong>: Completed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -686,24 +686,24 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task Type. Valid values:  </p>
+             * <p>The node type. Valid values:</p>
              * <ul>
-             * <li><strong>CHG_HOLDER</strong>: Modify registrant information;  </li>
-             * <li><strong>CHG_DNS</strong>: Modify DNS;  </li>
-             * <li><strong>SET_WHOIS_PROTECT</strong>: Enable privacy protection;  </li>
-             * <li><strong>UPDATE_ADMIN_CONTACT</strong>: Modify administrative contact information;  </li>
-             * <li><strong>UPDATE_BILLING_CONTACT</strong>: Modify billing contact information;  </li>
-             * <li><strong>UPDATE_TECH_CONTACT</strong>: Modify technical contact information;  </li>
-             * <li><strong>SET_UPDATE_PROHIBITED</strong>: Enable domain name Edit Lock;  </li>
-             * <li><strong>SET_TRANSFER_PROHIBITED</strong>: Enable domain name transfer lock;  </li>
-             * <li><strong>ORDER_ACTIVATE</strong>: Create a registration order;  </li>
-             * <li><strong>ORDER_RENEW</strong>: Create a renewal order;  </li>
-             * <li><strong>ORDER_REDEEM</strong>: Create a redemption order;  </li>
-             * <li><strong>CREATE_DNSHOST</strong>: Create a DNS host;  </li>
-             * <li><strong>UPDATE_DNSHOST</strong>: Update a DNS host;  </li>
-             * <li><strong>UPDATE_REGISTRANT_CONTACT</strong>: Modify registrant contact information;  </li>
-             * <li><strong>DELETE_DOMAIN</strong>: Delete a domain name;  </li>
-             * <li><strong>SYNC_DNSHOST</strong>: Synchronize DNS host.</li>
+             * <li><strong>CHG_HOLDER</strong>: Modifies registrant information.</li>
+             * <li><strong>CHG_DNS</strong>: Modifies DNS settings.</li>
+             * <li><strong>SET_WHOIS_PROTECT</strong>: Enables privacy protection.</li>
+             * <li><strong>UPDATE_ADMIN_CONTACT</strong>: Modifies administrator contact information.</li>
+             * <li><strong>UPDATE_BILLING_CONTACT</strong>: Modifies billing contact information.</li>
+             * <li><strong>UPDATE_TECH_CONTACT</strong>: Modifies technical contact information.</li>
+             * <li><strong>SET_UPDATE_PROHIBITED</strong>: Enables the domain name security lock.</li>
+             * <li><strong>SET_TRANSFER_PROHIBITED</strong>: Enables the lock to transfer a domain name to another Alibaba Cloud account.</li>
+             * <li><strong>ORDER_ACTIVATE</strong>: Creates a registration order.</li>
+             * <li><strong>ORDER_RENEW</strong>: Creates a renewal order.</li>
+             * <li><strong>ORDER_REDEEM</strong>: Creates a redemption order.</li>
+             * <li><strong>CREATE_DNSHOST</strong>: Creates a DNS host.</li>
+             * <li><strong>UPDATE_DNSHOST</strong>: Updates a DNS host.</li>
+             * <li><strong>UPDATE_REGISTRANT_CONTACT</strong>: Modifies registrant contact information.</li>
+             * <li><strong>DELETE_DOMAIN</strong>: Deletes a domain name.</li>
+             * <li><strong>SYNC_DNSHOST</strong>: DNS host synchronization.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -715,10 +715,10 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task type description.</p>
+             * <p>The description of the task type.</p>
              * 
              * <strong>example:</strong>
-             * <p>修改DNS</p>
+             * <p>Modify DNS</p>
              */
             public Builder taskTypeDescription(String taskTypeDescription) {
                 this.taskTypeDescription = taskTypeDescription;
@@ -876,7 +876,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>User IP address when submitting the task.</p>
+             * <p>The IP address of the user when the task was submitted.</p>
              * 
              * <strong>example:</strong>
              * <p>127.0.0.1</p>
@@ -887,7 +887,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task creation time.</p>
+             * <p>The time when the task was created. The time format is determined by the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>2017-11-01 17:22:51</p>
@@ -898,7 +898,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task creation time.</p>
+             * <p>The time when the task was created.</p>
              * 
              * <strong>example:</strong>
              * <p>1509528171000</p>
@@ -909,7 +909,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Job number.</p>
+             * <p>The task number.</p>
              * 
              * <strong>example:</strong>
              * <p>aa634d3f-927e-4d17-9d2c-test</p>
@@ -920,7 +920,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Number of domain names included in the job.</p>
+             * <p>The number of domain names included in the task.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -931,11 +931,11 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task status. Valid values:</p>
+             * <p>The task status. Valid values:</p>
              * <ul>
-             * <li><strong>WAITING_EXECUTE</strong>: Waiting for execution;</li>
-             * <li><strong>EXECUTING</strong>: Executing;</li>
-             * <li><strong>COMPLETE</strong>: Execution completed.</li>
+             * <li><strong>WAITING_EXECUTE</strong>: Pending.</li>
+             * <li><strong>EXECUTING</strong>: In progress.</li>
+             * <li><strong>COMPLETE</strong>: Completed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -947,11 +947,11 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task status code. Valid values:</p>
+             * <p>The task status code. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: Waiting for execution;</li>
-             * <li><strong>2</strong>: Executing;</li>
-             * <li><strong>3</strong>: Execution completed.</li>
+             * <li><strong>1</strong>: Pending.</li>
+             * <li><strong>2</strong>: In progress.</li>
+             * <li><strong>3</strong>: Completed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -963,24 +963,24 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task Type. Valid values:</p>
+             * <p>The node type. Valid values:</p>
              * <ul>
-             * <li><strong>CHG_HOLDER</strong>: Modify owner information;</li>
-             * <li><strong>CHG_DNS</strong>: Modify DNS;</li>
-             * <li><strong>SET_WHOIS_PROTECT</strong>: Enable privacy protection;</li>
-             * <li><strong>UPDATE_ADMIN_CONTACT</strong>: Modify administrative contact information;</li>
-             * <li><strong>UPDATE_BILLING_CONTACT</strong>: Modify billing contact information;</li>
-             * <li><strong>UPDATE_TECH_CONTACT</strong>: Modify technical contact information;</li>
-             * <li><strong>SET_UPDATE_PROHIBITED</strong>: Enable domain name edit lock;</li>
-             * <li><strong>SET_TRANSFER_PROHIBITED</strong>: Enable domain name transfer lock;</li>
-             * <li><strong>ORDER_ACTIVATE</strong>: Create a registration order;</li>
-             * <li><strong>ORDER_RENEW</strong>: Create a renewal order;</li>
-             * <li><strong>ORDER_REDEEM</strong>: Create a redemption order;</li>
-             * <li><strong>CREATE_DNSHOST</strong>: Create a DNS host;</li>
-             * <li><strong>UPDATE_DNSHOST</strong>: Update a DNS host;</li>
-             * <li><strong>UPDATE_REGISTRANT_CONTACT</strong>: Modify registrant contact information;</li>
-             * <li><strong>DELETE_DOMAIN</strong>: Delete a domain name;</li>
-             * <li><strong>SYNC_DNSHOST</strong>: Synchronize a DNS host.</li>
+             * <li><strong>CHG_HOLDER</strong>: Modifies registrant information.</li>
+             * <li><strong>CHG_DNS</strong>: Modifies DNS settings.</li>
+             * <li><strong>SET_WHOIS_PROTECT</strong>: Enables privacy protection.</li>
+             * <li><strong>UPDATE_ADMIN_CONTACT</strong>: Modifies administrator contact information.</li>
+             * <li><strong>UPDATE_BILLING_CONTACT</strong>: Modifies billing contact information.</li>
+             * <li><strong>UPDATE_TECH_CONTACT</strong>: Modifies technical contact information.</li>
+             * <li><strong>SET_UPDATE_PROHIBITED</strong>: Enables the domain name security lock.</li>
+             * <li><strong>SET_TRANSFER_PROHIBITED</strong>: Enables the lock to transfer a domain name to another Alibaba Cloud account.</li>
+             * <li><strong>ORDER_ACTIVATE</strong>: Creates a registration order.</li>
+             * <li><strong>ORDER_RENEW</strong>: Creates a renewal order.</li>
+             * <li><strong>ORDER_REDEEM</strong>: Creates a redemption order.</li>
+             * <li><strong>CREATE_DNSHOST</strong>: Creates a DNS host.</li>
+             * <li><strong>UPDATE_DNSHOST</strong>: Updates a DNS host.</li>
+             * <li><strong>UPDATE_REGISTRANT_CONTACT</strong>: Modifies registrant contact information.</li>
+             * <li><strong>DELETE_DOMAIN</strong>: Deletes a domain name.</li>
+             * <li><strong>SYNC_DNSHOST</strong>: DNS host synchronization.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -992,10 +992,10 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task type description.</p>
+             * <p>The description of the task type.</p>
              * 
              * <strong>example:</strong>
-             * <p>修改DNS</p>
+             * <p>Modify DNS</p>
              */
             public Builder taskTypeDescription(String taskTypeDescription) {
                 this.taskTypeDescription = taskTypeDescription;
@@ -1153,7 +1153,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>User IP address when submitting the job.</p>
+             * <p>The IP address of the user when the task was submitted.</p>
              * 
              * <strong>example:</strong>
              * <p>127.0.0.1</p>
@@ -1164,7 +1164,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Job creation time.</p>
+             * <p>The time when the task was created. The time format is determined by the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).</p>
              * 
              * <strong>example:</strong>
              * <p>2017-11-01 17:19:47</p>
@@ -1175,7 +1175,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Job creation time.</p>
+             * <p>The time when the task was created.</p>
              * 
              * <strong>example:</strong>
              * <p>1509527987000</p>
@@ -1186,7 +1186,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task number.</p>
+             * <p>The task number.</p>
              * 
              * <strong>example:</strong>
              * <p>f9baa3d5-33b9-4c81-8847-test</p>
@@ -1197,7 +1197,7 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Number of domain names included in the job.</p>
+             * <p>The number of domain names included in the task.</p>
              * 
              * <strong>example:</strong>
              * <p>15</p>
@@ -1208,11 +1208,11 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task Status. Valid values:  </p>
+             * <p>The task status. Valid values:</p>
              * <ul>
-             * <li><strong>WAITING_EXECUTE</strong>: Waiting for execution;  </li>
-             * <li><strong>EXECUTING</strong>: Executing;  </li>
-             * <li><strong>COMPLETE</strong>: Execution completed.</li>
+             * <li><strong>WAITING_EXECUTE</strong>: Pending.</li>
+             * <li><strong>EXECUTING</strong>: In progress.</li>
+             * <li><strong>COMPLETE</strong>: Completed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1224,11 +1224,11 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task status code. Valid values:  </p>
+             * <p>The task status code. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: Waiting for execution;  </li>
-             * <li><strong>2</strong>: Executing;  </li>
-             * <li><strong>3</strong>: Execution completed.</li>
+             * <li><strong>1</strong>: Pending.</li>
+             * <li><strong>2</strong>: In progress.</li>
+             * <li><strong>3</strong>: Completed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1240,24 +1240,24 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task Type. Valid values:  </p>
+             * <p>The node type. Valid values:</p>
              * <ul>
-             * <li><strong>CHG_HOLDER</strong>: Modify registrant information;  </li>
-             * <li><strong>CHG_DNS</strong>: Modify DNS;  </li>
-             * <li><strong>SET_WHOIS_PROTECT</strong>: Enable privacy protection;  </li>
-             * <li><strong>UPDATE_ADMIN_CONTACT</strong>: Update administrative contact;  </li>
-             * <li><strong>UPDATE_BILLING_CONTACT</strong>: Update billing contact;  </li>
-             * <li><strong>UPDATE_TECH_CONTACT</strong>: Update technical contact;  </li>
-             * <li><strong>SET_UPDATE_PROHIBITED</strong>: Enable domain name edit lock;  </li>
-             * <li><strong>SET_TRANSFER_PROHIBITED</strong>: Enable domain name transfer lock;  </li>
-             * <li><strong>ORDER_ACTIVATE</strong>: Create a registration order;  </li>
-             * <li><strong>ORDER_RENEW</strong>: Create a renewal order;  </li>
-             * <li><strong>ORDER_REDEEM</strong>: Create a redemption order;  </li>
-             * <li><strong>CREATE_DNSHOST</strong>: Create a DNS host;  </li>
-             * <li><strong>UPDATE_DNSHOST</strong>: Update a DNS host;  </li>
-             * <li><strong>UPDATE_REGISTRANT_CONTACT</strong>: Update registrant contact;  </li>
-             * <li><strong>DELETE_DOMAIN</strong>: Delete a domain name;  </li>
-             * <li><strong>SYNC_DNSHOST</strong>: Synchronize DNS host.</li>
+             * <li><strong>CHG_HOLDER</strong>: Modifies registrant information.</li>
+             * <li><strong>CHG_DNS</strong>: Modifies DNS settings.</li>
+             * <li><strong>SET_WHOIS_PROTECT</strong>: Enables privacy protection.</li>
+             * <li><strong>UPDATE_ADMIN_CONTACT</strong>: Modifies administrator contact information.</li>
+             * <li><strong>UPDATE_BILLING_CONTACT</strong>: Modifies billing contact information.</li>
+             * <li><strong>UPDATE_TECH_CONTACT</strong>: Modifies technical contact information.</li>
+             * <li><strong>SET_UPDATE_PROHIBITED</strong>: Enables the domain name security lock.</li>
+             * <li><strong>SET_TRANSFER_PROHIBITED</strong>: Enables the lock to transfer a domain name to another Alibaba Cloud account.</li>
+             * <li><strong>ORDER_ACTIVATE</strong>: Creates a registration order.</li>
+             * <li><strong>ORDER_RENEW</strong>: Creates a renewal order.</li>
+             * <li><strong>ORDER_REDEEM</strong>: Creates a redemption order.</li>
+             * <li><strong>CREATE_DNSHOST</strong>: Creates a DNS host.</li>
+             * <li><strong>UPDATE_DNSHOST</strong>: Updates a DNS host.</li>
+             * <li><strong>UPDATE_REGISTRANT_CONTACT</strong>: Modifies registrant contact information.</li>
+             * <li><strong>DELETE_DOMAIN</strong>: Deletes a domain name.</li>
+             * <li><strong>SYNC_DNSHOST</strong>: DNS host synchronization.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1269,10 +1269,10 @@ public class QueryTaskInfoHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Task type description.</p>
+             * <p>The description of the task type.</p>
              * 
              * <strong>example:</strong>
-             * <p>修改DNS</p>
+             * <p>Modify DNS</p>
              */
             public Builder taskTypeDescription(String taskTypeDescription) {
                 this.taskTypeDescription = taskTypeDescription;

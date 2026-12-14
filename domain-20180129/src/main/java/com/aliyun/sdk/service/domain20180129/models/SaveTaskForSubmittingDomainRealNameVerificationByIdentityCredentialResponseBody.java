@@ -67,7 +67,10 @@ public class SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredential
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>51D584A2-0CCD-4336-AD7D-1AD4C67B5545</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -76,6 +79,9 @@ public class SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredential
 
         /**
          * <p>The task ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>f1382d65-bab3-48ae-b61f-6680cc3595bf</p>
          */
         public Builder taskNo(String taskNo) {
             this.taskNo = taskNo;

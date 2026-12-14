@@ -74,8 +74,10 @@ public class GetOperationOssUploadPolicyRequest extends Request {
         } 
 
         /**
-         * <p>Review type. Valid value:  </p>
-         * <p><strong>1</strong>: Offline domain name transfer.</p>
+         * <p>The audit type. Valid values:</p>
+         * <ul>
+         * <li><strong>1</strong>: Offline domain name transfer.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,9 +90,9 @@ public class GetOperationOssUploadPolicyRequest extends Request {
         }
 
         /**
-         * <p>Language of error messages returned by the API. Valid values:  </p>
+         * <p>The language of the error message returned by the API. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.  </li>
+         * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
          * </ul>
          * <p>Default value: <strong>en</strong>.</p>

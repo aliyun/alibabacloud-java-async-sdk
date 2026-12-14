@@ -67,7 +67,7 @@ public class SaveBatchTaskForTransferProhibitionLockResponseBody extends TeaMode
         } 
 
         /**
-         * <p>The unique ID generated for the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>F51977F9-2B40-462B-BCCD-CF5BB1E9DB56</p>

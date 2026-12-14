@@ -125,7 +125,7 @@ public class QueryIntlFixedPriceOrderListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -137,7 +137,7 @@ public class QueryIntlFixedPriceOrderListRequest extends Request {
         }
 
         /**
-         * <p>The order status.</p>
+         * <p>The status.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
