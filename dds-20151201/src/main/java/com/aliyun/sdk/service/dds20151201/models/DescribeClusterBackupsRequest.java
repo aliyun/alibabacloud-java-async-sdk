@@ -316,9 +316,9 @@ public class DescribeClusterBackupsRequest extends Request {
         }
 
         /**
-         * <p>The region where the cross-region backup resides.</p>
+         * <p>The region where the geo-redundancy backup resides.</p>
          * <blockquote>
-         * <p>This parameter is required when you query cross-region backups.</p>
+         * <p>This parameter is required when you query geo-redundancy backups.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -443,7 +443,7 @@ public class DescribeClusterBackupsRequest extends Request {
          * <blockquote>
          * <ul>
          * <li>This parameter is required when you query the backup sets of a released instance.</li>
-         * <li>This parameter is required when you query cross-region backups.</li>
+         * <li>This parameter is required when you query geo-redundancy backups.</li>
          * </ul>
          * </blockquote>
          * 

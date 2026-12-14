@@ -114,7 +114,7 @@ public class DescribeBinlogFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -125,7 +125,7 @@ public class DescribeBinlogFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the returned results.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -136,7 +136,7 @@ public class DescribeBinlogFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>F8CA8312-530A-413A-9129-F2BB32A8D404</p>
@@ -147,7 +147,7 @@ public class DescribeBinlogFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of binlog files found.</p>
+         * <p>The total number of binary log files.</p>
          * 
          * <strong>example:</strong>
          * <p>240</p>

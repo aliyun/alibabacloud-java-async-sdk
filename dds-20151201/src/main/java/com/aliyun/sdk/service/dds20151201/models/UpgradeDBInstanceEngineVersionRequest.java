@@ -22,9 +22,17 @@ public class UpgradeDBInstanceEngineVersionRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClientToken")
+    private String clientToken;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DBInstanceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String DBInstanceId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("EngineVersion")
@@ -55,7 +63,9 @@ public class UpgradeDBInstanceEngineVersionRequest extends Request {
     private UpgradeDBInstanceEngineVersionRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
+        this.clientToken = builder.clientToken;
         this.DBInstanceId = builder.DBInstanceId;
+        this.dryRun = builder.dryRun;
         this.engineVersion = builder.engineVersion;
         this.ownerAccount = builder.ownerAccount;
         this.ownerId = builder.ownerId;
@@ -85,10 +95,24 @@ public class UpgradeDBInstanceEngineVersionRequest extends Request {
     }
 
     /**
+     * @return clientToken
+     */
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
+    /**
      * @return DBInstanceId
      */
     public String getDBInstanceId() {
         return this.DBInstanceId;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -135,7 +159,9 @@ public class UpgradeDBInstanceEngineVersionRequest extends Request {
 
     public static final class Builder extends Request.Builder<UpgradeDBInstanceEngineVersionRequest, Builder> {
         private String regionId; 
+        private String clientToken; 
         private String DBInstanceId; 
+        private Boolean dryRun; 
         private String engineVersion; 
         private String ownerAccount; 
         private Long ownerId; 
@@ -150,7 +176,9 @@ public class UpgradeDBInstanceEngineVersionRequest extends Request {
         private Builder(UpgradeDBInstanceEngineVersionRequest request) {
             super(request);
             this.regionId = request.regionId;
+            this.clientToken = request.clientToken;
             this.DBInstanceId = request.DBInstanceId;
+            this.dryRun = request.dryRun;
             this.engineVersion = request.engineVersion;
             this.ownerAccount = request.ownerAccount;
             this.ownerId = request.ownerId;
@@ -169,7 +197,19 @@ public class UpgradeDBInstanceEngineVersionRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance.</p>
+         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests and contains a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwertyui1234567</p>
+         */
+        public Builder clientToken(String clientToken) {
+            this.putQueryParameter("ClientToken", clientToken);
+            this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -182,9 +222,22 @@ public class UpgradeDBInstanceEngineVersionRequest extends Request {
         }
 
         /**
-         * <p>The database version to which you want to upgrade. Valid values: <strong>3.4</strong>, <strong>4.0</strong>, and <strong>4.2</strong>.</p>
+         * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+         * <ul>
+         * <li>true: Performs a dry run without actually calling the operation. The system checks items such as request parameters, request format, business limits, and inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</li>
+         * <li>false (default): Sends a normal request and directly executes the operation after the check succeeds.</li>
+         * </ul>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
+            return this;
+        }
+
+        /**
+         * <p>The target database version for the upgrade.</p>
          * <blockquote>
-         * <p>This database version must be later than the current database version of the instance.</p>
+         * <p>The storage engine of the instance imposes constraints on the selection of database versions. For more information, see <a href="https://help.aliyun.com/document_detail/398673.html">MongoDB database version upgrade instructions</a>. You can also call the <a href="https://help.aliyun.com/document_detail/468471.html">DescribeAvailableEngineVersion</a> operation to query the versions to which the instance can be upgraded.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -234,12 +287,10 @@ public class UpgradeDBInstanceEngineVersionRequest extends Request {
         }
 
         /**
-         * <p>The time when to perform the upgrade. Valid values:</p>
+         * <p>The upgrade mode for the instance version. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: immediately performs the upgrade.</p>
-         * </li>
-         * <li><p><strong>1</strong>: performs the upgrade during the maintenance window.</p>
-         * </li>
+         * <li>0: Immediate upgrade.</li>
+         * <li>1: Upgrade within the maintenance window.</li>
          * </ul>
          * 
          * <strong>example:</strong>

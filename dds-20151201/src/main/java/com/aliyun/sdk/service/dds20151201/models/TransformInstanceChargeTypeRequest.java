@@ -39,8 +39,16 @@ public class TransformInstanceChargeTypeRequest extends Request {
     private String chargeType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClientToken")
+    private String clientToken;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("CouponNo")
     private String couponNo;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
@@ -78,7 +86,9 @@ public class TransformInstanceChargeTypeRequest extends Request {
         this.autoRenew = builder.autoRenew;
         this.businessInfo = builder.businessInfo;
         this.chargeType = builder.chargeType;
+        this.clientToken = builder.clientToken;
         this.couponNo = builder.couponNo;
+        this.dryRun = builder.dryRun;
         this.instanceId = builder.instanceId;
         this.ownerAccount = builder.ownerAccount;
         this.ownerId = builder.ownerId;
@@ -137,10 +147,24 @@ public class TransformInstanceChargeTypeRequest extends Request {
     }
 
     /**
+     * @return clientToken
+     */
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
+    /**
      * @return couponNo
      */
     public String getCouponNo() {
         return this.couponNo;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -198,7 +222,9 @@ public class TransformInstanceChargeTypeRequest extends Request {
         private String autoRenew; 
         private String businessInfo; 
         private String chargeType; 
+        private String clientToken; 
         private String couponNo; 
+        private Boolean dryRun; 
         private String instanceId; 
         private String ownerAccount; 
         private Long ownerId; 
@@ -218,7 +244,9 @@ public class TransformInstanceChargeTypeRequest extends Request {
             this.autoRenew = request.autoRenew;
             this.businessInfo = request.businessInfo;
             this.chargeType = request.chargeType;
+            this.clientToken = request.clientToken;
             this.couponNo = request.couponNo;
+            this.dryRun = request.dryRun;
             this.instanceId = request.instanceId;
             this.ownerAccount = request.ownerAccount;
             this.ownerId = request.ownerId;
@@ -238,14 +266,12 @@ public class TransformInstanceChargeTypeRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether automatic payment is enabled for the order. Valid values:</p>
+         * <p>Specifies whether the order is automatically paid. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: enables automatic payment for the order.</li>
-         * <li><strong>false</strong>: requires manual payment for the order.</li>
+         * <li><strong>true</strong>: The order is automatically paid.</li>
+         * <li><strong>false</strong>: The order is manually paid.</li>
          * </ul>
-         * <blockquote>
          * <p>Default value: <strong>true</strong>.</p>
-         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -262,9 +288,7 @@ public class TransformInstanceChargeTypeRequest extends Request {
          * <li><strong>true</strong>: enables auto-renewal.</li>
          * <li><strong>false</strong>: disables auto-renewal.</li>
          * </ul>
-         * <blockquote>
          * <p>Default value: <strong>false</strong>.</p>
-         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -276,7 +300,7 @@ public class TransformInstanceChargeTypeRequest extends Request {
         }
 
         /**
-         * <p>The additional parameter for business information.</p>
+         * <p>The additional business information.</p>
          * 
          * <strong>example:</strong>
          * <p>{“ActivityId&quot;:&quot;000000000&quot;}</p>
@@ -305,6 +329,18 @@ public class TransformInstanceChargeTypeRequest extends Request {
         }
 
         /**
+         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwertyui1234567</p>
+         */
+        public Builder clientToken(String clientToken) {
+            this.putQueryParameter("ClientToken", clientToken);
+            this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
          * <p>Specifies whether to use a coupon. Valid values:</p>
          * <ul>
          * <li><strong>default</strong> or <strong>null</strong> (default): uses a coupon.</li>
@@ -317,6 +353,19 @@ public class TransformInstanceChargeTypeRequest extends Request {
         public Builder couponNo(String couponNo) {
             this.putQueryParameter("CouponNo", couponNo);
             this.couponNo = couponNo;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+         * <ul>
+         * <li>true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.</li>
+         * <li>false (default): sends the request. If the request passes the dry run, the system performs the operation.</li>
+         * </ul>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
             return this;
         }
 
@@ -372,8 +421,8 @@ public class TransformInstanceChargeTypeRequest extends Request {
         /**
          * <p>The unit of the subscription duration. Valid values:</p>
          * <ul>
-         * <li><strong>Month</strong>: months.</li>
-         * <li><strong>Year</strong>: years.</li>
+         * <li><strong>Month</strong>: month.</li>
+         * <li><strong>Year</strong>: year.</li>
          * </ul>
          * <p>Default value: Month.</p>
          * 

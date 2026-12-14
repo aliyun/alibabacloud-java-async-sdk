@@ -1037,6 +1037,9 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CurrentKernelVersion")
         private String currentKernelVersion;
 
+        @com.aliyun.core.annotation.NameInMap("DrainStatus")
+        private String drainStatus;
+
         @com.aliyun.core.annotation.NameInMap("EbsBandwidth")
         private Integer ebsBandwidth;
 
@@ -1088,6 +1091,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         private ShardAttribute(Builder builder) {
             this.connectString = builder.connectString;
             this.currentKernelVersion = builder.currentKernelVersion;
+            this.drainStatus = builder.drainStatus;
             this.ebsBandwidth = builder.ebsBandwidth;
             this.ebsIOPS = builder.ebsIOPS;
             this.ecsBandwidth = builder.ecsBandwidth;
@@ -1126,6 +1130,13 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
          */
         public String getCurrentKernelVersion() {
             return this.currentKernelVersion;
+        }
+
+        /**
+         * @return drainStatus
+         */
+        public String getDrainStatus() {
+            return this.drainStatus;
         }
 
         /**
@@ -1243,6 +1254,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public static final class Builder {
             private String connectString; 
             private String currentKernelVersion; 
+            private String drainStatus; 
             private Integer ebsBandwidth; 
             private Integer ebsIOPS; 
             private Integer ecsBandwidth; 
@@ -1266,6 +1278,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
             private Builder(ShardAttribute model) {
                 this.connectString = model.connectString;
                 this.currentKernelVersion = model.currentKernelVersion;
+                this.drainStatus = model.drainStatus;
                 this.ebsBandwidth = model.ebsBandwidth;
                 this.ebsIOPS = model.ebsIOPS;
                 this.ecsBandwidth = model.ecsBandwidth;
@@ -1297,6 +1310,17 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
              */
             public Builder currentKernelVersion(String currentKernelVersion) {
                 this.currentKernelVersion = currentKernelVersion;
+                return this;
+            }
+
+            /**
+             * <p>draining：数据迁移中；drained：数据已迁空。未返回时不能据此认定迁移完成。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>draining</p>
+             */
+            public Builder drainStatus(String drainStatus) {
+                this.drainStatus = drainStatus;
                 return this;
             }
 

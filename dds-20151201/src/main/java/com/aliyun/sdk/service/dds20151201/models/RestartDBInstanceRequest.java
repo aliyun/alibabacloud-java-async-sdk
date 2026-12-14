@@ -22,9 +22,17 @@ public class RestartDBInstanceRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClientToken")
+    private String clientToken;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DBInstanceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String DBInstanceId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("NodeId")
@@ -61,7 +69,9 @@ public class RestartDBInstanceRequest extends Request {
     private RestartDBInstanceRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
+        this.clientToken = builder.clientToken;
         this.DBInstanceId = builder.DBInstanceId;
+        this.dryRun = builder.dryRun;
         this.nodeId = builder.nodeId;
         this.nodeType = builder.nodeType;
         this.ownerAccount = builder.ownerAccount;
@@ -93,10 +103,24 @@ public class RestartDBInstanceRequest extends Request {
     }
 
     /**
+     * @return clientToken
+     */
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
+    /**
      * @return DBInstanceId
      */
     public String getDBInstanceId() {
         return this.DBInstanceId;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -157,7 +181,9 @@ public class RestartDBInstanceRequest extends Request {
 
     public static final class Builder extends Request.Builder<RestartDBInstanceRequest, Builder> {
         private String regionId; 
+        private String clientToken; 
         private String DBInstanceId; 
+        private Boolean dryRun; 
         private String nodeId; 
         private String nodeType; 
         private String ownerAccount; 
@@ -174,7 +200,9 @@ public class RestartDBInstanceRequest extends Request {
         private Builder(RestartDBInstanceRequest request) {
             super(request);
             this.regionId = request.regionId;
+            this.clientToken = request.clientToken;
             this.DBInstanceId = request.DBInstanceId;
+            this.dryRun = request.dryRun;
             this.nodeId = request.nodeId;
             this.nodeType = request.nodeType;
             this.ownerAccount = request.ownerAccount;
@@ -195,7 +223,19 @@ public class RestartDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. Before calling this operation, ensure that the instance is in the Running state. You can check the current status of the instance by checking the DBInstanceStatus field returned by the DescribeDBInstanceAttribute operation.</p>
+         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwertyui1234567</p>
+         */
+        public Builder clientToken(String clientToken) {
+            this.putQueryParameter("ClientToken", clientToken);
+            this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
+         * <p>The instance ID. Before you invoke this operation, the instance must be in the Running state. You can invoke the DescribeDBInstanceAttribute operation and check the DBInstanceStatus field in the response to confirm the current state of the instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -204,6 +244,19 @@ public class RestartDBInstanceRequest extends Request {
         public Builder DBInstanceId(String DBInstanceId) {
             this.putQueryParameter("DBInstanceId", DBInstanceId);
             this.DBInstanceId = DBInstanceId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+         * <ul>
+         * <li>true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
+         * <li>false: sends a normal request. If the request passes the check, the operation is directly performed. Default value: false.</li>
+         * </ul>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
             return this;
         }
 
@@ -258,7 +311,7 @@ public class RestartDBInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to restart mongos nodes in parallel. This parameter takes effect only when multiple mongos nodes are restarted in a batch.</p>
+         * <p>Specifies whether to restart mongos nodes in parallel. This parameter takes effect only when multiple mongos nodes are restarted at a time.</p>
          */
         public Builder parallelRestartMongos(Boolean parallelRestartMongos) {
             this.putQueryParameter("ParallelRestartMongos", parallelRestartMongos);
@@ -287,8 +340,8 @@ public class RestartDBInstanceRequest extends Request {
         /**
          * <p>The time when the instance is restarted. Valid values:</p>
          * <ul>
-         * <li>0: Restarts the instance immediately.</li>
-         * <li>1: Restarts the instance within the O&amp;M window.</li>
+         * <li>0: restarts the instance immediately.</li>
+         * <li>1: restarts the instance within the O&amp;M window.</li>
          * </ul>
          * 
          * <strong>example:</strong>

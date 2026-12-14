@@ -187,7 +187,7 @@ public class DescribeAvailabilityZonesResponseBody extends TeaModel {
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>杭州 可用区H</p>
+             * <p>Hangzhou Zone H</p>
              */
             public Builder zoneName(String zoneName) {
                 this.zoneName = zoneName;

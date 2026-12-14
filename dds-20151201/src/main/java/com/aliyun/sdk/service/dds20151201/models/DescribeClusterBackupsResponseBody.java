@@ -114,7 +114,7 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries returned for the request.</p>
+         * <p>The maximum number of entries returned for the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -326,6 +326,9 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ExtraInfo")
         private ExtraInfo extraInfo;
 
+        @com.aliyun.core.annotation.NameInMap("HasSearchBackup")
+        private Boolean hasSearchBackup;
+
         @com.aliyun.core.annotation.NameInMap("InstanceName")
         private String instanceName;
 
@@ -342,6 +345,7 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
             this.backupStartTime = builder.backupStartTime;
             this.backupStatus = builder.backupStatus;
             this.extraInfo = builder.extraInfo;
+            this.hasSearchBackup = builder.hasSearchBackup;
             this.instanceName = builder.instanceName;
             this.isAvail = builder.isAvail;
         }
@@ -418,6 +422,13 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
         }
 
         /**
+         * @return hasSearchBackup
+         */
+        public Boolean getHasSearchBackup() {
+            return this.hasSearchBackup;
+        }
+
+        /**
          * @return instanceName
          */
         public String getInstanceName() {
@@ -441,6 +452,7 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
             private String backupStartTime; 
             private String backupStatus; 
             private ExtraInfo extraInfo; 
+            private Boolean hasSearchBackup; 
             private String instanceName; 
             private String isAvail; 
 
@@ -457,6 +469,7 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
                 this.backupStartTime = model.backupStartTime;
                 this.backupStatus = model.backupStatus;
                 this.extraInfo = model.extraInfo;
+                this.hasSearchBackup = model.hasSearchBackup;
                 this.instanceName = model.instanceName;
                 this.isAvail = model.isAvail;
             } 
@@ -473,7 +486,7 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
+             * <p>The end time of the current backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-10-16T19:33:20Z</p>
@@ -495,7 +508,7 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The internal endpoint used to download the backup file. If the backup file cannot be downloaded, a null value is returned.</p>
+             * <p>The internal endpoint used to download the backup file. If the backup file cannot be downloaded, an empty value is returned.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://oss.com/xxx">http://oss.com/xxx</a></p>
@@ -528,7 +541,7 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
+             * <p>The start time of the current backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-10-16T19:33:20Z</p>
@@ -562,6 +575,14 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
             }
 
             /**
+             * <p>Indicates whether the shard backup set contains the backup of the Search node.</p>
+             */
+            public Builder hasSearchBackup(Boolean hasSearchBackup) {
+                this.hasSearchBackup = hasSearchBackup;
+                return this;
+            }
+
+            /**
              * <p>The name of the MongoDB shard.</p>
              * 
              * <strong>example:</strong>
@@ -575,8 +596,8 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
             /**
              * <p>Indicates whether the backup set is available. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: unavailable.</li>
-             * <li><strong>1</strong>: available.</li>
+             * <li><strong>0</strong>: Unavailable.</li>
+             * <li><strong>1</strong>: Available.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -685,6 +706,9 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ClusterBackupStatus")
         private String clusterBackupStatus;
 
+        @com.aliyun.core.annotation.NameInMap("Comment")
+        private String comment;
+
         @com.aliyun.core.annotation.NameInMap("EngineVersion")
         private String engineVersion;
 
@@ -707,6 +731,7 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
             this.clusterBackupSize = builder.clusterBackupSize;
             this.clusterBackupStartTime = builder.clusterBackupStartTime;
             this.clusterBackupStatus = builder.clusterBackupStatus;
+            this.comment = builder.comment;
             this.engineVersion = builder.engineVersion;
             this.extraInfo = builder.extraInfo;
             this.isAvail = builder.isAvail;
@@ -785,6 +810,13 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
         }
 
         /**
+         * @return comment
+         */
+        public String getComment() {
+            return this.comment;
+        }
+
+        /**
          * @return engineVersion
          */
         public String getEngineVersion() {
@@ -822,6 +854,7 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
             private String clusterBackupSize; 
             private String clusterBackupStartTime; 
             private String clusterBackupStatus; 
+            private String comment; 
             private String engineVersion; 
             private ClusterBackupsExtraInfo extraInfo; 
             private Integer isAvail; 
@@ -840,6 +873,7 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
                 this.clusterBackupSize = model.clusterBackupSize;
                 this.clusterBackupStartTime = model.clusterBackupStartTime;
                 this.clusterBackupStatus = model.clusterBackupStatus;
+                this.comment = model.comment;
                 this.engineVersion = model.engineVersion;
                 this.extraInfo = model.extraInfo;
                 this.isAvail = model.isAvail;
@@ -849,14 +883,14 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
             /**
              * <p>The status of the attached log backup. Valid values:</p>
              * <ul>
-             * <li><strong>Init</strong>: The attached log backup is being initialized.</li>
+             * <li><strong>Init</strong>: Initialized.</li>
              * <li><strong>No_Need</strong>: No attached log backup is required.</li>
              * <li><strong>Running</strong>: The attached log backup is in progress.</li>
-             * <li><strong>Ready</strong>: The attached log backup is complete.</li>
+             * <li><strong>Ready</strong>: The attached log backup is completed.</li>
              * <li><strong>Failed</strong>: The attached log backup fails.</li>
              * </ul>
              * <blockquote>
-             * <p>When the <strong>ClusterBackupStatus</strong> parameter is set to OK, it only indicates that the full backup phase is successful. For cluster instances with log backup enabled, the attached log backup must be complete to perform point-in-time recovery or achieve consistent recovery.</p>
+             * <p>When the <strong>ClusterBackupStatus</strong> parameter is set to OK, it only indicates that the full backup phase is successful. For cluster instances with log backup enabled, the attached log backup must be completed to perform point-in-time recovery or achieve consistent recovery.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -868,7 +902,7 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expire time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
+             * <p>The expire time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.</p>
              * <blockquote>
              * <p>Notice: A value of &quot;9999-01-01T00:00:00Z&quot; indicates long-term retention (LTR).</notice></p>
              * </blockquote>
@@ -882,7 +916,7 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The backup sets of child nodes in a single cluster backup set.</p>
+             * <p>The backup sets of the child nodes in a single cluster backup set.</p>
              */
             public Builder backups(java.util.List<Backups> backups) {
                 this.backups = backups;
@@ -890,7 +924,7 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+             * <p>The end time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-10-16T19:33:20Z</p>
@@ -934,7 +968,7 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+             * <p>The start time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-10-16T19:33:20Z</p>
@@ -952,6 +986,17 @@ public class DescribeClusterBackupsResponseBody extends TeaModel {
              */
             public Builder clusterBackupStatus(String clusterBackupStatus) {
                 this.clusterBackupStatus = clusterBackupStatus;
+                return this;
+            }
+
+            /**
+             * <p>The backup comment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Backup_Comment</p>
+             */
+            public Builder comment(String comment) {
+                this.comment = comment;
                 return this;
             }
 

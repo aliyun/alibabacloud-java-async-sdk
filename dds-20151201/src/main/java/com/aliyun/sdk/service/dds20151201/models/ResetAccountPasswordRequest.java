@@ -261,7 +261,7 @@ public class ResetAccountPasswordRequest extends Request {
         /**
          * <p>The database to which the account belongs.</p>
          * <ul>
-         * <li>The name cannot contain the following characters: \0, /, \, ., space, &quot;, and $.</li>
+         * <li>The name cannot contain the following characters: \0, /, , ., space, &quot;, and $.</li>
          * <li>The name cannot be local.</li>
          * </ul>
          * 

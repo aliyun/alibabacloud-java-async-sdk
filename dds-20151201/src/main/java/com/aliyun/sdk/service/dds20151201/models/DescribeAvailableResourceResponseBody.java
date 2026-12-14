@@ -67,7 +67,7 @@ public class DescribeAvailableResourceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>344EE51D-8850-4935-B68B-58A8F4DCE3BD</p>

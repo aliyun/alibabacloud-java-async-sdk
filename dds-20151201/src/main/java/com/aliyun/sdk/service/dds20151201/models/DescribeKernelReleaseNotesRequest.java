@@ -22,6 +22,10 @@ public class DescribeKernelReleaseNotesRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CharacterType")
+    private String characterType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("KernelVersion")
     private String kernelVersion;
 
@@ -44,6 +48,7 @@ public class DescribeKernelReleaseNotesRequest extends Request {
     private DescribeKernelReleaseNotesRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
+        this.characterType = builder.characterType;
         this.kernelVersion = builder.kernelVersion;
         this.ownerAccount = builder.ownerAccount;
         this.ownerId = builder.ownerId;
@@ -69,6 +74,13 @@ public class DescribeKernelReleaseNotesRequest extends Request {
      */
     public String getRegionId() {
         return this.regionId;
+    }
+
+    /**
+     * @return characterType
+     */
+    public String getCharacterType() {
+        return this.characterType;
     }
 
     /**
@@ -108,6 +120,7 @@ public class DescribeKernelReleaseNotesRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeKernelReleaseNotesRequest, Builder> {
         private String regionId; 
+        private String characterType; 
         private String kernelVersion; 
         private String ownerAccount; 
         private Long ownerId; 
@@ -121,6 +134,7 @@ public class DescribeKernelReleaseNotesRequest extends Request {
         private Builder(DescribeKernelReleaseNotesRequest request) {
             super(request);
             this.regionId = request.regionId;
+            this.characterType = request.characterType;
             this.kernelVersion = request.kernelVersion;
             this.ownerAccount = request.ownerAccount;
             this.ownerId = request.ownerId;
@@ -138,10 +152,22 @@ public class DescribeKernelReleaseNotesRequest extends Request {
         }
 
         /**
-         * <p>The minor engine version of the database. Example: <strong>mongodb_20180522_0.4.8</strong>.</p>
-         * <p>You can obtain the minor engine version in the <strong>Specifications</strong> section on the <strong>Basic Information</strong> page of the instance in the MongoDB console.</p>
+         * <p>The instance type. Set this parameter to &quot;search&quot; to query the minor version information of search nodes. If you do not specify this parameter, the minor version information of regular nodes in the instance is queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>search</p>
+         */
+        public Builder characterType(String characterType) {
+            this.putQueryParameter("CharacterType", characterType);
+            this.characterType = characterType;
+            return this;
+        }
+
+        /**
+         * <p>The minor engine version. Example: <strong>mongodb_20180522_0.4.8</strong>.</p>
+         * <p>You can obtain the <strong>Minor Version</strong> in the <strong>Specifications</strong> section on the <strong>Basic Information</strong> page of the instance in the ApsaraDB for MongoDB console.</p>
          * <blockquote>
-         * <p>This parameter is required. The response includes a list of versions that are later than the specified version.</p>
+         * <p>This parameter is required. The system returns a list of version numbers that are later than the specified version.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

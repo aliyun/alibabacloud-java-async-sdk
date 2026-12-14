@@ -47,6 +47,10 @@ public class ModifyNodeSpecRequest extends Request {
     private String DBInstanceId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("EffectiveTime")
     private String effectiveTime;
 
@@ -121,6 +125,7 @@ public class ModifyNodeSpecRequest extends Request {
         this.clientToken = builder.clientToken;
         this.couponNo = builder.couponNo;
         this.DBInstanceId = builder.DBInstanceId;
+        this.dryRun = builder.dryRun;
         this.effectiveTime = builder.effectiveTime;
         this.fromApp = builder.fromApp;
         this.nodeClass = builder.nodeClass;
@@ -199,6 +204,13 @@ public class ModifyNodeSpecRequest extends Request {
      */
     public String getDBInstanceId() {
         return this.DBInstanceId;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -321,6 +333,7 @@ public class ModifyNodeSpecRequest extends Request {
         private String clientToken; 
         private String couponNo; 
         private String DBInstanceId; 
+        private Boolean dryRun; 
         private String effectiveTime; 
         private String fromApp; 
         private String nodeClass; 
@@ -351,6 +364,7 @@ public class ModifyNodeSpecRequest extends Request {
             this.clientToken = request.clientToken;
             this.couponNo = request.couponNo;
             this.DBInstanceId = request.DBInstanceId;
+            this.dryRun = request.dryRun;
             this.effectiveTime = request.effectiveTime;
             this.fromApp = request.fromApp;
             this.nodeClass = request.nodeClass;
@@ -379,7 +393,7 @@ public class ModifyNodeSpecRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to automatically align the primary node to the primary zone after operations such as specification changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true.</p>
+         * <p>Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true (aligned).</p>
          */
         public Builder alignPrimaryZone(Boolean alignPrimaryZone) {
             this.putQueryParameter("AlignPrimaryZone", alignPrimaryZone);
@@ -390,8 +404,8 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>Specifies whether to enable automatic payment. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong> (default): Automatic payment is enabled. Make sure that your account has sufficient balance.</li>
-         * <li><strong>false</strong>: Manual payment is enabled.</li>
+         * <li><strong>true</strong> (default): Enables automatic payment. Make sure that your account has sufficient balance.</li>
+         * <li><strong>false</strong>: Disables automatic payment and requires manual payment.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -430,8 +444,8 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>Specifies whether to use a coupon. Valid values:</p>
          * <ul>
-         * <li><strong>default</strong> or <strong>null</strong> (default): Use a coupon.</li>
-         * <li><strong>youhuiquan_promotion_option_id_for_blank</strong>: Do not use a coupon.</li>
+         * <li><strong>default</strong> or <strong>null</strong> (default): Uses a coupon.</li>
+         * <li><strong>youhuiquan_promotion_option_id_for_blank</strong>: Does not use a coupon.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -453,6 +467,19 @@ public class ModifyNodeSpecRequest extends Request {
         public Builder DBInstanceId(String DBInstanceId) {
             this.putQueryParameter("DBInstanceId", DBInstanceId);
             this.DBInstanceId = DBInstanceId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+         * <ul>
+         * <li>true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
+         * <li>false (default): Sends the normal request and directly performs the operation after the request passes the check.</li>
+         * </ul>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
             return this;
         }
 
@@ -503,7 +530,7 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>The ID of the shard or mongos node in the sharded cluster instance. You can call the <a href="https://help.aliyun.com/document_detail/62010.html">DescribeDBInstanceAttribute</a> operation to query the node ID.</p>
          * <blockquote>
-         * <p>If the value is a shard node ID, you must also specify the <strong>NodeStorage</strong> parameter.</p>
+         * <p>If you specify a shard node ID, you must also specify the <strong>NodeStorage</strong> parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -517,10 +544,10 @@ public class ModifyNodeSpecRequest extends Request {
         }
 
         /**
-         * <p>The storage space of the shard node. The step size is 10 GB.</p>
+         * <p>The storage space of the shard node. The step size is 10. Unit: GB.</p>
          * <ul>
-         * <li>For local SSDs, valid values: <strong>10</strong> to <strong>2000</strong>.</li>
-         * <li>For PL1 ESSDs, valid values: <strong>20</strong> to <strong>16000</strong>.</li>
+         * <li>Local SSD: <strong>10</strong> to <strong>2000</strong>.</li>
+         * <li>PL1 ESSD: <strong>20</strong> to <strong>16000</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -615,7 +642,7 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>The destination hidden zone for zone migration.</p>
          * <blockquote>
-         * <p>Notice: This parameter is supported only for cloud disk instances.</notice></p>
+         * <p>Notice: Only cloud disk instances are supported.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -630,7 +657,7 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>The destination secondary zone for zone migration.</p>
          * <blockquote>
-         * <p>Notice: This parameter is supported only for cloud disk instances.</notice></p>
+         * <p>Notice: Only cloud disk instances are supported.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -645,7 +672,7 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>The ID of the destination vSwitch for zone migration.</p>
          * <blockquote>
-         * <p>Notice: This parameter is supported only for cloud disk instances.</notice></p>
+         * <p>Notice: Only cloud disk instances are supported.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -660,7 +687,7 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>The destination primary zone for zone migration.</p>
          * <blockquote>
-         * <p>Notice: This parameter is supported only for cloud disk instances.</notice></p>
+         * <p>Notice: Only cloud disk instances are supported.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>

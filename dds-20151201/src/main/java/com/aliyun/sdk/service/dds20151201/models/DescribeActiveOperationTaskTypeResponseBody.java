@@ -78,7 +78,7 @@ public class DescribeActiveOperationTaskTypeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The O\&amp;M tasks.</p>
+         * <p>The O&amp;M tasks.</p>
          */
         public Builder typeList(java.util.List<TypeList> typeList) {
             this.typeList = typeList;

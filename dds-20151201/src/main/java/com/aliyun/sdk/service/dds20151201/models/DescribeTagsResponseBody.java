@@ -82,7 +82,7 @@ public class DescribeTagsResponseBody extends TeaModel {
         /**
          * <p>The token used to start the next query.</p>
          * <blockquote>
-         * <p>If not all results are returned in the first query, this parameter is returned. You can pass in the value of this parameter in the next query.</p>
+         * <p>This parameter is returned if a single query does not return all results. You can pass this value in a subsequent query to continue the query.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -105,7 +105,7 @@ public class DescribeTagsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Details about the tags.</p>
+         * <p>The tag information.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.tags = tags;
@@ -171,7 +171,7 @@ public class DescribeTagsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The key of the tag.</p>
+             * <p>The tag key.</p>
              * 
              * <strong>example:</strong>
              * <p>Test group</p>
@@ -182,10 +182,7 @@ public class DescribeTagsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The values of the tags.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3.4 environment</p>
+             * <p>The tag values.</p>
              */
             public Builder tagValues(java.util.List<String> tagValues) {
                 this.tagValues = tagValues;

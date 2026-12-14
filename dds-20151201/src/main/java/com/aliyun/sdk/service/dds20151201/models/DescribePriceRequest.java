@@ -35,6 +35,10 @@ public class DescribePriceRequest extends Request {
     private String DBInstances;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IgnoreExistingNodes")
+    private Boolean ignoreExistingNodes;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("OrderParamOut")
     private String orderParamOut;
 
@@ -77,6 +81,7 @@ public class DescribePriceRequest extends Request {
         this.commodityCode = builder.commodityCode;
         this.couponNo = builder.couponNo;
         this.DBInstances = builder.DBInstances;
+        this.ignoreExistingNodes = builder.ignoreExistingNodes;
         this.orderParamOut = builder.orderParamOut;
         this.orderType = builder.orderType;
         this.ownerAccount = builder.ownerAccount;
@@ -127,6 +132,13 @@ public class DescribePriceRequest extends Request {
      */
     public String getDBInstances() {
         return this.DBInstances;
+    }
+
+    /**
+     * @return ignoreExistingNodes
+     */
+    public Boolean getIgnoreExistingNodes() {
+        return this.ignoreExistingNodes;
     }
 
     /**
@@ -197,6 +209,7 @@ public class DescribePriceRequest extends Request {
         private String commodityCode; 
         private String couponNo; 
         private String DBInstances; 
+        private Boolean ignoreExistingNodes; 
         private String orderParamOut; 
         private String orderType; 
         private String ownerAccount; 
@@ -217,6 +230,7 @@ public class DescribePriceRequest extends Request {
             this.commodityCode = request.commodityCode;
             this.couponNo = request.couponNo;
             this.DBInstances = request.DBInstances;
+            this.ignoreExistingNodes = request.ignoreExistingNodes;
             this.orderParamOut = request.orderParamOut;
             this.orderType = request.orderType;
             this.ownerAccount = request.ownerAccount;
@@ -229,7 +243,7 @@ public class DescribePriceRequest extends Request {
         } 
 
         /**
-         * <p>The additional parameter for business information.</p>
+         * <p>The additional business information.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;AccountPassword&quot;:&quot;Pw123456&quot;,&quot;DBInstanceDescription&quot;:&quot;test&quot;}</p>
@@ -243,15 +257,15 @@ public class DescribePriceRequest extends Request {
         /**
          * <p>The commodity code. Valid values:</p>
          * <ul>
-         * <li><strong>dds</strong>: pay-as-you-go replica set instance</li>
-         * <li><strong>badds</strong>: subscription replica set instance</li>
-         * <li><strong>dds_sharding</strong>: pay-as-you-go sharded cluster instance</li>
-         * <li><strong>badds_sharding</strong>: subscription sharded cluster instance</li>
-         * <li><strong>badds_sharding_intl</strong>: subscription sharded cluster instance on the international site</li>
-         * <li><strong>dds_sharding_intl</strong>: pay-as-you-go sharded cluster instance on the international site</li>
-         * <li><strong>badds_sharding_jp</strong>: subscription sharded cluster instance on the Japan site</li>
-         * <li><strong>badds_intl</strong>: subscription replica set instance on the international site</li>
-         * <li><strong>dds_intl</strong>: pay-as-you-go replica set instance on the international site</li>
+         * <li><strong>dds</strong>: pay-as-you-go Replica Set Edition.</li>
+         * <li><strong>badds</strong>: subscription Replica Set Edition.</li>
+         * <li><strong>dds_sharding</strong>: pay-as-you-go Sharded Cluster Edition.</li>
+         * <li><strong>badds_sharding</strong>: subscription Sharded Cluster Edition.</li>
+         * <li><strong>badds_sharding_intl</strong>: subscription Sharded Cluster Edition (international site).</li>
+         * <li><strong>dds_sharding_intl</strong>: pay-as-you-go Sharded Cluster Edition (international site).</li>
+         * <li><strong>badds_sharding_jp</strong>: subscription Sharded Cluster Edition (Japan site).</li>
+         * <li><strong>badds_intl</strong>: subscription Replica Set Edition (international site).</li>
+         * <li><strong>dds_intl</strong>: pay-as-you-go Replica Set Edition (international site).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -266,8 +280,8 @@ public class DescribePriceRequest extends Request {
         /**
          * <p>Specifies whether to use a coupon. Valid values:</p>
          * <ul>
-         * <li><strong>default</strong> or <strong>null</strong> (default): Use a coupon.</li>
-         * <li><strong>youhuiquan_promotion_option_id_for_blank</strong>: Do not use a coupon.</li>
+         * <li><strong>default</strong> or <strong>null</strong> (default): Uses a coupon.</li>
+         * <li><strong>youhuiquan_promotion_option_id_for_blank</strong>: Does not use a coupon.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -280,7 +294,7 @@ public class DescribePriceRequest extends Request {
         }
 
         /**
-         * <p>The JSON-formatted string that contains multiple pieces of information about instances. For metric descriptions and more JSON format examples, see <a href="https://help.aliyun.com/document_detail/197291.html">DBInstances metric description for the DescribePrice operation</a>.</p>
+         * <p>The JSON-formatted string that contains multiple pieces of instance information. For metric descriptions and more JSON format examples, see <a href="https://help.aliyun.com/document_detail/197291.html">DBInstances metric description for the DescribePrice operation</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -293,10 +307,19 @@ public class DescribePriceRequest extends Request {
         }
 
         /**
+         * <p>Specifies whether to ignore the existing nodes of the instance. If you set this parameter to true, the existing nodes of the instance are not automatically populated, and the price is queried only based on the nodes specified in DBInstances. This is used to calculate refunds for node deletion. If you set this parameter to false or do not specify this parameter, the default behavior is maintained, and unspecified nodes are supplemented based on the current configurations of the instance.</p>
+         */
+        public Builder ignoreExistingNodes(Boolean ignoreExistingNodes) {
+            this.putQueryParameter("IgnoreExistingNodes", ignoreExistingNodes);
+            this.ignoreExistingNodes = ignoreExistingNodes;
+            return this;
+        }
+
+        /**
          * <p>Specifies whether to return order parameters. Valid values:</p>
          * <ul>
-         * <li><strong>false</strong> (default): Do not return order parameters.</li>
-         * <li><strong>true</strong>: Return order parameters.</li>
+         * <li><strong>false</strong> (default): Does not return order parameters.</li>
+         * <li><strong>true</strong>: Returns order parameters.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -311,9 +334,9 @@ public class DescribePriceRequest extends Request {
         /**
          * <p>The order type. Valid values:</p>
          * <ul>
-         * <li><strong>BUY</strong>: Create an instance.</li>
-         * <li><strong>UPGRADE</strong>: Upgrade instance configurations.</li>
-         * <li><strong>RENEW</strong>: Renew an instance.</li>
+         * <li><strong>BUY</strong>: Creates an instance.</li>
+         * <li><strong>UPGRADE</strong>: Modifies the configurations.</li>
+         * <li><strong>RENEW</strong>: Renews the instance.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

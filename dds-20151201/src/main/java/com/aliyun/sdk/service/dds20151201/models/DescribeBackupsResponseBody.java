@@ -220,8 +220,14 @@ public class DescribeBackupsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("BackupType")
         private String backupType;
 
+        @com.aliyun.core.annotation.NameInMap("Comment")
+        private String comment;
+
         @com.aliyun.core.annotation.NameInMap("EngineVersion")
         private String engineVersion;
+
+        @com.aliyun.core.annotation.NameInMap("HasSearchBackup")
+        private Boolean hasSearchBackup;
 
         @com.aliyun.core.annotation.NameInMap("IsAvail")
         private Boolean isAvail;
@@ -242,7 +248,9 @@ public class DescribeBackupsResponseBody extends TeaModel {
             this.backupStartTime = builder.backupStartTime;
             this.backupStatus = builder.backupStatus;
             this.backupType = builder.backupType;
+            this.comment = builder.comment;
             this.engineVersion = builder.engineVersion;
+            this.hasSearchBackup = builder.hasSearchBackup;
             this.isAvail = builder.isAvail;
         }
 
@@ -360,10 +368,24 @@ public class DescribeBackupsResponseBody extends TeaModel {
         }
 
         /**
+         * @return comment
+         */
+        public String getComment() {
+            return this.comment;
+        }
+
+        /**
          * @return engineVersion
          */
         public String getEngineVersion() {
             return this.engineVersion;
+        }
+
+        /**
+         * @return hasSearchBackup
+         */
+        public Boolean getHasSearchBackup() {
+            return this.hasSearchBackup;
         }
 
         /**
@@ -389,7 +411,9 @@ public class DescribeBackupsResponseBody extends TeaModel {
             private String backupStartTime; 
             private String backupStatus; 
             private String backupType; 
+            private String comment; 
             private String engineVersion; 
+            private Boolean hasSearchBackup; 
             private Boolean isAvail; 
 
             private Builder() {
@@ -411,7 +435,9 @@ public class DescribeBackupsResponseBody extends TeaModel {
                 this.backupStartTime = model.backupStartTime;
                 this.backupStatus = model.backupStatus;
                 this.backupType = model.backupType;
+                this.comment = model.comment;
                 this.engineVersion = model.engineVersion;
+                this.hasSearchBackup = model.hasSearchBackup;
                 this.isAvail = model.isAvail;
             } 
 
@@ -536,10 +562,26 @@ public class DescribeBackupsResponseBody extends TeaModel {
             }
 
             /**
+             * Comment.
+             */
+            public Builder comment(String comment) {
+                this.comment = comment;
+                return this;
+            }
+
+            /**
              * EngineVersion.
              */
             public Builder engineVersion(String engineVersion) {
                 this.engineVersion = engineVersion;
+                return this;
+            }
+
+            /**
+             * HasSearchBackup.
+             */
+            public Builder hasSearchBackup(Boolean hasSearchBackup) {
+                this.hasSearchBackup = hasSearchBackup;
                 return this;
             }
 

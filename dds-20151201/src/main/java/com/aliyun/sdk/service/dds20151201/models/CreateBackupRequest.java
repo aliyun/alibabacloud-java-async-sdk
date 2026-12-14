@@ -30,6 +30,10 @@ public class CreateBackupRequest extends Request {
     private Long backupRetentionPeriod;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Comment")
+    private String comment;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DBInstanceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String DBInstanceId;
@@ -55,6 +59,7 @@ public class CreateBackupRequest extends Request {
         this.regionId = builder.regionId;
         this.backupMethod = builder.backupMethod;
         this.backupRetentionPeriod = builder.backupRetentionPeriod;
+        this.comment = builder.comment;
         this.DBInstanceId = builder.DBInstanceId;
         this.ownerAccount = builder.ownerAccount;
         this.ownerId = builder.ownerId;
@@ -97,6 +102,13 @@ public class CreateBackupRequest extends Request {
     }
 
     /**
+     * @return comment
+     */
+    public String getComment() {
+        return this.comment;
+    }
+
+    /**
      * @return DBInstanceId
      */
     public String getDBInstanceId() {
@@ -135,6 +147,7 @@ public class CreateBackupRequest extends Request {
         private String regionId; 
         private String backupMethod; 
         private Long backupRetentionPeriod; 
+        private String comment; 
         private String DBInstanceId; 
         private String ownerAccount; 
         private Long ownerId; 
@@ -150,6 +163,7 @@ public class CreateBackupRequest extends Request {
             this.regionId = request.regionId;
             this.backupMethod = request.backupMethod;
             this.backupRetentionPeriod = request.backupRetentionPeriod;
+            this.comment = request.comment;
             this.DBInstanceId = request.DBInstanceId;
             this.ownerAccount = request.ownerAccount;
             this.ownerId = request.ownerId;
@@ -169,14 +183,14 @@ public class CreateBackupRequest extends Request {
         /**
          * <p>The backup method of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>Snapshot</strong>: snapshot backup</li>
-         * <li><strong>Logical</strong>: logical backup</li>
-         * <li><strong>Physical</strong>: physical backup (default)</li>
+         * <li><strong>Snapshot</strong>: snapshot backup.</li>
+         * <li><strong>Logical</strong>: logical backup.</li>
+         * <li><strong>Physical</strong> (default): physical backup.</li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>Cloud disk instances support only snapshot backup.</li>
-         * <li>Only replica set and sharded cluster instances support selecting the backup method. You do not need to specify this parameter for standalone instances. The backup method is fixed to snapshot backup.</li>
+         * <li>Cloud disk instances support only snapshot backups.</li>
+         * <li>Only replica set and sharded cluster instances support selecting a backup method. For standalone instances, you do not need to specify this parameter, and snapshot backup is used by default.</li>
          * </ul>
          * </blockquote>
          * 
@@ -190,12 +204,12 @@ public class CreateBackupRequest extends Request {
         }
 
         /**
-         * <p>The retention period of the backup. This parameter is applicable only to replica set and sharded cluster instances with cloud disks.</p>
+         * <p>The retention period of the backup. This parameter is applicable only to cloud disk replica set and cloud disk sharded cluster instances.</p>
          * <blockquote>
-         * <p>If you do not specify this parameter, the default backup policy applies. Valid values: </p>
+         * <p>If you do not specify this parameter, the retention period remains the same as that in the default backup policy. Valid values: </p>
          * <ul>
-         * <li>7 to 730: 7 to 730 days</li>
-         * <li>-1: long-term retention</li>
+         * <li>7 to 730: The backup is retained for 7 to 730 days.</li>
+         * <li>-1: The backup is permanently retained.</li>
          * </ul>
          * </blockquote>
          * 
@@ -205,6 +219,18 @@ public class CreateBackupRequest extends Request {
         public Builder backupRetentionPeriod(Long backupRetentionPeriod) {
             this.putQueryParameter("BackupRetentionPeriod", backupRetentionPeriod);
             this.backupRetentionPeriod = backupRetentionPeriod;
+            return this;
+        }
+
+        /**
+         * <p>The backup note. It cannot start with http:// or https://. It can contain uppercase and lowercase letters, Chinese characters, digits, underscores (_), and hyphens (-). The value must be 2 to 256 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Backup_Comment</p>
+         */
+        public Builder comment(String comment) {
+            this.putQueryParameter("Comment", comment);
+            this.comment = comment;
             return this;
         }
 

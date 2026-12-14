@@ -280,7 +280,7 @@ public class DescribeBackupsRequest extends Request {
 
         /**
          * <p>The instance ID.</p>
-         * <p>If you set the <strong>DBInstanceId</strong> parameter to the ID of a sharded cluster instance, the number of instance IDs is the same as the number of shard nodes. Separate multiple instance IDs with commas (,).</p>
+         * <p>If the <strong>DBInstanceId</strong> parameter is set to the ID of a sharded cluster instance, the number of instance IDs must be the same as the number of shard nodes. Separate multiple instance IDs with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>2072****,2072****,2072****</p>
@@ -292,7 +292,7 @@ public class DescribeBackupsRequest extends Request {
         }
 
         /**
-         * <p>The backup task ID.</p>
+         * <p>The backup job ID.</p>
          * 
          * <strong>example:</strong>
          * <p>775051</p>
@@ -306,7 +306,7 @@ public class DescribeBackupsRequest extends Request {
         /**
          * <p>The instance ID.</p>
          * <blockquote>
-         * <p>If you set this parameter to the ID of a sharded cluster instance, you must also specify the <strong>NodeId</strong> parameter.</p>
+         * <p>If the ID of a sharded cluster instance is specified for this parameter, you must also specify the <strong>NodeId</strong> parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -322,7 +322,7 @@ public class DescribeBackupsRequest extends Request {
         /**
          * <p>The region where the backup resides.</p>
          * <blockquote>
-         * <p>This parameter is required for geo-redundancy backups.</p>
+         * <p>Required for geo-redundancy.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -335,9 +335,9 @@ public class DescribeBackupsRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).</p>
+         * <p>The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.</p>
          * <blockquote>
-         * <p>This parameter is invalid if BackupId is specified.</p>
+         * <p>This parameter does not take effect if BackupId is specified.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -352,7 +352,7 @@ public class DescribeBackupsRequest extends Request {
         /**
          * <p>Instance ID of the shard node in the sharded cluster instance.</p>
          * <blockquote>
-         * <p>This parameter is required if you set the <strong>DBInstanceId</strong> parameter to instance ID of a sharded cluster instance.</p>
+         * <p>This parameter is required if the <strong>DBInstanceId</strong> parameter is set to instance ID of a sharded cluster instance.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -445,8 +445,8 @@ public class DescribeBackupsRequest extends Request {
          * <p>The region where the instance resides.</p>
          * <blockquote>
          * <ul>
-         * <li>This parameter is required to restore a deleted instance.</li>
-         * <li>This parameter is required for geo-redundancy backups.</li>
+         * <li>Required for restoring deleted instances.</li>
+         * <li>Required for geo-redundancy.</li>
          * </ul>
          * </blockquote>
          * 
@@ -460,9 +460,9 @@ public class DescribeBackupsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).</p>
+         * <p>The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.</p>
          * <blockquote>
-         * <p>This parameter is invalid if BackupId is specified.</p>
+         * <p>This parameter does not take effect if BackupId is specified.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -31,6 +31,10 @@ public class DeleteNodeRequest extends Request {
     private String DBInstanceId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("NodeId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String nodeId;
@@ -56,6 +60,7 @@ public class DeleteNodeRequest extends Request {
         this.regionId = builder.regionId;
         this.clientToken = builder.clientToken;
         this.DBInstanceId = builder.DBInstanceId;
+        this.dryRun = builder.dryRun;
         this.nodeId = builder.nodeId;
         this.ownerAccount = builder.ownerAccount;
         this.ownerId = builder.ownerId;
@@ -98,6 +103,13 @@ public class DeleteNodeRequest extends Request {
     }
 
     /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
+    }
+
+    /**
      * @return nodeId
      */
     public String getNodeId() {
@@ -136,6 +148,7 @@ public class DeleteNodeRequest extends Request {
         private String regionId; 
         private String clientToken; 
         private String DBInstanceId; 
+        private Boolean dryRun; 
         private String nodeId; 
         private String ownerAccount; 
         private Long ownerId; 
@@ -151,6 +164,7 @@ public class DeleteNodeRequest extends Request {
             this.regionId = request.regionId;
             this.clientToken = request.clientToken;
             this.DBInstanceId = request.DBInstanceId;
+            this.dryRun = request.dryRun;
             this.nodeId = request.nodeId;
             this.ownerAccount = request.ownerAccount;
             this.ownerId = request.ownerId;
@@ -168,7 +182,7 @@ public class DeleteNodeRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can contain a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.</p>
          * 
          * <strong>example:</strong>
          * <p>ETnLKlblzczshOTUbOCzxxxxxxxxxx</p>
@@ -193,7 +207,21 @@ public class DeleteNodeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the shard or mongos node to be deleted. You can call the <a href="https://help.aliyun.com/document_detail/61923.html">DescribeDBInstanceAttribute</a> operation to query the node ID.</p>
+         * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+         * <ul>
+         * <li>true: Performs a dry run without calling the operation. The system checks the request parameters, request format, business limits, and inventory. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.</li>
+         * <li>false: Sends a normal request. If the request passes the dry run, the system directly performs the operation.
+         * Default value: false.</li>
+         * </ul>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the shard or Mongos node to be deleted. You can call the <a href="https://help.aliyun.com/document_detail/61923.html">DescribeDBInstanceAttribute</a> operation to query the node ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

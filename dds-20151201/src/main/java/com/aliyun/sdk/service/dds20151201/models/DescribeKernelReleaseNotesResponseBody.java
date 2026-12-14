@@ -75,7 +75,7 @@ public class DescribeKernelReleaseNotesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>F01D4DDA-CB72-4083-B399-AF4642294FE6</p>

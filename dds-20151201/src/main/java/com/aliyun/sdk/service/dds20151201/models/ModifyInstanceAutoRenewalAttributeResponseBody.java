@@ -54,7 +54,7 @@ public class ModifyInstanceAutoRenewalAttributeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>EFD65226-08CC-4C4D-B6A4-CB3C382F67B0</p>

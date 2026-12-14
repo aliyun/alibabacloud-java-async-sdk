@@ -93,7 +93,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The order details.</p>
+         * <p>The order information list.</p>
          */
         public Builder order(Order order) {
             this.order = order;
@@ -112,7 +112,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Details of the available promotion rules.</p>
+         * Rules.
          */
         public Builder rules(Rules rules) {
             this.rules = rules;
@@ -120,7 +120,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The sub-order details.</p>
+         * SubOrders.
          */
         public Builder subOrders(SubOrders subOrders) {
             this.subOrders = subOrders;
@@ -505,7 +505,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The coupon details.</p>
+             * Coupons.
              */
             public Builder coupons(Coupons coupons) {
                 this.coupons = coupons;
@@ -513,7 +513,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The currency of the transaction.</p>
+             * <p>The currency.</p>
              * 
              * <strong>example:</strong>
              * <p>USD</p>
@@ -524,7 +524,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total discount amount for the order.</p>
+             * <p>The discount amount of the order.</p>
              * 
              * <strong>example:</strong>
              * <p>1144.8</p>
@@ -535,7 +535,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original amount for the order.</p>
+             * <p>The original price of the order.</p>
              * 
              * <strong>example:</strong>
              * <p>1144.8</p>
@@ -546,7 +546,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The matched rule IDs.</p>
+             * RuleIds.
              */
             public Builder ruleIds(RuleIds ruleIds) {
                 this.ruleIds = ruleIds;
@@ -554,7 +554,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The final trade amount for the order.</p>
+             * <p>The actual transaction price of the order.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -867,7 +867,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The total discount amount for the order.</p>
+             * <p>The discount amount of the order.</p>
              * 
              * <strong>example:</strong>
              * <p>1144.8</p>
@@ -886,7 +886,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original amount for the order.</p>
+             * <p>The original price of the order.</p>
              * 
              * <strong>example:</strong>
              * <p>1144.8</p>
@@ -897,7 +897,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The matched rule IDs.</p>
+             * RuleIds.
              */
             public Builder ruleIds(SubOrderRuleIds ruleIds) {
                 this.ruleIds = ruleIds;
@@ -905,7 +905,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The final trade amount for the order.</p>
+             * <p>The actual transaction price of the order.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>

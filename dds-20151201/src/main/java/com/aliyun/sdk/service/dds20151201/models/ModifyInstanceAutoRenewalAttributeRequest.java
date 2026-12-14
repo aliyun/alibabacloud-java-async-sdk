@@ -23,9 +23,17 @@ public class ModifyInstanceAutoRenewalAttributeRequest extends Request {
     private String autoRenew;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClientToken")
+    private String clientToken;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DBInstanceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String DBInstanceId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Duration")
@@ -55,7 +63,9 @@ public class ModifyInstanceAutoRenewalAttributeRequest extends Request {
     private ModifyInstanceAutoRenewalAttributeRequest(Builder builder) {
         super(builder);
         this.autoRenew = builder.autoRenew;
+        this.clientToken = builder.clientToken;
         this.DBInstanceId = builder.DBInstanceId;
+        this.dryRun = builder.dryRun;
         this.duration = builder.duration;
         this.ownerAccount = builder.ownerAccount;
         this.ownerId = builder.ownerId;
@@ -85,10 +95,24 @@ public class ModifyInstanceAutoRenewalAttributeRequest extends Request {
     }
 
     /**
+     * @return clientToken
+     */
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
+    /**
      * @return DBInstanceId
      */
     public String getDBInstanceId() {
         return this.DBInstanceId;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -135,7 +159,9 @@ public class ModifyInstanceAutoRenewalAttributeRequest extends Request {
 
     public static final class Builder extends Request.Builder<ModifyInstanceAutoRenewalAttributeRequest, Builder> {
         private String autoRenew; 
+        private String clientToken; 
         private String DBInstanceId; 
+        private Boolean dryRun; 
         private String duration; 
         private String ownerAccount; 
         private Long ownerId; 
@@ -150,7 +176,9 @@ public class ModifyInstanceAutoRenewalAttributeRequest extends Request {
         private Builder(ModifyInstanceAutoRenewalAttributeRequest request) {
             super(request);
             this.autoRenew = request.autoRenew;
+            this.clientToken = request.clientToken;
             this.DBInstanceId = request.DBInstanceId;
+            this.dryRun = request.dryRun;
             this.duration = request.duration;
             this.ownerAccount = request.ownerAccount;
             this.ownerId = request.ownerId;
@@ -162,11 +190,11 @@ public class ModifyInstanceAutoRenewalAttributeRequest extends Request {
         /**
          * <p>Specifies whether to enable auto-renewal. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: enables auto-renewal.</li>
+         * <li><strong>false</strong>: disables auto-renewal.</li>
          * </ul>
          * <blockquote>
-         * <p> If this parameter is set to <strong>true</strong>, you must set the <strong>Duration</strong> parameter.</p>
+         * <p>When this parameter is set to <strong>true</strong>, you must also specify the <strong>Duration</strong> parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -180,7 +208,19 @@ public class ModifyInstanceAutoRenewalAttributeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance.</p>
+         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwertyui1234567</p>
+         */
+        public Builder clientToken(String clientToken) {
+            this.putQueryParameter("ClientToken", clientToken);
+            this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -193,9 +233,23 @@ public class ModifyInstanceAutoRenewalAttributeRequest extends Request {
         }
 
         /**
-         * <p>The auto-renewal period. Valid values: <strong>1</strong> to <strong>12</strong>. Unit: month.</p>
+         * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+         * <ul>
+         * <li>true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
+         * <li>false (default): sends the request. If the request passes the dry run, the operation is performed.</li>
+         * </ul>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
+            return this;
+        }
+
+        /**
+         * <p>The auto-renewal duration. Unit: months.</p>
+         * <p>Valid values: <strong>1</strong> to <strong>12</strong>.</p>
          * <blockquote>
-         * <p> This parameter is valid only when <strong>AutoRenew</strong> is set to <strong>true</strong>.</p>
+         * <p>This parameter is available and required only when the <strong>AutoRenew</strong> parameter is set to <strong>true</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -226,7 +280,7 @@ public class ModifyInstanceAutoRenewalAttributeRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/62010.html">DescribeDBInstanceAttribute</a> operation to query the region ID of the instance.</p>
+         * <p>The region ID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/62010.html">DescribeDBInstanceAttribute</a> operation to query the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

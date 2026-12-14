@@ -153,7 +153,7 @@ public class ModifyTaskInfoRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;recoverMode\&quot;:\&quot;immediate\&quot;}</p>
+         * <p>{&quot;recoverMode&quot;:&quot;immediate&quot;}</p>
          */
         public Builder actionParams(String actionParams) {
             this.putQueryParameter("ActionParams", actionParams);

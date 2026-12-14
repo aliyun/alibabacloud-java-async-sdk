@@ -167,7 +167,7 @@ public class DescribeRenewalPriceRequest extends Request {
         }
 
         /**
-         * <p>Additional business information, provided as a JSON string.</p>
+         * <p>The additional business information parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>{“ActivityId&quot;:&quot;000000000&quot;}</p>
@@ -181,10 +181,8 @@ public class DescribeRenewalPriceRequest extends Request {
         /**
          * <p>Specifies whether to use a coupon. Valid values:</p>
          * <ul>
-         * <li><p><strong>default</strong> or <strong>null</strong> (default): Use a coupon.</p>
-         * </li>
-         * <li><p><strong>youhuiquan_promotion_option_id_for_blank</strong>: Do not use a coupon.</p>
-         * </li>
+         * <li><strong>default</strong> or <strong>null</strong> (default): Uses a coupon.</li>
+         * <li><strong>youhuiquan_promotion_option_id_for_blank</strong>: Does not use a coupon.</li>
          * </ul>
          * 
          * <strong>example:</strong>

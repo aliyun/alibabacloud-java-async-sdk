@@ -104,7 +104,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The instance status must be running when you invoke the CreateBackup operation.</p>
+     * <p>The instance status must be Running when you invoke the CreateBackup operation.</p>
      * 
      * @param request the request parameters of CreateBackup  CreateBackupRequest
      * @return CreateBackupResponse
@@ -114,7 +114,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-     * For more information about ApsaraDB for MongoDB instance specifications, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.
+     * For the specifications of ApsaraDB for MongoDB instances, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.
      * To create a sharded cluster instance, call the <a href="https://help.aliyun.com/document_detail/61884.html">CreateShardingDBInstance</a> operation.</p>
      * 
      * @param request the request parameters of CreateDBInstance  CreateDBInstanceRequest
@@ -202,12 +202,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>When you invoke this operation, the instance must meet the following requirements: </p>
+     * <p>When you invoke this operation, the instance must meet the following conditions: </p>
      * <ul>
      * <li>The instance status is Running.</li>
      * <li>The instance is a sharded cluster instance.</li>
      * <li>The billing method of the instance is pay-as-you-go.</li>
-     * <li>The number of shard or mongos nodes in the instance is greater than 2.</li>
+     * <li>The number of shard or Mongos nodes in the instance must be greater than 2.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteNode  DeleteNodeRequest
@@ -345,6 +345,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeAvailableEngineVersionResponse> describeAvailableEngineVersion(DescribeAvailableEngineVersionRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>This operation returns product sales constraint information, which includes the allowed values for engines, instance types, and storage types in a specified region or zone. This information does not reflect real-time inventory availability and should not be used to determine whether resources are available. To evaluate whether a specific instance type has available inventory in a zone and whether an instance can be created, call the <a href="https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-evaluateresource">EvaluateResource</a> operation.</p>
+     * 
      * @param request the request parameters of DescribeAvailableResource  DescribeAvailableResourceRequest
      * @return DescribeAvailableResourceResponse
      */
@@ -403,7 +406,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <p>For sharded cluster instances with cloud disks created before October 19, 2023, you must call the <a href="https://help.aliyun.com/document_detail/2587931.html">TransferClusterBackup</a> operation to convert shard backups to cluster backups before calling this operation.
-     * Sharded cluster instances with cloud disks created on or after October 19, 2023 use cluster backups by default.</p>
+     * For sharded cluster instances with cloud disks created on or after October 19, 2023, cluster backups are used by default.</p>
      * 
      * @param request the request parameters of DescribeClusterBackups  DescribeClusterBackupsRequest
      * @return DescribeClusterBackupsResponse
@@ -504,8 +507,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter <strong>DBInstanceType</strong> is not specified, the default value of this parameter is <strong>replicate</strong>. To query the list of sharded cluster instances, set <strong>DBInstanceType</strong> to <strong>sharding</strong>. To query the list of Serverless instances, set <strong>DBInstanceType</strong> to <strong>serverless</strong>.
-     * &lt;props=&quot;intl&quot;&gt;By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter <strong>DBInstanceType</strong> is not specified, the default value of this parameter is <strong>replicate</strong>. To query the list of sharded cluster instances, set <strong>DBInstanceType</strong> to <strong>sharding</strong>.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;By default, this operation queries a list of replica set instances (including standalone instances). If the <strong>DBInstanceType</strong> request parameter is not specified, the default value is <strong>replicate</strong>. To query a list of sharded cluster instances, set <strong>DBInstanceType</strong> to <strong>sharding</strong>. To query a list of serverless instances, set <strong>DBInstanceType</strong> to <strong>serverless</strong>.
+     * &lt;props=&quot;intl&quot;&gt;By default, this operation queries a list of replica set instances (including standalone instances). If the <strong>DBInstanceType</strong> request parameter is not specified, the default value is <strong>replicate</strong>. To query a list of sharded cluster instances, set <strong>DBInstanceType</strong> to <strong>sharding</strong>.</p>
      * 
      * @param request the request parameters of DescribeDBInstances  DescribeDBInstancesRequest
      * @return DescribeDBInstancesResponse
@@ -799,9 +802,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation evaluates resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for creating replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded cluster instances.</p>
+     * <p>This operation is applicable to evaluating resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for purchasing new replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded clusters.</p>
      * <blockquote>
-     * <p>You can call this operation up to 200 times per minute. Exceeding this limit triggers throttling.</p>
+     * <p>You can call this operation up to 200 times per minute. If the limit is exceeded, traffic is throttled.
+     * To query the list of available instance types in a specified zone (based on sales constraints rather than real-time inventory), use the <a href="https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-describeavailableresource">DescribeAvailableResource</a> operation.</p>
      * </blockquote>
      * 
      * @param request the request parameters of EvaluateResource  EvaluateResourceRequest
@@ -930,7 +934,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation is applicable only to pay-as-you-go instances.</p>
+     * <p>Applies only to pay-as-you-go instances.</p>
      * 
      * @param request the request parameters of ModifyDBInstanceAttribute  ModifyDBInstanceAttributeRequest
      * @return ModifyDBInstanceAttributeResponse
@@ -967,7 +971,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <ul>
      * <li>This feature is not supported if the disk space is less than 40 GB.</li>
      * <li>Only Upgrade/Downgrade to the cloud_auto cloud disk type is supported.</li>
-     * <li>The interval between two modifications of the IOPS provisioned performance for a single instance must exceed one hour. For more information, see <a href="https://help.aliyun.com/document_detail/413275.html">Modify the performance configurations of an ESSD AutoPL cloud disk</a>.</li>
+     * <li>The interval between two modifications of the IOPS provisioned performance for a single instance must be more than one hour. For more information, see <a href="https://help.aliyun.com/document_detail/413275.html">Modify the performance configuration of an ESSD AutoPL cloud disk</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of ModifyDBInstanceDiskType  ModifyDBInstanceDiskTypeRequest
@@ -984,12 +988,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the previous version of the MongoDB console.
-     * To use this operation, the instance must meet the following requirements:</p>
+     * <p>Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the legacy MongoDB console.
+     * When you call this operation, the instance must meet the following requirements:</p>
      * </blockquote>
      * <ul>
-     * <li>A replica set or sharded cluster instance is used.</li>
-     * <li>MongoDB 3.4 (the latest minor version) or MongoDB 4.0 is selected.</li>
+     * <li>The instance is a replica set instance or a sharded cluster instance.</li>
+     * <li>The instance runs MongoDB 3.4 (latest minor version) or 4.0.</li>
      * </ul>
      * 
      * @param request the request parameters of ModifyDBInstanceMonitor  ModifyDBInstanceMonitorRequest
@@ -1048,7 +1052,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-     * This operation is applicable only to ApsaraDB for MongoDB &lt;props=&quot;china&quot;&gt;<ph>standalone instances, replica set instances, and serverless instances</ph>&lt;props=&quot;intl&quot;&gt;<ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, you can call the <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a>, <a href="https://help.aliyun.com/document_detail/61911.html">CreateNode</a>, <a href="https://help.aliyun.com/document_detail/61922.html">DeleteNode</a>, or <a href="https://help.aliyun.com/document_detail/61816.html">ModifyNodeSpecBatch</a> operation based on your business requirements.</p>
+     * This operation is applicable only to ApsaraDB for MongoDB &lt;props=&quot;china&quot;&gt;<ph>standalone instances, replica set instances, and serverless instances</ph>&lt;props=&quot;intl&quot;&gt;<ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, call the <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a>, <a href="https://help.aliyun.com/document_detail/61911.html">CreateNode</a>, <a href="https://help.aliyun.com/document_detail/61922.html">DeleteNode</a>, or <a href="https://help.aliyun.com/document_detail/61816.html">ModifyNodeSpecBatch</a> operation based on your business requirements.</p>
      * 
      * @param request the request parameters of ModifyDBInstanceSpec  ModifyDBInstanceSpecRequest
      * @return ModifyDBInstanceSpecResponse
@@ -1094,10 +1098,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a>.
-     * This operation is applicable to subscription instances.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
+     * This operation applies only to subscription instances.</p>
      * <blockquote>
-     * <p> When auto-renewal is enabled, your payment will be collected nine days before the expiration date of ApsaraDB for MongoDB. Ensure that your account has sufficient balance.</p>
+     * <p>Auto-renewal payments are deducted 9 days before the service expires. Make sure that your account balance is sufficient.</p>
      * </blockquote>
      * 
      * @param request the request parameters of ModifyInstanceAutoRenewalAttribute  ModifyInstanceAutoRenewalAttributeRequest
@@ -1122,7 +1126,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</p>
      * <blockquote>
      * <p>This operation is applicable only to sharded cluster instances.</p>
      * </blockquote>
@@ -1134,10 +1138,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-     *  This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
-     * When you perform batch upgrade or decrease the quota on multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, for storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraints, which may cause the upgrade or decrease the quota to fail.
-     * If the batch upgrade or decrease the quota process is not Normal, we recommend that you use the ModifyNodeSpec operation to perform an Upgrade/Downgrade on a single sharded cluster instance.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
+     * This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
+     * When you perform batch operations to upgrade or decrease the quota for multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, during storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraint conditions, which may result in the failure to upgrade or decrease the quota. If the batch upgrade or decrease the quota cannot be performed normally, we recommend that you use the ModifyNodeSpec operation to Upgrade/Downgrade a single sharded cluster instance.</p>
      * 
      * @param request the request parameters of ModifyNodeSpecBatch  ModifyNodeSpecBatchRequest
      * @return ModifyNodeSpecBatchResponse
@@ -1246,7 +1249,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to restart an instance, or to restart a specific shard or mongos node in a sharded cluster instance.</p>
+     * <p>You can call this operation to restart an instance or a specific shard or mongos node in a sharded cluster instance.</p>
      * 
      * @param request the request parameters of RestartDBInstance  RestartDBInstanceRequest
      * @return RestartDBInstanceResponse
@@ -1268,13 +1271,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The instance must be running when you call this operation.</p>
+     * <p>When you invoke this operation, the required instance status is Running.</p>
      * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li>This operation is applicable to replica set instances and sharded cluster instances, but cannot be performed on standalone instances.</li>
-     * <li>On replica set instances, the switch is performed between instances. On sharded cluster instances, the switch is performed between shards.</li>
+     * <li>This operation is applicable to replica set instances and sharded cluster instances. Standalone instances are not supported.</li>
+     * <li>For a replica set instance, the switchover is performed at the instance level. For a sharded cluster instance, the switchover is performed at the shard level.</li>
      * </ul>
+     * </blockquote>
      * 
      * @param request the request parameters of SwitchDBInstanceHA  SwitchDBInstanceHARequest
      * @return SwitchDBInstanceHAResponse
@@ -1311,12 +1314,26 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Ensure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.
+     * <p>Invokes the TransformDBInstanceToEcs operation to perform the instance migration of an ApsaraDB for MongoDB database instance from the local disk architecture to the cloud disk (ECS) architecture. Returns the order ID upon successful migration.</p>
+     * <blockquote>
+     * <ul>
+     * <li>Only pay-as-you-go instances are supported.</li>
+     * </ul>
+     * </blockquote>
+     * 
+     * @param request the request parameters of TransformDBInstanceToEcs  TransformDBInstanceToEcsRequest
+     * @return TransformDBInstanceToEcsResponse
+     */
+    CompletableFuture<TransformDBInstanceToEcsResponse> transformDBInstanceToEcs(TransformDBInstanceToEcsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.
      * When you call this operation, the instance must meet the following requirements:</p>
      * <ul>
-     * <li>The instance status is Running.</li>
-     * <li>The instance does not have unpaid orders for billing method transform.</li>
-     * <li>The instance type is not a legacy instance type (an instance type that is no longer available). For more information about legacy instance types, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.<blockquote>
+     * <li>The instance is in the Running state.</li>
+     * <li>The instance does not have unpaid orders for changing the billing method.</li>
+     * <li>The instance type is not a legacy instance type (no longer available for sale). For more information about legacy instance types, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.<blockquote>
      * <p>To change the billing method of an instance of a legacy instance type, call the <a href="https://help.aliyun.com/document_detail/61816.html">ModifyDBInstanceSpec</a> or <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a> operation to change the instance type first.</p>
      * </blockquote>
      * </li>
@@ -1363,15 +1380,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The instance must be in the running state when you call this operation.</p>
+     * <p>When you invoke this operation, the instance status must be Running.</p>
      * <blockquote>
      * <ul>
-     * <li><p>The available database versions depend on the storage engine used by the instance. For more information, see <a href="https://help.aliyun.com/document_detail/398673.html">Upgrades of MongoDB major versions</a>. You can also call the <a href="https://help.aliyun.com/document_detail/141355.html">DescribeAvailableEngineVersion</a> operation to query the available database versions.</p>
-     * </li>
-     * <li><p>You cannot downgrade the MongoDB version of an instance after you upgrade it.</p>
-     * </li>
-     * <li><p>The instance is automatically restarted for two to three times during the upgrade process. Make sure that you upgrade the instance during off-peak hours.</p>
-     * </li>
+     * <li>The storage DPI engine of the instance imposes constraints on the selection of database versions. For details, see <a href="https://help.aliyun.com/document_detail/398673.html">MongoDB database version upgrade instructions</a>. You can also invoke the <a href="https://help.aliyun.com/document_detail/141355.html">DescribeAvailableEngineVersion</a> operation to query the versions to which the instance can be upgraded.</li>
+     * <li>After you upgrade the database version, you cannot downgrade it.</li>
+     * <li>During the upgrade procedure, the instance is automatically restarted two or three times. Make sure that you execute the upgrade during off-peak hours.</li>
      * </ul>
      * </blockquote>
      * 
@@ -1382,11 +1396,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>When you call the UpgradeDBInstanceKernelVersion operation, the instance must be in the Running state.</p>
+     * <p>When you invoke the UpgradeDBInstanceKernelVersion operation, the instance status must be Running.</p>
      * <blockquote>
      * <ul>
-     * <li>The UpgradeDBInstanceKernelVersion operation is applicable to replica set and sharded cluster instances, but not to standalone instances.</li>
-     * <li>The instance will be restarted once during the upgrade. Call this operation during off-peak hours.</li>
+     * <li>The UpgradeDBInstanceKernelVersion operation applies to replica set instances and sharded cluster instances. Standalone instances are not supported.</li>
+     * <li>During the upgrade procedure, the instance is restarted once. Execute this operation during off-peak hours.</li>
      * </ul>
      * </blockquote>
      * 
