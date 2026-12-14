@@ -345,7 +345,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. Results of 0 and greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.</p>
+             * <p>The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. The values 0 and results greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.</p>
              * 
              * <strong>example:</strong>
              * <p>0.31</p>
@@ -356,7 +356,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run is compared. A larger version indicates a newer observation.</p>
+             * <p>The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run. A larger version indicates a newer observation.</p>
              */
             public Builder version(Version version) {
                 this.version = version;
@@ -447,7 +447,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>待审批的命令原文</p>
+             * <p>The original command pending approval.</p>
              * 
              * <strong>example:</strong>
              * <p>aliyun ecs DescribeInstances</p>
@@ -588,7 +588,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the associated approval request.</p>
+             * <p>The ID of the associated approval ticket.</p>
              * 
              * <strong>example:</strong>
              * <p>approval_example_001</p>
@@ -780,7 +780,7 @@ public class ListMessagesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The supplementary business data of the interrupt.</p>
+             * <p>The supplementary business data for the interrupt.</p>
              */
             public Builder data(InterruptsData data) {
                 this.data = data;
@@ -813,7 +813,7 @@ public class ListMessagesResponseBody extends TeaModel {
              * <p>The interrupt prompt displayed to the user.</p>
              * 
              * <strong>example:</strong>
-             * <p>Specify the target region</p>
+             * <p>Provide the target region</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -832,7 +832,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason for the interrupt. Valid values: <code>tool_call</code> (a tool invocation needs to be processed), <code>input_required</code> (user input is required), <code>confirmation</code> (confirmation is required), and <code>out_of_band_approval</code> (waiting for out-of-band approval).</p>
+             * <p>The reason for the interrupt. Valid values: <code>tool_call</code> (the tool invocation needs to be processed), <code>input_required</code> (user input is required), <code>confirmation</code> (confirmation is required), and <code>out_of_band_approval</code> (waiting for out-of-band approval).</p>
              * 
              * <strong>example:</strong>
              * <p>input_required</p>
@@ -932,7 +932,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the interrupt result. The value is fixed as <code>interrupt</code>.</p>
+             * <p>The interrupt result type. The value is fixed as <code>interrupt</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>interrupt</p>
@@ -1037,7 +1037,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The response method for the interrupt. Valid values: <code>resolved</code> (the answer, confirmation, or tool result required by the interrupt has been submitted, including the <code>payload</code>) and <code>cancelled</code> (the interrupt has been canceled, excluding the <code>payload</code>).</p>
+             * <p>The response method for the current interrupt. Valid values: <code>resolved</code> (the answer, confirmation, or tool result required by the interrupt has been submitted, including the <code>payload</code>) and <code>cancelled</code> (the interrupt has been canceled, excluding the <code>payload</code>).</p>
              * 
              * <strong>example:</strong>
              * <p>resolved</p>
@@ -1394,7 +1394,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the tool invocation. The value is fixed as <code>function</code>.</p>
+             * <p>The tool invocation type. The value is fixed as <code>function</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>function</p>
@@ -1605,7 +1605,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The content of the message. The structure is determined by the message type.</p>
+             * <p>The message content. The structure is determined by the message type.</p>
              * 
              * <strong>example:</strong>
              * <p>Query the status of the sample resource</p>
@@ -1687,7 +1687,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The role of the message. Valid values: <code>user</code> (user message), <code>assistant</code> (assistant message), <code>tool</code> (tool result), <code>activity</code> (activity message), <code>reasoning</code> (reasoning message), and <code>interrupt</code> (interrupt record).</p>
+             * <p>The message role. Valid values: <code>user</code> (user message), <code>assistant</code> (assistant message), <code>tool</code> (tool result), <code>activity</code> (activity message), <code>reasoning</code> (reasoning message), and <code>interrupt</code> (interrupt record).</p>
              * 
              * <strong>example:</strong>
              * <p>user</p>
@@ -1893,7 +1893,7 @@ public class ListMessagesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The latest context observation of the current session. It has the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.</p>
+             * <p>The latest context observation for the current session. It shares the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.</p>
              */
             public Builder contextUsage(ContextUsage contextUsage) {
                 this.contextUsage = contextUsage;
@@ -1912,7 +1912,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the session to which the messages belong.</p>
+             * <p>The ID of the session to which the message belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>session_example_001</p>
@@ -1923,7 +1923,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message records returned in the timeline.</p>
+             * <p>The message records returned in chronological order.</p>
              */
             public Builder timeline(java.util.List<Timeline> timeline) {
                 this.timeline = timeline;

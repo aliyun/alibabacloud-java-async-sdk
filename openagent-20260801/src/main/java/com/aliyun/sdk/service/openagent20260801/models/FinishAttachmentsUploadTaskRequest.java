@@ -120,7 +120,7 @@ public class FinishAttachmentsUploadTaskRequest extends Request {
         } 
 
         /**
-         * <p>The session ID. You can obtain it by calling CreateSession or ListSessions.</p>
+         * <p>The session ID. You can obtain the ID by calling CreateSession or ListSessions.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -133,7 +133,7 @@ public class FinishAttachmentsUploadTaskRequest extends Request {
         }
 
         /**
-         * <p>The attachment file ID. This ID is returned by the upload task creation operation.</p>
+         * <p>The attachment file ID. This ID is returned by the upload task creation API operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -146,7 +146,7 @@ public class FinishAttachmentsUploadTaskRequest extends Request {
         }
 
         /**
-         * <p>The lowercase file name extension without a leading dot. This value must be the same as the one specified when the upload task is created.</p>
+         * <p>The lowercase file extension without a leading dot. Keep this value consistent with the one used when creating the upload task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -172,7 +172,7 @@ public class FinishAttachmentsUploadTaskRequest extends Request {
         }
 
         /**
-         * <p>The relative path of the file in the session workspace. This value must be the same as the workspacePath returned when the upload task is created.</p>
+         * <p>The relative path of the file in the session workspace. Keep this value consistent with the workspacePath returned when creating the upload task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

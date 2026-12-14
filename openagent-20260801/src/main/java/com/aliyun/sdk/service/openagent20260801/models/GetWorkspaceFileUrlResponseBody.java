@@ -187,7 +187,7 @@ public class GetWorkspaceFileUrlResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The temporary HTTPS download URL of the file. You can use an HTTP GET request to download the file content.</p>
+             * <p>The temporary HTTPS download URL for the file. You can use an HTTP GET request to download the file content.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class GetWorkspaceFileUrlResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of the credential or download link in ISO 8601 format (UTC).</p>
+             * <p>The expiration time of the credential or download link, in ISO 8601 format (UTC).</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

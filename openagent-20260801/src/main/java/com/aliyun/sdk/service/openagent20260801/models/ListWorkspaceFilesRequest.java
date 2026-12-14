@@ -129,7 +129,7 @@ public class ListWorkspaceFilesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on a single page. Valid values: positive integers. Default value: 20. Maximum value: 100.</p>
+         * <p>The maximum number of entries to return on a single page. Valid values: a positive integer. Default value: 20. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -165,7 +165,7 @@ public class ListWorkspaceFilesRequest extends Request {
         }
 
         /**
-         * <p>Filters files by category: source for uploaded input files, and artifact for generated artifact files. If you do not specify this parameter, all files are returned.</p>
+         * <p>Filters files by category. Valid values: source (uploaded input files) and artifact (generated artifact files). If you do not specify this parameter, all files are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>artifact</p>

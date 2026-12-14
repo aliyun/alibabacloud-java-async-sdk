@@ -80,7 +80,7 @@ public class UpdateReadonlyModeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The current effective configuration information.</p>
+         * <p>The currently active configuration information.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -99,7 +99,7 @@ public class UpdateReadonlyModeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. A value of true indicates success.</p>
+         * <p>Indicates whether the request is successful. A value of true indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -207,7 +207,7 @@ public class UpdateReadonlyModeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configuration name. The value is fixed to readonly.</p>
+             * <p>The configuration name, which is fixed to readonly.</p>
              * 
              * <strong>example:</strong>
              * <p>readonly</p>
@@ -218,7 +218,7 @@ public class UpdateReadonlyModeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a configuration record exists.</p>
+             * <p>Indicates whether a configuration record already exists.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -240,7 +240,7 @@ public class UpdateReadonlyModeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current effective configuration value, returned as a string of true or false.</p>
+             * <p>The currently active configuration value, which returns true or false as a string.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -251,7 +251,7 @@ public class UpdateReadonlyModeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the configuration value. The value is BOOL for this operation.</p>
+             * <p>The type of the configuration value. For this operation, the value is BOOL.</p>
              * 
              * <strong>example:</strong>
              * <p>BOOL</p>

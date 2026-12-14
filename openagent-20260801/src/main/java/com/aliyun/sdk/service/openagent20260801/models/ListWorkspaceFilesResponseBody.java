@@ -83,7 +83,7 @@ public class ListWorkspaceFilesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of files in the session workspace and pagination information.</p>
+         * <p>The list of session workspace files and pagination information.</p>
          * <p>This parameter is required.</p>
          */
         public Builder data(Data data) {
@@ -314,7 +314,7 @@ public class ListWorkspaceFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries returned on a single page for this query.</p>
+             * <p>The maximum number of entries returned on a single page for the current query.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -326,7 +326,7 @@ public class ListWorkspaceFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pagination cursor for the next page. If this value is empty or not returned, the last page has been reached.</p>
+             * <p>The pagination cursor for the next page. If this parameter is empty or not returned, the last page has been reached.</p>
              * 
              * <strong>example:</strong>
              * <p>eyJjdXJzb3IiOiJleGFtcGxlIn0=</p>

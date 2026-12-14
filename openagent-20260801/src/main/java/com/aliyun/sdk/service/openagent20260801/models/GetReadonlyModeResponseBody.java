@@ -207,7 +207,7 @@ public class GetReadonlyModeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configuration name. The value is fixed to readonly.</p>
+             * <p>The configuration name. The value is fixed as readonly.</p>
              * 
              * <strong>example:</strong>
              * <p>readonly</p>
@@ -240,7 +240,7 @@ public class GetReadonlyModeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current effective read-only mode, returned as a string. A value of true indicates that the mode is enabled, and a value of false indicates that the mode is disabled. The default value is true if not configured.</p>
+             * <p>The current read-only mode in effect, returned as a string. A value of true indicates that the mode is enabled, and a value of false indicates that the mode is disabled. The default value is true if not configured.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -251,7 +251,7 @@ public class GetReadonlyModeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration value type. The value is fixed to BOOL.</p>
+             * <p>The configuration value type. The value is fixed as BOOL.</p>
              * 
              * <strong>example:</strong>
              * <p>BOOL</p>

@@ -122,7 +122,7 @@ public class ListArtifactsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The paging list and statistics information of artifacts in regular sessions.</p>
+         * <p>The paging list and statistics information of regular session artifacts.</p>
          * <p>This parameter is required.</p>
          */
         public Builder data(Data data) {
@@ -131,7 +131,7 @@ public class ListArtifactsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business error code. This field is not returned when the request is successful.</p>
+         * <p>The business error code. This field is not returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter</p>
@@ -142,7 +142,7 @@ public class ListArtifactsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. This field is not returned when the request is successful.</p>
+         * <p>The HTTP status code. This field is not returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>400</p>
@@ -153,7 +153,7 @@ public class ListArtifactsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message. This field is not returned when the request is successful.</p>
+         * <p>The error message. This field is not returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>The request parameters are invalid</p>
@@ -357,7 +357,7 @@ public class ListArtifactsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The file type of the artifact. Valid values: image, document, spreadsheet, ppt, html, code, and other.</p>
+             * <p>The type of the artifact file. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code), and other (others).</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -381,7 +381,7 @@ public class ListArtifactsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the associated scheduled task execution instance. This value is always null for artifacts from regular sessions.</p>
+             * <p>The ID of the associated scheduled task execution instance. This value is always null for regular session artifacts.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -393,7 +393,7 @@ public class ListArtifactsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the associated scheduled task. This value is always null for artifacts from regular sessions.</p>
+             * <p>The ID of the associated scheduled task. This value is always null for regular session artifacts.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -441,7 +441,7 @@ public class ListArtifactsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the session to which the artifact belongs. You can use this ID together with the path to call GetWorkspaceFileUrl and obtain a temporary download URL.</p>
+             * <p>The ID of the session to which the artifact belongs. You can use this ID together with path to call GetWorkspaceFileUrl and obtain a temporary download URL.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -457,7 +457,7 @@ public class ListArtifactsResponseBody extends TeaModel {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>Monthly resource inspection and analysis</p>
+             * <p>Monthly resource inspection analysis</p>
              */
             public Builder sourceName(String sourceName) {
                 this.sourceName = sourceName;
