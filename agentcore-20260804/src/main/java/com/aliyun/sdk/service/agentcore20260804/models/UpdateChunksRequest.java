@@ -158,7 +158,7 @@ public class UpdateChunksRequest extends Request {
      */
     public static class Chunks extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("chunkSeq")
-        @com.aliyun.core.annotation.Validation(required = true, minimum = 1)
+        @com.aliyun.core.annotation.Validation(required = true)
         private Integer chunkSeq;
 
         @com.aliyun.core.annotation.NameInMap("chunkToken")

@@ -506,6 +506,9 @@ public class ListWorkspacesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("regionId")
         private String regionId;
 
+        @com.aliyun.core.annotation.NameInMap("resourceGroupId")
+        private String resourceGroupId;
+
         @com.aliyun.core.annotation.NameInMap("status")
         private String status;
 
@@ -520,6 +523,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             this.name = builder.name;
             this.networkConfiguration = builder.networkConfiguration;
             this.regionId = builder.regionId;
+            this.resourceGroupId = builder.resourceGroupId;
             this.status = builder.status;
             this.tenantId = builder.tenantId;
             this.workspaceId = builder.workspaceId;
@@ -562,6 +566,13 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
 
         /**
+         * @return resourceGroupId
+         */
+        public String getResourceGroupId() {
+            return this.resourceGroupId;
+        }
+
+        /**
          * @return status
          */
         public String getStatus() {
@@ -587,6 +598,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             private String name; 
             private NetworkConfiguration networkConfiguration; 
             private String regionId; 
+            private String resourceGroupId; 
             private String status; 
             private String tenantId; 
             private String workspaceId; 
@@ -599,6 +611,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
                 this.name = model.name;
                 this.networkConfiguration = model.networkConfiguration;
                 this.regionId = model.regionId;
+                this.resourceGroupId = model.resourceGroupId;
                 this.status = model.status;
                 this.tenantId = model.tenantId;
                 this.workspaceId = model.workspaceId;
@@ -642,6 +655,14 @@ public class ListWorkspacesResponseBody extends TeaModel {
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
+                return this;
+            }
+
+            /**
+             * resourceGroupId.
+             */
+            public Builder resourceGroupId(String resourceGroupId) {
+                this.resourceGroupId = resourceGroupId;
                 return this;
             }
 

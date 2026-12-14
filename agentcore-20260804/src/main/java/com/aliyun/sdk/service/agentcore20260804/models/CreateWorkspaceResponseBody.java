@@ -171,7 +171,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful.</p>
+         * <p>Whether the request was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -253,7 +253,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether to enable the VPC network.</p>
+             * <p>Whether to enable the VPC network.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -272,7 +272,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user VPC.</p>
+             * <p>The user VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-bp1234567890</p>
@@ -368,7 +368,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configuration value for the private network ingress switch.</p>
+             * <p>The configuration value of the private network ingress switch.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -379,7 +379,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public network egress of the user VPC.</p>
+             * <p>Returns the target configuration value; Updating indicates that the change is still in progress, and UpdateFailed indicates that the current round of change has failed. Controls only the platform public network egress for the latest version of managed and custom agents; does not control pinned historical versions, model/MCP proxy egress, or the public network egress of the user&quot;s own VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -390,7 +390,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public network ingress for all agent endpoints in the workspace is closed, and the original public network ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.</p>
+             * <p>Returns the target configuration value; Updating indicates that the change is in progress, and UpdateFailed indicates that the change has failed. When disabled, all Agent Endpoint public network entries in the workspace are closed, and the original public network entries are restored when re-enabled; INNER_DIRECT and user VPC entries are not affected, and collaboration and Element Web entries are not within the scope of control.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -724,7 +724,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AI Registry namespace ID. This parameter is returned after the associated resources are bound and may be empty during initialization.</p>
+             * <p>The AI Registry namespace ID. Returned after related resources are bound; may be empty during initialization.</p>
              * 
              * <strong>example:</strong>
              * <p>namespace-0123456789abcdef</p>
@@ -746,7 +746,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the private OSS bucket.</p>
+             * <p>The private OSS bucket name.</p>
              * 
              * <strong>example:</strong>
              * <p>bucket-001</p>
@@ -757,7 +757,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The CloudMonitor workspace ID. This parameter is returned after the associated resources are bound and may be empty during initialization.</p>
+             * <p>The Cloud Monitor workspace ID. Returned after related resources are bound; may be empty during initialization. When binding to an existing user CMS workspace, returns the CMS workspace name specified in the creation request.</p>
              * 
              * <strong>example:</strong>
              * <p>cms-ws-0123456789abcdef</p>
@@ -768,7 +768,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the workspace was created. The time is displayed in the ISO 8601 format.</p>
+             * <p>The workspace creation time in ISO-8601 format.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -780,7 +780,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the workspace.</p>
+             * <p>The workspace name.</p>
              * 
              * <strong>example:</strong>
              * <p>production-agents</p>
@@ -799,7 +799,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the workspace.</p>
+             * <p>The region ID where the workspace is located.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -810,7 +810,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group to which the workspace belongs. This parameter may be empty if no resource group is specified.</p>
+             * <p>The resource group ID to which the workspace belongs. May not yet be returned when the creation request is accepted.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-acfm1234567890</p>
@@ -832,7 +832,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The supplementary reason for the current status of the workspace. This parameter is used to display the specific reason when initialization fails or when waiting for authorization. It may be empty under normal circumstances.</p>
+             * <p>Supplementary reason for the current workspace status; used to display the specific reason when initialization fails or authorization is pending. May be empty under normal circumstances.</p>
              * 
              * <strong>example:</strong>
              * <p>Waiting for OSS RAM authorization</p>
@@ -843,7 +843,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage type of the workspace.</p>
+             * <p>The workspace storage type.</p>
              * 
              * <strong>example:</strong>
              * <p>PRIVATE</p>
@@ -854,7 +854,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of tags for the workspace. An empty array is returned if no tags are set.</p>
+             * <p>The workspace tag list. Returns an empty array when no tags are set.</p>
              * <p>This parameter is required.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
@@ -863,7 +863,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the tenant.</p>
+             * <p>The tenant ID to which the workspace belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>tenant-123456</p>

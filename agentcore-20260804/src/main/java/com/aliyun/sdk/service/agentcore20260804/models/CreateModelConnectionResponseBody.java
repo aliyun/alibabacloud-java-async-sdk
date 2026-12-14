@@ -119,7 +119,7 @@ public class CreateModelConnectionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business status code. A value of SUCCESS indicates success.</p>
+         * <p>The business status code. The value is SUCCESS if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -138,7 +138,7 @@ public class CreateModelConnectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. A value of 200 indicates success.</p>
+         * <p>The HTTP status code. The value is 200 if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -380,7 +380,7 @@ public class CreateModelConnectionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of API keys configured for the model connection.</p>
+             * <p>The number of API keys configured in the model connection.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -421,7 +421,7 @@ public class CreateModelConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the model connection. The description can be up to 255 characters in length.</p>
+             * <p>The description of the model connection. The maximum length is 255 characters.</p>
              * 
              * <strong>example:</strong>
              * <p>description</p>
@@ -432,7 +432,7 @@ public class CreateModelConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The absolute HTTP or HTTPS URL of the upstream model service. The URL can be up to 1,024 characters in length.</p>
+             * <p>The absolute HTTP or HTTPS URL of the upstream model service. The maximum length is 1,024 characters.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://dashscope.aliyuncs.com/compatible-mode/v1">https://dashscope.aliyuncs.com/compatible-mode/v1</a></p>
@@ -443,7 +443,7 @@ public class CreateModelConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.</p>
+             * <p>The name of the model connection. The value must be 1 to 128 non-whitespace characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>name</p>
@@ -454,7 +454,7 @@ public class CreateModelConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.</p>
+             * <p>The model invoke protocol. Currently, only OpenAI/v1 is supported. If Settings are not specified during model creation, this default value is used.</p>
              * 
              * <strong>example:</strong>
              * <p>OpenAI/v1</p>
@@ -487,7 +487,7 @@ public class CreateModelConnectionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The failure summary returned when the model connection fails to be published, or when the deletion fails but the connection is still in the deleting state. This field is empty in other states.</p>
+             * <p>The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty for other states.</p>
              * 
              * <strong>example:</strong>
              * <p>GatewayOperationException</p>

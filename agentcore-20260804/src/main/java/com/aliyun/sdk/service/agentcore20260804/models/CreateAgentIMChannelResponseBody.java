@@ -130,7 +130,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the created IM channel.</p>
+         * <p>The IM channel information after creation.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -149,7 +149,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message about the request processing result.</p>
+         * <p>The request processing result message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -565,7 +565,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The channel behavior configuration.</p>
+             * <p>The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.</p>
              */
             public Builder channelConfig(ChannelConfig channelConfig) {
                 this.channelConfig = channelConfig;
@@ -595,7 +595,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The summary of the channel credentials. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.</p>
+             * <p>The channel credential summary. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.</p>
              */
             public Builder credentialSummary(CredentialSummary credentialSummary) {
                 this.credentialSummary = credentialSummary;
@@ -611,7 +611,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public network access URL of the attached service endpoint.</p>
+             * <p>The public network access address of the attached ServiceEndpoint.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://agent.example.com">https://agent.example.com</a></p>
@@ -633,7 +633,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.</p>
+             * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.</p>
              * 
              * <strong>example:</strong>
              * <p>se-1</p>
@@ -644,7 +644,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).</p>
+             * <p>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).</p>
              * 
              * <strong>example:</strong>
              * <p>READY</p>

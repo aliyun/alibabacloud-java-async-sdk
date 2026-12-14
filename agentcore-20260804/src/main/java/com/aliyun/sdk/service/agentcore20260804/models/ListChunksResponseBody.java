@@ -188,7 +188,7 @@ public class ListChunksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page size used for this request.</p>
+         * <p>The page size used for the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -210,7 +210,7 @@ public class ListChunksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The next token. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.</p>
+         * <p>The token for the next page. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-next-token</p>
@@ -240,7 +240,7 @@ public class ListChunksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is returned only when assetId is specified. It is not returned for cross-asset queries.</p>
+         * <p>Returned only when assetId is specified. This parameter indicates the total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is not returned for cross-asset queries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -448,7 +448,7 @@ public class ListChunksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of UTF-16 code units in the chunk content, following the EB ChunkSize metric.</p>
+             * <p>The number of UTF-16 code units in the chunk content. This uses the same ChunkSize metric as EB.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -459,7 +459,7 @@ public class ListChunksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token manually.</p>
+             * <p>The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token.</p>
              * 
              * <strong>example:</strong>
              * <p>ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</p>
@@ -492,7 +492,7 @@ public class ListChunksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&amp;M queries.</p>
+             * <p>Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&amp;M queries.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -514,7 +514,7 @@ public class ListChunksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The location in the original file, following the EB positioning format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.</p>
+             * <p>Uses the EB location format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.</p>
              * 
              * <strong>example:</strong>
              * <p>p.3</p>
@@ -525,7 +525,7 @@ public class ListChunksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hierarchical title path where the chunk is located. This parameter is not returned if the location cannot be determined.</p>
+             * <p>The hierarchical title path where the chunk is located. This parameter is not returned if the path cannot be located.</p>
              * 
              * <strong>example:</strong>
              * <p>Product Guide &gt; Configuration</p>

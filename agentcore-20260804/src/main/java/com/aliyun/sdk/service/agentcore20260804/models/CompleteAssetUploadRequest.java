@@ -105,7 +105,7 @@ public class CompleteAssetUploadRequest extends Request {
         } 
 
         /**
-         * <p>The tenant ID is resolved from the trusted gateway call identity by Magic to verify workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed by using only the knowledgeBaseId.</p>
+         * <p>The workspace ID. Magic parses the tenantId from the trusted gateway call identity to verify workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed based solely on the knowledgeBaseId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class CompleteAssetUploadRequest extends Request {
         }
 
         /**
-         * <p>Explicitly specifies the upload session returned by BeginAssetUpload to prevent delayed confirmations from affecting subsequent uploads.</p>
+         * <p>Explicitly specifies the upload session returned by BeginAssetUpload to prevent late confirmations from affecting subsequent uploads.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(CompleteAssetUploadRequestBody body) {

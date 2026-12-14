@@ -149,7 +149,7 @@ public class DeleteUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message. An error description is returned if the request fails.</p>
+         * <p>The response message. Returns an error description if the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>

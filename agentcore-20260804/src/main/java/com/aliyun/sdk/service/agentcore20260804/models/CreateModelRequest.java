@@ -276,7 +276,7 @@ public class CreateModelRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the model is able to invoke tool calling multiple times in a single response.</p>
+             * <p>Specifies whether the model is able to invoke multiple tool calling operations in a single response.</p>
              */
             public Builder multiToolCall(Boolean multiToolCall) {
                 this.multiToolCall = multiToolCall;
@@ -292,7 +292,7 @@ public class CreateModelRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the model is able to invoke tool calling in a streaming manner.</p>
+             * <p>Specifies whether the model is able to invoke streaming tool calling.</p>
              */
             public Builder streamToolCall(Boolean streamToolCall) {
                 this.streamToolCall = streamToolCall;
@@ -437,7 +437,7 @@ public class CreateModelRequest extends Request {
             } 
 
             /**
-             * <p>The model capability configurations.</p>
+             * <p>The model capability configuration.</p>
              */
             public Builder capabilities(Capabilities capabilities) {
                 this.capabilities = capabilities;
@@ -479,7 +479,7 @@ public class CreateModelRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of output tokens supported by the model in a single generation.</p>
+             * <p>The maximum number of output tokens supported per generation.</p>
              * 
              * <strong>example:</strong>
              * <p>131072</p>

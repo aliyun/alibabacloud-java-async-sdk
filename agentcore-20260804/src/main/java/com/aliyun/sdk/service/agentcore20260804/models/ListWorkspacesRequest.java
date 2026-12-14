@@ -27,6 +27,10 @@ public class ListWorkspacesRequest extends Request {
     private String nextToken;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("resourceGroupId")
+    private String resourceGroupId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("skip")
     private Integer skip;
 
@@ -34,6 +38,7 @@ public class ListWorkspacesRequest extends Request {
         super(builder);
         this.maxResults = builder.maxResults;
         this.nextToken = builder.nextToken;
+        this.resourceGroupId = builder.resourceGroupId;
         this.skip = builder.skip;
     }
 
@@ -65,6 +70,13 @@ public class ListWorkspacesRequest extends Request {
     }
 
     /**
+     * @return resourceGroupId
+     */
+    public String getResourceGroupId() {
+        return this.resourceGroupId;
+    }
+
+    /**
      * @return skip
      */
     public Integer getSkip() {
@@ -74,6 +86,7 @@ public class ListWorkspacesRequest extends Request {
     public static final class Builder extends Request.Builder<ListWorkspacesRequest, Builder> {
         private Integer maxResults; 
         private String nextToken; 
+        private String resourceGroupId; 
         private Integer skip; 
 
         private Builder() {
@@ -84,6 +97,7 @@ public class ListWorkspacesRequest extends Request {
             super(request);
             this.maxResults = request.maxResults;
             this.nextToken = request.nextToken;
+            this.resourceGroupId = request.resourceGroupId;
             this.skip = request.skip;
         } 
 
@@ -108,6 +122,18 @@ public class ListWorkspacesRequest extends Request {
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("nextToken", nextToken);
             this.nextToken = nextToken;
+            return this;
+        }
+
+        /**
+         * <p>指定时仅返回属于该资源组的工作空间。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acfm1234567890</p>
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            this.putQueryParameter("resourceGroupId", resourceGroupId);
+            this.resourceGroupId = resourceGroupId;
             return this;
         }
 

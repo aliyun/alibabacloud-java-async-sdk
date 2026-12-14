@@ -22,6 +22,10 @@ public class UpdateWorkspaceRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String workspaceId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RegionId")
+    private String regionId;
+
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("body")
     private UpdateWorkspaceRequestBody body;
@@ -33,6 +37,7 @@ public class UpdateWorkspaceRequest extends Request {
     private UpdateWorkspaceRequest(Builder builder) {
         super(builder);
         this.workspaceId = builder.workspaceId;
+        this.regionId = builder.regionId;
         this.body = builder.body;
         this.clientToken = builder.clientToken;
     }
@@ -58,6 +63,13 @@ public class UpdateWorkspaceRequest extends Request {
     }
 
     /**
+     * @return regionId
+     */
+    public String getRegionId() {
+        return this.regionId;
+    }
+
+    /**
      * @return body
      */
     public UpdateWorkspaceRequestBody getBody() {
@@ -73,6 +85,7 @@ public class UpdateWorkspaceRequest extends Request {
 
     public static final class Builder extends Request.Builder<UpdateWorkspaceRequest, Builder> {
         private String workspaceId; 
+        private String regionId; 
         private UpdateWorkspaceRequestBody body; 
         private String clientToken; 
 
@@ -83,6 +96,7 @@ public class UpdateWorkspaceRequest extends Request {
         private Builder(UpdateWorkspaceRequest request) {
             super(request);
             this.workspaceId = request.workspaceId;
+            this.regionId = request.regionId;
             this.body = request.body;
             this.clientToken = request.clientToken;
         } 
@@ -97,6 +111,18 @@ public class UpdateWorkspaceRequest extends Request {
         public Builder workspaceId(String workspaceId) {
             this.putPathParameter("workspaceId", workspaceId);
             this.workspaceId = workspaceId;
+            return this;
+        }
+
+        /**
+         * <p>工作空间所在的地域 ID。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
+        public Builder regionId(String regionId) {
+            this.putQueryParameter("RegionId", regionId);
+            this.regionId = regionId;
             return this;
         }
 

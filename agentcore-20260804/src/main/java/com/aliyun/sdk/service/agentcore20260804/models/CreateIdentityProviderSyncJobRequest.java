@@ -75,7 +75,7 @@ public class CreateIdentityProviderSyncJobRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AgentCore workspace to which the identity provider belongs.</p>
+         * <p>The ID of the AgentCore workspace to which the identity source belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class CreateIdentityProviderSyncJobRequest extends Request {
         }
 
         /**
-         * <p>The type of the identity provider. DingTalk indicates DingTalk, and Feishu indicates Lark.</p>
+         * <p>The type of the identity source. DingTalk indicates DingTalk, and Feishu indicates Lark.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

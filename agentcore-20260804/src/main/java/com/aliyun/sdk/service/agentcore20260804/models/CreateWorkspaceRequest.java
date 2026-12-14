@@ -25,10 +25,20 @@ public class CreateWorkspaceRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("clientToken")
     private String clientToken;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("regionId")
+    private String regionId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("resourceGroupId")
+    private String resourceGroupId;
+
     private CreateWorkspaceRequest(Builder builder) {
         super(builder);
         this.body = builder.body;
         this.clientToken = builder.clientToken;
+        this.regionId = builder.regionId;
+        this.resourceGroupId = builder.resourceGroupId;
     }
 
     public static Builder builder() {
@@ -58,9 +68,25 @@ public class CreateWorkspaceRequest extends Request {
         return this.clientToken;
     }
 
+    /**
+     * @return regionId
+     */
+    public String getRegionId() {
+        return this.regionId;
+    }
+
+    /**
+     * @return resourceGroupId
+     */
+    public String getResourceGroupId() {
+        return this.resourceGroupId;
+    }
+
     public static final class Builder extends Request.Builder<CreateWorkspaceRequest, Builder> {
         private CreateWorkspaceRequestBody body; 
         private String clientToken; 
+        private String regionId; 
+        private String resourceGroupId; 
 
         private Builder() {
             super();
@@ -70,6 +96,8 @@ public class CreateWorkspaceRequest extends Request {
             super(request);
             this.body = request.body;
             this.clientToken = request.clientToken;
+            this.regionId = request.regionId;
+            this.resourceGroupId = request.resourceGroupId;
         } 
 
         /**
@@ -91,6 +119,30 @@ public class CreateWorkspaceRequest extends Request {
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("clientToken", clientToken);
             this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
+         * <p>The region ID where the workspace is located.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
+        public Builder regionId(String regionId) {
+            this.putQueryParameter("regionId", regionId);
+            this.regionId = regionId;
+            return this;
+        }
+
+        /**
+         * <p>The resource group to which the workspace belongs. If omitted, the default resource group of the account is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acfm1234567890</p>
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            this.putQueryParameter("resourceGroupId", resourceGroupId);
+            this.resourceGroupId = resourceGroupId;
             return this;
         }
 
@@ -167,7 +219,7 @@ public class CreateWorkspaceRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable the VPC network.</p>
+             * <p>Whether to enable the VPC network.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -178,7 +230,7 @@ public class CreateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>The list of vSwitch IDs. When the VPC network is enabled, at least one vSwitch must be included, and all vSwitches must belong to the VPC specified by VpcId.</p>
+             * <p>The list of vSwitch IDs. At least one vSwitch is required when VPC network is enabled, and all vSwitches must belong to the VPC specified by VpcId.</p>
              */
             public Builder vSwitchIds(java.util.List<String> vSwitchIds) {
                 this.vSwitchIds = vSwitchIds;
@@ -186,7 +238,7 @@ public class CreateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>The ID of the user VPC.</p>
+             * <p>The user VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-bp1234567890</p>
@@ -282,7 +334,7 @@ public class CreateWorkspaceRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable private ingress access. If enabled, a VPC must be bound. If not specified, the default value is false.</p>
+             * <p>Whether to enable private network ingress. A VPC must be bound when enabled. Disabled by default when not specified.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -293,7 +345,7 @@ public class CreateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to allow public egress access from the platform. If not specified, the default value is true. This parameter only controls whether the latest versions of managed and custom agents use the platform public egress. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
+             * <p>Enabled by default when not specified. Controls only the platform public network egress for the latest version of managed and custom agents; does not control pinned historical versions, model/MCP proxy egress, or the public network egress of the user&quot;s own VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -304,7 +356,7 @@ public class CreateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to allow public ingress access. If not specified, the default value is true. If set to false, the public ingress for all agent endpoints in the workspace is disabled. If set to true again, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. If set to false, the workspace VPC must be enabled.</p>
+             * <p>Enabled by default when not specified. When disabled, all Agent Endpoint public network entries in the workspace are closed, and the original public network entries are restored when re-enabled; INNER_DIRECT and user VPC entries are not affected, and collaboration and Element Web entries are not within the scope of control. When set to false, the workspace VPC must be enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -435,7 +487,7 @@ public class CreateWorkspaceRequest extends Request {
             } 
 
             /**
-             * <p>If specified, the workspace is directly bound to this AgentSpace, and a new one is not created. The CMS workspace it belongs to is determined by the server reverse lookup result, and CmsWorkspace validation is not required. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. The value must match the current account and region, and the reverse lookup must find the associated CMS workspace. Otherwise, InvalidParameter is returned.</p>
+             * <p>If specified, the workspace will directly bind to this existing AgentSpace (instead of creating a new one), and its associated CMS workspace is determined by the server-side lookup result, so CmsWorkspace validation is not required in this case. When the workspace is deleted, only the binding is removed and this AgentSpace is not deleted. Must match the current account and region, and the associated CMS workspace must be resolvable via server-side lookup; otherwise, InvalidParameter is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>my-agent-space</p>
@@ -446,7 +498,7 @@ public class CreateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>If specified, the workspace is bound to this CMS workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CMS workspace is not deleted. The value must match the current account and region. Otherwise, InvalidParameter is returned.</p>
+             * <p>If specified, the workspace will bind to this existing CMS workspace and the platform will not create a new one; when the workspace is deleted, only the binding is removed and this CMS workspace is not deleted. Must match the current account and region; otherwise, InvalidParameter is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>my-cms-workspace</p>
@@ -477,7 +529,7 @@ public class CreateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>The optional JSON string of the workspace skill security scan policy. If omitted, the existing compatibility behavior is maintained.</p>
+             * <p>An optional JSON string for the Workspace Skill security scan policy. When omitted, the existing legacy behavior is maintained.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;enabled&quot;:false,&quot;minBlockRiskLevel&quot;:&quot;medium&quot;,&quot;maxSkipRatio&quot;:0.8}</p>
@@ -488,7 +540,7 @@ public class CreateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>The workspace storage type. PLATFORM indicates platform-managed storage, and PRIVATE indicates user-owned private OSS storage.</p>
+             * <p>The workspace storage type. PLATFORM indicates platform-managed storage, and PRIVATE indicates user private OSS storage.</p>
              * 
              * <strong>example:</strong>
              * <p>PRIVATE</p>

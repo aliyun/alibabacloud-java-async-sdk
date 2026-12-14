@@ -17,18 +17,18 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>ItemsI18nValue</p>
  */
 public class ItemsI18nValue extends TeaModel {
-    @com.aliyun.core.annotation.NameInMap("description")
-    private String description;
-
     @com.aliyun.core.annotation.NameInMap("name")
     private String name;
+
+    @com.aliyun.core.annotation.NameInMap("description")
+    private String description;
 
     @com.aliyun.core.annotation.NameInMap("readme")
     private String readme;
 
     private ItemsI18nValue(Builder builder) {
-        this.description = builder.description;
         this.name = builder.name;
+        this.description = builder.description;
         this.readme = builder.readme;
     }
 
@@ -45,17 +45,17 @@ public class ItemsI18nValue extends TeaModel {
     }
 
     /**
-     * @return description
-     */
-    public String getDescription() {
-        return this.description;
-    }
-
-    /**
      * @return name
      */
     public String getName() {
         return this.name;
+    }
+
+    /**
+     * @return description
+     */
+    public String getDescription() {
+        return this.description;
     }
 
     /**
@@ -66,29 +66,18 @@ public class ItemsI18nValue extends TeaModel {
     }
 
     public static final class Builder {
-        private String description; 
         private String name; 
+        private String description; 
         private String readme; 
 
         private Builder() {
         } 
 
         private Builder(ItemsI18nValue model) {
-            this.description = model.description;
             this.name = model.name;
+            this.description = model.description;
             this.readme = model.readme;
         } 
-
-        /**
-         * <p>The MCP service description in the specified language.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>MCP service for querying knowledge bases</p>
-         */
-        public Builder description(String description) {
-            this.description = description;
-            return this;
-        }
 
         /**
          * <p>The MCP marketplace template name in the specified language.</p>
@@ -98,6 +87,17 @@ public class ItemsI18nValue extends TeaModel {
          */
         public Builder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        /**
+         * <p>The MCP service description in the specified language.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MCP service for querying knowledge bases</p>
+         */
+        public Builder description(String description) {
+            this.description = description;
             return this;
         }
 

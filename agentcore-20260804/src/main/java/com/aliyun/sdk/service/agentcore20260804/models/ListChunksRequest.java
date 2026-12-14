@@ -147,7 +147,7 @@ public class ListChunksRequest extends Request {
         } 
 
         /**
-         * <p>The workspace ID. Magic resolves the tenantId from the trusted gateway call identity and verifies workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed by using only the knowledgeBaseId.</p>
+         * <p>Magic parses the tenant ID from the trusted gateway call identity and verifies workspace ownership. The knowledge base is created or accessed within this tenant and workspace. Cross-tenant queries are not supported by using only knowledgeBaseId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -173,7 +173,7 @@ public class ListChunksRequest extends Request {
         }
 
         /**
-         * <p>Optional. If specified, only chunks in the current published generation of this asset are queried. If omitted, the entire knowledge base is queried.</p>
+         * <p>Optional. If specified, only the chunks in the current published generation of the asset are queried. If omitted, the entire knowledge base is queried.</p>
          * 
          * <strong>example:</strong>
          * <p>asset-001</p>
@@ -185,7 +185,12 @@ public class ListChunksRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to filter chunks by enabling status. A value of true queries only enabled chunks. A value of false queries only disabled chunks. If omitted, chunks are not filtered by enabling status.</p>
+         * <p>Specifies whether to filter by enabled status. Valid values:</p>
+         * <ul>
+         * <li>true: Queries only enabled chunks.</li>
+         * <li>false: Queries only disabled chunks.
+         * If this parameter is omitted, chunks are not filtered by enabled status.</li>
+         * </ul>
          */
         public Builder enabled(Boolean enabled) {
             this.putQueryParameter("enabled", enabled);
@@ -206,7 +211,7 @@ public class ListChunksRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records per page. Valid values: 0 to 100. If omitted or set to 0, the default value 20 is used.</p>
+         * <p>Valid values: 0 to 100. If this parameter is omitted or set to 0, the default value 20 is used.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -218,7 +223,7 @@ public class ListChunksRequest extends Request {
         }
 
         /**
-         * <p>The next token returned in the previous response. The token is bound to the tenant, workspace, knowledge base, filter conditions, and sort order, and cannot be reused across different scopes. If assetId is specified, the token is also bound to the current publish result. If the publish result changes, a VersionConflict (409) error is returned. Cross-asset pagination is sorted by assetId and chunkSeq, and a full-base snapshot is not guaranteed.</p>
+         * <p>The nextToken returned in the previous response. The token is bound to the tenant, workspace, knowledge base, filter conditions, and sort order, and cannot be reused across different scopes. If assetId is specified, the token is also bound to the current publish result. If the publish result changes, a VersionConflict (409) error is returned. For cross-asset pagination, results are sorted by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-next-token</p>

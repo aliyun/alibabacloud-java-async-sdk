@@ -125,7 +125,7 @@ public class GetImageCacheResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business response code.</p>
+         * <p>The service response code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -137,7 +137,7 @@ public class GetImageCacheResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The query result of the image cache details.</p>
+         * <p>The query result for image cache details.</p>
          * <p>This parameter is required.</p>
          */
         public Builder data(Data data) {
@@ -170,7 +170,7 @@ public class GetImageCacheResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID, which is used for troubleshooting.</p>
+         * <p>The request ID, used for troubleshooting.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -254,7 +254,7 @@ public class GetImageCacheResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code for the creation failure.</p>
+             * <p>The error code for creation failure.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -270,7 +270,7 @@ public class GetImageCacheResponseBody extends TeaModel {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>Image cache creation failed. Please try again</p>
+             * <p>Image cache creation failed. Try again</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -555,7 +555,7 @@ public class GetImageCacheResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource creation time. It uses the RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+             * <p>The resource creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -567,7 +567,7 @@ public class GetImageCacheResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason why deletion is blocked.</p>
+             * <p>The reason for blocking deletion.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -591,7 +591,7 @@ public class GetImageCacheResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason for the cache failure.</p>
+             * <p>The cache failure reason.</p>
              * <p>This parameter is required.</p>
              */
             public Builder error(Error error) {

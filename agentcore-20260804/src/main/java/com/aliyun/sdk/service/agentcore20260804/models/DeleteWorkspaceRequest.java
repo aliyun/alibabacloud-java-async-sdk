@@ -22,9 +22,14 @@ public class DeleteWorkspaceRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String workspaceId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RegionId")
+    private String regionId;
+
     private DeleteWorkspaceRequest(Builder builder) {
         super(builder);
         this.workspaceId = builder.workspaceId;
+        this.regionId = builder.regionId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DeleteWorkspaceRequest extends Request {
         return this.workspaceId;
     }
 
+    /**
+     * @return regionId
+     */
+    public String getRegionId() {
+        return this.regionId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteWorkspaceRequest, Builder> {
         private String workspaceId; 
+        private String regionId; 
 
         private Builder() {
             super();
@@ -57,10 +70,11 @@ public class DeleteWorkspaceRequest extends Request {
         private Builder(DeleteWorkspaceRequest request) {
             super(request);
             this.workspaceId = request.workspaceId;
+            this.regionId = request.regionId;
         } 
 
         /**
-         * <p>The ID of the workspace to be deleted.</p>
+         * <p>The ID of the workspace to delete.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -69,6 +83,18 @@ public class DeleteWorkspaceRequest extends Request {
         public Builder workspaceId(String workspaceId) {
             this.putPathParameter("workspaceId", workspaceId);
             this.workspaceId = workspaceId;
+            return this;
+        }
+
+        /**
+         * <p>The region ID of the workspace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
+        public Builder regionId(String regionId) {
+            this.putQueryParameter("RegionId", regionId);
+            this.regionId = regionId;
             return this;
         }
 

@@ -119,7 +119,7 @@ public class CreateIdentityProviderSCIMCredentialResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business result code. If a failure occurs, handle the error based on the HTTP status code and the message.</p>
+         * <p>The business result code. If the request fails, handle the error based on the HTTP status code and the message.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -138,7 +138,7 @@ public class CreateIdentityProviderSCIMCredentialResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The processing status of the current request. This status does not indicate the final result of the background task.</p>
+         * <p>The processing status of the current request. This status is not equivalent to the final result of the background task.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class CreateIdentityProviderSCIMCredentialResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request acceptance or error message. You must verify the result of the asynchronous task by calling the corresponding query operation.</p>
+         * <p>The request acceptance or error message. For asynchronous tasks, you must check the task result by calling the corresponding query operation.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -160,7 +160,7 @@ public class CreateIdentityProviderSCIMCredentialResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use this ID to associate the current call with troubleshooting. Keep the ID if a failure occurs.</p>
+         * <p>The request ID. You can use this ID to associate the current call with troubleshooting. Keep the ID if the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>request-example</p>
@@ -171,7 +171,7 @@ public class CreateIdentityProviderSCIMCredentialResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the current request is successful. A value of true indicates that the request is processed successfully. For asynchronous write operations, you must continue to query the task result.</p>
+         * <p>Indicates whether the current request is successful. A value of true indicates that the request is processed successfully. For asynchronous write operations, you must continue to query the task results.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -248,7 +248,7 @@ public class CreateIdentityProviderSCIMCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The receiving status of AgentIdentity. Enabled indicates that SCIM receiving is enabled, and Disabled indicates that SCIM receiving is disabled. This status is not equivalent to the expected value of syncEnabled in AgentCore.</p>
+             * <p>The receiving status of AgentIdentity. A value of Enabled indicates that SCIM receiving is enabled. A value of Disabled indicates that SCIM receiving is disabled. This status is not equivalent to the expected value of syncEnabled in AgentCore.</p>
              * 
              * <strong>example:</strong>
              * <p>Enabled</p>
@@ -460,7 +460,7 @@ public class CreateIdentityProviderSCIMCredentialResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The actual SAML configuration is read on demand only by calling GetIdentityProvider. SCIM query and preparation return the actual receiving status and URL.</p>
+             * <p>The actual SAML configuration is read on demand only by calling GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.</p>
              */
             public Builder configuration(Configuration configuration) {
                 this.configuration = configuration;
@@ -476,7 +476,7 @@ public class CreateIdentityProviderSCIMCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plaintext token. The plaintext is returned only when a new credential is created. If the prepare operation reuses a valid credential, this value is null. The token cannot be retrieved from the list. If the response is lost, query the list first. The token is not automatically reissued and is not written to logs or frontend persistent cache.</p>
+             * <p>The plaintext token is returned only when a new credential is created. If the prepare operation reuses a valid credential, this value is null. The token cannot be retrieved from the list. If the response is lost, query the list first. The token is not automatically reissued. Do not write the token to logs or persistent frontend caches.</p>
              * 
              * <strong>example:</strong>
              * <p>example-scim-token</p>

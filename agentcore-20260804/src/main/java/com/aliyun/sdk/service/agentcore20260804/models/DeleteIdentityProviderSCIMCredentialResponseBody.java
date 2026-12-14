@@ -106,7 +106,7 @@ public class DeleteIdentityProviderSCIMCredentialResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business result code. If the request fails, use this code together with the HTTP status code and message for troubleshooting.</p>
+         * <p>The business result code. If the request fails, troubleshoot the issue based on the HTTP status code and the message.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -117,7 +117,7 @@ public class DeleteIdentityProviderSCIMCredentialResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code of the request. This does not indicate the final result of the background task.</p>
+         * <p>The HTTP status code of the request. This code indicates the processing status of the current request and does not represent the final result of the background task.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -128,7 +128,7 @@ public class DeleteIdentityProviderSCIMCredentialResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message indicating whether the request is accepted or an error message. For asynchronous tasks, check the task result by calling the corresponding query operation.</p>
+         * <p>The message indicating request acceptance or an error. For asynchronous tasks, check the task result by calling the corresponding query operation.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -139,7 +139,7 @@ public class DeleteIdentityProviderSCIMCredentialResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. Retain this ID for troubleshooting if the request fails.</p>
+         * <p>The request ID. You can use this ID to troubleshoot issues. Keep the ID for future reference if the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>request-example</p>
@@ -150,7 +150,7 @@ public class DeleteIdentityProviderSCIMCredentialResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. A value of true indicates that the request is successful. For asynchronous write operations, you must continue to query the task result.</p>
+         * <p>Indicates whether the request was successful. A value of true indicates that the request was processed successfully. For asynchronous write operations, you must continue to query the task result.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
