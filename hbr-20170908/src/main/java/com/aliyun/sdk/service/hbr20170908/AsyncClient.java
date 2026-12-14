@@ -806,6 +806,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdatePolicyV2Response> updatePolicyV2(UpdatePolicyV2Request request);
 
     /**
+     * @param request the request parameters of UpdateSnapshotExpireTime  UpdateSnapshotExpireTimeRequest
+     * @return UpdateSnapshotExpireTimeResponse
+     */
+    CompletableFuture<UpdateSnapshotExpireTimeResponse> updateSnapshotExpireTime(UpdateSnapshotExpireTimeRequest request);
+
+    /**
      * @param request the request parameters of UpdateVault  UpdateVaultRequest
      * @return UpdateVaultResponse
      */
