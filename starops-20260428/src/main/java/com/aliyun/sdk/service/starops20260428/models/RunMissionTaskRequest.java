@@ -75,7 +75,7 @@ public class RunMissionTaskRequest extends Request {
         } 
 
         /**
-         * <p>The name of the Mission. It can contain lowercase letters, digits, hyphens (-), and underscores (_), must start with a lowercase letter or a digit, and can be up to 64 characters in length.</p>
+         * <p>The name of the Mission. The name can contain lowercase letters, digits, hyphens (-), and underscores (_). It must start with a lowercase letter or a digit and can be up to 64 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class RunMissionTaskRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier of the blueprint to be run. It corresponds to the ID of an enabled blueprint in the Mission.</p>
+         * <p>The unique identifier of the blueprint to be run, which corresponds to the ID of an enabled blueprint in the Mission.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

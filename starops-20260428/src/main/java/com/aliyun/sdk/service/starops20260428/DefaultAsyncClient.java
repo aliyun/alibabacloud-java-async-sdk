@@ -366,7 +366,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a specified mission and its associated scheduling configurations.</p>
+     * <p>Deletes the specified mission and its associated scheduling configurations.</p>
      * 
      * @param request the request parameters of DeleteMission  DeleteMissionRequest
      * @return DeleteMissionResponse
@@ -636,7 +636,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</p>
+     * <p>Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</p>
      * 
      * @param request the request parameters of GetMission  GetMissionRequest
      * @return GetMissionResponse
@@ -846,7 +846,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.</p>
+     * <p>Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.</p>
      * 
      * @param request the request parameters of ListMissions  ListMissionsRequest
      * @return ListMissionsResponse
@@ -930,6 +930,27 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.</p>
+     * 
+     * @param request the request parameters of ListTasks  ListTasksRequest
+     * @return ListTasksResponse
+     */
+    @Override
+    public CompletableFuture<ListTasksResponse> listTasks(ListTasksRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListTasks").setMethod(HttpMethod.GET).setPathRegex("/mission/{name}/tasks").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListTasksResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListTasksResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Lists sessions.</p>
      * 
      * @param request the request parameters of ListThreads  ListThreadsRequest
@@ -972,7 +993,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.</p>
+     * <p>Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.</p>
      * 
      * @param request the request parameters of RunMissionTask  RunMissionTaskRequest
      * @return RunMissionTaskResponse
@@ -1095,7 +1116,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.</p>
+     * <p>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.</p>
      * 
      * @param request the request parameters of UpdateMission  UpdateMissionRequest
      * @return UpdateMissionResponse
