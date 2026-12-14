@@ -102,7 +102,7 @@ public class CreateAuditLogExportResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the task. After creation, the status is typically PENDING.</p>
+         * <p>The task status. The value is usually PENDING after creation.</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>

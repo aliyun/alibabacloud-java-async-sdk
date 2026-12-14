@@ -258,7 +258,7 @@ public class AggregateAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform only validation and scan volume estimation without actual execution.</p>
+         * <p>Specifies whether to perform only validation and estimate the scan volume without actual execution.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -296,7 +296,7 @@ public class AggregateAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The list of dimensions for aggregation grouping.</p>
+         * <p>The list of aggregation grouping dimensions.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;account&quot;]</p>
@@ -321,7 +321,7 @@ public class AggregateAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The list of measure definitions for aggregation.</p>
+         * <p>The list of aggregation metric definitions.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;Function&quot;:&quot;COUNT&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Alias&quot;:&quot;execution_count&quot;,&quot;Percentile&quot;:95,&quot;Filter&quot;:{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;,&quot;Filters&quot;:[{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;}],&quot;Values&quot;:[&quot;example_user&quot;]}}]</p>
@@ -334,7 +334,7 @@ public class AggregateAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request, along with its filter, group by, measure, and order by conditions. These conditions must remain unchanged during pagination.</p>
+         * <p>The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request and its filtering, grouping, metric, and sorting conditions. These conditions must remain unchanged during pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-token-from-previous-response</p>
@@ -346,7 +346,7 @@ public class AggregateAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The client-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window based on the host and port of the current node, without tracing historical node ownership. If omitted, filtered query remains at the instance level.</p>
+         * <p>The MySQL cluster client-facing node rn-xxx. Filters events within filtered query time window based on the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.</p>
          * 
          * <strong>example:</strong>
          * <p>rn-example</p>
@@ -371,7 +371,7 @@ public class AggregateAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.</p>
+         * <p>The region ID of the instance. The request uses the RDS endpoint of this region.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -409,7 +409,7 @@ public class AggregateAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The configuration for time bucket aggregation.</p>
+         * <p>The time bucket aggregation configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Field&quot;:&quot;account&quot;,&quot;Interval&quot;:&quot;1h&quot;,&quot;Alias&quot;:&quot;execution_count&quot;}</p>
@@ -1036,7 +1036,7 @@ public class AggregateAuditLogsRequest extends Request {
             } 
 
             /**
-             * <p>The alias for the result.</p>
+             * <p>The result alias.</p>
              * 
              * <strong>example:</strong>
              * <p>execution_count</p>
@@ -1047,7 +1047,7 @@ public class AggregateAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The field to aggregate.</p>
+             * <p>The aggregation field.</p>
              * 
              * <strong>example:</strong>
              * <p>account</p>
@@ -1058,7 +1058,7 @@ public class AggregateAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The filter condition for the current measure. In the first phase, only COUNT is supported, which is used to calculate the total number of executions and the number of errors simultaneously within the same group.</p>
+             * <p>The filter condition for the current metric. In the first phase, only COUNT is supported, which is used to calculate the total execute count and error count simultaneously within the same group.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;,&quot;Filters&quot;:[{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;}],&quot;Values&quot;:[&quot;example_user&quot;]}</p>
@@ -1069,7 +1069,7 @@ public class AggregateAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The aggregation functions, such as count, sum, avg, max, min, and percentile.</p>
+             * <p>The aggregate functions, such as count, sum, avg, max, min, or percentile.</p>
              * 
              * <strong>example:</strong>
              * <p>COUNT</p>
@@ -1150,7 +1150,7 @@ public class AggregateAuditLogsRequest extends Request {
             } 
 
             /**
-             * <p>The sort direction. Valid values: asc and desc.</p>
+             * <p>The sorting direction. Valid values: asc and desc.</p>
              * 
              * <strong>example:</strong>
              * <p>DESC</p>
@@ -1161,7 +1161,7 @@ public class AggregateAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The field to sort by.</p>
+             * <p>The sorting field.</p>
              * 
              * <strong>example:</strong>
              * <p>account</p>
@@ -1266,7 +1266,7 @@ public class AggregateAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The time bucket interval. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d.</p>
+             * <p>The time bucket granularity. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d.</p>
              * 
              * <strong>example:</strong>
              * <p>1h</p>

@@ -221,7 +221,7 @@ public class DescribeAuditDataFreshnessResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The data completeness cutoff time.</p>
+             * <p>The data completeness end time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-01T00:00:00Z</p>
@@ -232,7 +232,7 @@ public class DescribeAuditDataFreshnessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data lake ingestion lag, in seconds.</p>
+             * <p>The data lake ingestion latency, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

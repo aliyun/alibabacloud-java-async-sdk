@@ -118,7 +118,7 @@ public class DescribeSQLCatalogTemplateRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the ApsaraDB RDS instance.</p>
+         * <p>The RDS instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -155,7 +155,7 @@ public class DescribeSQLCatalogTemplateRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.</p>
+         * <p>The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -168,7 +168,7 @@ public class DescribeSQLCatalogTemplateRequest extends Request {
         }
 
         /**
-         * <p>The ID of the SQL template.</p>
+         * <p>The SQL template ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

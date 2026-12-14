@@ -242,7 +242,7 @@ public class QueryAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The list of fields to return.</p>
+         * <p>The list of returned fields.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;account&quot;,&quot;db_name&quot;,&quot;sql_command_type&quot;]</p>
@@ -255,7 +255,7 @@ public class QueryAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The filter conditions. Single conditions support all operators. AND, OR, and NOT support one-level scalar sub-conditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.</p>
+         * <p>The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;,&quot;Filters&quot;:[{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;}],&quot;Values&quot;:[&quot;example_user&quot;]}</p>
@@ -268,7 +268,7 @@ public class QueryAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records to return for a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.</p>
+         * <p>The maximum number of records to return in a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -292,7 +292,7 @@ public class QueryAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The customer-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window by the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.</p>
+         * <p>The customer-facing node rn-xxx of the MySQL cluster. Filters events within filtered query time window by the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.</p>
          * 
          * <strong>example:</strong>
          * <p>rn-example</p>
@@ -317,7 +317,7 @@ public class QueryAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the instance resides. The request uses the RDS endpoint of this region.</p>
+         * <p>The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -415,7 +415,7 @@ public class QueryAuditLogsRequest extends Request {
             } 
 
             /**
-             * <p>The field name allowed by the current schema. This field is not used for logical filter operators.</p>
+             * <p>The field name allowed by the current schema. This field is not used by logical filter operators.</p>
              * 
              * <strong>example:</strong>
              * <p>account</p>
@@ -426,7 +426,7 @@ public class QueryAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The filter operator. Use the SupportedOperators of the field in the current schema. Logical conditions only support one-level scalar sub-conditions.</p>
+             * <p>The filter operator. Use the SupportedOperators of this field in the current schema. Logical conditions only support one level of scalar subconditions.</p>
              * 
              * <strong>example:</strong>
              * <p>EQ</p>
@@ -437,7 +437,7 @@ public class QueryAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The value used for single-value filtering, encoded as a string according to the field type. This is not used for IN, NOT_IN, or BETWEEN.</p>
+             * <p>The value used for single-value filtering, encoded as a string according to the field type. It is not used for IN, NOT_IN, or BETWEEN.</p>
              * 
              * <strong>example:</strong>
              * <p>example_user</p>
@@ -546,7 +546,7 @@ public class QueryAuditLogsRequest extends Request {
             } 
 
             /**
-             * <p>The name of the filter field. This field is not used for logical operators.</p>
+             * <p>The name of the filter field. This field is not used by logical operators.</p>
              * 
              * <strong>example:</strong>
              * <p>account</p>
@@ -557,7 +557,7 @@ public class QueryAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The list of sub-filter conditions used for AND, OR, and NOT operators. Sub-conditions support scalar operators and do not nest Values or Filters.</p>
+             * <p>The list of sub-filter conditions used by the AND, OR, and NOT operators. Subconditions support scalar operators and do not nest Values or Filters.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;}]</p>
@@ -568,7 +568,7 @@ public class QueryAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The operator. Supported values include EQ, NE, GT, GTE, LT, LTE, IN, NOT_IN, LIKE, PREFIX, IS_NULL, IS_NOT_NULL, BETWEEN, AND, OR, and NOT.</p>
+             * <p>The operator. Valid values: EQ, NE, GT, GTE, LT, LTE, IN, NOT_IN, LIKE, PREFIX, IS_NULL, IS_NOT_NULL, BETWEEN, AND, OR, and NOT.</p>
              * 
              * <strong>example:</strong>
              * <p>EQ</p>
@@ -579,7 +579,7 @@ public class QueryAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The filter value used for single-value operators.</p>
+             * <p>The filter value used by single-value operators.</p>
              * 
              * <strong>example:</strong>
              * <p>example_user</p>
@@ -590,7 +590,7 @@ public class QueryAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The list of filter values used for IN, NOT_IN, and BETWEEN operators.</p>
+             * <p>The list of filter values used by the IN, NOT_IN, and BETWEEN operators.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;example_user&quot;]</p>
@@ -671,7 +671,7 @@ public class QueryAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The field to sort by.</p>
+             * <p>The sort field.</p>
              * 
              * <strong>example:</strong>
              * <p>account</p>

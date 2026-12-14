@@ -217,7 +217,7 @@ public class DescribeAuditStorageUsageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The end time of the attributed hour in UNIX seconds.</p>
+         * <p>The end time of the associated hour in UNIX seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -228,7 +228,7 @@ public class DescribeAuditStorageUsageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The start time of the attributed hour in UNIX seconds.</p>
+         * <p>The start time of the associated hour in UNIX seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -239,7 +239,7 @@ public class DescribeAuditStorageUsageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-0000-0000-000000000000</p>
@@ -272,7 +272,7 @@ public class DescribeAuditStorageUsageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The account sealing time in UNIX seconds.</p>
+         * <p>The time of account sealing in UNIX seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -283,7 +283,7 @@ public class DescribeAuditStorageUsageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total physical bytes of data. This field is empty when data collection is pending.</p>
+         * <p>The total physical bytes of data. This field is empty when data is pending collection.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

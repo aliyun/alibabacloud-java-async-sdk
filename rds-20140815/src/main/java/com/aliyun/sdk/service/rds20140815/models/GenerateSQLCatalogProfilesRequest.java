@@ -104,7 +104,7 @@ public class GenerateSQLCatalogProfilesRequest extends Request {
         } 
 
         /**
-         * <p>The RDS instance ID.</p>
+         * <p>The ID of the ApsaraDB RDS instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -142,7 +142,7 @@ public class GenerateSQLCatalogProfilesRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the templates for which to generate profiles. You can specify 1 to 100 template IDs.</p>
+         * <p>The IDs of the templates for which you want to generate profiles. You can specify 1 to 100 template IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

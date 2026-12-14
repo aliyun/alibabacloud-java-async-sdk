@@ -130,7 +130,7 @@ public class ModifyIntelligentAuditResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The SQL asset task status. After the current operation delivers an asynchronous task, PENDING is returned.</p>
+         * <p>The status of the SQL asset task. The value PENDING is returned after this operation submits an asynchronous task.</p>
          * 
          * <strong>example:</strong>
          * <p>PENDING</p>
@@ -152,7 +152,7 @@ public class ModifyIntelligentAuditResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to retain the legacy SLS SQL asset delivery.</p>
+         * <p>Indicates whether legacy SLS SQL asset delivery is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
