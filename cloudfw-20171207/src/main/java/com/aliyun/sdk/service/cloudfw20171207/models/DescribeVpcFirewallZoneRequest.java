@@ -167,7 +167,7 @@ public class DescribeVpcFirewallZoneRequest extends Request {
         }
 
         /**
-         * <p>The language type.</p>
+         * <p>The language.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>
