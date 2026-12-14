@@ -129,7 +129,7 @@ public class GetThreadDataRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of session data records to return. Maximum value: 100.</p>
+         * <p>The maximum number of session data items to return. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -144,7 +144,7 @@ public class GetThreadDataRequest extends Request {
          * <p>The pagination cursor.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxxxxxxx</p>
+         * <p>thread-next-page-2</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("nextToken", nextToken);

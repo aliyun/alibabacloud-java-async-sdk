@@ -24,12 +24,10 @@ public class UpdatePrometheusViewRequest extends Request {
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("authFreeReadPolicy")
-    @Deprecated
     private String authFreeReadPolicy;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("enableAuthFreeRead")
-    @Deprecated
     private Boolean enableAuthFreeRead;
 
     @com.aliyun.core.annotation.Body
@@ -160,7 +158,7 @@ public class UpdatePrometheusViewRequest extends Request {
         } 
 
         /**
-         * <p>The instance ID of the Prometheus view graph instance.</p>
+         * <p>The graph instance ID of the Prometheus view.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -173,7 +171,7 @@ public class UpdatePrometheusViewRequest extends Request {
         }
 
         /**
-         * <p>The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.</p>
+         * <p>The authentication-free read policy, which supports IP address ranges and VPC IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -357,7 +355,7 @@ public class UpdatePrometheusViewRequest extends Request {
             }
 
             /**
-             * <p>The user ID.</p>
+             * <p>The ID of the user.</p>
              * 
              * <strong>example:</strong>
              * <p>16727123456789</p>

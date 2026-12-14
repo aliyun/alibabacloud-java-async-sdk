@@ -430,7 +430,7 @@ public class ListIncidentsRequest extends Request {
          * <p>The pagination token.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxxxxxxx</p>
+         * <p>aW5jaWRlbnQtbmV4dC1wYWdlLTI=</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("nextToken", nextToken);
@@ -475,7 +475,7 @@ public class ListIncidentsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the backup plan.</p>
+         * <p>The backup plan ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1300000107</p>
@@ -511,7 +511,7 @@ public class ListIncidentsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource entity.</p>
+         * <p>The resource entity ID.</p>
          * 
          * <strong>example:</strong>
          * <p>i-bp1234567890abcdef</p>
@@ -583,10 +583,10 @@ public class ListIncidentsRequest extends Request {
         }
 
         /**
-         * <p>The Solutions description.</p>
+         * <p>The solution description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Recovered after restarting the service</p>
+         * <p>Normal operation is restored after restarting the service</p>
          */
         public Builder solution(String solution) {
             this.putQueryParameter("solution", solution);
@@ -610,7 +610,7 @@ public class ListIncidentsRequest extends Request {
          * <p>The collector state.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>triggered</p>
          */
         public Builder state(String state) {
             this.putQueryParameter("state", state);
@@ -619,7 +619,7 @@ public class ListIncidentsRequest extends Request {
         }
 
         /**
-         * <p>The array of tags.</p>
+         * <p>The tag array.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;key&quot;:&quot;biz_line&quot;,&quot;value&quot;:&quot;02 Cloud Payment Gateway&quot;}]</p>
@@ -655,7 +655,7 @@ public class ListIncidentsRequest extends Request {
         }
 
         /**
-         * <p>The name of the workspace.</p>
+         * <p>The workspace name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -195,7 +195,7 @@ public class ListAlertEventIntegrationPoliciesRequest extends Request {
          * <p>The name of the integration.</p>
          * 
          * <strong>example:</strong>
-         * <p>IntegrationName</p>
+         * <p>Integration name</p>
          */
         public Builder alertEventIntegrationPolicyName(String alertEventIntegrationPolicyName) {
             this.putQueryParameter("alertEventIntegrationPolicyName", alertEventIntegrationPolicyName);
@@ -210,7 +210,7 @@ public class ListAlertEventIntegrationPoliciesRequest extends Request {
          * <li><strong>desc</strong>: Descending order.</li>
          * </ul>
          * <blockquote>
-         * <p>A forward query indicates that the results are sorted in ascending order of time.</p>
+         * <p>A forward query indicates that the results are sorted in ascending chronological order.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -250,7 +250,7 @@ public class ListAlertEventIntegrationPoliciesRequest extends Request {
          * <p>The pagination token.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxxxxxxx</p>
+         * <p>OCAQV0pBqldexv7EidbIZw==</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("nextToken", nextToken);

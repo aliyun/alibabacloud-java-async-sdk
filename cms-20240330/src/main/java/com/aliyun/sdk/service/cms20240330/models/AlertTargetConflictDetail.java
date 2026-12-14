@@ -184,7 +184,7 @@ public class AlertTargetConflictDetail extends TeaModel {
         } 
 
         /**
-         * <p>所有检测时保存的候选；新检测的业务标识与名称原样返回，不脱敏，保留同源多值与原点。</p>
+         * <p>The candidates saved during detection. Business identifiers and names from new detections are returned as-is without masking, preserving multi-values and origins from the same source.</p>
          */
         public Builder candidates(java.util.List<AlertTargetConflictCandidate> candidates) {
             this.candidates = candidates;
@@ -192,7 +192,7 @@ public class AlertTargetConflictDetail extends TeaModel {
         }
 
         /**
-         * <p>来源间、来源与目标、同源候选差异的非互斥标签。</p>
+         * <p>The non-mutually exclusive labels for differences between sources, between source and target, and among candidates from the same source.</p>
          */
         public Builder conflictKinds(java.util.List<String> conflictKinds) {
             this.conflictKinds = conflictKinds;
@@ -200,7 +200,7 @@ public class AlertTargetConflictDetail extends TeaModel {
         }
 
         /**
-         * <p>参与冲突的 CMS、ARMS、OBS 来源标签。</p>
+         * <p>The source labels for CMS, ARMS, and OBS involved in the conflict.</p>
          */
         public Builder conflictSources(java.util.List<String> conflictSources) {
             this.conflictSources = conflictSources;
@@ -208,7 +208,7 @@ public class AlertTargetConflictDetail extends TeaModel {
         }
 
         /**
-         * <p>检测时保存的差异字段名或路径；新检测保留动态键原文，不脱敏。</p>
+         * <p>The difference field names or paths saved during detection. The original text of dynamic keys in new detections is preserved without masking.</p>
          */
         public Builder differenceFields(java.util.List<String> differenceFields) {
             this.differenceFields = differenceFields;
@@ -216,7 +216,7 @@ public class AlertTargetConflictDetail extends TeaModel {
         }
 
         /**
-         * <p>本次详情页的字段行；新检测的字段值与路径不脱敏，保留原值及类型；页大小及游标在响应顶层 MaxResults、NextToken，TotalCount 是所选比较对和视图的字段行总数。</p>
+         * <p>The field rows for this details page. Field values and paths in new detections are not masked, preserving original values and types. The page size and cursor are located at the top level of the response as MaxResults and NextToken. TotalCount is the total number of field rows for the selected comparison pair and view.</p>
          */
         public Builder fieldRows(java.util.List<AlertTargetConflictFieldRow> fieldRows) {
             this.fieldRows = fieldRows;
@@ -224,7 +224,10 @@ public class AlertTargetConflictDetail extends TeaModel {
         }
 
         /**
-         * <p>当前成功结果中的稳定不透明目标身份键。</p>
+         * <p>The stable and opaque target identity key in the current successful result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>opaque-example-contact-key</p>
          */
         public Builder objectKey(String objectKey) {
             this.objectKey = objectKey;
@@ -232,7 +235,10 @@ public class AlertTargetConflictDetail extends TeaModel {
         }
 
         /**
-         * <p>CONTACT、CONTACT_GROUP、ALERT_ROBOT 或 WEBHOOK。</p>
+         * <p>The object type. Valid values: CONTACT, CONTACT_GROUP, ALERT_ROBOT, and WEBHOOK.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONTACT</p>
          */
         public Builder objectType(String objectType) {
             this.objectType = objectType;
@@ -240,7 +246,10 @@ public class AlertTargetConflictDetail extends TeaModel {
         }
 
         /**
-         * <p>ISO 8601 格式，包含时区；本身份最后完整观察时间，不是当前配置时间。</p>
+         * <p>The last complete observation time for this identity in ISO 8601 format with time zone. This is not the current configuration time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-11-17T17:00:02+08:00</p>
          */
         public Builder observedAt(String observedAt) {
             this.observedAt = observedAt;
@@ -248,7 +257,7 @@ public class AlertTargetConflictDetail extends TeaModel {
         }
 
         /**
-         * <p>通过 Pair 或左右 CandidateRef 选择已保存比较对，不能选择其他对象或版本中的引用。</p>
+         * <p>The saved comparison pairs selected by Pair or left and right CandidateRef. References from other objects or versions cannot be selected.</p>
          */
         public Builder pairs(java.util.List<AlertTargetConflictPair> pairs) {
             this.pairs = pairs;
@@ -256,7 +265,7 @@ public class AlertTargetConflictDetail extends TeaModel {
         }
 
         /**
-         * <p>检测阶段保存的预判，不在详情查询时重新计算。</p>
+         * <p>The prediction saved during the detection phase. It is not recalculated during details queries.</p>
          */
         public Builder prediction(AlertTargetConflictPrediction prediction) {
             this.prediction = prediction;
@@ -264,7 +273,10 @@ public class AlertTargetConflictDetail extends TeaModel {
         }
 
         /**
-         * <p>DIFFERENCES 仅差异字段；COMPARED_FIELDS 全部比较白名单字段；新检测不屏蔽这些字段中的业务值，不新增或支持 RAW 视图。</p>
+         * <p>The field view. Valid values: DIFFERENCES for difference fields only, and COMPARED_FIELDS for all compared whitelist fields. Business values in these fields are not masked in new detections. The RAW view is not added or supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DIFFERENCES</p>
          */
         public Builder view(String view) {
             this.view = view;

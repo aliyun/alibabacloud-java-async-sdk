@@ -1209,7 +1209,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the incident list.</p>
+     * <p>Queries the list of incidents.</p>
      * 
      * @param request the request parameters of ListIncidents  ListIncidentsRequest
      * @return ListIncidentsResponse
@@ -1429,6 +1429,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListUserNotifyHistoriesResponse
      */
     CompletableFuture<ListUserNotifyHistoriesResponse> listUserNotifyHistories(ListUserNotifyHistoriesRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.</p>
+     * 
+     * @param request the request parameters of ListWorkspaceAddonReleases  ListWorkspaceAddonReleasesRequest
+     * @return ListWorkspaceAddonReleasesResponse
+     */
+    CompletableFuture<ListWorkspaceAddonReleasesResponse> listWorkspaceAddonReleases(ListWorkspaceAddonReleasesRequest request);
 
     /**
      * @param request the request parameters of ListWorkspaces  ListWorkspacesRequest
@@ -1656,7 +1665,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。</p>
+     * <p>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
      * 
      * @param request the request parameters of UpdateManagedCollector  UpdateManagedCollectorRequest
      * @return UpdateManagedCollectorResponse

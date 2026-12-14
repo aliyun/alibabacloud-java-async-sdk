@@ -67,7 +67,7 @@ public class DeleteAlertEventIntegrationPolicyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The integration ID.</p>
+         * <p>The ID of the integration.</p>
          * 
          * <strong>example:</strong>
          * <p>11ebd9ef8b614829bcb492af2c941a3f</p>

@@ -97,7 +97,7 @@ public class GetIncidentRequest extends Request {
         }
 
         /**
-         * <p>The unique UUID of the incident.</p>
+         * <p>The unique UUID of the incident (path parameter).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

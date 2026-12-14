@@ -102,7 +102,7 @@ public class RenderAlertMetricRequest extends Request {
         } 
 
         /**
-         * <p>The metric group key used to filter metrics under the group.</p>
+         * <p>The metric group key used to filter metrics within the group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -134,7 +134,7 @@ public class RenderAlertMetricRequest extends Request {
         }
 
         /**
-         * <p>The actual values of the parameters. This parameter is required if user input is involved, such as INPUT_PARAM or SELECT_PARAM types. Read-only text parameters of the TEXT_PARAM type do not need to be provided.</p>
+         * <p>The actual values of the parameters. This parameter is required if user input is involved, such as for INPUT_PARAM or SELECT_PARAM types. Read-only text parameters of the TEXT_PARAM type are not required.</p>
          */
         public Builder paramValues(java.util.List<AlertRuleAlertMetricInputParamValue> paramValues) {
             String paramValuesShrink = shrink(paramValues, "paramValues", "json");

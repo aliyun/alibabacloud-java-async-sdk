@@ -106,7 +106,10 @@ public class DataStorageItem extends TeaModel {
         } 
 
         /**
-         * dataType.
+         * <p>The category of the stored data. For example, trace indicates Tracing Analysis data, and metric indicates metric data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>trace</p>
          */
         public Builder dataType(String dataType) {
             this.dataType = dataType;
@@ -114,7 +117,10 @@ public class DataStorageItem extends TeaModel {
         }
 
         /**
-         * project.
+         * <p>The name of the Simple Log Service (SLS) project to which the data belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>proj-xtrace-xxxxx</p>
          */
         public Builder project(String project) {
             this.project = project;
@@ -122,7 +128,10 @@ public class DataStorageItem extends TeaModel {
         }
 
         /**
-         * regionId.
+         * <p>The ID of the region where the storage project is located.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;
@@ -130,7 +139,10 @@ public class DataStorageItem extends TeaModel {
         }
 
         /**
-         * storeName.
+         * <p>The name of the store, which represents the name of a Logstore or Metricstore. The storage type is specified by storeType.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>logstore-tracing</p>
          */
         public Builder storeName(String storeName) {
             this.storeName = storeName;
@@ -138,7 +150,10 @@ public class DataStorageItem extends TeaModel {
         }
 
         /**
-         * storeType.
+         * <p>The storage type. For example, logStore indicates a Logstore, and metricStore indicates a Metricstore.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>logStore</p>
          */
         public Builder storeType(String storeType) {
             this.storeType = storeType;

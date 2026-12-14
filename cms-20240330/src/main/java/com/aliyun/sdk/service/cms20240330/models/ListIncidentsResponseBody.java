@@ -128,7 +128,7 @@ public class ListIncidentsResponseBody extends TeaModel {
          * <p>The pagination token.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxxxxxx</p>
+         * <p>aW5jaWRlbnQtbmV4dC1wYWdlLTI=</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;

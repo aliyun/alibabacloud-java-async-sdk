@@ -93,7 +93,7 @@ public class ListTransformersResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of results per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -107,7 +107,7 @@ public class ListTransformersResponseBody extends TeaModel {
          * <p>The pagination token.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxxxxxxx</p>
+         * <p>OCAQV0pBqldexv7EidbIZw==</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -126,7 +126,7 @@ public class ListTransformersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of event transformers.</p>
+         * <p>The list of event processing flows.</p>
          */
         public Builder transformerList(java.util.List<TransformerForView> transformerList) {
             this.transformerList = transformerList;

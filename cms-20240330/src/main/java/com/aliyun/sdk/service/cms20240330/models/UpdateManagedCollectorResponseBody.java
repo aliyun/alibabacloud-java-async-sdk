@@ -106,7 +106,7 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>托管 Collector 实例标识。创建接口返回该值；查询、修改和删除时使用同一实例标识。</p>
+         * <p>The identity of the managed Collector instance. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.</p>
          * 
          * <strong>example:</strong>
          * <p>mc-0123456789abcdef0123456789abcdef</p>
@@ -117,7 +117,7 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次请求的唯一标识，用于定位服务端请求和排查问题。</p>
+         * <p>The unique ID of the request, which is used to locate server-side requests and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -128,7 +128,7 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
         }
 
         /**
-         * <p>实例修订号，表示管控已受理的实例变更修订。修改时将查询得到的当前值传入 expectedVersion。</p>
+         * <p>The instance revision number, which indicates the instance change revision accepted by the control plane. Pass the current value obtained from a query to expectedVersion when you update the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -139,7 +139,7 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
         }
 
         /**
-         * <p>实例状态：Creating（创建中）、Running（运行中）、Updating（更新中）、Failed（失败）、Deleting（删除中）、Deleted（已删除）。操作受理后的状态不代表异步部署或清理已经完成。</p>
+         * <p>Instance status of the instance. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. Instance status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</p>
          * 
          * <strong>example:</strong>
          * <p>Updating</p>
@@ -150,7 +150,7 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
         }
 
         /**
-         * <p>管控预检结果；仅 dryRun 请求返回，不启动 Collector。</p>
+         * <p>The control plane dry run result. This parameter is returned only for dry run requests and does not start the Collector.</p>
          */
         public Builder validation(Validation validation) {
             this.validation = validation;
@@ -229,7 +229,11 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>本次变更是否涉及私网接收协议的监听调整。true 表示需要调整，false 表示不需要。</p>
+             * <p>Specifies whether this change involves listener adjustments for the private network receiver protocols. Valid values:</p>
+             * <ul>
+             * <li>true: Adjustment is required.</li>
+             * <li>false: Adjustment is not required.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -240,7 +244,11 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>本次变更是否涉及工作负载替换。true 表示需要替换，false 表示不需要。</p>
+             * <p>Specifies whether this change involves workload replacement. Valid values:</p>
+             * <ul>
+             * <li>true: Replacement is required.</li>
+             * <li>false: Replacement is not required.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -251,7 +259,7 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>本次管控预检是否通过。true 表示通过；预检不启动 Collector，也不替代目标开源版本运行后的配置兼容性验证。</p>
+             * <p>Specifies whether the control plane dry run is passed. A value of true indicates that the dry run is passed. The dry run does not start the Collector or replace the configuration compatibility verification after the target open-source version runs.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

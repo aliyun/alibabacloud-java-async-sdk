@@ -39,6 +39,7 @@ public final class DefaultAsyncClient implements AsyncClient {
             new TeaPair("ap-northeast-2", "metrics.ap-northeast-2.aliyuncs.com"),
             new TeaPair("ap-northeast-1", "metrics.ap-northeast-1.aliyuncs.com"),
             new TeaPair("ap-southeast-1", "metrics.ap-southeast-1.aliyuncs.com"),
+            new TeaPair("ap-southeast-2", "metrics.ap-southeast-2.aliyuncs.com"),
             new TeaPair("ap-southeast-3", "metrics.ap-southeast-3.aliyuncs.com"),
             new TeaPair("ap-southeast-5", "metrics.ap-southeast-5.aliyuncs.com"),
             new TeaPair("ap-southeast-6", "metrics.ap-southeast-6.aliyuncs.com"),
@@ -51,6 +52,8 @@ public final class DefaultAsyncClient implements AsyncClient {
             new TeaPair("cn-shanghai", "metrics.cn-shanghai.aliyuncs.com"),
             new TeaPair("cn-hongkong", "metrics.cn-hongkong.aliyuncs.com"),
             new TeaPair("cn-shenzhen", "metrics.cn-shenzhen.aliyuncs.com"),
+            new TeaPair("cn-nanjing", "metrics.cn-nanjing.aliyuncs.com"),
+            new TeaPair("cn-fuzhou", "metrics.cn-fuzhou.aliyuncs.com"),
             new TeaPair("cn-chengdu", "metrics.cn-chengdu.aliyuncs.com"),
             new TeaPair("cn-guangzhou", "metrics.cn-guangzhou.aliyuncs.com"),
             new TeaPair("cn-huhehaote", "metrics.cn-huhehaote.aliyuncs.com"),
@@ -58,8 +61,10 @@ public final class DefaultAsyncClient implements AsyncClient {
             new TeaPair("us-southeast-1", "metrics.us-southeast-1.aliyuncs.com"),
             new TeaPair("eu-west-1", "metrics.eu-west-1.aliyuncs.com"),
             new TeaPair("eu-west-2", "metrics.eu-west-2.aliyuncs.com"),
+            new TeaPair("eu-west-3", "metrics.eu-west-3.aliyuncs.com"),
             new TeaPair("eu-central-1", "metrics.eu-central-1.aliyuncs.com"),
             new TeaPair("us-east-1", "metrics.us-east-1.aliyuncs.com"),
+            new TeaPair("sa-east-1", "metrics.sa-east-1.aliyuncs.com"),
             new TeaPair("us-west-1", "metrics.us-west-1.aliyuncs.com"),
             new TeaPair("na-south-1", "metrics.na-south-1.aliyuncs.com"),
             new TeaPair("me-east-1", "metrics.me-east-1.aliyuncs.com"),
@@ -3200,7 +3205,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the incident list.</p>
+     * <p>Queries the list of incidents.</p>
      * 
      * @param request the request parameters of ListIncidents  ListIncidentsRequest
      * @return ListIncidentsResponse
@@ -3752,6 +3757,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListUserNotifyHistoriesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.</p>
+     * 
+     * @param request the request parameters of ListWorkspaceAddonReleases  ListWorkspaceAddonReleasesRequest
+     * @return ListWorkspaceAddonReleasesResponse
+     */
+    @Override
+    public CompletableFuture<ListWorkspaceAddonReleasesResponse> listWorkspaceAddonReleases(ListWorkspaceAddonReleasesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListWorkspaceAddonReleases").setMethod(HttpMethod.GET).setPathRegex("/workspaces/{workspace}/addon-releases").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListWorkspaceAddonReleasesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListWorkspaceAddonReleasesResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -4367,7 +4393,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。</p>
+     * <p>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
      * 
      * @param request the request parameters of UpdateManagedCollector  UpdateManagedCollectorRequest
      * @return UpdateManagedCollectorResponse

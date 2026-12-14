@@ -81,9 +81,6 @@ public class SubscriptionDetail extends TeaModel {
 
         /**
          * <p>The filter conditions for event content.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
          */
         public Builder filterSetting(FilterSetting filterSetting) {
             this.filterSetting = filterSetting;
@@ -103,9 +100,6 @@ public class SubscriptionDetail extends TeaModel {
 
         /**
          * <p>The cross-workspace event routing (global subscription) settings.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
          */
         public Builder workspaceFilterSetting(WorkspaceFilterSetting workspaceFilterSetting) {
             this.workspaceFilterSetting = workspaceFilterSetting;
