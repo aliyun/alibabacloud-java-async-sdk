@@ -113,7 +113,7 @@ public class BatchAddRgToSdnRequest extends Request {
         }
 
         /**
-         * <p>The region of the workspace.</p>
+         * <p>The workspace region.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>

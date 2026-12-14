@@ -219,6 +219,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListUserBindInfosResponse> listUserBindInfos(ListUserBindInfosRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.</p>
+     * 
+     * @param request the request parameters of ListUserInvitationCodes  ListUserInvitationCodesRequest
+     * @return ListUserInvitationCodesResponse
+     */
+    CompletableFuture<ListUserInvitationCodesResponse> listUserInvitationCodes(ListUserInvitationCodesRequest request);
+
+    /**
      * @param request the request parameters of ListVersionDistribution  ListVersionDistributionRequest
      * @return ListVersionDistributionResponse
      */

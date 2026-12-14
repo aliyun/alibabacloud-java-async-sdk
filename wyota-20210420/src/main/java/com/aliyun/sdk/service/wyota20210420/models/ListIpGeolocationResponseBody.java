@@ -119,7 +119,7 @@ public class ListIpGeolocationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code that indicates the business processing result. You can use this code along with the error message for troubleshooting when a call fails.</p>
+         * <p>The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>PARAM_ERROR</p>
@@ -171,7 +171,7 @@ public class ListIpGeolocationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful. Valid values: true: The call is successful. false: The call failed.</p>
+         * <p>Indicates whether the call is successful. Valid values: true: successful, false: failed.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -224,7 +224,7 @@ public class ListIpGeolocationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of locations for the public IP addresses of terminals.</p>
+             * <p>The list of locations of the public IP addresses of terminals.</p>
              */
             public Builder locationLists(java.util.List<String> locationLists) {
                 this.locationLists = locationLists;

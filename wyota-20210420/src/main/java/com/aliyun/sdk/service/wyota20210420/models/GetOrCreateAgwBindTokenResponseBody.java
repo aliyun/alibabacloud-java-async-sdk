@@ -160,7 +160,7 @@ public class GetOrCreateAgwBindTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID used to locate this call.</p>
+         * <p>The request ID used to locate the call.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -171,7 +171,7 @@ public class GetOrCreateAgwBindTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful. Valid values: true: Successful. false: Failed.</p>
+         * <p>Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

@@ -111,7 +111,7 @@ public class DeleteCustomProxyServerRequest extends Request {
         }
 
         /**
-         * <p>The proxy ID.</p>
+         * <p>The ID of the proxy.</p>
          * 
          * <strong>example:</strong>
          * <p>pxy-0jl0****************</p>

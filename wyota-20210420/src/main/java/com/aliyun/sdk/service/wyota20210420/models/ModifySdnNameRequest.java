@@ -101,10 +101,10 @@ public class ModifySdnNameRequest extends Request {
         } 
 
         /**
-         * <p>The name of the virtual leased line.</p>
+         * <p>The name of the virtual private line.</p>
          * 
          * <strong>example:</strong>
-         * <p>Demo office leased line</p>
+         * <p>Demo office line</p>
          */
         public Builder name(String name) {
             this.putBodyParameter("Name", name);
@@ -137,7 +137,7 @@ public class ModifySdnNameRequest extends Request {
         }
 
         /**
-         * <p>The ID of the virtual leased line.</p>
+         * <p>The ID of the virtual private line.</p>
          * 
          * <strong>example:</strong>
          * <p>sdn-bp103****</p>

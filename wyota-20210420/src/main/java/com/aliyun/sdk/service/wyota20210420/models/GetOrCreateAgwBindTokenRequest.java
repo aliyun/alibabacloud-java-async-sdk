@@ -85,7 +85,7 @@ public class GetOrCreateAgwBindTokenRequest extends Request {
         }
 
         /**
-         * <p>The ID of the terminal group.</p>
+         * <p>The group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>tg-example</p>
