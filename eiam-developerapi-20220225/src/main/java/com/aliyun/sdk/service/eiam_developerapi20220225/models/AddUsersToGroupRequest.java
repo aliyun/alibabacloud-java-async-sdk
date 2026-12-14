@@ -182,7 +182,7 @@ public class AddUsersToGroupRequest extends Request {
         }
 
         /**
-         * <p>The authentication information. The value is in the Bearer ${access_token} format. Example: Bearer ATxxxx.</p>
+         * <p>The authorization information. Format: Bearer ${access_token}. Example: Bearer ATxxxx.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -195,7 +195,7 @@ public class AddUsersToGroupRequest extends Request {
         }
 
         /**
-         * <p>The account IDs.</p>
+         * <p>The list of account IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

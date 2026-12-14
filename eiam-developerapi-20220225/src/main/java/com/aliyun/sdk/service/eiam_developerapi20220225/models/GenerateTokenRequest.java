@@ -305,7 +305,7 @@ public class GenerateTokenRequest extends Request {
         }
 
         /**
-         * <p>The client secret. This parameter is required when \<code>grant_type\\</code> is \<code>client_credentials\\</code> and the \<code>client_secret_post\\</code> method is used.</p>
+         * <p>The client secret. This value is required when grant_type is client_credentials and the client_secret_post method is used.</p>
          * 
          * <strong>example:</strong>
          * <p>CSEHDcHcrUKHw1CuxkJEHPveWRXBGqVqRsxxxx</p>
@@ -317,10 +317,10 @@ public class GenerateTokenRequest extends Request {
         }
 
         /**
-         * <p>The authorization code. This parameter is required when \<code>grant_type\\</code> is \<code>authorization_code\\</code>.</p>
+         * <p>The authorization code. This parameter is required when grant_type is authorization_code.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>CO541xY59EsKniV2wvWDXZ4jiKxxxxx</p>
          */
         public Builder code(String code) {
             this.putQueryParameter("code", code);
@@ -329,10 +329,10 @@ public class GenerateTokenRequest extends Request {
         }
 
         /**
-         * <p>The code verifier. This is used in the authorization code grant type when PKCE is enabled.</p>
+         * <p>The code verifier used when the PKCE mechanism is enabled in the authorization code grant mode.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk</p>
          */
         public Builder codeVerifier(String codeVerifier) {
             this.putQueryParameter("code_verifier", codeVerifier);
@@ -341,10 +341,10 @@ public class GenerateTokenRequest extends Request {
         }
 
         /**
-         * <p>The device code. This parameter is required when \<code>grant_type\\</code> is \<code>urn:ietf:params:oauth:grant-type:device_code\\</code> (device flow).</p>
+         * <p>The device code. This parameter is required when grant_type is urn:ietf:params:oauth:grant-type:device_code.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>DCxxxxxx</p>
          */
         public Builder deviceCode(String deviceCode) {
             this.putQueryParameter("device_code", deviceCode);
@@ -365,18 +365,13 @@ public class GenerateTokenRequest extends Request {
         }
 
         /**
-         * <p>The authorization grant type. The following types are supported:</p>
+         * <p>The grant type. Valid values:</p>
          * <ul>
-         * <li><p>\<code>client_credentials\\</code>: Client credentials grant. Requires \<code>client_id\\</code> and \<code>client_secret\\</code>.</p>
-         * </li>
-         * <li><p>\<code>refresh_token\\</code>: Refresh token grant.</p>
-         * </li>
-         * <li><p>\<code>authorization_code\\</code>: Authorization code grant.</p>
-         * </li>
-         * <li><p>\<code>urn:ietf:params:oauth:grant-type:device_code\\</code>: Device flow.</p>
-         * </li>
-         * <li><p>\<code>password\\</code>: Password grant.</p>
-         * </li>
+         * <li>client_credentials: Client credentials grant. Requires client_id and client_secret.</li>
+         * <li>refresh_token: Refresh token.</li>
+         * <li>authorization_code: Authorization code grant.</li>
+         * <li>urn:ietf:params:oauth:grant-type:device_code: Device flow.</li>
+         * <li>password: Password grant.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -390,10 +385,10 @@ public class GenerateTokenRequest extends Request {
         }
 
         /**
-         * <p>The username. This parameter is required for password mode.</p>
+         * <p>The username. This parameter is required in the password grant mode.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxxx</p>
+         * <p>ExamplePassword123!</p>
          */
         public Builder password(String password) {
             this.putQueryParameter("password", password);
@@ -402,10 +397,10 @@ public class GenerateTokenRequest extends Request {
         }
 
         /**
-         * <p>The redirection URI. This parameter is required for the authorization code grant type. It must match the redirection URI in the request to get the authorization code.</p>
+         * <p>The redirect URI. This parameter is required when grant_type is authorization_code. It must be the same as the redirect URI used in the authorization code request.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p><a href="https://example.com/xxxxx">https://example.com/xxxxx</a></p>
          */
         public Builder redirectUri(String redirectUri) {
             this.putQueryParameter("redirect_uri", redirectUri);
@@ -414,7 +409,7 @@ public class GenerateTokenRequest extends Request {
         }
 
         /**
-         * <p>The refresh token. This parameter is required when \<code>grant_type\\</code> is \<code>refresh_token\\</code> (refresh token grant).</p>
+         * <p>The refresh token. This parameter is required when grant_type is refresh_token.</p>
          * 
          * <strong>example:</strong>
          * <p>ATxxx</p>
@@ -426,21 +421,16 @@ public class GenerateTokenRequest extends Request {
         }
 
         /**
-         * <p>The scope. This parameter is optional. Multiple values are supported. Separate multiple values with spaces.
-         * Valid values:</p>
+         * <p>The scope. This parameter is optional. Multiple values are supported and must be separated by spaces. Valid values:</p>
          * <ul>
-         * <li><p>openid</p>
-         * </li>
-         * <li><p>email</p>
-         * </li>
-         * <li><p>phone</p>
-         * </li>
-         * <li><p>profile</p>
-         * </li>
+         * <li>openid </li>
+         * <li>email</li>
+         * <li>phone</li>
+         * <li>profile</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>openid</p>
          */
         public Builder scope(String scope) {
             this.putQueryParameter("scope", scope);
@@ -449,7 +439,7 @@ public class GenerateTokenRequest extends Request {
         }
 
         /**
-         * <p>The username. This parameter is required for the password grant type.</p>
+         * <p>The username. This parameter is required in the password grant mode.</p>
          * 
          * <strong>example:</strong>
          * <p>uesrname_001</p>

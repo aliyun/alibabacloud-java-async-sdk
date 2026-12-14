@@ -158,7 +158,7 @@ public class GetGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The time when the group was created. The value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The time when the group was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1652085686179</p>
@@ -213,7 +213,7 @@ public class GetGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The source ID of the group.</p>
+         * <p>The group source ID.</p>
          * 
          * <strong>example:</strong>
          * <p>idaas_ue2jvisn35ea5lmthk267xxxxx</p>
@@ -224,7 +224,7 @@ public class GetGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The source type of the group. Valid values: build_in, ding_talk, ad, and ldap.</p>
+         * <p>The group source type. Valid values: build_in (custom), ding_talk (DingTalk import), ad (AD import), and ldap (LDAP import).</p>
          * 
          * <strong>example:</strong>
          * <p>build_in</p>
@@ -246,7 +246,7 @@ public class GetGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the group was last updated. The value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The time when the group was last updated. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1652085686179</p>

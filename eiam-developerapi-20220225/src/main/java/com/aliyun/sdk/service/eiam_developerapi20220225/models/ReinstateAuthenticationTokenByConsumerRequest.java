@@ -141,9 +141,9 @@ public class ReinstateAuthenticationTokenByConsumerRequest extends Request {
         }
 
         /**
-         * <p>The authentication information. Format: Bearer ${access_token}.</p>
+         * <p>The authentication information. The format is Bearer ${access_token}.</p>
          * <blockquote>
-         * <p>Enter the Access Token issued by IDaaS.</p>
+         * <p>Enter the access token issued by IDaaS.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -170,7 +170,7 @@ public class ReinstateAuthenticationTokenByConsumerRequest extends Request {
         }
 
         /**
-         * <p>The credential provider identifier.</p>
+         * <p>The identifier of the credential provider.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

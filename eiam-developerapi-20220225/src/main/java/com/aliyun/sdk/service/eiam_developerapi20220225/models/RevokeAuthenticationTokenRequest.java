@@ -127,7 +127,7 @@ public class RevokeAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -140,9 +140,9 @@ public class RevokeAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>Authentication information. Format: Bearer ${access_token}.</p>
+         * <p>The authorization information. The format is Bearer ${access_token}.</p>
          * <blockquote>
-         * <p>Enter the Access Token issued by IDaaS.</p>
+         * <p>Enter the access token issued by IDaaS.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -156,9 +156,9 @@ public class RevokeAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>Original authentication token.</p>
+         * <p>The plaintext of the authentication token.</p>
          * <blockquote>
-         * <p>You can pass either the original authentication token or a derived short token.</p>
+         * <p>You can pass either the plaintext of the authentication token or a derived short token of the authentication token.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -172,16 +172,13 @@ public class RevokeAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>Authentication token type hint.</p>
+         * <p>The type hint of the authentication token.</p>
          * <blockquote>
-         * <p>Notice: </p>
+         * <p>Notice: Currently, no value is required.</p>
          * </blockquote>
-         * <p>Currently, no value is required.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>access_token</p>
          */
         public Builder tokenTypeHint(String tokenTypeHint) {
             this.putBodyParameter("token_type_hint", tokenTypeHint);

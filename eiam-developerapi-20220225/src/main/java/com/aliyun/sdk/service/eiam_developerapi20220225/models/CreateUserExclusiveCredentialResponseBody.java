@@ -80,7 +80,7 @@ public class CreateUserExclusiveCredentialResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The encrypted ciphertext of the credential.</p>
+         * <p>The ciphertext of the encrypted credential.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJraWQiOiJBVVRIU0tFWxxxxx</p>

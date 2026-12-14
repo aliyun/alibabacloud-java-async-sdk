@@ -227,9 +227,9 @@ public class CreateUserExclusiveCredentialRequest extends Request {
         }
 
         /**
-         * <p>The authentication information. Format: Bearer ${access_token}. </p>
+         * <p>The authentication information. The format is Bearer ${access_token}. </p>
          * <blockquote>
-         * <p>Enter the Access Token issued by IDaaS.</p>
+         * <p>Enter the access token issued by IDaaS.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -243,7 +243,7 @@ public class CreateUserExclusiveCredentialRequest extends Request {
         }
 
         /**
-         * <p>The credential content.</p>
+         * <p>The content of the credential.</p>
          * <p>This parameter is required.</p>
          */
         public Builder credentialContent(CredentialContent credentialContent) {
@@ -291,10 +291,10 @@ public class CreateUserExclusiveCredentialRequest extends Request {
         }
 
         /**
-         * <p>The scenarios label of the credential. Valid values:</p>
+         * <p>The Scenarios label of the credential. Valid values:</p>
          * <ul>
-         * <li>llm: large language model.</li>
-         * <li>saas: third-party SaaS service.</li>
+         * <li>llm: Large language model.</li>
+         * <li>saas: Third-party SaaS service.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -309,8 +309,8 @@ public class CreateUserExclusiveCredentialRequest extends Request {
         /**
          * <p>The credential type. Valid values:</p>
          * <ul>
-         * <li>api_key: API Key authentication credential.</li>
-         * <li>oauth_client: OAuth client authentication credential.</li>
+         * <li>api_key: API key credential.</li>
+         * <li>oauth_client: OAuth client credential.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -324,7 +324,7 @@ public class CreateUserExclusiveCredentialRequest extends Request {
         }
 
         /**
-         * <p>The credential description.</p>
+         * <p>The description of the credential.</p>
          * 
          * <strong>example:</strong>
          * <p>credential_description</p>
@@ -336,7 +336,7 @@ public class CreateUserExclusiveCredentialRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return the encrypted ciphertext of the credential.</p>
+         * <p>Specifies whether to return the ciphertext of the encrypted credential.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -395,7 +395,7 @@ public class CreateUserExclusiveCredentialRequest extends Request {
             } 
 
             /**
-             * <p>The value of the API Key.</p>
+             * <p>The value of the API key.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -453,7 +453,7 @@ public class CreateUserExclusiveCredentialRequest extends Request {
             } 
 
             /**
-             * <p>The credential content for the API Key credential type.</p>
+             * <p>The credential content for the API key type.</p>
              */
             public Builder apiKeyContent(ApiKeyContent apiKeyContent) {
                 this.apiKeyContent = apiKeyContent;

@@ -181,7 +181,9 @@ public class UpdateUserPasswordRequest extends Request {
         }
 
         /**
-         * <p>The authentication credential. Format: \<code>Bearer ${access_token}\\</code>. Example: \<code>Bearer ATxxxx\\</code>.</p>
+         * <p>The authorization information.
+         * Format: Bearer ${access_token}.
+         * Example: Bearer ATxxxx.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -194,10 +196,10 @@ public class UpdateUserPasswordRequest extends Request {
         }
 
         /**
-         * <p>The new password. For the password requirements, see the password policy in the console.</p>
+         * <p>The new password. For password rules, refer to the password policy description in the console.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>ExamplePassword123!</p>
          */
         public Builder password(String password) {
             this.putBodyParameter("password", password);

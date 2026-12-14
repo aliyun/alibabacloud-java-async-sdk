@@ -223,7 +223,7 @@ public class ObtainJwtAuthenticationTokenResponseBody extends TeaModel {
         /**
          * <p>The type of the authentication token.</p>
          * <blockquote>
-         * <p>The value is always <code>jwt</code>, indicating a JWT-based authentication token.</p>
+         * <p>The value is fixed as <code>jwt</code>, which indicates a JWT authentication token.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -246,12 +246,10 @@ public class ObtainJwtAuthenticationTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of entity that consumes the authentication token. Valid values:</p>
+         * <p>The type of the authentication token consumer. Valid values:</p>
          * <ul>
-         * <li><p><code>application</code>: The token is consumed by an application.</p>
-         * </li>
-         * <li><p><code>custom</code>: Indicates a user-defined consumer.</p>
-         * </li>
+         * <li>application: application</li>
+         * <li>custom: custom type</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -263,7 +261,7 @@ public class ObtainJwtAuthenticationTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation time of the authentication token, provided as a Unix timestamp in milliseconds.</p>
+         * <p>The creation time of the authentication token. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1649830225000</p>
@@ -274,7 +272,7 @@ public class ObtainJwtAuthenticationTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the authentication token\&quot;s creator.</p>
+         * <p>The ID of the authentication token creator.</p>
          * 
          * <strong>example:</strong>
          * <p>app_ngtkgrrxxxxktg5eao6z4xxxxx</p>
@@ -285,9 +283,9 @@ public class ObtainJwtAuthenticationTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the entity that created the authentication token. Valid value:</p>
+         * <p>The type of the authentication token creator. Valid values:</p>
          * <ul>
-         * <li><code>application</code>: The token was created by an application.</li>
+         * <li>application: application</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -310,7 +308,7 @@ public class ObtainJwtAuthenticationTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The expiration time of the authentication token, provided as a Unix timestamp in milliseconds.</p>
+         * <p>The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1772693568000</p>
@@ -321,7 +319,7 @@ public class ObtainJwtAuthenticationTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the instance.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>idaas_ue2jvisn35ea5lmthk267xxxxx</p>
@@ -332,7 +330,7 @@ public class ObtainJwtAuthenticationTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The content of the JWT-based authentication token.</p>
+         * <p>The content of the JWT authentication token.</p>
          */
         public Builder jwtContent(JwtContent jwtContent) {
             this.jwtContent = jwtContent;
@@ -340,7 +338,7 @@ public class ObtainJwtAuthenticationTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the authentication token has been revoked.</p>
+         * <p>Indicates whether the authentication token is revoked.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -351,7 +349,7 @@ public class ObtainJwtAuthenticationTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time the authentication token was last updated, provided as a Unix timestamp in milliseconds.</p>
+         * <p>The update time of the authentication token. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1649830225000</p>
@@ -420,7 +418,7 @@ public class ObtainJwtAuthenticationTokenResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>A short token derived from the JWT.</p>
+             * <p>The derived short token of the JWT.</p>
              * 
              * <strong>example:</strong>
              * <p>sk-Nx2vzxxxxxxxxxxxxxxxxx</p>

@@ -168,9 +168,9 @@ public class FetchOAuthAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>The authentication information. Format: Bearer ${access_token}.</p>
+         * <p>The authentication information. The format is Bearer ${access_token}.</p>
          * <blockquote>
-         * <p>Enter the Access Token issued by IDaaS.</p>
+         * <p>Enter the access token issued by IDaaS.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -197,7 +197,10 @@ public class FetchOAuthAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>Custom key-value pairs appended to the OAuth authorization URL to pass additional parameters supported by the OAuth provider.</p>
+         * <p>The custom key-value pairs that are appended to the OAuth authorization URL to pass additional parameters supported by the OAuth provider.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;access_type&quot;:&quot;offline&quot;,&quot;prompt&quot;:&quot;consent&quot;}</p>
          */
         public Builder customParameters(java.util.Map<String, String> customParameters) {
             this.putBodyParameter("customParameters", customParameters);
@@ -218,9 +221,9 @@ public class FetchOAuthAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>The scope corresponding to the OAuth protocol.</p>
+         * <p>The scope of the OAuth protocol.</p>
          * <blockquote>
-         * <p>If not specified, the scope of the issued OAuth Access Token defaults to the scope configuration of the corresponding credential provider.</p>
+         * <p>If you do not specify this parameter, the scope of the issued OAuth access token is the scope configured for the corresponding credential provider.</p>
          * </blockquote>
          * <blockquote>
          * <p>Notice: Multiple scope values are separated by spaces.</p>

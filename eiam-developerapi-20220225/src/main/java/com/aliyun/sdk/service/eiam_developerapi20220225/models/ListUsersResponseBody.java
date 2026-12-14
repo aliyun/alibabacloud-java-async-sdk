@@ -403,7 +403,7 @@ public class ListUsersResponseBody extends TeaModel {
              * <p>The description of the account.</p>
              * 
              * <strong>example:</strong>
-             * <p>测试账户</p>
+             * <p>Test account</p>
              */
             public Builder description(String description) {
                 this.description = description;

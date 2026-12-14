@@ -125,9 +125,9 @@ public class ValidateAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>The original authentication token.</p>
+         * <p>The raw authentication token.</p>
          * <blockquote>
-         * <p>Pass either the original authentication token or a derived short token.</p>
+         * <p>You can pass either the raw authentication token or a derived short token.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -141,16 +141,13 @@ public class ValidateAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>A hint about the type of the authentication token.</p>
+         * <p>The authentication token type hint.</p>
          * <blockquote>
-         * <p>Notice: </p>
+         * <p>Notice: Currently, no value is required.</notice></p>
          * </blockquote>
-         * <p>No value is currently required for this parameter.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>access_token</p>
          */
         public Builder tokenTypeHint(String tokenTypeHint) {
             this.putBodyParameter("token_type_hint", tokenTypeHint);

@@ -130,7 +130,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
         }
 
         /**
-         * <p>The temporary access credentials for assuming the cloud account role.</p>
+         * <p>The temporary access credential that can be used to assume the cloud role.</p>
          */
         public Builder cloudAccountRoleAccessCredential(CloudAccountRoleAccessCredential cloudAccountRoleAccessCredential) {
             this.cloudAccountRoleAccessCredential = cloudAccountRoleAccessCredential;
@@ -138,7 +138,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
         }
 
         /**
-         * <p>The business identifier of the cloud account role.</p>
+         * <p>The business identifier of the cloud role.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::xxx:role/role-test</p>
@@ -149,7 +149,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
         }
 
         /**
-         * <p>The cloud account role ID.</p>
+         * <p>The cloud role ID.</p>
          * 
          * <strong>example:</strong>
          * <p>carole_01kmek49aqxxxx</p>
@@ -160,7 +160,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
         }
 
         /**
-         * <p>The cloud account role name.</p>
+         * <p>The cloud role name.</p>
          * 
          * <strong>example:</strong>
          * <p>role-test</p>
@@ -269,7 +269,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The access key ID.</p>
+             * <p>The AccessKey ID.</p>
              * 
              * <strong>example:</strong>
              * <p>STS.NUgYrLnoC37mZZCNnAbez****</p>
@@ -280,7 +280,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             }
 
             /**
-             * <p>The access key secret.</p>
+             * <p>The AccessKey secret.</p>
              * 
              * <strong>example:</strong>
              * <p>CVwjCkNzTMupZ8NbTCxCBRq3K16jtcWFTJAyBEv2****</p>
@@ -291,7 +291,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             }
 
             /**
-             * <p>The token expiration time (UTC).</p>
+             * <p>The expiration time of the token in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-10-20T04:27:09Z</p>
@@ -409,7 +409,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             }
 
             /**
-             * <p>The STS Token expiration time (UTC).</p>
+             * <p>The expiration time of the STS token in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-10-20T04:27:09Z</p>
@@ -431,7 +431,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             }
 
             /**
-             * <p>The session security token of the temporary credentials.</p>
+             * <p>The session token of the temporary credential.</p>
              * 
              * <strong>example:</strong>
              * <p>FwoDYXdzEJzfSjIr5bSEsj4g7BihPWGWHz****</p>
@@ -527,7 +527,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The STS Token expiration time (UTC).</p>
+             * <p>The expiration time of the STS token in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-10-20T04:27:09Z</p>
@@ -560,7 +560,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             }
 
             /**
-             * <p>The session security token of the temporary credentials.</p>
+             * <p>The session token of the temporary credential.</p>
              * 
              * <strong>example:</strong>
              * <p>aHv1Z6aO7sxRbV4G2vjAij50jdew5Kaa****</p>
@@ -656,7 +656,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The expiration time of the temporary access credentials for the cloud account role, in UNIX timestamp format (seconds).</p>
+             * <p>The expiration time of the temporary access credential for the cloud role. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1767196800</p>
@@ -667,9 +667,9 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             }
 
             /**
-             * <p>The temporary identity credentials (STS Token) for assuming an Alibaba Cloud RAM role.</p>
+             * <p>The temporary identity credential (STS token) used to assume the Alibaba Cloud RAM role.</p>
              * <blockquote>
-             * <p>This field is returned only when the cloud account type associated with the cloud account role is Alibaba Cloud (alibaba_cloud).</p>
+             * <p>This parameter is returned only when the cloud account type associated with the cloud role is Alibaba Cloud (alibaba_cloud).</p>
              * </blockquote>
              */
             public Builder alibabaCloudStsToken(AlibabaCloudStsToken alibabaCloudStsToken) {
@@ -678,7 +678,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             }
 
             /**
-             * <p>The STS Token representing an AWS role.</p>
+             * <p>The STS token for the AWS role.</p>
              */
             public Builder awsStsToken(AwsStsToken awsStsToken) {
                 this.awsStsToken = awsStsToken;
@@ -686,7 +686,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             }
 
             /**
-             * <p>The STS Token representing a Tencent Cloud role.</p>
+             * <p>The STS token for the Tencent Cloud role.</p>
              */
             public Builder tencentCloudStsToken(TencentCloudStsToken tencentCloudStsToken) {
                 this.tencentCloudStsToken = tencentCloudStsToken;

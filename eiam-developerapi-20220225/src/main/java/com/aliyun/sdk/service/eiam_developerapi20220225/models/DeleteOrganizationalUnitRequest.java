@@ -154,7 +154,7 @@ public class DeleteOrganizationalUnitRequest extends Request {
         }
 
         /**
-         * <p>The ID of the organizational unit.</p>
+         * <p>The organizational unit ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -167,7 +167,7 @@ public class DeleteOrganizationalUnitRequest extends Request {
         }
 
         /**
-         * <p>The authentication information. Format: Bearer ${access_token}. Example: Bearer ATxxxx.</p>
+         * <p>The authorization information. Format: Bearer ${access_token}. Example: Bearer ATxxxx.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

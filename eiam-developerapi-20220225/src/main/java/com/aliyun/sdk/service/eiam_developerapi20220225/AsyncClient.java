@@ -51,8 +51,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-     * Ensure that the Access Token you pass in has the &quot;Manage Static Credentials&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</p>
+     * <p>This API uses an access token issued by IDaaS for authentication and authorization.
+     * Ensure that the access token has the permission to manage static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|credential:manage</code>.</p>
      * </blockquote>
@@ -94,8 +94,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-     * Ensure that the Access Token you provide has the function authorization to &quot;obtain authentication token&quot; for the IDaaS built-in PAM application (Privileged Access Management).</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application in IDaaS and obtain authentication tokens.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:obtain</code>.</p>
      * </blockquote>
@@ -113,8 +113,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API performs identity authentication and authorization using the Access Token issued by IDaaS.
-     * Ensure that the provided Access Token has the authorization to access the &quot;Obtain Authentication Token&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Make sure that the passed access token has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain authentication tokens.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:obtain</code>.</p>
      * </blockquote>
@@ -126,10 +126,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The following methods are supported: Authorization Code, Device Flow, Refresh Token, Client Credentials, and Password.</p>
-     * <h3>1. Authorization Code</h3>
-     * <p>Scenario: This is the standard OAuth 2.0 authorization code flow, which is suitable for web applications with frontend interaction.
-     * Example call:</p>
+     * <p>Supported grant types: authorization code, device flow, refresh token, client credentials, and password.</p>
+     * <h3>1. Authorization code grant (Authorization Code)</h3>
+     * <p>Applicable scenario: Standard OAuth 2.0 authorization code flow, suitable for web applications with frontend interaction.
+     * Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=authorization_code
@@ -138,11 +138,11 @@ public interface AsyncClient extends SdkAutoCloseable {
      * &amp;client_id={client_id}
      * &amp;client_secret={client_secret}
      * </code></pre>
-     * <p>Parameters:
+     * <p>Parameter description:
      * ● code: The authorization code obtained from the authorization endpoint.
-     * ● redirect_uri: Must be the same as the redirect_uri that was used to obtain the authorization code.</p>
-     * <h3>1.1 Authorization Code for public clients</h3>
-     * <p>Scenario: This scenario is suitable for applications that cannot securely store a secret, such as single-page applications (SPAs) or native applications. In this flow, a client_secret is not required, but you must use the Proof Key for Code Exchange (PKCE) mechanism. Example call:</p>
+     * ● redirect_uri: Must be the same as the redirect_uri used when obtaining the code.</p>
+     * <h3>1.1 Authorization code grant for public clients</h3>
+     * <p>Applicable scenario: Suitable for applications that cannot securely store secrets, such as SPAs and native applications. In this flow, client_secret is not required, but the PKCE mechanism must be used. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=authorization_code
@@ -151,14 +151,14 @@ public interface AsyncClient extends SdkAutoCloseable {
      * &amp;client_id={client_id}
      * &amp;code_verifier={code_verifier}
      * </code></pre>
-     * <p>Parameters:
-     * ● code_verifier: The code verifier for the PKCE mechanism. The client generates it when initiating an authorization request and uses it to derive the \<code>code_challenge\\</code>. When exchanging for a token, you must submit this value. It must be identical to the value used to generate the \<code>code_challenge\\</code>.
-     * Java example for generating a code_verifier and code_challenge:</p>
+     * <p>Parameter description:
+     * ● code_verifier: The verification key in the PKCE mechanism. It is generated by the client when initiating the authorization request and is used to derive the code_challenge. When exchanging the token, this value must be submitted as is and must match the value used to generate the code_challenge.
+     * Java example for generating code_verifier and code_challenge:</p>
      * <pre><code class="language-java">String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(new SecureRandom().generateSeed(43));
      * String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(java.security.MessageDigest.getInstance(&quot;SHA-256&quot;).digest(codeVerifier.getBytes()));
      * </code></pre>
-     * <h3>2. Device Flow</h3>
-     * <p>Scenario: This scenario is suitable for input-constrained devices, such as TVs and IoT devices. Example call:</p>
+     * <h3>2. Device flow</h3>
+     * <p>Applicable scenario: Suitable for input-constrained devices such as TVs and IoT devices. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=urn:ietf:params:oauth:grant-type:device_code
@@ -166,17 +166,17 @@ public interface AsyncClient extends SdkAutoCloseable {
      * &amp;client_id={client_id}
      * &amp;client_secret={client_secret}
      * </code></pre>
-     * <p>To obtain the device code, first call <code>/oauth2/device/code</code> to retrieve the device_code and user_code.</p>
-     * <h3>2.1 Device Flow for public clients</h3>
-     * <p>Scenario: This scenario is used when interactive logon is not convenient and the client is a public client. Example call:</p>
+     * <p>Obtaining the device code: You must first call <code>/oauth2/device/code</code> to obtain the device_code and user_code.</p>
+     * <h3>2.1 Device flow for public clients</h3>
+     * <p>Applicable scenario: Suitable for public clients where interactive logon is inconvenient. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=urn:ietf:params:oauth:grant-type:device_code
      * &amp;device_code={device_code}
      * &amp;client_id={client_id}
      * </code></pre>
-     * <h3>3. Refresh Token</h3>
-     * <p>Scenario: This scenario uses a refresh_token to obtain a new access_token. Example call:</p>
+     * <h3>3. Refresh token</h3>
+     * <p>Applicable scenario: Use a refresh_token to obtain a new access_token. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=refresh_token
@@ -184,8 +184,8 @@ public interface AsyncClient extends SdkAutoCloseable {
      * &amp;client_id={client_id}
      * &amp;client_secret={client_secret}
      * </code></pre>
-     * <h3>4. Client Credentials</h3>
-     * <p>Scenario: This scenario is for server-to-server authentication without user involvement. Example call:</p>
+     * <h3>4. Client credentials grant</h3>
+     * <p>Applicable scenario: Server-to-server authentication without user involvement. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=client_credentials
@@ -193,8 +193,8 @@ public interface AsyncClient extends SdkAutoCloseable {
      * &amp;client_secret={client_secret}
      * &amp;scope={scope}
      * </code></pre>
-     * <h3>5. Password</h3>
-     * <p>Scenario: This scenario uses traditional username and password authentication. Use this method with caution. Example call:</p>
+     * <h3>5. Password grant</h3>
+     * <p>Applicable scenario: Traditional username and password authentication (use with caution). Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=password
@@ -290,10 +290,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-     * Ensure that the Access Token you provide has the Query authentication tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
+     * <p>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+     * Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</p>
      * <blockquote>
-     * <p>The required scope is <code>urn:cloud:idaas:pam|authentication_token:read</code>.</p>
+     * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:read</code>.</p>
      * </blockquote>
      * 
      * @param request the request parameters of ListAuthenticationTokens  ListAuthenticationTokensRequest
@@ -346,8 +346,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-     * Ensure that the Access Token you provide has the &quot;Obtain Cloud Role Access Credential&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</code>.</p>
      * </blockquote>
@@ -359,8 +359,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-     * Ensure that the Access Token you pass in has the &quot;Obtain Static Credential&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Ensure that the access token passed in has the functional authorization to obtain static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|credential:obtain</code>.</p>
      * </blockquote>
@@ -372,8 +372,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API requires an access token issued by IDaaS for authentication and authorization.
-     * The provided access token must have permission to obtain authentication tokens for the built-in privileged access management (PAM) application in IDaaS.</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Ensure that the provided access token is authorized to access the &quot;Obtain Authentication Token&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:obtain</code>.</p>
      * </blockquote>
@@ -421,12 +421,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an IDaaS-issued Access Token for identity authentication and authorization.
-     * Ensure that the Access Token you provide has the Manage authentication tokens permission for the IDaaS built-in Privileged Access Management (PAM) application.</p>
+     * <p>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+     * Make sure that the access token you pass is authorized with the Manage Authentication Tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
-     * <p>The required scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
-     * Notice: 
-     * Only JWT authentication tokens support this operation.</p>
+     * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
+     * Notice: Currently, only JWT authentication tokens support this operation.</p>
      * </blockquote>
      * 
      * @param request the request parameters of ReinstateAuthenticationToken  ReinstateAuthenticationTokenRequest
@@ -436,12 +435,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an access token issued by IDaaS to perform identity authentication and authorization.
-     * Ensure that the provided access token is authorized to access the Manage Authentication Token feature in the IDaaS built-in PAM (Privileged Access Management) application.</p>
+     * <p>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+     * Ensure that the provided access token is authorized to manage authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
-     * Notice: 
-     * This operation supports only JWT-type authentication tokens.</p>
+     * Notice: Currently, only JWT authentication tokens support this operation.</p>
      * </blockquote>
      * 
      * @param request the request parameters of ReinstateAuthenticationTokenByConsumer  ReinstateAuthenticationTokenByConsumerRequest
@@ -463,12 +461,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an Access Token issued by IDaaS to perform identity authentication and authorization.
-     * Ensure that the Access Token is authorized to access the &quot;Manage Authentication Tokens&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</p>
+     * <p>This API uses an access token issued by IDaaS for authentication and authorization.
+     * Ensure that the provided access token is authorized to manage authentication tokens for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
-     * Notice: 
-     * This operation currently supports only JWT authentication tokens.</p>
+     * Notice: Currently, only JWT-based authentication tokens support this operation.</p>
      * </blockquote>
      * 
      * @param request the request parameters of RevokeAuthenticationToken  RevokeAuthenticationTokenRequest
@@ -478,12 +475,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an access token issued by IDaaS to authenticate and authorize requests.
-     * Make sure that the access token you provide has the \&quot;Manage authentication tokens\&quot; permission for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
+     * <p>This API performs identity authentication and authorization based on the access token issued by IDaaS.
+     * Ensure that the access token you pass has the required permissions to access the &quot;Manage Authentication Tokens&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
-     * <p>The required scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
-     * Notice: 
-     * This operation can revoke only JWT authentication tokens.</p>
+     * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
+     * Notice: Currently, only JWT authentication tokens support this operation.</p>
      * </blockquote>
      * 
      * @param request the request parameters of RevokeAuthenticationTokenByConsumer  RevokeAuthenticationTokenByConsumerRequest
@@ -512,8 +508,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: 
-     * This operation is supported only for JSON Web Token (JWT) authentication tokens.</p>
+     * <p>Notice: Currently, only JWT authentication tokens support this operation.</notice></p>
      * </blockquote>
      * 
      * @param request the request parameters of ValidateAuthenticationToken  ValidateAuthenticationTokenRequest

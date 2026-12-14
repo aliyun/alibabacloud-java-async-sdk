@@ -128,7 +128,7 @@ public class RevokeAuthenticationTokenByConsumerRequest extends Request {
         }
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -141,9 +141,9 @@ public class RevokeAuthenticationTokenByConsumerRequest extends Request {
         }
 
         /**
-         * <p>Authentication information. Format: Bearer ${access_token}.</p>
+         * <p>The authentication information. The format is Bearer ${access_token}.</p>
          * <blockquote>
-         * <p>Enter the Access Token issued by IDaaS.</p>
+         * <p>Enter the access token issued by IDaaS.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -157,7 +157,7 @@ public class RevokeAuthenticationTokenByConsumerRequest extends Request {
         }
 
         /**
-         * <p>Consumer ID of the authentication token.</p>
+         * <p>The ID of the authentication token consumer.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -170,7 +170,7 @@ public class RevokeAuthenticationTokenByConsumerRequest extends Request {
         }
 
         /**
-         * <p>Credential provider identifier.</p>
+         * <p>The identifier of the credential provider.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

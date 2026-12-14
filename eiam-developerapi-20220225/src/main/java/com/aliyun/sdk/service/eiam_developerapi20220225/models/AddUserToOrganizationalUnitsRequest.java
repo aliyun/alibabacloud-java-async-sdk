@@ -182,8 +182,7 @@ public class AddUserToOrganizationalUnitsRequest extends Request {
         }
 
         /**
-         * <p>The authentication information.
-         * Format: Bearer ${access_token}.</p>
+         * <p>The authentication information. Format: Bearer ${access_token}. Example: Bearer ATxxxx.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -196,7 +195,7 @@ public class AddUserToOrganizationalUnitsRequest extends Request {
         }
 
         /**
-         * <p>A list of organization IDs.</p>
+         * <p>The list of organization IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

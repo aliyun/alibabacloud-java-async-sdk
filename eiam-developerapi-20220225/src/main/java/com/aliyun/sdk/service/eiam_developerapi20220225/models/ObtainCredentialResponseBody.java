@@ -262,7 +262,7 @@ public class ObtainCredentialResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The creation time, in UNIX timestamp format. Unit: milliseconds.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1649830225000</p>
@@ -284,7 +284,7 @@ public class ObtainCredentialResponseBody extends TeaModel {
          * <p>The creation type of the credential. Valid values:</p>
          * <ul>
          * <li>system_init: Created by the system.</li>
-         * <li>user_custom: Created by the user.</li>
+         * <li>user_custom: Created by a user.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -340,7 +340,7 @@ public class ObtainCredentialResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The Scenarios label of the credential. Valid values:</p>
+         * <p>The scenarios label of the credential. Valid values:</p>
          * <ul>
          * <li>llm: Large language model.</li>
          * <li>saas: Third-party SaaS service.</li>
@@ -366,7 +366,7 @@ public class ObtainCredentialResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The subject ID that the credential belongs to.</p>
+         * <p>The ID of the subject to which the credential belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>apt_werthgfdsasffxxxxx</p>
@@ -377,7 +377,7 @@ public class ObtainCredentialResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The subject type that the credential belongs to. Valid values:</p>
+         * <p>The subject type to which the credential belongs. Valid values:</p>
          * <ul>
          * <li>authentication_token_provider: Authentication token provider.</li>
          * </ul>
@@ -393,7 +393,7 @@ public class ObtainCredentialResponseBody extends TeaModel {
         /**
          * <p>The credential type. Valid values:</p>
          * <ul>
-         * <li>api_key: API Key authentication credential.</li>
+         * <li>api_key: API key authentication credential.</li>
          * <li>oauth_client: OAuth client authentication credential.</li>
          * </ul>
          * 
@@ -454,7 +454,7 @@ public class ObtainCredentialResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The update time, in UNIX timestamp format. Unit: milliseconds.</p>
+         * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1649830227000</p>
@@ -510,7 +510,7 @@ public class ObtainCredentialResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The value of the API Key.</p>
+             * <p>The value of the API key.</p>
              * 
              * <strong>example:</strong>
              * <p>sk-nsklncmwizncxxxx</p>
@@ -661,7 +661,7 @@ public class ObtainCredentialResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The credential content of the API Key credential type.</p>
+             * <p>The credential content of the API key credential type.</p>
              */
             public Builder apiKeyContent(ApiKeyContent apiKeyContent) {
                 this.apiKeyContent = apiKeyContent;

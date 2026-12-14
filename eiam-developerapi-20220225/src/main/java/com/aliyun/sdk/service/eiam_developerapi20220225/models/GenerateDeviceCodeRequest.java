@@ -138,10 +138,10 @@ public class GenerateDeviceCodeRequest extends Request {
         }
 
         /**
-         * <p>The authorization scope.</p>
+         * <p>The scope.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>openid</p>
          */
         public Builder scope(String scope) {
             this.putQueryParameter("scope", scope);

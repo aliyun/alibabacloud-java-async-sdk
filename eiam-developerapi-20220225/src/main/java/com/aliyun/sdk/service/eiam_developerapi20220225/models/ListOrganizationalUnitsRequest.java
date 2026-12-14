@@ -182,7 +182,7 @@ public class ListOrganizationalUnitsRequest extends Request {
         }
 
         /**
-         * <p>The authentication information. The value must be in the format of \<code>Bearer ${access_token}\\</code>. Example: \<code>Bearer ATxxxx\\</code>.</p>
+         * <p>The authentication information. The value must be in the format of `Bearer ${access_token}`. Example: `Bearer ATxxxx`.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

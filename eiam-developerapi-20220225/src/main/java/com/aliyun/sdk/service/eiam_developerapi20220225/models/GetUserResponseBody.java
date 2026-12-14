@@ -353,7 +353,7 @@ public class GetUserResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The time when the account expires. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The expiration time of the account. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1652085686179</p>
@@ -364,7 +364,7 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the account was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The creation time of the account. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1652085686179</p>
@@ -375,7 +375,7 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The extended fields of the account.</p>
+         * <p>The list of extended fields of the account.</p>
          */
         public Builder customFields(java.util.List<CustomFields> customFields) {
             this.customFields = customFields;
@@ -386,7 +386,7 @@ public class GetUserResponseBody extends TeaModel {
          * <p>The description of the account.</p>
          * 
          * <strong>example:</strong>
-         * <p>测试账户</p>
+         * <p>Test account</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -405,7 +405,7 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The email address of the user.</p>
+         * <p>The email address.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:example@example.com">example@example.com</a></p>
@@ -416,7 +416,7 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the email address has been verified. A value of true indicates that the email address has been verified by the user or has been set to the verified status by the administrator. A value of false indicates that the email address has not been verified.</p>
+         * <p>Indicates whether the email address is verified. A value of true indicates that the email address has been verified by the user or set as verified by the administrator. A value of false indicates that the email address is not verified.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -427,7 +427,7 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The groups to which the account belongs.</p>
+         * <p>The list of groups to which the account belongs.</p>
          */
         public Builder groups(java.util.List<Groups> groups) {
             this.groups = groups;
@@ -446,7 +446,7 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the account lock expires. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The expiration time of the account lock. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1652085686179</p>
@@ -457,7 +457,7 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The organizational units to which the account belongs.</p>
+         * <p>The list of organizations to which the account belongs.</p>
          */
         public Builder organizationalUnits(java.util.List<OrganizationalUnits> organizationalUnits) {
             this.organizationalUnits = organizationalUnits;
@@ -476,7 +476,7 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The mobile number of the user who owns the account.</p>
+         * <p>The phone number of the account.</p>
          * 
          * <strong>example:</strong>
          * <p>156xxxxxxx</p>
@@ -487,7 +487,7 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the mobile number has been verified. A value of true indicates that the mobile number has been verified by the user or has been set to the verified status by the administrator. A value of false indicates that the mobile number has not been verified.</p>
+         * <p>Indicates whether the phone number is verified. A value of true indicates that the phone number has been verified by the user or set as verified by the administrator. A value of false indicates that the phone number is not verified.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -498,7 +498,7 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The country code of the mobile number. For example, the country code of China is 86 without 00 or +.</p>
+         * <p>The phone region code. For example, the region code for the Chinese mainland is 86, without 00 or +.</p>
          * 
          * <strong>example:</strong>
          * <p>86</p>
@@ -509,7 +509,7 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the primary organizational unit of the account.</p>
+         * <p>The ID of the primary organization to which the account belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>ou_wovwffm62xifdziem7an7xxxxx</p>
@@ -520,7 +520,7 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the account was registered. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The registration time of the account. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1652085686179</p>
@@ -531,7 +531,11 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the account. Valid values: enabled disabled</p>
+         * <p>The status of the account. Valid values:</p>
+         * <ul>
+         * <li>enabled: Enabled.</li>
+         * <li>disabled: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>enabled</p>
@@ -542,7 +546,7 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the account was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The last update time of the account. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1652085686179</p>
@@ -553,8 +557,8 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The external ID of the account. The external ID can be used to map external data to the data of the account in EIAM of Identity as a Service (IDaaS). By default, the external ID is the account ID.</p>
-         * <p>Note: For accounts with the same source type and source ID, each account has a unique external ID.</p>
+         * <p>The external ID of the account. It is used to map external data to the IDaaS account. The default value is the IDaaS account ID.</p>
+         * <p>Note: The external ID is unique within the same source type and source ID.</p>
          * 
          * <strong>example:</strong>
          * <p>user_d6sbsuumeta4h66ec3il7yxxxx</p>
@@ -577,7 +581,7 @@ public class GetUserResponseBody extends TeaModel {
 
         /**
          * <p>The source ID of the account.</p>
-         * <p>If the account was created in IDaaS, its source ID is the ID of the IDaaS instance. If the account was imported, its source ID is the enterprise ID in the source. For example, if the account was imported from DingTalk, its source ID is the corpId value of the enterprise in DingTalk.</p>
+         * <p>For self-managed accounts, the default value is the instance ID. For other types, the value corresponds to the enterprise ID of the respective source. For example, for accounts imported from DingTalk, the value is the corpId of the DingTalk enterprise.</p>
          * 
          * <strong>example:</strong>
          * <p>idaas_ue2jvisn35ea5lmthk267xxxxx</p>
@@ -590,14 +594,10 @@ public class GetUserResponseBody extends TeaModel {
         /**
          * <p>The source type of the account. Valid values:</p>
          * <ul>
-         * <li><p>build_in: The account was created in IDaaS.</p>
-         * </li>
-         * <li><p>ding_talk: The account was imported from DingTalk.</p>
-         * </li>
-         * <li><p>ad: The account was imported from Microsoft Active Directory (AD).</p>
-         * </li>
-         * <li><p>ldap: The account was imported from a Lightweight Directory Access Protocol (LDAP) service.</p>
-         * </li>
+         * <li>build_in: self-managed.</li>
+         * <li>ding_talk: imported from DingTalk.</li>
+         * <li>ad: imported from AD.</li>
+         * <li>ldap: imported from LDAP.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -609,7 +609,7 @@ public class GetUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The username of the account.</p>
+         * <p>The username.</p>
          * 
          * <strong>example:</strong>
          * <p>name001</p>
@@ -678,10 +678,10 @@ public class GetUserResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the extended field.</p>
+             * <p>The identifier of the extended field.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxxx</p>
+             * <p>age</p>
              */
             public Builder fieldName(String fieldName) {
                 this.fieldName = fieldName;
@@ -689,10 +689,11 @@ public class GetUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the extended field. Field values are returned as strings regardless of the data types of the fields. For example, true or false is returned for a Boolean field.</p>
+             * <p>The field value.
+             * Field values of any data type are returned as strings. For example, a Boolean value is returned as &quot;true&quot; or &quot;false&quot;.</p>
              * 
              * <strong>example:</strong>
-             * <p>字段数据值</p>
+             * <p>Field value</p>
              */
             public Builder fieldValue(String fieldValue) {
                 this.fieldValue = fieldValue;
@@ -877,7 +878,7 @@ public class GetUserResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the organizational unit.</p>
+             * <p>The organization ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ou_wovwffm62xifdziem7an7xxxxx</p>
@@ -888,7 +889,7 @@ public class GetUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the organizational unit.</p>
+             * <p>The organization name.</p>
              * 
              * <strong>example:</strong>
              * <p>name001</p>
@@ -899,7 +900,7 @@ public class GetUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the organizational unit is the primary organizational unit.</p>
+             * <p>Indicates whether the organization is the primary organization.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

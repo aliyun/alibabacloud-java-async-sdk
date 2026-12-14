@@ -140,9 +140,9 @@ public class ReinstateAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>The authentication information. Format: Bearer ${access_token}.</p>
+         * <p>The authentication information. The format is Bearer ${access_token}.</p>
          * <blockquote>
-         * <p>Enter an IDaaS-issued Access Token.</p>
+         * <p>Enter the access token issued by IDaaS.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -156,9 +156,9 @@ public class ReinstateAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>The original authentication token.</p>
+         * <p>The plaintext of the authentication token.</p>
          * <blockquote>
-         * <p>You can pass either the original authentication token or its derived short token.</p>
+         * <p>You can pass either the plaintext of the authentication token or its derived short token.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -172,16 +172,13 @@ public class ReinstateAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>A hint about the authentication token type.</p>
+         * <p>The authentication token type hint.</p>
          * <blockquote>
-         * <p>Notice: </p>
+         * <p>Notice: Currently, no value is required.</p>
          * </blockquote>
-         * <p>Do not provide a value for this parameter.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>access_token</p>
          */
         public Builder tokenTypeHint(String tokenTypeHint) {
             this.putBodyParameter("token_type_hint", tokenTypeHint);

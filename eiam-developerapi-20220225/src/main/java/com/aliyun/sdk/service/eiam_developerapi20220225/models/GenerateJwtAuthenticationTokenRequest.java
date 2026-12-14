@@ -199,7 +199,7 @@ public class GenerateJwtAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -212,9 +212,9 @@ public class GenerateJwtAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>Authentication information. Format: Bearer ${access_token}.</p>
+         * <p>The authentication information. The format is Bearer ${access_token}.</p>
          * <blockquote>
-         * <p>Enter the Access Token issued by IDaaS.</p>
+         * <p>Enter the access token issued by IDaaS.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -228,7 +228,7 @@ public class GenerateJwtAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>The \<code>aud\\</code> field of the JWT.</p>
+         * <p>The aud field of the JWT.</p>
          * <p>This parameter is required.</p>
          */
         public Builder audiences(java.util.List<String> audiences) {
@@ -238,7 +238,7 @@ public class GenerateJwtAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>Credential provider identity.</p>
+         * <p>The credential provider identifier.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -251,11 +251,13 @@ public class GenerateJwtAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>Custom claims.</p>
+         * <p>The custom claims.</p>
          * <blockquote>
-         * <p>Notice: </p>
+         * <p>Notice: The claims are in key-value pairs, where the keys must be of the string type.</p>
          * </blockquote>
-         * <p>Key-value pairs. Keys must be strings.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;department&quot;:&quot;engineering&quot;}</p>
          */
         public Builder customClaims(java.util.Map<String, ?> customClaims) {
             this.putBodyParameter("customClaims", customClaims);
@@ -276,7 +278,7 @@ public class GenerateJwtAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>Whether the generated JWT needs to include a &quot;derived short token&quot;.</p>
+         * <p>Specifies whether to include a derived short token when generating the JWT.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -288,7 +290,7 @@ public class GenerateJwtAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>The \<code>iss\\</code> field of the JWT.</p>
+         * <p>The iss field of the JWT.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://test.issuer.com">https://test.issuer.com</a></p>
@@ -300,7 +302,7 @@ public class GenerateJwtAuthenticationTokenRequest extends Request {
         }
 
         /**
-         * <p>The \<code>sub\\</code> field of the JWT.</p>
+         * <p>The sub field of the JWT.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
