@@ -99,6 +99,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetSubPartnerOrderListResponse> getSubPartnerOrderList(GetSubPartnerOrderListRequest request);
 
     /**
+     * @param request the request parameters of OutboundQueryRecordList  OutboundQueryRecordListRequest
+     * @return OutboundQueryRecordListResponse
+     */
+    CompletableFuture<OutboundQueryRecordListResponse> outboundQueryRecordList(OutboundQueryRecordListRequest request);
+
+    /**
      * @param request the request parameters of VisitDetail  VisitDetailRequest
      * @return VisitDetailResponse
      */

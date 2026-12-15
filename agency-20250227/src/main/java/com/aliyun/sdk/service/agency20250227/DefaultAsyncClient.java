@@ -308,6 +308,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of OutboundQueryRecordList  OutboundQueryRecordListRequest
+     * @return OutboundQueryRecordListResponse
+     */
+    @Override
+    public CompletableFuture<OutboundQueryRecordListResponse> outboundQueryRecordList(OutboundQueryRecordListRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("OutboundQueryRecordList").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(OutboundQueryRecordListResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<OutboundQueryRecordListResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of VisitDetail  VisitDetailRequest
      * @return VisitDetailResponse
      */
