@@ -31,6 +31,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CheckDataMaskingInstanceResponse> checkDataMaskingInstance(CheckDataMaskingInstanceRequest request);
 
     /**
+     * @param request the request parameters of CreateAuditRule  CreateAuditRuleRequest
+     * @return CreateAuditRuleResponse
+     */
+    CompletableFuture<CreateAuditRuleResponse> createAuditRule(CreateAuditRuleRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Creates a column encryption rule for specified databases, tables, and columns under the same instance. Before you invoke this operation, check the instance status, supported algorithms, keys, target columns, and accounts. SubRuleList is a list of targets grouped by table, and Columns is a comma-separated character string of column names. Accounts in UserList are granted the fullAccess plaintext access permissions. A successful request only indicates that the request is accepted. You must invoke ListDataMaskingColumns and ListDataAssetAccounts to confirm the column status, account access permissions, and expiration time.
      * The parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained by querying the current account when you invoke this operation.
@@ -41,6 +47,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateDataMaskingRuleResponse
      */
     CompletableFuture<CreateDataMaskingRuleResponse> createDataMaskingRule(CreateDataMaskingRuleRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Corrects column-level detection results in Data Security Center in batches. After you submit the data columns to be corrected and the target detection rules, the service creates or updates the corresponding correction records.</p>
+     * 
+     * @param request the request parameters of CreateRevisions  CreateRevisionsRequest
+     * @return CreateRevisionsResponse
+     */
+    CompletableFuture<CreateRevisionsResponse> createRevisions(CreateRevisionsRequest request);
 
     /**
      * <b>description</b> :
