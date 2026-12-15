@@ -117,7 +117,10 @@ public class ViewSchema extends TeaModel {
         }
 
         /**
-         * <p>Queries for different engines.</p>
+         * <p>The queries for different engines.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;spark&quot;:&quot;select id from t1;&quot;}</p>
          */
         public Builder dialects(java.util.Map<String, String> dialects) {
             this.dialects = dialects;
@@ -133,7 +136,10 @@ public class ViewSchema extends TeaModel {
         }
 
         /**
-         * <p>The configuration parameters for the view.</p>
+         * <p>The list of configuration parameters for the view.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;k1&quot;:&quot;t1&quot;}</p>
          */
         public Builder options(java.util.Map<String, String> options) {
             this.options = options;

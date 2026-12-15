@@ -99,7 +99,7 @@ public class ListCatalogsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records to retrieve at a time.</p>
+         * <p>The maximum number of records to return in a single request.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -111,7 +111,7 @@ public class ListCatalogsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token used to retrieve the next page of results. If the response does not include a token, pass an empty string (&quot;&quot;) or an empty character (\&quot;\&quot;).</p>
+         * <p>The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>

@@ -53,11 +53,17 @@ public class Table extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("storageAction")
     private String storageAction;
 
+    @com.aliyun.core.annotation.NameInMap("storageActionParams")
+    private java.util.Map<String, String> storageActionParams;
+
     @com.aliyun.core.annotation.NameInMap("storageActionTimestamp")
     private Long storageActionTimestamp;
 
     @com.aliyun.core.annotation.NameInMap("storageClass")
     private String storageClass;
+
+    @com.aliyun.core.annotation.NameInMap("storageRefreshStatus")
+    private String storageRefreshStatus;
 
     @com.aliyun.core.annotation.NameInMap("type")
     private String type;
@@ -81,8 +87,10 @@ public class Table extends TeaModel {
         this.schemaId = builder.schemaId;
         this.status = builder.status;
         this.storageAction = builder.storageAction;
+        this.storageActionParams = builder.storageActionParams;
         this.storageActionTimestamp = builder.storageActionTimestamp;
         this.storageClass = builder.storageClass;
+        this.storageRefreshStatus = builder.storageRefreshStatus;
         this.type = builder.type;
         this.updatedAt = builder.updatedAt;
         this.updatedBy = builder.updatedBy;
@@ -185,6 +193,13 @@ public class Table extends TeaModel {
     }
 
     /**
+     * @return storageActionParams
+     */
+    public java.util.Map<String, String> getStorageActionParams() {
+        return this.storageActionParams;
+    }
+
+    /**
      * @return storageActionTimestamp
      */
     public Long getStorageActionTimestamp() {
@@ -196,6 +211,13 @@ public class Table extends TeaModel {
      */
     public String getStorageClass() {
         return this.storageClass;
+    }
+
+    /**
+     * @return storageRefreshStatus
+     */
+    public String getStorageRefreshStatus() {
+        return this.storageRefreshStatus;
     }
 
     /**
@@ -232,8 +254,10 @@ public class Table extends TeaModel {
         private Long schemaId; 
         private String status; 
         private String storageAction; 
+        private java.util.Map<String, String> storageActionParams; 
         private Long storageActionTimestamp; 
         private String storageClass; 
+        private String storageRefreshStatus; 
         private String type; 
         private Long updatedAt; 
         private String updatedBy; 
@@ -254,8 +278,10 @@ public class Table extends TeaModel {
             this.schemaId = model.schemaId;
             this.status = model.status;
             this.storageAction = model.storageAction;
+            this.storageActionParams = model.storageActionParams;
             this.storageActionTimestamp = model.storageActionTimestamp;
             this.storageClass = model.storageClass;
+            this.storageRefreshStatus = model.storageRefreshStatus;
             this.type = model.type;
             this.updatedAt = model.updatedAt;
             this.updatedBy = model.updatedBy;
@@ -292,7 +318,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The table UUID.</p>
+         * <p>The UUID of the table.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -314,7 +340,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The table name.</p>
+         * <p>The name of the table.</p>
          * 
          * <strong>example:</strong>
          * <p>table_test</p>
@@ -325,7 +351,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The table owner.</p>
+         * <p>The owner of the table.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>
@@ -336,7 +362,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The table path.</p>
+         * <p>The path of the table.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://clg-paimon-xxx/db-xxx/tbl-xxxx</p>
@@ -355,7 +381,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The table schema ID.</p>
+         * <p>The ID of the table schema information.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -388,7 +414,18 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The storage class transition time.</p>
+         * <p>The parameters for the storage action.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;storage-lifecycle.restore-state.duration-day&quot;:&quot;1&quot;}</p>
+         */
+        public Builder storageActionParams(java.util.Map<String, String> storageActionParams) {
+            this.storageActionParams = storageActionParams;
+            return this;
+        }
+
+        /**
+         * <p>The time of the storage class transition.</p>
          * 
          * <strong>example:</strong>
          * <p>1764556155852</p>
@@ -406,6 +443,17 @@ public class Table extends TeaModel {
          */
         public Builder storageClass(String storageClass) {
             this.storageClass = storageClass;
+            return this;
+        }
+
+        /**
+         * <p>The refresh status of the storage class.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONFIRMED</p>
+         */
+        public Builder storageRefreshStatus(String storageRefreshStatus) {
+            this.storageRefreshStatus = storageRefreshStatus;
             return this;
         }
 

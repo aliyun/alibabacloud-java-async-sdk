@@ -115,7 +115,7 @@ public class IcebergPartitionField extends TeaModel {
         }
 
         /**
-         * <p>The source ID.</p>
+         * <p>The ID of the corresponding column.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -126,7 +126,7 @@ public class IcebergPartitionField extends TeaModel {
         }
 
         /**
-         * <p>The transformation rule.</p>
+         * <p>The transform rule.</p>
          * 
          * <strong>example:</strong>
          * <p>day</p>

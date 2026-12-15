@@ -273,7 +273,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The number of files with completed cache loading.</p>
+         * <p>The number of files for which cache loading is completed.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -318,6 +318,9 @@ public class CacheLoadTaskInfo extends TeaModel {
 
         /**
          * <p>The additional parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;}</p>
          */
         public Builder extraOptions(java.util.Map<String, String> extraOptions) {
             this.extraOptions = extraOptions;
@@ -325,7 +328,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The number of files with failed cache loading.</p>
+         * <p>The number of files for which cache loading failed.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -336,7 +339,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The most recent error message, which is empty when the status is normal.</p>
+         * <p>The most recent error message, which is empty when the task runs normally.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -413,7 +416,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The task update time, in milliseconds.</p>
+         * <p>The time when the task was updated, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1790576746926</p>

@@ -87,7 +87,7 @@ public class AlterShareReceiversRequest extends Request {
         } 
 
         /**
-         * <p>The share name.</p>
+         * <p>The name of the share.</p>
          * 
          * <strong>example:</strong>
          * <p>share_name</p>
@@ -99,7 +99,7 @@ public class AlterShareReceiversRequest extends Request {
         }
 
         /**
-         * <p>The receivers to add.</p>
+         * <p>The list of added receivers.</p>
          */
         public Builder addedReceivers(java.util.List<String> addedReceivers) {
             this.putBodyParameter("addedReceivers", addedReceivers);
@@ -108,7 +108,7 @@ public class AlterShareReceiversRequest extends Request {
         }
 
         /**
-         * <p>The receivers to remove.</p>
+         * <p>The list of removed receivers.</p>
          */
         public Builder removedReceivers(java.util.List<String> removedReceivers) {
             this.putBodyParameter("removedReceivers", removedReceivers);

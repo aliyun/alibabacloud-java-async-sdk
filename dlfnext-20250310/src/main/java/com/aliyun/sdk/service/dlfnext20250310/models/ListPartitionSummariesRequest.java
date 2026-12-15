@@ -171,7 +171,7 @@ public class ListPartitionSummariesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The maximum number of results per page.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -183,7 +183,7 @@ public class ListPartitionSummariesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token used to retrieve the next page of data. If it is not provided in the response, pass an empty string (&quot;&quot;) or an empty character (\&quot;\&quot;).</p>
+         * <p>The pagination token used to retrieve the next page of data. If no token is provided in the response, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>

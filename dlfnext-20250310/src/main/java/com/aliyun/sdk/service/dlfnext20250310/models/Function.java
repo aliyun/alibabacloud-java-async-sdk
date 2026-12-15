@@ -244,6 +244,14 @@ public class Function extends TeaModel {
 
         /**
          * <p>The function metadata definitions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *   &quot;star_rocks&quot;: {
+         *     &quot;type&quot;: &quot;sql&quot;,
+         *     &quot;definition&quot;: &quot;x * y&quot;
+         *   }
+         * }</p>
          */
         public Builder definitions(java.util.Map<String, FunctionDefinition> definitions) {
             this.definitions = definitions;
@@ -273,7 +281,7 @@ public class Function extends TeaModel {
         }
 
         /**
-         * <p>The field input parameters.</p>
+         * <p>The input parameters.</p>
          */
         public Builder inputParams(java.util.List<DataField> inputParams) {
             this.inputParams = inputParams;
@@ -293,6 +301,9 @@ public class Function extends TeaModel {
 
         /**
          * <p>The extension options.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;version&quot;:&quot;1.0&quot;}</p>
          */
         public Builder options(java.util.Map<String, String> options) {
             this.options = options;

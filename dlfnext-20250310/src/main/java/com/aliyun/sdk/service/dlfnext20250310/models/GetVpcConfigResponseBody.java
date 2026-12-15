@@ -54,7 +54,7 @@ public class GetVpcConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>List of trusted VPCs.</p>
+         * <p>The list of trusted VPCs.</p>
          */
         public Builder trustedVpcs(java.util.List<TrustedVpcs> trustedVpcs) {
             this.trustedVpcs = trustedVpcs;
@@ -133,7 +133,7 @@ public class GetVpcConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the VPC was created, in UNIX timestamp milliseconds.</p>
+             * <p>The creation time, in milliseconds since the UNIX epoch.</p>
              * 
              * <strong>example:</strong>
              * <p>1744970111419</p>
@@ -144,7 +144,10 @@ public class GetVpcConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>List of configuration items.</p>
+             * <p>The list of configuration items.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;}</p>
              */
             public Builder extendedOptions(java.util.Map<String, String> extendedOptions) {
                 this.extendedOptions = extendedOptions;
@@ -152,7 +155,7 @@ public class GetVpcConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-uf67xxxx</p>

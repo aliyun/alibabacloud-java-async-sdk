@@ -67,7 +67,7 @@ public class ListReceiversResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The token to retrieve the next page of results. A null value indicates that this is the last page.</p>
+         * <p>The pagination token used to retrieve the next page of data. A null value indicates that the current page is the last page of results.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -78,7 +78,7 @@ public class ListReceiversResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A list of receivers.</p>
+         * <p>The list of recipients.</p>
          */
         public Builder receivers(java.util.List<Receiver> receivers) {
             this.receivers = receivers;

@@ -206,7 +206,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The UUID of the database.</p>
+         * <p>The database UUID.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -217,7 +217,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The storage path of the database.</p>
+         * <p>The database storage path.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://clg-paimon-xxx/db-xxx</p>
@@ -228,7 +228,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The name of the database.</p>
+         * <p>The database name.</p>
          * 
          * <strong>example:</strong>
          * <p>test_database</p>
@@ -239,7 +239,10 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The extension options.</p>
+         * <p>The extended options.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;comment&quot;:&quot;Created by test&quot;}</p>
          */
         public Builder options(java.util.Map<String, String> options) {
             this.options = options;
@@ -247,7 +250,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The owner of the database.</p>
+         * <p>The database owner.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>
@@ -258,7 +261,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The status of the database.</p>
+         * <p>The database status.</p>
          * 
          * <strong>example:</strong>
          * <p>active</p>

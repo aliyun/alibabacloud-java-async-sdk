@@ -88,7 +88,7 @@ public class AlterCatalogRequest extends Request {
         } 
 
         /**
-         * <p>The name of the catalog.</p>
+         * <p>The name of the data catalog.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +101,7 @@ public class AlterCatalogRequest extends Request {
         }
 
         /**
-         * <p>The items to delete.</p>
+         * <p>The list of removals.</p>
          */
         public Builder removals(java.util.List<String> removals) {
             this.putBodyParameter("removals", removals);
@@ -110,7 +110,10 @@ public class AlterCatalogRequest extends Request {
         }
 
         /**
-         * <p>The items to update.</p>
+         * <p>The list of updates.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;comment&quot;:&quot;Updated catalog comment&quot;}</p>
          */
         public Builder updates(java.util.Map<String, String> updates) {
             this.putBodyParameter("updates", updates);

@@ -88,7 +88,7 @@ public class DropTableRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the catalog.</p>
+         * <p>The ID of the data catalog.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -113,7 +113,7 @@ public class DropTableRequest extends Request {
         }
 
         /**
-         * <p>The name of the table to drop.</p>
+         * <p>The name of the table.</p>
          * 
          * <strong>example:</strong>
          * <p>table_name</p>

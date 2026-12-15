@@ -59,7 +59,7 @@ public class DropReceiverRequest extends Request {
         } 
 
         /**
-         * <p>The name of the receiver to remove.</p>
+         * <p>The name of the recipient.</p>
          * 
          * <strong>example:</strong>
          * <p>receiver_name</p>

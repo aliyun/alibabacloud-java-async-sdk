@@ -102,7 +102,7 @@ public class AlterTableRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the catalog.</p>
+         * <p>The data catalog ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,7 +139,7 @@ public class AlterTableRequest extends Request {
         }
 
         /**
-         * <p>The changes made to the table.</p>
+         * <p>The list of table change information.</p>
          */
         public Builder changes(java.util.List<FullSchemaChange> changes) {
             this.putBodyParameter("changes", changes);

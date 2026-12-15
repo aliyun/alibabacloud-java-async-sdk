@@ -47,11 +47,17 @@ public class Partition extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("storageAction")
     private String storageAction;
 
+    @com.aliyun.core.annotation.NameInMap("storageActionParams")
+    private java.util.Map<String, String> storageActionParams;
+
     @com.aliyun.core.annotation.NameInMap("storageActionTimestamp")
     private Long storageActionTimestamp;
 
     @com.aliyun.core.annotation.NameInMap("storageClass")
     private String storageClass;
+
+    @com.aliyun.core.annotation.NameInMap("storageRefreshStatus")
+    private String storageRefreshStatus;
 
     @com.aliyun.core.annotation.NameInMap("totalBuckets")
     private Integer totalBuckets;
@@ -73,8 +79,10 @@ public class Partition extends TeaModel {
         this.recordCount = builder.recordCount;
         this.spec = builder.spec;
         this.storageAction = builder.storageAction;
+        this.storageActionParams = builder.storageActionParams;
         this.storageActionTimestamp = builder.storageActionTimestamp;
         this.storageClass = builder.storageClass;
+        this.storageRefreshStatus = builder.storageRefreshStatus;
         this.totalBuckets = builder.totalBuckets;
         this.updatedAt = builder.updatedAt;
         this.updatedBy = builder.updatedBy;
@@ -163,6 +171,13 @@ public class Partition extends TeaModel {
     }
 
     /**
+     * @return storageActionParams
+     */
+    public java.util.Map<String, String> getStorageActionParams() {
+        return this.storageActionParams;
+    }
+
+    /**
      * @return storageActionTimestamp
      */
     public Long getStorageActionTimestamp() {
@@ -174,6 +189,13 @@ public class Partition extends TeaModel {
      */
     public String getStorageClass() {
         return this.storageClass;
+    }
+
+    /**
+     * @return storageRefreshStatus
+     */
+    public String getStorageRefreshStatus() {
+        return this.storageRefreshStatus;
     }
 
     /**
@@ -208,8 +230,10 @@ public class Partition extends TeaModel {
         private Long recordCount; 
         private java.util.Map<String, ?> spec; 
         private String storageAction; 
+        private java.util.Map<String, String> storageActionParams; 
         private Long storageActionTimestamp; 
         private String storageClass; 
+        private String storageRefreshStatus; 
         private Integer totalBuckets; 
         private Long updatedAt; 
         private String updatedBy; 
@@ -228,8 +252,10 @@ public class Partition extends TeaModel {
             this.recordCount = model.recordCount;
             this.spec = model.spec;
             this.storageAction = model.storageAction;
+            this.storageActionParams = model.storageActionParams;
             this.storageActionTimestamp = model.storageActionTimestamp;
             this.storageClass = model.storageClass;
+            this.storageRefreshStatus = model.storageRefreshStatus;
             this.totalBuckets = model.totalBuckets;
             this.updatedAt = model.updatedAt;
             this.updatedBy = model.updatedBy;
@@ -258,7 +284,7 @@ public class Partition extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the tagging is complete.</p>
+         * <p>Indicates whether the marking is completed.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -291,7 +317,7 @@ public class Partition extends TeaModel {
         }
 
         /**
-         * <p>The creation time of the latest file.</p>
+         * <p>The latest file creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>1741701564261</p>
@@ -302,7 +328,10 @@ public class Partition extends TeaModel {
         }
 
         /**
-         * <p>The extension options.</p>
+         * <p>The extended options.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder options(java.util.Map<String, String> options) {
             this.options = options;
@@ -321,7 +350,7 @@ public class Partition extends TeaModel {
         }
 
         /**
-         * <p>The key-value pairs of the partition values.</p>
+         * <p>The key-value pairs of partition values.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;year&quot;:&quot;2025&quot;}</p>
@@ -332,7 +361,7 @@ public class Partition extends TeaModel {
         }
 
         /**
-         * <p>The storage type conversion status.</p>
+         * <p>The storage class transition status.</p>
          * 
          * <strong>example:</strong>
          * <p>COMPLETE</p>
@@ -343,7 +372,18 @@ public class Partition extends TeaModel {
         }
 
         /**
-         * <p>The storage type conversion time.</p>
+         * <p>The storage action parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;storage-lifecycle.restore-state.duration-day&quot;:&quot;1&quot;}</p>
+         */
+        public Builder storageActionParams(java.util.Map<String, String> storageActionParams) {
+            this.storageActionParams = storageActionParams;
+            return this;
+        }
+
+        /**
+         * <p>The storage class transition time.</p>
          * 
          * <strong>example:</strong>
          * <p>1758189669915</p>
@@ -354,13 +394,24 @@ public class Partition extends TeaModel {
         }
 
         /**
-         * <p>The storage type.</p>
+         * <p>The storage class.</p>
          * 
          * <strong>example:</strong>
          * <p>STANDARD</p>
          */
         public Builder storageClass(String storageClass) {
             this.storageClass = storageClass;
+            return this;
+        }
+
+        /**
+         * <p>The storage class refresh status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONFIRMED</p>
+         */
+        public Builder storageRefreshStatus(String storageRefreshStatus) {
+            this.storageRefreshStatus = storageRefreshStatus;
             return this;
         }
 

@@ -87,7 +87,7 @@ public class CreateRoleRequest extends Request {
         } 
 
         /**
-         * <p>The role description.</p>
+         * <p>The description of the role.</p>
          * 
          * <strong>example:</strong>
          * <p>role_description</p>
@@ -99,7 +99,7 @@ public class CreateRoleRequest extends Request {
         }
 
         /**
-         * <p>The role display name.</p>
+         * <p>The display name of the role.</p>
          * 
          * <strong>example:</strong>
          * <p>role_display_name</p>
@@ -111,7 +111,7 @@ public class CreateRoleRequest extends Request {
         }
 
         /**
-         * <p>The role name.</p>
+         * <p>The name of the role.</p>
          * 
          * <strong>example:</strong>
          * <p>role_name</p>

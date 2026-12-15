@@ -158,7 +158,7 @@ public class Namespace extends TeaModel {
         } 
 
         /**
-         * <p>The creation time, represented as a UNIX timestamp in milliseconds.</p>
+         * <p>The creation time, specified as a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1741266704867</p>
@@ -169,7 +169,7 @@ public class Namespace extends TeaModel {
         }
 
         /**
-         * <p>The user who created the namespace.</p>
+         * <p>The creator.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram:1234567:root</p>
@@ -191,7 +191,7 @@ public class Namespace extends TeaModel {
         }
 
         /**
-         * <p>The storage path of the namespace.</p>
+         * <p>The namespace storage path.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://example-bucket/example-namespace/</p>
@@ -202,7 +202,7 @@ public class Namespace extends TeaModel {
         }
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The namespace name.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -213,7 +213,10 @@ public class Namespace extends TeaModel {
         }
 
         /**
-         * <p>The extension options for the namespace.</p>
+         * <p>The namespace extension options.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;owner&quot;:&quot;root&quot;}</p>
          */
         public Builder options(java.util.Map<String, String> options) {
             this.options = options;
@@ -232,7 +235,7 @@ public class Namespace extends TeaModel {
         }
 
         /**
-         * <p>The update time, represented as a UNIX timestamp in milliseconds.</p>
+         * <p>The update time, specified as a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1741266704867</p>
@@ -243,7 +246,7 @@ public class Namespace extends TeaModel {
         }
 
         /**
-         * <p>The user who updated the namespace.</p>
+         * <p>The updater.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram:1045689747920334:root</p>

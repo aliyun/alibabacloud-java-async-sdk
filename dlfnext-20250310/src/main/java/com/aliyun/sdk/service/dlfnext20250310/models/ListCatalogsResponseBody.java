@@ -88,7 +88,7 @@ public class ListCatalogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.</p>
+         * <p>The pagination token used to retrieve the next page of results. A null value indicates that the last page of results has been reached.</p>
          * 
          * <strong>example:</strong>
          * <p>E8ABEB1C3DB893D16576269017992F57</p>

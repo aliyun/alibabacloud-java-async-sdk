@@ -67,7 +67,7 @@ public class ListIcebergNamespaceDetailsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The namespaces.</p>
+         * <p>The list of namespaces.</p>
          */
         public Builder namespaceDetails(java.util.List<Namespace> namespaceDetails) {
             this.namespaceDetails = namespaceDetails;
@@ -75,7 +75,7 @@ public class ListIcebergNamespaceDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next page of results. If this parameter is not returned, all results have been retrieved.</p>
+         * <p>The pagination token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>

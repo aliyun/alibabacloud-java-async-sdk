@@ -184,7 +184,7 @@ public class ListPermissionsRequest extends Request {
         }
 
         /**
-         * <p>The database name.</p>
+         * <p>The name of the database.</p>
          * 
          * <strong>example:</strong>
          * <p>database_name</p>
@@ -196,7 +196,7 @@ public class ListPermissionsRequest extends Request {
         }
 
         /**
-         * <p>The function name.</p>
+         * <p>The name of the function.</p>
          * 
          * <strong>example:</strong>
          * <p>function_name</p>
@@ -208,7 +208,7 @@ public class ListPermissionsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The maximum number of results per page.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -220,7 +220,7 @@ public class ListPermissionsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token used to retrieve the next page of data. If the response does not include this token, pass an empty string (&quot;&quot;) or an empty character (\&quot;\&quot;).</p>
+         * <p>The pagination token used to retrieve the next page of results. If the response does not include a token, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -257,7 +257,7 @@ public class ListPermissionsRequest extends Request {
         }
 
         /**
-         * <p>The data table name.</p>
+         * <p>The name of the table.</p>
          * 
          * <strong>example:</strong>
          * <p>table_name</p>
@@ -269,7 +269,7 @@ public class ListPermissionsRequest extends Request {
         }
 
         /**
-         * <p>The view name.</p>
+         * <p>The name of the view.</p>
          * 
          * <strong>example:</strong>
          * <p>view_name</p>

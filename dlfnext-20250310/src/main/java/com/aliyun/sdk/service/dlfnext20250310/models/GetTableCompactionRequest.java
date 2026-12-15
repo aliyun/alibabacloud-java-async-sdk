@@ -90,7 +90,7 @@ public class GetTableCompactionRequest extends Request {
         } 
 
         /**
-         * <p>The catalog ID.</p>
+         * <p>The data catalog ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

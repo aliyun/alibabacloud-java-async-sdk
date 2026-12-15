@@ -101,7 +101,7 @@ public class RollbackTableRequest extends Request {
         } 
 
         /**
-         * <p>The catalog ID.</p>
+         * <p>The data catalog ID.</p>
          * 
          * <strong>example:</strong>
          * <p>clg-paimon-xxxx</p>
@@ -137,7 +137,7 @@ public class RollbackTableRequest extends Request {
         }
 
         /**
-         * <p>The details of the instance.</p>
+         * <p>The rollback instance information.</p>
          */
         public Builder instant(FullInstant instant) {
             this.putBodyParameter("instant", instant);

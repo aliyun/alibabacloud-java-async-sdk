@@ -87,7 +87,7 @@ public class GetIcebergNamespaceRequest extends Request {
         }
 
         /**
-         * <p>The namespace name.</p>
+         * <p>The project workspace name.</p>
          * 
          * <strong>example:</strong>
          * <p>namespace_name</p>

@@ -114,7 +114,7 @@ public class FullDataType extends TeaModel {
         }
 
         /**
-         * <p>The list of field definitions. This parameter is required when <code>type</code> is <code>ROW</code>.</p>
+         * <p>The list of field definitions. This parameter is required when the type is ROW.</p>
          */
         public Builder fields(java.util.List<DataField> fields) {
             this.fields = fields;
@@ -122,7 +122,7 @@ public class FullDataType extends TeaModel {
         }
 
         /**
-         * <p>The data type of the key. This parameter is required when <code>type</code> is <code>MAP</code>.</p>
+         * <p>The data type of the key. This parameter is required when the type is MAP.</p>
          */
         public Builder key(FullDataType key) {
             this.key = key;
@@ -130,7 +130,7 @@ public class FullDataType extends TeaModel {
         }
 
         /**
-         * <p>The data type. This parameter is required when <code>type</code> is <code>ARRAY</code> or <code>MULTISET</code>.</p>
+         * <p>The data type of the element. This parameter is required when the type is ARRAY or MULTISET.</p>
          * 
          * <strong>example:</strong>
          * <p>STRING</p>
@@ -141,7 +141,7 @@ public class FullDataType extends TeaModel {
         }
 
         /**
-         * <p>The data type of the value. This parameter is required when <code>type</code> is <code>MAP</code>.</p>
+         * <p>The data type of the value. This parameter is required when the type is MAP.</p>
          */
         public Builder value(FullDataType value) {
             this.value = value;

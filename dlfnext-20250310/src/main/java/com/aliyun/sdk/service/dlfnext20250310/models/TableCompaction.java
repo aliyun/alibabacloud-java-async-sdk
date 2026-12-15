@@ -121,7 +121,7 @@ public class TableCompaction extends TeaModel {
         } 
 
         /**
-         * <p>The catalog ID.</p>
+         * <p>The data catalog ID.</p>
          * 
          * <strong>example:</strong>
          * <p>clg-paimon-xxx</p>
@@ -143,7 +143,7 @@ public class TableCompaction extends TeaModel {
         }
 
         /**
-         * <p>The time when the last file was compacted.</p>
+         * <p>The time of the last compacted file.</p>
          * 
          * <strong>example:</strong>
          * <p>1759111660075</p>
@@ -154,7 +154,7 @@ public class TableCompaction extends TeaModel {
         }
 
         /**
-         * <p>The earliest creation time of uncompacted files.</p>
+         * <p>The earliestCreationTime of the currently uncompacted files.</p>
          * 
          * <strong>example:</strong>
          * <p>1760321763633</p>
@@ -165,7 +165,7 @@ public class TableCompaction extends TeaModel {
         }
 
         /**
-         * <p>The number of Level 0 files.</p>
+         * <p>The number of Level0 files.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

@@ -249,7 +249,7 @@ public class FullSchemaChange extends TeaModel {
          * <p>The key for the configuration. This parameter is required when <code>action</code> is <code>SetOption</code> or <code>RemoveOption</code>.</p>
          * 
          * <strong>example:</strong>
-         * <p>\&quot;true\&quot;</p>
+         * <p>&quot;true&quot;</p>
          */
         public Builder key(String key) {
             this.key = key;
@@ -309,7 +309,7 @@ public class FullSchemaChange extends TeaModel {
          * <p>The value of the configuration. This parameter is required when <code>action</code> is <code>SetOption</code>.</p>
          * 
          * <strong>example:</strong>
-         * <p>\&quot;manifest.delete-file-drop-stats\&quot;</p>
+         * <p>&quot;manifest.delete-file-drop-stats&quot;</p>
          */
         public Builder value(String value) {
             this.value = value;

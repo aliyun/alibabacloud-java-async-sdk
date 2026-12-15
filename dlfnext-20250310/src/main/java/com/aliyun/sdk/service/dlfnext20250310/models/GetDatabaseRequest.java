@@ -74,7 +74,7 @@ public class GetDatabaseRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the data catalog.</p>
+         * <p>The data catalog ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

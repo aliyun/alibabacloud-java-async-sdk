@@ -67,7 +67,7 @@ public class ListDatabasesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The databases.</p>
+         * <p>The list of databases.</p>
          */
         public Builder databases(java.util.List<String> databases) {
             this.databases = databases;
@@ -75,7 +75,7 @@ public class ListDatabasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next page of results. A null value indicates that this is the last page.</p>
+         * <p>The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.</p>
          * 
          * <strong>example:</strong>
          * <p>E8ABEB1C3DB893D16576269017992F57</p>

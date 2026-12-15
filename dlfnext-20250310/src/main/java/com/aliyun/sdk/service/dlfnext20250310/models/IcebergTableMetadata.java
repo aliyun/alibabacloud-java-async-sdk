@@ -122,7 +122,7 @@ public class IcebergTableMetadata extends TeaModel {
         }
 
         /**
-         * <p>The list of field IDs for the Iceberg identifier fields. The array elements are the integer IDs of the identifier fields in the Iceberg schema.</p>
+         * <p>The list of field IDs for the Iceberg identifier fields. Array elements are integer IDs of identifier fields in the Iceberg schema.</p>
          */
         public Builder identifierFieldIds(java.util.List<Integer> identifierFieldIds) {
             this.identifierFieldIds = identifierFieldIds;
@@ -139,6 +139,9 @@ public class IcebergTableMetadata extends TeaModel {
 
         /**
          * <p>The properties.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;write.format.default&quot;:&quot;parquet&quot;}</p>
          */
         public Builder properties(java.util.Map<String, String> properties) {
             this.properties = properties;

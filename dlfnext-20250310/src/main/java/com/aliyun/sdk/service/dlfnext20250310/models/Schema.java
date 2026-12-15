@@ -106,7 +106,7 @@ public class Schema extends TeaModel {
         } 
 
         /**
-         * <p>The comment for the table.</p>
+         * <p>The comment information of the table.</p>
          * 
          * <strong>example:</strong>
          * <p>description</p>
@@ -117,7 +117,7 @@ public class Schema extends TeaModel {
         }
 
         /**
-         * <p>A list of table column definitions.</p>
+         * <p>The list of field definitions for the table.</p>
          */
         public Builder fields(java.util.List<DataField> fields) {
             this.fields = fields;
@@ -125,7 +125,10 @@ public class Schema extends TeaModel {
         }
 
         /**
-         * <p>A list of table configuration options.</p>
+         * <p>The list of configuration parameters for the table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;bucket&quot;:&quot;5&quot;}</p>
          */
         public Builder options(java.util.Map<String, String> options) {
             this.options = options;
@@ -133,7 +136,7 @@ public class Schema extends TeaModel {
         }
 
         /**
-         * <p>A list of partition column names.</p>
+         * <p>The list of partition field names for the table.</p>
          */
         public Builder partitionKeys(java.util.List<String> partitionKeys) {
             this.partitionKeys = partitionKeys;
@@ -141,7 +144,7 @@ public class Schema extends TeaModel {
         }
 
         /**
-         * <p>A list of primary key column names.</p>
+         * <p>The list of primary key field names for the table.</p>
          */
         public Builder primaryKeys(java.util.List<String> primaryKeys) {
             this.primaryKeys = primaryKeys;

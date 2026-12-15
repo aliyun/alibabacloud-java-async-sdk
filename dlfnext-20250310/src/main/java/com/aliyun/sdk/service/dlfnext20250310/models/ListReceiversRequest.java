@@ -87,7 +87,7 @@ public class ListReceiversRequest extends Request {
         } 
 
         /**
-         * <p>The maximum number of records to return.</p>
+         * <p>The maximum number of records to return in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -99,7 +99,7 @@ public class ListReceiversRequest extends Request {
         }
 
         /**
-         * <p>The token to retrieve the next page of results. If the response does not include this token, pass an empty string (&quot;&quot;).</p>
+         * <p>The pagination token used to retrieve the next page of data. If the response does not provide a token, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -111,7 +111,7 @@ public class ListReceiversRequest extends Request {
         }
 
         /**
-         * <p>The name of the receiver.</p>
+         * <p>The name of the recipient.</p>
          * 
          * <strong>example:</strong>
          * <p>receiver_name</p>

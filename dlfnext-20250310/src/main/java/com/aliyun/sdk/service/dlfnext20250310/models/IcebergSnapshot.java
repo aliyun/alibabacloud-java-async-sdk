@@ -260,6 +260,9 @@ public class IcebergSnapshot extends TeaModel {
 
         /**
          * <p>The summary.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;operation&quot;:&quot;append&quot;,&quot;total-records&quot;:&quot;3&quot;}</p>
          */
         public Builder summary(java.util.Map<String, String> summary) {
             this.summary = summary;

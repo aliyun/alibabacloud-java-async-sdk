@@ -85,7 +85,7 @@ public class BatchRevokePermissionsRequest extends Request {
         }
 
         /**
-         * <p>The list of permissions to be revoked.</p>
+         * <p>The list of authorizations to revoke.</p>
          */
         public Builder permissions(java.util.List<Permission> permissions) {
             this.putBodyParameter("permissions", permissions);

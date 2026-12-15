@@ -117,7 +117,7 @@ public class ListViewsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the data catalog.</p>
+         * <p>The data catalog ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class ListViewsRequest extends Request {
         }
 
         /**
-         * <p>The name of the database.</p>
+         * <p>The database name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class ListViewsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records to return.</p>
+         * <p>The maximum number of records to return for the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -155,7 +155,7 @@ public class ListViewsRequest extends Request {
         }
 
         /**
-         * <p>The token to retrieve the next page of results. If the response does not include this token, pass an empty string (&quot;&quot;).</p>
+         * <p>The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -167,7 +167,7 @@ public class ListViewsRequest extends Request {
         }
 
         /**
-         * <p>The pattern used to filter view names.</p>
+         * <p>The fuzzy match pattern for view names.</p>
          * 
          * <strong>example:</strong>
          * <p>view%</p>

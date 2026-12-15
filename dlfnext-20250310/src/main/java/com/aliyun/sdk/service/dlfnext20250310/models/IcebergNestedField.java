@@ -106,7 +106,7 @@ public class IcebergNestedField extends TeaModel {
         } 
 
         /**
-         * <p>The comment for the field.</p>
+         * <p>The comment.</p>
          * 
          * <strong>example:</strong>
          * <p>desc1</p>
@@ -117,7 +117,7 @@ public class IcebergNestedField extends TeaModel {
         }
 
         /**
-         * <p>The field ID.</p>
+         * <p>id</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -128,7 +128,7 @@ public class IcebergNestedField extends TeaModel {
         }
 
         /**
-         * <p>The field name.</p>
+         * <p>The column name.</p>
          * 
          * <strong>example:</strong>
          * <p>col1</p>
@@ -139,7 +139,7 @@ public class IcebergNestedField extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the field is optional.</p>
+         * <p>Specifies whether the column is optional.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -150,7 +150,7 @@ public class IcebergNestedField extends TeaModel {
         }
 
         /**
-         * <p>The field type.</p>
+         * <p>The type.</p>
          * 
          * <strong>example:</strong>
          * <p>string</p>

@@ -102,7 +102,7 @@ public class CreateTableRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the catalog.</p>
+         * <p>The data catalog ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

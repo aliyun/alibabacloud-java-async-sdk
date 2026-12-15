@@ -143,7 +143,7 @@ public class GetTableSummaryRequest extends Request {
         }
 
         /**
-         * <p>The date of the storage overview, in the YYYY-MM-DD format.</p>
+         * <p>The date of the storage overview, in YYYY-MM-DD format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-10-08</p>

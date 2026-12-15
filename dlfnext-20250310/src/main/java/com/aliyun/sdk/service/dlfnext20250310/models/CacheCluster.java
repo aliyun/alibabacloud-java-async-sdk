@@ -223,7 +223,7 @@ public class CacheCluster extends TeaModel {
         } 
 
         /**
-         * <p>Cluster ID</p>
+         * <p>The cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>dc-wqewqr*****</p>
@@ -234,7 +234,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>Cluster name</p>
+         * <p>The cluster name.</p>
          * 
          * <strong>example:</strong>
          * <p>cluster_name</p>
@@ -245,7 +245,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>Creation time</p>
+         * <p>The creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>1744970111419</p>
@@ -256,7 +256,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>Creator name</p>
+         * <p>The name of the creator.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>
@@ -267,7 +267,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>Version of the deployed instance</p>
+         * <p>The deployed instance version.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -278,10 +278,10 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>Deployed options version</p>
+         * <p>The deployed options version.</p>
          * 
          * <strong>example:</strong>
-         * <p>1.0.0</p>
+         * <p>1</p>
          */
         public Builder deployOptionsVersion(Long deployOptionsVersion) {
             this.deployOptionsVersion = deployOptionsVersion;
@@ -289,7 +289,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>Milvus Version</p>
+         * <p>The instance version.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -300,7 +300,10 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>Cache cluster configuration</p>
+         * <p>The cache cluster configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;worker.replicas&quot;:&quot;2&quot;}</p>
          */
         public Builder options(java.util.Map<String, String> options) {
             this.options = options;
@@ -308,10 +311,10 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>Options version</p>
+         * <p>The options version.</p>
          * 
          * <strong>example:</strong>
-         * <p>1.0.0</p>
+         * <p>1</p>
          */
         public Builder optionsVersion(Long optionsVersion) {
             this.optionsVersion = optionsVersion;
@@ -319,16 +322,18 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>Cache cluster status. Valid values:
-         * ● NEW: Newly created and not started.
-         * ● STARTING: Starting.
-         * ● START_FAILED: Start failed.
-         * ● RUNNING: Running.
-         * ● PENDING_RESTART: Pending restart.
-         * ● PENDING_TERMINATE: Pending termination.
-         * ● TERMINATING: Terminating.
-         * ● TERMINATE_FAILED: Termination failed.
-         * ● TERMINATED: Terminated.</p>
+         * <p>The cache cluster status. Valid values:</p>
+         * <ul>
+         * <li>NEW: The cluster is created but not started.</li>
+         * <li>STARTING: The cluster is starting.</li>
+         * <li>START_FAILED: The cluster failed to start.</li>
+         * <li>RUNNING: The cluster is running.</li>
+         * <li>PENDING_RESTART: The cluster is pending a restart.</li>
+         * <li>PENDING_TERMINATE: The cluster is pending termination.</li>
+         * <li>TERMINATING: The cluster is being terminated.</li>
+         * <li>TERMINATE_FAILED: The cluster failed to terminate.</li>
+         * <li>TERMINATED: The cluster is terminated.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>RUNNING</p>
@@ -339,7 +344,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>Update time</p>
+         * <p>The update time.</p>
          * 
          * <strong>example:</strong>
          * <p>1764555848748</p>
@@ -350,7 +355,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>Updater name</p>
+         * <p>The name of the updater.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>
@@ -361,7 +366,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>vSwitch list</p>
+         * <p>The list of vSwitches.</p>
          */
         public Builder vSwitches(java.util.List<VSwitches> vSwitches) {
             this.vSwitches = vSwitches;
@@ -438,7 +443,7 @@ public class CacheCluster extends TeaModel {
             } 
 
             /**
-             * <p>vSwitch ID</p>
+             * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp1thxw8sgypzj2j*****</p>
@@ -449,7 +454,7 @@ public class CacheCluster extends TeaModel {
             }
 
             /**
-             * <p>Instance zone</p>
+             * <p>The zone of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-e</p>

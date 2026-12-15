@@ -115,7 +115,7 @@ public class CreateCatalogRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether the catalog is a shared data catalog.</p>
+         * <p>Specifies whether the data catalog is shared.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -127,7 +127,7 @@ public class CreateCatalogRequest extends Request {
         }
 
         /**
-         * <p>The name of the data catalog.</p>
+         * <p>The name.</p>
          * 
          * <strong>example:</strong>
          * <p>catalog_demo</p>
@@ -140,6 +140,9 @@ public class CreateCatalogRequest extends Request {
 
         /**
          * <p>The configuration parameter struct.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;comment&quot;:&quot;Example catalog&quot;}</p>
          */
         public Builder options(java.util.Map<String, String> options) {
             this.putBodyParameter("options", options);
@@ -160,7 +163,7 @@ public class CreateCatalogRequest extends Request {
         }
 
         /**
-         * <p>The type of the data catalog.</p>
+         * <p>The type.</p>
          * 
          * <strong>example:</strong>
          * <p>PAIMON</p>

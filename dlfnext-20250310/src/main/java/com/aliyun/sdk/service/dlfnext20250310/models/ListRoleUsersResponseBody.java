@@ -67,7 +67,7 @@ public class ListRoleUsersResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The token to retrieve the next page of results. If null is returned, all results have been retrieved.</p>
+         * <p>The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.</p>
          * 
          * <strong>example:</strong>
          * <p>E8ABEB1C3DB893D16576269017992F57</p>
@@ -78,7 +78,7 @@ public class ListRoleUsersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The users.</p>
+         * <p>The list of user information.</p>
          */
         public Builder users(java.util.List<User> users) {
             this.users = users;

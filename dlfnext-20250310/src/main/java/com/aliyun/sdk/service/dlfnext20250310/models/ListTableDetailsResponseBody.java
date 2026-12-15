@@ -67,7 +67,7 @@ public class ListTableDetailsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The pagination token used to retrieve the next page of data. If null is returned, the current page is the last page of results.</p>
+         * <p>The pagination token used to retrieve the next page of results. A null value indicates that the current query has reached the last page.</p>
          * 
          * <strong>example:</strong>
          * <p>E8ABEB1C3DB893D16576269017992F57</p>
@@ -78,7 +78,7 @@ public class ListTableDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of tables.</p>
+         * <p>The list of data tables.</p>
          */
         public Builder tableDetails(java.util.List<Table> tableDetails) {
             this.tableDetails = tableDetails;

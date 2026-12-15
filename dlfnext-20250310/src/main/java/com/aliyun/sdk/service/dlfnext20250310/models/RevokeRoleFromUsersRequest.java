@@ -73,7 +73,7 @@ public class RevokeRoleFromUsersRequest extends Request {
         } 
 
         /**
-         * <p>The resource descriptor for the DLF role.</p>
+         * <p>The resource descriptor of the role.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:dlf::[accountId]:role/role_name</p>
@@ -85,7 +85,7 @@ public class RevokeRoleFromUsersRequest extends Request {
         }
 
         /**
-         * <p>The resource descriptors for the users.</p>
+         * <p>The list of resource descriptors for users.</p>
          */
         public Builder userPrincipals(java.util.List<String> userPrincipals) {
             this.putBodyParameter("userPrincipals", userPrincipals);

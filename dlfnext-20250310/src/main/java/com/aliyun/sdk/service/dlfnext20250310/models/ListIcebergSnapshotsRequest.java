@@ -118,7 +118,7 @@ public class ListIcebergSnapshotsRequest extends Request {
         } 
 
         /**
-         * <p>The catalog ID.</p>
+         * <p>The data catalog ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class ListIcebergSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The namespace name.</p>
+         * <p>The name of the namespace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class ListIcebergSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The table name.</p>
+         * <p>The name of the table.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -157,7 +157,7 @@ public class ListIcebergSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records to return in a single request.</p>
+         * <p>The maximum number of records to return per request.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -169,7 +169,7 @@ public class ListIcebergSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token used to retrieve the next page of results. If the response does not return this token, pass an empty string (&quot;&quot;).</p>
+         * <p>The pagination token used to retrieve the next page of data. If no token is provided in the response, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>

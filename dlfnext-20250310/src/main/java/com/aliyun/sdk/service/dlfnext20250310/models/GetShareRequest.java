@@ -59,7 +59,7 @@ public class GetShareRequest extends Request {
         } 
 
         /**
-         * <p>The share name.</p>
+         * <p>The name of the share.</p>
          * 
          * <strong>example:</strong>
          * <p>share_name</p>

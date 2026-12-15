@@ -87,7 +87,7 @@ public class ListRolesRequest extends Request {
         } 
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The maximum number of results per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -99,7 +99,7 @@ public class ListRolesRequest extends Request {
         }
 
         /**
-         * <p>The token used to retrieve the next page of results. If the response does not return this parameter, pass an empty string (&quot;&quot;).</p>
+         * <p>The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>

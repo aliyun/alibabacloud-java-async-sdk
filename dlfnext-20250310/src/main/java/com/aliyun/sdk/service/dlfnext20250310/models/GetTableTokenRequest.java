@@ -104,7 +104,7 @@ public class GetTableTokenRequest extends Request {
         } 
 
         /**
-         * <p>The catalog ID.</p>
+         * <p>The data catalog ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class GetTableTokenRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the access is from a VPC.</p>
+         * <p>Specifies whether the access is over the internal network.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

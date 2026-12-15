@@ -145,7 +145,7 @@ public class ListTableDetailsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the data catalog.</p>
+         * <p>The data catalog ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -171,7 +171,7 @@ public class ListTableDetailsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records to retrieve in a single request.</p>
+         * <p>The maximum number of records to retrieve at a time.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -183,7 +183,7 @@ public class ListTableDetailsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token used to retrieve the next page of data. If the response does not provide this value, pass an empty string (&quot;&quot;) or an empty character (\&quot;\&quot;).</p>
+         * <p>The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -195,11 +195,7 @@ public class ListTableDetailsRequest extends Request {
         }
 
         /**
-         * <p>The deletion status of the table. Valid values:</p>
-         * <ul>
-         * <li>retained: The table is deleted and temporarily stored in the recycle bin.</li>
-         * <li>active: The table is in a normal state. This is the default value.</li>
-         * </ul>
+         * <p>The deletion status of the table.</p>
          * 
          * <strong>example:</strong>
          * <p>active</p>
@@ -211,7 +207,7 @@ public class ListTableDetailsRequest extends Request {
         }
 
         /**
-         * <p>The fuzzy match pattern for the table name.</p>
+         * <p>The table name pattern for fuzzy matching.</p>
          * 
          * <strong>example:</strong>
          * <p>table%</p>

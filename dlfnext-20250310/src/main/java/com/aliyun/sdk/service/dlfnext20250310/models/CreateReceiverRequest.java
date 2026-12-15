@@ -90,7 +90,7 @@ public class CreateReceiverRequest extends Request {
          * <p>The comment.</p>
          * 
          * <strong>example:</strong>
-         * <p>客户A。</p>
+         * <p>Customer A.</p>
          */
         public Builder comment(String comment) {
             this.putBodyParameter("comment", comment);
@@ -99,7 +99,7 @@ public class CreateReceiverRequest extends Request {
         }
 
         /**
-         * <p>The name of the receiver.</p>
+         * <p>The name of the recipient.</p>
          * 
          * <strong>example:</strong>
          * <p>receiver_name</p>
@@ -111,7 +111,7 @@ public class CreateReceiverRequest extends Request {
         }
 
         /**
-         * <p>The ID of the receiver\&quot;s account.</p>
+         * <p>The account ID of the recipient.</p>
          * 
          * <strong>example:</strong>
          * <p>1111</p>

@@ -93,7 +93,7 @@ public class DataField extends TeaModel {
         } 
 
         /**
-         * <p>The column description.</p>
+         * <p>The description of the table field.</p>
          * 
          * <strong>example:</strong>
          * <p>description</p>
@@ -104,10 +104,10 @@ public class DataField extends TeaModel {
         }
 
         /**
-         * <p>The column ID.</p>
+         * <p>The ID of the table field.</p>
          * 
          * <strong>example:</strong>
-         * <p>0</p>
+         * <p>1</p>
          */
         public Builder id(Integer id) {
             this.id = id;
@@ -115,7 +115,7 @@ public class DataField extends TeaModel {
         }
 
         /**
-         * <p>The column name.</p>
+         * <p>The name of the table field.</p>
          * 
          * <strong>example:</strong>
          * <p>order_id</p>
@@ -126,7 +126,7 @@ public class DataField extends TeaModel {
         }
 
         /**
-         * <p>The column type.</p>
+         * <p>The type of the table field.</p>
          */
         public Builder type(FullDataType type) {
             this.type = type;

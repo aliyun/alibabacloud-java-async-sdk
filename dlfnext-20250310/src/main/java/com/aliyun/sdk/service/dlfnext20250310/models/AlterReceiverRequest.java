@@ -87,7 +87,7 @@ public class AlterReceiverRequest extends Request {
         } 
 
         /**
-         * <p>The name of the sink.</p>
+         * <p>The name of the receiver.</p>
          * 
          * <strong>example:</strong>
          * <p>1111</p>
@@ -111,7 +111,7 @@ public class AlterReceiverRequest extends Request {
         }
 
         /**
-         * <p>The name of the sink.</p>
+         * <p>The name of the receiver.</p>
          * 
          * <strong>example:</strong>
          * <p>receiver_name</p>

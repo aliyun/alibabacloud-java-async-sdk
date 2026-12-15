@@ -59,7 +59,7 @@ public class DeleteRoleRequest extends Request {
         } 
 
         /**
-         * <p>The resource descriptor of the role to delete.</p>
+         * <p>The resource descriptor of the role.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:dlf::[accountId]:role/role_name</p>

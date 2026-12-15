@@ -112,7 +112,7 @@ public class CreateShareRequest extends Request {
         }
 
         /**
-         * <p>The share name.</p>
+         * <p>The name of the share.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

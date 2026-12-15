@@ -67,7 +67,7 @@ public class ListIcebergTableDetailsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The token to retrieve the next page of results. If this parameter is null, all results have been returned.</p>
+         * <p>The pagination token used to retrieve the next page of data. A null value indicates that the current query has reached the last page of results.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -78,7 +78,7 @@ public class ListIcebergTableDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A list of data tables.</p>
+         * <p>The list of tables.</p>
          */
         public Builder tableDetails(java.util.List<IcebergTable> tableDetails) {
             this.tableDetails = tableDetails;

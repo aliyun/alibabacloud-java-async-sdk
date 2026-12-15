@@ -80,7 +80,7 @@ public class AlterDatabaseResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The items that remain unchanged.</p>
+         * <p>The list of missing items.</p>
          */
         public Builder missing(java.util.List<String> missing) {
             this.missing = missing;
@@ -88,7 +88,7 @@ public class AlterDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The deleted items.</p>
+         * <p>The list of removals.</p>
          */
         public Builder removed(java.util.List<String> removed) {
             this.removed = removed;
@@ -96,7 +96,7 @@ public class AlterDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The updated items.</p>
+         * <p>The list of updates.</p>
          */
         public Builder updated(java.util.List<String> updated) {
             this.updated = updated;

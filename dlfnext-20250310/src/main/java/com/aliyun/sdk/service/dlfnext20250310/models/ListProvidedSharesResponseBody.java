@@ -67,7 +67,7 @@ public class ListProvidedSharesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The token to retrieve the next page of results. A null value indicates that this is the last page.</p>
+         * <p>The pagination token that is used to retrieve the next page of results. A null value indicates that the last page of results is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -78,7 +78,7 @@ public class ListProvidedSharesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The shares.</p>
+         * <p>The list of shares.</p>
          */
         public Builder shares(java.util.List<Share> shares) {
             this.shares = shares;

@@ -99,7 +99,7 @@ public class AlterShareResourcesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the catalog.</p>
+         * <p>The data catalog ID.</p>
          * 
          * <strong>example:</strong>
          * <p>clg-paimon-xxxx</p>
@@ -111,7 +111,7 @@ public class AlterShareResourcesRequest extends Request {
         }
 
         /**
-         * <p>The shared resources.</p>
+         * <p>The list of shared resources.</p>
          */
         public Builder shareResourceList(java.util.List<ShareResource> shareResourceList) {
             this.putBodyParameter("shareResourceList", shareResourceList);

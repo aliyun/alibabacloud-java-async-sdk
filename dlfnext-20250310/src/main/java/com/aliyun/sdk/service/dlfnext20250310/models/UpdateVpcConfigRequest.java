@@ -73,7 +73,7 @@ public class UpdateVpcConfigRequest extends Request {
         } 
 
         /**
-         * <p>The list of VPC IDs to delete.</p>
+         * <p>The list of VPC IDs to remove.</p>
          */
         public Builder removals(java.util.List<String> removals) {
             this.putBodyParameter("removals", removals);
@@ -151,6 +151,9 @@ public class UpdateVpcConfigRequest extends Request {
 
             /**
              * <p>The list of configuration items.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;}</p>
              */
             public Builder extendedOptions(java.util.Map<String, String> extendedOptions) {
                 this.extendedOptions = extendedOptions;
@@ -158,7 +161,7 @@ public class UpdateVpcConfigRequest extends Request {
             }
 
             /**
-             * <p>VPC ID。</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-uf67xxxx</p>

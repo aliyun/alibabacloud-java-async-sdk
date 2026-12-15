@@ -73,7 +73,7 @@ public class ListProvidedSharesRequest extends Request {
         } 
 
         /**
-         * <p>The maximum number of records to return.</p>
+         * <p>The maximum number of results to return for the request.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -85,7 +85,7 @@ public class ListProvidedSharesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Use this token to retrieve the next page of results. If this parameter is not returned, pass an empty string (&quot;&quot;).</p>
+         * <p>The pagination token that is used to retrieve the next page of results. If the response does not include a token, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>

@@ -54,7 +54,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The regions.</p>
+         * <p>The list of regions.</p>
          */
         public Builder regions(java.util.List<Regions> regions) {
             this.regions = regions;
@@ -149,7 +149,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
              * <p>The description.</p>
              * 
              * <strong>example:</strong>
-             * <p>华东 1</p>
+             * <p>East China 1</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -157,7 +157,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID.</p>
+             * <p>The name.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -171,7 +171,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
              * <p>The display name.</p>
              * 
              * <strong>example:</strong>
-             * <p>华东1（杭州）</p>
+             * <p>China (Hangzhou)</p>
              */
             public Builder showName(String showName) {
                 this.showName = showName;

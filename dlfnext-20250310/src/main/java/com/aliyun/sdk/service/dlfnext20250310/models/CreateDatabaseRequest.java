@@ -88,7 +88,7 @@ public class CreateDatabaseRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the catalog.</p>
+         * <p>The data catalog ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +101,7 @@ public class CreateDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The name of the database.</p>
+         * <p>The database name.</p>
          * 
          * <strong>example:</strong>
          * <p>database_name</p>
@@ -113,7 +113,10 @@ public class CreateDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The configuration options.</p>
+         * <p>The list of configuration parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;comment&quot;:&quot;Created by test&quot;}</p>
          */
         public Builder options(java.util.Map<String, String> options) {
             this.putBodyParameter("options", options);

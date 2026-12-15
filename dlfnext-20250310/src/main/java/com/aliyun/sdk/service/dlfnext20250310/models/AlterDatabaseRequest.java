@@ -101,7 +101,7 @@ public class AlterDatabaseRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the catalog.</p>
+         * <p>The data catalog ID.</p>
          * 
          * <strong>example:</strong>
          * <p>clg-paimon-xxxx</p>
@@ -113,7 +113,7 @@ public class AlterDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The name of the database.</p>
+         * <p>The database name.</p>
          * 
          * <strong>example:</strong>
          * <p>database_name</p>
@@ -125,7 +125,7 @@ public class AlterDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The items to delete.</p>
+         * <p>The list of removals.</p>
          */
         public Builder removals(java.util.List<String> removals) {
             this.putBodyParameter("removals", removals);
@@ -134,7 +134,10 @@ public class AlterDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The items to update.</p>
+         * <p>The list of updates.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;comment&quot;:&quot;Updated comment&quot;}</p>
          */
         public Builder updates(java.util.Map<String, String> updates) {
             this.putBodyParameter("updates", updates);

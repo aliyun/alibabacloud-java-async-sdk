@@ -197,7 +197,7 @@ public class Catalog extends TeaModel {
         } 
 
         /**
-         * <p>The time when the catalog was created.</p>
+         * <p>The creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>1744970111419</p>
@@ -208,7 +208,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The user who created the catalog.</p>
+         * <p>The creator.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>
@@ -219,7 +219,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The ID of the catalog.</p>
+         * <p>The ID of the data catalog.</p>
          * 
          * <strong>example:</strong>
          * <p>clg-paimon-xxxx</p>
@@ -230,7 +230,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>Whether the data catalog is shared.</p>
+         * <p>Indicates whether the data catalog is shared.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -241,7 +241,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The name of the catalog.</p>
+         * <p>The name of the data catalog.</p>
          * 
          * <strong>example:</strong>
          * <p>test_catalog</p>
@@ -252,7 +252,10 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The extension options.</p>
+         * <p>The extended options.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;comment&quot;:&quot;Example catalog&quot;}</p>
          */
         public Builder options(java.util.Map<String, String> options) {
             this.options = options;
@@ -260,7 +263,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The catalog owner.</p>
+         * <p>The owner.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>
@@ -271,7 +274,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>Share ID.</p>
+         * <p>The share ID.</p>
          * 
          * <strong>example:</strong>
          * <p>share-xxxx</p>
@@ -282,7 +285,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The status of the catalog.</p>
+         * <p>The status.</p>
          * 
          * <strong>example:</strong>
          * <p>NEW
@@ -301,7 +304,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>Type.</p>
+         * <p>The type.</p>
          * 
          * <strong>example:</strong>
          * <p>PAIMON</p>
@@ -312,7 +315,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The time when the catalog was last modified.</p>
+         * <p>The last update time.</p>
          * 
          * <strong>example:</strong>
          * <p>1744970111419</p>
@@ -323,7 +326,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The user who last modified the catalog.</p>
+         * <p>The last updater.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>
