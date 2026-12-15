@@ -75,6 +75,7 @@ public class GetDocTranslateTaskRequest extends Request {
         } 
 
         /**
+         * <p>The document translation task ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,6 +88,7 @@ public class GetDocTranslateTaskRequest extends Request {
         }
 
         /**
+         * <p>The ID of the Model Studio workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

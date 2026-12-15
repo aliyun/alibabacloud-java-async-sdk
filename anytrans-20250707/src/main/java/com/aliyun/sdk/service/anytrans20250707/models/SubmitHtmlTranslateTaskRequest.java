@@ -144,7 +144,7 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
         } 
 
         /**
-         * ext.
+         * <p>Extended parameters to control translation behavior.</p>
          */
         public Builder ext(Ext ext) {
             String extShrink = shrink(ext, "ext", "json");
@@ -154,7 +154,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
         }
 
         /**
-         * format.
+         * <p>The format of the input text.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>text</p>
          */
         public Builder format(String format) {
             this.putBodyParameter("format", format);
@@ -163,7 +166,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
         }
 
         /**
-         * scene.
+         * <p>The translation model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mt-turbo</p>
          */
         public Builder scene(String scene) {
             this.putBodyParameter("scene", scene);
@@ -172,7 +178,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
         }
 
         /**
-         * sourceLanguage.
+         * <p>The source language.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder sourceLanguage(String sourceLanguage) {
             this.putBodyParameter("sourceLanguage", sourceLanguage);
@@ -181,7 +190,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
         }
 
         /**
-         * targetLanguage.
+         * <p>The target language.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>en</p>
          */
         public Builder targetLanguage(String targetLanguage) {
             this.putBodyParameter("targetLanguage", targetLanguage);
@@ -190,7 +202,23 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
         }
 
         /**
-         * text.
+         * <p>The HTML content to be translated.</p>
+         * 
+         * <strong>example:</strong>
+         * <!DOCTYPE html>
+         * <html lang="zh-CN">
+         * <head>
+         *     <meta charset="UTF-8">
+         *     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         *     <title>我的第一个网页</title>
+         * </head>
+         * <body>
+         *     <h1>欢迎来到我的网页！</h1>
+         *     <p>这是一个简单的 HTML 页面。</p>
+         *     <p>学习 HTML 是进入网页开发的第一步。</p>
+         *     <a href="https://www.example.com">点击这里访问示例网站</a>
+         * </body>
+         * </html>
          */
         public Builder text(String text) {
             this.putBodyParameter("text", text);
@@ -199,6 +227,7 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
         }
 
         /**
+         * <p>The ID of the Model Studio workspace used for this request.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -270,7 +299,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             } 
 
             /**
-             * callbackUrl.
+             * <p>The callback URL for receiving translation results.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/callback">https://example.com/callback</a></p>
              */
             public Builder callbackUrl(String callbackUrl) {
                 this.callbackUrl = callbackUrl;
@@ -278,7 +310,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             }
 
             /**
-             * skipCsiCheck.
+             * <p>Specifies whether to skip the Content Moderation check. To skip this check, you must first complete the Content Moderation disablement process before calling the API.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder skipCsiCheck(Boolean skipCsiCheck) {
                 this.skipCsiCheck = skipCsiCheck;
@@ -345,7 +380,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             } 
 
             /**
-             * src.
+             * <p>The source text in the example.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>你好</p>
              */
             public Builder src(String src) {
                 this.src = src;
@@ -353,7 +391,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             }
 
             /**
-             * tgt.
+             * <p>The target text in the example.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>hello</p>
              */
             public Builder tgt(String tgt) {
                 this.tgt = tgt;
@@ -420,7 +461,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             } 
 
             /**
-             * src.
+             * <p>The source text for the terminology pair.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>机器学习</p>
              */
             public Builder src(String src) {
                 this.src = src;
@@ -428,7 +472,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             }
 
             /**
-             * tgt.
+             * <p>The target text for the terminology pair.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ML</p>
              */
             public Builder tgt(String tgt) {
                 this.tgt = tgt;
@@ -508,7 +555,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             } 
 
             /**
-             * toLower.
+             * <p>Converts the entire translated text to lowercase.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder toLower(Boolean toLower) {
                 this.toLower = toLower;
@@ -516,7 +566,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             }
 
             /**
-             * toTitle.
+             * <p>Converts the translated text to title case.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder toTitle(Boolean toTitle) {
                 this.toTitle = toTitle;
@@ -524,7 +577,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             }
 
             /**
-             * toUpper.
+             * <p>Converts the entire translated text to uppercase.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder toUpper(Boolean toUpper) {
                 this.toUpper = toUpper;
@@ -669,7 +725,7 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             } 
 
             /**
-             * config.
+             * <p>Provides specific configuration settings for the translation task.</p>
              */
             public Builder config(Config config) {
                 this.config = config;
@@ -677,7 +733,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             }
 
             /**
-             * domainHint.
+             * <p>A natural language prompt in English to guide the model&quot;s translation style.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>his sentence from an e-commerce product image, please provide a translation that is both highly concise and no more than 1.2 times the length of the original.</p>
              */
             public Builder domainHint(String domainHint) {
                 this.domainHint = domainHint;
@@ -685,7 +744,7 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             }
 
             /**
-             * examples.
+             * <p>A list of translation examples.</p>
              */
             public Builder examples(java.util.List<Examples> examples) {
                 this.examples = examples;
@@ -693,7 +752,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             }
 
             /**
-             * paramMap.
+             * <p>Provides extended parameter configuration. The <code>bizUserId</code> key specifies the business user ID to isolate custom terminology enforcement by user. The <code>bizType</code> key specifies the business scenario type to isolate custom terminology enforcement by scenario.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;bizUserld&quot;:&quot;123456&quot;,&quot;bizType&quot;:session&quot;}</p>
              */
             public Builder paramMap(Object paramMap) {
                 this.paramMap = paramMap;
@@ -701,7 +763,7 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             }
 
             /**
-             * sensitives.
+             * <p>A list of sensitive words to filter from the translation.</p>
              */
             public Builder sensitives(java.util.List<String> sensitives) {
                 this.sensitives = sensitives;
@@ -709,7 +771,7 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             }
 
             /**
-             * terminologies.
+             * <p>A list of custom terminology pairs to apply to the translation.</p>
              */
             public Builder terminologies(java.util.List<Terminologies> terminologies) {
                 this.terminologies = terminologies;
@@ -717,7 +779,7 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             }
 
             /**
-             * textTransform.
+             * <p>Specifies case transformations for the translated text.</p>
              */
             public Builder textTransform(TextTransform textTransform) {
                 this.textTransform = textTransform;
@@ -725,7 +787,10 @@ public class SubmitHtmlTranslateTaskRequest extends Request {
             }
 
             /**
-             * trackingData.
+             * <p>Custom passthrough data that the service returns unprocessed in the response. Useful for tasks such as event tracking.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;traceId&quot;:&quot;trace_123456&quot;}</p>
              */
             public Builder trackingData(String trackingData) {
                 this.trackingData = trackingData;

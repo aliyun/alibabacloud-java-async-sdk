@@ -119,7 +119,10 @@ public class SubmitImageTranslateTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * code.
+         * <p>The response error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -127,7 +130,7 @@ public class SubmitImageTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -135,7 +138,10 @@ public class SubmitImageTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * httpStatusCode.
+         * <p>The HTTP status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpStatusCode(String httpStatusCode) {
             this.httpStatusCode = httpStatusCode;
@@ -143,7 +149,10 @@ public class SubmitImageTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The response message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,7 +160,10 @@ public class SubmitImageTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID, used for tracing API calls.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>42FF90E5-5D40-5797-AAF6-8A4D837CCCD5</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class SubmitImageTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the call was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -238,7 +253,10 @@ public class SubmitImageTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * status.
+             * <p>The status of the translation task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>success</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -246,7 +264,10 @@ public class SubmitImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * taskId.
+             * <p>The ID of the image translation task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2746f4be-cff2-465e-a2c6-12bff30ce0f9</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -254,7 +275,10 @@ public class SubmitImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * trackingData.
+             * <p>User-defined passthrough data returned unmodified in the response, which is useful for tracking purposes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;traceId&quot;:&quot;trace_123456&quot;}</p>
              */
             public Builder trackingData(String trackingData) {
                 this.trackingData = trackingData;

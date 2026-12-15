@@ -133,7 +133,7 @@ public class TermQueryRequest extends Request {
         } 
 
         /**
-         * ext.
+         * <p>The extended parameters.</p>
          */
         public Builder ext(Ext ext) {
             String extShrink = shrink(ext, "ext", "json");
@@ -143,10 +143,11 @@ public class TermQueryRequest extends Request {
         }
 
         /**
+         * <p>The translation model.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>mt-turbo</p>
+         * <p>mt-flash</p>
          */
         public Builder scene(String scene) {
             this.putBodyParameter("scene", scene);
@@ -155,6 +156,7 @@ public class TermQueryRequest extends Request {
         }
 
         /**
+         * <p>The source language.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -167,6 +169,7 @@ public class TermQueryRequest extends Request {
         }
 
         /**
+         * <p>The target language.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -179,7 +182,10 @@ public class TermQueryRequest extends Request {
         }
 
         /**
-         * text.
+         * <p>The input sentence that contains terms for intervention.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>The weather is really nice today. I plan to learn about large models and application interfaces with my good friend</p>
          */
         public Builder text(String text) {
             this.putBodyParameter("text", text);
@@ -188,6 +194,7 @@ public class TermQueryRequest extends Request {
         }
 
         /**
+         * <p>The ID of the Model Studio workspace used for the current request.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -246,7 +253,10 @@ public class TermQueryRequest extends Request {
             } 
 
             /**
-             * paramMap.
+             * <p>The extension parameter settings. bizUserId: the user ID at the business level, which is used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, which is used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;bizUserld&quot;:&quot;123456&quot;,&quot;bizType&quot;:session&quot;}</p>
              */
             public Builder paramMap(Object paramMap) {
                 this.paramMap = paramMap;

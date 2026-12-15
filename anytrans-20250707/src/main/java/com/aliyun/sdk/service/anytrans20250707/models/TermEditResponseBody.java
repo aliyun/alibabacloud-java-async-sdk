@@ -119,7 +119,10 @@ public class TermEditResponseBody extends TeaModel {
         } 
 
         /**
-         * code.
+         * <p>The response status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -127,7 +130,7 @@ public class TermEditResponseBody extends TeaModel {
         }
 
         /**
-         * data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -135,7 +138,10 @@ public class TermEditResponseBody extends TeaModel {
         }
 
         /**
-         * httpStatusCode.
+         * <p>The HTTP status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpStatusCode(String httpStatusCode) {
             this.httpStatusCode = httpStatusCode;
@@ -143,7 +149,10 @@ public class TermEditResponseBody extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The response message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,7 +160,10 @@ public class TermEditResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1DCD50EC-D218-1844-9CD8-E97CAB9D31BE</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class TermEditResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the API call is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -238,7 +253,10 @@ public class TermEditResponseBody extends TeaModel {
             } 
 
             /**
-             * src.
+             * <p>The source text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>large model</p>
              */
             public Builder src(String src) {
                 this.src = src;
@@ -246,7 +264,10 @@ public class TermEditResponseBody extends TeaModel {
             }
 
             /**
-             * termId.
+             * <p>The ID of the term.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>92669964</p>
              */
             public Builder termId(String termId) {
                 this.termId = termId;
@@ -254,7 +275,10 @@ public class TermEditResponseBody extends TeaModel {
             }
 
             /**
-             * tgt.
+             * <p>The target text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>LLM</p>
              */
             public Builder tgt(String tgt) {
                 this.tgt = tgt;
@@ -321,7 +345,10 @@ public class TermEditResponseBody extends TeaModel {
             } 
 
             /**
-             * failCount.
+             * <p>The number of failures.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder failCount(Long failCount) {
                 this.failCount = failCount;
@@ -329,7 +356,7 @@ public class TermEditResponseBody extends TeaModel {
             }
 
             /**
-             * terms.
+             * <p>The list of intervention terms.</p>
              */
             public Builder terms(java.util.List<Terms> terms) {
                 this.terms = terms;

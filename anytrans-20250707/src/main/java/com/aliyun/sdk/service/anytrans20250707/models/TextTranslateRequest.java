@@ -147,7 +147,7 @@ public class TextTranslateRequest extends Request {
         } 
 
         /**
-         * ext.
+         * <p>The extended parameters that control translation behavior.</p>
          */
         public Builder ext(Ext ext) {
             String extShrink = shrink(ext, "ext", "json");
@@ -157,7 +157,10 @@ public class TextTranslateRequest extends Request {
         }
 
         /**
-         * format.
+         * <p>The text format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>text</p>
          */
         public Builder format(String format) {
             this.putBodyParameter("format", format);
@@ -166,7 +169,10 @@ public class TextTranslateRequest extends Request {
         }
 
         /**
-         * scene.
+         * <p>The model type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mt-flash</p>
          */
         public Builder scene(String scene) {
             this.putBodyParameter("scene", scene);
@@ -175,6 +181,7 @@ public class TextTranslateRequest extends Request {
         }
 
         /**
+         * <p>The source language code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -187,6 +194,7 @@ public class TextTranslateRequest extends Request {
         }
 
         /**
+         * <p>The target language code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,7 +207,11 @@ public class TextTranslateRequest extends Request {
         }
 
         /**
+         * <p>The text to be translated.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>How is the weather today?</p>
          */
         public Builder text(String text) {
             this.putBodyParameter("text", text);
@@ -208,6 +220,7 @@ public class TextTranslateRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -266,7 +279,10 @@ public class TextTranslateRequest extends Request {
             } 
 
             /**
-             * skipCsiCheck.
+             * <p>Specifies whether to skip the content moderation check. To skip the check, you must complete the process of disabling content moderation before you call the operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder skipCsiCheck(Boolean skipCsiCheck) {
                 this.skipCsiCheck = skipCsiCheck;
@@ -333,7 +349,10 @@ public class TextTranslateRequest extends Request {
             } 
 
             /**
-             * src.
+             * <p>The source text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Hello</p>
              */
             public Builder src(String src) {
                 this.src = src;
@@ -341,7 +360,10 @@ public class TextTranslateRequest extends Request {
             }
 
             /**
-             * tgt.
+             * <p>The target text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>hello</p>
              */
             public Builder tgt(String tgt) {
                 this.tgt = tgt;
@@ -408,7 +430,10 @@ public class TextTranslateRequest extends Request {
             } 
 
             /**
-             * src.
+             * <p>The source text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Machine learning</p>
              */
             public Builder src(String src) {
                 this.src = src;
@@ -416,7 +441,10 @@ public class TextTranslateRequest extends Request {
             }
 
             /**
-             * tgt.
+             * <p>The target text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ML</p>
              */
             public Builder tgt(String tgt) {
                 this.tgt = tgt;
@@ -496,7 +524,10 @@ public class TextTranslateRequest extends Request {
             } 
 
             /**
-             * toLower.
+             * <p>Specifies whether to convert the text to lowercase.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder toLower(Boolean toLower) {
                 this.toLower = toLower;
@@ -504,7 +535,10 @@ public class TextTranslateRequest extends Request {
             }
 
             /**
-             * toTitle.
+             * <p>Specifies whether to capitalize the first letter of each word.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder toTitle(Boolean toTitle) {
                 this.toTitle = toTitle;
@@ -512,7 +546,10 @@ public class TextTranslateRequest extends Request {
             }
 
             /**
-             * toUpper.
+             * <p>Specifies whether to convert the text to uppercase.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder toUpper(Boolean toUpper) {
                 this.toUpper = toUpper;
@@ -683,7 +720,10 @@ public class TextTranslateRequest extends Request {
             } 
 
             /**
-             * agent.
+             * <p>The expert agent. Add the agent to the whitelist before use.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>game</p>
              */
             public Builder agent(String agent) {
                 this.agent = agent;
@@ -691,7 +731,7 @@ public class TextTranslateRequest extends Request {
             }
 
             /**
-             * config.
+             * <p>The configuration for translation behavior.</p>
              */
             public Builder config(Config config) {
                 this.config = config;
@@ -699,7 +739,10 @@ public class TextTranslateRequest extends Request {
             }
 
             /**
-             * domainHint.
+             * <p>The domain hint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>technology</p>
              */
             public Builder domainHint(String domainHint) {
                 this.domainHint = domainHint;
@@ -707,7 +750,7 @@ public class TextTranslateRequest extends Request {
             }
 
             /**
-             * examples.
+             * <p>The list of translation examples.</p>
              */
             public Builder examples(java.util.List<Examples> examples) {
                 this.examples = examples;
@@ -715,7 +758,10 @@ public class TextTranslateRequest extends Request {
             }
 
             /**
-             * langDetect.
+             * <p>Specifies whether to enable automatic detection of the source language. If this parameter is set to true, the sourceLanguage parameter does not take effect.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder langDetect(Boolean langDetect) {
                 this.langDetect = langDetect;
@@ -723,7 +769,10 @@ public class TextTranslateRequest extends Request {
             }
 
             /**
-             * paramMap.
+             * <p>The extension parameter settings. bizUserId: the user ID at the business level, which is used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, which is used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;bizUserld&quot;:&quot;123456&quot;,&quot;bizType&quot;:session&quot;}</p>
              */
             public Builder paramMap(Object paramMap) {
                 this.paramMap = paramMap;
@@ -731,7 +780,10 @@ public class TextTranslateRequest extends Request {
             }
 
             /**
-             * prefix.
+             * <p>The prefix configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Today&quot;s weather</p>
              */
             public Builder prefix(String prefix) {
                 this.prefix = prefix;
@@ -739,7 +791,7 @@ public class TextTranslateRequest extends Request {
             }
 
             /**
-             * sensitives.
+             * <p>The list of sensitive words.</p>
              */
             public Builder sensitives(java.util.List<String> sensitives) {
                 this.sensitives = sensitives;
@@ -747,7 +799,7 @@ public class TextTranslateRequest extends Request {
             }
 
             /**
-             * terminologies.
+             * <p>The translation terminology library.</p>
              */
             public Builder terminologies(java.util.List<Terminologies> terminologies) {
                 this.terminologies = terminologies;
@@ -755,7 +807,7 @@ public class TextTranslateRequest extends Request {
             }
 
             /**
-             * textTransform.
+             * <p>The text transformation for the translated text.</p>
              */
             public Builder textTransform(TextTransform textTransform) {
                 this.textTransform = textTransform;

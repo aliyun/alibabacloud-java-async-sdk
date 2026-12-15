@@ -132,7 +132,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * code.
+         * <p>The response status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -140,7 +143,7 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * data.
+         * <p>A JSON object that contains the returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -148,7 +151,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * httpStatusCode.
+         * <p>The HTTP status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpStatusCode(String httpStatusCode) {
             this.httpStatusCode = httpStatusCode;
@@ -156,7 +162,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The response message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -164,7 +173,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID, used to trace the API call.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>377A48D7-7CFA-53F9-8CA2-14FE3F2774B6</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -172,7 +184,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the API call was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -180,7 +195,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * synchro.
+         * <p>Indicates whether the request is synchronous.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder synchro(Boolean synchro) {
             this.synchro = synchro;
@@ -246,7 +264,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * x.
+             * <p>The x-coordinate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>9</p>
              */
             public Builder x(Long x) {
                 this.x = x;
@@ -254,7 +275,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * y.
+             * <p>The y-coordinate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>145</p>
              */
             public Builder y(Long y) {
                 this.y = y;
@@ -321,7 +345,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * x.
+             * <p>The x-coordinate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>327</p>
              */
             public Builder x(Long x) {
                 this.x = x;
@@ -329,7 +356,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * y.
+             * <p>The y-coordinate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>148</p>
              */
             public Builder y(Long y) {
                 this.y = y;
@@ -396,7 +426,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * x.
+             * <p>The x-coordinate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder x(Long x) {
                 this.x = x;
@@ -404,7 +437,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * y.
+             * <p>The y-coordinate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>66</p>
              */
             public Builder y(Long y) {
                 this.y = y;
@@ -471,7 +507,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * x.
+             * <p>The x-coordinate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>328</p>
              */
             public Builder x(Long x) {
                 this.x = x;
@@ -479,7 +518,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * y.
+             * <p>The y-coordinate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>69</p>
              */
             public Builder y(Long y) {
                 this.y = y;
@@ -650,7 +692,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * confidence.
+             * <p>The confidence score for the recognized text. The value ranges from 0 (lowest confidence) to 1 (highest confidence).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.99</p>
              */
             public Builder confidence(Float confidence) {
                 this.confidence = confidence;
@@ -658,7 +703,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * direction.
+             * <p>The text direction. Valid values: <code>0</code> (horizontal) and <code>1</code> (vertical).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder direction(Long direction) {
                 this.direction = direction;
@@ -666,7 +714,7 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * downLeft.
+             * <p>The coordinates of the lower-left corner of the bounding box.</p>
              */
             public Builder downLeft(DownLeft downLeft) {
                 this.downLeft = downLeft;
@@ -674,7 +722,7 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * downRight.
+             * <p>The coordinates of the lower-right corner of the bounding box.</p>
              */
             public Builder downRight(DownRight downRight) {
                 this.downRight = downRight;
@@ -682,7 +730,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * tableCellId.
+             * <p>The cell ID of the bounding box. If the bounding box is not part of a table, the value is <code>-1</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder tableCellId(Long tableCellId) {
                 this.tableCellId = tableCellId;
@@ -690,7 +741,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * tableId.
+             * <p>The ID of the table that contains the bounding box. If the bounding box is not part of a table, the value is <code>-1</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder tableId(Long tableId) {
                 this.tableId = tableId;
@@ -698,7 +752,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * text.
+             * <p>The source-language text within the bounding box.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>修护头皮</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -706,7 +763,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * translation.
+             * <p>An object containing the translated text, keyed by the target language code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{ &quot;en&quot;: &quot;Restore Scalp Health&quot; }</p>
              */
             public Builder translation(java.util.Map<String, ?> translation) {
                 this.translation = translation;
@@ -714,7 +774,7 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * upLeft.
+             * <p>The coordinates of the upper-left corner of the bounding box.</p>
              */
             public Builder upLeft(UpLeft upLeft) {
                 this.upLeft = upLeft;
@@ -722,7 +782,7 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * upRight.
+             * <p>The coordinates of the upper-right corner of the bounding box.</p>
              */
             public Builder upRight(UpRight upRight) {
                 this.upRight = upRight;
@@ -789,7 +849,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * x.
+             * <p>The x-coordinate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>33</p>
              */
             public Builder x(Long x) {
                 this.x = x;
@@ -797,7 +860,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * y.
+             * <p>The y-coordinate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>11</p>
              */
             public Builder y(Long y) {
                 this.y = y;
@@ -929,7 +995,7 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * pos.
+             * <p>An array of coordinates defining the cell&quot;s bounding box.</p>
              */
             public Builder pos(java.util.List<Pos> pos) {
                 this.pos = pos;
@@ -937,7 +1003,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * tableCellId.
+             * <p>The cell ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder tableCellId(Long tableCellId) {
                 this.tableCellId = tableCellId;
@@ -945,7 +1014,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * text.
+             * <p>The text content of the cell.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>活动价</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -953,7 +1025,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * xec.
+             * <p>The ending column index of the cell. The index starts from 1.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder xec(Long xec) {
                 this.xec = xec;
@@ -961,7 +1036,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * xsc.
+             * <p>The starting column index of the cell. The index starts from 1.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder xsc(Long xsc) {
                 this.xsc = xsc;
@@ -969,7 +1047,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * yec.
+             * <p>The ending row index of the cell. The index starts from 1.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder yec(Long yec) {
                 this.yec = yec;
@@ -977,7 +1058,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * ysc.
+             * <p>The starting row index of the cell. The index starts from 1.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder ysc(Long ysc) {
                 this.ysc = ysc;
@@ -1070,7 +1154,7 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * cellInfos.
+             * <p>Information about the cells within the table.</p>
              */
             public Builder cellInfos(java.util.List<CellInfos> cellInfos) {
                 this.cellInfos = cellInfos;
@@ -1078,7 +1162,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * tableId.
+             * <p>The ID of the table.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder tableId(Long tableId) {
                 this.tableId = tableId;
@@ -1086,7 +1173,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * xCellSize.
+             * <p>The number of columns in the table.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>50</p>
              */
             public Builder xCellSize(Long xCellSize) {
                 this.xCellSize = xCellSize;
@@ -1094,7 +1184,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * yCellSize.
+             * <p>The number of rows in the table.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>50</p>
              */
             public Builder yCellSize(Long yCellSize) {
                 this.yCellSize = yCellSize;
@@ -1239,7 +1332,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * angle.
+             * <p>The rotation angle of the image in degrees.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder angle(Long angle) {
                 this.angle = angle;
@@ -1247,7 +1343,7 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * boundingBoxes.
+             * <p>An array of detected bounding boxes.</p>
              */
             public Builder boundingBoxes(java.util.List<BoundingBoxes> boundingBoxes) {
                 this.boundingBoxes = boundingBoxes;
@@ -1255,7 +1351,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * boxesCount.
+             * <p>The number of detected bounding boxes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>13</p>
              */
             public Builder boxesCount(Long boxesCount) {
                 this.boxesCount = boxesCount;
@@ -1263,7 +1362,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * height.
+             * <p>The height of the image after rotation, in pixels.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>800</p>
              */
             public Builder height(Long height) {
                 this.height = height;
@@ -1271,7 +1373,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * orgHeight.
+             * <p>The height of the original image, in pixels.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>800</p>
              */
             public Builder orgHeight(Long orgHeight) {
                 this.orgHeight = orgHeight;
@@ -1279,7 +1384,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * orgWidth.
+             * <p>The width of the original image, in pixels.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>800</p>
              */
             public Builder orgWidth(Long orgWidth) {
                 this.orgWidth = orgWidth;
@@ -1287,7 +1395,7 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * tableInfos.
+             * <p>Information about tables detected in the image.</p>
              */
             public Builder tableInfos(java.util.List<TableInfos> tableInfos) {
                 this.tableInfos = tableInfos;
@@ -1295,7 +1403,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * width.
+             * <p>The width of the image after rotation, in pixels.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>800</p>
              */
             public Builder width(Long width) {
                 this.width = width;
@@ -1362,7 +1473,10 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * traceId.
+             * <p>The trace ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>213e391517328463424251152ec9fb</p>
              */
             public Builder traceId(String traceId) {
                 this.traceId = traceId;
@@ -1370,7 +1484,7 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * translation.
+             * <p>An object containing the translation result.</p>
              */
             public Builder translation(Translation translation) {
                 this.translation = translation;

@@ -161,7 +161,10 @@ public class BatchTranslateRequest extends Request {
         } 
 
         /**
-         * appName.
+         * <p>The call source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>baidufanyi</p>
          */
         public Builder appName(String appName) {
             this.putBodyParameter("appName", appName);
@@ -170,7 +173,7 @@ public class BatchTranslateRequest extends Request {
         }
 
         /**
-         * ext.
+         * <p>The extended parameters used to control the translation feature.</p>
          */
         public Builder ext(Ext ext) {
             String extShrink = shrink(ext, "ext", "json");
@@ -180,7 +183,10 @@ public class BatchTranslateRequest extends Request {
         }
 
         /**
-         * format.
+         * <p>The translation format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>text</p>
          */
         public Builder format(String format) {
             this.putBodyParameter("format", format);
@@ -189,7 +195,10 @@ public class BatchTranslateRequest extends Request {
         }
 
         /**
-         * scene.
+         * <p>The translation model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mt-flash</p>
          */
         public Builder scene(String scene) {
             this.putBodyParameter("scene", scene);
@@ -198,6 +207,7 @@ public class BatchTranslateRequest extends Request {
         }
 
         /**
+         * <p>The source language.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -210,6 +220,7 @@ public class BatchTranslateRequest extends Request {
         }
 
         /**
+         * <p>The target language.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -222,7 +233,11 @@ public class BatchTranslateRequest extends Request {
         }
 
         /**
+         * <p>The text to be translated in batches.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;0&quot;:&quot;How is the weather tomorrow?&quot;,&quot;1&quot;:&quot;Did you have lunch?&quot;}</p>
          */
         public Builder text(java.util.Map<String, ?> text) {
             String textShrink = shrink(text, "text", "json");
@@ -232,6 +247,7 @@ public class BatchTranslateRequest extends Request {
         }
 
         /**
+         * <p>The ID of the Model Studio workspace used for the current request.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -290,7 +306,10 @@ public class BatchTranslateRequest extends Request {
             } 
 
             /**
-             * skipCsiCheck.
+             * <p>Specifies whether to skip the Content Moderation check. To skip the check, you must complete the process of disabling Content Moderation before making the call.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder skipCsiCheck(Boolean skipCsiCheck) {
                 this.skipCsiCheck = skipCsiCheck;
@@ -357,7 +376,10 @@ public class BatchTranslateRequest extends Request {
             } 
 
             /**
-             * src.
+             * <p>The source text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Hello</p>
              */
             public Builder src(String src) {
                 this.src = src;
@@ -365,7 +387,10 @@ public class BatchTranslateRequest extends Request {
             }
 
             /**
-             * tgt.
+             * <p>The target text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>hello</p>
              */
             public Builder tgt(String tgt) {
                 this.tgt = tgt;
@@ -432,7 +457,10 @@ public class BatchTranslateRequest extends Request {
             } 
 
             /**
-             * src.
+             * <p>The source text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Application interface</p>
              */
             public Builder src(String src) {
                 this.src = src;
@@ -440,7 +468,10 @@ public class BatchTranslateRequest extends Request {
             }
 
             /**
-             * tgt.
+             * <p>The target text after intervention.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>API</p>
              */
             public Builder tgt(String tgt) {
                 this.tgt = tgt;
@@ -520,7 +551,10 @@ public class BatchTranslateRequest extends Request {
             } 
 
             /**
-             * toLower.
+             * <p>Specifies whether to convert all translated text to lowercase.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder toLower(Boolean toLower) {
                 this.toLower = toLower;
@@ -528,7 +562,10 @@ public class BatchTranslateRequest extends Request {
             }
 
             /**
-             * toTitle.
+             * <p>Specifies whether to convert the translated text to title case.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder toTitle(Boolean toTitle) {
                 this.toTitle = toTitle;
@@ -536,7 +573,10 @@ public class BatchTranslateRequest extends Request {
             }
 
             /**
-             * toUpper.
+             * <p>Specifies whether to convert all translated text to uppercase.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder toUpper(Boolean toUpper) {
                 this.toUpper = toUpper;
@@ -681,7 +721,7 @@ public class BatchTranslateRequest extends Request {
             } 
 
             /**
-             * config.
+             * <p>The configurations used to control translation behavior.</p>
              */
             public Builder config(Config config) {
                 this.config = config;
@@ -689,7 +729,10 @@ public class BatchTranslateRequest extends Request {
             }
 
             /**
-             * domainHint.
+             * <p>The domain hint, which is a natural language text in English used to specify the translation style of the large language model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>this sentence from an e-commerce product image, please provide a translation that is both highly concise and no more than 1.2 times the length of the original.</p>
              */
             public Builder domainHint(String domainHint) {
                 this.domainHint = domainHint;
@@ -697,7 +740,7 @@ public class BatchTranslateRequest extends Request {
             }
 
             /**
-             * examples.
+             * <p>The list of translation examples.</p>
              */
             public Builder examples(java.util.List<Examples> examples) {
                 this.examples = examples;
@@ -705,7 +748,10 @@ public class BatchTranslateRequest extends Request {
             }
 
             /**
-             * langDetect.
+             * <p>Specifies whether to enable automatic detection of the source language. If this parameter is set to true, the sourceLanguage parameter does not take effect.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder langDetect(Boolean langDetect) {
                 this.langDetect = langDetect;
@@ -713,7 +759,10 @@ public class BatchTranslateRequest extends Request {
             }
 
             /**
-             * paramMap.
+             * <p>The extension parameter settings. bizUserId: the user ID at the business level, used to distinguish different business users and achieve user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and achieve scenario-isolated glossary intervention without mutual interference.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;bizUserld&quot;:&quot;123456&quot;,&quot;bizType&quot;:session&quot;}</p>
              */
             public Builder paramMap(Object paramMap) {
                 this.paramMap = paramMap;
@@ -721,7 +770,7 @@ public class BatchTranslateRequest extends Request {
             }
 
             /**
-             * sensitives.
+             * <p>The sensitive word library.</p>
              */
             public Builder sensitives(java.util.List<String> sensitives) {
                 this.sensitives = sensitives;
@@ -729,7 +778,7 @@ public class BatchTranslateRequest extends Request {
             }
 
             /**
-             * terminologies.
+             * <p>The translation terminology library.</p>
              */
             public Builder terminologies(java.util.List<Terminologies> terminologies) {
                 this.terminologies = terminologies;
@@ -737,7 +786,7 @@ public class BatchTranslateRequest extends Request {
             }
 
             /**
-             * textTransform.
+             * <p>The text transformation applied to the translated text.</p>
              */
             public Builder textTransform(TextTransform textTransform) {
                 this.textTransform = textTransform;

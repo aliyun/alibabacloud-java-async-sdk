@@ -119,7 +119,10 @@ public class SubmitDocTranslateTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * code.
+         * <p>The response status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -127,7 +130,7 @@ public class SubmitDocTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -135,7 +138,10 @@ public class SubmitDocTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * httpStatusCode.
+         * <p>The HTTP status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpStatusCode(String httpStatusCode) {
             this.httpStatusCode = httpStatusCode;
@@ -143,7 +149,10 @@ public class SubmitDocTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The response message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,7 +160,10 @@ public class SubmitDocTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID, which is used to trace the API call chain.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>377A48D7-7CFA-53F9-8CA2-14FE3F2774B6</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class SubmitDocTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the call is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -238,7 +253,10 @@ public class SubmitDocTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * status.
+             * <p>The task status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ready</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -246,7 +264,10 @@ public class SubmitDocTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * taskId.
+             * <p>The ID of the document translation task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>d3a2397bc2c14ab4a2e40a4f5b46241b</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -254,7 +275,10 @@ public class SubmitDocTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * trackingData.
+             * <p>The custom pass-through data defined by the user. The translation service does not process the data and returns it as is. This is used for scenarios such as instrumentation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;traceId&quot;:&quot;trace_123456&quot;}</p>
              */
             public Builder trackingData(String trackingData) {
                 this.trackingData = trackingData;

@@ -32,6 +32,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<BatchTranslateForHtmlResponse> batchTranslateForHtml(BatchTranslateForHtmlRequest request);
 
     /**
+     * @param request the request parameters of CacheTranslate  CacheTranslateRequest
+     * @return CacheTranslateResponse
+     */
+    CompletableFuture<CacheTranslateResponse> cacheTranslate(CacheTranslateRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Gets the results of a document translation task.</p>
+     * 
      * @param request the request parameters of GetDocTranslateTask  GetDocTranslateTaskRequest
      * @return GetDocTranslateTaskResponse
      */

@@ -199,9 +199,6 @@ public class BatchTranslateForHtmlRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>zh</p>
          */
         public Builder sourceLanguage(String sourceLanguage) {
             this.putBodyParameter("sourceLanguage", sourceLanguage);
@@ -211,9 +208,6 @@ public class BatchTranslateForHtmlRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>en</p>
          */
         public Builder targetLanguage(String targetLanguage) {
             this.putBodyParameter("targetLanguage", targetLanguage);
@@ -233,9 +227,6 @@ public class BatchTranslateForHtmlRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>llm-kqtrcpdee4xm29xx</p>
          */
         public Builder workspaceId(String workspaceId) {
             this.putBodyParameter("workspaceId", workspaceId);

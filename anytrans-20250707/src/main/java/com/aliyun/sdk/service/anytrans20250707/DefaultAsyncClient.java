@@ -30,9 +30,7 @@ public final class DefaultAsyncClient implements AsyncClient {
         this.product = "AnyTrans";
         this.version = "2025-07-07";
         this.endpointRule = "regional";
-        this.endpointMap = CommonUtil.buildMap(
-            new TeaPair("cn-beijing", "anytrans.cn-beijing.aliyuncs.com")
-        );
+        this.endpointMap = new java.util.HashMap<>();
         this.REQUEST = TeaRequest.create().setProduct(product).setEndpointRule(endpointRule).setEndpointMap(endpointMap).setVersion(version);
     }
 
@@ -78,6 +76,27 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CacheTranslate  CacheTranslateRequest
+     * @return CacheTranslateResponse
+     */
+    @Override
+    public CompletableFuture<CacheTranslateResponse> cacheTranslate(CacheTranslateRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CacheTranslate").setMethod(HttpMethod.POST).setPathRegex("/pop/anytrans/translate/cache").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CacheTranslateResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CacheTranslateResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Gets the results of a document translation task.</p>
+     * 
      * @param request the request parameters of GetDocTranslateTask  GetDocTranslateTaskRequest
      * @return GetDocTranslateTaskResponse
      */

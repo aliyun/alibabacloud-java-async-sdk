@@ -148,7 +148,7 @@ public class SubmitImageTranslateTaskRequest extends Request {
         } 
 
         /**
-         * ext.
+         * <p>Extended parameters to control translation features.</p>
          */
         public Builder ext(Ext ext) {
             String extShrink = shrink(ext, "ext", "json");
@@ -158,7 +158,10 @@ public class SubmitImageTranslateTaskRequest extends Request {
         }
 
         /**
-         * format.
+         * <p>The translation format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>image</p>
          */
         public Builder format(String format) {
             this.putBodyParameter("format", format);
@@ -167,6 +170,7 @@ public class SubmitImageTranslateTaskRequest extends Request {
         }
 
         /**
+         * <p>Specifies the translation model.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -179,6 +183,7 @@ public class SubmitImageTranslateTaskRequest extends Request {
         }
 
         /**
+         * <p>The source language.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -191,6 +196,7 @@ public class SubmitImageTranslateTaskRequest extends Request {
         }
 
         /**
+         * <p>A list of target languages.</p>
          * <p>This parameter is required.</p>
          */
         public Builder targetLanguage(java.util.List<String> targetLanguage) {
@@ -201,7 +207,11 @@ public class SubmitImageTranslateTaskRequest extends Request {
         }
 
         /**
+         * <p>The URL of the image to translate.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://img.alicdn.com/imgextra/i3/2214557014466/O1CN0174Thmb1irTsyTXYFO_!!4611686018427386306-0-item_pic.jpg">https://img.alicdn.com/imgextra/i3/2214557014466/O1CN0174Thmb1irTsyTXYFO_!!4611686018427386306-0-item_pic.jpg</a></p>
          */
         public Builder text(String text) {
             this.putBodyParameter("text", text);
@@ -210,6 +220,7 @@ public class SubmitImageTranslateTaskRequest extends Request {
         }
 
         /**
+         * <p>The ID of the Model Studio workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -281,7 +292,10 @@ public class SubmitImageTranslateTaskRequest extends Request {
             } 
 
             /**
-             * src.
+             * <p>The source text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>你好</p>
              */
             public Builder src(String src) {
                 this.src = src;
@@ -289,7 +303,10 @@ public class SubmitImageTranslateTaskRequest extends Request {
             }
 
             /**
-             * tgt.
+             * <p>The target text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>hello</p>
              */
             public Builder tgt(String tgt) {
                 this.tgt = tgt;
@@ -356,7 +373,10 @@ public class SubmitImageTranslateTaskRequest extends Request {
             } 
 
             /**
-             * src.
+             * <p>The source text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>机器学习</p>
              */
             public Builder src(String src) {
                 this.src = src;
@@ -364,7 +384,10 @@ public class SubmitImageTranslateTaskRequest extends Request {
             }
 
             /**
-             * tgt.
+             * <p>The custom translation for the source text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ML</p>
              */
             public Builder tgt(String tgt) {
                 this.tgt = tgt;
@@ -444,7 +467,10 @@ public class SubmitImageTranslateTaskRequest extends Request {
             } 
 
             /**
-             * toLower.
+             * <p>Set to <code>true</code> to convert the entire translated text to lowercase.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder toLower(Boolean toLower) {
                 this.toLower = toLower;
@@ -452,7 +478,10 @@ public class SubmitImageTranslateTaskRequest extends Request {
             }
 
             /**
-             * toTitle.
+             * <p>Set to <code>true</code> to convert the entire translated text to title case.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder toTitle(Boolean toTitle) {
                 this.toTitle = toTitle;
@@ -460,7 +489,10 @@ public class SubmitImageTranslateTaskRequest extends Request {
             }
 
             /**
-             * toUpper.
+             * <p>Set to <code>true</code> to convert the entire translated text to uppercase.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder toUpper(Boolean toUpper) {
                 this.toUpper = toUpper;
@@ -592,7 +624,10 @@ public class SubmitImageTranslateTaskRequest extends Request {
             } 
 
             /**
-             * domainHint.
+             * <p>An English string that guides the translation style of the large language model (LLM).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>this sentence from an e-commerce product image, please provide a translation that is both highly concise and no more than 1.2 times the length of the original.</p>
              */
             public Builder domainHint(String domainHint) {
                 this.domainHint = domainHint;
@@ -600,7 +635,7 @@ public class SubmitImageTranslateTaskRequest extends Request {
             }
 
             /**
-             * examples.
+             * <p>A list of translation examples.</p>
              */
             public Builder examples(java.util.List<Examples> examples) {
                 this.examples = examples;
@@ -608,7 +643,10 @@ public class SubmitImageTranslateTaskRequest extends Request {
             }
 
             /**
-             * paramMap.
+             * <p>Parameters for isolating terminology to prevent interference between different users or business scenarios. Use <code>bizUserId</code> for user-level isolation and <code>bizType</code> for scenario-level isolation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;bizUserld&quot;:&quot;123456&quot;,&quot;bizType&quot;:session&quot;}</p>
              */
             public Builder paramMap(Object paramMap) {
                 this.paramMap = paramMap;
@@ -616,7 +654,7 @@ public class SubmitImageTranslateTaskRequest extends Request {
             }
 
             /**
-             * sensitives.
+             * <p>A list of sensitive words.</p>
              */
             public Builder sensitives(java.util.List<String> sensitives) {
                 this.sensitives = sensitives;
@@ -624,7 +662,7 @@ public class SubmitImageTranslateTaskRequest extends Request {
             }
 
             /**
-             * terminologies.
+             * <p>A list of custom term pairs to apply to the translation.</p>
              */
             public Builder terminologies(java.util.List<Terminologies> terminologies) {
                 this.terminologies = terminologies;
@@ -632,7 +670,7 @@ public class SubmitImageTranslateTaskRequest extends Request {
             }
 
             /**
-             * textTransform.
+             * <p>Specifies case conversion for the translated text.</p>
              */
             public Builder textTransform(TextTransform textTransform) {
                 this.textTransform = textTransform;
@@ -640,7 +678,10 @@ public class SubmitImageTranslateTaskRequest extends Request {
             }
 
             /**
-             * trackingData.
+             * <p>User-defined pass-through data that the service returns unmodified in the response. This is typically used for analytics tracking.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;traceId&quot;:&quot;trace_123456&quot;}</p>
              */
             public Builder trackingData(String trackingData) {
                 this.trackingData = trackingData;

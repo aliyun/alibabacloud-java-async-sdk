@@ -74,7 +74,10 @@ public class GetHtmlTranslateTaskRequest extends Request {
         } 
 
         /**
-         * taskId.
+         * <p>The ID of the HTML translation task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>868c2fdd-96c2-4546-96d2-a259b8f35252</p>
          */
         public Builder taskId(String taskId) {
             this.putBodyParameter("taskId", taskId);
@@ -83,6 +86,7 @@ public class GetHtmlTranslateTaskRequest extends Request {
         }
 
         /**
+         * <p>The ID of the Model Studio workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

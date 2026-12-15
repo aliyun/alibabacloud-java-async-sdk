@@ -135,6 +135,7 @@ public class TermEditRequest extends Request {
         } 
 
         /**
+         * <p>The operation type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -147,6 +148,7 @@ public class TermEditRequest extends Request {
         }
 
         /**
+         * <p>The extended parameters.</p>
          * <p>This parameter is required.</p>
          */
         public Builder ext(Ext ext) {
@@ -157,10 +159,11 @@ public class TermEditRequest extends Request {
         }
 
         /**
+         * <p>The model type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>mt-turbo</p>
+         * <p>mt-flash</p>
          */
         public Builder scene(String scene) {
             this.putBodyParameter("scene", scene);
@@ -169,6 +172,7 @@ public class TermEditRequest extends Request {
         }
 
         /**
+         * <p>The source language.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -181,6 +185,7 @@ public class TermEditRequest extends Request {
         }
 
         /**
+         * <p>The target language.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -193,6 +198,7 @@ public class TermEditRequest extends Request {
         }
 
         /**
+         * <p>The ID of the Model Studio workspace used for the current request.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -279,7 +285,11 @@ public class TermEditRequest extends Request {
             } 
 
             /**
+             * <p>The source text.</p>
              * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>large model</p>
              */
             public Builder src(String src) {
                 this.src = src;
@@ -287,7 +297,10 @@ public class TermEditRequest extends Request {
             }
 
             /**
-             * termId.
+             * <p>The ID of the intervention term.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>92669964</p>
              */
             public Builder termId(String termId) {
                 this.termId = termId;
@@ -295,6 +308,7 @@ public class TermEditRequest extends Request {
             }
 
             /**
+             * <p>The translated text after intervention.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -366,7 +380,10 @@ public class TermEditRequest extends Request {
             } 
 
             /**
-             * paramMap.
+             * <p>The extension parameter settings. bizUserId: the user ID at the business level, used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;bizUserld&quot;:&quot;123456&quot;,&quot;bizType&quot;:session&quot;}</p>
              */
             public Builder paramMap(Object paramMap) {
                 this.paramMap = paramMap;
@@ -374,6 +391,7 @@ public class TermEditRequest extends Request {
             }
 
             /**
+             * <p>The list of intervention terms.</p>
              * <p>This parameter is required.</p>
              */
             public Builder terms(java.util.List<Terms> terms) {

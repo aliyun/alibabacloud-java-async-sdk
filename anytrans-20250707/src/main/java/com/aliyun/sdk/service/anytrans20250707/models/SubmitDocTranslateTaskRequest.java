@@ -147,7 +147,7 @@ public class SubmitDocTranslateTaskRequest extends Request {
         } 
 
         /**
-         * ext.
+         * <p>The extended parameters that control the translation feature.</p>
          */
         public Builder ext(Ext ext) {
             String extShrink = shrink(ext, "ext", "json");
@@ -157,7 +157,10 @@ public class SubmitDocTranslateTaskRequest extends Request {
         }
 
         /**
-         * format.
+         * <p>The translation format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>text</p>
          */
         public Builder format(String format) {
             this.putBodyParameter("format", format);
@@ -166,10 +169,11 @@ public class SubmitDocTranslateTaskRequest extends Request {
         }
 
         /**
+         * <p>The translation model.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>spoke-llm</p>
+         * <p>mt-flash</p>
          */
         public Builder scene(String scene) {
             this.putBodyParameter("scene", scene);
@@ -178,6 +182,7 @@ public class SubmitDocTranslateTaskRequest extends Request {
         }
 
         /**
+         * <p>The source language.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -190,7 +195,10 @@ public class SubmitDocTranslateTaskRequest extends Request {
         }
 
         /**
-         * targetLanguage.
+         * <p>The target language.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>en</p>
          */
         public Builder targetLanguage(String targetLanguage) {
             this.putBodyParameter("targetLanguage", targetLanguage);
@@ -199,6 +207,7 @@ public class SubmitDocTranslateTaskRequest extends Request {
         }
 
         /**
+         * <p>The URL of the file to be translated.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -211,6 +220,7 @@ public class SubmitDocTranslateTaskRequest extends Request {
         }
 
         /**
+         * <p>The ID of the Model Studio workspace used for the current request.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -282,7 +292,10 @@ public class SubmitDocTranslateTaskRequest extends Request {
             } 
 
             /**
-             * isBilingual.
+             * <p>Specifies whether to display the document translation results bilingually.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder isBilingual(Boolean isBilingual) {
                 this.isBilingual = isBilingual;
@@ -290,7 +303,10 @@ public class SubmitDocTranslateTaskRequest extends Request {
             }
 
             /**
-             * skipImgTrans.
+             * <p>Specifies whether to translate images in the PDF document.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder skipImgTrans(Boolean skipImgTrans) {
                 this.skipImgTrans = skipImgTrans;
@@ -357,7 +373,10 @@ public class SubmitDocTranslateTaskRequest extends Request {
             } 
 
             /**
-             * src.
+             * <p>The source text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Machine learning</p>
              */
             public Builder src(String src) {
                 this.src = src;
@@ -365,7 +384,10 @@ public class SubmitDocTranslateTaskRequest extends Request {
             }
 
             /**
-             * tgt.
+             * <p>The translated text after intervention.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ML</p>
              */
             public Builder tgt(String tgt) {
                 this.tgt = tgt;
@@ -471,7 +493,7 @@ public class SubmitDocTranslateTaskRequest extends Request {
             } 
 
             /**
-             * config.
+             * <p>The translation behavior configuration.</p>
              */
             public Builder config(Config config) {
                 this.config = config;
@@ -479,7 +501,10 @@ public class SubmitDocTranslateTaskRequest extends Request {
             }
 
             /**
-             * domainHint.
+             * <p>The domain style prompt, which makes the translation conform to the expression characteristics of a specific domain.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>This text comes from a rigorous academic paper. Please provide a translation that complies with academic standards.</p>
              */
             public Builder domainHint(String domainHint) {
                 this.domainHint = domainHint;
@@ -487,7 +512,10 @@ public class SubmitDocTranslateTaskRequest extends Request {
             }
 
             /**
-             * paramMap.
+             * <p>The extension parameter settings (bizUserId: the user ID at the business level, used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;bizUserld&quot;:&quot;123456&quot;,&quot;bizType&quot;:session&quot;}</p>
              */
             public Builder paramMap(Object paramMap) {
                 this.paramMap = paramMap;
@@ -495,7 +523,7 @@ public class SubmitDocTranslateTaskRequest extends Request {
             }
 
             /**
-             * terminologies.
+             * <p>The translation terminology library.</p>
              */
             public Builder terminologies(java.util.List<Terminologies> terminologies) {
                 this.terminologies = terminologies;
@@ -503,7 +531,10 @@ public class SubmitDocTranslateTaskRequest extends Request {
             }
 
             /**
-             * trackingData.
+             * <p>The custom pass-through data defined by the user. The translation service does not process the data and returns it as is. This is used for scenarios such as instrumentation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;traceId&quot;:&quot;trace_123456&quot;}</p>
              */
             public Builder trackingData(String trackingData) {
                 this.trackingData = trackingData;

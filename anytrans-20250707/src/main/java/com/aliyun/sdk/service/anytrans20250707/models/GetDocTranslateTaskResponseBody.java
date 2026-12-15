@@ -119,7 +119,10 @@ public class GetDocTranslateTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * code.
+         * <p>The response status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -127,7 +130,7 @@ public class GetDocTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -135,7 +138,10 @@ public class GetDocTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * httpStatusCode.
+         * <p>The HTTP response code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpStatusCode(String httpStatusCode) {
             this.httpStatusCode = httpStatusCode;
@@ -143,7 +149,10 @@ public class GetDocTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The response message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,7 +160,10 @@ public class GetDocTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The unique identifier for the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AC642EEB-C29D-54DF-8F52-622565BBB78A</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class GetDocTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the API call was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -264,7 +279,10 @@ public class GetDocTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * charactersCount.
+             * <p>The character count.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4</p>
              */
             public Builder charactersCount(Integer charactersCount) {
                 this.charactersCount = charactersCount;
@@ -272,7 +290,10 @@ public class GetDocTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * pageCount.
+             * <p>The page count.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder pageCount(Integer pageCount) {
                 this.pageCount = pageCount;
@@ -280,7 +301,10 @@ public class GetDocTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * status.
+             * <p>The translation status. Valid values:</p>
+             * 
+             * <strong>example:</strong>
+             * <p>translated</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -288,7 +312,10 @@ public class GetDocTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * taskId.
+             * <p>The document translation task ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>d3a2397bc2c14ab4a2e40a4f5b46241b</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -296,7 +323,10 @@ public class GetDocTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * translateFileUrl.
+             * <p>The translation result URL.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="http://translate-ai-data-dev.oss-cn-hangzhou.aliyuncs.com/tongyiTranslate/123456789/a7630164ce894c799cca0f0822c36f84_merge.md">http://translate-ai-data-dev.oss-cn-hangzhou.aliyuncs.com/tongyiTranslate/123456789/a7630164ce894c799cca0f0822c36f84_merge.md</a></p>
              */
             public Builder translateFileUrl(String translateFileUrl) {
                 this.translateFileUrl = translateFileUrl;

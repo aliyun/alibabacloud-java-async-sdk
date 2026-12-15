@@ -119,7 +119,10 @@ public class BatchTranslateResponseBody extends TeaModel {
         } 
 
         /**
-         * code.
+         * <p>The response status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -127,7 +130,7 @@ public class BatchTranslateResponseBody extends TeaModel {
         }
 
         /**
-         * data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -135,7 +138,10 @@ public class BatchTranslateResponseBody extends TeaModel {
         }
 
         /**
-         * httpStatusCode.
+         * <p>The HTTP status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpStatusCode(String httpStatusCode) {
             this.httpStatusCode = httpStatusCode;
@@ -143,7 +149,10 @@ public class BatchTranslateResponseBody extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The response message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,7 +160,10 @@ public class BatchTranslateResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID used to trace the API call.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3BE338D3-16B1-513F-8DD2-57C8528DEAAA</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class BatchTranslateResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the API call was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -238,7 +253,10 @@ public class BatchTranslateResponseBody extends TeaModel {
             } 
 
             /**
-             * inputTokens.
+             * <p>The number of input tokens.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>53</p>
              */
             public Builder inputTokens(Long inputTokens) {
                 this.inputTokens = inputTokens;
@@ -246,7 +264,10 @@ public class BatchTranslateResponseBody extends TeaModel {
             }
 
             /**
-             * outputTokens.
+             * <p>The number of output tokens.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>8</p>
              */
             public Builder outputTokens(Long outputTokens) {
                 this.outputTokens = outputTokens;
@@ -254,7 +275,10 @@ public class BatchTranslateResponseBody extends TeaModel {
             }
 
             /**
-             * totalTokens.
+             * <p>The total number of tokens.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>61</p>
              */
             public Builder totalTokens(Long totalTokens) {
                 this.totalTokens = totalTokens;
@@ -373,7 +397,10 @@ public class BatchTranslateResponseBody extends TeaModel {
             } 
 
             /**
-             * code.
+             * <p>The response status code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>200</p>
              */
             public Builder code(Long code) {
                 this.code = code;
@@ -381,7 +408,10 @@ public class BatchTranslateResponseBody extends TeaModel {
             }
 
             /**
-             * detectedLang.
+             * <p>The automatically detected source language code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>zh</p>
              */
             public Builder detectedLang(String detectedLang) {
                 this.detectedLang = detectedLang;
@@ -389,7 +419,10 @@ public class BatchTranslateResponseBody extends TeaModel {
             }
 
             /**
-             * index.
+             * <p>The index of the translation result.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder index(String index) {
                 this.index = index;
@@ -397,7 +430,10 @@ public class BatchTranslateResponseBody extends TeaModel {
             }
 
             /**
-             * message.
+             * <p>The response message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OK</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -405,7 +441,10 @@ public class BatchTranslateResponseBody extends TeaModel {
             }
 
             /**
-             * translation.
+             * <p>The translation result corresponding to the index.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>What will the weather be like tomorrow?</p>
              */
             public Builder translation(String translation) {
                 this.translation = translation;
@@ -413,7 +452,7 @@ public class BatchTranslateResponseBody extends TeaModel {
             }
 
             /**
-             * usage.
+             * <p>The token usage.</p>
              */
             public Builder usage(Usage usage) {
                 this.usage = usage;
@@ -467,7 +506,7 @@ public class BatchTranslateResponseBody extends TeaModel {
             } 
 
             /**
-             * translationList.
+             * <p>The batch translation results.</p>
              */
             public Builder translationList(java.util.List<TranslationList> translationList) {
                 this.translationList = translationList;

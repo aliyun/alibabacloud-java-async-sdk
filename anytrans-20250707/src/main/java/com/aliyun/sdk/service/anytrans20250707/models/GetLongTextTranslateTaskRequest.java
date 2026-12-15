@@ -74,7 +74,10 @@ public class GetLongTextTranslateTaskRequest extends Request {
         } 
 
         /**
-         * taskId.
+         * <p>The ID of the long-text translation task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a8f25f25-0b36-4349-857f-e19a43f69e51</p>
          */
         public Builder taskId(String taskId) {
             this.putBodyParameter("taskId", taskId);
@@ -83,6 +86,7 @@ public class GetLongTextTranslateTaskRequest extends Request {
         }
 
         /**
+         * <p>The ID of the Model Studio workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

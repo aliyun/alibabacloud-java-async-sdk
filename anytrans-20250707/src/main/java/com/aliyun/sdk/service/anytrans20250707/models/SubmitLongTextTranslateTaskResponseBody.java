@@ -119,7 +119,10 @@ public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * code.
+         * <p>The response status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -127,7 +130,7 @@ public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -135,7 +138,10 @@ public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * httpStatusCode.
+         * <p>The HTTP status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpStatusCode(String httpStatusCode) {
             this.httpStatusCode = httpStatusCode;
@@ -143,7 +149,10 @@ public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The response message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,10 +160,10 @@ public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The request ID used to trace the API call chain.</p>
          * 
          * <strong>example:</strong>
-         * <p>400392FF-2F47-549A-A7FF-60FA4121D19E</p>
+         * <p>C2D45266-3135-1A06-AD7F-69E782ED596F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -162,7 +171,10 @@ public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the API call was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -241,7 +253,10 @@ public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * status.
+             * <p>The translation status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>200</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -249,7 +264,10 @@ public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * taskId.
+             * <p>The ID of the long-text translation task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>a8f25f25-0b36-4349-857f-e19a43f69e51</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -257,7 +275,10 @@ public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * trackingData.
+             * <p>The user-defined pass-through data. The translation service does not process this data and returns it as is for scenarios such as instrumentation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;traceId&quot;:&quot;trace_123456&quot;}</p>
              */
             public Builder trackingData(String trackingData) {
                 this.trackingData = trackingData;

@@ -119,7 +119,10 @@ public class GetHtmlTranslateTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * code.
+         * <p>The operation status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -127,7 +130,7 @@ public class GetHtmlTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * data.
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -135,7 +138,10 @@ public class GetHtmlTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * httpStatusCode.
+         * <p>The HTTP status code returned by the server.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpStatusCode(String httpStatusCode) {
             this.httpStatusCode = httpStatusCode;
@@ -143,7 +149,10 @@ public class GetHtmlTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The response message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,7 +160,10 @@ public class GetHtmlTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The ID of the request. Use this ID to trace the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>04B53310-CB1A-14B4-AC85-26C154D8366A</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +171,10 @@ public class GetHtmlTranslateTaskResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the request succeeded.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -238,7 +253,10 @@ public class GetHtmlTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * inputTokens.
+             * <p>The number of tokens in the input.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>22</p>
              */
             public Builder inputTokens(Long inputTokens) {
                 this.inputTokens = inputTokens;
@@ -246,7 +264,10 @@ public class GetHtmlTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * outputTokens.
+             * <p>The number of tokens in the output.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>19</p>
              */
             public Builder outputTokens(Long outputTokens) {
                 this.outputTokens = outputTokens;
@@ -254,7 +275,10 @@ public class GetHtmlTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * totalTokens.
+             * <p>The total number of tokens for the request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>41</p>
              */
             public Builder totalTokens(Long totalTokens) {
                 this.totalTokens = totalTokens;
@@ -321,7 +345,24 @@ public class GetHtmlTranslateTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * translation.
+             * <p>Translation Result</p>
+             * 
+             * <strong>example:</strong>
+             * <!DOCTYPE html>
+             * 
+             * <html lang="zh-CN">
+             * <head>
+             * <meta charset="utf-8"/>
+             * <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+             * <title>My First Webpage</title>
+             * </head>
+             * <body>
+             * <h1>Welcome to my webpage!</h1>
+             * <p>This is a simple HTML page.</p>
+             * <p>Learning HTML is the first step to entering web development.</p>
+             * <a href="https://www.example.com">Click here to visit the sample website</a>
+             * </body>
+             * </html>
              */
             public Builder translation(String translation) {
                 this.translation = translation;
@@ -329,7 +370,7 @@ public class GetHtmlTranslateTaskResponseBody extends TeaModel {
             }
 
             /**
-             * usage.
+             * <p>Details about token usage.</p>
              */
             public Builder usage(Usage usage) {
                 this.usage = usage;
