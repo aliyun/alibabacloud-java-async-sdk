@@ -205,6 +205,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateAppTokenServiceResponse> createAppTokenService(CreateAppTokenServiceRequest request);
 
     /**
+     * @param request the request parameters of CreateDesignLoginTicketForPartner  CreateDesignLoginTicketForPartnerRequest
+     * @return CreateDesignLoginTicketForPartnerResponse
+     */
+    CompletableFuture<CreateDesignLoginTicketForPartnerResponse> createDesignLoginTicketForPartner(CreateDesignLoginTicketForPartnerRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Generates and distributes channel drafts.</p>
      * 
@@ -477,7 +483,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the application instance information.</p>
+     * <p>Queries application instance information.</p>
      * 
      * @param request the request parameters of GetAppInstanceForAdmin  GetAppInstanceForAdminRequest
      * @return GetAppInstanceForAdminResponse
@@ -486,7 +492,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information of the code generation plug-in.</p>
+     * <p>Retrieves the configuration information of the code generation plugin.</p>
      * 
      * @param request the request parameters of GetAppInstanceForPartner  GetAppInstanceForPartnerRequest
      * @return GetAppInstanceForPartnerResponse
@@ -593,6 +599,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetAppSeoTrendsResponse> getAppSeoTrends(GetAppSeoTrendsRequest request);
 
     /**
+     * @param request the request parameters of GetAppServiceForPartner  GetAppServiceForPartnerRequest
+     * @return GetAppServiceForPartnerResponse
+     */
+    CompletableFuture<GetAppServiceForPartnerResponse> getAppServiceForPartner(GetAppServiceForPartnerRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Retrieves the configuration information of the code generation plugin.</p>
      * 
@@ -645,6 +657,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetAppTokenServiceResponse
      */
     CompletableFuture<GetAppTokenServiceResponse> getAppTokenService(GetAppTokenServiceRequest request);
+
+    /**
+     * @param request the request parameters of GetAppWebsiteRequirementAnalysisForPartner  GetAppWebsiteRequirementAnalysisForPartnerRequest
+     * @return GetAppWebsiteRequirementAnalysisForPartnerResponse
+     */
+    CompletableFuture<GetAppWebsiteRequirementAnalysisForPartnerResponse> getAppWebsiteRequirementAnalysisForPartner(GetAppWebsiteRequirementAnalysisForPartnerRequest request);
 
     /**
      * <b>description</b> :

@@ -501,6 +501,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateDesignLoginTicketForPartner  CreateDesignLoginTicketForPartnerRequest
+     * @return CreateDesignLoginTicketForPartnerResponse
+     */
+    @Override
+    public CompletableFuture<CreateDesignLoginTicketForPartnerResponse> createDesignLoginTicketForPartner(CreateDesignLoginTicketForPartnerRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateDesignLoginTicketForPartner").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateDesignLoginTicketForPartnerResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateDesignLoginTicketForPartnerResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <p>Generates and distributes channel drafts.</p>
      * 
@@ -1181,7 +1199,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the application instance information.</p>
+     * <p>Queries application instance information.</p>
      * 
      * @param request the request parameters of GetAppInstanceForAdmin  GetAppInstanceForAdminRequest
      * @return GetAppInstanceForAdminResponse
@@ -1202,7 +1220,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information of the code generation plug-in.</p>
+     * <p>Retrieves the configuration information of the code generation plugin.</p>
      * 
      * @param request the request parameters of GetAppInstanceForPartner  GetAppInstanceForPartnerRequest
      * @return GetAppInstanceForPartnerResponse
@@ -1441,6 +1459,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetAppServiceForPartner  GetAppServiceForPartnerRequest
+     * @return GetAppServiceForPartnerResponse
+     */
+    @Override
+    public CompletableFuture<GetAppServiceForPartnerResponse> getAppServiceForPartner(GetAppServiceForPartnerRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetAppServiceForPartner").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAppServiceForPartnerResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAppServiceForPartnerResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <p>Retrieves the configuration information of the code generation plugin.</p>
      * 
@@ -1561,6 +1597,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetAppTokenServiceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAppWebsiteRequirementAnalysisForPartner  GetAppWebsiteRequirementAnalysisForPartnerRequest
+     * @return GetAppWebsiteRequirementAnalysisForPartnerResponse
+     */
+    @Override
+    public CompletableFuture<GetAppWebsiteRequirementAnalysisForPartnerResponse> getAppWebsiteRequirementAnalysisForPartner(GetAppWebsiteRequirementAnalysisForPartnerRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetAppWebsiteRequirementAnalysisForPartner").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAppWebsiteRequirementAnalysisForPartnerResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAppWebsiteRequirementAnalysisForPartnerResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

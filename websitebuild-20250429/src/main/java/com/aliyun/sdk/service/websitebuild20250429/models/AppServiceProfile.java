@@ -20,6 +20,9 @@ public class AppServiceProfile extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("BizId")
     private String bizId;
 
+    @com.aliyun.core.annotation.NameInMap("DesignDeliveryVersion")
+    private String designDeliveryVersion;
+
     @com.aliyun.core.annotation.NameInMap("DesignType")
     private String designType;
 
@@ -40,6 +43,7 @@ public class AppServiceProfile extends TeaModel {
 
     private AppServiceProfile(Builder builder) {
         this.bizId = builder.bizId;
+        this.designDeliveryVersion = builder.designDeliveryVersion;
         this.designType = builder.designType;
         this.designTypeText = builder.designTypeText;
         this.instanceId = builder.instanceId;
@@ -65,6 +69,13 @@ public class AppServiceProfile extends TeaModel {
      */
     public String getBizId() {
         return this.bizId;
+    }
+
+    /**
+     * @return designDeliveryVersion
+     */
+    public String getDesignDeliveryVersion() {
+        return this.designDeliveryVersion;
     }
 
     /**
@@ -111,6 +122,7 @@ public class AppServiceProfile extends TeaModel {
 
     public static final class Builder {
         private String bizId; 
+        private String designDeliveryVersion; 
         private String designType; 
         private String designTypeText; 
         private String instanceId; 
@@ -123,6 +135,7 @@ public class AppServiceProfile extends TeaModel {
 
         private Builder(AppServiceProfile model) {
             this.bizId = model.bizId;
+            this.designDeliveryVersion = model.designDeliveryVersion;
             this.designType = model.designType;
             this.designTypeText = model.designTypeText;
             this.instanceId = model.instanceId;
@@ -139,6 +152,17 @@ public class AppServiceProfile extends TeaModel {
          */
         public Builder bizId(String bizId) {
             this.bizId = bizId;
+            return this;
+        }
+
+        /**
+         * <p>The delivery version recorded when the design service is ordered, such as V1.0 or V2.0. Subsequent changes to the site version do not change the original order record. Existing service orders that do not have this field recorded may not be returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>V2.0</p>
+         */
+        public Builder designDeliveryVersion(String designDeliveryVersion) {
+            this.designDeliveryVersion = designDeliveryVersion;
             return this;
         }
 

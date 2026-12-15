@@ -85,7 +85,7 @@ public class GetAppInstanceRequest extends Request {
         }
 
         /**
-         * <p>Optional. Default value: false. If you set this parameter to true, you must specify BizId. Only the owner of the native instance can apply for logon-free access to the console.</p>
+         * <p>Optional. Default value: false. If you set this parameter to true, you must specify BizId. Only the owner of the native instance can apply for password-free logon access to the console.</p>
          */
         public Builder includeInstanceLoginUrl(Boolean includeInstanceLoginUrl) {
             this.putQueryParameter("IncludeInstanceLoginUrl", includeInstanceLoginUrl);
