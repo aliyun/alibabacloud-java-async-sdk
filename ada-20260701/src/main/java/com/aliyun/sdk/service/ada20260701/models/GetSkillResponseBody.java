@@ -29,6 +29,9 @@ public class GetSkillResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Description")
     private String description;
 
+    @com.aliyun.core.annotation.NameInMap("DisplayName")
+    private String displayName;
+
     @com.aliyun.core.annotation.NameInMap("DownloadUrl")
     private String downloadUrl;
 
@@ -67,6 +70,7 @@ public class GetSkillResponseBody extends TeaModel {
         this.canModify = builder.canModify;
         this.createdAt = builder.createdAt;
         this.description = builder.description;
+        this.displayName = builder.displayName;
         this.downloadUrl = builder.downloadUrl;
         this.downloadUrlNetwork = builder.downloadUrlNetwork;
         this.iconUrl = builder.iconUrl;
@@ -118,6 +122,13 @@ public class GetSkillResponseBody extends TeaModel {
      */
     public String getDescription() {
         return this.description;
+    }
+
+    /**
+     * @return displayName
+     */
+    public String getDisplayName() {
+        return this.displayName;
     }
 
     /**
@@ -202,6 +213,7 @@ public class GetSkillResponseBody extends TeaModel {
         private Boolean canModify; 
         private Long createdAt; 
         private String description; 
+        private String displayName; 
         private String downloadUrl; 
         private String downloadUrlNetwork; 
         private String iconUrl; 
@@ -222,6 +234,7 @@ public class GetSkillResponseBody extends TeaModel {
             this.canModify = model.canModify;
             this.createdAt = model.createdAt;
             this.description = model.description;
+            this.displayName = model.displayName;
             this.downloadUrl = model.downloadUrl;
             this.downloadUrlNetwork = model.downloadUrlNetwork;
             this.iconUrl = model.iconUrl;
@@ -236,7 +249,7 @@ public class GetSkillResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the current caller can delete the skill.</p>
+         * <p>Specifies whether the current caller can delete the skill.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -247,7 +260,7 @@ public class GetSkillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the current caller can modify the skill.</p>
+         * <p>Specifies whether the current caller can modify the skill.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -258,7 +271,7 @@ public class GetSkillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation time of the skill. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the skill was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1760000000000</p>
@@ -272,7 +285,7 @@ public class GetSkillResponseBody extends TeaModel {
          * <p>The description in the current primary record of the skill.</p>
          * 
          * <strong>example:</strong>
-         * <p>A skill for performing code review and risk alerts</p>
+         * <p>A skill used to perform code reviews and provide risk alerts</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -280,7 +293,18 @@ public class GetSkillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The download URL of the bundle. This field is returned when the network is specified, an accessible artifact exists, and presigning is successful.</p>
+         * <p>The display name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Code Review</p>
+         */
+        public Builder displayName(String displayName) {
+            this.displayName = displayName;
+            return this;
+        }
+
+        /**
+         * <p>The download URL of the bundle. Returned when the network is specified, an accessible artifact exists, and presigning succeeds.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/artifacts/code-review-v2.zip?signature=example">https://example.com/artifacts/code-review-v2.zip?signature=example</a></p>
@@ -335,7 +359,7 @@ public class GetSkillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the skill is an official skill.</p>
+         * <p>Specifies whether the skill is an official skill.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -379,7 +403,7 @@ public class GetSkillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The update time of the skill. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the skill was updated. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1760000300000</p>

@@ -27,6 +27,10 @@ public class CreateSkillRequest extends Request {
     private String description;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("DisplayName")
+    private String displayName;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Metadata")
     @com.aliyun.core.annotation.Validation(required = true)
     private Object metadata;
@@ -44,6 +48,7 @@ public class CreateSkillRequest extends Request {
         super(builder);
         this.regionId = builder.regionId;
         this.description = builder.description;
+        this.displayName = builder.displayName;
         this.metadata = builder.metadata;
         this.name = builder.name;
         this.visibility = builder.visibility;
@@ -77,6 +82,13 @@ public class CreateSkillRequest extends Request {
     }
 
     /**
+     * @return displayName
+     */
+    public String getDisplayName() {
+        return this.displayName;
+    }
+
+    /**
      * @return metadata
      */
     public Object getMetadata() {
@@ -100,6 +112,7 @@ public class CreateSkillRequest extends Request {
     public static final class Builder extends Request.Builder<CreateSkillRequest, Builder> {
         private String regionId; 
         private String description; 
+        private String displayName; 
         private Object metadata; 
         private String name; 
         private String visibility; 
@@ -112,6 +125,7 @@ public class CreateSkillRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.description = request.description;
+            this.displayName = request.displayName;
             this.metadata = request.metadata;
             this.name = request.name;
             this.visibility = request.visibility;
@@ -140,11 +154,23 @@ public class CreateSkillRequest extends Request {
         }
 
         /**
-         * <p>The metadata of the skill, in JSON object format. One and only one content source must be provided. For specific fields, refer to the supplementary description of request parameters.</p>
+         * <p>The display name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Code Review</p>
+         */
+        public Builder displayName(String displayName) {
+            this.putBodyParameter("DisplayName", displayName);
+            this.displayName = displayName;
+            return this;
+        }
+
+        /**
+         * <p>The metadata of the skill, formatted as a JSON object. You must provide one and only one content source. For specific fields, see the supplementary description of request parameters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;skillMd&quot;:&quot;# Code Review\nCheck code quality, security risks, and coding standards.&quot;}</p>
+         * <p>{&quot;skillMd&quot;:&quot;# Code Review\nChecks code quality, security risks, and coding standards.&quot;}</p>
          */
         public Builder metadata(Object metadata) {
             this.putBodyParameter("Metadata", metadata);
@@ -153,7 +179,7 @@ public class CreateSkillRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier of the skill. Only letters, digits, underscores, and hyphens are supported. The length cannot exceed 64 characters.</p>
+         * <p>The unique identifier of the skill. Only English letters, digits, underscores, and hyphens are supported. The length cannot exceed 64 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

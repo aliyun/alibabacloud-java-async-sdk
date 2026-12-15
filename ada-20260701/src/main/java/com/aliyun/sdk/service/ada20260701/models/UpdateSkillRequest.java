@@ -26,6 +26,10 @@ public class UpdateSkillRequest extends Request {
     private String description;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("DisplayName")
+    private String displayName;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("ExpectedVersion")
     private Long expectedVersion;
 
@@ -46,6 +50,7 @@ public class UpdateSkillRequest extends Request {
         super(builder);
         this.regionId = builder.regionId;
         this.description = builder.description;
+        this.displayName = builder.displayName;
         this.expectedVersion = builder.expectedVersion;
         this.metadata = builder.metadata;
         this.name = builder.name;
@@ -80,6 +85,13 @@ public class UpdateSkillRequest extends Request {
     }
 
     /**
+     * @return displayName
+     */
+    public String getDisplayName() {
+        return this.displayName;
+    }
+
+    /**
      * @return expectedVersion
      */
     public Long getExpectedVersion() {
@@ -110,6 +122,7 @@ public class UpdateSkillRequest extends Request {
     public static final class Builder extends Request.Builder<UpdateSkillRequest, Builder> {
         private String regionId; 
         private String description; 
+        private String displayName; 
         private Long expectedVersion; 
         private Object metadata; 
         private String name; 
@@ -123,6 +136,7 @@ public class UpdateSkillRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.description = request.description;
+            this.displayName = request.displayName;
             this.expectedVersion = request.expectedVersion;
             this.metadata = request.metadata;
             this.name = request.name;
@@ -142,11 +156,23 @@ public class UpdateSkillRequest extends Request {
          * <p>The updated description of the skill.</p>
          * 
          * <strong>example:</strong>
-         * <p>A skill used to perform code review, security checks, and risk alerts</p>
+         * <p>A skill for performing code reviews, security checks, and risk alerts</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("Description", description);
             this.description = description;
+            return this;
+        }
+
+        /**
+         * <p>The display name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Code review</p>
+         */
+        public Builder displayName(String displayName) {
+            this.putBodyParameter("DisplayName", displayName);
+            this.displayName = displayName;
             return this;
         }
 
@@ -163,7 +189,7 @@ public class UpdateSkillRequest extends Request {
         }
 
         /**
-         * <p>The updated metadata of the skill. The JSON object is replaced as a whole. The content supports one of the following: Transit ID, bundleUrl, or skillMd.</p>
+         * <p>The updated metadata of the skill. The JSON object is replaced as a whole. The content supports exactly one of Transit ID, bundleUrl, or skillMd.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;transitId&quot;:&quot;transit_example456&quot;}</p>
@@ -175,7 +201,7 @@ public class UpdateSkillRequest extends Request {
         }
 
         /**
-         * <p>The name of the skill to be updated. This parameter is used only to locate the skill and cannot be used to modify the name.</p>
+         * <p>The name of the skill to update. This parameter is used only to locate the skill and cannot be used to modify the name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -95,7 +95,7 @@ public class SaveWorkflowGlobalEnvResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of UTF-8 bytes in the configuration content.</p>
+         * <p>The size of the configuration content in UTF-8 bytes.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
