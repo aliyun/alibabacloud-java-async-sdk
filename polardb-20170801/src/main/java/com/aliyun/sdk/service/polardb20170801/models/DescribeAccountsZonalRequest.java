@@ -214,7 +214,7 @@ public class DescribeAccountsZonalRequest extends Request {
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p>Note: Only the IDs of edge clusters (clusters created by setting the CloudProvider parameter to ENS when calling CreateDBCluster) are supported. If you specify the ID of common clusters, the CrossCloudOpenAPI.CallError error is returned.</p>
+         * <p>Note: Only the IDs of edge clusters (clusters created by setting the CloudProvider parameter to ENS in the CreateDBCluster operation) are supported. If you specify the ID of common clusters, the CrossCloudOpenAPI.CallError error is returned.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -240,7 +240,7 @@ public class DescribeAccountsZonalRequest extends Request {
         }
 
         /**
-         * <p>The query token. Set the value to the NextToken value returned in the last API call. If no subsequent query is required, do not specify this parameter.</p>
+         * <p>The query token. Set the value to the NextToken value returned from the previous API call. If no subsequent query is required, do not specify this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>212db86sca4384811e0b5e8707e******</p>
@@ -252,7 +252,7 @@ public class DescribeAccountsZonalRequest extends Request {
         }
 
         /**
-         * <p>The node type. This parameter is required when you query the accounts of PolarDB Search nodes. Valid values:</p>
+         * <p>The node type. This parameter is required when you query the accounts of PolarDB Search nodes.</p>
          * <ul>
          * <li>Search</li>
          * </ul>
@@ -285,7 +285,7 @@ public class DescribeAccountsZonalRequest extends Request {
         }
 
         /**
-         * <p>The page number. Valid values: integers greater than 0 and less than or equal to the maximum value of the Integer type. Default value: 1.</p>
+         * <p>The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

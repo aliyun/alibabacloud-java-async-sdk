@@ -130,9 +130,9 @@ public class DeleteEncryptionDBRolePrivilegeRequest extends Request {
         } 
 
         /**
-         * <p>The cluster ID.</p>
+         * <p>The ID of the cluster.</p>
          * <blockquote>
-         * <p>Call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query the details of all clusters in your account, such as the cluster ID.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query the details of all clusters under your account, such as the cluster ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -182,7 +182,7 @@ public class DeleteEncryptionDBRolePrivilegeRequest extends Request {
         }
 
         /**
-         * <p>The name of the role permission.</p>
+         * <p>The names of the role privileges.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

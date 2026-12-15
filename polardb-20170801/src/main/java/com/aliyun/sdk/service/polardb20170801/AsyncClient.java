@@ -1649,7 +1649,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you begin: Log backup is enabled for the target cluster, and the required physical logs are archived. Invoke DescribeBackupLogs to query valid physical log backup IDs, and then invoke this operation with the cluster ID and log backup ID.</p>
+     * <p>Before you begin: Log backup must be enabled for the target cluster, and the required physical logs must be archived. First, call DescribeBackupLogs to query valid redo log backup IDs. Then, call this operation by using the cluster ID and the redo log backup IDs.</p>
      * 
      * @param request the request parameters of DescribeBackupLogDownloadLinks  DescribeBackupLogDownloadLinksRequest
      * @return DescribeBackupLogDownloadLinksResponse
@@ -1793,6 +1793,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeDBClusterAvailableResourcesResponse
      */
     CompletableFuture<DescribeDBClusterAvailableResourcesResponse> describeDBClusterAvailableResources(DescribeDBClusterAvailableResourcesRequest request);
+
+    /**
+     * @param request the request parameters of DescribeDBClusterBranches  DescribeDBClusterBranchesRequest
+     * @return DescribeDBClusterBranchesResponse
+     */
+    CompletableFuture<DescribeDBClusterBranchesResponse> describeDBClusterBranches(DescribeDBClusterBranchesRequest request);
 
     /**
      * @param request the request parameters of DescribeDBClusterConnectivity  DescribeDBClusterConnectivityRequest
