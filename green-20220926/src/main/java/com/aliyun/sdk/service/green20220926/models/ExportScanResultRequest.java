@@ -26,6 +26,14 @@ public class ExportScanResultRequest extends Request {
     private String endDate;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("ExportMode")
+    private String exportMode;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("ExportName")
+    private String exportName;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
@@ -42,6 +50,10 @@ public class ExportScanResultRequest extends Request {
     private String resourceType;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("Scene")
+    private String scene;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Sort")
     private java.util.Map<String, String> sort;
 
@@ -53,10 +65,13 @@ public class ExportScanResultRequest extends Request {
         super(builder);
         this.currentPage = builder.currentPage;
         this.endDate = builder.endDate;
+        this.exportMode = builder.exportMode;
+        this.exportName = builder.exportName;
         this.pageSize = builder.pageSize;
         this.query = builder.query;
         this.regionId = builder.regionId;
         this.resourceType = builder.resourceType;
+        this.scene = builder.scene;
         this.sort = builder.sort;
         this.startDate = builder.startDate;
     }
@@ -89,6 +104,20 @@ public class ExportScanResultRequest extends Request {
     }
 
     /**
+     * @return exportMode
+     */
+    public String getExportMode() {
+        return this.exportMode;
+    }
+
+    /**
+     * @return exportName
+     */
+    public String getExportName() {
+        return this.exportName;
+    }
+
+    /**
      * @return pageSize
      */
     public Integer getPageSize() {
@@ -117,6 +146,13 @@ public class ExportScanResultRequest extends Request {
     }
 
     /**
+     * @return scene
+     */
+    public String getScene() {
+        return this.scene;
+    }
+
+    /**
      * @return sort
      */
     public java.util.Map<String, String> getSort() {
@@ -133,10 +169,13 @@ public class ExportScanResultRequest extends Request {
     public static final class Builder extends Request.Builder<ExportScanResultRequest, Builder> {
         private Integer currentPage; 
         private String endDate; 
+        private String exportMode; 
+        private String exportName; 
         private Integer pageSize; 
         private java.util.Map<String, String> query; 
         private String regionId; 
         private String resourceType; 
+        private String scene; 
         private java.util.Map<String, String> sort; 
         private String startDate; 
 
@@ -148,10 +187,13 @@ public class ExportScanResultRequest extends Request {
             super(request);
             this.currentPage = request.currentPage;
             this.endDate = request.endDate;
+            this.exportMode = request.exportMode;
+            this.exportName = request.exportName;
             this.pageSize = request.pageSize;
             this.query = request.query;
             this.regionId = request.regionId;
             this.resourceType = request.resourceType;
+            this.scene = request.scene;
             this.sort = request.sort;
             this.startDate = request.startDate;
         } 
@@ -177,6 +219,30 @@ public class ExportScanResultRequest extends Request {
         public Builder endDate(String endDate) {
             this.putBodyParameter("EndDate", endDate);
             this.endDate = endDate;
+            return this;
+        }
+
+        /**
+         * <p>The export mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>async</p>
+         */
+        public Builder exportMode(String exportMode) {
+            this.putBodyParameter("ExportMode", exportMode);
+            this.exportMode = exportMode;
+            return this;
+        }
+
+        /**
+         * <p>The export name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Model Protection-2026-12-09 00:00:00 to 2026-12-15 23:59:59</p>
+         */
+        public Builder exportName(String exportName) {
+            this.putBodyParameter("ExportName", exportName);
+            this.exportName = exportName;
             return this;
         }
 
@@ -226,6 +292,18 @@ public class ExportScanResultRequest extends Request {
         public Builder resourceType(String resourceType) {
             this.putBodyParameter("ResourceType", resourceType);
             this.resourceType = resourceType;
+            return this;
+        }
+
+        /**
+         * <p>The export scenario.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SCAN_RESULT_EXPORT_MODEL_PROTECTION</p>
+         */
+        public Builder scene(String scene) {
+            this.putBodyParameter("Scene", scene);
+            this.scene = scene;
             return this;
         }
 

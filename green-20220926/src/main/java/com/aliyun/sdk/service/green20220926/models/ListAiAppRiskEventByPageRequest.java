@@ -180,7 +180,7 @@ public class ListAiAppRiskEventByPageRequest extends Request {
          * <p>The query parameters.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;Lang\&quot;:\&quot;zh\&quot;}</p>
+         * <p>{&quot;Lang&quot;:&quot;zh&quot;}</p>
          */
         public Builder query(String query) {
             this.putQueryParameter("Query", query);

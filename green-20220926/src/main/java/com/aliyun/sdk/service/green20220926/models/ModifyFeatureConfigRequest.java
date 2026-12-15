@@ -158,7 +158,7 @@ public class ModifyFeatureConfigRequest extends Request {
          * <p>The tag description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Tag 2</p>
+         * <p>Tag2</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("Description", description);
@@ -167,7 +167,7 @@ public class ModifyFeatureConfigRequest extends Request {
         }
 
         /**
-         * <p>The custom tag value. Valid values for Field must be obtained by calling the GetFeatureConfig API, such as labels and <strong>option</strong>.</p>
+         * <p>The custom tag value. Valid values of Field must be obtained by calling the GetFeatureConfig API, such as labels and <strong>option</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>labels</p>
@@ -215,7 +215,7 @@ public class ModifyFeatureConfigRequest extends Request {
         }
 
         /**
-         * <p>The type. This parameter is actually required. If it is not provided, the API returns the error \&quot;type may not be empty\&quot;.</p>
+         * <p>The type. This parameter is required. If it is not provided, the API returns the &quot;type may not be empty&quot; error.</p>
          * 
          * <strong>example:</strong>
          * <p>custom_llm_template</p>

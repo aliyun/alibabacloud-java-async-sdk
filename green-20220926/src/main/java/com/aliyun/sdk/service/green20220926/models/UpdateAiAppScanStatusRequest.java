@@ -114,11 +114,7 @@ public class UpdateAiAppScanStatusRequest extends Request {
         }
 
         /**
-         * <p>The status. Valid values:</p>
-         * <ul>
-         * <li>enable: Enabled.</li>
-         * <li>disable: Disabled.</li>
-         * </ul>
+         * <p>The status. Valid values: enable: Enabled. disable: Disabled.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -118,7 +118,7 @@ public class GetPromptTestResultRequest extends Request {
          * <p>The configuration item. Note: This parameter is actually required. If it is not provided, the service returns a 400 error (config may not be empty).</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;enable\&quot;:false}</p>
+         * <p>{&quot;enable&quot;:false}</p>
          */
         public Builder config(String config) {
             this.putQueryParameter("Config", config);

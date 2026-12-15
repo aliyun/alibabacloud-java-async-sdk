@@ -143,7 +143,7 @@ public class DescribeOssV2ResultRequest extends Request {
         } 
 
         /**
-         * <p>The OSS bucket of the file server.</p>
+         * <p>The OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>buckect_test</p>
@@ -179,7 +179,7 @@ public class DescribeOssV2ResultRequest extends Request {
         }
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

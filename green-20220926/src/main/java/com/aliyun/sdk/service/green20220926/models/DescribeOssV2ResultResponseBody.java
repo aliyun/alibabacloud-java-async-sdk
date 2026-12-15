@@ -125,7 +125,7 @@ public class DescribeOssV2ResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -712,7 +712,7 @@ public class DescribeOssV2ResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The bucket.</p>
+             * <p>The OSS bucket.</p>
              * 
              * <strong>example:</strong>
              * <p>buckect_test</p>
@@ -734,7 +734,7 @@ public class DescribeOssV2ResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The detection modality type.</p>
+             * <p>The modality type.</p>
              * 
              * <strong>example:</strong>
              * <p>image</p>
@@ -778,7 +778,7 @@ public class DescribeOssV2ResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The label details, which correspond to labels.</p>
+             * <p>The label details, which correspond to the labels.</p>
              */
             public Builder labelDetails(java.util.List<LabelDetails> labelDetails) {
                 this.labelDetails = labelDetails;
@@ -835,7 +835,7 @@ public class DescribeOssV2ResultResponseBody extends TeaModel {
              * <p>The operator.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sample reviewer</p>
+             * <p>Sample moderator</p>
              */
             public Builder manualOperator(String manualOperator) {
                 this.manualOperator = manualOperator;
@@ -898,7 +898,7 @@ public class DescribeOssV2ResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The audio and text risk levels.</p>
+             * <p>The audio and text risk level.</p>
              * 
              * <strong>example:</strong>
              * <p>none</p>
@@ -909,7 +909,7 @@ public class DescribeOssV2ResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The result details.</p>
+             * <p>The scan result details.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -931,7 +931,7 @@ public class DescribeOssV2ResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The automatic system freeze operation.</p>
+             * <p>The automatic freeze operation performed by the system.</p>
              * 
              * <strong>example:</strong>
              * <p>COPY</p>
@@ -956,7 +956,7 @@ public class DescribeOssV2ResultResponseBody extends TeaModel {
              * <p>The task URL.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p><a href="https://example.com/sample-image.jpg">https://example.com/sample-image.jpg</a></p>
              */
             public Builder url(String url) {
                 this.url = url;

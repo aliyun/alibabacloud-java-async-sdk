@@ -252,7 +252,7 @@ public class GetOssCheckTaskInfoResponseBody extends TeaModel {
          * <p>The buckets.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;Bucket\&quot;:\&quot;aileshijie\&quot;,\&quot;Region\&quot;:\&quot;cn-hangzhou\&quot;}]</p>
+         * <p>[{&quot;Bucket&quot;:&quot;aileshijie&quot;,&quot;Region&quot;:&quot;cn-hangzhou&quot;}]</p>
          */
         public Builder buckets(String buckets) {
             this.buckets = buckets;

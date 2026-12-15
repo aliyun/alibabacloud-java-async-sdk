@@ -218,7 +218,7 @@ public class GetScanResultRequest extends Request {
         }
 
         /**
-         * <p>The resource type. Note: This parameter is required. If it is not specified, the API returns ScanResultQueryFailed (HTTP 400). Valid value: image.</p>
+         * <p>The resource type. Note: This parameter is required. If it is not provided, the API returns ScanResultQueryFailed (HTTP 400). Valid value: image.</p>
          * 
          * <strong>example:</strong>
          * <p>image</p>
