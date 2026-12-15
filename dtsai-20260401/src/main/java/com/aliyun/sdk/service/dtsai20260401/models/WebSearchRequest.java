@@ -22,6 +22,14 @@ public class WebSearchRequest extends Request {
     private String agentName;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IncludeOriginalUrl")
+    private Boolean includeOriginalUrl;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IncludeScreenshot")
+    private Boolean includeScreenshot;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("MaxResults")
     private Integer maxResults;
 
@@ -54,6 +62,8 @@ public class WebSearchRequest extends Request {
     private WebSearchRequest(Builder builder) {
         super(builder);
         this.agentName = builder.agentName;
+        this.includeOriginalUrl = builder.includeOriginalUrl;
+        this.includeScreenshot = builder.includeScreenshot;
         this.maxResults = builder.maxResults;
         this.query = builder.query;
         this.regionId = builder.regionId;
@@ -81,6 +91,20 @@ public class WebSearchRequest extends Request {
      */
     public String getAgentName() {
         return this.agentName;
+    }
+
+    /**
+     * @return includeOriginalUrl
+     */
+    public Boolean getIncludeOriginalUrl() {
+        return this.includeOriginalUrl;
+    }
+
+    /**
+     * @return includeScreenshot
+     */
+    public Boolean getIncludeScreenshot() {
+        return this.includeScreenshot;
     }
 
     /**
@@ -134,6 +158,8 @@ public class WebSearchRequest extends Request {
 
     public static final class Builder extends Request.Builder<WebSearchRequest, Builder> {
         private String agentName; 
+        private Boolean includeOriginalUrl; 
+        private Boolean includeScreenshot; 
         private Integer maxResults; 
         private String query; 
         private String regionId; 
@@ -149,6 +175,8 @@ public class WebSearchRequest extends Request {
         private Builder(WebSearchRequest request) {
             super(request);
             this.agentName = request.agentName;
+            this.includeOriginalUrl = request.includeOriginalUrl;
+            this.includeScreenshot = request.includeScreenshot;
             this.maxResults = request.maxResults;
             this.query = request.query;
             this.regionId = request.regionId;
@@ -167,6 +195,30 @@ public class WebSearchRequest extends Request {
         public Builder agentName(String agentName) {
             this.putQueryParameter("AgentName", agentName);
             this.agentName = agentName;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to return the original URLs of the search results on the search page. Default value: false. Currently, only Baidu search is supported. When set to true, the original URLs are returned in OriginalUrl if provided by the search engine.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder includeOriginalUrl(Boolean includeOriginalUrl) {
+            this.putQueryParameter("IncludeOriginalUrl", includeOriginalUrl);
+            this.includeOriginalUrl = includeOriginalUrl;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to return screenshots of the search engine result pages. Default value: false. When set to true, you must use an engine that is available in the current region and supports screenshots. If the search is successful, the screenshots are returned in SearchPageScreenshots.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder includeScreenshot(Boolean includeScreenshot) {
+            this.putQueryParameter("IncludeScreenshot", includeScreenshot);
+            this.includeScreenshot = includeScreenshot;
             return this;
         }
 
@@ -196,7 +248,7 @@ public class WebSearchRequest extends Request {
         }
 
         /**
-         * <p>The region ID.</p>
+         * <p>The region ID. Supported regions include China North 2 (Beijing, <code>cn-beijing</code>) and Hong Kong (China) (<code>cn-hongkong</code>).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -209,7 +261,7 @@ public class WebSearchRequest extends Request {
         }
 
         /**
-         * <p>Reserved for the system. You do not need to specify this parameter.</p>
+         * <p>This parameter is reserved. You do not need to specify it.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -222,7 +274,7 @@ public class WebSearchRequest extends Request {
         }
 
         /**
-         * <p>The search engine to use. A value of baidu specifies Baidu Search. If this parameter is omitted, the current default search policy of the service is used.</p>
+         * <p>Specifies the search engine. Valid values vary by region. If this parameter is omitted, the default search policy of the current region is used.</p>
          * 
          * <strong>example:</strong>
          * <p>baidu</p>
@@ -234,7 +286,7 @@ public class WebSearchRequest extends Request {
         }
 
         /**
-         * <p>A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.</p>
+         * <p>A comma-separated list of domain names. The list can contain up to 100 domain names and up to 20,480 characters in total. Subdomains are included by default.</p>
          * 
          * <strong>example:</strong>
          * <p>spring.io,docs.spring.io</p>
@@ -246,7 +298,7 @@ public class WebSearchRequest extends Request {
         }
 
         /**
-         * <p>The domain name scope mode. Valid values: allowOnly and deny. This parameter must be specified or omitted together with UrlScopeDomains.</p>
+         * <p>The domain name scope mode. Valid values: allowOnly and deny. This parameter and UrlScopeDomains must be both omitted or both specified.</p>
          * 
          * <strong>example:</strong>
          * <p>allowOnly</p>

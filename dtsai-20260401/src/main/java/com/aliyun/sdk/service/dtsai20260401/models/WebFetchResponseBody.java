@@ -32,8 +32,20 @@ public class WebFetchResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("HttpStatusCode")
     private Integer httpStatusCode;
 
+    @com.aliyun.core.annotation.NameInMap("ImageBase64")
+    private String imageBase64;
+
+    @com.aliyun.core.annotation.NameInMap("ImageContentType")
+    private String imageContentType;
+
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
+
+    @com.aliyun.core.annotation.NameInMap("ScreenshotBase64")
+    private String screenshotBase64;
+
+    @com.aliyun.core.annotation.NameInMap("ScreenshotContentType")
+    private String screenshotContentType;
 
     @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
@@ -53,7 +65,11 @@ public class WebFetchResponseBody extends TeaModel {
         this.errorCode = builder.errorCode;
         this.errorMessage = builder.errorMessage;
         this.httpStatusCode = builder.httpStatusCode;
+        this.imageBase64 = builder.imageBase64;
+        this.imageContentType = builder.imageContentType;
         this.requestId = builder.requestId;
+        this.screenshotBase64 = builder.screenshotBase64;
+        this.screenshotContentType = builder.screenshotContentType;
         this.success = builder.success;
         this.title = builder.title;
         this.url = builder.url;
@@ -108,10 +124,38 @@ public class WebFetchResponseBody extends TeaModel {
     }
 
     /**
+     * @return imageBase64
+     */
+    public String getImageBase64() {
+        return this.imageBase64;
+    }
+
+    /**
+     * @return imageContentType
+     */
+    public String getImageContentType() {
+        return this.imageContentType;
+    }
+
+    /**
      * @return requestId
      */
     public String getRequestId() {
         return this.requestId;
+    }
+
+    /**
+     * @return screenshotBase64
+     */
+    public String getScreenshotBase64() {
+        return this.screenshotBase64;
+    }
+
+    /**
+     * @return screenshotContentType
+     */
+    public String getScreenshotContentType() {
+        return this.screenshotContentType;
     }
 
     /**
@@ -148,7 +192,11 @@ public class WebFetchResponseBody extends TeaModel {
         private String errorCode; 
         private String errorMessage; 
         private Integer httpStatusCode; 
+        private String imageBase64; 
+        private String imageContentType; 
         private String requestId; 
+        private String screenshotBase64; 
+        private String screenshotContentType; 
         private Boolean success; 
         private String title; 
         private String url; 
@@ -163,7 +211,11 @@ public class WebFetchResponseBody extends TeaModel {
             this.errorCode = model.errorCode;
             this.errorMessage = model.errorMessage;
             this.httpStatusCode = model.httpStatusCode;
+            this.imageBase64 = model.imageBase64;
+            this.imageContentType = model.imageContentType;
             this.requestId = model.requestId;
+            this.screenshotBase64 = model.screenshotBase64;
+            this.screenshotContentType = model.screenshotContentType;
             this.success = model.success;
             this.title = model.title;
             this.url = model.url;
@@ -184,11 +236,11 @@ public class WebFetchResponseBody extends TeaModel {
         /**
          * <p>The actual output format. Valid values:</p>
          * <ul>
-         * <li><p><strong>markdown</strong>: Markdown format.</p>
+         * <li><p><strong>markdown</strong>: Markdown format</p>
          * </li>
-         * <li><p><strong>html</strong>: HTML format.</p>
+         * <li><p><strong>html</strong>: HTML format</p>
          * </li>
-         * <li><p><strong>text</strong>: Plain text format.</p>
+         * <li><p><strong>text</strong>: plain text format</p>
          * </li>
          * </ul>
          * 
@@ -234,6 +286,28 @@ public class WebFetchResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The Base64-encoded string of the original image. This parameter is returned when the input URL points to an image.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZ1sAAAAASUVORK5CYII=</p>
+         */
+        public Builder imageBase64(String imageBase64) {
+            this.imageBase64 = imageBase64;
+            return this;
+        }
+
+        /**
+         * <p>The media type of the original image, such as image/png or image/jpeg.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>image/png</p>
+         */
+        public Builder imageContentType(String imageContentType) {
+            this.imageContentType = imageContentType;
+            return this;
+        }
+
+        /**
          * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
@@ -241,6 +315,28 @@ public class WebFetchResponseBody extends TeaModel {
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
+            return this;
+        }
+
+        /**
+         * <p>The Base64-encoded string of the web page screenshot.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZ1sAAAAASUVORK5CYII=</p>
+         */
+        public Builder screenshotBase64(String screenshotBase64) {
+            this.screenshotBase64 = screenshotBase64;
+            return this;
+        }
+
+        /**
+         * <p>The media type of the web page screenshot, such as image/jpeg.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>image/jpeg</p>
+         */
+        public Builder screenshotContentType(String screenshotContentType) {
+            this.screenshotContentType = screenshotContentType;
             return this;
         }
 
@@ -280,12 +376,12 @@ public class WebFetchResponseBody extends TeaModel {
         /**
          * <p>The URL classification result. Valid values:</p>
          * <ul>
-         * <li><strong>static_html</strong>: Static HTML pages.</li>
-         * <li><strong>dynamic_js</strong>: Single-page application (SPA) pages that require JavaScript rendering.</li>
-         * <li><strong>audio</strong>: Audio files.</li>
-         * <li><strong>video</strong>: Video files.</li>
-         * <li><strong>document</strong>: Document files, such as PDF, Word, PPT, and Excel.</li>
-         * <li><strong>unknown</strong>: Unrecognized.</li>
+         * <li><strong>static_html</strong>: static HTML page</li>
+         * <li><strong>dynamic_js</strong>: SPA page that requires JavaScript rendering</li>
+         * <li><strong>audio</strong>: audio file</li>
+         * <li><strong>video</strong>: video file</li>
+         * <li><strong>document</strong>: document file, such as PDF, Word, PPT, or Excel</li>
+         * <li><strong>unknown</strong>: unrecognized</li>
          * </ul>
          * 
          * <strong>example:</strong>

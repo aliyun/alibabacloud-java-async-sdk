@@ -22,6 +22,10 @@ public class WebFetchRequest extends Request {
     private String agentName;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IncludeScreenshot")
+    private Boolean includeScreenshot;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("OutputFormat")
     private String outputFormat;
 
@@ -42,6 +46,7 @@ public class WebFetchRequest extends Request {
     private WebFetchRequest(Builder builder) {
         super(builder);
         this.agentName = builder.agentName;
+        this.includeScreenshot = builder.includeScreenshot;
         this.outputFormat = builder.outputFormat;
         this.regionId = builder.regionId;
         this.reserved = builder.reserved;
@@ -66,6 +71,13 @@ public class WebFetchRequest extends Request {
      */
     public String getAgentName() {
         return this.agentName;
+    }
+
+    /**
+     * @return includeScreenshot
+     */
+    public Boolean getIncludeScreenshot() {
+        return this.includeScreenshot;
     }
 
     /**
@@ -98,6 +110,7 @@ public class WebFetchRequest extends Request {
 
     public static final class Builder extends Request.Builder<WebFetchRequest, Builder> {
         private String agentName; 
+        private Boolean includeScreenshot; 
         private String outputFormat; 
         private String regionId; 
         private java.util.Map<String, ?> reserved; 
@@ -110,6 +123,7 @@ public class WebFetchRequest extends Request {
         private Builder(WebFetchRequest request) {
             super(request);
             this.agentName = request.agentName;
+            this.includeScreenshot = request.includeScreenshot;
             this.outputFormat = request.outputFormat;
             this.regionId = request.regionId;
             this.reserved = request.reserved;
@@ -129,13 +143,25 @@ public class WebFetchRequest extends Request {
         }
 
         /**
+         * <p>Specifies whether to return a screenshot of the web page. Default value: false. If you set this parameter to true to obtain a web page screenshot, you can read the screenshot by using ScreenshotBase64.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder includeScreenshot(Boolean includeScreenshot) {
+            this.putQueryParameter("IncludeScreenshot", includeScreenshot);
+            this.includeScreenshot = includeScreenshot;
+            return this;
+        }
+
+        /**
          * <p>The output format. Valid values:</p>
          * <ul>
-         * <li><p><strong>markdown</strong>: Markdown format.</p>
+         * <li><p><strong>markdown</strong>: Markdown format</p>
          * </li>
-         * <li><p><strong>html</strong>: HTML format.</p>
+         * <li><p><strong>html</strong>: HTML format</p>
          * </li>
-         * <li><p><strong>text</strong>: Plain text format.</p>
+         * <li><p><strong>text</strong>: plain text format</p>
          * </li>
          * </ul>
          * 
@@ -162,7 +188,7 @@ public class WebFetchRequest extends Request {
         }
 
         /**
-         * <p>Reserved for system use. You do not need to specify this parameter.</p>
+         * <p>Reserved. You do not need to specify this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
