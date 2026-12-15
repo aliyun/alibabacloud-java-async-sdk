@@ -145,10 +145,7 @@ public class TaskInstance extends TeaModel {
         } 
 
         /**
-         * <p>The folder business ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>w-d8********</p>
+         * bizId.
          */
         public Builder bizId(String bizId) {
             this.bizId = bizId;
@@ -156,10 +153,7 @@ public class TaskInstance extends TeaModel {
         }
 
         /**
-         * <p>The creator UID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>150978934701****</p>
+         * creator.
          */
         public Builder creator(Long creator) {
             this.creator = creator;
@@ -167,10 +161,7 @@ public class TaskInstance extends TeaModel {
         }
 
         /**
-         * <p>The node run ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>jr-93d98d2f7061****</p>
+         * fenixRunId.
          */
         public Builder fenixRunId(String fenixRunId) {
             this.fenixRunId = fenixRunId;
@@ -178,10 +169,7 @@ public class TaskInstance extends TeaModel {
         }
 
         /**
-         * <p>The creation time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2024-09-05T02:03:19Z</p>
+         * gmtCreated.
          */
         public Builder gmtCreated(String gmtCreated) {
             this.gmtCreated = gmtCreated;
@@ -189,10 +177,7 @@ public class TaskInstance extends TeaModel {
         }
 
         /**
-         * <p>The data development node ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>TSK-d87******************</p>
+         * taskBizId.
          */
         public Builder taskBizId(String taskBizId) {
             this.taskBizId = taskBizId;
@@ -200,7 +185,7 @@ public class TaskInstance extends TeaModel {
         }
 
         /**
-         * <p>The node details.</p>
+         * taskInfo.
          */
         public Builder taskInfo(Task taskInfo) {
             this.taskInfo = taskInfo;
@@ -208,10 +193,7 @@ public class TaskInstance extends TeaModel {
         }
 
         /**
-         * <p>The node instance status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Running</p>
+         * taskStatus.
          */
         public Builder taskStatus(String taskStatus) {
             this.taskStatus = taskStatus;
@@ -219,10 +201,7 @@ public class TaskInstance extends TeaModel {
         }
 
         /**
-         * <p>The workspace ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>w-d2d82aa09151****</p>
+         * workspaceBizId.
          */
         public Builder workspaceBizId(String workspaceBizId) {
             this.workspaceBizId = workspaceBizId;
