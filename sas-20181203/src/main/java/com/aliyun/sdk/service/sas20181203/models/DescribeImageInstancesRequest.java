@@ -37,6 +37,14 @@ public class DescribeImageInstancesRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Scanned")
     private Boolean scanned;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SortField")
+    private String sortField;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SortOrder")
+    private String sortOrder;
+
     private DescribeImageInstancesRequest(Builder builder) {
         super(builder);
         this.criteria = builder.criteria;
@@ -44,6 +52,8 @@ public class DescribeImageInstancesRequest extends Request {
         this.logicalExp = builder.logicalExp;
         this.pageSize = builder.pageSize;
         this.scanned = builder.scanned;
+        this.sortField = builder.sortField;
+        this.sortOrder = builder.sortOrder;
     }
 
     public static Builder builder() {
@@ -94,12 +104,28 @@ public class DescribeImageInstancesRequest extends Request {
         return this.scanned;
     }
 
+    /**
+     * @return sortField
+     */
+    public String getSortField() {
+        return this.sortField;
+    }
+
+    /**
+     * @return sortOrder
+     */
+    public String getSortOrder() {
+        return this.sortOrder;
+    }
+
     public static final class Builder extends Request.Builder<DescribeImageInstancesRequest, Builder> {
         private String criteria; 
         private Integer currentPage; 
         private String logicalExp; 
         private Integer pageSize; 
         private Boolean scanned; 
+        private String sortField; 
+        private String sortOrder; 
 
         private Builder() {
             super();
@@ -112,17 +138,19 @@ public class DescribeImageInstancesRequest extends Request {
             this.logicalExp = request.logicalExp;
             this.pageSize = request.pageSize;
             this.scanned = request.scanned;
+            this.sortField = request.sortField;
+            this.sortOrder = request.sortOrder;
         } 
 
         /**
-         * <p>Specifies the conditions for searching assets. This parameter is in JSON format and contains the following fields:</p>
+         * <p>Sets the conditions for searching assets. This parameter is in JSON format and includes the following fields:</p>
          * <ul>
-         * <li><strong>name</strong>: The search criterion.</li>
-         * <li><strong>value</strong>: The value of the search criterion.</li>
-         * <li><strong>logicalExp</strong>: The logical relationship among multiple search criterion values. Valid values:<ul>
-         * <li><strong>OR</strong>: indicates that the logical relationship among multiple search criterion values is <strong>OR</strong>.</li>
-         * <li><strong>AND</strong>: indicates that the logical relationship among multiple search criterion values is <strong>AND</strong>.<blockquote>
-         * <p>You can call the <a href="~~DescribeImageCriteria~~">DescribeImageCriteria</a> operation to query the supported search criteria.</p>
+         * <li><strong>name</strong>: The search field.</li>
+         * <li><strong>value</strong>: The value of the search field.</li>
+         * <li><strong>logicalExp</strong>: The logical relationship between multiple values of the search field. Valid values:<ul>
+         * <li><strong>OR</strong>: The logical relationship between multiple values is OR.</li>
+         * <li><strong>AND</strong>: The logical relationship between multiple values is AND.<blockquote>
+         * <p>You can call the <a href="~~DescribeImageCriteria~~">DescribeImageCriteria</a> operation to query the supported search conditions.</p>
          * </blockquote>
          * </li>
          * </ul>
@@ -139,7 +167,7 @@ public class DescribeImageInstancesRequest extends Request {
         }
 
         /**
-         * <p>Specifies the page number of the page to return. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number of the page to return. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -151,10 +179,10 @@ public class DescribeImageInstancesRequest extends Request {
         }
 
         /**
-         * <p>Specifies the logical relationship among multiple search criteria. Valid values:</p>
+         * <p>Sets the logical relationship between multiple search conditions. Valid values:</p>
          * <ul>
-         * <li><strong>OR</strong>: indicates that the logical relationship among multiple search criteria is <strong>OR</strong>.</li>
-         * <li><strong>AND</strong>: indicates that the logical relationship among multiple search criteria is <strong>AND</strong>.</li>
+         * <li><strong>OR</strong>: The logical relationship between multiple search conditions is OR.</li>
+         * <li><strong>AND</strong>: The logical relationship between multiple search conditions is AND.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -167,10 +195,7 @@ public class DescribeImageInstancesRequest extends Request {
         }
 
         /**
-         * <p>Specifies the maximum number of entries to return on each page in a paging query. The default number of entries returned per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.</p>
-         * <blockquote>
-         * <p>Specify a value for this parameter.</p>
-         * </blockquote>
+         * <p>The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave this parameter empty.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -184,8 +209,8 @@ public class DescribeImageInstancesRequest extends Request {
         /**
          * <p>Specifies whether the image has been scanned. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The image has been scanned.</li>
-         * <li><strong>false</strong>: The image has not been scanned.</li>
+         * <li><strong>true</strong>: Scanned.</li>
+         * <li><strong>false</strong>: Not scanned.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -194,6 +219,30 @@ public class DescribeImageInstancesRequest extends Request {
         public Builder scanned(Boolean scanned) {
             this.putQueryParameter("Scanned", scanned);
             this.scanned = scanned;
+            return this;
+        }
+
+        /**
+         * <p>The sort field. Valid values: ALARM_COUNT, VUL_COUNT, HC_COUNT, and LAST_SUCCESSFUL_SCAN_TIME. If this parameter is not specified, the images are sorted in descending order of update time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>LAST_SUCCESSFUL_SCAN_TIME</p>
+         */
+        public Builder sortField(String sortField) {
+            this.putQueryParameter("SortField", sortField);
+            this.sortField = sortField;
+            return this;
+        }
+
+        /**
+         * <p>The sort order. Valid values: ASC and DESC. This parameter must be specified together with SortField. If SortField is specified and this parameter is not, the default value is DESC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DESC</p>
+         */
+        public Builder sortOrder(String sortOrder) {
+            this.putQueryParameter("SortOrder", sortOrder);
+            this.sortOrder = sortOrder;
             return this;
         }
 

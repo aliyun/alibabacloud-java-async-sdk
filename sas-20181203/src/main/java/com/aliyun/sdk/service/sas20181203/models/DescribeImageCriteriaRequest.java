@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeImageCriteriaRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CriteriaScene")
+    private String criteriaScene;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Value")
     private String value;
 
     private DescribeImageCriteriaRequest(Builder builder) {
         super(builder);
+        this.criteriaScene = builder.criteriaScene;
         this.value = builder.value;
     }
 
@@ -40,6 +45,13 @@ public class DescribeImageCriteriaRequest extends Request {
     }
 
     /**
+     * @return criteriaScene
+     */
+    public String getCriteriaScene() {
+        return this.criteriaScene;
+    }
+
+    /**
      * @return value
      */
     public String getValue() {
@@ -47,6 +59,7 @@ public class DescribeImageCriteriaRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeImageCriteriaRequest, Builder> {
+        private String criteriaScene; 
         private String value; 
 
         private Builder() {
@@ -55,11 +68,24 @@ public class DescribeImageCriteriaRequest extends Request {
 
         private Builder(DescribeImageCriteriaRequest request) {
             super(request);
+            this.criteriaScene = request.criteriaScene;
             this.value = request.value;
         } 
 
         /**
-         * <p>The fuzzy match value used to query images.</p>
+         * <p>The filter scenario. When set to IMAGE_ASSET, returns the risk level and repository namespace filter options for the image asset list.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>IMAGE_ASSET</p>
+         */
+        public Builder criteriaScene(String criteriaScene) {
+            this.putQueryParameter("CriteriaScene", criteriaScene);
+            this.criteriaScene = criteriaScene;
+            return this;
+        }
+
+        /**
+         * <p>The fuzzy match value entered when querying images.</p>
          * <blockquote>
          * <p>This parameter supports fuzzy queries for image IDs, image tags, image instance IDs, image repository names, image repository IDs, image repository namespaces, image regions, image digests, and image repository types.</p>
          * </blockquote>

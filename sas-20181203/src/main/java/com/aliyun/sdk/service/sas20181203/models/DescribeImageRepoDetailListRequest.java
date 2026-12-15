@@ -33,12 +33,22 @@ public class DescribeImageRepoDetailListRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SortField")
+    private String sortField;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SortOrder")
+    private String sortOrder;
+
     private DescribeImageRepoDetailListRequest(Builder builder) {
         super(builder);
         this.criteria = builder.criteria;
         this.currentPage = builder.currentPage;
         this.logicalExp = builder.logicalExp;
         this.pageSize = builder.pageSize;
+        this.sortField = builder.sortField;
+        this.sortOrder = builder.sortOrder;
     }
 
     public static Builder builder() {
@@ -82,11 +92,27 @@ public class DescribeImageRepoDetailListRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return sortField
+     */
+    public String getSortField() {
+        return this.sortField;
+    }
+
+    /**
+     * @return sortOrder
+     */
+    public String getSortOrder() {
+        return this.sortOrder;
+    }
+
     public static final class Builder extends Request.Builder<DescribeImageRepoDetailListRequest, Builder> {
         private String criteria; 
         private Integer currentPage; 
         private String logicalExp; 
         private Integer pageSize; 
+        private String sortField; 
+        private String sortOrder; 
 
         private Builder() {
             super();
@@ -98,17 +124,19 @@ public class DescribeImageRepoDetailListRequest extends Request {
             this.currentPage = request.currentPage;
             this.logicalExp = request.logicalExp;
             this.pageSize = request.pageSize;
+            this.sortField = request.sortField;
+            this.sortOrder = request.sortOrder;
         } 
 
         /**
-         * <p>The search conditions for assets. This parameter is in JSON format and contains the following fields:</p>
+         * <p>Specifies the conditions for searching assets. This parameter is in JSON format and includes the following fields:</p>
          * <ul>
-         * <li><strong>name</strong>: the search item.</li>
-         * <li><strong>value</strong>: the value of the search item.</li>
-         * <li><strong>logicalExp</strong>: the logical relationship among multiple search item values. Valid values:<ul>
-         * <li><strong>OR</strong>: The search item values are evaluated by using a logical OR.</li>
-         * <li><strong>AND</strong>: The search item values are evaluated by using a logical AND.<blockquote>
-         * <p>Call the <a href="~~DescribeImageRepoCriteria~~">DescribeImageRepoCriteria</a> operation to query the supported search conditions.</p>
+         * <li><strong>name</strong>: The search field.</li>
+         * <li><strong>value</strong>: The value of the search field.</li>
+         * <li><strong>logicalExp</strong>: The logical relationship among multiple search field values. Valid values:<ul>
+         * <li><strong>OR</strong>: Indicates an OR relationship among multiple search field values.</li>
+         * <li><strong>AND</strong>: Indicates an AND relationship among multiple search field values.<blockquote>
+         * <p>You can call the <a href="~~DescribeImageRepoCriteria~~">DescribeImageRepoCriteria</a> operation to query the supported search conditions.</p>
          * </blockquote>
          * </li>
          * </ul>
@@ -125,7 +153,7 @@ public class DescribeImageRepoDetailListRequest extends Request {
         }
 
         /**
-         * <p>The page number of the first page to return. Default value: <strong>1</strong>.</p>
+         * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -137,10 +165,10 @@ public class DescribeImageRepoDetailListRequest extends Request {
         }
 
         /**
-         * <p>The logical relationship among multiple search conditions. Valid values:</p>
+         * <p>Specifies the logical relationship among multiple search conditions. Valid values:</p>
          * <ul>
-         * <li><strong>OR</strong>: The conditions are evaluated by using a logical OR.</li>
-         * <li><strong>AND</strong>: The conditions are evaluated by using a logical AND.</li>
+         * <li><strong>OR</strong>: Indicates an OR relationship among multiple search conditions.</li>
+         * <li><strong>AND</strong>: Indicates an AND relationship among multiple search conditions.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -153,9 +181,9 @@ public class DescribeImageRepoDetailListRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page when using paging. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.</p>
+         * <p>The maximum number of entries to return on each page in paging. The default number of entries per page is 20. If this parameter is left empty, 20 entries are returned by default.</p>
          * <blockquote>
-         * <p>Do not leave PageSize empty.</p>
+         * <p>Specify a value for this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -164,6 +192,30 @@ public class DescribeImageRepoDetailListRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * <p>The sort field. Valid values: HAS_RISK_IMAGE_COUNT, VUL_COUNT, and HC_COUNT. If this parameter is not specified, the repositories are sorted in descending order of repository name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HAS_RISK_IMAGE_COUNT</p>
+         */
+        public Builder sortField(String sortField) {
+            this.putQueryParameter("SortField", sortField);
+            this.sortField = sortField;
+            return this;
+        }
+
+        /**
+         * <p>The sort order. Valid values: ASC and DESC. Default value: DESC when SortField is specified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DESC</p>
+         */
+        public Builder sortOrder(String sortOrder) {
+            this.putQueryParameter("SortOrder", sortOrder);
+            this.sortOrder = sortOrder;
             return this;
         }
 

@@ -67,7 +67,7 @@ public class GetConsoleFuncGrayStatusResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned result.</p>
+         * <p>The returned results.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -249,7 +249,7 @@ public class GetConsoleFuncGrayStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of unmatched APIs.</p>
+             * <p>The list of APIs that are not hit.</p>
              */
             public Builder excludeApiList(java.util.List<ExcludeApiList> excludeApiList) {
                 this.excludeApiList = excludeApiList;
@@ -257,7 +257,7 @@ public class GetConsoleFuncGrayStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the grayscale release is hit.</p>
+             * <p>Indicates whether the canary release is hit.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
