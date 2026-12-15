@@ -119,7 +119,7 @@ public class RebuildSandboxResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Task result code of the API request. A successful request returns SUCCESS. Query task result of the asynchronous task separately.</p>
+         * <p>Task result code of this API request. A successful request returns SUCCESS. Query task result of the asynchronous task separately.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -138,7 +138,7 @@ public class RebuildSandboxResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code corresponding to the API request.</p>
+         * <p>The HTTP status code corresponding to this API request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class RebuildSandboxResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The result description of the API request. This does not indicate that the asynchronous rebuild task is complete.</p>
+         * <p>The result description of this API request. This does not indicate that the asynchronous rebuild task is complete.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -160,7 +160,7 @@ public class RebuildSandboxResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID, which is used to trace the API call.</p>
+         * <p>The request ID, which is used to locate this API call.</p>
          * 
          * <strong>example:</strong>
          * <p>01A1BE93-46A7-1A2A-BD62-159FCDAA****</p>
@@ -250,7 +250,7 @@ public class RebuildSandboxResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The target instance generation for this rebuild. A rebuild increases the generation. The return of this value only indicates that the request is accepted, not that the new instance is ready.</p>
+             * <p>The target instance incarnation for this rebuild. A rebuild increases the incarnation. The returned value only indicates that the request is accepted and does not mean that the new instance is ready.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -261,7 +261,7 @@ public class RebuildSandboxResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the initial rebuild task. Use the operationId returned by RebuildSandbox. Always use this ID to query the overall result subsequently. You do not need to switch to the IDs of subsequently created tasks.</p>
+             * <p>The ID of the initial rebuild task. Use the operationId returned by RebuildSandbox. Always use this ID to query the overall result. You do not need to switch to the IDs of subsequently created tasks.</p>
              * 
              * <strong>example:</strong>
              * <p>01a1be92-7fa4-76b2-a871-b376d6d0****</p>

@@ -103,7 +103,7 @@ public class InstallWorkspacePluginRequest extends Request {
         } 
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class InstallWorkspacePluginRequest extends Request {
         }
 
         /**
-         * <p>The workspace component identifier. The value collaboration corresponds to the collaboration component in the console. For other component identifiers, retain the original values from the API parameter enumeration.</p>
+         * <p>The identifier of the workspace component. The value <code>collaboration</code> corresponds to the collaboration component in the console. For other components, use the original values defined in the API parameter enumeration.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,7 +139,7 @@ public class InstallWorkspacePluginRequest extends Request {
         }
 
         /**
-         * <p>The client idempotency token.</p>
+         * <p>The client token.</p>
          * 
          * <strong>example:</strong>
          * <p>workspace-plugin-install-20260810-001</p>
@@ -197,7 +197,7 @@ public class InstallWorkspacePluginRequest extends Request {
             } 
 
             /**
-             * <p>If set to true and no VPC is specified, PUB_NET is used. If set to true and a VPC is specified, PRIVATE_PUBNET is used. If only a VPC is specified, PRIVATE_NET is used. You must configure at least one of Internet access and VPC.</p>
+             * <p>Specifies whether to enable Internet access. If this parameter is set to true and no VPC is specified, PUB_NET is used. If this parameter is set to true and a VPC is specified, PRIVATE_PUBNET is used. If only a VPC is specified, PRIVATE_NET is used. You must configure at least one of Internet access and VPC access.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -282,7 +282,7 @@ public class InstallWorkspacePluginRequest extends Request {
             } 
 
             /**
-             * <p>Explicitly specifies whether the collaboration component uses the VPC network. If set to false, vpcId and vSwitchIds are ignored. If set to true, you must provide both vpcId and at least two vSwitchIds.</p>
+             * <p>Specifies whether the collaboration component uses the VPC network. If this parameter is set to false, vpcId and vSwitchIds are ignored. If this parameter is set to true, you must provide a vpcId and at least two vSwitchIds.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -293,7 +293,7 @@ public class InstallWorkspacePluginRequest extends Request {
             }
 
             /**
-             * <p>The list of vSwitch IDs. The collaboration component requires that the vSwitches cover at least two different zones, and all vSwitches must belong to the VPC specified by vpcId.</p>
+             * <p>The list of vSwitch IDs. The collaboration component requires the vSwitches to cover at least two different zones, and all vSwitches must belong to the VPC specified by vpcId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder vSwitchIds(java.util.List<String> vSwitchIds) {
@@ -302,7 +302,7 @@ public class InstallWorkspacePluginRequest extends Request {
             }
 
             /**
-             * <p>The user VPC ID.</p>
+             * <p>The ID of the user VPC.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -373,7 +373,7 @@ public class InstallWorkspacePluginRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether the collaboration component is allowed to access the public network. This configuration only controls the public network access capability and does not expose the component service to the public network.</p>
+             * <p>Specifies whether the collaboration component is allowed to access the public network. This configuration only controls public network access capabilities and does not expose the component service to the public network.</p>
              */
             public Builder internet(Internet internet) {
                 this.internet = internet;
@@ -381,7 +381,7 @@ public class InstallWorkspacePluginRequest extends Request {
             }
 
             /**
-             * <p>The user VPC and the list of vSwitches used to deploy the collaboration component. The zones corresponding to the vSwitches are queried by the server, so you do not need to specify the zones.</p>
+             * <p>The user VPC and the list of vSwitches used to deploy the collaboration component. The server automatically queries the zones corresponding to the vSwitches. You do not need to specify zones.</p>
              */
             public Builder vpc(Vpc vpc) {
                 this.vpc = vpc;
@@ -489,7 +489,7 @@ public class InstallWorkspacePluginRequest extends Request {
             } 
 
             /**
-             * <p>The component-specific configuration. The configuration structure is determined by the pluginName parameter. Currently, the collaboration component supports the network configuration.</p>
+             * <p>The component-specific configuration. The configuration structure is determined by <code>pluginName</code>. Currently, the <code>collaboration</code> component supports <code>network</code>.</p>
              */
             public Builder config(Config config) {
                 this.config = config;

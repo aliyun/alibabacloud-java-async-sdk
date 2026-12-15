@@ -180,7 +180,7 @@ public class ListTeamsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The team list.</p>
+         * <p>The list of teams.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -188,7 +188,7 @@ public class ListTeamsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of records per page that takes effect for this query.</p>
+         * <p>The maximum number of records per page that takes effect in this query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -210,7 +210,7 @@ public class ListTeamsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cursor for the next page. This parameter is empty if no next page exists.</p>
+         * <p>The cursor for the next page. This parameter is empty if there is no next page.</p>
          * 
          * <strong>example:</strong>
          * <p>dGVhbS1vZmZzZXQ6MTA</p>
@@ -344,7 +344,7 @@ public class ListTeamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The role of the agent in the team. Valid values: LEADER, WORKER.</p>
+             * <p>The role of the agent in the team. Valid values: LEADER and WORKER.</p>
              * 
              * <strong>example:</strong>
              * <p>WORKER</p>
@@ -427,7 +427,7 @@ public class ListTeamsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The role of the user in the team. Valid values: ADMIN, MEMBER. Each team must have exactly one ADMIN.</p>
+             * <p>The role of the user in the team. Valid values: ADMIN and MEMBER. Each team must have exactly one ADMIN.</p>
              * 
              * <strong>example:</strong>
              * <p>ADMIN</p>
@@ -632,7 +632,7 @@ public class ListTeamsResponseBody extends TeaModel {
              * <p>The team description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Team responsible for intelligent customer service business</p>
+             * <p>The team responsible for the intelligent customer service business</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -640,7 +640,7 @@ public class ListTeamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The team name. The name can contain only lowercase letters, digits, and hyphens. It must start and end with a lowercase letter or a digit, and must be 1 to 128 characters in length.</p>
+             * <p>The team name. It can contain only lowercase letters, digits, and hyphens. It must start and end with a lowercase letter or a digit, and must be 1 to 128 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>team-01</p>
@@ -651,7 +651,7 @@ public class ListTeamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The team status. Valid values: Creating, Active, Updating, Deleting, Failed, Deleted.</p>
+             * <p>The team status. Valid values: Creating, Active, Updating, Deleting, Failed, and Deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>Active</p>
@@ -673,7 +673,7 @@ public class ListTeamsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time in RFC 3339 UTC format.</p>
+             * <p>The last update time in RFC 3339 UTC format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-08-12T03:04:05Z</p>

@@ -212,10 +212,10 @@ public class UpdateMemoryStoreRequest extends Request {
             } 
 
             /**
-             * <p>The description of the memory store. Maximum length: 1,024 characters.</p>
+             * <p>The description of the memory store. Maximum length: 1024 characters.</p>
              * 
              * <strong>example:</strong>
-             * <p>Memory store used to save long-term customer preferences</p>
+             * <p>A memory store used to save long-term customer preferences</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -223,7 +223,7 @@ public class UpdateMemoryStoreRequest extends Request {
             }
 
             /**
-             * <p>The custom memory extraction instructions. Maximum length: 4,096 characters.</p>
+             * <p>Custom memory extraction instructions. Maximum length: 4096 characters.</p>
              * 
              * <strong>example:</strong>
              * <p>Extract only long-term preferences explicitly expressed by the user</p>

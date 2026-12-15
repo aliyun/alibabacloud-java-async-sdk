@@ -119,7 +119,7 @@ public class PrepareIdentityProviderSCIMResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business code. If the request fails, troubleshoot the issue based on the HTTP status code and the message.</p>
+         * <p>The business result code. If the request fails, troubleshoot the issue based on the HTTP status code and the message.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -130,7 +130,7 @@ public class PrepareIdentityProviderSCIMResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The operation result. For the result structure, see the response parameters of this operation. For asynchronous write operations, the response indicates that the request is accepted and does not guarantee that the background task is completed.</p>
+         * <p>The operation result. For the result structure, see the response fields of this operation. For asynchronous write operations, the response indicates that the request is accepted, which does not guarantee that the background task is completed.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -138,7 +138,7 @@ public class PrepareIdentityProviderSCIMResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code of the request. This code indicates the processing status of the current request and does not represent the final result of the background task.</p>
+         * <p>The HTTP status code of the current request. This status code does not indicate the final result of the background task.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class PrepareIdentityProviderSCIMResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned when the request is accepted or a fault occurs. Verify the asynchronous node result by calling the corresponding query operation.</p>
+         * <p>The request acceptance or error message. For asynchronous task results, verify them by calling the corresponding query operation.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -160,7 +160,7 @@ public class PrepareIdentityProviderSCIMResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. Retain this ID for troubleshooting if the request fails.</p>
+         * <p>The request ID. You can use this ID to troubleshoot issues. Keep the ID for future reference if the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>request-example</p>
@@ -171,7 +171,7 @@ public class PrepareIdentityProviderSCIMResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. A value of true indicates that the request was successful. For asynchronous write operations, you must continue to query the task results.</p>
+         * <p>Indicates whether the current request is successful. A value of true indicates that the request is successful. For asynchronous write operations, you must continue to query the task results.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -366,7 +366,7 @@ public class PrepareIdentityProviderSCIMResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time returned by AgentIdentity. Only credentials with the status of Enabled that have not expired are considered available.</p>
+             * <p>The expiration time returned by AgentIdentity. Only credentials that are in the Enabled state and have not expired are considered available.</p>
              * 
              * <strong>example:</strong>
              * <p>2027-10-26T00:00:00Z</p>
@@ -377,7 +377,7 @@ public class PrepareIdentityProviderSCIMResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The credential status of AgentIdentity. Only credentials with the status of Enabled that have not expired are considered available. This field is not the operationStatus of the SCIM task.</p>
+             * <p>The credential status of AgentIdentity. Only credentials that are in the Enabled state and have not expired are considered available. This field is not the operationStatus of the SCIM task.</p>
              * 
              * <strong>example:</strong>
              * <p>Enabled</p>
@@ -460,7 +460,7 @@ public class PrepareIdentityProviderSCIMResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AgentIdentity receiving configuration. The actual SAML configuration is read on demand only by calling GetIdentityProvider. SCIM query and preparation operations return the actual receiving status and URL.</p>
+             * <p>The actual SAML configuration is read on demand only by calling GetIdentityProvider. SCIM query and preparation operations return the actual receiving status and URL.</p>
              */
             public Builder configuration(Configuration configuration) {
                 this.configuration = configuration;
@@ -468,7 +468,7 @@ public class PrepareIdentityProviderSCIMResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The summary of the current credential, including credentialId, status, createTime, and expireTime. It does not include the token.</p>
+             * <p>The summary of the current credential, including the credential ID, status, creation time, and expiration time. It does not include the repeatedly retrievable token.</p>
              */
             public Builder credential(Credential credential) {
                 this.credential = credential;
@@ -476,7 +476,7 @@ public class PrepareIdentityProviderSCIMResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plaintext of the newly issued SCIM token, which is returned only in the current response. If an existing valid credential is reused, an empty string (&quot;&quot;) is returned. In this case, use the saved token.</p>
+             * <p>The plaintext of the newly issued SCIM token. It is returned only in the current response when the token is issued. If an existing valid credential is reused, an empty string (&quot;&quot;) is returned. In this case, use the saved token.</p>
              * 
              * <strong>example:</strong>
              * <p>example-scim-token</p>

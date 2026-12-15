@@ -180,7 +180,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The summary list of custom code or image agents on the current page. To query the complete configuration and the execution results of the latest version, call GetCustomAgent.</p>
+         * <p>The summary list of custom code or image agents on the current page. To query the complete configuration and the execution results of the latest version, call the GetCustomAgent operation.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -199,7 +199,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message that describes the processing result of the request. The value is success when the request succeeds.</p>
+         * <p>The message that describes the processing result of the request. The value is success if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -221,7 +221,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request, used to locate and troubleshoot issues.</p>
+         * <p>The unique identifier of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>550E8400-E29B-41D4-A716-446655440000</p>
@@ -232,7 +232,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the request was processed successfully. A value of true indicates that the request was processed successfully. A successful creation, update, or deletion does not mean that the background operation is complete.</p>
+         * <p>Indicates whether the request was processed successfully. A value of true indicates that the request was processed successfully. However, a successful creation, update, or deletion does not mean that the background operation is complete.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -325,7 +325,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escapes are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.</p>
+             * <p>The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escape characters are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -337,7 +337,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the code runtime environment for the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.</p>
+             * <p>The identifier of the code runtime environment for the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the catalog does not automatically change the existing configuration.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -349,7 +349,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fixed oss:// address of the platform code package referenced by the current saved configuration. This address does not include the signature parameters of the source HTTPS link. You can use this address to reuse an existing code package. To download the content, call GetAgentCodePackageDownloadUrl.</p>
+             * <p>The fixed oss:// address of the platform code package referenced by the current saved configuration, excluding the signature parameters of the source HTTPS link. You can use this address to reuse an existing code package. To download the content, call the GetAgentCodePackageDownloadUrl operation.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -510,7 +510,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom container startup command and parameters. If not specified, the default startup method of the image is used.</p>
+             * <p>The custom container startup command and parameters. If not configured, the default startup method of the image is used.</p>
              * 
              * <strong>example:</strong>
              * <p>python main.py</p>
@@ -521,7 +521,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify registry/namespace/repo:tag or registry/namespace/repo@sha256:&lt;64-bit lowercase hexadecimal&gt;, omitting the protocol prefix. Both address formats support direct pulling and caching.</p>
+             * <p>The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify the address in the registry/namespace/repo:tag or registry/namespace/repo@sha256:&lt;64-bit lowercase hexadecimal&gt; format, omitting the protocol prefix. Both address formats support direct pulling and caching.</p>
              * 
              * <strong>example:</strong>
              * <p>registry.example.cn-hangzhou.cr.aliyuncs.com/team/agent:v1</p>
@@ -576,12 +576,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source type of the image. Valid values:</p>
-             * <ul>
-             * <li>acr: ACR image.</li>
-             * <li>custom: Custom image source.
-             * For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</li>
-             * </ul>
+             * <p>The source type of the image. A value of acr indicates an ACR image, and a value of custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -666,7 +661,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The code package deployment configuration. This parameter is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or perform online builds.</p>
+             * <p>The code package deployment configuration, which is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or perform online builds.</p>
              */
             public Builder code(Code code) {
                 this.code = code;
@@ -814,7 +809,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original code package file name.</p>
+             * <p>The name of the original code package file.</p>
              * 
              * <strong>example:</strong>
              * <p>main.zip</p>
@@ -907,7 +902,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The purpose description of the current API path.</p>
+             * <p>The description of the purpose of the current API path.</p>
              * 
              * <strong>example:</strong>
              * <p>AG-UI conversation API</p>
@@ -1003,7 +998,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The request header configuration for the current protocol. The key is the header name and the value is a string.</p>
+             * <p>The request header configuration for the current protocol, where the key is the header name and the value is a string.</p>
              */
             public Builder headers(java.util.Map<String, String> headers) {
                 this.headers = headers;
@@ -1021,9 +1016,9 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             /**
              * <p>The invoke Protocol Type. Valid values:</p>
              * <ul>
-             * <li>agui: AG-UI protocol.</li>
-             * <li>openai-chat-completion: OpenAI Chat Completions compatible protocol.</li>
-             * <li>custom: Custom protocol.</li>
+             * <li>agui: The AG-UI protocol.</li>
+             * <li>openai-chat-completion: The OpenAI Chat Completions compatible protocol.</li>
+             * <li>custom: A custom protocol.</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -1277,7 +1272,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The inbound access method.</p>
+             * <p>The inbound access mode.</p>
              * 
              * <strong>example:</strong>
              * <p>API_KEY</p>
@@ -1299,7 +1294,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique identifier of the custom code or image agent. You can obtain this ID from the response of CreateCustomAgent or ListCustomAgents.</p>
+             * <p>The unique identifier of the custom code or image agent. You can obtain this ID from the response of the CreateCustomAgent or ListCustomAgents operation.</p>
              * 
              * <strong>example:</strong>
              * <p>agent-550e8400e29b41d4a716446655440000</p>
@@ -1326,7 +1321,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The agent creation method. CUSTOM is returned for custom code or image agents.</p>
+             * <p>The creation method of the agent. Returns CUSTOM for custom code or image agents.</p>
              * 
              * <strong>example:</strong>
              * <p>CUSTOM</p>
@@ -1337,7 +1332,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the agent was created. The time follows the ISO 8601 format. A trailing Z indicates the UTC time zone, and fractional seconds may be included.</p>
+             * <p>The time when the agent was created, in ISO 8601 format. The trailing Z indicates the UTC time zone, and fractional seconds may be included.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-10T06:00:00Z</p>
@@ -1348,7 +1343,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The agent deployment method. MANAGED is returned for custom code or image agents deployed and managed by the platform.</p>
+             * <p>The deployment method of the agent. Returns MANAGED for custom code or image agents that are deployed and managed by the platform.</p>
              * 
              * <strong>example:</strong>
              * <p>MANAGED</p>
@@ -1359,7 +1354,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the agent&quot;s purpose.</p>
+             * <p>The description of the agent.</p>
              * 
              * <strong>example:</strong>
              * <p>Custom agent that provides conversation services</p>
@@ -1419,7 +1414,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
              * <li>Updating: The agent is being updated.</li>
              * <li>Deleting: The agent is being deleted.</li>
              * <li>Deleted: The agent is deleted.
-             * To query the execution progress of the latest configuration, call GetCustomAgent.</li>
+             * To query the execution progress of the latest configuration, call the GetCustomAgent operation.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1431,7 +1426,7 @@ public class ListCustomAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the agent was last updated. The time follows the ISO 8601 format. A trailing Z indicates the UTC time zone, and fractional seconds may be included.</p>
+             * <p>The time when the agent was last updated, in ISO 8601 format. The trailing Z indicates the UTC time zone, and fractional seconds may be included.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-10T06:05:00Z</p>

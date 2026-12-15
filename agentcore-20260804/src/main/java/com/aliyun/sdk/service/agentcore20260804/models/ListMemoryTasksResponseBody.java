@@ -539,7 +539,7 @@ public class ListMemoryTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.</p>
+             * <p>Strategy-level instructions. These take effect together with store-level instructions. In case of a conflict, this field takes precedence.</p>
              * 
              * <strong>example:</strong>
              * <p>Retain only long-term preferences explicitly expressed by the user</p>
@@ -600,6 +600,9 @@ public class ListMemoryTasksResponseBody extends TeaModel {
         @com.aliyun.core.annotation.Validation(required = true)
         private java.util.List<Memories> memories;
 
+        @com.aliyun.core.annotation.NameInMap("retryOf")
+        private String retryOf;
+
         @com.aliyun.core.annotation.NameInMap("startedAt")
         private String startedAt;
 
@@ -627,6 +630,7 @@ public class ListMemoryTasksResponseBody extends TeaModel {
             this.inputMessageCount = builder.inputMessageCount;
             this.inputTokenCount = builder.inputTokenCount;
             this.memories = builder.memories;
+            this.retryOf = builder.retryOf;
             this.startedAt = builder.startedAt;
             this.status = builder.status;
             this.strategyConfig = builder.strategyConfig;
@@ -692,6 +696,13 @@ public class ListMemoryTasksResponseBody extends TeaModel {
         }
 
         /**
+         * @return retryOf
+         */
+        public String getRetryOf() {
+            return this.retryOf;
+        }
+
+        /**
          * @return startedAt
          */
         public String getStartedAt() {
@@ -734,6 +745,7 @@ public class ListMemoryTasksResponseBody extends TeaModel {
             private Long inputMessageCount; 
             private Long inputTokenCount; 
             private java.util.List<Memories> memories; 
+            private String retryOf; 
             private String startedAt; 
             private String status; 
             private StrategyConfig strategyConfig; 
@@ -751,6 +763,7 @@ public class ListMemoryTasksResponseBody extends TeaModel {
                 this.inputMessageCount = model.inputMessageCount;
                 this.inputTokenCount = model.inputTokenCount;
                 this.memories = model.memories;
+                this.retryOf = model.retryOf;
                 this.startedAt = model.startedAt;
                 this.status = model.status;
                 this.strategyConfig = model.strategyConfig;
@@ -827,6 +840,17 @@ public class ListMemoryTasksResponseBody extends TeaModel {
              */
             public Builder memories(java.util.List<Memories> memories) {
                 this.memories = memories;
+                return this;
+            }
+
+            /**
+             * <p>When a retry occurs, retryOf points to the original failed task, and taskId identifies the new task created for this retry.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>task-7bd1e45fa9114e2f</p>
+             */
+            public Builder retryOf(String retryOf) {
+                this.retryOf = retryOf;
                 return this;
             }
 

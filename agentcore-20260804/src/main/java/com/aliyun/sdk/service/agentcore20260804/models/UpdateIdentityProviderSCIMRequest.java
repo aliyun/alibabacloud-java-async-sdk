@@ -75,7 +75,7 @@ public class UpdateIdentityProviderSCIMRequest extends Request {
         } 
 
         /**
-         * <p>Required. The ID of the destination workspace. The region of the request must be the same as the region of the destination workspace.</p>
+         * <p>Required. The ID of the target workspace. The region of the request must match the region of the target workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class UpdateIdentityProviderSCIMRequest extends Request {
         }
 
         /**
-         * <p>Submit business parameters as described in this operation. For public API operations, body parameters are mapped to backend wrappers by the gateway. Do not mix them with direct backend body wrappers.</p>
+         * <p>Specifies the business parameters submitted as described in this operation. The body parameters of public APIs are mapped to backend wrappers by the gateway. Do not mix them with direct backend body wrappers.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(UpdateIdentityProviderSCIMRequestBody body) {
@@ -146,7 +146,7 @@ public class UpdateIdentityProviderSCIMRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable SCIM synchronization. Do not set this parameter to true during CustomSSO initialization. You can only update this parameter later by calling UpdateIdentityProviderSCIM. Determine the result based on the operationStatus field.</p>
+             * <p>Specifies whether to enable SCIM synchronization. Do not set this parameter to true during CustomSSO initialization. You can only update this parameter later by calling UpdateIdentityProviderSCIM. Determine the result based on operationStatus.</p>
              * <p>This parameter is required.</p>
              */
             public Builder syncEnabled(Boolean syncEnabled) {

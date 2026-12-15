@@ -144,6 +144,9 @@ public class SubmitAgentSpecVersionRequest extends Request {
 
         /**
          * <p>The request body.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder body(SubmitAgentSpecVersionRequestBody body) {
             String bodyShrink = shrink(body, "body", "json");

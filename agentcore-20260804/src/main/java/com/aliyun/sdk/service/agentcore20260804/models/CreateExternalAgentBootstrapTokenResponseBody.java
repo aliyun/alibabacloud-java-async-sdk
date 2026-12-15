@@ -119,7 +119,7 @@ public class CreateExternalAgentBootstrapTokenResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business status code. The value is SUCCESS if the request is successful.</p>
+         * <p>The business status code. A value of SUCCESS indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -130,7 +130,7 @@ public class CreateExternalAgentBootstrapTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The bootstrap token and CMS configuration required for the managed agent to access the service.</p>
+         * <p>The bootstrap token and CMS configuration required for managed agent onboarding.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -138,7 +138,7 @@ public class CreateExternalAgentBootstrapTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. The value is 200 if the request is successful.</p>
+         * <p>The HTTP status code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class CreateExternalAgentBootstrapTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message about the request processing result.</p>
+         * <p>The result message of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -171,7 +171,7 @@ public class CreateExternalAgentBootstrapTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful.</p>
+         * <p>Indicates whether the request was successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -272,7 +272,7 @@ public class CreateExternalAgentBootstrapTokenResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The CMS workspace name.</p>
+             * <p>The name of the CMS workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>cms-workspace</p>
@@ -405,7 +405,7 @@ public class CreateExternalAgentBootstrapTokenResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The bootstrap token used for the managed agent to access the service.</p>
+             * <p>The bootstrap token used for managed agent onboarding.</p>
              * 
              * <strong>example:</strong>
              * <p>bootstrap-token</p>
@@ -416,7 +416,7 @@ public class CreateExternalAgentBootstrapTokenResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The CMS configuration used for the managed agent to access the service.</p>
+             * <p>The CMS configuration used for managed agent onboarding.</p>
              */
             public Builder cms(Cms cms) {
                 this.cms = cms;

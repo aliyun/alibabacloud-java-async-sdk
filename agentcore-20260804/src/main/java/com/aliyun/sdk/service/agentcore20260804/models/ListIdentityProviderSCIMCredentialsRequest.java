@@ -60,7 +60,7 @@ public class ListIdentityProviderSCIMCredentialsRequest extends Request {
         } 
 
         /**
-         * <p>Required. The ID of the target workspace. The region of the request must match the region of the target workspace.</p>
+         * <p>The ID of the target workspace. This parameter is required. The request region must match the region of the target workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

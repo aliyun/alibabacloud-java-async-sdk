@@ -130,7 +130,7 @@ public class GetModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The detailed information about the model.</p>
+         * <p>The detailed information of the model.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -331,7 +331,7 @@ public class GetModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the model is able to invoke multiple tool calling operations in a single response.</p>
+             * <p>Indicates whether the model supports multiple tool calling operations in a single response.</p>
              */
             public Builder multiToolCall(Boolean multiToolCall) {
                 this.multiToolCall = multiToolCall;
@@ -555,7 +555,7 @@ public class GetModelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The capability configurations of the model.</p>
+             * <p>The model capability configurations.</p>
              */
             public Builder capabilities(Capabilities capabilities) {
                 this.capabilities = capabilities;
@@ -574,7 +574,7 @@ public class GetModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The context window size of the model, in tokens. The value must be a positive integer.</p>
+             * <p>The context window size of the model, in tokens. It must be a positive integer.</p>
              * 
              * <strong>example:</strong>
              * <p>128000</p>
@@ -596,7 +596,7 @@ public class GetModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model description, which can be up to 255 characters in length.</p>
+             * <p>The model description, up to 255 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>description</p>

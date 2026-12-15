@@ -202,7 +202,7 @@ public class ListExternalAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message about the request processing result.</p>
+         * <p>The request processing result message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -469,7 +469,7 @@ public class ListExternalAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.</p>
+             * <p>The adoption mode. Valid values: CONNECTED and COLLECTION_ONLY. This value is determined by the server.</p>
              * 
              * <strong>example:</strong>
              * <p>CONNECTED</p>

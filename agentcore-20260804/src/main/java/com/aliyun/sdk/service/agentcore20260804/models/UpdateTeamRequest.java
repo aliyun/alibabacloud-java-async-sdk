@@ -129,7 +129,7 @@ public class UpdateTeamRequest extends Request {
         }
 
         /**
-         * <p>The request body for updating a team.</p>
+         * <p>The request body for updating the team.</p>
          */
         public Builder body(UpdateTeamRequestBody body) {
             String bodyShrink = shrink(body, "body", "json");
@@ -396,7 +396,7 @@ public class UpdateTeamRequest extends Request {
              * <p>The new description of the team. If not specified, the description remains unchanged.</p>
              * 
              * <strong>example:</strong>
-             * <p>Team responsible for intelligent customer service</p>
+             * <p>Team responsible for the intelligent customer service business</p>
              */
             public Builder description(String description) {
                 this.description = description;

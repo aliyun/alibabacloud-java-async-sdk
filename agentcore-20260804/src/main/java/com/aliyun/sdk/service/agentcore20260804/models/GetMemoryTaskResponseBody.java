@@ -251,12 +251,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The memory change type. Valid values:</p>
-             * <ul>
-             * <li>ADD: Adds a memory.</li>
-             * <li>UPDATE: Updates a memory.</li>
-             * <li>DELETE: Deletes a memory.</li>
-             * </ul>
+             * <p>The memory change type. ADD indicates an addition. UPDATE indicates an update. DELETE indicates a deletion.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -478,7 +473,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The tool invocation parameters. This field is required for tool_call content blocks and supports JSON values.</p>
+             * <p>The tool invoke parameters. This field is required for tool_call content blocks and supports JSON values.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;city&quot;:&quot;Hangzhou&quot;}</p>
@@ -489,7 +484,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tool invocation ID. This field is required for tool_call content blocks and is used to associate subsequent tool messages.</p>
+             * <p>The tool invoke identifier. This field is required for tool_call content blocks and is used to associate subsequent tool messages.</p>
              * 
              * <strong>example:</strong>
              * <p>call-001</p>
@@ -500,7 +495,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data format identifier for the opaque content block. A non-empty string is required.</p>
+             * <p>The data format identifier for an opaque content block. This field is required and must be a non-empty string.</p>
              * 
              * <strong>example:</strong>
              * <p>application/json</p>
@@ -522,7 +517,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The text of the text or reasoning content block. This field is required and can be an empty string.</p>
+             * <p>The text for a text or reasoning content block. This field is required and can be an empty string.</p>
              * 
              * <strong>example:</strong>
              * <p>The user likes hiking</p>
@@ -533,7 +528,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the message content block. Valid values: text, reasoning, tool_call, json, and opaque.</p>
+             * <p>The message content block type. Valid values: text, reasoning, tool_call, json, and opaque.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -548,7 +543,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
              * <p>The data carried by the content block. This field is required for json and opaque content blocks and supports JSON values.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;preference&quot;:&quot;hiking&quot;}</p>
+             * <p>{&quot;preference&quot;:&quot;Hiking&quot;}</p>
              */
             public Builder value(Object value) {
                 this.value = value;
@@ -642,7 +637,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The agent ID defined by the caller. If provided, it cannot be empty and can contain up to 128 UTF-8 bytes.</p>
+             * <p>The agent identifier defined by the caller. If provided, this field cannot be empty and can contain up to 128 UTF-8 bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>agent-001</p>
@@ -653,7 +648,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session ID defined by the caller. If provided, it cannot be empty and can contain up to 128 UTF-8 bytes.</p>
+             * <p>The session identifier defined by the caller. If provided, this field cannot be empty and can contain up to 128 UTF-8 bytes.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -665,7 +660,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business team ID defined by the caller. If provided, it cannot be empty and can contain up to 128 UTF-8 bytes.</p>
+             * <p>The business team identifier defined by the caller. If provided, this field cannot be empty and can contain up to 128 UTF-8 bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>team-001</p>
@@ -676,7 +671,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business user ID defined by the caller. If provided, it cannot be empty and can contain up to 128 UTF-8 bytes.</p>
+             * <p>The business user identifier defined by the caller. If provided, this field cannot be empty and can contain up to 128 UTF-8 bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>user-001</p>
@@ -811,7 +806,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The tool invocation ID. It is used to associate a tool invocation with its response message.</p>
+             * <p>The tool invoke identifier. It is used to associate the tool invoke with its response message.</p>
              * 
              * <strong>example:</strong>
              * <p>call-001</p>
@@ -830,7 +825,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of visible event IDs referenced by the summary. This field cannot be empty.</p>
+             * <p>The list of visible event identifiers referenced by the summary. This field cannot be empty.</p>
              */
             public Builder eventIds(java.util.List<String> eventIds) {
                 this.eventIds = eventIds;
@@ -838,7 +833,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event ID that serves as the cutoff position for historical references in the parent session.</p>
+             * <p>The event identifier in the parent session that serves as the cutoff position for historical references.</p>
              * 
              * <strong>example:</strong>
              * <p>evt-2f5f9c5a8d0e4c3b</p>
@@ -849,7 +844,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The full association scope of the parent session. Each dimension must be consistent with those specified when the parent session was created.</p>
+             * <p>The complete association scope of the parent session. Each dimension must match the dimensions specified when the parent session was created.</p>
              */
             public Builder parentScope(ParentScope parentScope) {
                 this.parentScope = parentScope;
@@ -857,7 +852,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message role. Valid values: system, developer, user, assistant, and tool. The tool role also requires a callId.</p>
+             * <p>The message role. Valid values: system, developer, user, assistant, and tool. If the role is tool, callId must also be provided.</p>
              * 
              * <strong>example:</strong>
              * <p>user</p>
@@ -871,7 +866,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
              * <p>The summary content for the referenced events. This field cannot be empty.</p>
              * 
              * <strong>example:</strong>
-             * <p>The user plans a weekend hiking trip</p>
+             * <p>The user is planning a weekend hiking trip</p>
              */
             public Builder summary(String summary) {
                 this.summary = summary;
@@ -968,7 +963,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The event content. Select fields based on the event type. For message events, use role, content, and an optional callId. For compaction events, use eventIds and summary. For fork events, use parentScope and parentEventId. Do not mix fields from different event types.</p>
+             * <p>The event content. Select fields based on the type. Use role, content, and an optional callId for the message type. Use eventIds and summary for the compaction type. Use parentScope and parentEventId for the fork type. Do not mix fields from different event types.</p>
              * <p>This parameter is required.</p>
              */
             public Builder data(EventsData data) {
@@ -1001,12 +996,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event type. Valid values:</p>
-             * <ul>
-             * <li>message: message</li>
-             * <li>compaction: summary</li>
-             * <li>fork: session branch</li>
-             * </ul>
+             * <p>The event type. Valid values: message for messages, compaction for summaries, and fork for session branches.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1092,7 +1082,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The body content of the memory.</p>
+             * <p>The main content of the memory.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1115,7 +1105,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message role. For example, user indicates the user, and assistant indicates the assistant.</p>
+             * <p>The message role. For example, user indicates a user, and assistant indicates an assistant.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1255,7 +1245,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The string key-value tags set by the caller. A maximum of 16 tags are supported. A key can contain up to 64 Unicode characters, and a value can contain up to 1024 Unicode characters. Empty strings are allowed. Nested objects or arrays are not supported.</p>
+             * <p>The string key-value tags set by the caller. A maximum of 16 tags are supported. A key can contain up to 64 Unicode characters, and a value can contain up to 1,024 Unicode characters. Empty strings are allowed. Nested objects or arrays are not supported.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;topic&quot;:&quot;hiking&quot;}</p>
@@ -1288,12 +1278,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The input content format. Valid values:</p>
-             * <ul>
-             * <li>text: text</li>
-             * <li>messages: message list</li>
-             * <li>events: event list</li>
-             * </ul>
+             * <p>The input content format. text indicates text. messages indicates a message list. events indicates an event list.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1424,7 +1409,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The custom extraction instructions used to restrict the content to be retained. If a conflict occurs with the memory base extraction instructions, this rule prevails. The auto type does not support non-empty instructions.</p>
+             * <p>The custom extraction requirements used to restrict the content to be retained. If a conflict occurs with the memory base extraction instructions, this rule prevails. The auto type does not support non-empty instructions.</p>
              * 
              * <strong>example:</strong>
              * <p>Retain only long-term preferences explicitly expressed by the user</p>
@@ -1435,14 +1420,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The memory extraction strategy type. Valid values:</p>
-             * <ul>
-             * <li>auto: automatic extraction that currently generates semantic memories</li>
-             * <li>semantic: semantic memory</li>
-             * <li>skill: skill</li>
-             * <li>user_profile: user preference</li>
-             * <li>session_summary: session summary</li>
-             * </ul>
+             * <p>The memory extraction strategy type. auto indicates automatic extraction and currently generates semantic memories. semantic indicates semantic memory. skill indicates a skill. user_profile indicates user preferences. session_summary indicates a session summary.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1491,6 +1469,9 @@ public class GetMemoryTaskResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("memories")
         private java.util.List<Memories> memories;
 
+        @com.aliyun.core.annotation.NameInMap("retryOf")
+        private String retryOf;
+
         @com.aliyun.core.annotation.NameInMap("startedAt")
         private String startedAt;
 
@@ -1515,6 +1496,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             this.inputMessageCount = builder.inputMessageCount;
             this.inputTokenCount = builder.inputTokenCount;
             this.memories = builder.memories;
+            this.retryOf = builder.retryOf;
             this.startedAt = builder.startedAt;
             this.status = builder.status;
             this.strategyConfig = builder.strategyConfig;
@@ -1587,6 +1569,13 @@ public class GetMemoryTaskResponseBody extends TeaModel {
         }
 
         /**
+         * @return retryOf
+         */
+        public String getRetryOf() {
+            return this.retryOf;
+        }
+
+        /**
          * @return startedAt
          */
         public String getStartedAt() {
@@ -1630,6 +1619,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             private Long inputMessageCount; 
             private Long inputTokenCount; 
             private java.util.List<Memories> memories; 
+            private String retryOf; 
             private String startedAt; 
             private String status; 
             private StrategyConfig strategyConfig; 
@@ -1648,6 +1638,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
                 this.inputMessageCount = model.inputMessageCount;
                 this.inputTokenCount = model.inputTokenCount;
                 this.memories = model.memories;
+                this.retryOf = model.retryOf;
                 this.startedAt = model.startedAt;
                 this.status = model.status;
                 this.strategyConfig = model.strategyConfig;
@@ -1656,7 +1647,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of memory changes generated by the task, excluding memories that are not modified.</p>
+             * <p>The list of memory changes generated by the task, excluding memories that have not been modified.</p>
              */
             public Builder changes(java.util.List<Changes> changes) {
                 this.changes = changes;
@@ -1724,10 +1715,21 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returned only when the task succeeds. An empty array is allowed.</p>
+             * <p>Returned only when the status is SUCCEEDED. An empty array is allowed.</p>
              */
             public Builder memories(java.util.List<Memories> memories) {
                 this.memories = memories;
+                return this;
+            }
+
+            /**
+             * <p>When a retry occurs, retryOf points to the original failed task, and taskId identifies the new task created for this retry.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>task-7bd1e45fa9114e2f</p>
+             */
+            public Builder retryOf(String retryOf) {
+                this.retryOf = retryOf;
                 return this;
             }
 
@@ -1773,11 +1775,7 @@ public class GetMemoryTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task trigger type. Valid values:</p>
-             * <ul>
-             * <li>AUTO: Automatically triggered by session events.</li>
-             * <li>MANUAL: Triggered when writing to memory.</li>
-             * </ul>
+             * <p>The task trigger type. AUTO indicates that the task is automatically triggered by session events. MANUAL indicates that the task is triggered when writing to memory.</p>
              * 
              * <strong>example:</strong>
              * <p>AUTO</p>

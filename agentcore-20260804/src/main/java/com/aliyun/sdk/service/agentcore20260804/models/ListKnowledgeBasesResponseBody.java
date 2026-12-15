@@ -188,7 +188,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page size used for the current request.</p>
+         * <p>The page size used in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -199,7 +199,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the masking result.</p>
+         * <p>The description of the data masking result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -210,7 +210,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token used to continue pagination. Pass the nextToken value from the previous response. If the value is empty, pagination ends.</p>
+         * <p>The token used to retrieve the next page of results. Pass the nextToken value from the previous response to continue pagination. An empty value indicates that no more results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwfQ==</p>
@@ -221,7 +221,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request trace ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>01A00000-0000-0000-0000-000000000001</p>
@@ -240,7 +240,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of knowledge bases in the current workspace. Pagination ends when nextToken is empty.</p>
+         * <p>The total number of knowledge bases in the current workspace. Pagination ends when the nextToken value is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -445,7 +445,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>This parameter is required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. It is ignored for other strategies and verified by the backend based on the strategy.</p>
+             * <p>This parameter is required when the strategy is set to BY_HEADING, and the valid values range from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -456,7 +456,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Valid values: 1 to 6000 characters. This uses the character length metric of EB, not the number of tokens. If this parameter is omitted, the server-side default value is used.</p>
+             * <p>The maximum chunk size ranges from 1 to 6,000 characters. This value follows the character length metric of EB and is not the number of tokens. If this parameter is omitted, the server-side default value is used.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -467,7 +467,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters. Default value: 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk length. It is ignored for other strategies and verified by the backend based on the strategy.</p>
+             * <p>This parameter takes effect only when the strategy is set to BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>40</p>
@@ -478,7 +478,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The text preprocessing rules before splitting.</p>
+             * <p>The text preprocessing rules applied before splitting.</p>
              */
             public Builder preprocessRules(PreprocessRules preprocessRules) {
                 this.preprocessRules = preprocessRules;
@@ -486,7 +486,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the entire literal string without using regular expressions. It is ignored for other strategies.</p>
+             * <p>This parameter is required and cannot be empty when the strategy is set to BY_SEPARATOR. The separator is matched as a whole literal string without using regular expressions. This parameter is ignored for other strategies.</p>
              * 
              * <strong>example:</strong>
              * <p>\n\n</p>
@@ -497,7 +497,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved chunking strategy. AUTO indicates automatic chunking. BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.</p>
+             * <p>The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -510,6 +510,201 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
 
             public ChunkConfiguration build() {
                 return new ChunkConfiguration(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListKnowledgeBasesResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListKnowledgeBasesResponseBody</p>
+     */
+    public static class Encryption extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("coverageVersion")
+        private String coverageVersion;
+
+        @com.aliyun.core.annotation.NameInMap("keyStatus")
+        private String keyStatus;
+
+        @com.aliyun.core.annotation.NameInMap("maskedKeyId")
+        private String maskedKeyId;
+
+        @com.aliyun.core.annotation.NameInMap("mode")
+        private String mode;
+
+        @com.aliyun.core.annotation.NameInMap("protectedProcessingEnabled")
+        private Boolean protectedProcessingEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("protectedSearchEnabled")
+        private Boolean protectedSearchEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("scope")
+        private String scope;
+
+        private Encryption(Builder builder) {
+            this.coverageVersion = builder.coverageVersion;
+            this.keyStatus = builder.keyStatus;
+            this.maskedKeyId = builder.maskedKeyId;
+            this.mode = builder.mode;
+            this.protectedProcessingEnabled = builder.protectedProcessingEnabled;
+            this.protectedSearchEnabled = builder.protectedSearchEnabled;
+            this.scope = builder.scope;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Encryption create() {
+            return builder().build();
+        }
+
+        /**
+         * @return coverageVersion
+         */
+        public String getCoverageVersion() {
+            return this.coverageVersion;
+        }
+
+        /**
+         * @return keyStatus
+         */
+        public String getKeyStatus() {
+            return this.keyStatus;
+        }
+
+        /**
+         * @return maskedKeyId
+         */
+        public String getMaskedKeyId() {
+            return this.maskedKeyId;
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        /**
+         * @return protectedProcessingEnabled
+         */
+        public Boolean getProtectedProcessingEnabled() {
+            return this.protectedProcessingEnabled;
+        }
+
+        /**
+         * @return protectedSearchEnabled
+         */
+        public Boolean getProtectedSearchEnabled() {
+            return this.protectedSearchEnabled;
+        }
+
+        /**
+         * @return scope
+         */
+        public String getScope() {
+            return this.scope;
+        }
+
+        public static final class Builder {
+            private String coverageVersion; 
+            private String keyStatus; 
+            private String maskedKeyId; 
+            private String mode; 
+            private Boolean protectedProcessingEnabled; 
+            private Boolean protectedSearchEnabled; 
+            private String scope; 
+
+            private Builder() {
+            } 
+
+            private Builder(Encryption model) {
+                this.coverageVersion = model.coverageVersion;
+                this.keyStatus = model.keyStatus;
+                this.maskedKeyId = model.maskedKeyId;
+                this.mode = model.mode;
+                this.protectedProcessingEnabled = model.protectedProcessingEnabled;
+                this.protectedSearchEnabled = model.protectedSearchEnabled;
+                this.scope = model.scope;
+            } 
+
+            /**
+             * <p>The version of the verified coverage list.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>kb-customer-envelope-index-v1</p>
+             */
+            public Builder coverageVersion(String coverageVersion) {
+                this.coverageVersion = coverageVersion;
+                return this;
+            }
+
+            /**
+             * <p>The details return AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, or DEPENDENCY_UNAVAILABLE based on the current key usage probe. If real-time probing is not performed, PENDING_VERIFICATION is returned.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AVAILABLE</p>
+             */
+            public Builder keyStatus(String keyStatus) {
+                this.keyStatus = keyStatus;
+                return this;
+            }
+
+            /**
+             * <p>Only the masked key ID used for identification is returned.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>****b1c2d3</p>
+             */
+            public Builder maskedKeyId(String maskedKeyId) {
+                this.maskedKeyId = maskedKeyId;
+                return this;
+            }
+
+            /**
+             * <p>NONE indicates that resource-level KMS encryption is not enabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed keys.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CUSTOMER_MANAGED</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether protected processing is enabled for the resource. The key is still verified before processing.</p>
+             */
+            public Builder protectedProcessingEnabled(Boolean protectedProcessingEnabled) {
+                this.protectedProcessingEnabled = protectedProcessingEnabled;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether the published version of the knowledge base can be queried through the existing search endpoint. This is independent of the verification status of the physical encryption of index replicas.</p>
+             */
+            public Builder protectedSearchEnabled(Boolean protectedSearchEnabled) {
+                this.protectedSearchEnabled = protectedSearchEnabled;
+                return this;
+            }
+
+            /**
+             * <p>This field is omitted in NONE mode. UNVERIFIED indicates that the coverage is pending verification. ORIGINALS_ONLY indicates original files. ORIGINALS_AND_PROCESSING indicates original files and processed artifacts. OTS_BASE_TABLES_AND_OSS_BUCKET indicates the default encryption configuration for OTS base tables and OSS buckets.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ORIGINALS_ONLY</p>
+             */
+            public Builder scope(String scope) {
+                this.scope = scope;
+                return this;
+            }
+
+            public Encryption build() {
+                return new Encryption(this);
             } 
 
         } 
@@ -568,7 +763,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The stable product error code. Internal task identifiers, stack traces, or storage addresses are not returned.</p>
+             * <p>The stable product error code. Internal task identifiers, stacks, or storage addresses are not returned.</p>
              * 
              * <strong>example:</strong>
              * <p>ProcessingFailed</p>
@@ -579,7 +774,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The redacted error summary that can be displayed to users.</p>
+             * <p>The masked error summary that can be displayed to users.</p>
              * 
              * <strong>example:</strong>
              * <p>File parsing failed</p>
@@ -679,7 +874,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The metadata field name of the knowledge base within the workspace. It must be unique within the same schema and must not use reserved system control fields.</p>
+             * <p>The metadata field name of the knowledge base in the workspace. It must be unique within the same schema and cannot occupy system-reserved fields.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -691,7 +886,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, and DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not accepted.</p>
+             * <p>STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not accepted.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -703,7 +898,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fixed value or system variable name. The following variables are supported: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this API operation. The variable names are retained for EB compatibility.</p>
+             * <p>The fixed value or system variable name. The following variables are retained: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this operation, and the variable names are retained for EB compatibility.</p>
              * 
              * <strong>example:</strong>
              * <p>engineering</p>
@@ -714,7 +909,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>CONSTANT indicates a constant: if the value is not empty, a fixed value is used. If no value is configured, it is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and must not be overwritten by the customer. The schema cannot be modified after creation.</p>
+             * <p>CONSTANT indicates a constant: a fixed value is used when the value is not empty, and the value is assigned by the upload when no value is configured. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by the customer. The schema cannot be modified after creation.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -852,7 +1047,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>KEYWORD indicates keyword retrieval. VECTOR indicates vector retrieval. HYBRID indicates hybrid retrieval. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used to retrieve results.</p>
+             * <p>KEYWORD indicates keyword retrieval, VECTOR indicates vector retrieval, and HYBRID indicates hybrid retrieval. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</p>
              * 
              * <strong>example:</strong>
              * <p>HYBRID</p>
@@ -863,7 +1058,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>RRF indicates reciprocal rank fusion. WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the mode is HYBRID. Default value: RRF.</p>
+             * <p>The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The system default value is RRF.</p>
              * 
              * <strong>example:</strong>
              * <p>RRF</p>
@@ -874,7 +1069,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter applies to all three search modes. If explicitly specified in the request, it overrides this configuration. If neither is configured, the value is false.</p>
+             * <p>This parameter applies to all three search modes. An explicit specification in the request overrides this configuration. If neither is configured, the value is false.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -896,7 +1091,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The k parameter for RRF. Default value: 60. The value must be greater than 0.</p>
+             * <p>The k parameter for RRF. The system default value is 60. The value must be greater than 0.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -907,7 +1102,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A maximum of 100 results can be returned. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after permission and release version filtering.</p>
+             * <p>The maximum number of results to return is 100. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after filtering by permissions and published versions.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -918,7 +1113,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vector path weight for WEIGHTED. Default value: 0.7. The keyword path weight is 1 minus this value.</p>
+             * <p>The vector branch weight for WEIGHTED. The system default value is 0.7. The keyword branch weight is 1 minus this value.</p>
              * 
              * <strong>example:</strong>
              * <p>0.7</p>
@@ -957,6 +1152,9 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("embeddingModel")
         private String embeddingModel;
 
+        @com.aliyun.core.annotation.NameInMap("encryption")
+        private Encryption encryption;
+
         @com.aliyun.core.annotation.NameInMap("knowledgeBaseId")
         private String knowledgeBaseId;
 
@@ -993,6 +1191,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             this.description = builder.description;
             this.embeddingDimension = builder.embeddingDimension;
             this.embeddingModel = builder.embeddingModel;
+            this.encryption = builder.encryption;
             this.knowledgeBaseId = builder.knowledgeBaseId;
             this.lastError = builder.lastError;
             this.metadataSchema = builder.metadataSchema;
@@ -1046,6 +1245,13 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
          */
         public String getEmbeddingModel() {
             return this.embeddingModel;
+        }
+
+        /**
+         * @return encryption
+         */
+        public Encryption getEncryption() {
+            return this.encryption;
         }
 
         /**
@@ -1124,6 +1330,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             private String description; 
             private Integer embeddingDimension; 
             private String embeddingModel; 
+            private Encryption encryption; 
             private String knowledgeBaseId; 
             private LastError lastError; 
             private java.util.List<MetadataSchema> metadataSchema; 
@@ -1144,6 +1351,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
                 this.description = model.description;
                 this.embeddingDimension = model.embeddingDimension;
                 this.embeddingModel = model.embeddingModel;
+                this.encryption = model.encryption;
                 this.knowledgeBaseId = model.knowledgeBaseId;
                 this.lastError = model.lastError;
                 this.metadataSchema = model.metadataSchema;
@@ -1157,7 +1365,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The valid configuration with default values resolved. It only affects subsequently uploaded or explicitly reprocessed assets.</p>
+             * <p>The valid configuration with parsed default values. This configuration only affects subsequently uploaded or explicitly reprocessed assets.</p>
              */
             public Builder chunkConfiguration(ChunkConfiguration chunkConfiguration) {
                 this.chunkConfiguration = chunkConfiguration;
@@ -1165,7 +1373,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time in ISO 8601 UTC format.</p>
+             * <p>The ISO 8601 UTC time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-27T02:00:00Z</p>
@@ -1187,7 +1395,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective vector dimensions. Default value: 1024. It cannot be modified after creation.</p>
+             * <p>The effective vector dimensions. Default value: 1024. This value cannot be modified after creation.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>
@@ -1198,7 +1406,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the effective model. It cannot be modified after creation. Default value: text-embedding-v4.</p>
+             * <p>The name of the effective model. This value cannot be modified after creation. Default value: text-embedding-v4.</p>
              * 
              * <strong>example:</strong>
              * <p>text-embedding-v4</p>
@@ -1209,7 +1417,15 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The stable knowledge base ID generated by the platform. It is persistently bound to the tenantId and workspaceId. Queries and modifications must verify all three IDs simultaneously. Access based solely on the knowledge base ID is not allowed.</p>
+             * <p>The masked configuration for the customer-managed key knowledge base. Query the details for the real-time key usage status.</p>
+             */
+            public Builder encryption(Encryption encryption) {
+                this.encryption = encryption;
+                return this;
+            }
+
+            /**
+             * <p>The stable knowledge base ID generated by the platform. This ID is persistently bound to the tenantId and workspaceId. Queries and modifications must validate all three identifiers simultaneously. Access based solely on the ID is not allowed.</p>
              * 
              * <strong>example:</strong>
              * <p>kb-001</p>
@@ -1220,7 +1436,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The redacted error summary for failed lifecycle operations.</p>
+             * <p>The masked error summary when a lifecycle operation fails.</p>
              */
             public Builder lastError(LastError lastError) {
                 this.lastError = lastError;
@@ -1228,7 +1444,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metadata schema is determined during creation and cannot be modified afterward. It includes constant or system variable configurations.</p>
+             * <p>The metadata schema is determined upon creation and cannot be modified after creation. It includes constant or system variable configurations.</p>
              */
             public Builder metadataSchema(java.util.List<MetadataSchema> metadataSchema) {
                 this.metadataSchema = metadataSchema;
@@ -1247,7 +1463,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region where the knowledge base is located. This is consistent with the associated workspace and is maintained by the server.</p>
+             * <p>The region where the knowledge base is located. It is consistent with the workspace to which it belongs and is maintained by the server.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -1258,7 +1474,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The valid search configuration with platform default values resolved. It can be overridden by a single search request.</p>
+             * <p>The valid search configuration with parsed platform default values. This configuration can be overridden by a single search request.</p>
              */
             public Builder searchConfiguration(SearchConfiguration searchConfiguration) {
                 this.searchConfiguration = searchConfiguration;
@@ -1266,7 +1482,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the knowledge base is being created. Active indicates that the knowledge base is created. CreateFailed indicates that the creation failed. A deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, ListKnowledgeBases no longer displays the resource, and the system continues to clean up the resource in the background. For the cause of a creation failure, see lastError.</p>
+             * <p>The lifecycle status. You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress: Creating indicates that the creation is in progress, Active indicates that the creation is successful, and CreateFailed indicates that the creation failed. A deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion is accepted, GetKnowledgeBase returns a resource not found error, ListKnowledgeBases no longer displays the resource, and the backend continues the cleanup process. For the cause of a creation failure, refer to lastError.</p>
              * 
              * <strong>example:</strong>
              * <p>Active</p>
@@ -1277,7 +1493,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It is consistent with the tenant of the workspace to which the knowledge base belongs. Client-specified or modified values are not accepted.</p>
+             * <p>The read-only tenant ownership. This value is parsed by Magic based on the trusted gateway call identity and bound during creation. It matches the tenant of the associated workspace. Client-specified values or modifications are not accepted.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123456</p>
@@ -1288,7 +1504,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time in ISO 8601 UTC format.</p>
+             * <p>The ISO 8601 UTC time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-27T02:05:00Z</p>

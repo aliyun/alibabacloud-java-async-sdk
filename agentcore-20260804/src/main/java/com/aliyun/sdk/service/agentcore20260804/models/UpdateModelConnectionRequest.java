@@ -221,7 +221,7 @@ public class UpdateModelConnectionRequest extends Request {
             }
 
             /**
-             * <p>The model ID in the fallback connection.</p>
+             * <p>The ID of the model in the fallback connection.</p>
              * 
              * <strong>example:</strong>
              * <p>model-1</p>
@@ -291,7 +291,7 @@ public class UpdateModelConnectionRequest extends Request {
             } 
 
             /**
-             * <p>The fallback target. A value of null clears the target but retains the switch status.</p>
+             * <p>The fallback target. A value of null indicates that the target is cleared, but the switch is retained.</p>
              */
             public Builder target(Target target) {
                 this.target = target;
@@ -377,7 +377,7 @@ public class UpdateModelConnectionRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the fallback policy is enabled. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.</p>
+             * <p>The enablement switch. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -431,7 +431,7 @@ public class UpdateModelConnectionRequest extends Request {
             } 
 
             /**
-             * <p>The maximum number of retries. Valid values: 1 to 10. This number does not include the initial call.</p>
+             * <p>The number of retries. Valid values: 1 to 10. This number does not include the initial call.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -509,7 +509,7 @@ public class UpdateModelConnectionRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the timeout policy is enabled. If this parameter is missing, the original value is retained.</p>
+             * <p>The switch. If this parameter is missing, the original value is retained.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -563,7 +563,7 @@ public class UpdateModelConnectionRequest extends Request {
             } 
 
             /**
-             * <p>The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit.</p>
+             * <p>The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit for this item.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -641,7 +641,7 @@ public class UpdateModelConnectionRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the timeout policy is enabled. If this parameter is missing, the original value is retained.</p>
+             * <p>The switch. If this parameter is missing, the original value is retained.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -869,7 +869,7 @@ public class UpdateModelConnectionRequest extends Request {
             } 
 
             /**
-             * <p>The list of API keys used to access the upstream model service. The list must contain at least one non-empty value. When submitted, the provided list completely replaces all existing keys. If omitted or set to null, the original key list is retained.</p>
+             * <p>The list of API keys used to access the upstream model service. The list must contain at least one non-empty value. When submitted, the provided list completely replaces all existing keys. If this parameter is omitted or set to null, the original key list is retained.</p>
              */
             public Builder apiKeys(java.util.List<String> apiKeys) {
                 this.apiKeys = apiKeys;
@@ -899,7 +899,7 @@ public class UpdateModelConnectionRequest extends Request {
             }
 
             /**
-             * <p>The model governance configurations. Only the policies provided in this request are updated. Omitted policies remain unchanged. The enabled parameter of each policy controls whether the policy is enabled or disabled. When config is provided, it completely replaces the parameters of the policy.</p>
+             * <p>The model governance configurations. Only the policies provided in this request are updated. Omitted policies remain unchanged. The enabled property of each policy controls whether it is started or stopped. When the config property is provided, it completely replaces the parameters of the policy.</p>
              */
             public Builder governance(Governance governance) {
                 this.governance = governance;
@@ -907,7 +907,7 @@ public class UpdateModelConnectionRequest extends Request {
             }
 
             /**
-             * <p>The name of the model connection. The length is 1 to 128 non-whitespace characters.</p>
+             * <p>The name of the model connection, which must be 1 to 128 non-whitespace characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>name</p>
@@ -918,7 +918,7 @@ public class UpdateModelConnectionRequest extends Request {
             }
 
             /**
-             * <p>The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not provided during model creation for the connection, this default value is used.</p>
+             * <p>The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.</p>
              * 
              * <strong>example:</strong>
              * <p>OpenAI/v1</p>
@@ -929,7 +929,7 @@ public class UpdateModelConnectionRequest extends Request {
             }
 
             /**
-             * <p>The model provider type. You can query predefined providers by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders">ListPredefinedModelProviders</a>. Custom, anthropic, and gemini are also supported.</p>
+             * <p>The type of the model provider. You can query predefined providers by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders">ListPredefinedModelProviders</a>. The custom, anthropic, and gemini types are also supported.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen</p>

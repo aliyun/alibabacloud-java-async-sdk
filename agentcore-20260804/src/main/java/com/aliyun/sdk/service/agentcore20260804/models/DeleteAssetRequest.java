@@ -90,7 +90,7 @@ public class DeleteAssetRequest extends Request {
         } 
 
         /**
-         * <p>The AgentCore workspace ID. Magic resolves the tenant ID from the identity of the trusted gateway call and verifies workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed by using only the knowledge base ID.</p>
+         * <p>Magic resolves the tenantId from the trusted gateway to verify workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. You cannot perform cross-tenant queries by using only knowledgeBaseId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

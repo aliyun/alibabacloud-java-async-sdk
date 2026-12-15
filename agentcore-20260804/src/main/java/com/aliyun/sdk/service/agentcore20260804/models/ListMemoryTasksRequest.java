@@ -158,7 +158,7 @@ public class ListMemoryTasksRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -170,7 +170,7 @@ public class ListMemoryTasksRequest extends Request {
         }
 
         /**
-         * <p>The pagination token returned for the same resource and filter conditions.</p>
+         * <p>The cursor returned for the same resource and filter conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwMH0=</p>

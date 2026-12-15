@@ -273,12 +273,16 @@ public class UpdateAgentIMChannelRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("enabled")
         private Boolean enabled;
 
+        @com.aliyun.core.annotation.NameInMap("protocolType")
+        private String protocolType;
+
         @com.aliyun.core.annotation.NameInMap("serviceEndpointId")
         private String serviceEndpointId;
 
         private UpdateAgentIMChannelRequestBody(Builder builder) {
             this.channelConfig = builder.channelConfig;
             this.enabled = builder.enabled;
+            this.protocolType = builder.protocolType;
             this.serviceEndpointId = builder.serviceEndpointId;
         }
 
@@ -305,6 +309,13 @@ public class UpdateAgentIMChannelRequest extends Request {
         }
 
         /**
+         * @return protocolType
+         */
+        public String getProtocolType() {
+            return this.protocolType;
+        }
+
+        /**
          * @return serviceEndpointId
          */
         public String getServiceEndpointId() {
@@ -314,6 +325,7 @@ public class UpdateAgentIMChannelRequest extends Request {
         public static final class Builder {
             private ChannelConfig channelConfig; 
             private Boolean enabled; 
+            private String protocolType; 
             private String serviceEndpointId; 
 
             private Builder() {
@@ -322,11 +334,12 @@ public class UpdateAgentIMChannelRequest extends Request {
             private Builder(UpdateAgentIMChannelRequestBody model) {
                 this.channelConfig = model.channelConfig;
                 this.enabled = model.enabled;
+                this.protocolType = model.protocolType;
                 this.serviceEndpointId = model.serviceEndpointId;
             } 
 
             /**
-             * <p>The channel behavior configuration. This configuration is fully replaced when passed. An empty object indicates that the default values are restored.</p>
+             * <p>The channel behavior configuration. If provided, it fully replaces the existing configuration. An empty object restores the default values.</p>
              */
             public Builder channelConfig(ChannelConfig channelConfig) {
                 this.channelConfig = channelConfig;
@@ -338,6 +351,17 @@ public class UpdateAgentIMChannelRequest extends Request {
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
+                return this;
+            }
+
+            /**
+             * <p>Optional. If omitted, the original protocol is retained. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after saving.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OPENAI_CHAT_COMPLETIONS</p>
+             */
+            public Builder protocolType(String protocolType) {
+                this.protocolType = protocolType;
                 return this;
             }
 

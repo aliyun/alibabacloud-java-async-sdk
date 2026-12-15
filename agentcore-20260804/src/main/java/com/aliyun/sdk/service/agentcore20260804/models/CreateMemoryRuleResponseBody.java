@@ -241,7 +241,7 @@ public class CreateMemoryRuleResponseBody extends TeaModel {
              * <p>The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.</p>
              * 
              * <strong>example:</strong>
-             * <p>Retain only long-term preferences explicitly expressed by users</p>
+             * <p>Retain only long-term preferences explicitly expressed by the user</p>
              */
             public Builder instruction(String instruction) {
                 this.instruction = instruction;
@@ -420,7 +420,7 @@ public class CreateMemoryRuleResponseBody extends TeaModel {
              * <p>description</p>
              * 
              * <strong>example:</strong>
-             * <p>Extract long-term preferences explicitly expressed by users</p>
+             * <p>Extract long-term preferences explicitly expressed by the user</p>
              */
             public Builder description(String description) {
                 this.description = description;

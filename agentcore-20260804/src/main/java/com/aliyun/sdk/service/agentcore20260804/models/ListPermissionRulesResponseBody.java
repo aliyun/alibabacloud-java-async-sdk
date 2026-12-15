@@ -188,7 +188,7 @@ public class ListPermissionRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of results returned in this response.</p>
+         * <p>The maximum number of entries returned in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -240,7 +240,7 @@ public class ListPermissionRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of rules that match the criteria.</p>
+         * <p>The total number of rules that meet the conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -575,7 +575,7 @@ public class ListPermissionRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rule source details.</p>
+             * <p>The details of the rule source.</p>
              * 
              * <strong>example:</strong>
              * <p>EXPLICIT</p>

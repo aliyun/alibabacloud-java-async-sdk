@@ -158,7 +158,7 @@ public class ListModelConnectionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business status code. A value of SUCCESS indicates success.</p>
+         * <p>The business status code. The value is SUCCESS if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -169,7 +169,7 @@ public class ListModelConnectionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. A value of 200 indicates success.</p>
+         * <p>The HTTP status code. The value is 200 if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -188,7 +188,7 @@ public class ListModelConnectionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries to return per page. Valid values: 0 to 100. Default value: 10. If this parameter is not specified or is set to 0, the default value is used.</p>
+         * <p>The maximum number of entries to return on a single page. Valid values: 0 to 100. Default value: 10. If this parameter is not specified or is set to 0, the default value is used.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -210,7 +210,7 @@ public class ListModelConnectionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token. Pass the token returned in the previous response to query the next page. If the response is empty, no more pages are available.</p>
+         * <p>The pagination token. Pass the token returned in the previous request to retrieve the next page. An empty response indicates that no more pages are available.</p>
          * 
          * <strong>example:</strong>
          * <p>bW9kZWwtbWFuYWdlbWVudC1vZmZzZXQ6bW9kZWwtY29ubmVjdGlvbjoxMA</p>
@@ -609,7 +609,7 @@ public class ListModelConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of model summaries associated with the model connection.</p>
+             * <p>The list of summaries of models associated with the model connection.</p>
              */
             public Builder models(java.util.List<Models> models) {
                 this.models = models;
@@ -617,7 +617,7 @@ public class ListModelConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.</p>
+             * <p>The name of the model connection. The name must be 1 to 128 characters in length and cannot contain whitespace characters.</p>
              * 
              * <strong>example:</strong>
              * <p>name</p>
@@ -628,7 +628,7 @@ public class ListModelConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model invocation protocol. Currently, only OpenAI/v1 is supported. If this parameter is not specified when you create a model connection, this default value is used.</p>
+             * <p>The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.</p>
              * 
              * <strong>example:</strong>
              * <p>OpenAI/v1</p>
@@ -661,7 +661,7 @@ public class ListModelConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The failure summary returned when the model connection fails to be published, or when deletion fails but the status remains Deleting. This field is empty for other statuses.</p>
+             * <p>The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty in other states.</p>
              * 
              * <strong>example:</strong>
              * <p>GatewayOperationException</p>

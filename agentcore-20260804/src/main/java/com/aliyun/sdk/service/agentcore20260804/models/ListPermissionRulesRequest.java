@@ -224,7 +224,7 @@ public class ListPermissionRulesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results to return per page.</p>
+         * <p>The maximum number of entries to return per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

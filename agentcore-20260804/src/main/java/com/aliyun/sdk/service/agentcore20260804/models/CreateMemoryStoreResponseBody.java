@@ -130,7 +130,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the memory store.</p>
+         * <p>The memory store details.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -190,12 +190,168 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
      *
      * <p>CreateMemoryStoreResponseBody</p>
      */
+    public static class Encryption extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("coverageVersion")
+        private String coverageVersion;
+
+        @com.aliyun.core.annotation.NameInMap("keyStatus")
+        private String keyStatus;
+
+        @com.aliyun.core.annotation.NameInMap("maskedKeyId")
+        private String maskedKeyId;
+
+        @com.aliyun.core.annotation.NameInMap("mode")
+        private String mode;
+
+        @com.aliyun.core.annotation.NameInMap("scope")
+        private String scope;
+
+        private Encryption(Builder builder) {
+            this.coverageVersion = builder.coverageVersion;
+            this.keyStatus = builder.keyStatus;
+            this.maskedKeyId = builder.maskedKeyId;
+            this.mode = builder.mode;
+            this.scope = builder.scope;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Encryption create() {
+            return builder().build();
+        }
+
+        /**
+         * @return coverageVersion
+         */
+        public String getCoverageVersion() {
+            return this.coverageVersion;
+        }
+
+        /**
+         * @return keyStatus
+         */
+        public String getKeyStatus() {
+            return this.keyStatus;
+        }
+
+        /**
+         * @return maskedKeyId
+         */
+        public String getMaskedKeyId() {
+            return this.maskedKeyId;
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        /**
+         * @return scope
+         */
+        public String getScope() {
+            return this.scope;
+        }
+
+        public static final class Builder {
+            private String coverageVersion; 
+            private String keyStatus; 
+            private String maskedKeyId; 
+            private String mode; 
+            private String scope; 
+
+            private Builder() {
+            } 
+
+            private Builder(Encryption model) {
+                this.coverageVersion = model.coverageVersion;
+                this.keyStatus = model.keyStatus;
+                this.maskedKeyId = model.maskedKeyId;
+                this.mode = model.mode;
+                this.scope = model.scope;
+            } 
+
+            /**
+             * <p>The version of the verified coverage list.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>memory-common-pool-memories-ots-v1</p>
+             */
+            public Builder coverageVersion(String coverageVersion) {
+                this.coverageVersion = coverageVersion;
+                return this;
+            }
+
+            /**
+             * <p>The authorization and availability status of the customer key. For the real-time status, refer to the details.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AVAILABLE</p>
+             */
+            public Builder keyStatus(String keyStatus) {
+                this.keyStatus = keyStatus;
+                return this;
+            }
+
+            /**
+             * <p>The masked ID of the customer-managed key.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>****abcdef</p>
+             */
+            public Builder maskedKeyId(String maskedKeyId) {
+                this.maskedKeyId = maskedKeyId;
+                return this;
+            }
+
+            /**
+             * <p>The encryption mode. NONE indicates that resource-level KMS encryption is not enabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed encryption.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>NONE</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            /**
+             * <p>This field is omitted in NONE mode. OTS_BASE_TABLES indicates that independent base tables have passed verification. UNVERIFIED indicates that the coverage is pending verification.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OTS_BASE_TABLES</p>
+             */
+            public Builder scope(String scope) {
+                this.scope = scope;
+                return this;
+            }
+
+            public Encryption build() {
+                return new Encryption(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateMemoryStoreResponseBody} extends {@link TeaModel}
+     *
+     * <p>CreateMemoryStoreResponseBody</p>
+     */
     public static class Data extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("createdAt")
         private String createdAt;
 
         @com.aliyun.core.annotation.NameInMap("description")
         private String description;
+
+        @com.aliyun.core.annotation.NameInMap("encryption")
+        private Encryption encryption;
 
         @com.aliyun.core.annotation.NameInMap("eventCount")
         private Long eventCount;
@@ -224,6 +380,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         private Data(Builder builder) {
             this.createdAt = builder.createdAt;
             this.description = builder.description;
+            this.encryption = builder.encryption;
             this.eventCount = builder.eventCount;
             this.extractInstructions = builder.extractInstructions;
             this.memoryCount = builder.memoryCount;
@@ -254,6 +411,13 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
          */
         public String getDescription() {
             return this.description;
+        }
+
+        /**
+         * @return encryption
+         */
+        public Encryption getEncryption() {
+            return this.encryption;
         }
 
         /**
@@ -315,6 +479,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         public static final class Builder {
             private String createdAt; 
             private String description; 
+            private Encryption encryption; 
             private Long eventCount; 
             private String extractInstructions; 
             private Long memoryCount; 
@@ -330,6 +495,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
             private Builder(Data model) {
                 this.createdAt = model.createdAt;
                 this.description = model.description;
+                this.encryption = model.encryption;
                 this.eventCount = model.eventCount;
                 this.extractInstructions = model.extractInstructions;
                 this.memoryCount = model.memoryCount;
@@ -355,7 +521,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
              * <p>The description of the memory store.</p>
              * 
              * <strong>example:</strong>
-             * <p>Used to store the long-term preferences of users</p>
+             * <p>Saves long-term user preferences</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -363,7 +529,15 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of events. You can query this value by calling GetMemoryStore.</p>
+             * <p>The encryption mode and verified coverage of the current memory store.</p>
+             */
+            public Builder encryption(Encryption encryption) {
+                this.encryption = encryption;
+                return this;
+            }
+
+            /**
+             * <p>The number of events. You can call GetMemoryStore to query this value.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -377,7 +551,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
              * <p>The custom extraction instructions.</p>
              * 
              * <strong>example:</strong>
-             * <p>Extract only long-term preferences explicitly expressed by users</p>
+             * <p>Extract only long-term preferences explicitly expressed by the user</p>
              */
             public Builder extractInstructions(String extractInstructions) {
                 this.extractInstructions = extractInstructions;
@@ -385,7 +559,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of valid memories. You can query this value by calling GetMemoryStore.</p>
+             * <p>The number of valid memories. You can call GetMemoryStore to query this value.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -429,7 +603,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last updated time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+             * <p>The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-23T10:05:00Z</p>

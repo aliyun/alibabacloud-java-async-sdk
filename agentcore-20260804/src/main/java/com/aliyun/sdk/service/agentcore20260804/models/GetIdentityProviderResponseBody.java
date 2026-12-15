@@ -263,7 +263,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This parameter is required when manually filled in. Queries return short names.</p>
+             * <p>The SAML binding type, which can be HTTP-Redirect or HTTP-POST. This parameter is required when manually filled in. Queries return the short name.</p>
              * 
              * <strong>example:</strong>
              * <p>HTTP-Redirect</p>
@@ -274,7 +274,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is required when manually filled in. It must be non-empty and contain a maximum of 2,048 characters. Existing configurations do not support replacement. It is different from the Entity ID queried by the service provider (SP).</p>
+             * <p>The entity identifier of the identity provider (IdP). This parameter is required when manually filled in, must be non-empty, and cannot exceed 2,048 characters. Existing configurations do not support replacement. This is different from our Entity ID queried by the service provider (SP).</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/entity">https://idp.example.com/entity</a></p>
@@ -285,7 +285,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.</p>
+             * <p>The single sign-on (SSO) URL of the IdP. This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/sso">https://idp.example.com/sso</a></p>
@@ -296,7 +296,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual switch value is Enabled or Disabled, which is not equivalent to the expected loginEnabled value saved in AC.</p>
+             * <p>The actual switch value is Enabled or Disabled, which differs from the expected loginEnabled value saved in AC.</p>
              * 
              * <strong>example:</strong>
              * <p>Enabled</p>
@@ -486,7 +486,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is required when manually filled in. It must be non-empty and contain a maximum of 2,048 characters. Existing configurations do not support replacement. It is different from the Entity ID queried by the service provider (SP).</p>
+             * <p>The entity identifier of the identity provider (IdP). This parameter is required when manually filled in, must be non-empty, and cannot exceed 2,048 characters. Existing configurations do not support replacement. This is different from our Entity ID queried by the service provider (SP).</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/entity">https://idp.example.com/entity</a></p>
@@ -497,7 +497,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.</p>
+             * <p>The single sign-on (SSO) URL of the IdP. This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/sso">https://idp.example.com/sso</a></p>
@@ -750,7 +750,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether PKCE is enabled. Default value: true. It must be set to true when no client authentication is used.</p>
+             * <p>Specifies whether PKCE is required. Default value: true. This parameter must be set to true when client authentication is not used.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -761,7 +761,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>An array of strings that must contain openid. The default values are openid, profile, and email.</p>
+             * <p>An array of strings that must include openid. Default values: openid, profile, and email.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;openid&quot;,&quot;profile&quot;,&quot;email&quot;]</p>
@@ -1108,7 +1108,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether PKCE is enabled. Default value: true. It must be set to true when no client authentication is used.</p>
+             * <p>Specifies whether PKCE is required. Default value: true. This parameter must be set to true when client authentication is not used.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1119,7 +1119,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>An array of strings that must contain openid. The default values are openid, profile, and email.</p>
+             * <p>An array of strings that must include openid. Default values: openid, profile, and email.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;openid&quot;,&quot;profile&quot;,&quot;email&quot;]</p>
@@ -1259,7 +1259,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This parameter is required when manually filled in. Queries return short names.</p>
+             * <p>The SAML binding type, which can be HTTP-Redirect or HTTP-POST. This parameter is required when manually filled in. Queries return the short name.</p>
              * 
              * <strong>example:</strong>
              * <p>HTTP-Redirect</p>
@@ -1270,7 +1270,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is required when manually filled in. It must be non-empty and contain a maximum of 2,048 characters. Existing configurations do not support replacement. It is different from the Entity ID queried by the service provider (SP).</p>
+             * <p>The entity identifier of the identity provider (IdP). This parameter is required when manually filled in, must be non-empty, and cannot exceed 2,048 characters. Existing configurations do not support replacement. This is different from our Entity ID queried by the service provider (SP).</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/entity">https://idp.example.com/entity</a></p>
@@ -1281,7 +1281,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.</p>
+             * <p>The single sign-on (SSO) URL of the IdP. This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/sso">https://idp.example.com/sso</a></p>
@@ -1292,7 +1292,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>When manually filled in, a non-empty array is required, using PEM X.509 certificate text. The current validity period is verified, and a maximum of two certificates are allowed after deduplication.</p>
+             * <p>The list of IdP signing certificates. When manually filled in, a non-empty array is required, and PEM X.509 certificate text must be used. The current validity period is verified, and a maximum of two certificates are allowed after deduplication.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;-----BEGIN CERTIFICATE-----\nMIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQEL\nBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoX\nDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjAN\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8\noGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYN\nW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbY\nEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Ok\nkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0E\nBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQAB\nMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUW\nld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImca\nWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTq\nP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjoc\nJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdV\njfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5\n-----END CERTIFICATE-----&quot;]</p>
@@ -1362,7 +1362,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>When the mode is SelectedDepartments, this list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.</p>
+             * <p>The list of department IDs. When the mode is SelectedDepartments, the list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;10001&quot;]</p>
@@ -1373,7 +1373,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scope mode. Valid values: AllAuthorized (all authorized scopes, limited by application address book authorization) and SelectedDepartments (selected departments and all their sub-departments). A valid mode must be provided when explicitly submitting syncScope and is verified by the backend.</p>
+             * <p>The scope mode. AllAuthorized indicates all authorized scopes, which are subject to the authorization restrictions of the application address book. SelectedDepartments indicates the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.</p>
              * 
              * <strong>example:</strong>
              * <p>SelectedDepartments</p>
@@ -1625,7 +1625,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The actual SAML configuration is read back on demand only in GetIdentityProvider. SCIM queries and preparations return the actual received status and URLs.</p>
+             * <p>The actual SAML configuration is retrieved on demand only by GetIdentityProvider. SCIM queries and preparations return the actual received status and URLs.</p>
              */
             public Builder configuration(Configuration configuration) {
                 this.configuration = configuration;
@@ -1677,7 +1677,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether workspace users are allowed to log on through this external identity provider.</p>
+             * <p>Specifies whether workspace users are allowed to log on through the external identity provider.</p>
              */
             public Builder loginEnabled(Boolean loginEnabled) {
                 this.loginEnabled = loginEnabled;
@@ -1701,7 +1701,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security summary queried in real time from AgentIdentity. It does not contain secrets, private keys, or JIT fields. It can be empty when it is not configured or during unbinding.</p>
+             * <p>The security summary queried in real time from AgentIdentity. It does not contain secrets, private keys, or JIT fields. It can be empty when not configured or during unbinding.</p>
              */
             public Builder oidcConfiguration(OidcConfiguration oidcConfiguration) {
                 this.oidcConfiguration = oidcConfiguration;
@@ -1709,7 +1709,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Currently, only SAML is supported. This parameter may not be returned when no valid configuration is saved. Placeholder initialization with OIDC is not supported.</p>
+             * <p>The logon protocol. Currently, only SAML is supported. This parameter may not be returned when no valid configuration is saved. Initialization with OIDC placeholders is not supported.</p>
              * 
              * <strong>example:</strong>
              * <p>SAML</p>
@@ -1720,7 +1720,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The input supports either XML or complete manual entry. Queries return standardized configurations and do not echo the original XML. This parameter can be omitted when not configured.</p>
+             * <p>The SAML logon configuration. The input supports either XML or complete manual entry. Queries return the standardized configuration and do not echo the original XML. This parameter can be omitted when not configured.</p>
              */
             public Builder saml(Saml saml) {
                 this.saml = saml;
@@ -1750,7 +1750,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether organization member synchronization is enabled. When enabled, organization members are synchronized as workspace users by this external identity provider.</p>
+             * <p>Specifies whether organization member synchronization is enabled. When enabled, organization members are synchronized as workspace users by the external identity provider.</p>
              */
             public Builder syncEnabled(Boolean syncEnabled) {
                 this.syncEnabled = syncEnabled;

@@ -130,7 +130,7 @@ public class GetServiceEndpointApiKeyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the currently effective API key for the service endpoint.</p>
+         * <p>The information about the currently active API key for the service endpoint.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -302,7 +302,7 @@ public class GetServiceEndpointApiKeyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The currently effective API key for the service endpoint. The service reads this value in real time from the gateway consumer, and AgentCore does not persist the plaintext. When calling the service endpoint, place this value in the request header specified by apiKeyName. Do not log this value or expose it in public configurations.</p>
+             * <p>The currently active API key for the service endpoint. The service reads this value in real time from the gateway consumer. AgentCore does not persist this plaintext value. When calling the service endpoint, place this value in the request header specified by apiKeyName. Do not log this value or expose it in public configurations.</p>
              * 
              * <strong>example:</strong>
              * <p>example-api-key-value</p>
@@ -324,7 +324,7 @@ public class GetServiceEndpointApiKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the HTTP request header used to deliver the API key. The value is fixed to x-api-key.</p>
+             * <p>The name of the HTTP request header used to deliver the API key. Currently, this is fixed to x-api-key.</p>
              * 
              * <strong>example:</strong>
              * <p>x-api-key</p>
@@ -335,7 +335,7 @@ public class GetServiceEndpointApiKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The delivery location of the API key. The value is fixed to Header, which indicates that the API key is delivered through an HTTP request header.</p>
+             * <p>The delivery location of the API key. Currently, this is fixed to Header, which indicates that the API key is delivered through an HTTP request header.</p>
              * 
              * <strong>example:</strong>
              * <p>Header</p>
@@ -346,7 +346,7 @@ public class GetServiceEndpointApiKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The authentication type of the service endpoint. Valid values: NONE (authentication is not enabled) and API_KEY (API key authentication is used). This operation is successful only when the authentication type is API_KEY. Therefore, a successful response always returns API_KEY.</p>
+             * <p>The authentication type of the service endpoint. Valid values: NONE (authentication is not enabled) and API_KEY (API key authentication is used). This operation succeeds only when the authentication type is API_KEY. Therefore, a successful response always returns API_KEY.</p>
              * 
              * <strong>example:</strong>
              * <p>API_KEY</p>

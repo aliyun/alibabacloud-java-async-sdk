@@ -89,7 +89,7 @@ public class ListKnowledgeBasesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AgentCore workspace. The system resolves the tenant ID from the trusted gateway and verifies workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries by using only the knowledge base ID are not supported.</p>
+         * <p>Magic resolves the tenant ID from the trusted gateway call identity and verifies workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. You cannot perform cross-tenant queries by using only the knowledge base ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class ListKnowledgeBasesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records to return per page. Valid values: 0 to 100. If you do not specify this parameter or set it to 0, the default value 20 is used.</p>
+         * <p>If this parameter is not specified or is set to 0, the default value of 20 is used. Valid values: 0 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -114,7 +114,7 @@ public class ListKnowledgeBasesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token for the next page. Do not specify this parameter for the first query. For subsequent queries, set this parameter to the nextToken value returned in the previous response.</p>
+         * <p>Do not specify this parameter for the first query. For subsequent queries, specify the nextToken value returned in the previous response.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwfQ==</p>

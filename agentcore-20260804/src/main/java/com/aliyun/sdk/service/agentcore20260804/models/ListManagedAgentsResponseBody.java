@@ -158,7 +158,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business status code. The value is SUCCESS if the request is successful.</p>
+         * <p>The business status code. A value of SUCCESS indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -169,7 +169,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. The value is 200 if the request is successful.</p>
+         * <p>The HTTP status code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -213,7 +213,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next page. An empty value indicates that the last page is reached.</p>
+         * <p>The token for the next page. An empty value indicates that the end of the list is reached.</p>
          * 
          * <strong>example:</strong>
          * <p>next-token-1</p>
@@ -315,7 +315,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the connector account key record bound to qodercli, which is not the original service account key.</p>
+             * <p>The ID of the connector account key record bound to qodercli, not the original service account key.</p>
              * 
              * <strong>example:</strong>
              * <p>key-xxxx</p>
@@ -678,7 +678,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The inbound access method.</p>
+             * <p>The inbound access mode.</p>
              * 
              * <strong>example:</strong>
              * <p>API_KEY</p>

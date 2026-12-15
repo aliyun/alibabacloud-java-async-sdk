@@ -113,7 +113,7 @@ public class CreateMemoryStoreRequest extends Request {
         }
 
         /**
-         * <p>The client token.</p>
+         * <p>The client request token.</p>
          * 
          * <strong>example:</strong>
          * <p>memory-store-create-20260909-001</p>
@@ -137,9 +137,93 @@ public class CreateMemoryStoreRequest extends Request {
      *
      * <p>CreateMemoryStoreRequest</p>
      */
+    public static class Encryption extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("keyId")
+        private String keyId;
+
+        @com.aliyun.core.annotation.NameInMap("mode")
+        private String mode;
+
+        private Encryption(Builder builder) {
+            this.keyId = builder.keyId;
+            this.mode = builder.mode;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Encryption create() {
+            return builder().build();
+        }
+
+        /**
+         * @return keyId
+         */
+        public String getKeyId() {
+            return this.keyId;
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        public static final class Builder {
+            private String keyId; 
+            private String mode; 
+
+            private Builder() {
+            } 
+
+            private Builder(Encryption model) {
+                this.keyId = model.keyId;
+                this.mode = model.mode;
+            } 
+
+            /**
+             * <p>Required for the CUSTOMER_MANAGED mode. Specify a stable KMS key ID that belongs to the same account and region and has been authorized.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>key-example</p>
+             */
+            public Builder keyId(String keyId) {
+                this.keyId = keyId;
+                return this;
+            }
+
+            /**
+             * <p>The encryption mode. This parameter is required when encryption is specified. NONE indicates that resource-level KMS encryption is not enabled. Memory V2 also supports PLATFORM_MANAGED and CUSTOMER_MANAGED. The available modes depend on the workspace and deployment capabilities.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>NONE</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            public Encryption build() {
+                return new Encryption(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateMemoryStoreRequest} extends {@link TeaModel}
+     *
+     * <p>CreateMemoryStoreRequest</p>
+     */
     public static class CreateMemoryStoreRequestBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("description")
         private String description;
+
+        @com.aliyun.core.annotation.NameInMap("encryption")
+        private Encryption encryption;
 
         @com.aliyun.core.annotation.NameInMap("extractInstructions")
         private String extractInstructions;
@@ -150,6 +234,7 @@ public class CreateMemoryStoreRequest extends Request {
 
         private CreateMemoryStoreRequestBody(Builder builder) {
             this.description = builder.description;
+            this.encryption = builder.encryption;
             this.extractInstructions = builder.extractInstructions;
             this.memoryStoreName = builder.memoryStoreName;
         }
@@ -170,6 +255,13 @@ public class CreateMemoryStoreRequest extends Request {
         }
 
         /**
+         * @return encryption
+         */
+        public Encryption getEncryption() {
+            return this.encryption;
+        }
+
+        /**
          * @return extractInstructions
          */
         public String getExtractInstructions() {
@@ -185,6 +277,7 @@ public class CreateMemoryStoreRequest extends Request {
 
         public static final class Builder {
             private String description; 
+            private Encryption encryption; 
             private String extractInstructions; 
             private String memoryStoreName; 
 
@@ -193,6 +286,7 @@ public class CreateMemoryStoreRequest extends Request {
 
             private Builder(CreateMemoryStoreRequestBody model) {
                 this.description = model.description;
+                this.encryption = model.encryption;
                 this.extractInstructions = model.extractInstructions;
                 this.memoryStoreName = model.memoryStoreName;
             } 
@@ -201,7 +295,7 @@ public class CreateMemoryStoreRequest extends Request {
              * <p>The description of the memory store. The description can be up to 1,024 characters in length.</p>
              * 
              * <strong>example:</strong>
-             * <p>Used to store the long-term preferences of users</p>
+             * <p>Saves long-term user preferences</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -209,10 +303,18 @@ public class CreateMemoryStoreRequest extends Request {
             }
 
             /**
+             * <p>The encryption mode selected when creating the memory store. If encryption is omitted, the default value is NONE, which means Key Management Service (KMS) encryption is not enabled for the memory store.</p>
+             */
+            public Builder encryption(Encryption encryption) {
+                this.encryption = encryption;
+                return this;
+            }
+
+            /**
              * <p>The custom extraction instructions. The instructions can be up to 4,096 characters in length.</p>
              * 
              * <strong>example:</strong>
-             * <p>Extract only long-term preferences explicitly expressed by users</p>
+             * <p>Extract only long-term preferences explicitly expressed by the user</p>
              */
             public Builder extractInstructions(String extractInstructions) {
                 this.extractInstructions = extractInstructions;

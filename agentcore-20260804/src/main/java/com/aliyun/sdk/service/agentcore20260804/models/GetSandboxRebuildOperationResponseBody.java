@@ -119,7 +119,7 @@ public class GetSandboxRebuildOperationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result code of this API request. SUCCESS is returned for successful requests. Query the asynchronous task result separately.</p>
+         * <p>The result code of the API request. A successful request returns SUCCESS. Query the asynchronous task result separately.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -138,7 +138,7 @@ public class GetSandboxRebuildOperationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code corresponding to this API request.</p>
+         * <p>The HTTP status code corresponding to the API request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class GetSandboxRebuildOperationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The result description of this API request, which does not indicate that the asynchronous rebuild task is completed.</p>
+         * <p>The result message of the API request. This does not indicate that the asynchronous rebuild task is complete.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -160,7 +160,7 @@ public class GetSandboxRebuildOperationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID, which is used to locate this API call.</p>
+         * <p>The request ID, used to trace the API call.</p>
          * 
          * <strong>example:</strong>
          * <p>01A1BE93-46A7-1A2A-BD62-159FCDAA****</p>
@@ -171,7 +171,7 @@ public class GetSandboxRebuildOperationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether this API request is successful. A value of true does not mean that the sandbox rebuild is completed.</p>
+         * <p>Indicates whether the API request is successful. A value of true does not indicate that the sandbox rebuild is complete.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -248,7 +248,7 @@ public class GetSandboxRebuildOperationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The publicly displayable task error description. Retain the task ID for troubleshooting.</p>
+             * <p>The publicly displayable task error message. Keep the task ID for troubleshooting.</p>
              * 
              * <strong>example:</strong>
              * <p>The Sandbox rebuild did not complete. Contact support with the operation ID.</p>
@@ -344,7 +344,7 @@ public class GetSandboxRebuildOperationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The publicly displayable task error. Returned when the task fails, is canceled, or an override by subsequent operations occurs. This field can be empty in other states.</p>
+             * <p>The publicly displayable node error. This is returned when the node fails, is canceled, or is subject to override by What to do next. It can be empty in other states.</p>
              */
             public Builder error(Error error) {
                 this.error = error;
@@ -352,7 +352,7 @@ public class GetSandboxRebuildOperationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The initial rebuild task ID. Use the operationId returned by RebuildSandbox. Always use this ID to query the overall result subsequently, without switching to the ID of subsequent creation tasks.</p>
+             * <p>The initial rebuild task ID. Use the operationId returned by RebuildSandbox. Always use this ID to query the overall result. You do not need to switch to the ID of a subsequent creation task.</p>
              * 
              * <strong>example:</strong>
              * <p>01a1be92-7fa4-76b2-a871-b376d6d0****</p>
@@ -374,17 +374,7 @@ public class GetSandboxRebuildOperationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The overall rebuild status. Valid values:</p>
-             * <ul>
-             * <li>PENDING: Waiting to be processed.</li>
-             * <li>RUNNING: The task continues to execute.</li>
-             * <li>SUCCEEDED: Overall success.</li>
-             * <li>FAILED: Failed.</li>
-             * <li>CANCELED: Canceled.</li>
-             * <li>SUPERSEDED: A subsequent operation will override this task.</li>
-             * <li>UNKNOWN: Unable to confirm.
-             * Only SUCCEEDED indicates completion. UNKNOWN, missing status, or query exceptions must not be treated as success, and the rebuild must not be automatically resubmitted.</li>
-             * </ul>
+             * <p>The overall rebuild status. PENDING: waiting to be processed. RUNNING: execute. SUCCEEDED: overall success. FAILED: failed. CANCELED: canceled. SUPERSEDED: override by What to do next. UNKNOWN: unconfirmed. Only SUCCEEDED indicates completion. Do not treat UNKNOWN, a missing status, or query exceptions as success, and do not automatically recommit the rebuild.</p>
              * 
              * <strong>example:</strong>
              * <p>RUNNING</p>

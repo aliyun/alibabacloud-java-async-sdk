@@ -119,7 +119,7 @@ public class ListIdentityProviderSCIMCredentialsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business result code. If the call fails, use this code in combination with the HTTP status code and message for troubleshooting.</p>
+         * <p>The business result code. Use this code in combination with the HTTP status code and message to handle failures.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -130,7 +130,7 @@ public class ListIdentityProviderSCIMCredentialsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The operation result. For the result structure, see the response fields of this operation. The response of an asynchronous write operation indicates that the request is accepted, but does not guarantee that the background task is completed.</p>
+         * <p>The operation result. For the result structure, refer to the response fields of this operation. For asynchronous write operations, the response indicates that the request is accepted and does not guarantee that the background task is completed.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -138,7 +138,7 @@ public class ListIdentityProviderSCIMCredentialsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The processing status of the current request, which does not equate to the final result of the background task.</p>
+         * <p>The processing status of the current request. This does not indicate the final result of the background task.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class ListIdentityProviderSCIMCredentialsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request acceptance or error message. For asynchronous task results, check the corresponding query operation.</p>
+         * <p>The message indicating request acceptance or an error. Verify the asynchronous node result by calling the corresponding query operation.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -160,7 +160,7 @@ public class ListIdentityProviderSCIMCredentialsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID used to correlate the current call for troubleshooting. Retain this ID if the call fails.</p>
+         * <p>The request ID used to correlate this call for troubleshooting. Retain this ID if the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>request-example</p>
@@ -171,7 +171,7 @@ public class ListIdentityProviderSCIMCredentialsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the current request is processed successfully. For asynchronous writes, you must continue to query the task result even if this value is true.</p>
+         * <p>Indicates whether the current request was processed successfully. A value of true indicates that the request was successful. For asynchronous write operations, you must continue to query the task results.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -285,7 +285,7 @@ public class ListIdentityProviderSCIMCredentialsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time returned by AgentIdentity. Only credentials with the <code>Enabled</code> status that have not expired are considered available.</p>
+             * <p>The expiration time returned by AgentIdentity. Only credentials with the Enabled status that have not expired are considered available.</p>
              * 
              * <strong>example:</strong>
              * <p>2027-10-26T00:00:00Z</p>
@@ -296,7 +296,7 @@ public class ListIdentityProviderSCIMCredentialsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The credential status. Only credentials with the <code>Enabled</code> status that have not expired are considered available. This field is not the operationStatus of a SCIM task.</p>
+             * <p>The AgentIdentity credential status. Only credentials with the Enabled status that have not expired are considered available. This field is not the operationStatus of a SCIM task.</p>
              * 
              * <strong>example:</strong>
              * <p>READY</p>

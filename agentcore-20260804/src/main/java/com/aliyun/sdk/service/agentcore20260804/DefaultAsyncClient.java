@@ -214,7 +214,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</p>
+     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved upon acceptance, it enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, it resubmits using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain FAILED and are not requeued by Complete.</p>
      * 
      * @param request the request parameters of CompleteAssetUpload  CompleteAssetUploadRequest
      * @return CompleteAssetUploadResponse
@@ -235,7 +235,28 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Converts an MCP service installed from a marketplace template to free-edit mode to allow direct modification of the service configuration. After the conversion, the original source and tag information is retained, and the editing restrictions of the template are removed. The service no longer appears on the use case page corresponding to the template.</p>
+     * <p>逐片解密后校验原件大小和 SHA-256，验证通过后才登记资产。可用相同参数重试，提交成功后单独发起加工。</p>
+     * 
+     * @param request the request parameters of CompleteProtectedOriginalUpload  CompleteProtectedOriginalUploadRequest
+     * @return CompleteProtectedOriginalUploadResponse
+     */
+    @Override
+    public CompletableFuture<CompleteProtectedOriginalUploadResponse> completeProtectedOriginalUpload(CompleteProtectedOriginalUploadRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CompleteProtectedOriginalUpload").setMethod(HttpMethod.POST).setPathRegex("/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/{assetId}/original/complete").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CompleteProtectedOriginalUploadResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CompleteProtectedOriginalUploadResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Converts an MCP service installed from a marketplace template to free-edit mode so that you can directly modify the service configuration. After the conversion, the original source and tag information are retained, and the template editing restrictions are removed. The service no longer appears on the use case page associated with the template.</p>
      * 
      * @param request the request parameters of ConvertMcpToFreeEdit  ConvertMcpToFreeEditRequest
      * @return ConvertMcpToFreeEditResponse
@@ -407,17 +428,17 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <p>Creates an apiKey or mcpHeader credential in a workspace for agents or MCP to access external services.</p>
      * <h3>Credential types</h3>
      * <ul>
-     * <li>apiKey: credentialMetadata is a JSON string that contains only a non-empty apiKey. Do not submit resourceScope and resourceRefs.</li>
-     * <li>mcpHeader: credentialMetadata is a JSON string that contains a non-empty headers array. Each item contains a non-empty name and value, which are used to configure MCP request headers.</li>
+     * <li><code>apiKey</code>: <code>credentialMetadata</code> is a JSON string that contains only a non-empty <code>apiKey</code>. Do not submit <code>resourceScope</code> and <code>resourceRefs</code>.</li>
+     * <li><code>mcpHeader</code>: <code>credentialMetadata</code> is a JSON string that contains a non-empty <code>headers</code> array. Each item contains a non-empty <code>name</code> and <code>value</code>, which are used to configure MCP request headers.</li>
      * </ul>
      * <h3>MCP header scope</h3>
-     * <p>You must specify resourceScope when creating an mcpHeader credential:</p>
+     * <p>You must specify <code>resourceScope</code> when creating an <code>mcpHeader</code> credential:</p>
      * <ul>
-     * <li>ALL: Applies to all MCP services. Omit resourceRefs.</li>
-     * <li>SPECIFIED: Applies to specified MCP services. resourceRefs must be a non-empty array. For each item, set resourceType=mcpServer and specify resourceId.</li>
+     * <li><code>ALL</code>: Applies to all MCP services. Omit <code>resourceRefs</code>.</li>
+     * <li><code>SPECIFIED</code>: Applies to specified MCP services. <code>resourceRefs</code> must be a non-empty array. For each item, set <code>resourceType=mcpServer</code> and specify <code>resourceId</code>.</li>
      * </ul>
      * <h3>Subsequent queries</h3>
-     * <p>Use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential">GetCredential</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListCredentials">ListCredentials</a> to query credentials. For apiKey, a masked value is returned. For mcpHeader, only header names are returned, and header values are not returned.</p>
+     * <p>Use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential">GetCredential</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListCredentials">ListCredentials</a> to query credentials. For <code>apiKey</code>, a masked value is returned. For <code>mcpHeader</code>, only the header names are returned, and the header values are not returned.</p>
      * 
      * @param request the request parameters of CreateCredential  CreateCredentialRequest
      * @return CreateCredentialResponse
@@ -439,8 +460,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <p>Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the &quot;Custom Code / Image&quot; creation method in the console.</p>
-     * <h3>Before you begin</h3>
-     * <p>Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access your cloud resources.</p>
+     * <h3>Preparations</h3>
+     * <p>Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access user cloud resources.</p>
      * <h3>Select a deployment method</h3>
      * <table>
      * <thead>
@@ -462,7 +483,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td>artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code.</td>
      * </tr>
      * <tr>
-     * <td>artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If omitted, the default startup method of the image is used.</td>
+     * <td>artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If this parameter is omitted, the default startup method of the image is used.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
@@ -470,11 +491,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <ul>
      * <li>ZIP and TAR.GZ formats are supported. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</li>
      * <li>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active languageRuntime values.</li>
-     * <li>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>. Upload the file directly by using the upload method, URL, and request headers returned in the response, and then commit sourceUri.</li>
-     * <li>sourceUri supports oss:// or HTTPS object URLs with standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</li>
+     * <li>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file directly based on the upload method, URL, and request headers in the response, and then commit sourceUri.</li>
+     * <li>sourceUri supports oss:// or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</li>
      * <li>Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</li>
-     * <li>entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. For complex startup logic, write the logic into a script within the package.
-     * Sample request body for a code package (the runtime environment is subject to the query results):</li>
+     * <li>entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
+     * Sample request body for a code package (the runtime environment is subject to the query result):</li>
      * </ul>
      * <pre><code class="language-json">{
      *   &quot;name&quot;: &quot;code-agent&quot;,
@@ -515,11 +536,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td>type=vpc. Specify vpcId, vSwitchId, and securityGroupId.</td>
      * </tr>
      * <tr>
-     * <td>If repository authentication is required, provide both customImage.username and customImage.password. Omit both for anonymous access. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
+     * <td>If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>useImageCache=true applies only to ACR images. For custom images and code packages, set this field to false or omit it.</td>
+     * <td>useImageCache=true applies only to ACR images. For custom images and code packages, set this parameter to false or omit it.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
@@ -559,39 +580,39 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
      * </tr>
      * <tr>
-     * <td>When sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
+     * <td>If sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>When network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled field.</td>
+     * <td>If network is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding enabled field.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.</td>
+     * <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath must be an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overwrites.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>File mounting allows the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to authorize the access point first.</td>
+     * <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to complete the access point authorization first.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The path for OSS mounting must be a non-empty directory prefix in the bucket. The server for AgenticFS mounting is the AccessPoint domain name, without the protocol, port, or path. The path is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.</td>
+     * <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path must be an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Environment variable names must be non-empty and unique in the list. Values are strings, and empty strings are allowed. When configuring healthCheck, you must provide port. Omitting the health check means no configuration is applied. When configuring logging.sls, provide both non-empty project and logstore.</td>
+     * <td>Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring healthCheck, you must specify port. Omitting the health check means no configuration is applied. When configuring logging.sls, specify both non-empty project and logstore.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Query results and retries</h3>
-     * <p>A successful response indicates that the request is accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-     * You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR images and code packages. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.</p>
+     * <p>A successful response indicates that the request has been accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
+     * The clientToken query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. If the parameters are the same, the existing acceptance result is returned. Use a new token for different submission content.</p>
      * 
      * @param request the request parameters of CreateCustomAgent  CreateCustomAgentRequest
      * @return CreateCustomAgentResponse
@@ -651,9 +672,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Registers an agent hosted in a user runtime environment, which corresponds to the managed agent in the console. After registration, you can continue to obtain bootstrap information and complete the connection.</p>
+     * <p>Registers an agent hosted in the user\&quot;s runtime environment, which corresponds to the &quot;Managed Agent&quot; in the console. After registration, you can continue to obtain onboarding information and complete the connection.</p>
      * <h3>Configure a managed agent</h3>
-     * <p>Provide <code>name</code> and select the configuration based on the model source:</p>
+     * <p>Provide <code>name</code>, and select the configuration based on the model source:</p>
      * <table>
      * <thead>
      * <tr>
@@ -674,14 +695,14 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Configure instructions, Model Context Protocol (MCP) tools, and skills by using <code>instruction</code>, <code>tools</code>, and <code>skills</code>. You can also reference an agent template by using <code>template.aiRegistry</code>. External processes are deployed by the caller. This operation does not create a platform runtime instance.</td>
+     * <td>Configure instructions, MCP tools, and skills through <code>instruction</code>, <code>tools</code>, and <code>skills</code>. You can also reference an agent template through <code>template.aiRegistry</code>. The external process is deployed by the caller. This operation does not create a platform runtime instance.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
-     * <h3>Bootstrap sequence</h3>
+     * <h3>Onboarding sequence</h3>
      * <p><strong>Step 1:</strong> After creation, save the <code>agentId</code> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration processing result.
-     * <strong>Step 2:</strong> After the latest configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to obtain the available bootstrap networks.
-     * <strong>Step 3:</strong> Select an available network and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the bootstrap token and CMS configuration. The external process then completes the bootstrap.
+     * <strong>Step 2:</strong> After the latest configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to obtain the available onboarding networks.
+     * <strong>Step 3:</strong> Select an available network and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the onboarding token and CMS configuration. The external process completes the onboarding.
      * <code>clientToken</code> is a reserved query parameter and currently does not provide idempotency guarantees.</p>
      * 
      * @param request the request parameters of CreateExternalAgent  CreateExternalAgentRequest
@@ -703,12 +724,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Issues an access token and connection configuration for a registered managed agent with effective configurations to complete the access in the runtime environment where the agent resides.</p>
+     * <p>Issues an access token and connection configurations for a registered and active managed agent to complete onboarding in the runtime environment where the agent resides.</p>
      * <h3>Prerequisites and parameters</h3>
      * <p>The managed agent must be in the running state, and the latest configuration must be in effect. First, query the available networks by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a>.
      * Pass <code>networkType</code> as a query parameter. Valid values: <code>INTRANET</code> (internal network) and <code>INTERNET</code> (Internet). The selected endpoint must be available.</p>
      * <h3>Use the response</h3>
-     * <p>Pass the <code>bootstrapToken</code> to the external runtime process to complete the access. The <code>tokenFingerprint</code> is used to identify the token and cannot be used as a substitute for the token. The <code>cms</code> field contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.</p>
+     * <p>Pass the <code>bootstrapToken</code> to the external runtime process to complete onboarding. The <code>tokenFingerprint</code> is used to identify the token and cannot be used as a substitute for the token. The <code>cms</code> field contains the observability reporting configuration for the corresponding network. Configure the endpoint, workspace, and license key as provided in the response.</p>
      * 
      * @param request the request parameters of CreateExternalAgentBootstrapToken  CreateExternalAgentBootstrapTokenRequest
      * @return CreateExternalAgentBootstrapTokenResponse
@@ -729,15 +750,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Integrates an enterprise identity source into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
-     * DingTalk, Lark, and custom identity sources (<code>CustomSSO</code>) are supported. A workspace can be bound to only one identity source. To change the integration method, you must unbind the current identity source first.</p>
+     * <p>Integrates an enterprise identity provider into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
+     * DingTalk, Lark, and custom identity providers (<code>CustomSSO</code>) are supported. A workspace can be bound to only one identity provider. To change the integration method, you must unbind the current identity provider first.</p>
      * <h3>Select an integration method</h3>
      * <table>
      * <thead>
      * <tr>
      * <th>Integration method</th>
      * <th>Scenario</th>
-     * <th>Operation performed by this API</th>
+     * <th>Work completed by this operation</th>
      * </tr>
      * </thead>
      * <tbody><tr>
@@ -746,31 +767,31 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td>Saves the enterprise application credentials and establishes a binding for subsequent logon and address book synchronization configuration.</td>
      * </tr>
      * <tr>
-     * <td>Custom identity source (<code>CustomSSO</code>)</td>
+     * <td>Custom identity provider (<code>CustomSSO</code>)</td>
      * <td>The enterprise wants to integrate its own identity authentication and user management system.</td>
      * <td>Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration.</td>
      * </tr>
      * <tr>
-     * <td>The user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.</td>
+     * <td>The user pool is used to save application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Bind DingTalk or Lark</h3>
-     * <p>Enter the enterprise application credentials in <code>metadata</code>: DingTalk requires <code>appKey</code>, <code>appSecret</code>, and <code>corpId</code>, while Lark requires <code>appId</code> and <code>appSecret</code>.
-     * Logon is enabled by default. A user synchronization task is executed by default upon the first binding. If you want to select departments before synchronization, set <code>syncOnBind</code> to <code>false</code>.
-     * Subsequent address book change synchronization is controlled by <code>syncEnabled</code> and is disabled by default. When enabled, you must also provide <code>encryptKey</code> and <code>verificationToken</code>.</p>
-     * <h3>Bind a custom identity source</h3>
-     * <p>When creating a <code>CustomSSO</code> binding, you only need to specify the identity source type:</p>
+     * <p>Fill in the enterprise application credentials in <code>metadata</code>: DingTalk requires <code>appKey</code>, <code>appSecret</code>, and <code>corpId</code>, while Lark requires <code>appId</code> and <code>appSecret</code>.
+     * Logon is enabled by default. A user synchronization is performed by default upon the first binding. If you want to select departments before synchronization, set <code>syncOnBind=false</code>.
+     * Subsequent address book change synchronization is controlled by <code>syncEnabled</code> and is disabled by default. When enabled, <code>encryptKey</code> and <code>verificationToken</code> must also be provided.</p>
+     * <h3>Bind a custom identity provider</h3>
+     * <p>When creating a <code>CustomSSO</code> binding, you only need to specify the identity provider type:</p>
      * <pre><code class="language-http">POST /workspaces/{workspaceId}/identity-providers
      * {&quot;identityProviderType&quot;:&quot;CustomSSO&quot;}
      * </code></pre>
-     * <p>This call only creates the user pool. Logon and user synchronization are disabled by default. Do not enter <code>metadata</code> or enable <code>loginEnabled</code> and <code>syncEnabled</code> during creation.
-     * After creation, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to query the progress. If <code>WAITING_CONFIGURATION</code> is returned, the user pool is created and you can proceed with the integration configuration:</p>
+     * <p>This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in <code>metadata</code> or enable <code>loginEnabled</code> and <code>syncEnabled</code> during creation.
+     * After creation, query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. A return value of <code>WAITING_CONFIGURATION</code> indicates that the user pool has been created and you can continue to configure the integration:</p>
      * <ul>
      * <li><strong>Integrate enterprise account logon</strong>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the SAML integration information of AgentCore and configure it in the enterprise identity system. Then, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> to save the SAML configuration of the enterprise identity system and enable logon as needed.</li>
-     * <li><strong>Integrate user synchronization</strong>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After the external configuration is complete, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a> to enable AgentCore user synchronization.
-     * The two processes are independent of each other. You can select one or both based on your business requirements.</li>
+     * <li><strong>Integrate user synchronization</strong>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After completing the external configuration, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a> to enable AgentCore user synchronization.
+     * The two processes are independent of each other. You can select one or integrate both based on your business needs.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateIdentityProvider  CreateIdentityProviderRequest
@@ -858,15 +879,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Prepares or reuses an ACR Enterprise Edition image cache for custom code or image agents for subsequent deployment and startup.</p>
+     * <p>Pre-builds or reuses an ACR Enterprise Edition image cache for custom code or image agents for subsequent deployment and startup.</p>
      * <h3>Request parameters</h3>
-     * <p><code>regionId</code>, <code>workspaceId</code>, and <code>clientToken</code> are passed as query parameters. The region must match the entry endpoint and the workspace.
-     * The JSON request body provides <code>acrInstanceId</code>, <code>namespace</code>, <code>repository</code>, and <code>tag</code>. For <code>repository</code>, specify only the repository name without repeating the namespace. The source repository must have pull authorization for the workspace resource role. You can obtain the authorization URL by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAcrRamAuthorizeUrl">GetWorkspaceAcrRamAuthorizeUrl</a>.</p>
+     * <p>regionId, workspaceId, and clientToken are passed as query parameters. The region must match the entry endpoint and the workspace.
+     * The JSON request body provides acrInstanceId, namespace, repository, and tag. For repository, specify only the repository name without repeating the namespace. The source repository must have pull authorization for the workspace resource role. You can obtain the authorization URL by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAcrRamAuthorizeUrl">GetWorkspaceAcrRamAuthorizeUrl</a>.</p>
      * <h3>Transfer network</h3>
-     * <p>Both <code>accessInternet</code> and <code>accessVpc</code> must be provided, and at least one of them must be set to <code>true</code>. The server validates these parameters based on the network conditions of the workspace. These parameters control the source reading and transfer for the current operation and do not modify the runtime network of the agent.</p>
+     * <p>Both accessInternet and accessVpc must be provided, and at least one must be set to true. The server validates this based on the workspace network conditions. These parameters control the source reading and transfer for the current operation and do not modify the runtime network of the agent.</p>
      * <h3>Acceptance and readiness</h3>
-     * <p>A successful response returns the current cache snapshot. <code>PENDING</code> indicates that the cache is being prepared, <code>READY</code> indicates that the cache is ready, and <code>FAILED</code> indicates a failure. For failures, check the <code>error</code> field. Save the <code>imageId</code> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a> to query subsequent results. If the image digest has not been parsed, <code>digest</code> may be empty.
-     * Currently, <code>clientToken</code> is only validated to ensure it is not empty. It does not guarantee deduplication by this identifier or recovery of the original acceptance result. If the result is not confirmed, query the existing cache first.</p>
+     * <p>A successful response returns the current cache snapshot. PENDING indicates that the cache is being prepared, READY indicates that the cache is ready, and FAILED indicates a failure. For failures, check the error field. Save the imageId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a> to query subsequent results. The digest field may be empty if the image digest has not been parsed.
+     * Currently, clientToken is only validated to ensure it is not empty. It does not guarantee deduplication or recovery of the original acceptance result based on this token. If the result is not confirmed, query the existing cache first.</p>
      * 
      * @param request the request parameters of CreateImageCache  CreateImageCacheRequest
      * @return CreateImageCacheResponse
@@ -887,7 +908,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.</p>
+     * <p>Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenant ID and workspace ID. The creation process is asynchronous, and the response returns the resource status. Use GetKnowledgeBase or ListKnowledgeBases to query the status and lastError.</p>
      * 
      * @param request the request parameters of CreateKnowledgeBase  CreateKnowledgeBaseRequest
      * @return CreateKnowledgeBaseResponse
@@ -910,7 +931,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <p>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</p>
      * <h3>Required configurations</h3>
-     * <p>Submit <code>name</code>, <code>model</code>, and <code>runtime</code>. The <code>runtime</code> parameter must include both <code>compute</code> and <code>sessionPolicy</code>. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.</p>
+     * <p>Submit <code>name</code>, <code>model</code>, and <code>runtime</code>. The <code>runtime</code> parameter must include both <code>compute</code> and <code>sessionPolicy</code>. The agent is deployed and run by the platform. You do not need to provide a code package or a container image.</p>
      * <h3>Harness and model</h3>
      * <table>
      * <thead>
@@ -928,7 +949,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td>The qodercli connector must be enabled in the workspace. Set <code>model.modelConnectionId</code> to the model identifier returned by <code>ListConnectorModels</code>. <code>model.modelName</code> can be omitted.</td>
      * </tr>
      * <tr>
-     * <td><code>harness</code> is an object, such as <code>{&quot;type&quot;:&quot;qwenpaw&quot;}</code>. For qodercli, set <code>harness.configuration.connectorServiceAccountKey</code> to the account key record ID returned by <code>ListConnectors</code>, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. <code>connectorServiceAccountName</code> is the account name. Do not specify these two binding fields for qwenpaw.</td>
+     * <td><code>harness</code> is an object, such as <code>{&quot;type&quot;:&quot;qwenpaw&quot;}</code>. For qodercli, set <code>harness.configuration.connectorServiceAccountKey</code> to the account key record ID returned by <code>ListConnectors</code>, not the original service account key. This parameter can be omitted if only one key record exists, but must be specified if multiple records exist. <code>connectorServiceAccountName</code> is the account name. Do not specify these two binding fields for qwenpaw.</td>
      * <td></td>
      * </tr>
      * <tr>
@@ -937,7 +958,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * </tbody></table>
      * <h3>Instructions, templates, and skills</h3>
-     * <p><code>skills</code> uses the skill names in the workspace AI registry. If <code>sourceType=REFERENCE</code>, versions are referenced by <code>versionSelector</code>: use <code>LABEL</code> with a tag name, or <code>VERSION</code> with a specific version number. If the selector is omitted, <code>LABEL/latest</code> is used. If <code>sourceType=STATIC</code>, static files bundled with the package are used, and no version selector is provided.
+     * <p><code>skills</code> uses the skill names in the workspace AI Registry. If <code>sourceType=REFERENCE</code>, versions are referenced by <code>versionSelector</code>: use <code>LABEL</code> with a tag name, or <code>VERSION</code> with a specific version number. If the selector is omitted, <code>LABEL/latest</code> is used. If <code>sourceType=STATIC</code>, static files bundled with the package are used, and no version selector is provided.
      * For <code>template.aiRegistry</code>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <code>instruction</code>, <code>promptVariables</code>, and <code>subAgents</code> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <code>configuredSkills</code> and <code>skills</code>.
      * If no template is used, you can set instructions by using <code>instruction</code>, declare variables by using <code>promptVariables</code>, and configure up to 20 sub-agents by using <code>subAgents</code>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <code>tools[].type=MCP</code>.</p>
      * <h3>Runtime configurations and mounts</h3>
@@ -976,7 +997,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td>The maximum idle time of a session, in seconds. Valid values: 20 to 86400.</td>
      * </tr>
      * <tr>
-     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must provide <code>headerName</code>. Do not specify this parameter for other policies.</td>
+     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must specify <code>headerName</code>. Do not specify this parameter for other policies.</td>
      * <td></td>
      * <td></td>
      * </tr>
@@ -986,7 +1007,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path in the container, such as <code>/data/train</code>. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+     * <td>The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path in the container, such as <code>/data/train</code>. The path cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
      * <td></td>
      * <td></td>
      * </tr>
@@ -1007,7 +1028,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * </tbody></table>
      * <h3>Query deployment results</h3>
-     * <p>A successful response indicates that the request is accepted. Save the <code>agentId</code> and use <code>GetManagedAgent</code> to query <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> is a reserved query parameter and currently does not provide idempotency guarantees.</p>
+     * <p>A successful response indicates that the request is accepted. Save the <code>agentId</code> and use <code>GetManagedAgent</code> to query <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> is a reserved query parameter and does not provide idempotence guarantees.</p>
      * 
      * @param request the request parameters of CreateManagedAgent  CreateManagedAgentRequest
      * @return CreateManagedAgentResponse
@@ -1052,7 +1073,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</p>
+     * <p>Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</p>
      * 
      * @param request the request parameters of CreateMemoryRule  CreateMemoryRuleRequest
      * @return CreateMemoryRuleResponse
@@ -1073,8 +1094,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Creates a long-term memory store (MemoryStore) in a workspace to organize the long-term memory of an agent and its source sessions.
-     * After the memory store is created, you can use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories">AddMemories</a> to write messages or text, and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories">SearchMemories</a> to retrieve memories by semantics.</p>
+     * <p>Creates a long-term memory store in a workspace to organize the long-term memories and source sessions of an agent. After the memory store is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories">AddMemories</a> to write messages or text, and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories">SearchMemories</a> to retrieve memories based on semantic search.</p>
      * 
      * @param request the request parameters of CreateMemoryStore  CreateMemoryStoreRequest
      * @return CreateMemoryStoreResponse
@@ -1158,7 +1178,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Creates a named service endpoint in a specified workspace that routes to a specific AgentVersion. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.</p>
+     * <p>Creates a named service endpoint that routes to a specific AgentVersion within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.</p>
      * 
      * @param request the request parameters of CreateServiceEndpoint  CreateServiceEndpointRequest
      * @return CreateServiceEndpointResponse
@@ -1221,7 +1241,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Creates a user in a workspace for member collaboration and application access, which can be used to configure team members and user logons.</p>
+     * <p>Creates a user in a workspace for member collaboration and application access, which is used for configuring team members and user logons.</p>
      * 
      * @param request the request parameters of CreateUser  CreateUserRequest
      * @return CreateUserResponse
@@ -1285,7 +1305,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Invokes a specified model through a published model connection to verify whether the model invocation pipeline is available.</p>
+     * <p>Calls a specified model through a published model connection to verify whether the model invocation link is available.</p>
      * 
      * @param request the request parameters of DebugModel  DebugModelRequest
      * @return DebugModelResponse
@@ -1306,7 +1326,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a specified access application and removes its access configuration from the workspace.</p>
+     * <p>Deletes a specified access application and removes the access configuration of the application from the workspace.</p>
      * 
      * @param request the request parameters of DeleteAccessApplication  DeleteAccessApplicationRequest
      * @return DeleteAccessApplicationResponse
@@ -1433,7 +1453,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.</p>
+     * <p>Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.</p>
      * 
      * @param request the request parameters of DeleteAsset  DeleteAssetRequest
      * @return DeleteAssetResponse
@@ -1454,8 +1474,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Deletes access credentials that are no longer used in a workspace.
-     * If a credential is still bound to an MCP service, dissociate it before deletion.</p>
+     * <p>Deletes an access credential that is no longer used in a workspace.
+     * If the credential is still bound to an MCP service, dissociate it before deletion.</p>
      * 
      * @param request the request parameters of DeleteCredential  DeleteCredentialRequest
      * @return DeleteCredentialResponse
@@ -1480,7 +1500,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <h3>Prerequisites</h3>
      * <p>The workspace must be writable. If the agent is still associated with a team, dissociate it from the team first.</p>
      * <h3>Deletion results</h3>
-     * <p>A successful response indicates that the deletion request has been accepted, and the response summary is typically <code>status=Deleting</code>. If the agent is already being deleted, a subsequent request returns the current summary.
+     * <p>A successful response indicates that the deletion request has been accepted. The response summary is typically <code>status=Deleting</code>. If the agent is already being deleted, a subsequent request returns the current summary.
      * Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a> to query the deletion progress. After the deletion is complete, a details query returns a resource not found error. Runtime resources are cleaned up in the background.</p>
      * 
      * @param request the request parameters of DeleteCustomAgent  DeleteCustomAgentRequest
@@ -1523,7 +1543,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a managed agent from a specified workspace and asynchronously cleans up its associated platform resources.</p>
+     * <p>Deletes a managed agent in a specified workspace and asynchronously cleans up its associated platform resources.</p>
      * <h3>Prerequisites</h3>
      * <p>The workspace must be writable. If the agent is still associated with a team, dissociate it from the team first.</p>
      * <h3>Deletion results</h3>
@@ -1549,16 +1569,16 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Disconnects the workspace from the enterprise identity source to end identity federation, or clears the current attachment before attaching another identity source.
-     * Disconnecting clears the AgentCore users and associated configurations imported from the identity source. For <code>CustomSSO</code>, it also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.</p>
-     * <h3>Preparations before disconnection</h3>
-     * <p>First, remove the references between the relevant users and collaboration teams. If any team still references these users, the API operation rejects the disconnection request.
-     * If you only want to temporarily disable a specific capability, you can retain the identity source binding: disable logon by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, or disable SCIM synchronization by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</p>
+     * <p>Disconnects a workspace from an enterprise identity source. This operation is used to terminate identity federation or clear the current attachment before connecting to another identity source.
+     * Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For <code>CustomSSO</code>, it also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.</p>
+     * <h3>Preparations before disconnecting</h3>
+     * <p>Remove the reference relationships between the related users and collaboration teams first. If any teams still reference these users, the operation rejects the disconnection request.
+     * If you only want to temporarily disable a specific capability, you can retain the identity source binding. You can disable logon by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> or disable SCIM synchronization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</p>
      * <h3>Verify the disconnection result</h3>
-     * <p>The disconnection is executed in the background. After the request is accepted, <code>DISCONNECTING</code> is returned. You can query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>:</p>
+     * <p>The disconnection is executed in the background. After the request is accepted, the status <code>DISCONNECTING</code> is returned. You can query the progress by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>:</p>
      * <ul>
      * <li>If the query returns <code>IdentityProviderNotFound</code>, the binding has been removed and the disconnection is complete.</li>
-     * <li>If <code>DISCONNECT_FAILED</code> is returned, the cleanup failed. Some resources may have already been cleaned up. You can initiate the disconnection again.
+     * <li>If the query returns <code>DISCONNECT_FAILED</code>, the cleanup failed. Some resources may have already been cleared. You can initiate the disconnection again.
      * You can bind a new identity source to the workspace only after the disconnection is complete.</li>
      * </ul>
      * 
@@ -1634,7 +1654,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.</p>
+     * <p>Asynchronously deletes a knowledge base. It first verifies the trusted tenant identity, workspace ownership, and knowledge base access permissions. If the resource is already in the DELETING or DELETED state, a repeated deletion request returns the current state without initiating the cleanup process again. After the deletion is accepted, GetKnowledgeBase returns that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.</p>
      * 
      * @param request the request parameters of DeleteKnowledgeBase  DeleteKnowledgeBaseRequest
      * @return DeleteKnowledgeBaseResponse
@@ -1656,11 +1676,11 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <p>Deletes a managed Harness agent in a specified workspace and asynchronously cleans up its platform-associated resources.</p>
-     * <h3>Call conditions</h3>
+     * <h3>Prerequisites</h3>
      * <p>The workspace must be writable. If the agent is still associated with a team, dissociate it from the team first.</p>
      * <h3>Deletion results</h3>
-     * <p>A successful response indicates that the deletion request has been accepted, and the response summary is typically <code>status=Deleting</code>. If the agent is already being deleted, subsequent requests return the current summary.
-     * Use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query the deletion progress. After the deletion is complete, a details query returns a resource not found error. Runtime resources are cleaned up in the background.</p>
+     * <p>A successful response indicates that the deletion request has been accepted, and the response summary is typically <code>status=Deleting</code>. If the agent is already being deleted, a subsequent request returns the current summary.
+     * Query the deletion progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a>. After the deletion is complete, a details query returns a resource not found error. Runtime resources are cleaned up in the background.</p>
      * 
      * @param request the request parameters of DeleteManagedAgent  DeleteManagedAgentRequest
      * @return DeleteManagedAgentResponse
@@ -1766,7 +1786,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories within it.</p>
+     * <p>Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories in it.</p>
      * 
      * @param request the request parameters of DeleteMemoryStore  DeleteMemoryStoreRequest
      * @return DeleteMemoryStoreResponse
@@ -1787,7 +1807,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a model from a specified workspace. Models in use cannot be deleted.</p>
+     * <p>Deletes a model in a specified workspace. Models that are in use cannot be deleted.</p>
      * 
      * @param request the request parameters of DeleteModel  DeleteModelRequest
      * @return DeleteModelResponse
@@ -1829,7 +1849,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Deletes an access rule in a workspace and revokes the configuration of the rule. Repeated deletion requests still return a success response.</p>
+     * <p>Deletes an access rule in a workspace and revokes the configuration of the rule. Repeated deletions still return a success response.</p>
      * 
      * @param request the request parameters of DeletePermissionRule  DeletePermissionRuleRequest
      * @return DeletePermissionRuleResponse
@@ -2021,6 +2041,48 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>使用知识库绑定的客户密钥读取并解封原件。返回前核对当前授权和原件版本。</p>
+     * 
+     * @param request the request parameters of DownloadProtectedOriginal  DownloadProtectedOriginalRequest
+     * @return DownloadProtectedOriginalResponse
+     */
+    @Override
+    public CompletableFuture<DownloadProtectedOriginalResponse> downloadProtectedOriginal(DownloadProtectedOriginalRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DownloadProtectedOriginal").setMethod(HttpMethod.GET).setPathRegex("/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/{assetId}/original/content").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DownloadProtectedOriginalResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DownloadProtectedOriginalResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Re-verifies the authorization for the original file on each read. Verifies the SHA-256 hash of the complete file after concatenating the parts in sequence.</p>
+     * 
+     * @param request the request parameters of DownloadProtectedOriginalPart  DownloadProtectedOriginalPartRequest
+     * @return DownloadProtectedOriginalPartResponse
+     */
+    @Override
+    public CompletableFuture<DownloadProtectedOriginalPartResponse> downloadProtectedOriginalPart(DownloadProtectedOriginalPartRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DownloadProtectedOriginalPart").setMethod(HttpMethod.GET).setPathRegex("/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/{assetId}/original/parts/{partNumber}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DownloadProtectedOriginalPartResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DownloadProtectedOriginalPartResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves the OSS pre-signed download URL for a specified skill version to download the corresponding skill ZIP package.</p>
      * 
      * @param request the request parameters of DownloadSkillVersionViaOss  DownloadSkillVersionViaOssRequest
@@ -2149,7 +2211,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the configuration of an access application in a workspace to view the application access information and user source settings.
+     * <p>Queries the configuration of an access application in a workspace to view the application integration information and user source settings.
      * The query result does not include the plaintext of the application secret. The secret is returned only when the application is created.</p>
      * 
      * @param request the request parameters of GetAccessApplication  GetAccessApplicationRequest
@@ -2171,13 +2233,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the download URL for the currently saved code package of a custom code or image agent, which can be used to download, inspect, or reuse the fixed code package.</p>
+     * <p>Retrieves the download URL of the currently saved code package for a custom code or image agent. You can use the URL to download, inspect, or reuse the fixed code package.</p>
      * <h3>Download scope</h3>
-     * <p>Locates the fixed code package referenced by the currently saved configuration by using <code>workspaceId</code> and <code>agentId</code>. This applies to code packages uploaded locally or imported from OSS. Arbitrary bucket names, object keys, or historical version parameters are not accepted.
-     * The current configuration must be deployed as a code package and the fixed package must be available. You do not need to wait for the running instance to be ready. An error is returned if the object has changed, is missing, or is unreadable.</p>
+     * <p>Locates the fixed code package referenced by the currently saved configuration by using <code>workspaceId</code> and <code>agentId</code>. This applies to code packages uploaded from a local machine or imported from OSS. Arbitrary bucket names, object keys, or historical version parameters are not accepted.
+     * The current configuration must be deployed as a code package and the fixed package must be available. You do not need to wait for the running instance to be ready. An error is returned if the object has been changed, is missing, or is unreadable.</p>
      * <h3>Use the response</h3>
-     * <p>Use <code>downloadUrl</code> to download the file. The <code>fileName</code>, <code>fileSize</code>, <code>format</code>, <code>etag</code>, and <code>crc64</code> fields describe the corresponding fixed package. The <code>fileSize</code> is measured in bytes. The <code>resourceVersionId</code> identifies the saved configuration version corresponding to this download.
-     * The URL is valid for up to 10 minutes and does not exceed the validity period of the underlying credentials, subject to <code>expiresAt</code>. Retrieve a new URL after it expires.</p>
+     * <p>Use <code>downloadUrl</code> to download the file. The <code>fileName</code>, <code>fileSize</code>, <code>format</code>, <code>etag</code>, and <code>crc64</code> fields describe the corresponding fixed package. The <code>fileSize</code> is measured in bytes. The <code>resourceVersionId</code> identifies the saved configuration version that corresponds to this download.
+     * The URL is valid for up to 10 minutes and does not exceed the validity period of the underlying credentials. The exact expiration time is specified by <code>expiresAt</code>. Retrieve a new URL after the current one expires.</p>
      * 
      * @param request the request parameters of GetAgentCodePackageDownloadUrl  GetAgentCodePackageDownloadUrlRequest
      * @return GetAgentCodePackageDownloadUrlResponse
@@ -2198,7 +2260,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Generates an authorization URL for the workspace resource role to read the code package source bucket, which is used to complete authorization before deploying an existing OSS code package.</p>
+     * <p>Generates an authorization link for the workspace resource role to read the code package source bucket, which is used to complete authorization before deploying an existing OSS code package.</p>
      * <h3>Authorization steps</h3>
      * <p><strong>Step 1:</strong> Provide the <code>ossBucketName</code> to obtain the <code>authorizeUrl</code> for the current workspace resource role.
      * <strong>Step 2:</strong> Open the returned URL and confirm the authorization.
@@ -2463,7 +2525,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.</p>
+     * <p>Queries the asset management properties and current processing status. Poll the status parameter of this operation until it returns COMPLETED or FAILED for upload, rebuild, and chunk content editing operations. Refer to lastError for failure causes. The publishedResultAvailable parameter indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. A resource not found error is returned after a deletion request is accepted.</p>
      * 
      * @param request the request parameters of GetAsset  GetAssetRequest
      * @return GetAssetResponse
@@ -2505,7 +2567,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries a chunk in the currently published generation based on its 1-based logical sequence number within the asset, and verifies the ownership relationship between the chunk and the asset.</p>
+     * <p>Queries a chunk in the currently published generation by its 1-based logical sequence number within the asset and verifies the ownership relationship between the chunk and the asset.</p>
      * 
      * @param request the request parameters of GetChunk  GetChunkRequest
      * @return GetChunkResponse
@@ -2526,9 +2588,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a specified credential and returns a list of agents bound to the credential.</p>
+     * <p>Queries the details of a specified credential and returns the list of agents bound to the credential.</p>
      * <h3>Response content</h3>
-     * <p>Queries the credential type, description, application scope, and binding information. The <code>apiKey</code> and <code>mcpHeader</code> types are supported.</p>
+     * <p>Queries the credential type, description, scope of application, and binding information. The <code>apiKey</code> and <code>mcpHeader</code> types are supported.</p>
      * <ul>
      * <li><code>apiKey</code>: The key value is returned in a masked format.</li>
      * <li><code>mcpHeader</code>: The configured header name is returned, but the header value is not returned. The <code>resourceType</code> of the applicable resource is <code>mcpServer</code>.
@@ -2554,9 +2616,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and activation results of a creation or update.</p>
+     * <p>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of creation or updates.</p>
      * <h3>Query configuration processing results</h3>
-     * <p>After creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.</p>
+     * <p>After creation or update, you can poll this operation. The returned configuration corresponds to the latest submitted version and may not yet be in effect.</p>
      * <table>
      * <thead>
      * <tr>
@@ -2578,7 +2640,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * <tr>
      * <td><code>latestExecutionError</code></td>
-     * <td>The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled.</td>
+     * <td>The reason why the latest version is waiting for retry or execution failed, and whether automatic retry is enabled.</td>
      * </tr>
      * <tr>
      * <td><code>status</code></td>
@@ -2589,14 +2651,14 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td>The snapshot of the number of running instances in each phase.</td>
      * </tr>
      * <tr>
-     * <td><code>pending</code>, <code>processing</code>, and <code>waiting_retry</code> indicate that processing is continuing. <code>succeeded</code> indicates that the configuration is processed successfully. If the value is <code>failed</code>, troubleshoot the issue based on <code>latestExecutionError</code>. The instance status and configuration processing status are queried separately.</td>
+     * <td><code>pending</code>, <code>processing</code>, and <code>waiting_retry</code> indicate that processing is ongoing. <code>succeeded</code> indicates that the configuration is processed successfully. If the status is <code>failed</code>, troubleshoot the issue based on <code>latestExecutionError</code>. Instance status and configuration processing status are queried separately.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Code packages and images</h3>
      * <p>In code package mode, <code>artifact.code.sourceUri</code> is the saved fixed package address, and <code>codePackageInfo</code> provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
-     * In image mode, <code>customImage</code> is the most recently saved custom source, and <code>currentImage</code> is the image source of the effective version. The two may be different. You can use <code>imagePreparation.preparationId</code> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of the current custom image. <code>imageCachePreparation.statusAtAcceptance</code> only indicates the cache status at the time of acceptance.
-     * The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</p>
+     * In image mode, <code>customImage</code> is the most recently saved custom source, and <code>currentImage</code> is the image source of the effective version. The two may be different. You can use <code>imagePreparation.preparationId</code> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of the custom image. <code>imageCachePreparation.statusAtAcceptance</code> only indicates the cache status at the time of acceptance.
+     * The response does not return the image repository password. A resource not found error is returned if you query an agent that does not exist, has been deleted, or does not belong to the specified workspace.</p>
      * 
      * @param request the request parameters of GetCustomAgent  GetCustomAgentRequest
      * @return GetCustomAgentResponse
@@ -2617,51 +2679,51 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the processing progress, such as image checking, copying, and starting, by preparation task ID to track the result of the current custom image submission.</p>
+     * <p>Queries the processing progress of image checking, copying, and starting by preparation task ID to track the results of the current custom image submission.</p>
      * <h3>Obtain the task identifier</h3>
-     * <p>Pass the value of <code>imagePreparation.preparationId</code> from the response of creating or updating a custom code or image agent as the <code>preparationId</code> parameter without modification. It identifies the task for the current submission, not the running instance ID.</p>
+     * <p>Pass the value of imagePreparation.preparationId from the response of creating or updating a custom code or image agent as is for preparationId. It identifies the task of the current submission, not the running instance ID.</p>
      * <h3>Determine completion</h3>
      * <table>
      * <thead>
      * <tr>
-     * <th><code>phase</code></th>
+     * <th>phase</th>
      * <th>Meaning</th>
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td><code>QUEUED</code>, <code>CHECKING</code></td>
+     * <td>QUEUED, CHECKING</td>
      * <td>Queued or checking the source.</td>
      * </tr>
      * <tr>
-     * <td><code>COPYING</code></td>
+     * <td>COPYING</td>
      * <td>Copying the image.</td>
      * </tr>
      * <tr>
-     * <td><code>STARTING</code></td>
+     * <td>STARTING</td>
      * <td>Starting the target version.</td>
      * </tr>
      * <tr>
-     * <td><code>HEALTH_CHECKING</code></td>
+     * <td>HEALTH_CHECKING</td>
      * <td>Waiting for the target version instance to be ready.</td>
      * </tr>
      * <tr>
-     * <td><code>SUCCEEDED</code></td>
-     * <td>The target version is deployed successfully.</td>
+     * <td>SUCCEEDED</td>
+     * <td>The target version is deployed successfully in this submission.</td>
      * </tr>
      * <tr>
-     * <td><code>FAILED</code></td>
-     * <td>The preparation or deployment failed. Check <code>failedPhase</code> and <code>error</code>.</td>
+     * <td>FAILED</td>
+     * <td>The preparation or deployment failed in this submission. Check failedPhase and error.</td>
      * </tr>
      * <tr>
-     * <td><code>CANCELLED</code></td>
-     * <td>The target version has been replaced by a subsequent configuration or canceled.</td>
+     * <td>CANCELLED</td>
+     * <td>The target version in this submission has been replaced by a subsequent configuration or canceled.</td>
      * </tr>
      * <tr>
-     * <td>The query only reads the status and does not recreate the copy task. <code>SUCCEEDED</code> applies to the current target version. Seeing only old instances running does not indicate that the current submission is complete. If the configuration version is replaced by a subsequent submission, the current task may return <code>CANCELLED</code>.</td>
+     * <td>The query only reads the status and does not recreate the copy task. SUCCEEDED applies to the target version in this submission. Seeing only old instances running does not indicate that the current submission is complete. If the configuration version is replaced by a subsequent submission, the current task may return CANCELLED.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>If the create or update response is lost, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/FindCustomAgentImagePreparation">FindCustomAgentImagePreparation</a> with the <code>clientToken</code> used at that time to retrieve the preparation task.</td>
+     * <td>If the create or update response is lost, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/FindCustomAgentImagePreparation">FindCustomAgentImagePreparation</a> with the clientToken used at that time to retrieve the preparation task.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
@@ -2685,12 +2747,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the platform configuration, version processing status, and external running status of a managed agent to verify access and configuration application.</p>
-     * <h3>Configuration processing and running status</h3>
-     * <p>latestSpecVersion and latestVersionStatus indicate the latest submitted configuration and its processing status. status represents the platform resource status, and externalAgentStatus represents the external running status. Successful configuration acceptance does not indicate that the external process is connected.
-     * When modelSource is set to PLATFORM, the returned model configuration is used. When it is set to RUNTIME, the model is managed by the external environment. configuredSkills indicates the explicit skill configuration, and skills represents the aggregated skill information.</p>
-     * <h3>External access</h3>
-     * <p>After the configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to query available networks, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain access information. A resource not found error is returned if the agent does not exist, has been deleted, or does not belong to the workspace.</p>
+     * <p>Queries the platform configuration, version processing status, and external runtime status of a managed agent to verify onboarding and configuration effectiveness.</p>
+     * <h3>Configuration processing and runtime status</h3>
+     * <p><code>latestSpecVersion</code> and <code>latestVersionStatus</code> indicate the latest submitted configuration and its processing status. <code>status</code> represents the platform resource status, and <code>externalAgentStatus</code> represents the external runtime status. A successfully accepted configuration does not indicate that the external process is connected.
+     * <code>modelSource=PLATFORM</code> indicates that the returned model configuration is used. <code>RUNTIME</code> indicates that the model is managed by the external environment. <code>configuredSkills</code> indicates explicit skill configurations, and <code>skills</code> represents the aggregated skill information.</p>
+     * <h3>External onboarding</h3>
+     * <p>After the configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to query available networks, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain onboarding information. If the agent does not exist, has been deleted, or does not belong to the workspace, a resource not found error is returned.</p>
      * 
      * @param request the request parameters of GetExternalAgent  GetExternalAgentRequest
      * @return GetExternalAgentResponse
@@ -2711,11 +2773,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the available Internet and internal network access methods for a managed agent to help you select the network for subsequent connections.</p>
+     * <p>Queries the available public and internal network access methods for a managed agent to select the network for subsequent connections.</p>
      * <h3>Prerequisites</h3>
-     * <p>The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> first.</p>
+     * <p>The managed agent must be in the running state, and the latest desired configuration must have taken effect. If the configuration is still being created, updated, or has not fully taken effect, query the status first by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</p>
      * <h3>Select an access network</h3>
-     * <p>In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network where available is set to true and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the corresponding access information.</p>
+     * <p>In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network where available is true and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the corresponding access information.</p>
      * 
      * @param request the request parameters of GetExternalAgentBootstrapOptions  GetExternalAgentBootstrapOptionsRequest
      * @return GetExternalAgentBootstrapOptionsResponse
@@ -2736,19 +2798,19 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the enterprise identity providers bound to a workspace. You can use this operation to view the access configuration, logon and user synchronization switches, and configuration processing progress.
-     * For custom identity providers (<code>CustomSSO</code>), this API operation also retrieves the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.</p>
+     * <p>Queries the enterprise identity providers bound to a workspace to view the access configuration, logon and user synchronization switches, and configuration processing progress.
+     * For a custom identity provider (<code>CustomSSO</code>), this operation also retrieves the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.</p>
      * <h3>How to interpret the query results</h3>
      * <table>
      * <thead>
      * <tr>
-     * <th>Field</th>
+     * <th>Information</th>
      * <th>Purpose</th>
      * </tr>
      * </thead>
      * <tbody><tr>
      * <td><code>identityProviderType</code></td>
-     * <td>Indicates whether DingTalk, Lark, or a custom identity provider is currently integrated.</td>
+     * <td>The currently connected identity provider, such as DingTalk, Lark, or a custom identity provider.</td>
      * </tr>
      * <tr>
      * <td><code>loginEnabled</code></td>
@@ -2756,7 +2818,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * <tr>
      * <td><code>saml</code></td>
-     * <td>The saved SAML configuration of the enterprise identity system, used for backfilling when editing the configuration.</td>
+     * <td>The saved SAML configuration of the enterprise identity system, used to backfill fields when editing the configuration.</td>
      * </tr>
      * <tr>
      * <td><code>configuration</code></td>
@@ -2767,15 +2829,15 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td>The processing progress of the identity provider attachment or logon configuration.</td>
      * </tr>
      * <tr>
-     * <td>When <code>CustomSSO</code> returns <code>WAITING_CONFIGURATION</code>, it indicates that the user pool is ready and the SAML logon configuration is pending. In this case, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information for AgentCore and continue configuring enterprise single sign-on.</td>
+     * <td>When <code>CustomSSO</code> returns <code>WAITING_CONFIGURATION</code>, it indicates that the user pool is ready and the SAML logon configuration is pending. In this case, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and continue configuring enterprise single sign-on.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>After you save the logon configuration, you can query <code>status</code> to track the processing progress. <code>READY</code> indicates that the configuration processing is complete. To check whether logon is enabled, you must also verify <code>loginEnabled</code> and <code>configuration</code>.</td>
+     * <td>After saving the logon configuration, you can query <code>status</code> to track the processing progress. <code>READY</code> indicates that the configuration processing is complete. To check whether logon is enabled, you must also verify <code>loginEnabled</code> and <code>configuration</code>.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
-     * <h3>Query the user synchronization status</h3>
+     * <h3>Query user synchronization status</h3>
      * <p>SAML logon and SCIM user synchronization are configured separately. SCIM is used to pre-provision users from the enterprise identity system to the user pool. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a> to query the receiver configuration and synchronization task results.</p>
      * 
      * @param request the request parameters of GetIdentityProvider  GetIdentityProviderRequest
@@ -2799,7 +2861,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <p>Queries the access configuration and processing progress of SCIM user synchronization to determine whether the receiving end is ready, whether AgentCore user synchronization is enabled, and whether the most recent synchronization operation is completed.
      * SCIM is a user provisioning protocol. The enterprise identity system sends user information to the user pool through the receiving URL and access token. After AgentCore user synchronization is enabled, users in the user pool are imported into the workspace.</p>
-     * <h3>How to interpret the query results</h3>
+     * <h3>How to interpret query results</h3>
      * <table>
      * <thead>
      * <tr>
@@ -2817,7 +2879,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * <tr>
      * <td><code>operationStatus</code></td>
-     * <td>The execute result of the most recent operation to enable or disable synchronization. An empty character string <code>&quot;&quot;</code> is returned if no historical nodes exist.</td>
+     * <td>The execution result of the most recent operation to enable or disable synchronization. An empty string &quot;&quot; is returned if no historical tasks exist.</td>
      * </tr>
      * <tr>
      * <td><code>status</code></td>
@@ -2946,38 +3008,38 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the progress, number of processed users, and failure causes of a user synchronization task to track whether a manual synchronization is complete.
-     * Use the <code>taskId</code> returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> and keep the same workspace and identity provider.</p>
+     * <p>Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is completed.
+     * Use the <code>taskId</code> returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> and keep the same workspace and identity source.</p>
      * <h3>Determine synchronization results</h3>
      * <table>
      * <thead>
      * <tr>
      * <th><code>status</code></th>
-     * <th>Meaning and what to do next</th>
+     * <th>Meaning and What to do next</th>
      * </tr>
      * </thead>
      * <tbody><tr>
      * <td><code>PENDING</code>, <code>RUNNING</code></td>
-     * <td>The node is not yet complete. You can continue to query the status.</td>
+     * <td>The task is not completed. You can continue to query the task.</td>
      * </tr>
      * <tr>
      * <td><code>PAUSED</code></td>
-     * <td>The node is paused and has not ended.</td>
+     * <td>The task is paused and has not ended.</td>
      * </tr>
      * <tr>
      * <td><code>SUCCESS</code></td>
-     * <td>The synchronization is complete. You can view the workspace users.</td>
+     * <td>The synchronization is completed. You can view the workspace users.</td>
      * </tr>
      * <tr>
      * <td><code>FAILED</code></td>
-     * <td>The synchronization failed. Check the <code>failureReason</code>.</td>
+     * <td>The synchronization failed. Check <code>failureReason</code>.</td>
      * </tr>
      * <tr>
      * <td><code>CANCELED</code></td>
-     * <td>The node is canceled.</td>
+     * <td>The task is canceled.</td>
      * </tr>
      * <tr>
-     * <td><code>syncedUserCount</code> is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as a completion percentage. If the count is not yet available, <code>null</code> is returned.</td>
+     * <td><code>syncedUserCount</code> is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as the completion percentage. If the count is not obtained, <code>null</code> is returned.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
@@ -3103,7 +3165,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.</p>
+     * <p>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. You can use the status and lastError fields to track the creation and deletion progress and identify failure causes.</p>
      * 
      * @param request the request parameters of GetKnowledgeBase  GetKnowledgeBaseRequest
      * @return GetKnowledgeBaseResponse
@@ -3136,11 +3198,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </thead>
      * <tbody><tr>
      * <td><code>latestSpecVersion</code></td>
-     * <td>The latest submitted expected configuration version.</td>
+     * <td>The latest submitted desired configuration version.</td>
      * </tr>
      * <tr>
      * <td><code>latestVersionStatus</code></td>
-     * <td>The processing status of the expected version.</td>
+     * <td>The processing status of the desired version.</td>
      * </tr>
      * <tr>
      * <td><code>status</code></td>
@@ -3151,14 +3213,14 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td>The current snapshot of the number of instances in each phase.</td>
      * </tr>
      * <tr>
-     * <td>Successful configuration processing does not mean that all previous instances have been replaced. To view specific instances or active sessions, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes">ListSandboxes</a> and <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions">ListSandboxSessions</a>.</td>
+     * <td>Successful configuration processing does not mean that all old instances have been replaced. To view specific instances or active sessions, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes">ListSandboxes</a> and <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions">ListSandboxSessions</a>, respectively.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Harness and skill versions</h3>
-     * <p><code>harness.type</code> indicates the runtime framework determined at creation. The <code>connectorServiceAccountKey</code> of qodercli returns the ID of the bound account key record, not the original key.
-     * <code>configuredSkills</code> are explicitly configured skills. <code>skills</code> includes the aggregated results of templates and explicit configurations. <code>resolvedVersion</code> is the current target version, and <code>appliedVersion</code> is the version that has taken effect at runtime. These two may differ during an update. <code>fromTemplate=true</code> indicates that the skill comes from a template.
-     * If the queried agent does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</p>
+     * <p><code>harness.type</code> indicates the runtime framework determined at creation. For qodercli, <code>connectorServiceAccountKey</code> returns the ID of the bound account key record, not the original key.
+     * <code>configuredSkills</code> refers to explicitly configured skills. <code>skills</code> includes the aggregated results of template and explicit configurations. <code>resolvedVersion</code> is the current target version, and <code>appliedVersion</code> is the version that has taken effect at runtime. The two may differ during an update. <code>fromTemplate=true</code> indicates that the skill comes from a template.
+     * If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</p>
      * 
      * @param request the request parameters of GetManagedAgent  GetManagedAgentRequest
      * @return GetManagedAgentResponse
@@ -3312,7 +3374,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Uses the <code>taskId</code> returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories">AddMemories</a> during asynchronous writes to query the progress and results of a memory extraction task.</p>
+     * <p>Queries the progress and results of a memory extraction task by using the <code>taskId</code> returned from the asynchronous write operation of <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories">AddMemories</a>.</p>
      * 
      * @param request the request parameters of GetMemoryTask  GetMemoryTaskRequest
      * @return GetMemoryTaskResponse
@@ -3375,7 +3437,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Always use the initial operationId returned by RebuildSandbox for the query. Magic aggregates and returns the rebuildOutcome result from Runtime Manager, so the frontend does not need to track Claim tasks. Only SUCCEEDED indicates overall completion. UNKNOWN, missing fields, or query exceptions must not be treated as success, and the rebuild must not be automatically resubmitted. You can specify the endpoint runtime version by using serviceEndpointId. If omitted, the default latest runtime identity is used.</p>
+     * <p>Always use the initial operationId returned by RebuildSandbox for the query. Magic aggregates and returns the rebuildOutcome result from Runtime Manager, so the frontend does not need to track Claim tasks. Only SUCCEEDED indicates overall completion. Do not treat UNKNOWN, missing fields, or query exceptions as success, and do not automatically resubmit the rebuild. You can specify the endpoint runtime version by using serviceEndpointId. If omitted, the default latest runtime identity is used.</p>
      * 
      * @param request the request parameters of GetSandboxRebuildOperation  GetSandboxRebuildOperationRequest
      * @return GetSandboxRebuildOperationResponse
@@ -3418,7 +3480,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the currently effective API key and invocation method for a service endpoint to allow external applications to access the endpoint.
+     * <p>Retrieves the currently active API key and invocation method for a service endpoint to allow external applications to access the endpoint.
      * The endpoint must have API_KEY authentication enabled and access credentials ready. Keep the returned API key secure.</p>
      * 
      * @param request the request parameters of GetServiceEndpointApiKey  GetServiceEndpointApiKeyRequest
@@ -3567,8 +3629,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the basic information, associated resources, and network configurations of a workspace to view the status or verify configurations.
-     * The returned information includes the lifecycle status, associated observability workspace, AI Registry namespace, and current network policies.</p>
+     * <p>Queries the basic information, associated resources, and network configurations of a workspace to check the status or verify the configurations.
+     * The response includes the lifecycle status, associated observability workspace, AI registry namespace, and current network policies.</p>
      * 
      * @param request the request parameters of GetWorkspace  GetWorkspaceRequest
      * @return GetWorkspaceResponse
@@ -3589,11 +3651,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Generates an authorization link for a workspace resource role to pull images from a specified ACR Enterprise Edition repository. This link is used to complete access authorization before image deployment.</p>
+     * <p>Generates an authorization link for the workspace resource role to pull images from a specified ACR Enterprise Edition repository, allowing you to complete access authorization before image deployment.</p>
      * <h3>Request parameters</h3>
-     * <p>workspaceId identifies the workspace. acrInstanceId, namespace, and repository are passed as query parameters. repository is the repository name without the namespace.</p>
+     * <p><code>workspaceId</code> identifies the workspace. <code>acrInstanceId</code>, <code>namespace</code>, and <code>repository</code> are passed as query parameters. <code>repository</code> is the repository name without the namespace.</p>
      * <h3>Complete authorization</h3>
-     * <p>Open the authorizeUrl in the response and confirm the authorization. Then, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyWorkspaceAcrRamAuthorization">VerifyWorkspaceAcrRamAuthorization</a> to check the binding status. The role is selected by the server. roleName and roleSource indicate the selected role and its source, which does not mean that the authorization is complete.
+     * <p>Open the <code>authorizeUrl</code> in the response and confirm the authorization. Then, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyWorkspaceAcrRamAuthorization">VerifyWorkspaceAcrRamAuthorization</a> to check the binding status. The role is selected by the server. <code>roleName</code> and <code>roleSource</code> indicate the selected role and its source, but do not indicate that the authorization is complete.
      * This authorization is used for ACR image deployment of custom agents and reading image cache sources. Obtaining the link itself does not pull images or create caches.</p>
      * 
      * @param request the request parameters of GetWorkspaceAcrRamAuthorizeUrl  GetWorkspaceAcrRamAuthorizeUrlRequest
@@ -3615,15 +3677,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the AgenticFS mount authorization link to enable agents in the workspace to access a specified file space.
-     * <a href="https://www.alibabacloud.com/help/en/nas/product-overview/agenticfs-overview">AgenticFS</a> is a storage class of File Storage NAS designed for AI agents, which can be used to persistently store files used by agents. AgenticSpace is the file space within it, and an access point provides the mount entry.</p>
-     * <h3>Authorization and mount steps</h3>
+     * <p>Retrieves the AgenticFS mount authorization URL to enable agents in a workspace to access a specified file space.
+     * <a href="https://www.alibabacloud.com/help/en/nas/product-overview/agenticfs-overview">AgenticFS</a> is a storage type of Apsara File Storage NAS designed for AI agents. It persistently stores files used by agents. AgenticSpace is the file space within AgenticFS, and an access point provides the mount entry.</p>
+     * <h3>Authorization and mounting steps</h3>
      * <p><strong>Step 1:</strong> Prepare a file system, an AgenticSpace, and an access point in NAS, and obtain the file system ID, access point ID, and domain name.
-     * <strong>Step 2:</strong> Submit <code>fileSystemId</code>, <code>accessPointId</code>, and <code>server</code> as query parameters. For <code>server</code>, enter the access point domain name returned by the NAS <code>ListAccessPoints</code> operation, without the protocol, port, or path.
+     * <strong>Step 2:</strong> Submit <code>fileSystemId</code>, <code>accessPointId</code>, and <code>server</code> as query parameters. For <code>server</code>, enter the access point domain name returned by the NAS <code>ListAccessPoints</code> operation, excluding the protocol, port, or path.
      * <strong>Step 3:</strong> Open the returned <code>authorizeUrl</code> to complete the authorization for the workspace resource role.
      * <strong>Step 4:</strong> Check the authorization status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyWorkspaceAgenticFsMountRamAuthorization">VerifyWorkspaceAgenticFsMountRamAuthorization</a>.
-     * <strong>Step 5:</strong> When creating or updating a custom code/image agent or a managed Harness agent, enter the access point domain name, the relative directory <code>path</code>, and the container mount path <code>mountPath</code> in <code>agenticFsMounts</code>.
-     * The access point must be located in the VPC associated with the workspace, and VPC access must be enabled for the agent. The mount directory must already exist. Use a non-empty relative directory within the access point for <code>path</code>, and use an absolute path within the container for <code>mountPath</code>.</p>
+     * <strong>Step 5:</strong> When creating or updating a custom code or image agent, or a managed Harness agent, specify the access point domain name, the relative directory <code>path</code>, and the container mount path <code>mountPath</code> in <code>agenticFsMounts</code>.
+     * The access point must reside in the VPC associated with the workspace, and VPC access must be enabled for the agent. The mount directory must already exist. Use a non-empty relative directory within the access point for <code>path</code>, and use an absolute path within the container for <code>mountPath</code>.</p>
      * 
      * @param request the request parameters of GetWorkspaceAgenticFsMountRamAuthorizeUrl  GetWorkspaceAgenticFsMountRamAuthorizeUrlRequest
      * @return GetWorkspaceAgenticFsMountRamAuthorizeUrlResponse
@@ -3644,8 +3706,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the status and configuration of the collaboration component in a workspace to check whether the component is activated and whether the configuration takes effect.
-     * To specify the collaboration component, set <code>pluginName</code> to <code>collaboration</code>. To activate the component, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/InstallWorkspacePlugin">InstallWorkspacePlugin</a>.</p>
+     * <p>Queries the status and configuration of the workspace collaboration component to check whether the component is activated and whether the configuration has taken effect.
+     * Use <code>pluginName=collaboration</code> to specify the collaboration component. To activate the component, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/InstallWorkspacePlugin">InstallWorkspacePlugin</a>.</p>
      * 
      * @param request the request parameters of GetWorkspacePlugin  GetWorkspacePluginRequest
      * @return GetWorkspacePluginResponse
@@ -3689,7 +3751,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <p>Enables the collaboration component for a workspace and configures initial settings such as the network.
-     * Use pluginName=collaboration to specify the collaboration component. The enabling process is executed asynchronously. After submission, use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspacePlugin">GetWorkspacePlugin</a> to check the component status and processing result.</p>
+     * Set <code>pluginName</code> to <code>collaboration</code> to specify the collaboration component. The enabling process is executed asynchronously. After you submit the request, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspacePlugin">GetWorkspacePlugin</a> to check the component status and processing result.</p>
      * 
      * @param request the request parameters of InstallWorkspacePlugin  InstallWorkspacePluginRequest
      * @return InstallWorkspacePluginResponse
@@ -3710,12 +3772,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the available runtime environments for code package deployment of custom code or image agents, which is used to specify <code>artifact.code.languageRuntime</code>.</p>
+     * <p>Queries the available runtime environments for code package deployment of custom code or image agents, which are used to populate artifact.code.<code>languageRuntime</code>.</p>
      * <h3>Select a runtime environment</h3>
-     * <p>Pass the <code>languageRuntime</code> value from the response exactly as is to the <code>artifact.code.languageRuntime</code> parameter in <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateCustomAgent">CreateCustomAgent</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCustomAgent">UpdateCustomAgent</a>. The catalog is dynamically provided by the current platform version, and internal base image addresses are not returned.</p>
+     * <p>Copy the <code>languageRuntime</code> from the response exactly as is into the <code>artifact.code.languageRuntime</code> parameter of <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateCustomAgent">CreateCustomAgent</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCustomAgent">UpdateCustomAgent</a>. The catalog is dynamically provided by the current platform version and does not return internal base image addresses.</p>
      * <h3>Pagination rules</h3>
-     * <p>If <code>maxResults</code> is omitted or set to <code>0</code>, the default value is 10. If the value is greater than 100, it is processed as 100. The value cannot be negative. Omit <code>nextToken</code> for the first request. For subsequent requests, use the token returned in the previous response and keep the workspace unchanged. An empty token indicates that the query is complete. If the token becomes invalid due to changes in the runtime environment catalog, restart the query from the first page.
-     * For regular updates, restarts, and scale-outs of existing agents, their saved runtime images are still used. When you create an agent or switch the language runtime environment, the catalog currently returned by this operation prevails.</p>
+     * <p>If <code>maxResults</code> is omitted or set to <code>0</code>, the default value is 10. If it is greater than 100, it is processed as 100. It cannot be a negative number. Omit <code>nextToken</code> for the first request. For subsequent requests, use the token returned in the previous response and keep the workspace unchanged. An empty token indicates that the query is complete. If the token becomes invalid due to changes in the runtime environment catalog, restart the query from the first page.
+     * Regular updates, restarts, and scaling of existing agents continue to use their saved runtime images. When creating an agent or switching the language runtime environment, use the catalog currently returned by this operation.</p>
      * 
      * @param request the request parameters of ListAgentCodeRuntimes  ListAgentCodeRuntimesRequest
      * @return ListAgentCodeRuntimesResponse
@@ -3820,7 +3882,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the saved fixed versions of a specified managed or custom agent by using paging. The results are returned in descending order of creation time and do not include the system-maintained latest version. The list items do not include the configuration. To view the configuration, call GetAgentVersion.</p>
+     * <p>Performs a paging query for saved fixed versions of a specified managed or custom agent. The results are returned in descending order of creation time and do not include the latest version for system maintenance. The list items do not return the configuration. To view the configuration, call GetAgentVersion.</p>
      * 
      * @param request the request parameters of ListAgentVersions  ListAgentVersionsRequest
      * @return ListAgentVersionsResponse
@@ -3841,7 +3903,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.</p>
+     * <p>Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then in descending order by asset ID for assets with the same upload time. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. An overwrite upload updates it, but idempotent token replays or source deduplicate reuse keep it unchanged. It does not represent the processing time. The list index is updated asynchronously and may experience a short delay. The total count is cached for 60 seconds based on the resource scope and filter conditions, and may be briefly stale. Paging stops only when the nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.</p>
      * 
      * @param request the request parameters of ListAssets  ListAssetsRequest
      * @return ListAssetsResponse
@@ -3926,10 +3988,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries credentials in a specified workspace with paging.</p>
+     * <p>Performs a paged query for credentials in a specified workspace.</p>
      * <h3>Query and paging</h3>
-     * <p>Filter credentials by <code>apiKey</code> or <code>mcpHeader</code> type using <code>credentialType</code>, and perform fuzzy matching on names using <code>nameLike</code>.
-     * Use <code>maxResults</code> to specify the number of records per page, and use <code>nextToken</code> in the response to retrieve the next page. The returned credential content is masked. To query the details of a single credential, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential">GetCredential</a>.</p>
+     * <p>Filters by <code>apiKey</code> or <code>mcpHeader</code> type using <code>credentialType</code>, and performs fuzzy filtering by name using <code>nameLike</code>.
+     * Uses <code>maxResults</code> to specify the number of records per page and uses <code>nextToken</code> in the response to retrieve the next page. The returned credential content is desensitized. To query the details of a single credential, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential">GetCredential</a>.</p>
      * 
      * @param request the request parameters of ListCredentials  ListCredentialsRequest
      * @return ListCredentialsResponse
@@ -3950,11 +4012,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.</p>
-     * <h3>Paging</h3>
-     * <p>If <code>maxResults</code> is omitted or set to <code>0</code>, the default value is 20 and the maximum value is 100. Omit <code>nextToken</code> in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages exist.</p>
+     * <p>Performs a paging query to retrieve the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.</p>
+     * <h3>Paging query</h3>
+     * <p>When using paging, if <code>maxResults</code> is omitted or set to <code>0</code>, the default value is 20, and the maximum value is 100. Omit <code>nextToken</code> in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that there are no more pages.</p>
      * <h3>Response content</h3>
-     * <p>This operation returns the summary for the current page. It does not return the complete deployment configurations or execution errors of the latest configurations. Use <code>items[].agentId</code> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a> to query code packages, image sources, version execution results, and running instance statuses.</p>
+     * <p>This operation returns the summary for the current page and does not return the complete deployment configurations or the errors that occur when you execute the latest configurations. Use <code>items[].agentId</code> to invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a> to query the code packages, image sources, version execution results, and the status of running instances.</p>
      * 
      * @param request the request parameters of ListCustomAgents  ListCustomAgentsRequest
      * @return ListCustomAgentsResponse
@@ -3997,8 +4059,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <p>Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.</p>
-     * <h3>Paging</h3>
-     * <p>If <code>maxResults</code> is omitted or set to <code>0</code>, the default value is 20, and the maximum value is 100. Omit <code>nextToken</code> in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages are available.</p>
+     * <h3>Paging query</h3>
+     * <p>If <code>maxResults</code> is omitted or set to <code>0</code>, the default value is 20, and the maximum value is 100. Omit <code>nextToken</code> in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that there are no more pages.</p>
      * <h3>Response content</h3>
      * <p>This operation returns the summary of managed agents. To query the complete models, instructions, tools, skills, and accessed state, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</p>
      * 
@@ -4021,22 +4083,22 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query on a list of DingTalk or Lark departments by parent department and paging. This is used when selecting or adjusting the user synchronization scope.</p>
+     * <p>Performs a paged query for the list of DingTalk or Lark departments by parent department and paging. Use this operation when selecting or adjusting the user synchronization scope.</p>
      * <h3>Prerequisites</h3>
-     * <p>The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and contacts read authorization are configured.</p>
+     * <p>The workspace is bound to a DingTalk or Lark identity provider. The user pool, application credentials, and address book read permissions are configured.</p>
      * <h3>Query methods</h3>
      * <ul>
-     * <li>Omit <code>parentDepartmentId</code> to query the root level. Pass a department ID to query its direct child departments.</li>
-     * <li><code>hasChildren</code> indicates whether the department can be expanded. After expansion, use the ID of this department to query the next level.</li>
-     * <li><code>nextToken</code> is used to continue reading the next page under the same parent department. An empty string indicates that there are no subsequent pages.</li>
+     * <li>Omit parentDepartmentId to query the root level, or specify a department ID to query its direct child departments.</li>
+     * <li>hasChildren indicates whether a department can be expanded. After expanding a department, use its ID to query the next level.</li>
+     * <li>nextToken is used to retrieve the next page under the same parent department. An empty string indicates that no subsequent pages exist.</li>
      * </ul>
      * <h3>Total count and pagination</h3>
-     * <p>This operation does not calculate the total number of departments. Currently, <code>totalCount</code> returns JSON <code>null</code>, which does not mean the number of departments is 0. Use <code>nextToken</code> to determine whether to continue pagination.</p>
+     * <p>This operation does not calculate the total number of departments. totalCount currently returns JSON null, which does not mean the department count is 0. Use nextToken to determine whether to continue pagination.</p>
      * <h3>Request example</h3>
      * <pre><code class="language-http">GET /workspaces/{workspaceId}/identity-providers/{identityProviderType}/departments?maxResults=50
      * </code></pre>
      * <h3>Response example</h3>
-     * <p>The following shows the response structure of an empty directory page. <code>totalCount</code> retains the <code>null</code> value actually returned by the operation.</p>
+     * <p>The following example shows the response structure for an empty directory page. totalCount retains the null value actually returned by the operation.</p>
      * <pre><code class="language-json">{
      *   &quot;requestId&quot;: &quot;01234567-89AB-CDEF-0123-456789ABCDEF&quot;,
      *   &quot;message&quot;: &quot;success&quot;,
@@ -4050,7 +4112,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * }
      * </code></pre>
      * <h3>What to do next</h3>
-     * <p>After selecting the departments to be synchronized, save the synchronization scope by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to initiate synchronization as needed.</p>
+     * <p>After selecting the departments to synchronize, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> to save the synchronization scope, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to initiate the synchronization as needed.</p>
      * 
      * @param request the request parameters of ListIdentityProviderDepartments  ListIdentityProviderDepartmentsRequest
      * @return ListIdentityProviderDepartmentsResponse
@@ -4071,17 +4133,17 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the list of SCIM access credentials to check which tokens are still valid, when they expire, and to select credentials for revocation.
-     * SCIM tokens are used to authorize enterprise identity systems to send user provisioning requests to the user pool. This operation returns credential summaries, including the credential ID, status, creation time, and expiration time. Plaintext tokens are returned only upon creation.</p>
+     * <p>Queries the list of SCIM access credentials to check which tokens are still valid, when they expire, and to select credentials that need to be revoked.
+     * SCIM tokens are used to authorize enterprise identity systems to send user provisioning requests to the user pool. This operation returns credential summaries, including the credential ID, status, creation time, and expiration time. The plaintext token is only returned upon creation.</p>
      * <h3>How to use the query results</h3>
      * <ul>
-     * <li>Credentials with the <code>Enabled</code> status that have not expired can continue to be used.</li>
+     * <li>Credentials with the Enabled status that have not expired can continue to be used.</li>
      * <li>To obtain a new token, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSCIMCredential">CreateIdentityProviderSCIMCredential</a>.</li>
-     * <li>To revoke a token, pass the target <code>credentialId</code> to <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential">DeleteIdentityProviderSCIMCredential</a>.
-     * A single user pool can retain up to two SCIM credentials. The list may include expired or disabled credentials. Clean up unused credentials before creating a new token.</li>
+     * <li>To revoke a token, pass the target credentialId to <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential">DeleteIdentityProviderSCIMCredential</a>.
+     * A single user pool can retain up to two SCIM credentials. The list may contain expired or disabled credentials. Clean up unused credentials before creating a new token.</li>
      * </ul>
      * <h3>Return method</h3>
-     * <p>This operation returns the complete array of credentials at once without using pagination parameters. If no credentials exist, the following response is returned:</p>
+     * <p>This operation returns the complete array of credentials at once without using pagination parameters. If no credentials exist, the following is returned:</p>
      * <pre><code class="language-json">{&quot;data&quot;:[]}
      * </code></pre>
      * 
@@ -4163,7 +4225,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.</p>
+     * <p>Performs a paging query of knowledge bases in a specified workspace of the current tenant. Each returned item includes the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion operations and identify the causes of failures.</p>
      * 
      * @param request the request parameters of ListKnowledgeBases  ListKnowledgeBasesRequest
      * @return ListKnowledgeBasesResponse
@@ -4184,9 +4246,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query to retrieve the identity, harness, configuration version, and status summary of managed Harness agents in a workspace.</p>
-     * <h3>Paging</h3>
-     * <p>If <code>maxResults</code> is omitted or set to <code>0</code>, the default value is 20, and the maximum value is 100. Omit <code>nextToken</code> in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that there are no more pages.</p>
+     * <p>Queries the identity, Harness, configuration version, and status summary of managed Harness agents in a workspace by using paging.</p>
+     * <h3>Paged query</h3>
+     * <p>If <code>maxResults</code> is omitted or set to <code>0</code>, the default value is 20, and the maximum value is 100. Omit <code>nextToken</code> in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages are available.</p>
      * <h3>Response content</h3>
      * <p>The list returns summary information, where <code>harness.type</code> indicates the runtime framework. To query the complete configuration, skill targets and effective versions, and instance status statistics, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a>.</p>
      * 
@@ -4314,7 +4376,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query of the extraction rules in a memory store. Supports paging, filtering by name and enabled status, and returns the rule configurations.</p>
+     * <p>Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.</p>
      * 
      * @param request the request parameters of ListMemoryRules  ListMemoryRulesRequest
      * @return ListMemoryRulesResponse
@@ -4378,7 +4440,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries long-term memory stores (MemoryStores) in a workspace by using paging to select or manage memory stores.</p>
+     * <p>Queries long-term memory stores (MemoryStores) in a workspace by using paging for selection or management.</p>
      * 
      * @param request the request parameters of ListMemoryStores  ListMemoryStoresRequest
      * @return ListMemoryStoresResponse
@@ -4399,7 +4461,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for memory extraction nodes of a specified rule. The ruleId parameter is required. You can further filter the nodes by status. If the specified rule does not exist or is deleted, a success response with an empty list is returned. Paging is supported.</p>
+     * <p>Performs a paging query on memory extraction nodes for a specified rule. The ruleId parameter is required. You can further filter nodes by status. If the specified rule does not exist or is deleted, a success response with an empty list is returned.</p>
      * 
      * @param request the request parameters of ListMemoryTasks  ListMemoryTasksRequest
      * @return ListMemoryTasksResponse
@@ -4420,10 +4482,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries model connections in a workspace by using paging to view configured model services.</p>
+     * <p>Performs a paged query for model connections in a workspace to view configured model services with paging support.</p>
      * <ul>
      * <li>Use <code>Name</code> to filter by name and <code>SearchType</code> to specify exact match or fuzzy match.</li>
-     * <li>You can filter by model provider type and invocation protocol.</li>
+     * <li>You can filter by model provider type and invoke protocol.</li>
      * </ul>
      * 
      * @param request the request parameters of ListModelConnections  ListModelConnectionsRequest
@@ -4445,7 +4507,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for models in a specified workspace and supports filtering by model connection and model name during paging.</p>
+     * <p>Queries models in a specified workspace by using paging and supports filtering by model connection and model name.</p>
      * 
      * @param request the request parameters of ListModels  ListModelsRequest
      * @return ListModelsResponse
@@ -4466,7 +4528,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query of access rules by resource, using paging to check existing rules and their sources.</p>
+     * <p>Performs a paging query of access rules by resource to check existing rules and their sources.</p>
      * 
      * @param request the request parameters of ListPermissionRules  ListPermissionRulesRequest
      * @return ListPermissionRulesResponse
@@ -4529,13 +4591,34 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Paginates by original asset ID. Verifies the customer key and current authorization before returning results. Returns the registration and processing status of the original assets and indicates whether published results are available.</p>
+     * 
+     * @param request the request parameters of ListProtectedKnowledgeBaseAssets  ListProtectedKnowledgeBaseAssetsRequest
+     * @return ListProtectedKnowledgeBaseAssetsResponse
+     */
+    @Override
+    public CompletableFuture<ListProtectedKnowledgeBaseAssetsResponse> listProtectedKnowledgeBaseAssets(ListProtectedKnowledgeBaseAssetsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListProtectedKnowledgeBaseAssets").setMethod(HttpMethod.GET).setPathRegex("/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/protected-assets").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListProtectedKnowledgeBaseAssetsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListProtectedKnowledgeBaseAssetsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries the active sessions in a specified running instance to view the current mapping between sessions and instances.</p>
      * <h3>Query scope</h3>
-     * <p>Locates the instance by using <code>workspaceId</code>, <code>agentId</code>, and <code>sandboxId</code>. You can obtain the <code>sandboxId</code> from <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes">ListSandboxes</a>. This operation queries the current active sessions.</p>
+     * <p>Locates the instance by using workspaceId, agentId, and sandboxId. You can obtain the sandboxId from <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes">ListSandboxes</a>. This operation queries the current active sessions.</p>
      * <h3>Pagination</h3>
-     * <p>The default value of <code>maxResults</code> is 20. Valid values: 1 to 100. Omit <code>nextToken</code> in the first request. For subsequent requests, use the returned token as is, and keep the workspace, agent, instance, and page size unchanged. An empty token indicates that no more pages are available.</p>
+     * <p>The default value of maxResults is 20. Valid values: 1 to 100. Omit nextToken in the first request. For subsequent requests, use the returned token as is and keep the workspace, agent, instance, and page size unchanged. An empty token indicates that no more pages are available.</p>
      * <h3>Session sources</h3>
-     * <p>The source can be <code>API</code>, <code>CONSOLE_DEBUG</code>, <code>EXTERNAL_CHANNEL</code>, or <code>UNKNOWN</code>. For external channels, the channel type is additionally returned. If no source information is provided, <code>UNKNOWN</code> is returned.</p>
+     * <p>The source can be API, CONSOLE_DEBUG, EXTERNAL_CHANNEL, or UNKNOWN. For external channels, the channel type is also returned. If no source information is provided, UNKNOWN is returned.</p>
      * 
      * @param request the request parameters of ListSandboxSessions  ListSandboxSessionsRequest
      * @return ListSandboxSessionsResponse
@@ -4558,10 +4641,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <p>Queries the running instances (sandboxes) of an agent to view the instance distribution and current running status.</p>
      * <h3>Filter instances</h3>
-     * <p><code>searchText</code> matches sandbox ID fragments, and <code>sessionId</code> matches current valid session ID fragments. Both are case-insensitive. If both are submitted, they are combined for filtering.</p>
+     * <p>searchText matches Sandbox ID fragments, and sessionId matches current valid session ID fragments. Both are case-insensitive. If both are submitted at the same time, they are combined for filtering.</p>
      * <h3>Pagination and status</h3>
-     * <p>The default value of <code>maxResults</code> is 20, and the valid values are 1 to 100. Omit <code>nextToken</code> for the first request. For subsequent requests, use the response token as is, and keep <code>workspaceId</code>, <code>agentId</code>, filter conditions, and <code>maxResults</code> unchanged. An empty token indicates that the query is complete.
-     * <code>phase</code> indicates the instance phase, <code>activeSessionCount</code> indicates the number of current active sessions, and <code>maxConcurrentSessions</code> indicates the configured concurrency limit for a single instance. You can query the active sessions of an instance by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions">ListSandboxSessions</a>.</p>
+     * <p>The default value of maxResults is 20, and the valid values are 1 to 100. Omit nextToken for the first request. For subsequent requests, use the response token as is, and keep workspaceId, agentId, filter conditions, and maxResults unchanged. An empty token indicates that the query is complete.
+     * phase indicates the instance phase, activeSessionCount indicates the number of current active sessions, and maxConcurrentSessions indicates the configured concurrency limit for a single instance. You can query the active sessions of an instance by calling ListSandboxSessions.
+     * <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions">ListSandboxSessions</a></p>
      * 
      * @param request the request parameters of ListSandboxes  ListSandboxesRequest
      * @return ListSandboxesResponse
@@ -4582,11 +4666,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query of service endpoints in a workspace to find the access endpoints of agents or collaboration components.</p>
+     * <p>Performs a paged query of service endpoints in a workspace. This paging operation helps find access entries for agents or collaboration components.</p>
      * <ul>
-     * <li>Use targetType, agentId, agentVersion, resourceBindingId, collaborationComponent, and status to filter the results.</li>
-     * <li>Use maxResults to set the page size. If this parameter is not specified, the default value is 20.</li>
-     * <li>Use the returned nextToken to query the next page.</li>
+     * <li>Use <code>targetType</code>, <code>agentId</code>, <code>agentVersion</code>, <code>resourceBindingId</code>, <code>collaborationComponent</code>, and <code>status</code> to filter results.</li>
+     * <li>Use <code>maxResults</code> to specify the Settings for the number of items per page. If omitted, the default value is 20.</li>
+     * <li>Use the returned <code>nextToken</code> to continue paging and query the next page.</li>
      * </ul>
      * 
      * @param request the request parameters of ListServiceEndpoints  ListServiceEndpointsRequest
@@ -4629,7 +4713,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for skills in a specified workspace and returns the basic information, version status, and paging information of the skills.</p>
+     * <p>Performs a paged query for skills in a specified workspace and returns the basic information, version statuses, and paging information of the skills.</p>
      * 
      * @param request the request parameters of ListSkills  ListSkillsRequest
      * @return ListSkillsResponse
@@ -4650,7 +4734,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries teams in a specified workspace with paging.</p>
+     * <p>Performs a paging query for teams in a specified workspace.</p>
      * 
      * @param request the request parameters of ListTeams  ListTeamsRequest
      * @return ListTeamsResponse
@@ -4734,12 +4818,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.</p>
+     * <p>Performs a paged query for the workspaces accessible to the current account for workspace selection or workspace overview.</p>
      * <ul>
      * <li>Use <code>nameLike</code> to filter workspaces by name using fuzzy match.</li>
-     * <li>Use <code>maxResults</code> to set the number of entries per page. If this parameter is omitted or set to <code>0</code>, the default value is 20.</li>
-     * <li>Use <code>nextToken</code> to query the next page, or use <code>skip</code> to skip a specified number of workspaces.
-     * The list is sorted by creation time. By default, deleted workspaces with the <code>Deleted</code> status are not returned.</li>
+     * <li>Use <code>maxResults</code> to specify the Settings for the number of entries per page. If this parameter is omitted or set to <code>0</code>, the default value is 20.</li>
+     * <li>Use <code>nextToken</code> to query the next page in the paging sequence, or use <code>skip</code> to skip a specified number of workspaces.
+     * The list is sorted by creation order. By default, deleted (<code>Deleted</code>) workspaces are not returned.</li>
      * </ul>
      * 
      * @param request the request parameters of ListWorkspaces  ListWorkspacesRequest
@@ -4825,10 +4909,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Prepares the receiving endpoint and access token for integrating SCIM user synchronization with an enterprise identity system. The enterprise identity system uses this information to provision users to the shared user pool of AgentCore.
-     * SCIM is a user provisioning protocol. The enterprise identity system first sends users to the receiving endpoint, and then AgentCore synchronizes the users from the user pool to the workspace.</p>
+     * <p>Prepares the receiving endpoint and access token for integrating an enterprise identity system with SCIM user synchronization. The enterprise identity system uses this information to provision users to the shared user pool of AgentCore.
+     * SCIM is a user provisioning protocol. The enterprise identity system sends users to the receiving endpoint first, and then AgentCore synchronizes the users from the user pool to the workspace.</p>
      * <h3>Before you begin</h3>
-     * <p>A <code>CustomSSO</code> binding has been created by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProvider">CreateIdentityProvider</a>, and the shared user pool is ready. SCIM integration can be performed independently of SAML logon configuration.</p>
+     * <p>A <code>CustomSSO</code> binding has been created by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProvider">CreateIdentityProvider</a>, and the shared user pool is ready. SCIM integration can be performed independently of the SAML logon configuration.</p>
      * <h3>What this operation prepares</h3>
      * <p>This operation enables the SCIM receiving endpoint and returns the receiving URL and credential summary:</p>
      * <table>
@@ -4839,15 +4923,15 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>An unexpired credential with the status of <code>Enabled</code> already exists</td>
-     * <td>Reuses the existing credential. The <code>token</code> field returns an empty string <code>&quot;&quot;</code>. Use the previously saved token.</td>
+     * <td>Valid credentials that are not expired and have the status of <code>Enabled</code> exist</td>
+     * <td>Reuses the existing credentials. The <code>token</code> field returns an empty string <code>&quot;&quot;</code>. Use the previously saved token.</td>
      * </tr>
      * <tr>
      * <td>No available credentials exist</td>
      * <td>Creates a new credential. The <code>token</code> field returns the plaintext of the new token, which is returned only in the current response.</td>
      * </tr>
      * <tr>
-     * <td>The plaintext of an existing token cannot be queried again. If the token is lost, you can create a new token by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSCIMCredential">CreateIdentityProviderSCIMCredential</a>. A single user pool can retain a maximum of two credentials. When the limit is reached, you must delete unused credentials first.</td>
+     * <td>The plaintext of an existing token cannot be queried again. If the token is lost, you can create a new token by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSCIMCredential">CreateIdentityProviderSCIMCredential</a>. A single user pool can retain a maximum of two credentials. If the limit is reached, you must delete unused credentials first.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
@@ -4896,6 +4980,27 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>验证用钥后按已保存原件派发受保护加工。任务异步执行；查询资产的 publishedResultAvailable 确认结果已发布。</p>
+     * 
+     * @param request the request parameters of ProcessProtectedOriginal  ProcessProtectedOriginalRequest
+     * @return ProcessProtectedOriginalResponse
+     */
+    @Override
+    public CompletableFuture<ProcessProtectedOriginalResponse> processProtectedOriginal(ProcessProtectedOriginalRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ProcessProtectedOriginal").setMethod(HttpMethod.POST).setPathRegex("/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/{assetId}/original/process").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ProcessProtectedOriginalResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ProcessProtectedOriginalResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Publishes a specified skill version and sets its status to published.</p>
      * 
      * @param request the request parameters of PublishSkillVersion  PublishSkillVersionRequest
@@ -4917,7 +5022,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Submits a single sandbox image rebuild for a specified managed agent. Existing sessions may be interrupted. An HTTP 200 response only indicates that the request is successfully submitted and accepted. You must use the returned operationId to call GetSandboxRebuildOperation. Only an overall SUCCEEDED status indicates completion. Do not automatically resubmit the request if the query times out, returns UNKNOWN, or the result is unclear. You can specify the endpoint runtime version by using serviceEndpointId. If this parameter is omitted, the default latest runtime identity is used.</p>
+     * <p>Submits a single sandbox image rebuild for a specified managed agent. Existing sessions may be interrupted. An HTTP 200 response only indicates that the request is accepted. You must use the returned operationId to call GetSandboxRebuildOperation. Only an overall SUCCEEDED status indicates completion. Do not automatically resubmit the request if the query times out, returns UNKNOWN, or the result is unclear. You can specify the endpoint runtime version by using serviceEndpointId. If this parameter is omitted, the default latest runtime identity is used.</p>
      * 
      * @param request the request parameters of RebuildSandbox  RebuildSandboxRequest
      * @return RebuildSandboxResponse
@@ -5003,10 +5108,10 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <p>Resubmits the creation request for an existing image cache to recreate caches that have not been successfully created.</p>
      * <h3>Scope</h3>
-     * <p>Pass <code>regionId</code>, <code>workspaceId</code>, and <code>clientToken</code> as query parameters, and use <code>imageId</code> to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.</p>
+     * <p>Pass regionId, workspaceId, and clientToken as query parameters, and use imageId to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.</p>
      * <h3>Query retry results</h3>
-     * <p>A successful response indicates that a retry acceptance snapshot has been returned, but it does not mean that the creation is complete. Query the status by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>. <code>READY</code> indicates that the cache is ready. If the status is <code>FAILED</code>, check the <code>error</code> field.
-     * Currently, <code>clientToken</code> is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.</p>
+     * <p>A successful response indicates that a retry acceptance snapshot is returned, which does not mean the creation is complete. Query through <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>. READY indicates that the cache is ready. If the status is FAILED, check error.
+     * Currently, clientToken is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.</p>
      * 
      * @param request the request parameters of RetryImageCache  RetryImageCacheRequest
      * @return RetryImageCacheResponse
@@ -5027,7 +5132,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retries a failed memory task by reusing the original task ID, input, and extraction configuration. Only tasks in the FAILED state support retries. After a retry, you can query the progress by calling GetMemoryTask.</p>
+     * <p>Only tasks in the FAILED state can be retried. In most cases, the original task ID is reused. If the previous failure was caused by an unavailable customer key, retrying after restoring authorization retains the failure record and returns a new task ID. Use the returned taskId to call GetMemoryTask and query the progress.</p>
      * 
      * @param request the request parameters of RetryMemoryTask  RetryMemoryTaskRequest
      * @return RetryMemoryTaskResponse
@@ -5111,7 +5216,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Submits a specified draft version of an agent template for review. If no release pipeline is configured, the version is directly published online.</p>
+     * <p>Submits a specified draft version of an agent template for review.
+     * If no release pipeline is configured, the version is directly published online.</p>
      * 
      * @param request the request parameters of SubmitAgentSpecVersion  SubmitAgentSpecVersionRequest
      * @return SubmitAgentSpecVersionResponse
@@ -5239,7 +5345,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</p>
+     * <p>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization remains valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</p>
      * 
      * @param request the request parameters of UpdateAsset  UpdateAssetRequest
      * @return UpdateAssetResponse
@@ -5260,7 +5366,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</p>
+     * <p>Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, Magic synchronously writes to OTS after reading the current published result, verifying the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this period are not followed, rolled back, or appended to avoid version conflicts after writing. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, and retrieval may experience brief delays. Modifying the content is only allowed in the COMPLETED state. Target vectors are calculated asynchronously and the complete result is published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.</p>
      * 
      * @param request the request parameters of UpdateChunk  UpdateChunkRequest
      * @return UpdateChunkResponse
@@ -5328,7 +5434,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <h3>Update rules</h3>
      * <p>You must modify at least one of the following: credential content, description, or application scope. If you only modify the application scope, you do not need to submit <code>credentialMetadata</code> or <code>description</code>.</p>
      * <ul>
-     * <li>Omit <code>credentialMetadata</code>: The original credential content is retained. If provided, submit a JSON string according to the original credential type.</li>
+     * <li>Omit <code>credentialMetadata</code>: The original credential content is retained. If provided, submit a JSON string based on the original credential type.</li>
      * <li>Omit <code>description</code>: The original description is retained.</li>
      * <li>The credential name and <code>credentialType</code> cannot be modified.</li>
      * </ul>
@@ -5610,14 +5716,14 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Updates the model, instruction, tool, or skill configurations saved on the platform side for a managed agent to adjust its capability configurations after onboarding.</p>
+     * <p>Updates the model, instruction, tool, or skill configurations saved on the platform for a managed agent to adjust its capability configurations after integration.</p>
      * <h3>Update rules</h3>
-     * <p>Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that need to be retained. Pass [] to clear the corresponding explicit list.</p>
-     * <h3>Switch model source</h3>
+     * <p>Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description to null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that you want to retain. Pass [] to clear the corresponding explicit lists.</p>
+     * <h3>Switch model sources</h3>
      * <ul>
-     * <li>To switch to <code>PLATFORM</code>, provide <code>modelSource=PLATFORM</code> and a valid <code>model</code> configuration that includes the model connection ID and model name.</li>
-     * <li>To switch to <code>RUNTIME</code>, set the Settings to <code>modelSource=RUNTIME</code> and do not commit the platform <code>model</code>. The original platform model configuration is removed upon the source switch.
-     * When a template is used, configurations associated with the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration version and external accessed state. The <code>clientToken</code> parameter does not currently provide idempotency guarantees.</li>
+     * <li>To switch to PLATFORM, provide modelSource=PLATFORM and a valid model configuration, including the model connection ID and model name.</li>
+     * <li>To switch to RUNTIME, change the Settings to modelSource=RUNTIME and do not commit the platform model. The original platform model configuration is removed when the source is switched.
+     * When a template is used, configurations such as instructions that belong to the template are read from the template. A successful update indicates that the request is accepted. Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration version and external accessed state. The clientToken parameter does not provide idempotency guarantees at this time.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateExternalAgent  UpdateExternalAgentRequest
@@ -5639,7 +5745,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the login or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).</p>
+     * <p>Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on.</p>
      * <h3>Select the configuration to modify</h3>
      * <table>
      * <thead>
@@ -5649,23 +5755,23 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>DingTalk, Feishu</td>
-     * <td>Enterprise application credentials metadata, login switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. At least one item must be submitted.</td>
+     * <td>DingTalk (DingTalk), Lark (Feishu)</td>
+     * <td>Enterprise application credentials metadata, logon switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. You must submit at least one item.</td>
      * </tr>
      * <tr>
      * <td>Custom identity provider (CustomSSO)</td>
-     * <td>SAML protocol, login configuration saml, and login switch loginEnabled. SCIM user synchronization is configured independently by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
+     * <td>SAML protocol protocol, logon configuration saml, and logon switch loginEnabled. SCIM-based user synchronization is configured independently by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
      * </tr>
      * </tbody></table>
-     * <h3>Update DingTalk or Feishu</h3>
-     * <p>metadata is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
+     * <h3>Update DingTalk or Lark</h3>
+     * <p>The metadata parameter is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
      * To adjust synchronized departments:
-     * <strong>Step 1:</strong> Query and select departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a>.
-     * <strong>Step 2:</strong> Save syncScope by calling this operation. If you omit this field or pass null, the current scope is retained.
-     * <strong>Step 3:</strong> Wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to synchronize users based on the new scope.
-     * Saving the scope does not automatically trigger a full synchronization. syncEnabled controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</p>
+     * <strong>Step 1:</strong> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> to query and select departments.
+     * <strong>Step 2:</strong> Call this operation to save syncScope. If you omit this field or pass <code>null</code>, the current scope is retained.
+     * <strong>Step 3:</strong> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to synchronize users based on the new scope.
+     * Saving the scope does not automatically trigger a full synchronization. The syncEnabled parameter controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</p>
      * <h3>Configure custom single sign-on</h3>
-     * <p>CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> and configure it in the enterprise identity system. Then, fill in the enterprise-side information in saml.
+     * <p>CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and configure it in the enterprise identity system. Then, fill in the enterprise-side information in the saml parameter.
      * Choose one of the following two methods:</p>
      * <table>
      * <thead>
@@ -5680,20 +5786,20 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * <tr>
      * <td>Manual entry</td>
-     * <td>Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS login URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates.</td>
+     * <td>Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS logon URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates.</td>
      * </tr>
      * <tr>
-     * <td>The entityId cannot be changed after it is saved. If the XML contains both binding methods, HTTP-POST and its corresponding URL take precedence.</td>
+     * <td>The entityId parameter cannot be changed after it is saved. If the XML contains both binding methods at the same time, HTTP-POST and its corresponding URL take precedence.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>After saving the configuration, set loginEnabled=true to enable login. You can also enable it when submitting a valid SAML configuration. Setting it to false disables login and retains the existing configuration.</td>
+     * <td>After saving the configuration, set loginEnabled to <code>true</code> to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to <code>false</code> disables logon and retains the existing configuration.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Confirm that the configuration takes effect</h3>
-     * <p>After the request is accepted, UPDATING is usually returned. Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. READY indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
-     * If the request times out, query the current configuration and processing status first, and then decide whether to retry. Query the SCIM processing result by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>.</p>
+     * <p>After the request is accepted, the UPDATING status is usually returned. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to query the progress. The READY status indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
+     * If the request times out, query the current configuration and processing status first, and then decide whether to retry. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a> to query the processing result of SCIM.</p>
      * 
      * @param request the request parameters of UpdateIdentityProvider  UpdateIdentityProviderRequest
      * @return UpdateIdentityProviderResponse
@@ -5714,25 +5820,25 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Enables or disables SCIM-based user synchronization for AgentCore. When enabled, all existing users in the shared user pool are fully imported into the workspace. Users in the user pool are provisioned by the enterprise identity system through SCIM.</p>
-     * <h3>Preparations before enabling</h3>
-     * <p><strong>Step 1:</strong> Enable the receiving endpoint by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the receiving URL and a valid token.
+     * <p>Enables or disables SCIM user synchronization for AgentCore. When enabled, the system performs a full import of existing users from the shared user pool into the workspace. Users in the user pool are provisioned by the enterprise identity system through SCIM.</p>
+     * <h3>Preparations</h3>
+     * <p><strong>Step 1:</strong> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to enable the receiving endpoint and obtain the receiving URL and a valid token.
      * <strong>Step 2:</strong> Complete the SCIM configuration, connection test, and user assignment in the enterprise identity system.
-     * <strong>Step 3:</strong> Call this operation and set syncEnabled to true.</p>
+     * <strong>Step 3:</strong> Call this operation and set <code>syncEnabled</code> to <code>true</code>.</p>
      * <pre><code class="language-http">PUT /workspaces/{workspaceId}/scim-provisioning
      * {&quot;syncEnabled&quot;:true}
      * </code></pre>
-     * <p>When the enabling task is executed, the system checks whether the receiving endpoint is enabled and whether valid credentials exist. If no users are provisioned in the enterprise identity system, the initial import may succeed but contain no user records.</p>
-     * <h3>Impact after disabling</h3>
-     * <p>Setting syncEnabled to false disables user synchronization and the upstream SCIM receiving endpoint. The imported users, existing credentials, and SAML logon configuration are retained.
-     * To re-enable synchronization later, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to prepare the receiving endpoint first, and then enable synchronization.</p>
-     * <h3>Confirm the operation result</h3>
-     * <p>After this operation accepts the request, it executes the enabling or disabling task in the background. You can query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>:</p>
+     * <p>When the enablement task runs, the system checks whether the receiving endpoint is enabled and whether valid credentials exist. If the enterprise identity system has not provisioned any users, the initial import may succeed but contain no user records.</p>
+     * <h3>Impact of disabling</h3>
+     * <p>Setting <code>syncEnabled</code> to <code>false</code> disables user synchronization and the upstream SCIM receiving endpoint. Imported users, existing credentials, and the SAML logon configuration are retained.
+     * To re-enable the feature later, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to prepare the receiving endpoint before you enable synchronization.</p>
+     * <h3>Verify operation results</h3>
+     * <p>After this operation accepts the request, it runs the enablement or disablement task in the background. You can query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>:</p>
      * <ul>
-     * <li>syncEnabled indicates whether synchronization is expected to be enabled or disabled.</li>
-     * <li>operationStatus indicates the execution result of the most recent operation.</li>
-     * <li>The status field in the query operation comprehensively indicates the current stage of SCIM, such as pending configuration, processing, available, or disabled.
-     * If the operation fails, the saved syncEnabled value is not automatically rolled back. Verify the configuration based on the operation result and determine the subsequent actions.</li>
+     * <li><code>syncEnabled</code>: Indicates whether synchronization is expected to be enabled or disabled.</li>
+     * <li><code>operationStatus</code>: Indicates the execution result of the most recent operation.</li>
+     * <li>The <code>status</code> field in the query response comprehensively indicates the current stage of SCIM, such as pending configuration, processing, available, or disabled.
+     * If the operation fails, the saved <code>syncEnabled</code> value is not automatically rolled back. Check the configuration based on the operation results before you decide on subsequent actions.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateIdentityProviderSCIM  UpdateIdentityProviderSCIMRequest
@@ -5777,7 +5883,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <p>Updates the model, instructions, skills, or runtime configuration of a managed Harness agent to adjust the capabilities and runtime behavior of an existing agent.</p>
      * <h3>Update rules</h3>
-     * <p>At least one updatable field must be provided. Omitted top-level fields retain their original configurations. You can set description=null to clear the description.</p>
+     * <p>At least one updatable field must be provided. Omitted top-level fields retain their original configuration. You can set <code>description=null</code> to clear the description.</p>
      * <table>
      * <thead>
      * <tr>
@@ -5786,32 +5892,32 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>harness</td>
-     * <td>The type cannot be changed. When updating the qodercli account binding, keep the original type and submit the corresponding configuration.</td>
+     * <td><code>harness</code></td>
+     * <td>The type cannot be changed. When updating the qodercli account binding, keep the original <code>type</code> and submit the corresponding <code>configuration</code>.</td>
      * </tr>
      * <tr>
-     * <td>model</td>
+     * <td><code>model</code></td>
      * <td>Provide a model configuration that matches the current Harness. For qwenpaw, specify the model connection ID and model name. For qodercli, use the available model identifier of the connector.</td>
      * </tr>
      * <tr>
-     * <td>runtime</td>
-     * <td>Specify both compute and sessionPolicy when submitting. Omitting the entire object retains the original runtime configuration.</td>
+     * <td><code>runtime</code></td>
+     * <td>Specify both <code>compute</code> and <code>sessionPolicy</code> when submitting. Omitting the entire object retains the original runtime configuration.</td>
      * </tr>
      * <tr>
-     * <td>tools, skills, promptVariables, subAgents</td>
-     * <td>The corresponding lists are entirely replaced upon submission and must include the items to be retained. Pass [] to clear the corresponding explicit lists.</td>
+     * <td><code>tools</code>, <code>skills</code>, <code>promptVariables</code>, <code>subAgents</code></td>
+     * <td>The corresponding list is entirely replaced upon submission and must include the items to be retained. Pass <code>[]</code> to clear the corresponding explicit list.</td>
      * </tr>
      * <tr>
-     * <td>environment</td>
+     * <td><code>environment</code></td>
      * <td>The variable list and credential reference list are entirely replaced respectively. Submit the items to be retained together.</td>
      * </tr>
      * <tr>
-     * <td>network</td>
-     * <td>Specify both accessInternet.enabled and accessVpc.enabled when submitting.</td>
+     * <td><code>network</code></td>
+     * <td>Specify both <code>accessInternet.enabled</code> and <code>accessVpc.enabled</code> when submitting.</td>
      * </tr>
      * <tr>
-     * <td>ossMounts, agenticFsMounts</td>
-     * <td>Entirely replaced respectively. Pass [] to clear the corresponding lists. agenticFsMounts does not accept null.</td>
+     * <td><code>ossMounts</code>, <code>agenticFsMounts</code></td>
+     * <td>Entirely replaced respectively. Pass <code>[]</code> to clear the corresponding list. <code>agenticFsMounts</code> does not accept <code>null</code>.</td>
      * </tr>
      * </tbody></table>
      * <h3>Harness, templates, and skills</h3>
@@ -5823,28 +5929,28 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>qwenpaw</td>
-     * <td>This type is used by default if harness is omitted during creation. Set model.modelConnectionId to the workspace model connection ID, and model.modelName to the name of a model created under this connection.</td>
+     * <td><code>qwenpaw</code></td>
+     * <td>This type is used by default if <code>harness</code> is omitted during creation. Set <code>model.modelConnectionId</code> to the workspace model connection ID, and <code>model.modelName</code> to the name of the model created under this connection.</td>
      * </tr>
      * <tr>
-     * <td>qodercli</td>
-     * <td>The qodercli Connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
+     * <td><code>qodercli</code></td>
+     * <td>The qodercli Connector must be enabled in the workspace. Set <code>model.modelConnectionId</code> to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. <code>model.modelName</code> can be omitted.</td>
      * </tr>
      * <tr>
-     * <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original Service Account Key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
+     * <td><code>harness</code> is an object, such as <code>{&quot;type&quot;:&quot;qwenpaw&quot;}</code>. For qodercli, set <code>harness.configuration.connectorServiceAccountKey</code> to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original Service Account Key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. <code>connectorServiceAccountName</code> is the account name. Do not specify these two binding fields for qwenpaw.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>skills uses the Skill names in the workspace AI Registry. If sourceType=REFERENCE, the version is referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType=STATIC, static files bundled with the package are used, and no version selector is provided.</td>
+     * <td><code>skills</code> uses the Skill names in the workspace AI Registry. If <code>sourceType=REFERENCE</code>, the version is referenced by <code>versionSelector</code>: use <code>LABEL</code> with a tag name, or <code>VERSION</code> with a specific version number. If the selector is omitted, <code>LABEL/latest</code> is used. If <code>sourceType=STATIC</code>, static files bundled with the package are used, and no version selector is provided.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit Skills and template Skills are recorded separately. You can query the target and effective versions through configuredSkills and skills.</td>
+     * <td>For <code>template.aiRegistry</code>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <code>instruction</code>, <code>promptVariables</code>, and <code>subAgents</code> are derived from the template, and the corresponding fields in this request do not take effect. Explicit Skills and template Skills are recorded separately. You can query the target and effective versions through <code>configuredSkills</code> and <code>skills</code>.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Elasticity and instances</h3>
-     * <p>If you commit runtime but omit hpa or some of its fields, the following default values are used for unspecified items. To retain the existing elastic policy, commit the complete hpa.</p>
+     * <p>If <code>runtime</code> is committed but <code>hpa</code> or some of its fields are omitted, the following default values are used for the unspecified items. To retain the existing elastic policy, commit the complete <code>hpa</code>.</p>
      * <table>
      * <thead>
      * <tr>
@@ -5854,42 +5960,42 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>enabled</td>
-     * <td>false</td>
-     * <td>Specifies whether elastic scaling is enabled.</td>
+     * <td><code>enabled</code></td>
+     * <td><code>false</code></td>
+     * <td>Specifies whether to enable elastic scaling.</td>
      * </tr>
      * <tr>
-     * <td>minSandboxCount</td>
-     * <td>1</td>
-     * <td>The minimum number of instances. Valid values: 0 to 100.</td>
+     * <td><code>minSandboxCount</code></td>
+     * <td><code>1</code></td>
+     * <td>The lower limit of the number of instances. Valid values: 0 to 100.</td>
      * </tr>
      * <tr>
-     * <td>maxSandboxCount</td>
-     * <td>10</td>
-     * <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
+     * <td><code>maxSandboxCount</code></td>
+     * <td><code>10</code></td>
+     * <td>The upper limit of the number of instances. Valid values: 0 to 100. The value cannot be less than the lower limit.</td>
      * </tr>
      * <tr>
-     * <td>maxConcurrentSessionsPerSandbox</td>
-     * <td>20</td>
+     * <td><code>maxConcurrentSessionsPerSandbox</code></td>
+     * <td><code>20</code></td>
      * <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
      * </tr>
      * <tr>
-     * <td>sessionTtlSeconds</td>
-     * <td>600</td>
+     * <td><code>sessionTtlSeconds</code></td>
+     * <td><code>600</code></td>
      * <td>The maximum idle time of a session, in seconds. Valid values: 60 to 86400.</td>
      * </tr>
      * <tr>
-     * <td>When you only modify instructions, models, or skills, you can omit the entire runtime to keep the original runtime configuration unchanged. The upper and lower limits of the instance count are configuration borders. You can query the actual count through sandboxPhaseCounts.</td>
+     * <td>If you only modify the instructions, model, or skills, you can omit the entire <code>runtime</code> and the original runtime configuration remains unchanged. The upper and lower limits of the number of instances are configuration borders. You can query the actual number through <code>sandboxPhaseCounts</code>.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Environment and mounts</h3>
-     * <p>Omitting the entire environment retains the original configuration. Submitting environment={} or environment=null clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
-     * The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform-reserved directories, nor can it be duplicated or form parent-child directory overrides.
-     * The path for OSS mounts must be a non-empty directory prefix within the bucket. For AgenticFS mounts, server is the AccessPoint domain name, without a protocol, port, or path. path is an existing non-empty relative directory within the AccessPoint, and the root directory of the AccessPoint cannot be mounted. If readOnly is omitted, the default value is false.</p>
+     * <p>Omitting the entire <code>environment</code> retains the original configuration. Submitting <code>environment={}</code> or <code>environment=null</code> clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
+     * The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path in the container, such as <code>/data/train</code>. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overwrites.
+     * The <code>path</code> for OSS mounts must be a non-empty directory prefix in the bucket. For AgenticFS mounts, <code>server</code> is the AccessPoint domain name, without a protocol, port, or path. <code>path</code> is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If <code>readOnly</code> is omitted, the default value is <code>false</code>.</p>
      * <h3>Query update results</h3>
-     * <p>A successful response indicates that the update request has been accepted. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestSpecVersion, latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken currently does not provide idempotency guarantees.</p>
+     * <p>A successful response indicates that the update request has been accepted. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query <code>latestSpecVersion</code>, <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> does not currently provide idempotency guarantees.</p>
      * 
      * @param request the request parameters of UpdateManagedAgent  UpdateManagedAgentRequest
      * @return UpdateManagedAgentResponse
@@ -5975,7 +6081,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Updates the name, description, enabling status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided remain unchanged.</p>
+     * <p>Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.</p>
      * 
      * @param request the request parameters of UpdateMemoryRule  UpdateMemoryRuleRequest
      * @return UpdateMemoryRuleResponse
@@ -6017,15 +6123,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Updates the description, context length, maximum output length, or capability configurations of a model.</p>
+     * <p>Updates the description, context length, maximum output length, or capability configuration of a model.</p>
      * <h3>Update rules</h3>
      * <ul>
-     * <li>Provide at least one non-<code>null</code> field among description, contextSize, maxTokens, and capabilities.</li>
+     * <li>Provide at least one non-<code>null</code> field among <code>description</code>, <code>contextSize</code>, <code>maxTokens</code>, and <code>capabilities</code>.</li>
      * <li>Omitted fields or fields passed as <code>null</code> retain their original values.</li>
-     * <li>The capabilities object is replaced as a whole. Unsubmitted capabilities within the object are treated as <code>false</code>.</li>
+     * <li>The <code>capabilities</code> object is replaced as a whole. Unsubmitted capabilities within the object are treated as <code>false</code>.</li>
      * </ul>
      * <h3>Impact on agents</h3>
-     * <p>After contextSize, maxTokens, or capabilities actually change, the platform asynchronously refreshes the managed Harness agents that reference this model, as well as the managed agents that use platform models (<code>modelSource=PLATFORM</code>). Modifying only the description or repeatedly submitting the same configuration does not trigger a refresh.
+     * <p>After <code>contextSize</code>, <code>maxTokens</code>, or <code>capabilities</code> actually change, the platform asynchronously refreshes the managed Harness agents that reference this model, as well as the managed agents that use platform models (<code>modelSource=PLATFORM</code>). Modifying only the description or repeatedly submitting the same configuration does not trigger a refresh.
      * A successful response indicates that the model configuration has been saved. Verify the configuration by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetModel">GetModel</a>, and then check whether the configuration takes effect by calling the corresponding agent details API operation.</p>
      * 
      * @param request the request parameters of UpdateModel  UpdateModelRequest
@@ -6047,7 +6153,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Updates the mutable configurations of a specified model connection and resubmits the publish task. The invocation protocol cannot be modified after creation.
+     * <p>Updates the mutable configurations of a specified model connection and resubmits the publishing task. The invocation protocol cannot be modified after creation.
      * The request body must contain at least one non-null update field. Omitted fields or fields set to null retain their original values. When apiKeys is submitted, the provided list completely replaces all existing keys.</p>
      * 
      * @param request the request parameters of UpdateModelConnection  UpdateModelConnectionRequest
@@ -6069,7 +6175,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Updates the name, bound version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to rebind the runtime source of the service endpoint. Router service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Rebinding or modifying the elasticity triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support rebinding the agentVersion to switch to the target version within the namespace where the original gateway runtime instance resides. If the original gateway runtime instance is unavailable, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity inherits the configuration of the bound version. When a DEFAULT service endpoint is rebound from latest to another version, if the same agent still has a service endpoint bound to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit submission can trigger initial initialization or the retry of a failed task. A successful response does not indicate that the deployment is complete. You must verify the deployment status based on the status of the service endpoint.</p>
+     * <p>Updates the name, attached version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to reattach the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Reattaching or changing the elasticity triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support reattaching agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is not active, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the attached version is retained. When a DEFAULT service endpoint is reattached from latest to another version, if the same agent still has a service endpoint attached to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit commit can trigger initial initialization or retry of a failed node. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm.</p>
      * 
      * @param request the request parameters of UpdateServiceEndpoint  UpdateServiceEndpointRequest
      * @return UpdateServiceEndpointResponse
@@ -6196,7 +6302,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <p>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
-     * The workspace must be in the <code>Initialized</code> state. To enable VPC networking, set <code>Enabled</code> in the network configuration to <code>true</code> and provide both <code>VpcId</code> and at least one <code>VSwitchIds</code>.</p>
+     * The workspace must be in the <code>Initialized</code> state. To enable VPC networking, set <code>Enabled</code> in the network configuration to <code>true</code>, and provide both <code>VpcId</code> and at least one <code>VSwitchIds</code>.</p>
      * 
      * @param request the request parameters of UpdateWorkspace  UpdateWorkspaceRequest
      * @return UpdateWorkspaceResponse
@@ -6252,6 +6358,48 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UploadAgentSpecViaOssResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>验证客户密钥及当前授权，使用绑定密钥封套加密后提交原件。相同资产 ID 只允许重放相同文件。上传受理不会自动加工。</p>
+     * 
+     * @param request the request parameters of UploadProtectedOriginal  UploadProtectedOriginalRequest
+     * @return UploadProtectedOriginalResponse
+     */
+    @Override
+    public CompletableFuture<UploadProtectedOriginalResponse> uploadProtectedOriginal(UploadProtectedOriginalRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UploadProtectedOriginal").setMethod(HttpMethod.POST).setPathRegex("/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/{assetId}/original/content").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UploadProtectedOriginalResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UploadProtectedOriginalResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>对每片独立鉴权并加密暂存。全部分片上传后调用 CompleteProtectedOriginalUpload。</p>
+     * 
+     * @param request the request parameters of UploadProtectedOriginalPart  UploadProtectedOriginalPartRequest
+     * @return UploadProtectedOriginalPartResponse
+     */
+    @Override
+    public CompletableFuture<UploadProtectedOriginalPartResponse> uploadProtectedOriginalPart(UploadProtectedOriginalPartRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UploadProtectedOriginalPart").setMethod(HttpMethod.POST).setPathRegex("/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/assets/{assetId}/original/parts").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UploadProtectedOriginalPartResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UploadProtectedOriginalPartResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -6352,11 +6500,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the authorization status of a workspace resource role for a specified ACR Enterprise Edition image repository to determine whether to proceed with image preparation or grant additional authorizations.</p>
+     * <p>Queries the authorization status of a workspace resource role for a specified Container Registry Enterprise Edition image repository to determine whether to proceed with image preparation or grant additional authorizations.</p>
      * <h3>Request parameters</h3>
-     * <p>The acrInstanceId, namespace, and repository parameters use query parameters and must be consistent with the target used when obtaining the authorization URL.</p>
+     * <p>The <code>acrInstanceId</code>, <code>namespace</code>, and <code>repository</code> parameters use Query parameters and must be consistent with the target used when obtaining the authorization URL.</p>
      * <h3>Authorization and deployment</h3>
-     * <p>authorizationStatus=AUTHORIZED indicates that the target authorization for the selected role is satisfied, and UNAUTHORIZED indicates that it is not yet satisfied. If authorization is required, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAcrRamAuthorizeUrl">GetWorkspaceAcrRamAuthorizeUrl</a> and confirm on the RAM page.
+     * <p><code>authorizationStatus=AUTHORIZED</code> indicates that the target authorization for the selected role is satisfied, and <code>UNAUTHORIZED</code> indicates that it is not yet satisfied. If authorization is required, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAcrRamAuthorizeUrl">GetWorkspaceAcrRamAuthorizeUrl</a> and confirm on the RAM page.
      * The authorization status is checked separately from whether the specific image tag exists and whether the pull network is reachable.</p>
      * 
      * @param request the request parameters of VerifyWorkspaceAcrRamAuthorization  VerifyWorkspaceAcrRamAuthorizationRequest
@@ -6378,10 +6526,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Checks whether the workspace has been granted access to the specified AgenticFS access point for subsequent Agent file mount configurations.
-     * <a href="https://www.alibabacloud.com/help/en/nas/product-overview/agenticfs-overview">AgenticFS</a> is a storage type of Apsara File Storage NAS designed for AI agents. Access points provide mount entries for file spaces.</p>
+     * <p>Checks whether the workspace has been granted access to the specified AgenticFS access point for subsequent agent file mount configurations.
+     * <a href="https://www.alibabacloud.com/help/en/nas/product-overview/agenticfs-overview">AgenticFS</a> is a storage type of File Storage NAS designed for AI agents. Access points provide mount entries for file spaces.</p>
      * <h3>Query and what to do next</h3>
-     * <p>For the <code>server</code> query parameter, enter the access point domain name without the protocol, port, or path. Keep it consistent with the value used when obtaining the authorization link.</p>
+     * <p>For the <code>server</code> query parameter, specify the access point domain name without the protocol, port, or path. Keep it consistent with the value used when obtaining the authorization link.</p>
      * <table>
      * <thead>
      * <tr>
@@ -6391,14 +6539,14 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </thead>
      * <tbody><tr>
      * <td><code>AUTHORIZED</code></td>
-     * <td>Authorization is completed. You can continue to configure <code>agenticFsMounts</code> for the Agent.</td>
+     * <td>Authorization is complete. You can continue to configure <code>agenticFsMounts</code> for the agent.</td>
      * </tr>
      * <tr>
      * <td><code>UNAUTHORIZED</code></td>
-     * <td>Obtain the link through <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>, complete the authorization, and then query again.</td>
+     * <td>Obtain the link by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>, complete the authorization, and then query again.</td>
      * </tr>
      * <tr>
-     * <td>After authorization is completed, you must still commit the mount configuration in the Agent and check the configuration processing result through the Agent details. The mount folder must already exist, the access point must be located in the VPC associated with the workspace, and VPC access must be enabled for the Agent.</td>
+     * <td>After the authorization is complete, you must still commit the mount configuration in the agent and check the configuration processing result in the agent details. The mount folder must already exist, the access point must be in the VPC associated with the workspace, and VPC access must be enabled for the agent.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
@@ -6441,8 +6589,8 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * </tbody></table>
      * <h3>Return status</h3>
-     * <p><code>AUTHORIZED</code> indicates that authorization is granted, <code>UNAUTHORIZED</code> indicates that authorization is not granted, and <code>NOT_REQUIRED</code> indicates that authorization is not required. The authorization status does not indicate whether the specific mount directory exists or whether the instance has completed the mount.
-     * If the goal is to read from a code package source, use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyAgentCodePackageOssRamAuthorization">VerifyAgentCodePackageOssRamAuthorization</a>. Do not mix code package verification with runtime directory mounting.</p>
+     * <p><code>AUTHORIZED</code> indicates authorized, <code>UNAUTHORIZED</code> indicates unauthorized, and <code>NOT_REQUIRED</code> indicates no authorization required. The authorization status does not indicate whether the specific mount directory exists or the instance has completed the mount.
+     * If the target is to read from a code package source, use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyAgentCodePackageOssRamAuthorization">VerifyAgentCodePackageOssRamAuthorization</a>. Do not mix code package verification with runtime directory mounting.</p>
      * 
      * @param request the request parameters of VerifyWorkspaceOssMountRamAuthorization  VerifyWorkspaceOssMountRamAuthorizationRequest
      * @return VerifyWorkspaceOssMountRamAuthorizationResponse

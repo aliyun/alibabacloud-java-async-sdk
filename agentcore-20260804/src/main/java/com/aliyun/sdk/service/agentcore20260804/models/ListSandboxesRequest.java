@@ -196,7 +196,7 @@ public class ListSandboxesRequest extends Request {
         }
 
         /**
-         * <p>Performs a case-insensitive fuzzy search by sandbox ID fragment.</p>
+         * <p>Performs a case-insensitive fuzzy search by Sandbox ID fragment.</p>
          * 
          * <strong>example:</strong>
          * <p>2f360</p>

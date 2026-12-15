@@ -191,6 +191,9 @@ public class RetryMemoryTaskResponseBody extends TeaModel {
      * <p>RetryMemoryTaskResponseBody</p>
      */
     public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("retryOf")
+        private String retryOf;
+
         @com.aliyun.core.annotation.NameInMap("status")
         @com.aliyun.core.annotation.Validation(required = true)
         private String status;
@@ -200,6 +203,7 @@ public class RetryMemoryTaskResponseBody extends TeaModel {
         private String taskId;
 
         private Data(Builder builder) {
+            this.retryOf = builder.retryOf;
             this.status = builder.status;
             this.taskId = builder.taskId;
         }
@@ -210,6 +214,13 @@ public class RetryMemoryTaskResponseBody extends TeaModel {
 
         public static Data create() {
             return builder().build();
+        }
+
+        /**
+         * @return retryOf
+         */
+        public String getRetryOf() {
+            return this.retryOf;
         }
 
         /**
@@ -227,6 +238,7 @@ public class RetryMemoryTaskResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String retryOf; 
             private String status; 
             private String taskId; 
 
@@ -234,9 +246,21 @@ public class RetryMemoryTaskResponseBody extends TeaModel {
             } 
 
             private Builder(Data model) {
+                this.retryOf = model.retryOf;
                 this.status = model.status;
                 this.taskId = model.taskId;
             } 
+
+            /**
+             * <p>During a retry, retryOf points to the original failed task, and taskId identifies the new task created for this retry.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>task-7bd1e45fa9114e2f</p>
+             */
+            public Builder retryOf(String retryOf) {
+                this.retryOf = retryOf;
+                return this;
+            }
 
             /**
              * <p>status</p>

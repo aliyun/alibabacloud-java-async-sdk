@@ -188,7 +188,7 @@ public class ListModelsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries to return per page. Valid values: 0 to 100. If this parameter is not specified or is set to 0, the default value is 10.</p>
+         * <p>The maximum number of entries to return on each page. Valid values: 0 to 100. If this parameter is not specified or is set to 0, the default value 10 is used.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -210,7 +210,7 @@ public class ListModelsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token. Pass the token returned by the previous query in the request. An empty value in the response indicates that no more pages are available.</p>
+         * <p>The pagination token. Pass the token returned from the previous query in the request. An empty response indicates that no more pages are available.</p>
          * 
          * <strong>example:</strong>
          * <p>bW9kZWwtbWFuYWdlbWVudC1vZmZzZXQ6bW9kZWw6MTA</p>
@@ -419,7 +419,7 @@ public class ListModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the model is able to invoke tool calling in a streaming manner.</p>
+             * <p>Specifies whether the model is able to invoke streaming tool calling.</p>
              */
             public Builder streamToolCall(Boolean streamToolCall) {
                 this.streamToolCall = streamToolCall;
@@ -712,7 +712,7 @@ public class ListModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The explicit thinking levels supported by the model. An empty list indicates that only the default setting is supported. If this field is omitted, no level information is available.</p>
+             * <p>The explicit thinking levels supported by the model. An empty list indicates that only the default setting is supported. A missing field indicates that no level information is available.</p>
              */
             public Builder supportedThinkingLevels(java.util.List<String> supportedThinkingLevels) {
                 this.supportedThinkingLevels = supportedThinkingLevels;

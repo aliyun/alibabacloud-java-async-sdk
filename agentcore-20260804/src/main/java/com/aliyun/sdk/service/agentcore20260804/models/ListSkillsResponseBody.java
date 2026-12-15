@@ -101,7 +101,7 @@ public class ListSkillsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of items to return per page.</p>
+         * <p>The maximum number of entries to return per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -401,7 +401,7 @@ public class ListSkillsResponseBody extends TeaModel {
              * <p>The description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sample description used to illustrate the purpose of the resource</p>
+             * <p>A sample description used to explain the purpose of the resource</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -420,7 +420,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The draft mode. Valid values: HEAD (the skill has a persistent draft) and VERSIONED (a versioned draft is created for each edit). This value is determined by the server and used by the caller to render the status column.</p>
+             * <p>The draft mode. A value of HEAD indicates that the skill has a persistent draft. A value of VERSIONED indicates that a versioned draft is created for each edit. This is determined by the server, and the caller renders the status column accordingly.</p>
              * 
              * <strong>example:</strong>
              * <p>HEAD</p>
@@ -439,7 +439,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version being edited. The value is HEAD in HEAD draft mode.</p>
+             * <p>The version being edited. In HEAD draft mode, the value is HEAD.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>
@@ -499,7 +499,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource owner.</p>
+             * <p>The owner of the resource.</p>
              * 
              * <strong>example:</strong>
              * <p>alice</p>
@@ -510,7 +510,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version under review. The value is HEAD in HEAD draft mode.</p>
+             * <p>The version under review. In HEAD draft mode, the value is HEAD.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>
@@ -543,7 +543,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The workspace ID.</p>
+             * <p>The ID of the workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>ws-1234567890abcdef</p>
