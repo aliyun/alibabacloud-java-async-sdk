@@ -300,7 +300,7 @@ public class DescribeInstancesFullStatusRequest extends Request {
          * <p>The list of event IDs. You can specify up to 100 event IDs.</p>
          * 
          * <strong>example:</strong>
-         * <p>e-bp1hygp5b04o56l0****</p>
+         * <p>[&quot;e-bp1hygp5b04o56l0****&quot;]</p>
          */
         public Builder eventId(java.util.List<String> eventId) {
             this.putQueryParameter("EventId", eventId);
@@ -332,7 +332,7 @@ public class DescribeInstancesFullStatusRequest extends Request {
         /**
          * <p>The health status of the instance. Valid values: </p>
          * <ul>
-         * <li>Impaired: The service is damaged. </li>
+         * <li>Impaired: The service is impaired. </li>
          * <li>Warning: A warning is issued. Instance performance may be degraded due to maintenance.</li>
          * <li>Maintaining: The instance is being maintained.</li>
          * <li>Initializing: The instance is being initialized. </li>
@@ -354,7 +354,7 @@ public class DescribeInstancesFullStatusRequest extends Request {
          * <p>The list of instance event types. You can specify up to 30 instance event types.</p>
          * 
          * <strong>example:</strong>
-         * <p>InstanceExpiration.Stop</p>
+         * <p>[&quot;InstanceExpiration.Stop&quot;]</p>
          */
         public Builder instanceEventType(java.util.List<String> instanceEventType) {
             this.putQueryParameter("InstanceEventType", instanceEventType);
@@ -366,7 +366,7 @@ public class DescribeInstancesFullStatusRequest extends Request {
          * <p>The list of instance IDs. You can specify up to 100 instance IDs.</p>
          * 
          * <strong>example:</strong>
-         * <p>i-bp67acfmxazb4p****</p>
+         * <p>[&quot;i-bp67acfmxazb4p****&quot;]</p>
          */
         public Builder instanceId(java.util.List<String> instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -526,8 +526,7 @@ public class DescribeInstancesFullStatusRequest extends Request {
             } 
 
             /**
-             * <p>The end time of the event publication time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-             * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
+             * <p>The end time of the event publish time. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2017-12-07T00:00:00Z</p>
@@ -538,8 +537,7 @@ public class DescribeInstancesFullStatusRequest extends Request {
             }
 
             /**
-             * <p>The start time of the event publication time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-             * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
+             * <p>The start time of the event publish time. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2017-11-30T00:00:00Z</p>
@@ -609,8 +607,7 @@ public class DescribeInstancesFullStatusRequest extends Request {
             } 
 
             /**
-             * <p>The end time of the scheduled execution time of the event. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-             * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
+             * <p>The end time of the scheduled execution time of the event. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2017-11-30T00:00:00Z</p>
@@ -621,8 +618,7 @@ public class DescribeInstancesFullStatusRequest extends Request {
             }
 
             /**
-             * <p>The start time of the scheduled execution time of the event. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-             * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
+             * <p>The start time of the scheduled execution time of the event. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2017-12-07T00:00:00Z</p>

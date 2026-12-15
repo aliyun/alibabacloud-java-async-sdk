@@ -114,7 +114,7 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of rows returned per page during paging in a paged query.</p>
+         * <p>The number of entries returned per page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -125,7 +125,7 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token returned by the current request. For more information, see the operation description.</p>
+         * <p>The query token returned by this call. For more information, see the operation description.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAdDWBF2****</p>
@@ -224,6 +224,9 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
      * <p>DescribeImagePipelinesResponseBody</p>
      */
     public static class AdvancedOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("CompleteOnImageInstantAccess")
+        private Boolean completeOnImageInstantAccess;
+
         @com.aliyun.core.annotation.NameInMap("ImageNameSuffix")
         private String imageNameSuffix;
 
@@ -231,6 +234,7 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
         private Boolean retainCloudAssistant;
 
         private AdvancedOptions(Builder builder) {
+            this.completeOnImageInstantAccess = builder.completeOnImageInstantAccess;
             this.imageNameSuffix = builder.imageNameSuffix;
             this.retainCloudAssistant = builder.retainCloudAssistant;
         }
@@ -241,6 +245,13 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
 
         public static AdvancedOptions create() {
             return builder().build();
+        }
+
+        /**
+         * @return completeOnImageInstantAccess
+         */
+        public Boolean getCompleteOnImageInstantAccess() {
+            return this.completeOnImageInstantAccess;
         }
 
         /**
@@ -258,6 +269,7 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Boolean completeOnImageInstantAccess; 
             private String imageNameSuffix; 
             private Boolean retainCloudAssistant; 
 
@@ -265,9 +277,18 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
             } 
 
             private Builder(AdvancedOptions model) {
+                this.completeOnImageInstantAccess = model.completeOnImageInstantAccess;
                 this.imageNameSuffix = model.imageNameSuffix;
                 this.retainCloudAssistant = model.retainCloudAssistant;
             } 
+
+            /**
+             * CompleteOnImageInstantAccess.
+             */
+            public Builder completeOnImageInstantAccess(Boolean completeOnImageInstantAccess) {
+                this.completeOnImageInstantAccess = completeOnImageInstantAccess;
+                return this;
+            }
 
             /**
              * ImageNameSuffix.
@@ -1080,9 +1101,11 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
         private String platform;
 
         @com.aliyun.core.annotation.NameInMap("RetainImportedImage")
+        @Deprecated
         private Boolean retainImportedImage;
 
         @com.aliyun.core.annotation.NameInMap("RetentionStrategy")
+        @Deprecated
         private String retentionStrategy;
 
         @com.aliyun.core.annotation.NameInMap("RoleName")
@@ -1354,6 +1377,264 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
      *
      * <p>DescribeImagePipelinesResponseBody</p>
      */
+    public static class CpuCores extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("CpuCore")
+        private java.util.List<Integer> cpuCore;
+
+        private CpuCores(Builder builder) {
+            this.cpuCore = builder.cpuCore;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static CpuCores create() {
+            return builder().build();
+        }
+
+        /**
+         * @return cpuCore
+         */
+        public java.util.List<Integer> getCpuCore() {
+            return this.cpuCore;
+        }
+
+        public static final class Builder {
+            private java.util.List<Integer> cpuCore; 
+
+            private Builder() {
+            } 
+
+            private Builder(CpuCores model) {
+                this.cpuCore = model.cpuCore;
+            } 
+
+            /**
+             * CpuCore.
+             */
+            public Builder cpuCore(java.util.List<Integer> cpuCore) {
+                this.cpuCore = cpuCore;
+                return this;
+            }
+
+            public CpuCores build() {
+                return new CpuCores(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeImagePipelinesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeImagePipelinesResponseBody</p>
+     */
+    public static class InstanceTypeFamilies extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("InstanceTypeFamily")
+        private java.util.List<String> instanceTypeFamily;
+
+        private InstanceTypeFamilies(Builder builder) {
+            this.instanceTypeFamily = builder.instanceTypeFamily;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static InstanceTypeFamilies create() {
+            return builder().build();
+        }
+
+        /**
+         * @return instanceTypeFamily
+         */
+        public java.util.List<String> getInstanceTypeFamily() {
+            return this.instanceTypeFamily;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> instanceTypeFamily; 
+
+            private Builder() {
+            } 
+
+            private Builder(InstanceTypeFamilies model) {
+                this.instanceTypeFamily = model.instanceTypeFamily;
+            } 
+
+            /**
+             * InstanceTypeFamily.
+             */
+            public Builder instanceTypeFamily(java.util.List<String> instanceTypeFamily) {
+                this.instanceTypeFamily = instanceTypeFamily;
+                return this;
+            }
+
+            public InstanceTypeFamilies build() {
+                return new InstanceTypeFamilies(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeImagePipelinesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeImagePipelinesResponseBody</p>
+     */
+    public static class MemorySizes extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("MemorySize")
+        private java.util.List<Float> memorySize;
+
+        private MemorySizes(Builder builder) {
+            this.memorySize = builder.memorySize;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static MemorySizes create() {
+            return builder().build();
+        }
+
+        /**
+         * @return memorySize
+         */
+        public java.util.List<Float> getMemorySize() {
+            return this.memorySize;
+        }
+
+        public static final class Builder {
+            private java.util.List<Float> memorySize; 
+
+            private Builder() {
+            } 
+
+            private Builder(MemorySizes model) {
+                this.memorySize = model.memorySize;
+            } 
+
+            /**
+             * MemorySize.
+             */
+            public Builder memorySize(java.util.List<Float> memorySize) {
+                this.memorySize = memorySize;
+                return this;
+            }
+
+            public MemorySizes build() {
+                return new MemorySizes(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeImagePipelinesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeImagePipelinesResponseBody</p>
+     */
+    public static class InstanceTypeFamilyOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("CpuCores")
+        private CpuCores cpuCores;
+
+        @com.aliyun.core.annotation.NameInMap("InstanceTypeFamilies")
+        private InstanceTypeFamilies instanceTypeFamilies;
+
+        @com.aliyun.core.annotation.NameInMap("MemorySizes")
+        private MemorySizes memorySizes;
+
+        private InstanceTypeFamilyOptions(Builder builder) {
+            this.cpuCores = builder.cpuCores;
+            this.instanceTypeFamilies = builder.instanceTypeFamilies;
+            this.memorySizes = builder.memorySizes;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static InstanceTypeFamilyOptions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return cpuCores
+         */
+        public CpuCores getCpuCores() {
+            return this.cpuCores;
+        }
+
+        /**
+         * @return instanceTypeFamilies
+         */
+        public InstanceTypeFamilies getInstanceTypeFamilies() {
+            return this.instanceTypeFamilies;
+        }
+
+        /**
+         * @return memorySizes
+         */
+        public MemorySizes getMemorySizes() {
+            return this.memorySizes;
+        }
+
+        public static final class Builder {
+            private CpuCores cpuCores; 
+            private InstanceTypeFamilies instanceTypeFamilies; 
+            private MemorySizes memorySizes; 
+
+            private Builder() {
+            } 
+
+            private Builder(InstanceTypeFamilyOptions model) {
+                this.cpuCores = model.cpuCores;
+                this.instanceTypeFamilies = model.instanceTypeFamilies;
+                this.memorySizes = model.memorySizes;
+            } 
+
+            /**
+             * CpuCores.
+             */
+            public Builder cpuCores(CpuCores cpuCores) {
+                this.cpuCores = cpuCores;
+                return this;
+            }
+
+            /**
+             * InstanceTypeFamilies.
+             */
+            public Builder instanceTypeFamilies(InstanceTypeFamilies instanceTypeFamilies) {
+                this.instanceTypeFamilies = instanceTypeFamilies;
+                return this;
+            }
+
+            /**
+             * MemorySizes.
+             */
+            public Builder memorySizes(MemorySizes memorySizes) {
+                this.memorySizes = memorySizes;
+                return this;
+            }
+
+            public InstanceTypeFamilyOptions build() {
+                return new InstanceTypeFamilyOptions(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeImagePipelinesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeImagePipelinesResponseBody</p>
+     */
     public static class RepairItems extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("RepairItem")
         private java.util.List<String> repairItem;
@@ -1397,6 +1678,60 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
 
             public RepairItems build() {
                 return new RepairItems(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeImagePipelinesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeImagePipelinesResponseBody</p>
+     */
+    public static class ResourceRetentionOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("ImportImageRetentionStrategy")
+        private String importImageRetentionStrategy;
+
+        private ResourceRetentionOptions(Builder builder) {
+            this.importImageRetentionStrategy = builder.importImageRetentionStrategy;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ResourceRetentionOptions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return importImageRetentionStrategy
+         */
+        public String getImportImageRetentionStrategy() {
+            return this.importImageRetentionStrategy;
+        }
+
+        public static final class Builder {
+            private String importImageRetentionStrategy; 
+
+            private Builder() {
+            } 
+
+            private Builder(ResourceRetentionOptions model) {
+                this.importImageRetentionStrategy = model.importImageRetentionStrategy;
+            } 
+
+            /**
+             * ImportImageRetentionStrategy.
+             */
+            public Builder importImageRetentionStrategy(String importImageRetentionStrategy) {
+                this.importImageRetentionStrategy = importImageRetentionStrategy;
+                return this;
+            }
+
+            public ResourceRetentionOptions build() {
+                return new ResourceRetentionOptions(this);
             } 
 
         } 
@@ -1639,6 +1974,9 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("InstanceType")
         private String instanceType;
 
+        @com.aliyun.core.annotation.NameInMap("InstanceTypeFamilyOptions")
+        private InstanceTypeFamilyOptions instanceTypeFamilyOptions;
+
         @com.aliyun.core.annotation.NameInMap("InternetMaxBandwidthOut")
         private Integer internetMaxBandwidthOut;
 
@@ -1657,6 +1995,12 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("ResourceGroupId")
         private String resourceGroupId;
+
+        @com.aliyun.core.annotation.NameInMap("ResourceRetentionOptions")
+        private ResourceRetentionOptions resourceRetentionOptions;
+
+        @com.aliyun.core.annotation.NameInMap("SecurityGroupId")
+        private String securityGroupId;
 
         @com.aliyun.core.annotation.NameInMap("SystemDiskSize")
         private Integer systemDiskSize;
@@ -1689,12 +2033,15 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
             this.imageSecurityOptions = builder.imageSecurityOptions;
             this.importImageOptions = builder.importImageOptions;
             this.instanceType = builder.instanceType;
+            this.instanceTypeFamilyOptions = builder.instanceTypeFamilyOptions;
             this.internetMaxBandwidthOut = builder.internetMaxBandwidthOut;
             this.name = builder.name;
             this.nvmeSupport = builder.nvmeSupport;
             this.repairItems = builder.repairItems;
             this.repairMode = builder.repairMode;
             this.resourceGroupId = builder.resourceGroupId;
+            this.resourceRetentionOptions = builder.resourceRetentionOptions;
+            this.securityGroupId = builder.securityGroupId;
             this.systemDiskSize = builder.systemDiskSize;
             this.tags = builder.tags;
             this.testContent = builder.testContent;
@@ -1816,6 +2163,13 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
         }
 
         /**
+         * @return instanceTypeFamilyOptions
+         */
+        public InstanceTypeFamilyOptions getInstanceTypeFamilyOptions() {
+            return this.instanceTypeFamilyOptions;
+        }
+
+        /**
          * @return internetMaxBandwidthOut
          */
         public Integer getInternetMaxBandwidthOut() {
@@ -1855,6 +2209,20 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
          */
         public String getResourceGroupId() {
             return this.resourceGroupId;
+        }
+
+        /**
+         * @return resourceRetentionOptions
+         */
+        public ResourceRetentionOptions getResourceRetentionOptions() {
+            return this.resourceRetentionOptions;
+        }
+
+        /**
+         * @return securityGroupId
+         */
+        public String getSecurityGroupId() {
+            return this.securityGroupId;
         }
 
         /**
@@ -1908,12 +2276,15 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
             private ImageSecurityOptions imageSecurityOptions; 
             private ImportImageOptions importImageOptions; 
             private String instanceType; 
+            private InstanceTypeFamilyOptions instanceTypeFamilyOptions; 
             private Integer internetMaxBandwidthOut; 
             private String name; 
             private String nvmeSupport; 
             private RepairItems repairItems; 
             private String repairMode; 
             private String resourceGroupId; 
+            private ResourceRetentionOptions resourceRetentionOptions; 
+            private String securityGroupId; 
             private Integer systemDiskSize; 
             private Tags tags; 
             private String testContent; 
@@ -1939,12 +2310,15 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
                 this.imageSecurityOptions = model.imageSecurityOptions;
                 this.importImageOptions = model.importImageOptions;
                 this.instanceType = model.instanceType;
+                this.instanceTypeFamilyOptions = model.instanceTypeFamilyOptions;
                 this.internetMaxBandwidthOut = model.internetMaxBandwidthOut;
                 this.name = model.name;
                 this.nvmeSupport = model.nvmeSupport;
                 this.repairItems = model.repairItems;
                 this.repairMode = model.repairMode;
                 this.resourceGroupId = model.resourceGroupId;
+                this.resourceRetentionOptions = model.resourceRetentionOptions;
+                this.securityGroupId = model.securityGroupId;
                 this.systemDiskSize = model.systemDiskSize;
                 this.tags = model.tags;
                 this.testContent = model.testContent;
@@ -2073,6 +2447,14 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
             }
 
             /**
+             * InstanceTypeFamilyOptions.
+             */
+            public Builder instanceTypeFamilyOptions(InstanceTypeFamilyOptions instanceTypeFamilyOptions) {
+                this.instanceTypeFamilyOptions = instanceTypeFamilyOptions;
+                return this;
+            }
+
+            /**
              * InternetMaxBandwidthOut.
              */
             public Builder internetMaxBandwidthOut(Integer internetMaxBandwidthOut) {
@@ -2117,6 +2499,22 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
              */
             public Builder resourceGroupId(String resourceGroupId) {
                 this.resourceGroupId = resourceGroupId;
+                return this;
+            }
+
+            /**
+             * ResourceRetentionOptions.
+             */
+            public Builder resourceRetentionOptions(ResourceRetentionOptions resourceRetentionOptions) {
+                this.resourceRetentionOptions = resourceRetentionOptions;
+                return this;
+            }
+
+            /**
+             * SecurityGroupId.
+             */
+            public Builder securityGroupId(String securityGroupId) {
+                this.securityGroupId = securityGroupId;
                 return this;
             }
 

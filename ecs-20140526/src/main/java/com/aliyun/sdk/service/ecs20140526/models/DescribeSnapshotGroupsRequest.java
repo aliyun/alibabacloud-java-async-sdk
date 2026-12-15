@@ -246,7 +246,7 @@ public class DescribeSnapshotGroupsRequest extends Request {
          * <p>This parameter is not available.</p>
          * 
          * <strong>example:</strong>
-         * <p>hide</p>
+         * <p>[&quot;hide&quot;]</p>
          */
         public Builder additionalAttributes(java.util.List<String> additionalAttributes) {
             this.putQueryParameter("AdditionalAttributes", additionalAttributes);
@@ -267,7 +267,7 @@ public class DescribeSnapshotGroupsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return per page in a paging query.</p>
+         * <p>The number of entries to return per page for paging in a paged query.</p>
          * <p>Maximum value: 100.</p>
          * <p>Default value: 10.</p>
          * 
@@ -293,7 +293,7 @@ public class DescribeSnapshotGroupsRequest extends Request {
         }
 
         /**
-         * <p>The query token. The value is the NextToken value returned from the previous API call.</p>
+         * <p>The query token. Set the value to the NextToken value returned in the last API call.</p>
          * 
          * <strong>example:</strong>
          * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -369,7 +369,7 @@ public class DescribeSnapshotGroupsRequest extends Request {
          * <p>The ID of snapshot-consistent group N. Valid values of N: 1 to 10.</p>
          * 
          * <strong>example:</strong>
-         * <p>ssg-j6ciyh3k52qp7ovm****</p>
+         * <p>[&quot;ssg-j6ciyh3k52qp7ovm****&quot;]</p>
          */
         public Builder snapshotGroupId(java.util.List<String> snapshotGroupId) {
             this.putQueryParameter("SnapshotGroupId", snapshotGroupId);
@@ -384,12 +384,12 @@ public class DescribeSnapshotGroupsRequest extends Request {
          * </li>
          * <li><p>accomplished: The snapshot-consistent group is created.</p>
          * </li>
-         * <li><p>failed: The snapshot-consistent group fails to be created.</p>
+         * <li><p>failed: The snapshot-consistent group failed to be created.</p>
          * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>accomplished</p>
+         * <p>[&quot;accomplished&quot;]</p>
          */
         public Builder status(java.util.List<String> status) {
             this.putQueryParameter("Status", status);

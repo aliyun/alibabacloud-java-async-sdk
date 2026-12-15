@@ -210,9 +210,9 @@ public class DescribeInstanceStatusRequest extends Request {
         }
 
         /**
-         * <p>The ID of the cluster to which the ECS instances belong.</p>
+         * <p>The ID of the cluster to which the instance belongs.</p>
          * <blockquote>
-         * <p>This parameter is deprecated. We recommend that you do not use this parameter.</p>
+         * <p>Notice: This parameter is deprecated. Do not use it.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -225,11 +225,11 @@ public class DescribeInstanceStatusRequest extends Request {
         }
 
         /**
-         * <p>The IDs of ECS instances. You can specify 1 to 100 instance IDs.</p>
-         * <p>Example: [&quot;i-bp1j4i2jdf3owlhe\<em>\</em>\<em>\</em>&quot;, &quot;i-bp1j4i2jdf3o1234\<em>\</em>\<em>\</em>&quot;].</p>
+         * <p>The instance IDs. Array length: 1 to 100.</p>
+         * <p>Example: [&quot;i-bp1j4i2jdf3owlhe****&quot;, &quot;i-bp1j4i2jdf3o1234****&quot;].</p>
          * 
          * <strong>example:</strong>
-         * <p>i-bp1j4i2jdf3owlhe****</p>
+         * <p>[&quot;i-bp1j4i2jdf3owlhe****&quot;]</p>
          */
         public Builder instanceId(java.util.List<String> instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -256,8 +256,8 @@ public class DescribeInstanceStatusRequest extends Request {
         }
 
         /**
-         * <p>The page number.</p>
-         * <p>Pages start from page 1.</p>
+         * <p>The page number of the instance status list.</p>
+         * <p>Starting value: 1.</p>
          * <p>Default value: 1.</p>
          * 
          * <strong>example:</strong>
@@ -270,7 +270,7 @@ public class DescribeInstanceStatusRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 50.</p>
+         * <p>The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 50.</p>
          * <p>Default value: 10.</p>
          * 
          * <strong>example:</strong>
@@ -283,7 +283,7 @@ public class DescribeInstanceStatusRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the instances. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID of the instance. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -314,7 +314,7 @@ public class DescribeInstanceStatusRequest extends Request {
         }
 
         /**
-         * <p>The zone ID of the instances. You can call the <a href="https://help.aliyun.com/document_detail/25610.html">DescribeZones</a> operation to query the most recent zone list.</p>
+         * <p>The zone to which the instance belongs. You can call the <a href="https://help.aliyun.com/document_detail/25610.html">DescribeZones</a> operation to query the most recent list of zones.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-d</p>

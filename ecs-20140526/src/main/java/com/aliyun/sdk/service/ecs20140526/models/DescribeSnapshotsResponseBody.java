@@ -131,7 +131,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
 
         /**
          * <blockquote>
-         * <p>This parameter will soon be deprecated. Use NextToken and MaxResults for pagination.</p>
+         * <p>This parameter will soon be deprecated. Use NextToken and MaxResults to perform paged queries.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
 
         /**
          * <blockquote>
-         * <p>This parameter will soon be deprecated. Use NextToken and MaxResults for pagination.</p>
+         * <p>This parameter will soon be deprecated. Use NextToken and MaxResults to perform paged queries.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -177,7 +177,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         /**
          * <p>The total number of snapshots.</p>
          * <blockquote>
-         * <p>When you use the MaxResults and NextToken parameters for pagination, the returned TotalCount value is invalid.</p>
+         * <p>When you use the MaxResults and NextToken parameters for paged queries, the returned TotalCount value is invalid.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

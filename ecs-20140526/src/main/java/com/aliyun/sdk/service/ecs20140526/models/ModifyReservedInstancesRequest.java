@@ -173,7 +173,7 @@ public class ModifyReservedInstancesRequest extends Request {
 
         /**
          * <p>The region ID of the reserved instance.</p>
-         * <p>You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -315,7 +315,7 @@ public class ModifyReservedInstancesRequest extends Request {
             } 
 
             /**
-             * <p>The number of pay-as-you-go instances of the same instance type that the reserved instance can match simultaneously. Valid values: ≥ 1.</p>
+             * <p>The number of pay-as-you-go instances of the same instance type that the reserved instance can match at the same time. Valid values: integers greater than or equal to 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -328,7 +328,7 @@ public class ModifyReservedInstancesRequest extends Request {
             /**
              * <p>The instance type that the reserved instance can match.</p>
              * <blockquote>
-             * <p>Applicable instance types are continuously updated. For more information, see <a href="~~100370#3c1b682051vt4~~">Reserved instance overview</a>.</p>
+             * <p>The applicable instance types are continuously updated. For more information, see <a href="~~100370#3c1b682051vt4~~">Overview of reserved instances</a>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -341,7 +341,7 @@ public class ModifyReservedInstancesRequest extends Request {
 
             /**
              * <p>The name of the reserved instance.</p>
-             * <p>The name must be 2 to 128 characters in length. It must start with a letter or Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), or hyphens (-).</p>
+             * <p>The name must be 2 to 128 characters in length. It must start with a letter or Chinese character and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).</p>
              * 
              * <strong>example:</strong>
              * <p>testReservedInstanceName</p>
@@ -354,8 +354,8 @@ public class ModifyReservedInstancesRequest extends Request {
             /**
              * <p>The scope of the reserved instance. Valid values: </p>
              * <ul>
-             * <li>Region: regional.</li>
-             * <li>Zone: zonal.</li>
+             * <li>Region: region level.</li>
+             * <li>Zone: zone level.</li>
              * </ul>
              * <p>Default value: Region.</p>
              * 
@@ -369,8 +369,8 @@ public class ModifyReservedInstancesRequest extends Request {
 
             /**
              * <p>The zone ID of the reserved instance.</p>
-             * <p>This parameter is required when the <code>Scope</code> parameter is set to <code>Zone</code>.</p>
-             * <p>You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeZones</a> to query the zone list.</p>
+             * <p>This parameter is required when the Scope parameter is set to Zone.</p>
+             * <p>You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeZones</a> operation to query the zone list.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-i</p>

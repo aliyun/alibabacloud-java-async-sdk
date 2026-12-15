@@ -159,10 +159,10 @@ public class ModifyStorageCapacityUnitAttributeRequest extends Request {
         } 
 
         /**
-         * <p>The new description of the SCU. The description must be 2 to 256 characters in length and cannot start with http:// or https://.</p>
+         * <p>The new description of the storage capacity unit.</p>
          * 
          * <strong>example:</strong>
-         * <p>testNewScuDescription</p>
+         * <p>This is description.</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -171,10 +171,10 @@ public class ModifyStorageCapacityUnitAttributeRequest extends Request {
         }
 
         /**
-         * <p>The new name of the SCU. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
+         * <p>The new name of the storage capacity unit.</p>
          * 
          * <strong>example:</strong>
-         * <p>testNewScuName</p>
+         * <p>testName</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -201,7 +201,7 @@ public class ModifyStorageCapacityUnitAttributeRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the SCU. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID of the SCU.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -232,7 +232,7 @@ public class ModifyStorageCapacityUnitAttributeRequest extends Request {
         }
 
         /**
-         * <p>The SCU ID.</p>
+         * <p>The ID of the storage capacity unit (SCU).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

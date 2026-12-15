@@ -88,7 +88,7 @@ public class DescribeAutoSnapshotPolicyAssociationsResponseBody extends TeaModel
         }
 
         /**
-         * <p>The query token returned by the current call.</p>
+         * <p>The pagination token returned from this call.</p>
          * 
          * <strong>example:</strong>
          * <p>caeba0bbb2be03f84eb48b699f0a****</p>

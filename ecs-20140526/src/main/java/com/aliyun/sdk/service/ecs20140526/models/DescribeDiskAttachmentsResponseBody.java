@@ -93,7 +93,7 @@ public class DescribeDiskAttachmentsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of disk attachments.</p>
+         * <p>The list of attachments for the cloud disk.</p>
          */
         public Builder diskAttachments(java.util.List<DiskAttachments> diskAttachments) {
             this.diskAttachments = diskAttachments;
@@ -101,7 +101,7 @@ public class DescribeDiskAttachmentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of attachments returned in a single request.</p>
+         * <p>The maximum number of attachments returned per request.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -218,7 +218,7 @@ public class DescribeDiskAttachmentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the disk was successfully attached, in ISO 8601 format (UTC).</p>
+             * <p>The time when the cloud disk was successfully attached, in ISO 8601 UTC format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-12T06:08:54Z</p>
@@ -240,7 +240,7 @@ public class DescribeDiskAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk ID.</p>
+             * <p>The cloud disk ID.</p>
              * 
              * <strong>example:</strong>
              * <p>d-bp131n0q38u3a4zi****</p>
@@ -251,7 +251,7 @@ public class DescribeDiskAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance to which the disk is attached.</p>
+             * <p>The ID of the instance to which the cloud disk is attached.</p>
              * 
              * <strong>example:</strong>
              * <p>i-bp18pnlg1ds9rky4****</p>

@@ -182,7 +182,7 @@ public class UnassignPrivateIpAddressesRequest extends Request {
         }
 
         /**
-         * <p>The IPv4 prefixes to delete.</p>
+         * <p>The IPv4 prefixes to be removed.</p>
          */
         public Builder ipv4Prefix(java.util.List<String> ipv4Prefix) {
             this.putQueryParameter("Ipv4Prefix", ipv4Prefix);
@@ -222,10 +222,10 @@ public class UnassignPrivateIpAddressesRequest extends Request {
         }
 
         /**
-         * <p>The secondary private IP addresses to delete.</p>
+         * <p>The secondary private IP addresses to be removed.</p>
          * 
          * <strong>example:</strong>
-         * <p><code>192.168.**.**</code></p>
+         * <p>[&quot;<code>192.168.**.**</code>&quot;]</p>
          */
         public Builder privateIpAddress(java.util.List<String> privateIpAddress) {
             this.putQueryParameter("PrivateIpAddress", privateIpAddress);
@@ -234,7 +234,7 @@ public class UnassignPrivateIpAddressesRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the latest Alibaba Cloud regions.</p>
+         * <p>The region ID of the resource. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

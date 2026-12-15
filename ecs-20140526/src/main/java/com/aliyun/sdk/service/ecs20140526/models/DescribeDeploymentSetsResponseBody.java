@@ -171,7 +171,7 @@ public class DescribeDeploymentSetsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of queried deployment sets.</p>
+         * <p>The total number of deployment sets returned.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

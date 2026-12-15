@@ -182,10 +182,10 @@ public class UnassignIpv6AddressesRequest extends Request {
         }
 
         /**
-         * <p>The IPv6 addresses to be revoked. Valid values of N: 1 to 10.</p>
+         * <p>The IPv6 addresses to be unassigned. Valid values of N: 1 to 10.</p>
          * 
          * <strong>example:</strong>
-         * <p>2001:db8:1234:1a00::***</p>
+         * <p>[&quot;2001:db8:1234:1a00::***&quot;]</p>
          */
         public Builder ipv6Address(java.util.List<String> ipv6Address) {
             this.putQueryParameter("Ipv6Address", ipv6Address);
@@ -194,7 +194,7 @@ public class UnassignIpv6AddressesRequest extends Request {
         }
 
         /**
-         * <p>The IPv6 prefixes to be revoked. Valid values of N: 1 to 10.</p>
+         * <p>The IPv6 prefixes to be reclaimed. Valid values of N: 1 to 10.</p>
          */
         public Builder ipv6Prefix(java.util.List<String> ipv6Prefix) {
             this.putQueryParameter("Ipv6Prefix", ipv6Prefix);
@@ -203,7 +203,7 @@ public class UnassignIpv6AddressesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the elastic network interface controller (NIC).</p>
+         * <p>The ID of the network interface controller (NIC).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -234,7 +234,7 @@ public class UnassignIpv6AddressesRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the elastic network interface controller (NIC). You can invoke the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID of the network interface controller (NIC). You can invoke the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

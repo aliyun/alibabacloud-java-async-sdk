@@ -767,7 +767,7 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The array of CPU architectures to query. Length: 1 to 2.</p>
+         * <p>The array of CPU architectures to query. Array length: 1 to 2.</p>
          */
         public Builder cpuArchitectures(java.util.List<String> cpuArchitectures) {
             this.putQueryParameter("CpuArchitectures", cpuArchitectures);
@@ -778,7 +778,7 @@ public class DescribeInstanceTypesRequest extends Request {
         /**
          * <p>The GPU type.</p>
          * <blockquote>
-         * <p>Fuzzy match is supported. For example, if the GPU type of an instance type is NVIDIA V100, you can enter NVIDIA to query the information about the instance type.</p>
+         * <p>Fuzzy match is supported. For example, if the GPU type of an instance type is NVIDIA V100, you can enter NVIDIA to query the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -791,7 +791,7 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The specified array of GPU types to query. Array length: 1 to 10.</p>
+         * <p>The GPU types to query. Array length: 1 to 10.</p>
          */
         public Builder gpuSpecs(java.util.List<String> gpuSpecs) {
             this.putQueryParameter("GpuSpecs", gpuSpecs);
@@ -800,7 +800,7 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The array of instance type categorizations to query. Length: 1 to 10.</p>
+         * <p>The array of instance type categorizations to query. Array length: 1 to 10.</p>
          */
         public Builder instanceCategories(java.util.List<String> instanceCategories) {
             this.putQueryParameter("InstanceCategories", instanceCategories);
@@ -809,24 +809,24 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The categorization of the instance type. Valid values:</p>
+         * <p>The instance type categorization. Valid values:</p>
          * <ul>
-         * <li>General-purpose: general-purpose</li>
-         * <li>Compute-optimized: compute-optimized</li>
-         * <li>Memory-optimized: memory-optimized</li>
-         * <li>Big data: big data</li>
-         * <li>Local SSDs: instance families with local SSDs</li>
-         * <li>High Clock Speed: high clock speed</li>
-         * <li>Enhanced: enhanced instance families</li>
-         * <li>Shared: shared</li>
-         * <li>Compute-optimized with GPU: GPU computing</li>
-         * <li>Visual Compute-optimized: visual compute-optimized</li>
-         * <li>Heterogeneous Service: heterogeneous service</li>
-         * <li>Compute-optimized with FPGA: FPGA-accelerated compute-optimized</li>
-         * <li>Compute-optimized with NPU: NPU-accelerated compute-optimized</li>
-         * <li>ECS Bare Metal: ECS Bare Metal</li>
-         * <li>Super Computing Cluster: Super Computing Cluster (SCC)</li>
-         * <li>High Performance Compute: high-performance computing (HPC)</li>
+         * <li>General-purpose: General-purpose.</li>
+         * <li>Compute-optimized: Compute-optimized.</li>
+         * <li>Memory-optimized: Memory-optimized.</li>
+         * <li>Big data: Big data.</li>
+         * <li>Local SSDs: Local SSDs.</li>
+         * <li>High Clock Speed: High clock speed.</li>
+         * <li>Enhanced: Enhanced.</li>
+         * <li>Shared: Shared.</li>
+         * <li>Compute-optimized with GPU: GPU computing.</li>
+         * <li>Visual Compute-optimized: Visual compute-optimized.</li>
+         * <li>Heterogeneous Service: Heterogeneous service.</li>
+         * <li>Compute-optimized with FPGA: FPGA-accelerated compute-optimized.</li>
+         * <li>Compute-optimized with NPU: NPU-accelerated compute-optimized.</li>
+         * <li>ECS Bare Metal: ECS Bare Metal server.</li>
+         * <li>Super Computing Cluster: Super Computing Cluster (SCC).</li>
+         * <li>High Performance Compute: High-performance compute-optimized.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -839,11 +839,11 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The level of the instance family. Valid values:</p>
+         * <p>The instance family level. Valid values:</p>
          * <ul>
-         * <li>EntryLevel: entry-level (shared)</li>
-         * <li>EnterpriseLevel: enterprise-level</li>
-         * <li>CreditEntryLevel: credit entry-level</li>
+         * <li>EntryLevel: entry-level (shared).</li>
+         * <li>EnterpriseLevel: enterprise-level.</li>
+         * <li>CreditEntryLevel: credit entry-level.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -856,7 +856,7 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The specified array of instance families to query. Array length: 1 to 10.</p>
+         * <p>The instance family array to query. Array length: 1 to 10.</p>
          */
         public Builder instanceTypeFamilies(java.util.List<String> instanceTypeFamilies) {
             this.putQueryParameter("InstanceTypeFamilies", instanceTypeFamilies);
@@ -878,10 +878,10 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The specified array of instance types. Array length: 1 to 10. If this parameter is not specified, the information about all instance types is queried by default.</p>
+         * <p>The specified instance types. Array length: 1 to 10. If you do not specify this parameter, the information of all instance types is queried by default.</p>
          * 
          * <strong>example:</strong>
-         * <p>ecs.g6.large</p>
+         * <p>[&quot;ecs.g6.large&quot;]</p>
          */
         public Builder instanceTypes(java.util.List<String> instanceTypes) {
             this.putQueryParameter("InstanceTypes", instanceTypes);
@@ -890,7 +890,7 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The array of local disk categories to query. Length: 1 to 2.</p>
+         * <p>The array of local disk categories to query. Array length: 1 to 2.</p>
          */
         public Builder localStorageCategories(java.util.List<String> localStorageCategories) {
             this.putQueryParameter("LocalStorageCategories", localStorageCategories);
@@ -899,10 +899,10 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The category of the local disk. For more information, see <a href="~~63138#section_n2w_8yc_5u1~~">Local disks</a>. Valid values:</p>
+         * <p>The local disk category. For more information, see <a href="~~63138#section_n2w_8yc_5u1~~">Local disks</a>. Valid values:</p>
          * <ul>
-         * <li>local_hdd_pro: SATA HDD local disks equipped on the d1ne and d1 instance families.</li>
-         * <li>local_ssd_pro: NVMe SSD local disks equipped on instance families such as i2, i2g, i1, ga1, and gn5.</li>
+         * <li>local_hdd_pro: SATA HDD local disks equipped with the d1ne and d1 instance family.</li>
+         * <li>local_ssd_pro: NVMe SSD local disks equipped with instance family such as i2, i2g, i1, ga1, and gn5.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -915,7 +915,7 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page for a paging query. Maximum value: 1600.</p>
+         * <p>The maximum number of entries to return on each page in a paging query. Maximum value: 1600.</p>
          * <p>Default value: 1600.</p>
          * 
          * <strong>example:</strong>
@@ -928,9 +928,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The maximum expected number of vCPU cores when querying instance types. Valid values: positive integers.</p>
+         * <p>The maximum number of vCPUs expected when you query instance types. Valid values: positive integers.</p>
          * <blockquote>
-         * <p>If the number of vCPU cores of an instance type is greater than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the number of vCPUs of an instance type is greater than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -943,9 +943,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The maximum expected clock speed when querying instance types.</p>
+         * <p>The maximum clock speed expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the clock speed of an instance type is greater than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the clock speed of an instance type is greater than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -958,9 +958,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The maximum expected turbo frequency when querying instance types.</p>
+         * <p>The maximum turbo frequency expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the turbo frequency of an instance type is greater than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the turbo frequency of an instance type is greater than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -973,9 +973,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The maximum expected number of GPUs when querying instance types. Valid values: positive integers.</p>
+         * <p>The maximum number of GPUs expected when you query instance types. Valid values: positive integers.</p>
          * <blockquote>
-         * <p>If the number of GPUs of an instance type is greater than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the number of GPUs of an instance type is greater than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -988,9 +988,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The maximum expected memory size when querying instance types. Unit: GiB.</p>
+         * <p>The maximum memory size expected when you query instance types. Unit: GiB.</p>
          * <blockquote>
-         * <p>If the memory size of an instance type is greater than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the memory size of an instance type is greater than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1003,9 +1003,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected baseline vCPU computing performance (sum of all vCPUs) of t5 and t6 burstable instances when querying instance types.</p>
+         * <p>The minimum baseline vCPU computing performance (sum of all vCPUs) of burstable instances t5 and t6 expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the baseline vCPU computing performance (sum of all vCPUs) of a t5 or t6 burstable instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the baseline vCPU computing performance (sum of all vCPUs) of a burstable instance t5 or t6 is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1018,9 +1018,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected number of vCPU cores when querying instance types. Valid values: positive integers.</p>
+         * <p>The minimum number of vCPUs expected when you query instance types. Valid values: positive integers.</p>
          * <blockquote>
-         * <p>If the number of vCPU cores of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the number of vCPUs of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1033,9 +1033,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected clock speed when querying instance types.</p>
+         * <p>The minimum clock speed expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the clock speed of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the clock speed of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1048,9 +1048,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected turbo frequency when querying instance types.</p>
+         * <p>The minimum turbo frequency expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the turbo frequency of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the turbo frequency of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1063,9 +1063,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected maximum number of disks that can be attached when querying instance types.</p>
+         * <p>The minimum upper limit on the number of cloud disks that can be attached expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the maximum number of disks that can be attached to an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the upper limit on the number of cloud disks that can be attached to an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1078,9 +1078,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected maximum number of IPv6 addresses per ENI when querying instance types.</p>
+         * <p>The minimum upper limit on the number of IPv6 addresses per Elastic Network Interface (ENI) expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the maximum number of IPv6 addresses per ENI of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the upper limit on the number of IPv6 addresses per Elastic Network Interface (ENI) of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1093,9 +1093,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected maximum number of IPv4 addresses per ENI when querying instance types.</p>
+         * <p>The minimum upper limit on the number of IPv4 addresses per Elastic Network Interface (ENI) expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the maximum number of IPv4 addresses per ENI of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the upper limit on the number of IPv4 addresses per Elastic Network Interface (ENI) of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1108,9 +1108,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected maximum number of ENIs that can be attached when querying instance types.</p>
+         * <p>The minimum upper limit on the number of Elastic Network Interface (ENI) that can be attached expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the maximum number of ENIs that can be attached to an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the upper limit on the number of Elastic Network Interface (ENI) that can be attached to an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1123,9 +1123,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected number of Elastic RDMA Interfaces (ERIs) when querying instance types.</p>
+         * <p>The minimum number of Elastic RDMA Interface (ERI) expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the number of ERIs of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the number of Elastic RDMA Interface (ERI) of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1138,9 +1138,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected number of GPUs when querying instance types. Valid values: positive integers.</p>
+         * <p>The minimum number of GPUs expected when you query instance types. Valid values: positive integers.</p>
          * <blockquote>
-         * <p>If the number of GPUs of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the number of GPUs of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1153,9 +1153,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected initial vCPU credits of t5 and t6 burstable instances when querying instance types.</p>
+         * <p>The minimum initial vCPU credits of burstable instances t5 and t6 expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the initial vCPU credits of a t5 or t6 burstable instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the initial vCPU credits of a burstable instance t5 or t6 is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1168,9 +1168,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected inbound internal bandwidth limit when querying instance types. Unit: Kbit/s.</p>
+         * <p>The minimum inbound internal bandwidth limit expected when you query instance types. Unit: Kbit/s.</p>
          * <blockquote>
-         * <p>If the inbound internal bandwidth limit of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the inbound internal bandwidth limit of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1183,9 +1183,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected outbound internal bandwidth limit when querying instance types. Unit: Kbit/s.</p>
+         * <p>The minimum outbound internal bandwidth limit expected when you query instance types. Unit: Kbit/s.</p>
          * <blockquote>
-         * <p>If the outbound internal bandwidth limit of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the outbound internal bandwidth limit of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1198,9 +1198,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected inbound packet forwarding rate over the internal network when querying instance types. Unit: pps.</p>
+         * <p>The minimum inbound internal packet forwarding rate expected when you query instance types. Unit: pps.</p>
          * <blockquote>
-         * <p>If the inbound packet forwarding rate over the internal network of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the inbound internal packet forwarding rate of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1213,9 +1213,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected outbound packet forwarding rate over the internal network when querying instance types. Unit: pps.</p>
+         * <p>The minimum outbound internal packet forwarding rate expected when you query instance types. Unit: pps.</p>
          * <blockquote>
-         * <p>If the outbound packet forwarding rate over the internal network of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the outbound internal packet forwarding rate of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1228,9 +1228,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected number of local disks attached to the instance when querying instance types.</p>
+         * <p>The minimum number of local disks attached to the instance expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the number of local disks attached to an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the number of local disks attached to an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1255,9 +1255,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected memory size when querying instance types. Unit: GiB.</p>
+         * <p>The minimum memory size expected when you query instance types. Unit: GiB.</p>
          * <blockquote>
-         * <p>If the memory size of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the memory size of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1270,9 +1270,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected default number of queues for the primary ENI when querying instance types.</p>
+         * <p>The minimum number of default queues for the primary ENI expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the default number of queues for the primary ENI of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the number of default queues for the primary ENI of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1285,9 +1285,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected maximum number of Queue Pair (QP) queues per Elastic RDMA Interface (ERI) when querying instance types.</p>
+         * <p>The minimum upper limit on the number of queue pairs (QPs) per Elastic RDMA Interface (ERI) expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the maximum number of QP queues per ERI of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the upper limit on the number of QPs per ERI of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1300,9 +1300,9 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The minimum expected default number of queues for secondary ENIs when querying instance types.</p>
+         * <p>The minimum number of default queues for the secondary Elastic Network Interface (ENI) expected when you query instance types.</p>
          * <blockquote>
-         * <p>If the default number of queues for secondary ENIs of an instance type is less than the specified value, the system does not return the information about the instance type.</p>
+         * <p>If the number of default queues for the secondary Elastic Network Interface (ENI) of an instance type is less than the specified value, the system does not return the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1315,7 +1315,7 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The query token. Set the value to the NextToken value returned from the previous call to this operation. You do not need to specify this parameter for the first call.</p>
+         * <p>The query token. The value is the NextToken value returned from the previous call to this operation. You do not need to specify this parameter for the first call.</p>
          * 
          * <strong>example:</strong>
          * <p>e71d8a535bd9cc11</p>
@@ -1327,10 +1327,10 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the disks attached to the instance type support NVMe. Valid values:</p>
+         * <p>Specifies whether the cloud disks attached to the instance type support NVMe. Valid values:</p>
          * <ul>
-         * <li>required: Supported. This value indicates that disks are attached over NVMe.</li>
-         * <li>unsupported: Not supported. This value indicates that disks are not attached over NVMe.</li>
+         * <li>required: Supported. This value indicates that cloud disks are attached over NVMe.</li>
+         * <li>unsupported: Not supported. This value indicates that cloud disks are not attached over NVMe.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1363,7 +1363,7 @@ public class DescribeInstanceTypesRequest extends Request {
         /**
          * <p>The processor model.</p>
          * <blockquote>
-         * <p>Fuzzy match is supported. For example, if the processor model of an instance type is Intel Xeon (Ice Lake) Platinum 8369B, you can enter Intel to query the information about the instance type.</p>
+         * <p>Fuzzy match is supported. For example, if the processor model of an instance type is Intel Xeon(Ice Lake) Platinum 8369B, you can enter Intel to query the information of the instance type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1376,7 +1376,7 @@ public class DescribeInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The array of physical processor models to query. Length: 1 to 10.</p>
+         * <p>The array of physical processor models to query. Array length: 1 to 10.</p>
          */
         public Builder physicalProcessorModels(java.util.List<String> physicalProcessorModels) {
             this.putQueryParameter("PhysicalProcessorModels", physicalProcessorModels);

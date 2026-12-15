@@ -243,7 +243,7 @@ public class DescribePrefixListsRequest extends Request {
          * <li>IPv4</li>
          * <li>IPv6</li>
          * </ul>
-         * <p>Default value: empty, which indicates that information about all prefix lists is queried.</p>
+         * <p>Default value: empty. If this parameter is left empty, all prefix lists are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>IPv4</p>
@@ -255,7 +255,7 @@ public class DescribePrefixListsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page for a paged query.</p>
+         * <p>The number of entries to return per page in a paging query.</p>
          * <p>Maximum value: 100.</p>
          * <p>Default value: 10.</p>
          * 
@@ -269,7 +269,7 @@ public class DescribePrefixListsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Set this parameter to the <code>NextToken</code> value returned in the previous call. You do not need to set this parameter for the first request.</p>
+         * <p>The query token. The value is the NextToken parameter value returned by the previous call to this operation. You do not need to specify this parameter for the first call.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAdDWBF2****</p>
@@ -299,10 +299,10 @@ public class DescribePrefixListsRequest extends Request {
         }
 
         /**
-         * <p>The prefix list ID. Valid values of N: 0 to 100.</p>
+         * <p>The ID of the prefix list. Valid values of N: 0 to 100.</p>
          * 
          * <strong>example:</strong>
-         * <p>pl-x1j1k5ykzqlixdcy****</p>
+         * <p>[&quot;pl-x1j1k5ykzqlixdcy****&quot;]</p>
          */
         public Builder prefixListId(java.util.List<String> prefixListId) {
             this.putQueryParameter("PrefixListId", prefixListId);
@@ -323,7 +323,7 @@ public class DescribePrefixListsRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+         * <p>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the latest list of Alibaba Cloud regions.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -366,7 +366,7 @@ public class DescribePrefixListsRequest extends Request {
         }
 
         /**
-         * <p>The tags.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -434,7 +434,7 @@ public class DescribePrefixListsRequest extends Request {
             } 
 
             /**
-             * <p>The tag key of the prefix list. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag key of the prefix list. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length, and cannot start with aliyun or acs:, or contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>TestKey</p>
@@ -445,8 +445,8 @@ public class DescribePrefixListsRequest extends Request {
             }
 
             /**
-             * <p>The tag value of the prefix list. Valid values of N: 1 to 20. The tag value can be an empty string.</p>
-             * <p>The tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag value of the prefix list. Valid values of N: 1 to 20. This parameter can be an empty string.</p>
+             * <p>The tag value can be up to 128 characters in length, and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>TestValue</p>

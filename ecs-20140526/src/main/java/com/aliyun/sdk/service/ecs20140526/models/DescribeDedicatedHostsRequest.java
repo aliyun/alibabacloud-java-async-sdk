@@ -377,7 +377,7 @@ public class DescribeDedicatedHostsRequest extends Request {
         }
 
         /**
-         * <p>The list of dedicated host IDs. You can specify up to 100 IDs. Separate multiple IDs with commas (,).</p>
+         * <p>The IDs of the dedicated hosts. You can specify up to 100 IDs. Separate multiple IDs with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;dh-bp165p6xk2tlw61e****&quot;, &quot;dh-bp1f9vxmno7emy96****&quot;]</p>
@@ -401,7 +401,7 @@ public class DescribeDedicatedHostsRequest extends Request {
         }
 
         /**
-         * <p>The dedicated host type. You can call the <a href="https://help.aliyun.com/document_detail/134240.html">DescribeDedicatedHostTypes</a> operation to query the most recent list of dedicated host types.</p>
+         * <p>The instance type of the dedicated host. You can call the <a href="https://help.aliyun.com/document_detail/134240.html">DescribeDedicatedHostTypes</a> operation to query the most recent dedicated host type list.</p>
          * 
          * <strong>example:</strong>
          * <p>ddh.g5</p>
@@ -429,7 +429,7 @@ public class DescribeDedicatedHostsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paged query. If this parameter is specified, the combination of MaxResults and NextToken is used for the query.</p>
+         * <p>The maximum number of entries per page for a paged query. If you specify this parameter, the query is performed by using the combination of MaxResults and NextToken.</p>
          * <p>Maximum value: 100.</p>
          * <p>Default value: 10.</p>
          * 
@@ -443,7 +443,7 @@ public class DescribeDedicatedHostsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return the details of the dedicated host.</p>
+         * <p>The detailed information of the dedicated host.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -455,7 +455,7 @@ public class DescribeDedicatedHostsRequest extends Request {
         }
 
         /**
-         * <p>The query token. Set the value to the NextToken value returned from the previous call to this operation. You do not need to specify this parameter when you call this operation for the first time.</p>
+         * <p>The query token. The value is the NextToken parameter value returned by the previous call to this operation. You do not need to specify this parameter when you call this operation for the first time.</p>
          * 
          * <strong>example:</strong>
          * <p>e71d8a535bd9cc11</p>
@@ -568,15 +568,15 @@ public class DescribeDedicatedHostsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to display the capacity information at the socket level. You can view the remaining resource information (vCPU and memory usage, remaining amount, and total amount) at the socket level to determine whether ECS instances of the corresponding types can be created. Valid values:</p>
+         * <p>Specifies whether to display the capacity information at the socket level. You can view the remaining resource information (vCPU and memory usage, remaining amount, and total amount) at the socket level to determine whether ECS instances of the corresponding instance types can be created. Valid values:</p>
          * <ul>
-         * <li>true: Display the capacity information. Only dedicated hosts of specific types support displaying socket-level resource information. For more information, see <a href="https://help.aliyun.com/document_detail/68989.html">View and export dedicated host information</a>.</li>
-         * <li>false: Do not display the capacity information.</li>
+         * <li>true: Displays the capacity information. Only dedicated hosts of specific instance types support displaying socket-level resource information. For more information, see <a href="https://help.aliyun.com/document_detail/68989.html">View and export dedicated host information</a>.</li>
+         * <li>false: Does not display the capacity information.</li>
          * </ul>
          * <blockquote>
          * <p>Notice: </p>
          * </blockquote>
-         * <p>Generally, each dedicated host has two CPUs, and the ID of each CPU is Socket 0 or Socket 1. On an exclusive dedicated host, to ensure the maximum performance of ECS instances, ECS instances are not created across sockets. This means that an ECS instance is created based on only one socket.</p>
+         * <p>Generally, each dedicated host has two CPUs, and the corresponding IDs of the CPUs are Socket 0 and Socket 1. On an exclusive dedicated host, to ensure that the ECS instances on the dedicated host deliver maximum performance, ECS instances are not created across sockets. This means that an ECS instance is created based on only one socket.</p>
          * <ul>
          * <li>If the remaining computing resources of one socket are greater than or equal to the requirements of the ECS instance type to be created, the ECS instance is created.</li>
          * <li>If the remaining computing resources of each socket are less than the requirements of the ECS instance type to be created, the ECS instance fails to be created. Even if the total remaining resources of the two sockets on the dedicated host meet the requirements of the ECS instance type, the ECS instance still cannot be created.</notice></li>
@@ -592,17 +592,17 @@ public class DescribeDedicatedHostsRequest extends Request {
         }
 
         /**
-         * <p>The usage status of the dedicated host. Valid values:</p>
+         * <p>The status of the dedicated host. Valid values:</p>
          * <ul>
-         * <li><p>Available: The dedicated host is running. This is the normal running status of a dedicated host.</p>
+         * <li><p>Available: The dedicated host is running. This is the normal status of a dedicated host.</p>
          * </li>
-         * <li><p>UnderAssessment: The physical machine has risks, which indicates the incubation period of a fault. The physical machine is available but may cause issues for the ECS instances on the dedicated host.</p>
+         * <li><p>UnderAssessment: The physical machine is at risk. The physical machine is in the available state during the fault latency period, but issues may occur on the ECS instances on the dedicated host.</p>
          * </li>
-         * <li><p>PermanentFailure: A permanent failure occurs and the dedicated host is unavailable.</p>
+         * <li><p>PermanentFailure: A permanent failure occurred. The dedicated host is unavailable.</p>
          * </li>
          * <li><p>TempUnavailable: The dedicated host is temporarily unavailable.</p>
          * </li>
-         * <li><p>Redeploying: The dedicated host is being recovered.</p>
+         * <li><p>Redeploying: The dedicated host is being restored.</p>
          * </li>
          * </ul>
          * <p>Default value: Available.</p>
@@ -708,7 +708,7 @@ public class DescribeDedicatedHostsRequest extends Request {
             }
 
             /**
-             * <p>The tag value of the dedicated host. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag value of the dedicated host. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>TestValue</p>

@@ -80,7 +80,7 @@ public class DescribePrefixListsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The pagination token returned in this call. If the return value is empty, no more data is available.</p>
+         * <p>The query token returned by the current call. If the return value is empty, it indicates that no more data is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAdDWBF2****</p>

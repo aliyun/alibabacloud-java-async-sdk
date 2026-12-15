@@ -125,7 +125,7 @@ public class DescribeLaunchTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page set for the paged query. This is the paging settings value.</p>
+         * <p>The Settings for the number of entries returned per page during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -147,7 +147,7 @@ public class DescribeLaunchTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of launch templates.</p>
+         * <p>The total number of instance launch templates.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

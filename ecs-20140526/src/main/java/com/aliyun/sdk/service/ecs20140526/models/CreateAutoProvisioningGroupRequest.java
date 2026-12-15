@@ -574,7 +574,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The name of the auto-provisioning group. The name must be 2 to 128 characters in length. It must start with an uppercase or lowercase letter or a Chinese character, and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
+         * <p>The name of the auto provisioning group. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
          * 
          * <strong>example:</strong>
          * <p>apg-test</p>
@@ -588,11 +588,14 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         /**
          * <p>The delivery type of the auto provisioning group. Valid values:</p>
          * <ul>
-         * <li>request: one-time asynchronous delivery. The auto provisioning group asynchronously delivers the instance cluster only at startup and does not retry if the scheduling fails.</li>
-         * <li>instant: one-time synchronization delivery. The auto provisioning group creates instances in synchronization only at startup and returns the list of successfully created instances and the reasons why the creation failed in the response.</li>
-         * <li>maintain: continuous delivery. The auto provisioning group attempts to deliver the instance cluster at startup, performs monitoring on the real-time capacity, and continues to create ECS instances if the target capacity is not reached.
-         * Default value: maintain.</li>
+         * <li><p>request: one-time asynchronous delivery. The auto provisioning group asynchronously delivers the instance cluster only at startup and does not retry after a scheduling failure.</p>
+         * </li>
+         * <li><p>instant: one-time synchronous delivery. The auto provisioning group synchronously creates instances only at startup and returns the list of successfully created instances and the causes of creation failures in the response.</p>
+         * </li>
+         * <li><p>maintain: continuous delivery. The auto provisioning group attempts to deliver the instance cluster at startup, monitors the real-time capacity, and continues to create ECS instances if the target capacity is not reached.</p>
+         * </li>
          * </ul>
+         * <p>Default value: maintain.</p>
          * 
          * <strong>example:</strong>
          * <p>maintain</p>
@@ -613,7 +616,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>0c593ea1-3bea-11e9-b96b-88e9fe637760</p>
@@ -637,9 +640,9 @@ public class CreateAutoProvisioningGroupRequest extends Request {
          * <p>The billing method for the capacity difference when the sum of PayAsYouGoTargetCapacity and SpotTargetCapacity is less than TotalTargetCapacity. Valid values:</p>
          * <ul>
          * <li>PayAsYouGo: pay-as-you-go instances.</li>
-         * <li>Spot: spot instances.
-         * Default value: Spot.</li>
+         * <li>Spot: spot instances.</li>
          * </ul>
+         * <p>Default value: Spot.</p>
          * 
          * <strong>example:</strong>
          * <p>Spot</p>
@@ -663,12 +666,12 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to release the instances that are removed during a scale-down event when the real-time capacity of the auto provisioning group exceeds the target capacity and trigger a scale-down. Valid values:</p>
+         * <p>Specifies whether to release the instances that are removed during scale-in when the real-time capacity of the auto provisioning group exceeds the target capacity and triggers scale-in. Valid values:</p>
          * <ul>
-         * <li>termination: releases the instances.</li>
-         * <li>no-termination: only removes the instances from the auto provisioning group.
-         * Default value: no-termination.</li>
+         * <li>termination: releases the instances that are removed during scale-in.</li>
+         * <li>no-termination: only removes the instances from the auto provisioning group during scale-in.</li>
          * </ul>
+         * <p>Default value: no-termination.</p>
          * 
          * <strong>example:</strong>
          * <p>termination</p>
@@ -680,7 +683,19 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * ExecutionMode.
+         * <p>The execution mode of auto provisioning. Valid values:</p>
+         * <ul>
+         * <li><p>None: Not specified. Normal scaling is performed.</p>
+         * </li>
+         * <li><p>PlanOnly: Scaling is not triggered. Only elastic planning is executed, and the planning results are returned in the response, including information such as instance types, zone IDs, billing methods, and the number of instances to be created.</p>
+         * <blockquote>
+         * <p>Notice: This parameter is supported only for the instant type, and the total capacity TotalTargetCapacity must be less than or equal to 100.</notice></p>
+         * </blockquote>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>None</p>
          */
         public Builder executionMode(String executionMode) {
             this.putQueryParameter("ExecutionMode", executionMode);
@@ -712,7 +727,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance launch template associated with the auto provisioning group. You can invoke the <a href="https://help.aliyun.com/document_detail/73759.html">DescribeLaunchTemplates</a> operation to query active instance launch templates. If you specify both a launch template and launch configurations (LaunchConfiguration.*), the system preferentially uses the launch template.</p>
+         * <p>The ID of the launch template associated with the auto provisioning group. You can call the <a href="https://help.aliyun.com/document_detail/73759.html">DescribeLaunchTemplates</a> operation to query active launch templates. If you specify both a launch template and launch configuration information (<code>LaunchConfiguration.*</code>), the launch template is preferentially used.</p>
          * 
          * <strong>example:</strong>
          * <p>lt-bp1fgzds4bdogu03****</p>
@@ -724,8 +739,8 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The version of the instance launch template associated with the auto provisioning group. You can invoke the <a href="https://help.aliyun.com/document_detail/73761.html">DescribeLaunchTemplateVersions</a> operation to query active instance launch template versions.
-         * Default value: the default version of the launch template.</p>
+         * <p>The version of the launch template associated with the auto provisioning group. You can call the <a href="https://help.aliyun.com/document_detail/73761.html">DescribeLaunchTemplateVersions</a> operation to query active launch template versions.</p>
+         * <p>Default value: the default version of the launch template.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -739,7 +754,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         /**
          * <p>The maximum price of spot instances in the auto provisioning group.</p>
          * <blockquote>
-         * <p>If both MaxSpotPrice and LaunchTemplateConfig.N.MaxPrice are Settings, the lower value is used.</p>
+         * <p>If both MaxSpotPrice and LaunchTemplateConfig.N.MaxPrice are specified, the lower value prevails.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -753,11 +768,11 @@ public class CreateAutoProvisioningGroupRequest extends Request {
 
         /**
          * <p>The minimum target capacity of the auto provisioning group. Valid values: positive integers.</p>
-         * <p>When you specify this parameter, take note of the following items:</p>
+         * <p>Note the following when you configure this parameter:</p>
          * <ul>
          * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
          * <li>If the instance inventory in the current region is less than the value of this parameter, the API call fails and no instances are created.</li>
-         * <li>If the instance inventory in the current region is greater than the value of this parameter, instances are created based on the values of other specified parameters.</li>
+         * <li>If the instance inventory in the current region is greater than the value of this parameter, instances are created based on the values of other configured parameters.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -788,12 +803,14 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The strategy for creating pay-as-you-go instances. Valid values:</p>
+         * <p>The policy for creating pay-as-you-go instances. Valid values:</p>
          * <ul>
-         * <li>lowest-price: the cost optimization strategy. The instance type with the lowest price is selected.</li>
-         * <li>prioritized: the priority-based strategy. Instances are created based on the priorities specified by LaunchTemplateConfig.N.Priority.
-         * Default value: lowest-price.</li>
+         * <li><p>lowest-price: cost optimization policy. Selects the instance type with the lowest price.</p>
+         * </li>
+         * <li><p>prioritized: priority policy. Creates instances based on the priority specified by LaunchTemplateConfig.N.Priority.</p>
+         * </li>
          * </ul>
+         * <p>Default value: lowest-price.</p>
          * 
          * <strong>example:</strong>
          * <p>prioritized</p>
@@ -805,7 +822,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The target capacity of pay-as-you-go instances in the auto provisioning group. Valid values: an integer less than or equal to the parameter value of TotalTargetCapacity.</p>
+         * <p>The target capacity of pay-as-you-go instances in the auto provisioning group. Valid values: less than or equal to the value of TotalTargetCapacity.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -826,7 +843,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the auto provisioning group. You can invoke the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The ID of the region where the auto provisioning group resides. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -869,7 +886,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The resource pool policy used when creating instances. When you specify this parameter, take note of the following items:</p>
+         * <p>The resource pool policy used when creating instances. Note the following when you configure this parameter:</p>
          * <ul>
          * <li>This parameter takes effect only when you create pay-as-you-go instances.</li>
          * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
@@ -883,13 +900,16 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The strategy for creating spot instances. Valid values:</p>
+         * <p>The policy for creating spot instances. Valid values:</p>
          * <ul>
-         * <li>lowest-price: the cost optimization strategy. The instance type with the lowest price is selected.</li>
-         * <li>diversified: the balanced zone distribution strategy. Instances are created in the zones specified by the extended launch template and evenly distributed across the zones.</li>
-         * <li>capacity-optimized: the capacity optimization distribution strategy. The optimal instance type and zone are selected based on inventory availability.
-         * Default value: lowest-price.</li>
+         * <li><p>lowest-price: cost optimization policy. Selects the instance type with the lowest price.</p>
+         * </li>
+         * <li><p>diversified: zone distribution balancing policy. Creates instances in the zones specified by the extended launch template and evenly distributes them across the zones.</p>
+         * </li>
+         * <li><p>capacity-optimized: capacity optimization policy. Selects the optimal instance type and zone for creation based on inventory.</p>
+         * </li>
          * </ul>
+         * <p>Default value: lowest-price.</p>
          * 
          * <strong>example:</strong>
          * <p>diversified</p>
@@ -901,12 +921,14 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The behavior of spot instances when they are interrupted. Valid values:</p>
+         * <p>The behavior when a spot instance is interrupted. Valid values:</p>
          * <ul>
-         * <li>stop: stops the instances.</li>
-         * <li>terminate: releases the instances.
-         * Default value: terminate.</li>
+         * <li><p>stop: stops the instance.</p>
+         * </li>
+         * <li><p>terminate: releases the instance.</p>
+         * </li>
          * </ul>
+         * <p>Default value: terminate.</p>
          * 
          * <strong>example:</strong>
          * <p>terminate</p>
@@ -918,8 +940,8 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The number of instance types with the lowest price that are selected by the auto provisioning group to create instances. This parameter takes effect only when SpotAllocationStrategy is set to lowest-price.
-         * Valid values: an integer less than the value of N in LaunchTemplateConfig.N.</p>
+         * <p>Takes effect when SpotAllocationStrategy is set to lowest-price. Specifies the number of instance types with the lowest prices that the auto provisioning group selects to create instances.</p>
+         * <p>Valid values: less than the value of N in LaunchTemplateConfig.N.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -931,7 +953,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The target capacity of spot instances in the auto provisioning group. Valid values: an integer less than or equal to the parameter value of TotalTargetCapacity.</p>
+         * <p>The target capacity of spot instances in the auto provisioning group. Valid values: less than or equal to the value of TotalTargetCapacity.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -964,9 +986,9 @@ public class CreateAutoProvisioningGroupRequest extends Request {
          * <p>Specifies whether to release the instances in the auto-provisioning group when the group is deleted. Valid values:</p>
          * <ul>
          * <li>true: releases the instances auto provisioning group.</li>
-         * <li>false: retains the instances auto provisioning group.
-         * Default value: false.</li>
+         * <li>false: retains the instances auto provisioning group.</li>
          * </ul>
+         * <p>Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -981,9 +1003,9 @@ public class CreateAutoProvisioningGroupRequest extends Request {
          * <p>Specifies whether to release the instances in the auto provisioning group when the group expires. Valid values:</p>
          * <ul>
          * <li>true: releases the instances in the group.</li>
-         * <li>false: only removes the instances from the auto provisioning group.
-         * Default value: false.</li>
+         * <li>false: only removes the instances from the auto provisioning group.</li>
          * </ul>
+         * <p>Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -995,8 +1017,8 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The total target capacity of the auto provisioning group. Valid values: positive integers.
-         * The total target capacity must be greater than or equal to the sum of PayAsYouGoTargetCapacity (the target capacity of pay-as-you-go instances) and SpotTargetCapacity (the target capacity of spot instances).</p>
+         * <p>The total target capacity of the auto provisioning group. Valid values: positive integers.</p>
+         * <p>The total target capacity must be greater than or equal to the sum of PayAsYouGoTargetCapacity (the target capacity of pay-as-you-go instances) and SpotTargetCapacity (the target capacity of spot instances).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1009,10 +1031,9 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The time when the auto provisioning group starts. This parameter and ValidUntil determine the validity period.
-         * Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-         * Default value: the UNIX timestamp when the API operation takes effect.
-         * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
+         * <p>The start time of the auto provisioning group. This parameter and ValidUntil determine the validity period.</p>
+         * <p>Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+         * <p>Default value: the UNIX timestamp when the API operation takes effect.</p>
          * 
          * <strong>example:</strong>
          * <p>2019-04-01T15:10:20Z</p>
@@ -1024,10 +1045,9 @@ public class CreateAutoProvisioningGroupRequest extends Request {
         }
 
         /**
-         * <p>The time when the auto provisioning group expires. This parameter and ValidFrom determine the validity period.
-         * Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-         * Default value: 2099-12-31T23:59:59Z.
-         * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
+         * <p>The expiration time of the auto provisioning group. This parameter and ValidFrom determine the validity period.</p>
+         * <p>Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+         * <p>Default value: 2099-12-31T23:59:59Z.</p>
          * 
          * <strong>example:</strong>
          * <p>2019-06-01T15:10:20Z</p>
@@ -1366,7 +1386,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
 
             /**
              * <p>The ID of the automatic snapshot policy applied to the data disk.</p>
-             * <p>When you specify this parameter, take note of the following items:</p>
+             * <p>Note the following when you configure this parameter:</p>
              * <ul>
              * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
              * </ul>
@@ -1405,8 +1425,8 @@ public class CreateAutoProvisioningGroupRequest extends Request {
              * <li>cloud_essd: enterprise SSD.</li>
              * <li>cloud: basic disk.</li>
              * </ul>
-             * <p>For an I/O optimized instance, the default value is cloud_efficiency. For a non-I/O optimized instance, the default value is cloud.</p>
-             * <p>If both the launch template and the launch configurations are specified, the launch template takes precedence.</p>
+             * <p>For I/O optimized instances, the default value is cloud_efficiency. For non-I/O optimized instances, the default value is cloud.</p>
+             * <p>When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_ssd</p>
@@ -1423,7 +1443,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
              * <li>false: The data disk is not released when the instance is released.</li>
              * </ul>
              * <p>Default value: true.</p>
-             * <p>If both the launch template and the launch configurations are specified, the launch template takes precedence.</p>
+             * <p>When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1434,7 +1454,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The description of the data disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://. If both the launch template and the launch configurations are specified, the launch template takes precedence.</p>
+             * <p>The description of the data disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://. When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
              * 
              * <strong>example:</strong>
              * <p>DataDisk_Description</p>
@@ -1445,7 +1465,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The mount point of the data disk. If both the launch template and the launch configurations are specified, the launch template takes precedence.</p>
+             * <p>The mount point of the data disk. When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
              * 
              * <strong>example:</strong>
              * <p>/dev/vd1</p>
@@ -1457,8 +1477,8 @@ public class CreateAutoProvisioningGroupRequest extends Request {
 
             /**
              * <p>The name of the data disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).</p>
-             * <p>Default value: null.</p>
-             * <p>If both a launch template and a launch configuration are specified, the launch template takes precedence.</p>
+             * <p>Default value: empty.</p>
+             * <p>If both a launch template and launch configuration are specified, the launch template takes precedence.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_ssdData</p>
@@ -1488,7 +1508,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
              * <li>false: The disk is not encrypted.</li>
              * </ul>
              * <p>Default value: false.</p>
-             * <p>If both the launch template and the launch configurations are specified, the launch template takes precedence.</p>
+             * <p>When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1510,15 +1530,15 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The performance level settings of the ESSD when it is used as a data disk. The value of N must be the same as the value of N in LaunchConfiguration.DataDisk.N.Category. Valid values:</p>
+             * <p>When you create an enterprise SSD for use as a data disk, configure the settings for the performance level of the disk. The value of N must be the same as the value of N in LaunchConfiguration.DataDisk.N.Category. Valid values:</p>
              * <ul>
-             * <li>PL0: A single disk can deliver up to 10,000 random read/write IOPS.</li>
-             * <li>PL1 (default): A single disk can deliver up to 50,000 random read/write IOPS.</li>
-             * <li>PL2: A single disk can deliver up to 100,000 random read/write IOPS.</li>
-             * <li>PL3: A single disk can deliver up to 1,000,000 random read/write IOPS.</li>
+             * <li>PL0: A single enterprise SSD can deliver up to 10,000 random read/write IOPS.</li>
+             * <li>PL1: A single enterprise SSD can deliver up to 50,000 random read/write IOPS. This is the default value.</li>
+             * <li>PL2: A single enterprise SSD can deliver up to 100,000 random read/write IOPS.</li>
+             * <li>PL3: A single enterprise SSD can deliver up to 1,000,000 random read/write IOPS.</li>
              * </ul>
-             * <p>For more information about how to select the performance level of an ESSD, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSD</a>.</p>
-             * <p>If both the launch template and the launch configurations are specified, the launch template takes precedence.</p>
+             * <p>For more information about how to select the performance level of an enterprise SSD, see <a href="https://help.aliyun.com/document_detail/122389.html">enterprise SSDs</a>.</p>
+             * <p>When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
              * 
              * <strong>example:</strong>
              * <p>PL1</p>
@@ -1529,8 +1549,8 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The number of provisioned read/write IOPS for the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Disk capacity - Baseline performance}.</p>
-             * <p>Baseline performance = min{1,800 + 50 × Disk capacity, 50,000}.</p>
+             * <p>The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Capacity - Baseline performance}.</p>
+             * <p>Baseline performance = min{1,800 + 50 × Capacity, 50,000}.</p>
              * <blockquote>
              * <p>This parameter is supported only when the DiskCategory parameter is set to cloud_auto. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a>.</p>
              * </blockquote>
@@ -1548,7 +1568,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
              * <ul>
              * <li>cloud_efficiency: 20 to 32768.</li>
              * <li>cloud_ssd: 20 to 32768.</li>
-             * <li>cloud_essd: The valid values are subject to the value of LaunchConfiguration.DataDisk.N.PerformanceLevel.<ul>
+             * <li>cloud_essd: The valid values vary based on the value of LaunchConfiguration.DataDisk.N.PerformanceLevel.<ul>
              * <li>PL0: 40 to 32768.</li>
              * <li>PL1: 20 to 32768.</li>
              * <li>PL2: 461 to 32768.</li>
@@ -1560,7 +1580,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
              * <blockquote>
              * <p>The value of this parameter must be greater than or equal to the size of the snapshot specified by the LaunchConfiguration.DataDisk.N.SnapshotId parameter.</p>
              * </blockquote>
-             * <p>If both the launch template and the launch configurations are specified, the launch template takes precedence.</p>
+             * <p>When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -1573,7 +1593,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             /**
              * <p>The ID of the snapshot used to create data disk N. Valid values of N: 1 to 16.</p>
              * <p>If this parameter is specified, the LaunchConfiguration.DataDisk.N.Size parameter is ignored, and the size of the created disk is equal to the size of the specified snapshot. You cannot use snapshots that were created on or before July 15, 2013. Otherwise, the request is rejected and an error is returned.</p>
-             * <p>If both the launch template and the launch configurations are specified, the launch template takes precedence.</p>
+             * <p>When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
              * 
              * <strong>example:</strong>
              * <p>s-bp17441ohwka0yuh****</p>
@@ -1696,7 +1716,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
 
             /**
              * <p>The ID of the automatic snapshot policy applied to the system disk.</p>
-             * <p>When you specify this parameter, take note of the following items:</p>
+             * <p>Note the following when you configure this parameter:</p>
              * <ul>
              * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
              * </ul>
@@ -1736,7 +1756,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
              * </li>
              * </ul>
              * <p>Default value: aes-256.</p>
-             * <p>If both the launch template and the launch configurations are specified, the launch template takes precedence.</p>
+             * <p>When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
              * <blockquote>
              * <p>This parameter is not available.</p>
              * </blockquote>
@@ -1758,7 +1778,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
              * </li>
              * </ul>
              * <p>Default value: false.</p>
-             * <p>If both the launch template and the launch configurations are specified, the launch template takes precedence.</p>
+             * <p>When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1781,8 +1801,8 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The number of provisioned read/write IOPS for the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Disk capacity - Baseline performance}.</p>
-             * <p>Baseline performance = min{1,800 + 50 × Disk capacity, 50,000}.</p>
+             * <p>The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Capacity - Baseline performance}.</p>
+             * <p>Baseline performance = min{1,800 + 50 × Capacity, 50,000}.</p>
              * <blockquote>
              * <p>This parameter is supported only when the SystemDisk.Category parameter is set to cloud_auto. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a>.</p>
              * </blockquote>
@@ -1855,7 +1875,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             } 
 
             /**
-             * <p>The tag key of the instance. Valid values of N: 1 to 20. If this parameter is specified, it cannot be left empty. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://. If both the launch template and the launch configurations are specified, the launch template takes precedence.</p>
+             * <p>The tag key of the instance. Valid values of N: 1 to 20. If this parameter is specified, it cannot be left empty. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://. When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
              * 
              * <strong>example:</strong>
              * <p>TestKey</p>
@@ -1866,7 +1886,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The tag value of the instance. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with acs:, and cannot contain http:// or https://. If both the launch template and the launch configurations are specified, the launch template takes precedence.</p>
+             * <p>The tag value of the instance. Valid values of N: 1 to 20. If this parameter is specified, it can be left empty. The tag value can be up to 128 characters in length and cannot start with acs:. It cannot contain http:// or https://. When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
              * 
              * <strong>example:</strong>
              * <p>TestValue</p>
@@ -1951,7 +1971,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
              * <p>The number of threads per core. The number of vCPUs of the ECS instance = Value of CpuOptions.Core × Value of CpuOptions.ThreadsPerCore.</p>
              * <p>A value of 1 for CpuOptions.ThreadsPerCore indicates that CPU hyper-threading is disabled.</p>
              * <p>Only specific instance types support the configuration of the number of threads per core.</p>
-             * <p>For the valid values and default value, see <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/specify-and-view-cpu-options">Customize CPU options</a>.</p>
+             * <p>Valid values and default value: For more information, see <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/specify-and-view-cpu-options">Customize CPU options</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -2008,7 +2028,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether the instance that uses this image supports logons by using the ecs-user user. Valid values:</p>
+             * <p>Specifies whether the instance that uses this image supports logons by using the ecs-user account. Valid values:</p>
              * <ul>
              * <li>true: yes.</li>
              * <li>false: no.</li>
@@ -2737,13 +2757,14 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The automatic release time of the pay-as-you-go instance. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+             * <p>The automatic release time of the pay-as-you-go instance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
              * <ul>
-             * <li><p>If the value of seconds (ss) is not 00, the release time is automatically rounded down to the current minute (mm).</p>
+             * <li><p>If the value of the seconds (ss) is not 00, the time is automatically rounded down to the current minute (mm).</p>
              * </li>
-             * <li><p>The earliest release time is half an hour after the current time.</p>
+             * <li><p>The release time must be at least 30 minutes later than the current time.</p>
              * </li>
-             * <li><p>The latest release time cannot be more than three years after the current time.</p>
+             * <li><p>The release time cannot be more than three years later than the current time.
+             * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
              * </li>
              * </ul>
              * 
@@ -2758,11 +2779,11 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             /**
              * <p>The running mode of the burstable instance. Valid values:</p>
              * <ul>
-             * <li>Standard: standard mode. For more information about instance performance, see the &quot;Standard mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</li>
-             * <li>Unlimited: unlimited mode. For more information about instance performance, see the &quot;Unlimited mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.
-             * Default value: null.
-             * If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</li>
+             * <li>Standard: standard mode. For more information about instance performance, see the &quot;Standard mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">What are burstable instances?</a>.</li>
+             * <li>Unlimited: unlimited mode. For more information about instance performance, see the &quot;Unlimited mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">What are burstable instances?</a>.</li>
              * </ul>
+             * <p>Default value: null.</p>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>Standard</p>
@@ -2773,7 +2794,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The extended list of disk configurations for the launch template.</p>
+             * <p>The list of extended launch template disk configurations.</p>
              */
             public Builder dataDisk(java.util.List<DataDisk> dataDisk) {
                 this.dataDisk = dataDisk;
@@ -2794,11 +2815,11 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             /**
              * <p>The hostname of the instance. Limits:</p>
              * <ul>
-             * <li>The hostname cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).</li>
-             * <li>For Windows instances: The hostname must be 2 to 15 characters in length. It cannot contain periods (.) and cannot contain only digits. It can contain letters, digits, and hyphens (-).</li>
-             * <li>For other instances such as Linux instances: The hostname must be 2 to 64 characters in length. It can contain multiple periods (.). The string between two consecutive periods is a segment, which can contain letters, digits, and hyphens (-).</li>
+             * <li>Periods (.) and hyphens (-) cannot be used as the first or last characters and cannot be used consecutively.</li>
+             * <li>Windows instances: The hostname must be 2 to 15 characters in length. Periods (.) are not supported, and the hostname cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
+             * <li>Other instances such as Linux instances: The hostname must be 2 to 64 characters in length. Multiple periods (.) are supported. The characters between two periods form a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
              * <li>You cannot specify both LaunchConfiguration.HostName and LaunchConfiguration.HostNames.N at the same time. Otherwise, an error is returned.</li>
-             * <li>If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</li>
+             * <li>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2814,8 +2835,8 @@ public class CreateAutoProvisioningGroupRequest extends Request {
              * <ul>
              * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
              * <li>N indicates the number of instances. Valid values of N: 1 to 1000. The value of N must be the same as the value of the TotalTargetCapacity parameter.</li>
-             * <li>Periods (.) and hyphens (-) cannot be used as the first or last characters and cannot be used consecutively.</li>
-             * <li>If both the launch template and the launch configurations are specified, the launch template takes precedence.</li>
+             * <li>The hostname cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).</li>
+             * <li>When both the launch template and launch configurations are specified, the launch template takes precedence.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2838,7 +2859,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The image ID. The image used to create the instance. You can call the <a href="https://help.aliyun.com/document_detail/25534.html">DescribeImages</a> operation to query available images. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
+             * <p>The ID of the image. The image resource selected when the instance is started. You can call the <a href="https://help.aliyun.com/document_detail/25534.html">DescribeImages</a> operation to query available image resources. If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>m-bp1g7004ksh0oeuc****</p>
@@ -2849,7 +2870,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The instance description. The description must be 2 to 256 characters in length and cannot start with http:// or https://. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
+             * <p>The instance description. The description must be 2 to 256 characters in length and cannot start with http:// or https://. If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>Instance_Description</p>
@@ -2860,10 +2881,10 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The name of the instance. The name must be 2 to 128 characters in length. It must start with an uppercase or lowercase letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. It can contain Chinese characters, English letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
-             * <p>Default value: the <code>InstanceId</code> of the instance.</p>
-             * <p>When you create multiple ECS instances, you can specify sequential instance names in batches. For more information, see <a href="https://help.aliyun.com/document_detail/196048.html">Specify sequential instance names or hostnames</a>.</p>
-             * <p>If you specify both a launch template and launch configurations, the launch template takes precedence.</p>
+             * <p>The instance name. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain Chinese characters, English letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
+             * <p>Default value: the InstanceId of the instance.</p>
+             * <p>When you create multiple ECS instances, you can batch specify sequential instance names. For more information, see <a href="https://help.aliyun.com/document_detail/196048.html">Batch specify sequential instance names or hostnames</a>.</p>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>k8s-node-[1,4]-alibabacloud</p>
@@ -2877,12 +2898,12 @@ public class CreateAutoProvisioningGroupRequest extends Request {
              * <p>The network billing method. Valid values:</p>
              * <ul>
              * <li>PayByBandwidth: pay-by-bandwidth.</li>
-             * <li>PayByTraffic: pay-by-traffic.<blockquote>
-             * <p>In pay-by-traffic mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the pay-by-bandwidth mode.
-             * If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
-             * </blockquote>
-             * </li>
+             * <li>PayByTraffic: pay-by-traffic.</li>
              * </ul>
+             * <blockquote>
+             * <p>In pay-by-traffic mode, the peak inbound and outbound bandwidths are upper limits and not guaranteed service metrics. During resource contention, the peak bandwidths may be limited. If your business requires guaranteed bandwidth, use the pay-by-bandwidth mode.</p>
+             * </blockquote>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>PayByTraffic</p>
@@ -2896,9 +2917,9 @@ public class CreateAutoProvisioningGroupRequest extends Request {
              * <p>The maximum inbound public bandwidth. Unit: Mbit/s. Valid values:</p>
              * <ul>
              * <li>When the outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.</li>
-             * <li>When the outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of LaunchConfiguration.InternetMaxBandwidthOut. Default value: the value of LaunchConfiguration.InternetMaxBandwidthOut.
-             * If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</li>
+             * <li>When the outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of LaunchConfiguration.InternetMaxBandwidthOut. Default value: the value of LaunchConfiguration.InternetMaxBandwidthOut.</li>
              * </ul>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -2909,9 +2930,9 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The maximum outbound public bandwidth. Unit: Mbit/s. Valid values: 0 to 100.
-             * Default value: 0.
-             * If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
+             * <p>The maximum outbound public bandwidth. Unit: Mbit/s. Valid values: 0 to 100.</p>
+             * <p>Default value: 0.</p>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -2924,11 +2945,11 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             /**
              * <p>Specifies whether the instance is an I/O optimized instance. Valid values:</p>
              * <ul>
-             * <li>none: The instance is not I/O optimization.</li>
-             * <li>optimized: The instance is I/O optimization.
-             * The default value is none for retired instance types and optimized for other instance types.
-             * If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</li>
+             * <li>none: non-I/O optimization.</li>
+             * <li>optimized: I/O optimization.</li>
              * </ul>
+             * <p>The default value is none for retired instance types and optimized for other instance types.</p>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>optimized</p>
@@ -2939,12 +2960,12 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The name of the SSH key pair.</p>
+             * <p>The name of the key pair.</p>
              * <ul>
-             * <li>For Windows instances, this parameter is ignored and is empty by default.</li>
-             * <li>For Linux instances, password logon is disabled by default.
-             * If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</li>
+             * <li>For Windows instances, this parameter is ignored. Default value: null.</li>
+             * <li>For Linux instances, password logon is disabled by default.</li>
              * </ul>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>KeyPair_Name</p>
@@ -2955,10 +2976,10 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The special characters can be:
-             * <code>()`~!@#$%^&amp;*-_+=|{}`[]`:;\\&quot;&lt;&gt;,.?/</code>
-             * For Windows instances, the password cannot start with a forward slash (/).
-             * If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
+             * <p>The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:</p>
+             * <p><code>()`~!@#$%^&amp;*-_+=|{}`[]`:;\&quot;&lt;&gt;,.?/</code></p>
+             * <p>For Windows instances, the password cannot start with a forward slash (/).</p>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>EcsV587!</p>
@@ -2969,12 +2990,12 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to use the password preset in the image. Valid values:</p>
+             * <p>Specifies whether to use the preset password of the image. Valid values:</p>
              * <ul>
              * <li>true: uses the preset password.</li>
-             * <li>false: does not use the preset password.
-             * If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</li>
+             * <li>false: does not use the preset password.</li>
              * </ul>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -2985,7 +3006,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The name of the instance RAM role. You can use the RAM API operation <a href="https://help.aliyun.com/document_detail/28713.html">ListRoles</a> to query the instance RAM roles that you have created. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
+             * <p>The name of the instance RAM role. You can use the RAM API operation <a href="https://help.aliyun.com/document_detail/28713.html">ListRoles</a> to query the instance RAM roles that you have created. If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>RAM_Name</p>
@@ -2996,7 +3017,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The ID of the enterprise resource group to which the instance belongs. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
+             * <p>The ID of the enterprise resource group to which the instance belongs. If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-bp67acfmxazb4p****</p>
@@ -3009,10 +3030,10 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             /**
              * <p>Specifies whether to enable security hardening. Valid values:</p>
              * <ul>
-             * <li>Active: enables security hardening. This value is applicable only to public images.</li>
-             * <li>Deactive: disables security hardening. This value is applicable to all image types.
-             * If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</li>
+             * <li>Active: enables security hardening. This value takes effect only for public images.</li>
+             * <li>Deactive: disables security hardening. This value takes effect for all image types.</li>
              * </ul>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>Active</p>
@@ -3042,7 +3063,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The system disk configuration of the instance. If both the launch template and the launch configurations are specified, the launch template takes precedence.</p>
+             * <p>The system disk configuration of the instance. When both the launch template and launch configurations are specified, the launch template takes precedence.</p>
              */
             public Builder systemDisk(SystemDisk systemDisk) {
                 this.systemDisk = systemDisk;
@@ -3055,10 +3076,10 @@ public class CreateAutoProvisioningGroupRequest extends Request {
              * <li>cloud_efficiency: ultra disk.</li>
              * <li>cloud_ssd: standard SSD.</li>
              * <li>cloud_essd: enterprise SSD.</li>
-             * <li>cloud: basic disk.
-             * The default value is cloud for retired instance types that are not I/O optimization instances, and cloud_efficiency for other instance types.
-             * If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</li>
+             * <li>cloud: basic disk.</li>
              * </ul>
+             * <p>The default value is cloud for retired instance types that do not support I/O optimization, and cloud_efficiency for other instance types.</p>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_ssd</p>
@@ -3069,8 +3090,8 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
-             * If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
+             * <p>The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.</p>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>SystemDisk_Description</p>
@@ -3081,9 +3102,9 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).</p>
-             * <p>Default value: empty.</p>
-             * <p>If both a launch template and launch configurations are specified, the launch template takes precedence.</p>
+             * <p>The name of the system disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).</p>
+             * <p>Default value: null.</p>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_ssdSystem</p>
@@ -3094,15 +3115,15 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>Settings for the performance level of the enterprise SSD used as the system disk. Valid values:</p>
+             * <p>Settings for the performance level of the enterprise SSD when it is used as the system disk. Valid values:</p>
              * <ul>
-             * <li>PL0 (default): A single enterprise SSD can deliver up to 10,000 random read/write IOPS.</li>
-             * <li>PL1: A single enterprise SSD can deliver up to 50,000 random read/write IOPS.</li>
+             * <li>PL0: A single enterprise SSD can deliver up to 10,000 random read/write IOPS.</li>
+             * <li>PL1 (default): A single enterprise SSD can deliver up to 50,000 random read/write IOPS.</li>
              * <li>PL2: A single enterprise SSD can deliver up to 100,000 random read/write IOPS.</li>
-             * <li>PL3: A single enterprise SSD can deliver up to 1,000,000 random read/write IOPS.
-             * For more information about how to select a standard SSD performance level, see <a href="https://help.aliyun.com/document_detail/122389.html">standard SSD</a>.
-             * If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</li>
+             * <li>PL3: A single enterprise SSD can deliver up to 1,000,000 random read/write IOPS.</li>
              * </ul>
+             * <p>For more information about how to select the performance level of an enterprise SSD, see <a href="https://help.aliyun.com/document_detail/122389.html">enterprise SSDs</a>.</p>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>PL0</p>
@@ -3113,9 +3134,9 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The size of the system disk. Unit: GiB. Valid values: 20 to 500. The value of this parameter must be greater than or equal to max{20, the size of the image specified by LaunchConfiguration.ImageId}.
-             * Default value: max{40, the size of the image specified by LaunchConfiguration.ImageId}.
-             * If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
+             * <p>The size of the system disk. Unit: GiB. Valid values: 20 to 500. The value of this parameter must be greater than or equal to max{20, the size of the image specified by LaunchConfiguration.ImageId}.</p>
+             * <p>Default value: max{40, the size of the image specified by LaunchConfiguration.ImageId}.</p>
+             * <p>If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>40</p>
@@ -3126,7 +3147,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The extended list of tags for the launch template.</p>
+             * <p>The list of extended launch template tags.</p>
              */
             public Builder tag(java.util.List<LaunchConfigurationTag> tag) {
                 this.tag = tag;
@@ -3134,7 +3155,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>Instance user data of the instance. Instance user data must be encoded in Base64. The maximum size of the raw data is 32 KB. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.</p>
+             * <p>The instance user data. The data must be encoded in Base64. The maximum size of the raw data is 32 KB. If you specify both a launch template and launch configuration information, the launch template is preferentially used.</p>
              * 
              * <strong>example:</strong>
              * <p>ZWNobyBoZWxsbyBlY3Mh</p>
@@ -3145,10 +3166,10 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable auto-renewal. This parameter takes effect when you create subscription instances. Valid values:</p>
+             * <p>Specifies whether to enable auto-renewal. This parameter takes effect when you create a subscription instance. Valid values:</p>
              * <ul>
              * <li>true: Auto-renewal is enabled.</li>
-             * <li>false (default): Auto-renewal is disabled.</li>
+             * <li>false: Auto-renewal is disabled. This is the default value.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3187,7 +3208,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
 
             /**
              * <p>The image properties.</p>
-             * <p>When you specify this parameter, take note of the following items:</p>
+             * <p>Note the following when you configure this parameter:</p>
              * <ul>
              * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
              * </ul>
@@ -3198,7 +3219,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The subscription period of the resource. The unit is specified by PeriodUnit. This parameter is required and takes effect only when you create subscription instances. Valid values:</p>
+             * <p>The subscription period of the resource. The unit is specified by PeriodUnit. This parameter is required and takes effect only when you create a subscription instance. Valid values:</p>
              * <p>&lt;props=&quot;china&quot;&gt;</p>
              * <ul>
              * <li>When PeriodUnit is set to Week, valid values of Period are 1, 2, 3, and 4.</li>
@@ -3216,13 +3237,13 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The billing unit for subscription. Valid values: </p>
+             * <p>The unit of the billing period for subscription billing methods. Valid values: </p>
              * <p>&lt;props=&quot;china&quot;&gt;</p>
              * <ul>
              * <li>Week.</li>
-             * <li>Month (default).</li>
+             * <li>Month. This is the default value.</li>
              * </ul>
-             * <p>&lt;props=&quot;intl&quot;&gt;Month (default).</p>
+             * <p>&lt;props=&quot;intl&quot;&gt;Month. This is the default value.</p>
              * 
              * <strong>example:</strong>
              * <p>Month</p>
@@ -3251,11 +3272,11 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             /**
              * <p>The protection period of the spot instance. Unit: hours. Default value: 1. Valid values:</p>
              * <ul>
-             * <li>1: Alibaba Cloud guarantees that no automatic release occurs within 1 hour after the instance is created. After 1 hour, the system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</li>
-             * <li>0: Alibaba Cloud does not guarantee that the instance runs for 1 hour after it is created. The system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</li>
+             * <li>1: Alibaba Cloud guarantees that the instance is not subject to automatic release within 1 hour after it is created. After 1 hour, the system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</li>
+             * <li>0: Alibaba Cloud does not guarantee that the instance is retained for 1 hour after it is created. The system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</li>
              * </ul>
-             * <p>Alibaba Cloud sends you a notification through an ECS system event 5 minutes before the instance is revoked. Spot instances use billing by the second. We recommend that you select an appropriate protection period based on the execution duration of your tasks.</p>
-             * <p>When you configure the settings for this parameter, take note of the following items:</p>
+             * <p>Alibaba Cloud sends you a notification by using an ECS system event 5 minutes before the instance is revoked. Spot instances are billed by the second. We recommend that you select an appropriate protection period based on the time required to execute your specific task.</p>
+             * <p>Note the following when you configure the settings for this parameter:</p>
              * <ul>
              * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
              * </ul>
@@ -3273,12 +3294,12 @@ public class CreateAutoProvisioningGroupRequest extends Request {
              * <ul>
              * <li><p>Terminate: The instance is released.</p>
              * </li>
-             * <li><p>Stop: The instance enters economical mode.</p>
+             * <li><p>Stop: The instance enters the economical mode.</p>
              * </li>
              * </ul>
-             * <p>For more information about economical mode, see <a href="https://help.aliyun.com/document_detail/63353.html">economical mode</a>.</p>
+             * <p>For more information about the economical mode, see <a href="https://help.aliyun.com/document_detail/63353.html">Economical mode</a>.</p>
              * <p>Default value: Terminate.</p>
-             * <p>When you configure the settings for this parameter, take note of the following items:</p>
+             * <p>Note the following when you configure the settings for this parameter:</p>
              * <ul>
              * <li>This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).</li>
              * </ul>
@@ -3351,7 +3372,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to only evaluate the success rate of delivering the target capacity by using candidate instance types in the current request. If this parameter is set to true, no scale-out is performed. The system only evaluates the delivery success rate and returns the result in the LaunchResult.CandidateEvaluateLevel response parameter. Default value: false.</p>
+             * <p>Specifies whether to only evaluate the success rate of candidate delivery for the target capacity in the current request. If this parameter is set to true, no scale-out is performed. The system only evaluates the delivery success rate and returns the result in the LaunchResult.CandidateEvaluateLevel field of the response. Default value: false.</p>
              */
             public Builder evaluate(Boolean evaluate) {
                 this.evaluate = evaluate;
@@ -3359,7 +3380,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The timeout period for the auto provisioning group to scale out instances to the target capacity. After the timeout period expires, no further scale-out attempts are made. Unit: minutes.</p>
+             * <p>The timeout period for the auto provisioning group to attempt to scale out instances to the target capacity. After the timeout period expires, no further scale-out attempts are made. Unit: minutes.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -3416,7 +3437,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             } 
 
             /**
-             * <p>The data disk category of the instance. You can use this parameter to specify multiple candidate disk categories. The specified order determines the priority of the disk categories. If a disk category is not active, the system automatically switches to the next disk category. Valid values:</p>
+             * <p>The data disk type of the instance. You can specify multiple candidate disk types by using this parameter. The specified order determines the priority of the disk types. If a specified disk type is not active, the system automatically switches to the next active disk type. Valid values:</p>
              * <ul>
              * <li>cloud_efficiency: ultra disk.</li>
              * <li>cloud_ssd: standard SSD.</li>
@@ -3635,7 +3656,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             } 
 
             /**
-             * <p>The list of architecture types for the instance types.</p>
+             * <p>The list of architecture types to which the instance types belong.</p>
              */
             public Builder architectures(java.util.List<String> architectures) {
                 this.architectures = architectures;
@@ -3645,11 +3666,11 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             /**
              * <p>Specifies whether the instance type is a burstable instance type. Valid values:</p>
              * <ul>
-             * <li>Exclude: excludes burstable instance types.</li>
+             * <li>Exclude: does not include burstable instance types.</li>
              * <li>Include: includes burstable instance types.</li>
-             * <li>Required: includes only burstable instance types.
-             * Default value: Include.</li>
+             * <li>Required: includes only burstable instance types.</li>
              * </ul>
+             * <p>Default value: Include.</p>
              * 
              * <strong>example:</strong>
              * <p>Include</p>
@@ -3668,7 +3689,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The list of instance types to exclude.</p>
+             * <p>The list of instance types to be excluded.</p>
              */
             public Builder excludedInstanceTypes(java.util.List<String> excludedInstanceTypes) {
                 this.excludedInstanceTypes = excludedInstanceTypes;
@@ -3676,7 +3697,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The image ID. You can use this parameter to specify the image used by the current resource pool. If this parameter is not specified, the image specified by LaunchConfiguration.ImageId or in the launch template is used by default. You can call the <a href="https://help.aliyun.com/document_detail/25534.html">DescribeImages</a> operation to query available images.
+             * <p>The ID of the image. You can use this parameter to specify the image used by the current resource pool. If this parameter is not specified, the image specified by LaunchConfiguration.ImageId or in the launch template is used by default. You can call the <a href="https://help.aliyun.com/document_detail/25534.html">DescribeImages</a> operation to query available image resources.
              * Note: This parameter is supported only when AutoProvisioningGroupType is set to instant.</p>
              * 
              * <strong>example:</strong>
@@ -3688,13 +3709,13 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The level of the instance family. This parameter is used to filter instance types that meet the requirements. Valid values:</p>
+             * <p>The level of the instance family, which is used to filter the instance types that meet the requirements. Valid values:</p>
              * <ul>
-             * <li>EntryLevel: entry-level, which refers to shared instance types. These instance types are more cost-effective but do not guarantee stable computing performance. They are suitable for scenarios with low CPU utilization. For more information, see <a href="https://help.aliyun.com/document_detail/108489.html">Shared instance families</a>.</li>
-             * <li>EnterpriseLevel: enterprise-level. These instance types provide stable performance and dedicated resources, and are suitable for scenarios that require high stability. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</li>
-             * <li>CreditEntryLevel: credit entry-level, which refers to burstable instances. These instance types use CPU credits to ensure computing performance and are suitable for scenarios with low CPU utilization but occasional CPU usage spikes. For more information, see <a href="https://help.aliyun.com/document_detail/59977.html">Burstable instances</a>.
-             * Valid values of N: 1 to 10.</li>
+             * <li>EntryLevel: entry-level, which refers to shared instance types. These instance types are more cost-effective but do not guarantee stable computing performance. They are suitable for business scenarios with low CPU utilization. For more information, see <a href="https://help.aliyun.com/document_detail/108489.html">Shared instance families</a>.</li>
+             * <li>EnterpriseLevel: enterprise-level. These instance types provide stable performance and dedicated resources, and are suitable for business scenarios that require high stability. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</li>
+             * <li>CreditEntryLevel: credit entry-level, which refers to burstable instances. These instances use CPU credits to ensure computing performance and are suitable for scenarios where CPU utilization is usually low but occasionally bursts. For more information, see <a href="https://help.aliyun.com/document_detail/59977.html">Burstable instances</a>.</li>
              * </ul>
+             * <p>Valid values of N: 1 to 10.</p>
              * 
              * <strong>example:</strong>
              * <p>EnterpriseLevel</p>
@@ -3705,7 +3726,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The instance type specified in the extension launch template. Valid values of N: 1 to 20. For more information about valid instance family, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance family</a>.</p>
+             * <p>The instance type corresponding to the extended launch template. Valid values of N: 1 to 20. For valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>ecs.g5.large</p>
@@ -3716,7 +3737,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The maximum price of spot instances in the extended launch template.</p>
+             * <p>The maximum price of the spot instance in the extended launch template.</p>
              * <blockquote>
              * <p>After LaunchTemplateConfig is specified, LaunchTemplateConfig.N.MaxPrice is required.</p>
              * </blockquote>
@@ -3735,7 +3756,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
              * </blockquote>
              * 
              * <strong>example:</strong>
-             * <p>false</p>
+             * <p>1</p>
              */
             public Builder maxQuantity(Integer maxQuantity) {
                 this.maxQuantity = maxQuantity;
@@ -3776,11 +3797,11 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>The weight of the instance type in the extended launch template. A higher weight indicates that a single instance has more computing power and fewer instances are required. Valid values: greater than 0.
-             * You can determine the weight based on the computing power of the specified instance type and the minimum computing power of a single node in the cluster. For example, if the minimum computing power of a single node is 8 vCPUs and 60 GiB of memory:</p>
+             * <p>The weight of the instance type in the extended launch template. A higher weight indicates that a single instance has more computing power and fewer instances are required. Valid values: greater than 0.</p>
+             * <p>You can determine the weight based on the computing power of the specified instance type and the minimum computing power of a single node in the cluster. For example, if the minimum computing power of a single node is 8 vCPUs and 60 GiB of memory:</p>
              * <ul>
-             * <li>You can set the weight to 1 for an instance type that provides 8 vCPUs and 60 GiB of memory.</li>
-             * <li>You can set the weight to 2 for an instance type that provides 16 vCPUs and 120 GiB of memory.</li>
+             * <li>You can set the weight to 1 for an instance type with 8 vCPUs and 60 GiB of memory.</li>
+             * <li>You can set the weight to 2 for an instance type with 16 vCPUs and 120 GiB of memory.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3851,7 +3872,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             } 
 
             /**
-             * <p>The set of instance types. Duplicate values are not allowed, and the instance types must be within the scope of LaunchTemplateConfig.InstanceType.</p>
+             * <p>The set of instance types. Duplicate instance types are not allowed, and the instance types must be within the scope of LaunchTemplateConfig.InstanceType.</p>
              */
             public Builder instanceTypes(java.util.List<String> instanceTypes) {
                 this.instanceTypes = instanceTypes;
@@ -3861,7 +3882,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             /**
              * <p>The minimum number of instances to be delivered within the scope of InstanceTypes.</p>
              * <blockquote>
-             * <p>sum(MinTargetCapacity) &lt;= TotalTargetCapacity. The sum of MinTargetCapacity for all instance type sets cannot exceed TotalTargetCapacity. If the MinTargetCapacity requirement for any instance type set cannot be met due to insufficient inventory or other reasons, the entire request fails to create instances.</p>
+             * <p>sum(MinTargetCapacity) &lt;= TotalTargetCapacity. The sum of MinTargetCapacity for all instance type sets cannot exceed TotalTargetCapacity. If any instance type set fails to meet the MinTargetCapacity requirement due to inventory or other reasons, the entire request fails.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -3994,11 +4015,11 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             }
 
             /**
-             * <p>Resource pools include private pools generated after the Resource Assurance or Capacity Reservation service takes effect, as well as the public pool. You can select a resource pool when you start an instance. Valid values:</p>
+             * <p>The resource pool policy. Resource pools include private pools generated after the Resource Assurance or Capacity Reservation service takes effect, as well as the public pool. Valid values:</p>
              * <ul>
-             * <li><p>PrivatePoolFirst: Private pools take precedence. If you select this policy and specify ResourcePoolOptions.PrivatePoolIds, the specified private pools are used first. If no private pools are specified or the specified private pools have insufficient capacity, the system automatically matches open private pools. If no eligible private pools are available, the public pool is used to create instances.</p>
+             * <li><p>PrivatePoolFirst: Private pools are used first. If ResourcePoolOptions.PrivatePoolIds is specified, the specified private pools are used first. If no private pool is specified or the specified private pools do not have sufficient capacity, the system automatically matches open private pools. If no eligible private pool is available, the public pool is used to create instances.</p>
              * </li>
-             * <li><p>PrivatePoolOnly: Only private pools are used. If you select this policy, you must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pools have insufficient capacity, the instance fails to start.</p>
+             * <li><p>PrivatePoolOnly: Only private pools are used. If you select this policy, you must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pools do not have sufficient capacity, the instances fail to start.</p>
              * </li>
              * <li><p>PublicPoolOnly: The public pool is used to create instances.</p>
              * </li>
@@ -4060,7 +4081,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
             } 
 
             /**
-             * <p>The system disk category of the instance. You can use this parameter to specify multiple candidate disk categories. The specified order determines the priority of the disk categories. If a disk category is not active, the system automatically switches to the next disk category. Valid values:</p>
+             * <p>The system disk type of the instance. You can specify multiple candidate disk types by using this parameter. The specified order determines the priority of the disk types. If a specified disk type is not active, the system automatically switches to the next active disk type. Valid values:</p>
              * <ul>
              * <li>cloud_efficiency: ultra disk.</li>
              * <li>cloud_ssd: standard SSD.</li>
@@ -4137,7 +4158,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
 
             /**
              * <p>The tag key of the auto provisioning group.</p>
-             * <p>Valid values of N: 1 to 20. If this parameter is specified, it cannot be left empty. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
+             * <p>Valid values of N: 1 to 20. If this parameter is specified, it cannot be left empty. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>TestKey</p>
@@ -4149,7 +4170,7 @@ public class CreateAutoProvisioningGroupRequest extends Request {
 
             /**
              * <p>The tag value of the auto provisioning group.</p>
-             * <p>Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot contain http:// or https://.</p>
+             * <p>Valid values of N: 1 to 20. If this parameter is specified, it can be left empty. The tag value can be up to 128 characters in length and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>TestValue</p>

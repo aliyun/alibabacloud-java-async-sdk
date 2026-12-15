@@ -239,7 +239,7 @@ public class AttachNetworkInterfaceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Elastic Network Interface (ENI) network interface controller (NIC).</p>
+         * <p>The ID of the Elastic Network Interface (ENI).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -303,7 +303,7 @@ public class AttachNetworkInterfaceRequest extends Request {
         /**
          * <p>The ID of the trunk ENI.</p>
          * <blockquote>
-         * <p>This parameter is not available.</p>
+         * <p>This parameter is not yet available and is not supported.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

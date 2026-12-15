@@ -81,6 +81,10 @@ public class CreateImagePipelineRequest extends Request {
     private String instanceType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("InstanceTypeFamilyOptions")
+    private InstanceTypeFamilyOptions instanceTypeFamilyOptions;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InternetMaxBandwidthOut")
     private Integer internetMaxBandwidthOut;
 
@@ -127,6 +131,14 @@ public class CreateImagePipelineRequest extends Request {
     private Long resourceOwnerId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceRetentionOptions")
+    private ResourceRetentionOptions resourceRetentionOptions;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityGroupId")
+    private String securityGroupId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SystemDiskSize")
     private Integer systemDiskSize;
 
@@ -163,6 +175,7 @@ public class CreateImagePipelineRequest extends Request {
         this.imageSecurityOptions = builder.imageSecurityOptions;
         this.importImageOptions = builder.importImageOptions;
         this.instanceType = builder.instanceType;
+        this.instanceTypeFamilyOptions = builder.instanceTypeFamilyOptions;
         this.internetMaxBandwidthOut = builder.internetMaxBandwidthOut;
         this.name = builder.name;
         this.nvmeSupport = builder.nvmeSupport;
@@ -174,6 +187,8 @@ public class CreateImagePipelineRequest extends Request {
         this.resourceGroupId = builder.resourceGroupId;
         this.resourceOwnerAccount = builder.resourceOwnerAccount;
         this.resourceOwnerId = builder.resourceOwnerId;
+        this.resourceRetentionOptions = builder.resourceRetentionOptions;
+        this.securityGroupId = builder.securityGroupId;
         this.systemDiskSize = builder.systemDiskSize;
         this.tag = builder.tag;
         this.testContent = builder.testContent;
@@ -300,6 +315,13 @@ public class CreateImagePipelineRequest extends Request {
     }
 
     /**
+     * @return instanceTypeFamilyOptions
+     */
+    public InstanceTypeFamilyOptions getInstanceTypeFamilyOptions() {
+        return this.instanceTypeFamilyOptions;
+    }
+
+    /**
      * @return internetMaxBandwidthOut
      */
     public Integer getInternetMaxBandwidthOut() {
@@ -377,6 +399,20 @@ public class CreateImagePipelineRequest extends Request {
     }
 
     /**
+     * @return resourceRetentionOptions
+     */
+    public ResourceRetentionOptions getResourceRetentionOptions() {
+        return this.resourceRetentionOptions;
+    }
+
+    /**
+     * @return securityGroupId
+     */
+    public String getSecurityGroupId() {
+        return this.securityGroupId;
+    }
+
+    /**
      * @return systemDiskSize
      */
     public Integer getSystemDiskSize() {
@@ -427,6 +463,7 @@ public class CreateImagePipelineRequest extends Request {
         private ImageSecurityOptions imageSecurityOptions; 
         private ImportImageOptions importImageOptions; 
         private String instanceType; 
+        private InstanceTypeFamilyOptions instanceTypeFamilyOptions; 
         private Integer internetMaxBandwidthOut; 
         private String name; 
         private String nvmeSupport; 
@@ -438,6 +475,8 @@ public class CreateImagePipelineRequest extends Request {
         private String resourceGroupId; 
         private String resourceOwnerAccount; 
         private Long resourceOwnerId; 
+        private ResourceRetentionOptions resourceRetentionOptions; 
+        private String securityGroupId; 
         private Integer systemDiskSize; 
         private java.util.List<Tag> tag; 
         private String testContent; 
@@ -465,6 +504,7 @@ public class CreateImagePipelineRequest extends Request {
             this.imageSecurityOptions = request.imageSecurityOptions;
             this.importImageOptions = request.importImageOptions;
             this.instanceType = request.instanceType;
+            this.instanceTypeFamilyOptions = request.instanceTypeFamilyOptions;
             this.internetMaxBandwidthOut = request.internetMaxBandwidthOut;
             this.name = request.name;
             this.nvmeSupport = request.nvmeSupport;
@@ -476,6 +516,8 @@ public class CreateImagePipelineRequest extends Request {
             this.resourceGroupId = request.resourceGroupId;
             this.resourceOwnerAccount = request.resourceOwnerAccount;
             this.resourceOwnerId = request.resourceOwnerId;
+            this.resourceRetentionOptions = request.resourceRetentionOptions;
+            this.securityGroupId = request.securityGroupId;
             this.systemDiskSize = request.systemDiskSize;
             this.tag = request.tag;
             this.testContent = request.testContent;
@@ -496,7 +538,7 @@ public class CreateImagePipelineRequest extends Request {
          * <p>The Alibaba Cloud account ID for image sharing of the destination image. Valid values of N: 1 to 20.</p>
          * 
          * <strong>example:</strong>
-         * <p>1234567890</p>
+         * <p>[1234567890]</p>
          */
         public Builder addAccount(java.util.List<Long> addAccount) {
             this.putQueryParameter("AddAccount", addAccount);
@@ -562,7 +604,7 @@ public class CreateImagePipelineRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The <strong>ClientToken</strong> parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -645,7 +687,7 @@ public class CreateImagePipelineRequest extends Request {
         }
 
         /**
-         * <p>The security-related properties and settings of the image.</p>
+         * <p>The properties and settings related to image security.</p>
          */
         public Builder imageSecurityOptions(ImageSecurityOptions imageSecurityOptions) {
             this.putQueryParameter("ImageSecurityOptions", imageSecurityOptions);
@@ -664,7 +706,7 @@ public class CreateImagePipelineRequest extends Request {
 
         /**
          * <p>The instance type. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query available instance types.</p>
-         * <p>If you do not specify this parameter, the system automatically selects an instance type with the minimum number of vCPUs and memory size based on resource availability. For example, the system selects the ecs.g6.large instance type by default. If ecs.g6.large is out of stock, the system selects ecs.g6.xlarge.</p>
+         * <p>If you do not specify this parameter, the system automatically selects an instance type with the minimum number of vCPUs and memory size based on inventory availability. For example, the system selects the ecs.g6.large instance type by default. If the inventory is insufficient, the ecs.g6.xlarge instance type is selected.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.g6.large</p>
@@ -672,6 +714,15 @@ public class CreateImagePipelineRequest extends Request {
         public Builder instanceType(String instanceType) {
             this.putQueryParameter("InstanceType", instanceType);
             this.instanceType = instanceType;
+            return this;
+        }
+
+        /**
+         * <p>The instance family configuration for the build.</p>
+         */
+        public Builder instanceTypeFamilyOptions(InstanceTypeFamilyOptions instanceTypeFamilyOptions) {
+            this.putQueryParameter("InstanceTypeFamilyOptions", instanceTypeFamilyOptions);
+            this.instanceTypeFamilyOptions = instanceTypeFamilyOptions;
             return this;
         }
 
@@ -689,9 +740,9 @@ public class CreateImagePipelineRequest extends Request {
         }
 
         /**
-         * <p>The name of the template. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with <code>http://</code> or <code>https://</code>. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).</p>
+         * <p>The name of the template. It must be 2 to 128 characters in length and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).</p>
          * <blockquote>
-         * <p>If <code>Name</code> is not specified, the return value of <code>ImagePipelineId</code> is used by default.</p>
+         * <p>If you do not specify <code>Name</code>, the return value of <code>ImagePipelineId</code> is used by default.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -704,7 +755,7 @@ public class CreateImagePipelineRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the destination image to be built supports NVMe.
+         * <p>Specifies whether the built destination image supports NVMe.
          * <notice>
          * This parameter is deprecated. Use ImageOptions.ImageFeatures.NvmeSupport instead.
          * </notice></p>
@@ -753,29 +804,29 @@ public class CreateImagePipelineRequest extends Request {
          * <p>The image repair items.</p>
          * <ul>
          * <li>Repair items supported by Linux:<ul>
-         * <li>fstab: repairs disk attach configuration issues.</li>
-         * <li>grub: repairs GRUB boot configuration issues.</li>
-         * <li>dhcp: repairs network DHCP issues.</li>
-         * <li>selinux: repairs Security-Enhanced Linux (SELinux) issues.</li>
-         * <li>growpart: repairs online automatic scale-out issues of the root partition.</li>
+         * <li>fstab: fixes disk attach configuration issues.</li>
+         * <li>grub: fixes GRUB boot configuration issues.</li>
+         * <li>dhcp: fixes network DHCP issues.</li>
+         * <li>selinux: fixes Security-Enhanced Linux (SELinux) issues.</li>
+         * <li>growpart: fixes online automatic scale-out issues of the root partition.</li>
          * <li>cloudinit: installs the cloud-init initialization service.</li>
          * <li>aegis: installs the Security Center agent.</li>
-         * <li>nvme: repairs NVMe driver issues.</li>
-         * <li>virtio: repairs virtio driver issues.</li>
-         * <li>standardizedtimezone: repairs standard time zone issues.</li>
+         * <li>nvme: fixes NVMe driver issues.</li>
+         * <li>virtio: fixes virtio driver issues.</li>
+         * <li>standardizedtimezone: fixes standard time zone issues.</li>
          * </ul>
          * </li>
          * <li>Repair items supported by Windows:<ul>
-         * <li>bcd: repairs boot configuration data file issues.</li>
-         * <li>hotfix: repairs Windows patch issues.</li>
-         * <li>disk: repairs disk Settings issues.</li>
-         * <li>update: repairs Windows Update process issues.</li>
-         * <li>server: repairs service configuration issues.</li>
-         * <li>bootmgr: repairs Windows Boot Manager issues.</li>
-         * <li>vminit: repairs Windows initialization agent issues.</li>
-         * <li>osloader: repairs Windows OS Loader issues.</li>
-         * <li>virtio: repairs virtio driver issues.</li>
-         * <li>standardizedtimezone: repairs standard time zone issues.</li>
+         * <li>bcd: fixes boot configuration data file issues.</li>
+         * <li>hotfix: fixes Windows patch issues.</li>
+         * <li>disk: fixes disk Settings issues.</li>
+         * <li>update: fixes Windows Update process issues.</li>
+         * <li>server: fixes service configuration issues.</li>
+         * <li>bootmgr: fixes Windows Boot Manager issues.</li>
+         * <li>vminit: fixes Windows initialization agent issues.</li>
+         * <li>osloader: fixes Windows OS Loader issues.</li>
+         * <li>virtio: fixes virtio driver issues.</li>
+         * <li>standardizedtimezone: fixes standard time zone issues.</li>
          * </ul>
          * </li>
          * </ul>
@@ -787,11 +838,11 @@ public class CreateImagePipelineRequest extends Request {
         }
 
         /**
-         * <p>The repair mode in the image template.</p>
+         * <p>The repair option in the image template.</p>
          * <p>Valid values:</p>
          * <ul>
          * <li><p>Standard: standard repair mode.</p>
-         * <p>The standard repair package for Linux includes the following items:</p>
+         * <p>The standard repair package for Linux includes:</p>
          * <ul>
          * <li>GUESTOS.CloudInit</li>
          * <li>GUESTOS.Dhcp</li>
@@ -801,7 +852,7 @@ public class CreateImagePipelineRequest extends Request {
          * <li>GUESTOS.Fstab</li>
          * <li>GUESTOS.Nvme</li>
          * </ul>
-         * <p>The standard repair package for Windows includes the following items:</p>
+         * <p>The standard repair package for Windows includes:</p>
          * <ul>
          * <li>GUESTOS.Virtio</li>
          * <li>GUESTOS.Update</li>
@@ -815,12 +866,12 @@ public class CreateImagePipelineRequest extends Request {
          * </ul>
          * </li>
          * <li><p>All: full repair mode.</p>
-         * <p>The full repair package for Linux includes the following items in addition to those in the standard repair package:</p>
+         * <p>The full repair package for Linux adds the following items to the standard repair package:</p>
          * <ul>
          * <li>GUESTOS.Selinux</li>
          * <li>GUESTOS.SecurityCenterAgent</li>
          * </ul>
-         * <p>The full repair package for Windows includes the following items in addition to those in the standard repair package:</p>
+         * <p>The full repair package for Windows adds the following item to the standard repair package:</p>
          * <ul>
          * <li>GUESTOS.Server</li>
          * </ul>
@@ -829,7 +880,7 @@ public class CreateImagePipelineRequest extends Request {
          * </li>
          * </ul>
          * <blockquote>
-         * <p>As detection and repair capabilities improve, the included repair items may increase. For more information about the specific meanings of repair items, see <a href="https://help.aliyun.com/document_detail/439819.html">Image check overview</a>.</p>
+         * <p>As detection and repair capabilities continue to improve, the included repair items may increase. For more information about the specific meanings of repair items, see <a href="https://help.aliyun.com/document_detail/439819.html">Image check overview</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -872,6 +923,27 @@ public class CreateImagePipelineRequest extends Request {
         }
 
         /**
+         * <p>The resource data retention policy.</p>
+         */
+        public Builder resourceRetentionOptions(ResourceRetentionOptions resourceRetentionOptions) {
+            this.putQueryParameter("ResourceRetentionOptions", resourceRetentionOptions);
+            this.resourceRetentionOptions = resourceRetentionOptions;
+            return this;
+        }
+
+        /**
+         * <p>The security group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sg-bp1xxxxxxxx</p>
+         */
+        public Builder securityGroupId(String securityGroupId) {
+            this.putQueryParameter("SecurityGroupId", securityGroupId);
+            this.securityGroupId = securityGroupId;
+            return this;
+        }
+
+        /**
          * <p>The system disk size of the intermediate instance. Unit: GiB. Valid values: 20 to 500.</p>
          * <p>Default value: 40.</p>
          * 
@@ -907,11 +979,11 @@ public class CreateImagePipelineRequest extends Request {
         }
 
         /**
-         * <p>The list of regions to which the destination image is distributed. Valid values of N: 1 to 20.</p>
+         * <p>The list of regions to which the destination image is to be distributed. Valid values of N: 1 to 20.</p>
          * <p>If you do not specify this parameter, the image is created only in the current region by default.</p>
          * 
          * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
+         * <p>[&quot;cn-hangzhou&quot;]</p>
          */
         public Builder toRegionId(java.util.List<String> toRegionId) {
             this.putQueryParameter("ToRegionId", toRegionId);
@@ -946,6 +1018,9 @@ public class CreateImagePipelineRequest extends Request {
      * <p>CreateImagePipelineRequest</p>
      */
     public static class AdvancedOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("CompleteOnImageInstantAccess")
+        private Boolean completeOnImageInstantAccess;
+
         @com.aliyun.core.annotation.NameInMap("ImageNameSuffix")
         private String imageNameSuffix;
 
@@ -953,6 +1028,7 @@ public class CreateImagePipelineRequest extends Request {
         private Boolean retainCloudAssistant;
 
         private AdvancedOptions(Builder builder) {
+            this.completeOnImageInstantAccess = builder.completeOnImageInstantAccess;
             this.imageNameSuffix = builder.imageNameSuffix;
             this.retainCloudAssistant = builder.retainCloudAssistant;
         }
@@ -963,6 +1039,13 @@ public class CreateImagePipelineRequest extends Request {
 
         public static AdvancedOptions create() {
             return builder().build();
+        }
+
+        /**
+         * @return completeOnImageInstantAccess
+         */
+        public Boolean getCompleteOnImageInstantAccess() {
+            return this.completeOnImageInstantAccess;
         }
 
         /**
@@ -980,6 +1063,7 @@ public class CreateImagePipelineRequest extends Request {
         }
 
         public static final class Builder {
+            private Boolean completeOnImageInstantAccess; 
             private String imageNameSuffix; 
             private Boolean retainCloudAssistant; 
 
@@ -987,9 +1071,21 @@ public class CreateImagePipelineRequest extends Request {
             } 
 
             private Builder(AdvancedOptions model) {
+                this.completeOnImageInstantAccess = model.completeOnImageInstantAccess;
                 this.imageNameSuffix = model.imageNameSuffix;
                 this.retainCloudAssistant = model.retainCloudAssistant;
             } 
+
+            /**
+             * <p>Specifies whether to complete the build when the image is instantly accessible.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder completeOnImageInstantAccess(Boolean completeOnImageInstantAccess) {
+                this.completeOnImageInstantAccess = completeOnImageInstantAccess;
+                return this;
+            }
 
             /**
              * <p>Specifies whether to disable the automatic addition of a suffix to the destination image name. Valid values:</p>
@@ -1006,7 +1102,7 @@ public class CreateImagePipelineRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to retain Cloud Assistant. During the build process, the system automatically installs Cloud Assistant on the intermediate instance to execute commands. You can choose whether to retain it in the destination image. Valid values:</p>
+             * <p>Specifies whether to retain Cloud Assistant. During the build process, the system automatically installs Cloud Assistant on the intermediate instance to execute commands. You can choose whether to retain it in the built destination image. Valid values:</p>
              * <ul>
              * <li>true: retains Cloud Assistant.</li>
              * <li>false: does not retain Cloud Assistant.</li>
@@ -1071,11 +1167,11 @@ public class CreateImagePipelineRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether the destination image to be built supports NVMe. Valid values:</p>
+             * <p>Specifies whether the built destination image supports NVMe. Valid values:</p>
              * <ul>
-             * <li>supported: supported. This indicates that instances created by using this image support the NVMe protocol.</li>
-             * <li>unsupported: not supported. This indicates that instances created by using this image do not support the NVMe protocol.</li>
-             * <li>auto: automatic detection. The system automatically detects whether the NVMe driver is installed in your image. This detection occurs before the build phase. If you install or uninstall the NVMe driver during the build, the detection result may be inaccurate. We recommend that you set this parameter to supported or unsupported based on the build content.</li>
+             * <li>supported: supported. This indicates that instances created from this image support the NVMe protocol.</li>
+             * <li>unsupported: not supported. This indicates that instances created from this image do not support the NVMe protocol.</li>
+             * <li>auto: automatic detection. The system automatically detects whether the NVMe driver is installed in your image. This detection occurs before the build phase. If you install or uninstall the NVMe driver during the build, the result may be inaccurate. We recommend that you set this parameter to supported or unsupported based on the build content.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1146,7 +1242,7 @@ public class CreateImagePipelineRequest extends Request {
             } 
 
             /**
-             * <p>The tag key. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
+             * <p>The tag key. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>TestKey</p>
@@ -1157,7 +1253,7 @@ public class CreateImagePipelineRequest extends Request {
             }
 
             /**
-             * <p>The tag value. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot start with acs:. It cannot contain http:// or https://.</p>
+             * <p>The tag value of the resource. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with acs:, and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>TestValue</p>
@@ -1296,8 +1392,8 @@ public class CreateImagePipelineRequest extends Request {
             }
 
             /**
-             * <p>The prefix of the target image name. It must be 2 to 64 characters in length, start with a letter or a Chinese character, and cannot start with <code>http://</code> or <code>https://</code>. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
-             * <p>The final image name is automatically generated by the system by concatenating the prefix and the build task ID (<code>ExecutionId</code>) in the format of <code>{ImageName}_{ExecutionId}</code>.</p>
+             * <p>The prefix of the target image name. The prefix must be 2 to 64 characters in length and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).</p>
+             * <p>The system automatically generates the final image name by concatenating the prefix and the build task ID (<code>ExecutionId</code>) in the <code>{ImageName}_{ExecutionId}</code> format.</p>
              * 
              * <strong>example:</strong>
              * <p>testImageName</p>
@@ -1464,8 +1560,8 @@ public class CreateImagePipelineRequest extends Request {
              * <p>The size of the custom image after the image is imported.</p>
              * <p>The space consists of the system disk and data disks. You must ensure that the system disk size is greater than or equal to the size of the imported image file. Valid values:</p>
              * <ul>
-             * <li>If N is set to 1, the disk is a system disk. Valid values: 1 to 2048. Unit: GiB.</li>
-             * <li>If N ranges from 2 to 17, the disk is a data disk. Valid values: 1 to 2048. Unit: GiB.</li>
+             * <li>If N is set to 1, it indicates the system disk. Valid values: 1 to 2048. Unit: GiB.</li>
+             * <li>If N is set to 2 to 17, it indicates data disks. Valid values: 1 to 2048. Unit: GiB.</li>
              * </ul>
              * <p>After you upload the source image file to OSS, you can view the size of the image file in the OSS bucket.</p>
              * 
@@ -1578,9 +1674,9 @@ public class CreateImagePipelineRequest extends Request {
             /**
              * <p>The metadata access mode of the image. Valid values:</p>
              * <ul>
-             * <li><p>v1: When you create an ECS instance by using this image, you cannot set the metadata access mode to &quot;Reinforced mode only&quot;.</p>
+             * <li><p>v1: When you create an ECS instance from this image, you cannot set the metadata access mode to &quot;Enforced&quot;.</p>
              * </li>
-             * <li><p>v2: When you create an ECS instance by using this image, you can set the metadata access mode to &quot;Reinforced mode only&quot;.</p>
+             * <li><p>v2: When you create an ECS instance from this image, you can set the metadata access mode to &quot;Enforced&quot;.</p>
              * </li>
              * </ul>
              * <p>Default value: v1.</p>
@@ -1596,8 +1692,8 @@ public class CreateImagePipelineRequest extends Request {
             /**
              * <p>Specifies whether the imported original image supports NVMe. Valid values:</p>
              * <ul>
-             * <li>supported: supported. This indicates that instances created by using this image support the NVMe protocol.</li>
-             * <li>unsupported: not supported. This indicates that instances created by using this image do not support the NVMe protocol.</li>
+             * <li>supported: supported. This indicates that instances created from this image support the NVMe protocol.</li>
+             * <li>unsupported: not supported. This indicates that instances created from this image do not support the NVMe protocol.</li>
              * </ul>
              * <p>Default value: unsupported.</p>
              * 
@@ -1735,9 +1831,11 @@ public class CreateImagePipelineRequest extends Request {
         private String platform;
 
         @com.aliyun.core.annotation.NameInMap("RetainImportedImage")
+        @Deprecated
         private Boolean retainImportedImage;
 
         @com.aliyun.core.annotation.NameInMap("RetentionStrategy")
+        @Deprecated
         private String retentionStrategy;
 
         @com.aliyun.core.annotation.NameInMap("RoleName")
@@ -1893,7 +1991,7 @@ public class CreateImagePipelineRequest extends Request {
             } 
 
             /**
-             * <p>The system architecture of the system disk. This parameter is required when you specify a data disk snapshot as the system disk of the image. Valid values:</p>
+             * <p>The system architecture of the system disk. After you specify a data disk snapshot to create a system disk, you must use Architecture to determine the system architecture of the system disk. Valid values:</p>
              * <ul>
              * <li>x86_64</li>
              * <li>arm64</li>
@@ -1914,7 +2012,7 @@ public class CreateImagePipelineRequest extends Request {
              * <li>BIOS: BIOS boot mode.</li>
              * <li>UEFI: UEFI boot mode.</li>
              * </ul>
-             * <p>Default value: BIOS. If Architecture is set to arm64, the default value is UEFI, and only UEFI is supported.</p>
+             * <p>Default value: BIOS. If Architecture is set to arm64, the default value is UEFI, and only UEFI can be set.</p>
              * <notice>
              * 
              * <p>To prevent instances from failing to start due to unsupported boot modes, make sure that you understand the boot modes supported by the destination image before you specify this parameter. For more information about image boot modes, see <a href="~~2244655#b9caa9b8bb1wf~~">Image boot modes</a>.</p>
@@ -1940,10 +2038,10 @@ public class CreateImagePipelineRequest extends Request {
             }
 
             /**
-             * <p>The list of custom image information.</p>
+             * <p>The list of custom image information to be created.</p>
              * <ul>
-             * <li>If N is set to 1, the disk is a system disk.</li>
-             * <li>If N ranges from 2 to 17, the disk is a data disk.</li>
+             * <li>If N is set to 1, it indicates the system disk.</li>
+             * <li>If N is set to 2 to 17, it indicates data disks.</li>
              * </ul>
              */
             public Builder diskDeviceMappings(java.util.List<DiskDeviceMappings> diskDeviceMappings) {
@@ -1981,9 +2079,9 @@ public class CreateImagePipelineRequest extends Request {
             /**
              * <p>The license type used to activate the operating system after the image is imported. Valid values:</p>
              * <ul>
-             * <li>Auto: Alibaba Cloud detects the source operating system and assigns a license. In Auto mode, the system first checks whether the Platform you specified has a license from Alibaba Cloud official channels and assigns it to the imported image. If no such license is available, the system switches to the Bring Your Own License (BYOL) mode.</li>
-             * <li>Aliyun: uses a license from Alibaba Cloud official channels based on the Platform you specified.</li>
-             * <li>BYOL: uses the license provided by the source operating system. If you use BYOL, you must ensure that your license key is supported on Alibaba Cloud.</li>
+             * <li>Auto: Alibaba Cloud detects the source operating system and assigns a license. In Auto mode, the system first checks whether the Platform you specified has a license from an official Alibaba Cloud channel and assigns it to the imported image. If such a license is unavailable, the system switches to the BYOL (Bring Your Own License) mode.</li>
+             * <li>Aliyun: uses a license from an official Alibaba Cloud channel based on the Platform you specified.</li>
+             * <li>BYOL: uses the license provided with the source operating system. If you use BYOL, you must ensure that your license key is supported on Alibaba Cloud.</li>
              * </ul>
              * <p>Default value: Auto.</p>
              * 
@@ -2042,7 +2140,7 @@ public class CreateImagePipelineRequest extends Request {
              * <li>Windows Server 2003</li>
              * <li>Other Windows</li>
              * </ul>
-             * <p>Default value: Others Linux if the operating system type is Linux, or Other Windows if the operating system type is Windows.</p>
+             * <p>Default value: Others Linux if the operating system type is Linux, or Other Windows otherwise.</p>
              * 
              * <strong>example:</strong>
              * <p>Aliyun</p>
@@ -2068,10 +2166,14 @@ public class CreateImagePipelineRequest extends Request {
             /**
              * <p>The data retention policy for the imported image. Valid values:</p>
              * <ul>
-             * <li>RetainOnlySuccessful: retains the image only if the build succeeds.</li>
-             * <li>RetainOnlyFailed: retains the image only if the build fails.</li>
-             * <li>RetainAlways: always retains the image regardless of the build result.</li>
-             * <li>RetainNever: never retains the image regardless of the build result.</li>
+             * <li><p>RetainOnlySuccessful: retains the image only if the build succeeds.</p>
+             * </li>
+             * <li><p>RetainOnlyFailed: retains the image only if the build fails.</p>
+             * </li>
+             * <li><p>RetainAlways: always retains the image regardless of the build result.</p>
+             * </li>
+             * <li><p>RetainNever: never retains the image regardless of the build result.</p>
+             * </li>
              * </ul>
              * <p>Default value: RetainNever.</p>
              * 
@@ -2084,7 +2186,7 @@ public class CreateImagePipelineRequest extends Request {
             }
 
             /**
-             * <p>The name of the RAM role used to import the image.</p>
+             * <p>The name of the RAM role used when importing the image.</p>
              * 
              * <strong>example:</strong>
              * <p>AliyunECSImageImportDefaultRole</p>
@@ -2096,6 +2198,159 @@ public class CreateImagePipelineRequest extends Request {
 
             public ImportImageOptions build() {
                 return new ImportImageOptions(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateImagePipelineRequest} extends {@link TeaModel}
+     *
+     * <p>CreateImagePipelineRequest</p>
+     */
+    public static class InstanceTypeFamilyOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("CpuCores")
+        private java.util.List<Integer> cpuCores;
+
+        @com.aliyun.core.annotation.NameInMap("InstanceTypeFamilies")
+        private java.util.List<String> instanceTypeFamilies;
+
+        @com.aliyun.core.annotation.NameInMap("MemorySizes")
+        private java.util.List<Float> memorySizes;
+
+        private InstanceTypeFamilyOptions(Builder builder) {
+            this.cpuCores = builder.cpuCores;
+            this.instanceTypeFamilies = builder.instanceTypeFamilies;
+            this.memorySizes = builder.memorySizes;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static InstanceTypeFamilyOptions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return cpuCores
+         */
+        public java.util.List<Integer> getCpuCores() {
+            return this.cpuCores;
+        }
+
+        /**
+         * @return instanceTypeFamilies
+         */
+        public java.util.List<String> getInstanceTypeFamilies() {
+            return this.instanceTypeFamilies;
+        }
+
+        /**
+         * @return memorySizes
+         */
+        public java.util.List<Float> getMemorySizes() {
+            return this.memorySizes;
+        }
+
+        public static final class Builder {
+            private java.util.List<Integer> cpuCores; 
+            private java.util.List<String> instanceTypeFamilies; 
+            private java.util.List<Float> memorySizes; 
+
+            private Builder() {
+            } 
+
+            private Builder(InstanceTypeFamilyOptions model) {
+                this.cpuCores = model.cpuCores;
+                this.instanceTypeFamilies = model.instanceTypeFamilies;
+                this.memorySizes = model.memorySizes;
+            } 
+
+            /**
+             * <p>The list of vCPU core counts for the instance types used in the build.</p>
+             */
+            public Builder cpuCores(java.util.List<Integer> cpuCores) {
+                this.cpuCores = cpuCores;
+                return this;
+            }
+
+            /**
+             * <p>The list of instance families used for the build.</p>
+             */
+            public Builder instanceTypeFamilies(java.util.List<String> instanceTypeFamilies) {
+                this.instanceTypeFamilies = instanceTypeFamilies;
+                return this;
+            }
+
+            /**
+             * <p>The list of memory sizes for the instance types used in the build. Unit: GiB.</p>
+             */
+            public Builder memorySizes(java.util.List<Float> memorySizes) {
+                this.memorySizes = memorySizes;
+                return this;
+            }
+
+            public InstanceTypeFamilyOptions build() {
+                return new InstanceTypeFamilyOptions(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateImagePipelineRequest} extends {@link TeaModel}
+     *
+     * <p>CreateImagePipelineRequest</p>
+     */
+    public static class ResourceRetentionOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("ImportImageRetentionStrategy")
+        private String importImageRetentionStrategy;
+
+        private ResourceRetentionOptions(Builder builder) {
+            this.importImageRetentionStrategy = builder.importImageRetentionStrategy;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ResourceRetentionOptions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return importImageRetentionStrategy
+         */
+        public String getImportImageRetentionStrategy() {
+            return this.importImageRetentionStrategy;
+        }
+
+        public static final class Builder {
+            private String importImageRetentionStrategy; 
+
+            private Builder() {
+            } 
+
+            private Builder(ResourceRetentionOptions model) {
+                this.importImageRetentionStrategy = model.importImageRetentionStrategy;
+            } 
+
+            /**
+             * <p>The data retention policy for the imported image.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>RetainOnlyFailed</p>
+             */
+            public Builder importImageRetentionStrategy(String importImageRetentionStrategy) {
+                this.importImageRetentionStrategy = importImageRetentionStrategy;
+                return this;
+            }
+
+            public ResourceRetentionOptions build() {
+                return new ResourceRetentionOptions(this);
             } 
 
         } 
@@ -2154,7 +2409,7 @@ public class CreateImagePipelineRequest extends Request {
             } 
 
             /**
-             * <p>The tag key. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
+             * <p>The tag key. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>TestKey</p>
@@ -2165,7 +2420,7 @@ public class CreateImagePipelineRequest extends Request {
             }
 
             /**
-             * <p>The tag value. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot start with acs:. It cannot contain http:// or https://.</p>
+             * <p>The tag value. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with acs:, and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>TestValue</p>

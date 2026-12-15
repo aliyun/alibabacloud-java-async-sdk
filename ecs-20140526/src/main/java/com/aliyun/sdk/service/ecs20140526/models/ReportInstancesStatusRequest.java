@@ -266,13 +266,13 @@ public class ReportInstancesStatusRequest extends Request {
         }
 
         /**
-         * <p>The device names of the attached disks that have the same exception. You can specify up to 100 device names. If you use ECS Bare Metal instances, specify the slot information of the disk devices.</p>
+         * <p>The device names of the disks that are attached to the instance and have the same exception. You can specify up to 100 device names. If you are using ECS bare metal instances, specify the slot information of the disk devices.</p>
          * <blockquote>
-         * <p>For ECS Bare Metal instances, this parameter is required when the Reason parameter is set to abnormal-local-disk or abnormal-cloud-disk, or when the IssueCategory parameter is set to hardware-disk-error.</p>
+         * <p>For ECS bare metal instances, this parameter is required when Reason is set to abnormal-local-disk or abnormal-cloud-disk, or when IssueCategory is set to hardware-disk-error.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>/dev/xvdb</p>
+         * <p>[&quot;/dev/xvdb&quot;]</p>
          */
         public Builder device(java.util.List<String> device) {
             this.putQueryParameter("Device", device);
@@ -281,13 +281,13 @@ public class ReportInstancesStatusRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the disks that have the same exception. You can specify up to 100 disk IDs. If you use ECS Bare Metal instances, specify the serial numbers (SNs) of the disk devices.</p>
+         * <p>The IDs of the disks that have the same exception. You can specify up to 100 disk IDs. If you are using ECS bare metal instances, specify the serial numbers (SNs) of the disk devices.</p>
          * <blockquote>
-         * <p>This parameter is required when the Reason parameter is set to abnormal-local-disk or abnormal-cloud-disk, or when the IssueCategory parameter is set to hardware-disk-error.</p>
+         * <p>This parameter is required when Reason is set to abnormal-local-disk or abnormal-cloud-disk, or when IssueCategory is set to hardware-disk-error.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>d-bp1aeljlfad7x6u1****</p>
+         * <p>[&quot;d-bp1aeljlfad7x6u1****&quot;]</p>
          */
         public Builder diskId(java.util.List<String> diskId) {
             this.putQueryParameter("DiskId", diskId);
@@ -296,7 +296,7 @@ public class ReportInstancesStatusRequest extends Request {
         }
 
         /**
-         * <p>The end time of the instance failures. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+         * <p>The end time of the instance exception. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2017-11-31T06:32:31Z</p>
@@ -312,7 +312,7 @@ public class ReportInstancesStatusRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>i-bp165p6xk2tmdhj0****</p>
+         * <p>[&quot;i-bp165p6xk2tmdhj0****&quot;]</p>
          */
         public Builder instanceId(java.util.List<String> instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -321,17 +321,17 @@ public class ReportInstancesStatusRequest extends Request {
         }
 
         /**
-         * <p>The category of the exception. This parameter is applicable only to ECS Bare Metal instances. Valid values:</p>
+         * <p>The category of the exception. This parameter is applicable only to ECS bare metal instances. Valid values:</p>
          * <ul>
-         * <li>hardware-cpu-error: CPU failure</li>
-         * <li>hardware-motherboard-error: Motherboard failure</li>
-         * <li>hardware-mem-error: Memory failure</li>
-         * <li>hardware-power-error: Power supply failure</li>
-         * <li>hardware-disk-error: Disk failure</li>
-         * <li>hardware-networkcard-error: Network interface controller (NIC) failure</li>
-         * <li>hardware-raidcard-error: SAS/RAID card failure</li>
-         * <li>hardware-fan-error: Fan failure</li>
-         * <li>others: Other exceptions</li>
+         * <li>hardware-cpu-error: CPU failure.</li>
+         * <li>hardware-motherboard-error: Motherboard failure.</li>
+         * <li>hardware-mem-error: Memory failure.</li>
+         * <li>hardware-power-error: Power supply failure.</li>
+         * <li>hardware-disk-error: Disk failure.</li>
+         * <li>hardware-networkcard-error: Network interface controller (NIC) failure.</li>
+         * <li>hardware-raidcard-error: SAS or RAID card failure.</li>
+         * <li>hardware-fan-error: Fan failure.</li>
+         * <li>others: Other.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -367,9 +367,9 @@ public class ReportInstancesStatusRequest extends Request {
          * <li>instance-hang: The ECS instance is unavailable or unreachable.</li>
          * <li>instance-stuck-in-status: The ECS instance remains in a specific state, such as Starting or Stopping, for an extended period.</li>
          * <li>abnormal-network: A network exception occurs on the ECS instance.</li>
-         * <li>abnormal-local-disk: An exception occurs on the local disk attached to the ECS instance.</li>
-         * <li>abnormal-cloud-disk: An exception occurs on the disk or Shared Block Storage attached to the ECS instance.</li>
-         * <li>others: Other exception types. If none of the preceding impact types apply, you can set Reason to others and provide more information in Description.</li>
+         * <li>abnormal-local-disk: An exception occurs on a local disk attached to the ECS instance.</li>
+         * <li>abnormal-cloud-disk: An exception occurs on a cloud disk or Shared Block Storage device attached to the ECS instance.</li>
+         * <li>others: Other exception types. If none of the preceding impact types apply, set Reason to others and provide more information in Description.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -413,7 +413,7 @@ public class ReportInstancesStatusRequest extends Request {
         }
 
         /**
-         * <p>The start time of the instance failures. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+         * <p>The start time of the instance exception. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2017-11-30T06:32:31Z</p>

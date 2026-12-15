@@ -174,10 +174,10 @@ public class UntagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to remove all tags from the resources. This parameter takes effect only when TagKey.N is not specified in the request. Valid values:</p>
+         * <p>Specifies whether to remove all tags from the resource. This parameter is valid only when TagKey.N is not specified in the request. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li>true: Removes all tags.</li>
+         * <li>false: Does not remove all tags.</li>
          * </ul>
          * <p>Default value: false.</p>
          * 
@@ -226,7 +226,7 @@ public class UntagResourcesRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>i-bp67acfmxazb4ph****</p>
+         * <p>[&quot;i-bp67acfmxazb4ph****&quot;]</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
             this.putQueryParameter("ResourceId", resourceId);
@@ -285,10 +285,10 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The list of tag keys of the resources. You can specify up to 20 tag keys.</p>
+         * <p>The list of tag keys of the resource. You can specify up to 20 tag keys.</p>
          * 
          * <strong>example:</strong>
-         * <p>TestKey</p>
+         * <p>[&quot;TestKey&quot;]</p>
          */
         public Builder tagKey(java.util.List<String> tagKey) {
             this.putQueryParameter("TagKey", tagKey);

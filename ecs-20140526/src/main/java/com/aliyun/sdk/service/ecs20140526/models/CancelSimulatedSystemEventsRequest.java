@@ -154,11 +154,11 @@ public class CancelSimulatedSystemEventsRequest extends Request {
         }
 
         /**
-         * <p>The list of system event IDs. You can specify up to 100 event IDs.</p>
+         * <p>The IDs of the system events. You can specify up to 100 event IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>e-xhskHun1256****</p>
+         * <p>[&quot;e-bp1h****7in2&quot;]</p>
          */
         public Builder eventId(java.util.List<String> eventId) {
             this.putQueryParameter("EventId", eventId);
@@ -185,7 +185,7 @@ public class CancelSimulatedSystemEventsRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

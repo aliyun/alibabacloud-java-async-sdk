@@ -149,7 +149,7 @@ public class DeleteSnapshotGroupRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the snapshot-consistent group. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent list of regions.</p>
+         * <p>The region ID of the snapshot group. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -180,7 +180,7 @@ public class DeleteSnapshotGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the snapshot-consistent group. You can call <a href="https://help.aliyun.com/document_detail/210940.html">DescribeSnapshotGroups</a> to query snapshot-consistent group IDs.</p>
+         * <p>The ID of the snapshot group. You can call the <a href="https://help.aliyun.com/document_detail/210940.html">DescribeSnapshotGroups</a> operation to query the ID of the snapshot group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

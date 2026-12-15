@@ -181,10 +181,10 @@ public class DescribeInstanceMaintenanceAttributesRequest extends Request {
         }
 
         /**
-         * <p>The list of instance IDs. You can specify up to 100 instance IDs.</p>
+         * <p>The IDs of the instances. You can specify up to 100 instance IDs.</p>
          * 
          * <strong>example:</strong>
-         * <p>i-bp67acfmxazb4p****</p>
+         * <p>[&quot;i-bp67acfmxazb4p****&quot;]</p>
          */
         public Builder instanceId(java.util.List<String> instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -212,8 +212,8 @@ public class DescribeInstanceMaintenanceAttributesRequest extends Request {
 
         /**
          * <p>The page number of the maintenance attribute list.</p>
-         * <p>Minimum value: 1</p>
-         * <p>Default value: 1</p>
+         * <p>Starting value: 1.</p>
+         * <p>Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -225,8 +225,8 @@ public class DescribeInstanceMaintenanceAttributesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100.</p>
-         * <p>Default value: 10</p>
+         * <p>The number of entries returned per page. Valid values: 1 to 100.</p>
+         * <p>Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

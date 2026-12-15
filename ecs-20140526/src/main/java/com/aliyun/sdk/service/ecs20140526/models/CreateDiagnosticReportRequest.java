@@ -154,7 +154,7 @@ public class CreateDiagnosticReportRequest extends Request {
         }
 
         /**
-         * <p>The extended parameters in JSON format.</p>
+         * <p>The additional options in JSON format.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;key&quot;:&quot;value&quot;}</p>
@@ -167,7 +167,7 @@ public class CreateDiagnosticReportRequest extends Request {
         }
 
         /**
-         * <p>The end time. The time follows the ISO 8601 standard and is displayed in UTC. This parameter takes effect only for diagnostic metrics that do not require Cloud Assistant commands to be executed in the guest OS.</p>
+         * <p>The end time in ISO 8601 format. The time zone is UTC. This parameter takes effect only for diagnostic metrics that do not require Cloud Assistant commands to be executed in the guest OS.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-07-11T14:00Z</p>
@@ -191,7 +191,7 @@ public class CreateDiagnosticReportRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to view the latest list of Alibaba Cloud regions.</p>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -217,7 +217,7 @@ public class CreateDiagnosticReportRequest extends Request {
         }
 
         /**
-         * <p>The start time. The time follows the ISO 8601 standard and is displayed in UTC. This parameter takes effect only for diagnostic metrics that do not require Cloud Assistant commands to be executed in the guest OS.</p>
+         * <p>The start time in ISO 8601 format. The time zone is UTC. This parameter takes effect only for diagnostic metrics that do not require Cloud Assistant commands to be executed in the guest OS.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-07-11T12:00Z</p>

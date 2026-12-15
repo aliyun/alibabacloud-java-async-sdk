@@ -132,7 +132,7 @@ public class DescribeSecurityGroupsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The pagination token returned in this invoke. If this value is empty when you use MaxResults and NextToken for paged query with paging, no more data is available.</p>
+         * <p>The pagination token returned by the current call. If you use the MaxResults and NextToken parameters for a paged query and this parameter is empty in the response, no more data is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>e71d8a535bd9cc11</p>
@@ -145,7 +145,7 @@ public class DescribeSecurityGroupsResponseBody extends TeaModel {
         /**
          * <p>The current page number.</p>
          * <blockquote>
-         * <p>This parameter will be offline soon. Use NextToken and MaxResults for paged query and paging operations.</p>
+         * <p><strong>[Deprecated]</strong> This parameter will be offline soon. We recommend that you use NextToken and MaxResults for paging and paged query operations.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class DescribeSecurityGroupsResponseBody extends TeaModel {
         /**
          * <p>The number of entries per page.</p>
          * <blockquote>
-         * <p>This parameter will be offline soon. Use NextToken and MaxResults for paged query and paging operations.</p>
+         * <p><strong>[Deprecated]</strong> This parameter will be offline soon. We recommend that you use NextToken and MaxResults for paging and paged query operations.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -201,7 +201,7 @@ public class DescribeSecurityGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of security groups. This parameter is not returned when you use <code>MaxResults</code> and <code>NextToken</code> parameter query.</p>
+         * <p>The total number of security groups. This parameter is not returned when you use the <code>MaxResults</code> and <code>NextToken</code> parameter query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

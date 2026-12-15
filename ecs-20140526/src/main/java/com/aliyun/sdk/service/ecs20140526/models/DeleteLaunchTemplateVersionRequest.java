@@ -182,11 +182,11 @@ public class DeleteLaunchTemplateVersionRequest extends Request {
         }
 
         /**
-         * <p>The version numbers of the template to be deleted.</p>
+         * <p>The version numbers of the launch template to delete.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>2</p>
+         * <p>[2]</p>
          */
         public Builder deleteVersion(java.util.List<Long> deleteVersion) {
             this.putQueryParameter("DeleteVersion", deleteVersion);
