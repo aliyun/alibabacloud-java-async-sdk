@@ -132,7 +132,10 @@ public class MLLabelParam extends TeaModel {
         } 
 
         /**
-         * createTime.
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1695090077</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -140,7 +143,10 @@ public class MLLabelParam extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description of the tag table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Default table</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -148,7 +154,10 @@ public class MLLabelParam extends TeaModel {
         }
 
         /**
-         * labelId.
+         * <p>The unique identifier of the tag table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>abbd488f6dd42d294495fb780858e83d</p>
          */
         public Builder labelId(String labelId) {
             this.labelId = labelId;
@@ -156,7 +165,10 @@ public class MLLabelParam extends TeaModel {
         }
 
         /**
-         * lastModifyTime.
+         * <p>The last modification time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1695090077</p>
          */
         public Builder lastModifyTime(Long lastModifyTime) {
             this.lastModifyTime = lastModifyTime;
@@ -164,7 +176,10 @@ public class MLLabelParam extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The name of the tag table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Tag table</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -172,7 +187,7 @@ public class MLLabelParam extends TeaModel {
         }
 
         /**
-         * settings.
+         * <p>The settings of the tag table.</p>
          */
         public Builder settings(java.util.List<Settings> settings) {
             this.settings = settings;
@@ -180,7 +195,10 @@ public class MLLabelParam extends TeaModel {
         }
 
         /**
-         * type.
+         * <p>The type of the tag table. Valid values: Log, Metric, Trace, and LLM.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Log</p>
          */
         public Builder type(String type) {
             this.type = type;
@@ -272,7 +290,10 @@ public class MLLabelParam extends TeaModel {
             } 
 
             /**
-             * config.
+             * <p>The configuration details.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>&quot;&quot;</p>
              */
             public Builder config(String config) {
                 this.config = config;
@@ -280,7 +301,10 @@ public class MLLabelParam extends TeaModel {
             }
 
             /**
-             * mode.
+             * <p>The configuration mode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>builtin</p>
              */
             public Builder mode(String mode) {
                 this.mode = mode;
@@ -288,7 +312,10 @@ public class MLLabelParam extends TeaModel {
             }
 
             /**
-             * type.
+             * <p>The task type of the configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Trace.RCA</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -296,7 +323,10 @@ public class MLLabelParam extends TeaModel {
             }
 
             /**
-             * version.
+             * <p>The version number of the configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.01</p>
              */
             public Builder version(String version) {
                 this.version = version;

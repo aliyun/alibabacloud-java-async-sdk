@@ -115,7 +115,11 @@ public class ListConsumeProcessorsRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-project</p>
          */
         public Builder project(String project) {
             this.putHostParameter("project", project);
@@ -124,7 +128,7 @@ public class ListConsumeProcessorsRequest extends Request {
         }
 
         /**
-         * <p>The display name of the consumption processor.</p>
+         * <p>The display name of the consume processor.</p>
          * 
          * <strong>example:</strong>
          * <p>filter-get-request</p>
@@ -136,7 +140,7 @@ public class ListConsumeProcessorsRequest extends Request {
         }
 
         /**
-         * <p>The offset. Default value: 0.</p>
+         * <p>The offset of the query. The default value is 0.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -148,7 +152,7 @@ public class ListConsumeProcessorsRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the consumption processor.</p>
+         * <p>The identity of the consume processor.</p>
          * 
          * <strong>example:</strong>
          * <p>consume-processor-1</p>
@@ -160,7 +164,7 @@ public class ListConsumeProcessorsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries. Default value: 200.</p>
+         * <p>The number of entries to return. The default value is 200.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

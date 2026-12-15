@@ -69,6 +69,7 @@ public class OSSIngestionConfiguration extends TeaModel {
         } 
 
         /**
+         * <p>logstore</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -80,6 +81,7 @@ public class OSSIngestionConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The OSS import configuration.</p>
          * <p>This parameter is required.</p>
          */
         public Builder source(OSSIngestionConfigurationSource source) {

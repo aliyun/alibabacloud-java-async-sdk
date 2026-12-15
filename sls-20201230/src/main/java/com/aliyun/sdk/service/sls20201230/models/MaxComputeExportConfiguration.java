@@ -111,10 +111,11 @@ public class MaxComputeExportConfiguration extends TeaModel {
         } 
 
         /**
+         * <p>The beginning of the time range to ship data. The value 1 specifies that the data shipping job ships data from the first log in the Logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>1718380800</p>
          */
         public Builder fromTime(Long fromTime) {
             this.fromTime = fromTime;
@@ -122,10 +123,11 @@ public class MaxComputeExportConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The name of the Logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>sls-logstore-demo</p>
+         * <p>my-logstore</p>
          */
         public Builder logstore(String logstore) {
             this.logstore = logstore;
@@ -133,10 +135,11 @@ public class MaxComputeExportConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The Alibaba Cloud Resource Name (ARN) of the Resource Access Management (RAM) role that is used to read data from Simple Log Service.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>acs:ram::123456789:role/aliyunlogdefaultrole</p>
+         * <p>acs:ram::1234567890:role/aliyunlogdefaultrole</p>
          */
         public Builder roleArn(String roleArn) {
             this.roleArn = roleArn;
@@ -144,6 +147,7 @@ public class MaxComputeExportConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The configuration of the MaxCompute data shipping job.</p>
          * <p>This parameter is required.</p>
          */
         public Builder sink(MaxComputeExportConfigurationSink sink) {
@@ -152,10 +156,11 @@ public class MaxComputeExportConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The end of the time range to ship data. The value 0 specifies that the data shipping job continuously ships data until the job is manually stopped.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>0</p>
+         * <p>1718390800</p>
          */
         public Builder toTime(Long toTime) {
             this.toTime = toTime;

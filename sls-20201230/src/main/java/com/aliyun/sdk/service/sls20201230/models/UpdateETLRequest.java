@@ -118,6 +118,7 @@ public class UpdateETLRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,6 +131,7 @@ public class UpdateETLRequest extends Request {
         }
 
         /**
+         * <p>The name of the data transformation job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -142,6 +144,7 @@ public class UpdateETLRequest extends Request {
         }
 
         /**
+         * <p>The detailed configuration of the data transformation job.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(ETLConfiguration configuration) {
@@ -151,7 +154,10 @@ public class UpdateETLRequest extends Request {
         }
 
         /**
-         * description.
+         * <p>The description of the data transformation job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>this is description</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);
@@ -160,6 +166,7 @@ public class UpdateETLRequest extends Request {
         }
 
         /**
+         * <p>The display name of the data transformation job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -117,7 +117,7 @@ public class UpdateStoreViewRequest extends Request {
         }
 
         /**
-         * <p>The name of the dataset.</p>
+         * <p>The name of the storeview.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,23 +130,7 @@ public class UpdateStoreViewRequest extends Request {
         }
 
         /**
-         * <p>The type of the dataset.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li><p>metricstore</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- -->
-         * </li>
-         * <li><p>logstore</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- --></li>
-         * </ul>
+         * <p>The storeview type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -159,7 +143,7 @@ public class UpdateStoreViewRequest extends Request {
         }
 
         /**
-         * <p>The Logstores or Metricstores.</p>
+         * <p>The list of Logstores or Metricstores.</p>
          * <p>This parameter is required.</p>
          */
         public Builder stores(java.util.List<StoreViewStore> stores) {

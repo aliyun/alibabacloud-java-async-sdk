@@ -87,7 +87,10 @@ public class ListAgentInstanceConfigsRequest extends Request {
         } 
 
         /**
-         * configType.
+         * <p>The type of process-level configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>apm_trace</p>
          */
         public Builder configType(String configType) {
             this.putQueryParameter("configType", configType);
@@ -96,7 +99,10 @@ public class ListAgentInstanceConfigsRequest extends Request {
         }
 
         /**
-         * offset.
+         * <p>The starting row of the query. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder offset(Long offset) {
             this.putQueryParameter("offset", offset);
@@ -105,7 +111,10 @@ public class ListAgentInstanceConfigsRequest extends Request {
         }
 
         /**
-         * size.
+         * <p>The number of entries to return. Default value: 500.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder size(Long size) {
             this.putQueryParameter("size", size);

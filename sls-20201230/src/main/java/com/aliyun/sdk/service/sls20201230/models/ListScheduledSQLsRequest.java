@@ -126,7 +126,10 @@ public class ListScheduledSQLsRequest extends Request {
         }
 
         /**
-         * offset.
+         * <p>The starting row for the query. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder offset(Long offset) {
             this.putQueryParameter("offset", offset);
@@ -138,7 +141,7 @@ public class ListScheduledSQLsRequest extends Request {
          * <p>The number of entries to return. Default value: 10.</p>
          * 
          * <strong>example:</strong>
-         * <p>100</p>
+         * <p>10</p>
          */
         public Builder size(Long size) {
             this.putQueryParameter("size", size);

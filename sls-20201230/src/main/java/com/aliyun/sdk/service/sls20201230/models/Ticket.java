@@ -198,7 +198,10 @@ public class Ticket extends TeaModel {
         } 
 
         /**
-         * callerUid.
+         * <p>The UID at the time of ticket creation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1000000000</p>
          */
         public Builder callerUid(Long callerUid) {
             this.callerUid = callerUid;
@@ -206,7 +209,10 @@ public class Ticket extends TeaModel {
         }
 
         /**
-         * createDate.
+         * <p>The ticket creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2023-09-06 14:57:07</p>
          */
         public Builder createDate(String createDate) {
             this.createDate = createDate;
@@ -214,7 +220,10 @@ public class Ticket extends TeaModel {
         }
 
         /**
-         * expirationTime.
+         * <p>The ticket expiration time in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder expirationTime(Long expirationTime) {
             this.expirationTime = expirationTime;
@@ -222,7 +231,10 @@ public class Ticket extends TeaModel {
         }
 
         /**
-         * expireDate.
+         * <p>The ticket expiration time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2023-09-06 14:58:07</p>
          */
         public Builder expireDate(String expireDate) {
             this.expireDate = expireDate;
@@ -230,7 +242,10 @@ public class Ticket extends TeaModel {
         }
 
         /**
-         * extra.
+         * <p>The extension field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;xx&quot;:&quot;yy&quot;}</p>
          */
         public Builder extra(String extra) {
             this.extra = extra;
@@ -238,7 +253,10 @@ public class Ticket extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Test</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -246,7 +264,10 @@ public class Ticket extends TeaModel {
         }
 
         /**
-         * number.
+         * <p>The maximum ticket usage count.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder number(Integer number) {
             this.number = number;
@@ -254,7 +275,10 @@ public class Ticket extends TeaModel {
         }
 
         /**
-         * sharingTo.
+         * <p>The sharing target.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;type&quot;:&quot;aliyun&quot;,&quot;ids&quot;:[1,2]}</p>
          */
         public Builder sharingTo(String sharingTo) {
             this.sharingTo = sharingTo;
@@ -262,7 +286,10 @@ public class Ticket extends TeaModel {
         }
 
         /**
-         * ticket.
+         * <p>ticket</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test1111</p>
          */
         public Builder ticket(String ticket) {
             this.ticket = ticket;
@@ -270,7 +297,10 @@ public class Ticket extends TeaModel {
         }
 
         /**
-         * ticketId.
+         * <p>The unique ID of the ticket.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dasdqwf3213</p>
          */
         public Builder ticketId(String ticketId) {
             this.ticketId = ticketId;
@@ -278,7 +308,10 @@ public class Ticket extends TeaModel {
         }
 
         /**
-         * usedNumber.
+         * <p>The number of times the ticket has been used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder usedNumber(Integer usedNumber) {
             this.usedNumber = usedNumber;
@@ -286,7 +319,10 @@ public class Ticket extends TeaModel {
         }
 
         /**
-         * valid.
+         * <p>Indicates whether the ticket is prohibited.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder valid(Boolean valid) {
             this.valid = valid;

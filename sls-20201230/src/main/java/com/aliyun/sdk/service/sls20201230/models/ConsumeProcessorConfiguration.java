@@ -55,6 +55,7 @@ public class ConsumeProcessorConfiguration extends TeaModel {
         } 
 
         /**
+         * <p>SPL statement</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

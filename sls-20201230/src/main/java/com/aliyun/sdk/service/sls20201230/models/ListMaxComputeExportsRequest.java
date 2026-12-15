@@ -114,7 +114,10 @@ public class ListMaxComputeExportsRequest extends Request {
         }
 
         /**
-         * logstore.
+         * <p>The name of the Logstore.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-logstore</p>
          */
         public Builder logstore(String logstore) {
             this.putQueryParameter("logstore", logstore);
@@ -123,7 +126,10 @@ public class ListMaxComputeExportsRequest extends Request {
         }
 
         /**
-         * offset.
+         * <p>The starting line of the query. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder offset(Integer offset) {
             this.putQueryParameter("offset", offset);
@@ -135,7 +141,7 @@ public class ListMaxComputeExportsRequest extends Request {
          * <p>The number of entries to return. Default value: 10.</p>
          * 
          * <strong>example:</strong>
-         * <p>100</p>
+         * <p>10</p>
          */
         public Builder size(Integer size) {
             this.putQueryParameter("size", size);

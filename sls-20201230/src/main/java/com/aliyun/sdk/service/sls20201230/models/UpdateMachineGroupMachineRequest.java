@@ -129,7 +129,7 @@ public class UpdateMachineGroupMachineRequest extends Request {
         }
 
         /**
-         * <p>The operation on the machine. Valid values: add and delete. A value of add specifies to add the machine to the machine group. A value of delete specifies to remove the machine from the machine group.</p>
+         * <p>The action to perform. Valid values:</p>
          * 
          * <strong>example:</strong>
          * <p>add</p>
@@ -141,7 +141,7 @@ public class UpdateMachineGroupMachineRequest extends Request {
         }
 
         /**
-         * <p>The machines to be added or removed.</p>
+         * <p>The request struct. The list of machines to add or remove.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(java.util.List<String> body) {

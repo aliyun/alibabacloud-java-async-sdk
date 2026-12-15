@@ -17,6 +17,9 @@ import com.aliyun.sdk.gateway.sls.models.*;
  * <p>S3IngestionConfigurationSource</p>
  */
 public class S3IngestionConfigurationSource extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("advancedParameters")
+    private java.util.Map<String, ?> advancedParameters;
+
     @com.aliyun.core.annotation.NameInMap("awsAccessKey")
     @com.aliyun.core.annotation.Validation(required = true)
     private String awsAccessKey;
@@ -39,6 +42,12 @@ public class S3IngestionConfigurationSource extends TeaModel {
     @com.aliyun.core.annotation.Validation(required = true)
     private String bucket;
 
+    @com.aliyun.core.annotation.NameInMap("cloudFrontEndpoint")
+    private String cloudFrontEndpoint;
+
+    @com.aliyun.core.annotation.NameInMap("cloudFrontToken")
+    private String cloudFrontToken;
+
     @com.aliyun.core.annotation.NameInMap("compressionCodec")
     @com.aliyun.core.annotation.Validation(required = true)
     private String compressionCodec;
@@ -49,6 +58,9 @@ public class S3IngestionConfigurationSource extends TeaModel {
 
     @com.aliyun.core.annotation.NameInMap("endTime")
     private Long endTime;
+
+    @com.aliyun.core.annotation.NameInMap("endpoint")
+    private String endpoint;
 
     @com.aliyun.core.annotation.NameInMap("format")
     @com.aliyun.core.annotation.Validation(required = true)
@@ -63,6 +75,9 @@ public class S3IngestionConfigurationSource extends TeaModel {
 
     @com.aliyun.core.annotation.NameInMap("prefix")
     private String prefix;
+
+    @com.aliyun.core.annotation.NameInMap("processorId")
+    private String processorId;
 
     @com.aliyun.core.annotation.NameInMap("startTime")
     private Long startTime;
@@ -85,20 +100,28 @@ public class S3IngestionConfigurationSource extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("useAwsSQSOnly")
     private Boolean useAwsSQSOnly;
 
+    @com.aliyun.core.annotation.NameInMap("useCloudFront")
+    private Boolean useCloudFront;
+
     private S3IngestionConfigurationSource(Builder builder) {
+        this.advancedParameters = builder.advancedParameters;
         this.awsAccessKey = builder.awsAccessKey;
         this.awsAccessKeySecret = builder.awsAccessKeySecret;
         this.awsRegion = builder.awsRegion;
         this.awsSQSQueueUrl = builder.awsSQSQueueUrl;
         this.awsUseSQS = builder.awsUseSQS;
         this.bucket = builder.bucket;
+        this.cloudFrontEndpoint = builder.cloudFrontEndpoint;
+        this.cloudFrontToken = builder.cloudFrontToken;
         this.compressionCodec = builder.compressionCodec;
         this.encoding = builder.encoding;
         this.endTime = builder.endTime;
+        this.endpoint = builder.endpoint;
         this.format = builder.format;
         this.interval = builder.interval;
         this.pattern = builder.pattern;
         this.prefix = builder.prefix;
+        this.processorId = builder.processorId;
         this.startTime = builder.startTime;
         this.tagPackId = builder.tagPackId;
         this.timeField = builder.timeField;
@@ -106,6 +129,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
         this.timePattern = builder.timePattern;
         this.timeZone = builder.timeZone;
         this.useAwsSQSOnly = builder.useAwsSQSOnly;
+        this.useCloudFront = builder.useCloudFront;
     }
 
     public static Builder builder() {
@@ -118,6 +142,13 @@ public class S3IngestionConfigurationSource extends TeaModel {
 
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return advancedParameters
+     */
+    public java.util.Map<String, ?> getAdvancedParameters() {
+        return this.advancedParameters;
     }
 
     /**
@@ -163,6 +194,20 @@ public class S3IngestionConfigurationSource extends TeaModel {
     }
 
     /**
+     * @return cloudFrontEndpoint
+     */
+    public String getCloudFrontEndpoint() {
+        return this.cloudFrontEndpoint;
+    }
+
+    /**
+     * @return cloudFrontToken
+     */
+    public String getCloudFrontToken() {
+        return this.cloudFrontToken;
+    }
+
+    /**
      * @return compressionCodec
      */
     public String getCompressionCodec() {
@@ -181,6 +226,13 @@ public class S3IngestionConfigurationSource extends TeaModel {
      */
     public Long getEndTime() {
         return this.endTime;
+    }
+
+    /**
+     * @return endpoint
+     */
+    public String getEndpoint() {
+        return this.endpoint;
     }
 
     /**
@@ -209,6 +261,13 @@ public class S3IngestionConfigurationSource extends TeaModel {
      */
     public String getPrefix() {
         return this.prefix;
+    }
+
+    /**
+     * @return processorId
+     */
+    public String getProcessorId() {
+        return this.processorId;
     }
 
     /**
@@ -260,20 +319,32 @@ public class S3IngestionConfigurationSource extends TeaModel {
         return this.useAwsSQSOnly;
     }
 
+    /**
+     * @return useCloudFront
+     */
+    public Boolean getUseCloudFront() {
+        return this.useCloudFront;
+    }
+
     public static final class Builder {
+        private java.util.Map<String, ?> advancedParameters; 
         private String awsAccessKey; 
         private String awsAccessKeySecret; 
         private String awsRegion; 
         private String awsSQSQueueUrl; 
         private Boolean awsUseSQS; 
         private String bucket; 
+        private String cloudFrontEndpoint; 
+        private String cloudFrontToken; 
         private String compressionCodec; 
         private String encoding; 
         private Long endTime; 
+        private String endpoint; 
         private java.util.Map<String, ?> format; 
         private String interval; 
         private String pattern; 
         private String prefix; 
+        private String processorId; 
         private Long startTime; 
         private Boolean tagPackId; 
         private String timeField; 
@@ -281,24 +352,30 @@ public class S3IngestionConfigurationSource extends TeaModel {
         private String timePattern; 
         private String timeZone; 
         private Boolean useAwsSQSOnly; 
+        private Boolean useCloudFront; 
 
         private Builder() {
         } 
 
         private Builder(S3IngestionConfigurationSource model) {
+            this.advancedParameters = model.advancedParameters;
             this.awsAccessKey = model.awsAccessKey;
             this.awsAccessKeySecret = model.awsAccessKeySecret;
             this.awsRegion = model.awsRegion;
             this.awsSQSQueueUrl = model.awsSQSQueueUrl;
             this.awsUseSQS = model.awsUseSQS;
             this.bucket = model.bucket;
+            this.cloudFrontEndpoint = model.cloudFrontEndpoint;
+            this.cloudFrontToken = model.cloudFrontToken;
             this.compressionCodec = model.compressionCodec;
             this.encoding = model.encoding;
             this.endTime = model.endTime;
+            this.endpoint = model.endpoint;
             this.format = model.format;
             this.interval = model.interval;
             this.pattern = model.pattern;
             this.prefix = model.prefix;
+            this.processorId = model.processorId;
             this.startTime = model.startTime;
             this.tagPackId = model.tagPackId;
             this.timeField = model.timeField;
@@ -306,9 +383,22 @@ public class S3IngestionConfigurationSource extends TeaModel {
             this.timePattern = model.timePattern;
             this.timeZone = model.timeZone;
             this.useAwsSQSOnly = model.useAwsSQSOnly;
+            this.useCloudFront = model.useCloudFront;
         } 
 
         /**
+         * <p>The advanced parameter settings.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;: &quot;value&quot;}</p>
+         */
+        public Builder advancedParameters(java.util.Map<String, ?> advancedParameters) {
+            this.advancedParameters = advancedParameters;
+            return this;
+        }
+
+        /**
+         * <p>aws access key</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -320,6 +410,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
+         * <p>aws access key secret</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -331,6 +422,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
+         * <p>s3 region</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -342,7 +434,10 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * awsSQSQueueUrl.
+         * <p>sqs queue url</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://sqs.ap-northeast-1.amazonaws.com/123456788/chifan">https://sqs.ap-northeast-1.amazonaws.com/123456788/chifan</a></p>
          */
         public Builder awsSQSQueueUrl(String awsSQSQueueUrl) {
             this.awsSQSQueueUrl = awsSQSQueueUrl;
@@ -350,7 +445,10 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * awsUseSQS.
+         * <p>Specifies whether to use SQS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder awsUseSQS(Boolean awsUseSQS) {
             this.awsUseSQS = awsUseSQS;
@@ -358,6 +456,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
+         * <p>s3 bucket</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -369,6 +468,29 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
+         * <p>cloudFront endpoint</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dtfsb7voqy76q.cloudfront.net</p>
+         */
+        public Builder cloudFrontEndpoint(String cloudFrontEndpoint) {
+            this.cloudFrontEndpoint = cloudFrontEndpoint;
+            return this;
+        }
+
+        /**
+         * <p>token</p>
+         * 
+         * <strong>example:</strong>
+         * <p>@test-s3-access/ABS</p>
+         */
+        public Builder cloudFrontToken(String cloudFrontToken) {
+            this.cloudFrontToken = cloudFrontToken;
+            return this;
+        }
+
+        /**
+         * <p>The compression type. Valid values: none, snappy, and gzip.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -380,6 +502,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
+         * <p>The encoding type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -391,7 +514,10 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * endTime.
+         * <p>The files modified before a specific time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714360481</p>
          */
         public Builder endTime(Long endTime) {
             this.endTime = endTime;
@@ -399,7 +525,22 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
+         * <p>s3 endpoint</p>
+         * 
+         * <strong>example:</strong>
+         * <p>s3.us-east-1.amazonaws.com</p>
+         */
+        public Builder endpoint(String endpoint) {
+            this.endpoint = endpoint;
+            return this;
+        }
+
+        /**
+         * <p>The format.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;type&quot;: &quot;line&quot;}</p>
          */
         public Builder format(java.util.Map<String, ?> format) {
             this.format = format;
@@ -407,6 +548,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
+         * <p>The interval for checking new files.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -418,7 +560,10 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * pattern.
+         * <p>The regex filter for file paths.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>.*</p>
          */
         public Builder pattern(String pattern) {
             this.pattern = pattern;
@@ -426,7 +571,10 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * prefix.
+         * <p>The prefix filter for file paths.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>prefix</p>
          */
         public Builder prefix(String prefix) {
             this.prefix = prefix;
@@ -434,7 +582,21 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * startTime.
+         * <p>The ID of the write processor.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ingest-processor-1756802123-953901</p>
+         */
+        public Builder processorId(String processorId) {
+            this.processorId = processorId;
+            return this;
+        }
+
+        /**
+         * <p>The files modified after a specific time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714274081</p>
          */
         public Builder startTime(Long startTime) {
             this.startTime = startTime;
@@ -442,7 +604,10 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * tagPackId.
+         * <p>Specifies whether contextual browsing is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder tagPackId(Boolean tagPackId) {
             this.tagPackId = tagPackId;
@@ -450,7 +615,10 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * timeField.
+         * <p>The time field to extract.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><strong>time</strong></p>
          */
         public Builder timeField(String timeField) {
             this.timeField = timeField;
@@ -458,7 +626,10 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * timeFormat.
+         * <p>The format of the time field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>yyyy-MM-dd HH:mm:ss</p>
          */
         public Builder timeFormat(String timeFormat) {
             this.timeFormat = timeFormat;
@@ -466,7 +637,10 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * timePattern.
+         * <p>The regex used to extract the time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[0-9]{0,2}/[0-9a-zA-Z]+/[0-9:,]+</p>
          */
         public Builder timePattern(String timePattern) {
             this.timePattern = timePattern;
@@ -474,7 +648,10 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * timeZone.
+         * <p>The partition of the time field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>GMT+08:00</p>
          */
         public Builder timeZone(String timeZone) {
             this.timeZone = timeZone;
@@ -482,10 +659,21 @@ public class S3IngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * useAwsSQSOnly.
+         * <p>Specifies whether to use only SQS to fetch new files.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder useAwsSQSOnly(Boolean useAwsSQSOnly) {
             this.useAwsSQSOnly = useAwsSQSOnly;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to use CloudFront.</p>
+         */
+        public Builder useCloudFront(Boolean useCloudFront) {
+            this.useCloudFront = useCloudFront;
             return this;
         }
 

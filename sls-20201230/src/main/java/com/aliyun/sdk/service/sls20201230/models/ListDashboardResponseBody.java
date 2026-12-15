@@ -67,7 +67,7 @@ public class ListDashboardResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the dashboard.</p>
+         * <p>The dashboards.</p>
          */
         public Builder dashboardItems(java.util.List<DashboardItems> dashboardItems) {
             this.dashboardItems = dashboardItems;
@@ -75,7 +75,7 @@ public class ListDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried dashboards. Each dashboard in the array is specified by dashboardName.</p>
+         * <p>The list of dashboard names, corresponding to dashboardName.</p>
          */
         public Builder dashboards(java.util.List<String> dashboards) {
             this.dashboards = dashboards;
@@ -154,7 +154,7 @@ public class ListDashboardResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The dashboard ID. The ID must be unique in a project. Fuzzy search is supported. For example, if you enter da, all dashboards whose IDs start with da are queried.</p>
+             * <p>The dashboard ID. The dashboard ID is unique within a Project and cannot be duplicated. Fuzzy match is supported. For example, if you enter da, all dashboards whose names start with da are returned.</p>
              * 
              * <strong>example:</strong>
              * <p>dashboard-1609294922657-434834</p>
@@ -165,7 +165,10 @@ public class ListDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * description.
+             * <p>The description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>tablet_ai</p>
              */
             public Builder description(String description) {
                 this.description = description;

@@ -179,7 +179,10 @@ public class ETLConfiguration extends TeaModel {
         } 
 
         /**
-         * accessKeyId.
+         * <p>The AccessKey ID authorized to read the source Logstore. This parameter is required. Enter an empty string when you use role-based authorization.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>W1exxxxxxxxxiEv9QHtuwfkP</p>
          */
         public Builder accessKeyId(String accessKeyId) {
             this.accessKeyId = accessKeyId;
@@ -187,7 +190,10 @@ public class ETLConfiguration extends TeaModel {
         }
 
         /**
-         * accessKeySecret.
+         * <p>The AccessKey Secret authorized to read the source Logstore. This parameter is required. Enter an empty string when you use role-based authorization.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xxxxxxxxxxx</p>
          */
         public Builder accessKeySecret(String accessKeySecret) {
             this.accessKeySecret = accessKeySecret;
@@ -195,10 +201,11 @@ public class ETLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The start timestamp for data transformation, accurate to seconds. This parameter is required. Enter 0 to start consumption from the earliest log received in the source Logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>1714274900</p>
+         * <p>0</p>
          */
         public Builder fromTime(Long fromTime) {
             this.fromTime = fromTime;
@@ -206,7 +213,10 @@ public class ETLConfiguration extends TeaModel {
         }
 
         /**
-         * lang.
+         * <p>The data transformation syntax type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SPL</p>
          */
         public Builder lang(String lang) {
             this.lang = lang;
@@ -214,6 +224,7 @@ public class ETLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The name of the source Logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -225,7 +236,10 @@ public class ETLConfiguration extends TeaModel {
         }
 
         /**
-         * parameters.
+         * <p>The advanced parameter settings.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>config.vpc.vpc_id.test1：vpc-uf6mskb0b****n9yj</p>
          */
         public Builder parameters(java.util.Map<String, ?> parameters) {
             this.parameters = parameters;
@@ -233,6 +247,7 @@ public class ETLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The ARN of the role authorized to read the source Logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -244,10 +259,13 @@ public class ETLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The transformation script.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>e_set(&quot;key&quot;,&quot;value&quot;)</p>
+         * <ul>
+         * <li>| extend key=&quot;value&quot;</li>
+         * </ul>
          */
         public Builder script(String script) {
             this.script = script;
@@ -255,6 +273,7 @@ public class ETLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The list of destinations for transformation results.</p>
          * <p>This parameter is required.</p>
          */
         public Builder sinks(java.util.List<ETLConfigurationSink> sinks) {
@@ -263,10 +282,11 @@ public class ETLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The end timestamp for data transformation, accurate to seconds. This parameter is required. Enter 0 to continue consumption until it is manually stopped.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>1714274970</p>
+         * <p>0</p>
          */
         public Builder toTime(Long toTime) {
             this.toTime = toTime;

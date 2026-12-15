@@ -132,6 +132,7 @@ public class CreateOSSIngestionRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +145,7 @@ public class CreateOSSIngestionRequest extends Request {
         }
 
         /**
-         * <p>The configuration of the OSS data import job.</p>
+         * <p>The OSS import configuration.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(OSSIngestionConfiguration configuration) {
@@ -155,6 +156,9 @@ public class CreateOSSIngestionRequest extends Request {
 
         /**
          * <p>The description of the job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Job description</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);
@@ -163,8 +167,11 @@ public class CreateOSSIngestionRequest extends Request {
         }
 
         /**
-         * <p>The display name of the job.</p>
+         * <p>The display name.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OSS Import</p>
          */
         public Builder displayName(String displayName) {
             this.putBodyParameter("displayName", displayName);
@@ -173,7 +180,13 @@ public class CreateOSSIngestionRequest extends Request {
         }
 
         /**
-         * <p>The name of the OSS data import job.</p>
+         * <p>The name of the job. The name must meet the following requirements:</p>
+         * <ul>
+         * <li>The name must be unique within the same project.</li>
+         * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
+         * <li>The name must start and end with a lowercase letter or a digit.</li>
+         * <li>The name must be 4 to 64 characters in length.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -186,7 +199,7 @@ public class CreateOSSIngestionRequest extends Request {
         }
 
         /**
-         * <p>The scheduling type. By default, you do not need to specify this parameter. If you want to import data at regular intervals, such as importing data every Monday at 08: 00., you can specify a cron expression.</p>
+         * <p>The scheduling type. You do not need to specify this parameter in most cases. If you have strict scheduling requirements, such as importing data at 08:00 every Monday, you can use a cron expression.</p>
          */
         public Builder schedule(Schedule schedule) {
             this.putBodyParameter("schedule", schedule);

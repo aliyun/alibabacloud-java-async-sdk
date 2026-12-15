@@ -80,7 +80,10 @@ public class PolicyConfiguration extends TeaModel {
         } 
 
         /**
-         * actionPolicyId.
+         * <p>The action policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example_action_policy</p>
          */
         public Builder actionPolicyId(String actionPolicyId) {
             this.actionPolicyId = actionPolicyId;
@@ -88,7 +91,10 @@ public class PolicyConfiguration extends TeaModel {
         }
 
         /**
-         * alertPolicyId.
+         * <p>The alert policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sls.builtin.dynamic</p>
          */
         public Builder alertPolicyId(String alertPolicyId) {
             this.alertPolicyId = alertPolicyId;
@@ -96,7 +102,10 @@ public class PolicyConfiguration extends TeaModel {
         }
 
         /**
-         * repeatInterval.
+         * <p>The repeat interval.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10m</p>
          */
         public Builder repeatInterval(String repeatInterval) {
             this.repeatInterval = repeatInterval;

@@ -129,7 +129,7 @@ public class PutLogsRequest extends Request {
         }
 
         /**
-         * <p>The compressed Protobuf data.</p>
+         * <p>The compressed log data in PB format.</p>
          */
         public Builder body(LogGroup body) {
             this.putBodyParameter("body", body);
@@ -138,7 +138,7 @@ public class PutLogsRequest extends Request {
         }
 
         /**
-         * <p>The compression format. lz4 and gzip are supported.</p>
+         * <p>The log compression type. Valid values: lz4 and gzip.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

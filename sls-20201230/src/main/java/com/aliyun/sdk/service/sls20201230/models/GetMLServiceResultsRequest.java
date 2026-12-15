@@ -101,13 +101,7 @@ public class GetMLServiceResultsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the service.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li>sls_builtin_service_trace_rca: service name for high-latency trace analysis.</li>
-         * <li>sls_builtin_service_log_struct: service name for NER tasks on logs.</li>
-         * <li>sls_builtin_service_metric_anomaly: service name for single-dimension anomaly detection on time series.</li>
-         * </ul>
+         * <p>The service name.</p>
          * 
          * <strong>example:</strong>
          * <p>sls_builtin_service_log_struct</p>
@@ -119,7 +113,14 @@ public class GetMLServiceResultsRequest extends Request {
         }
 
         /**
-         * allowBuiltin.
+         * <p>Specifies whether the request is allowed to use system built-in services. Valid values:</p>
+         * <ul>
+         * <li>true: The request is allowed to use system built-in services.</li>
+         * <li>false: The request is not allowed to use system built-in services.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder allowBuiltin(Boolean allowBuiltin) {
             this.putQueryParameter("allowBuiltin", allowBuiltin);
@@ -128,7 +129,7 @@ public class GetMLServiceResultsRequest extends Request {
         }
 
         /**
-         * body.
+         * <p>The request struct.</p>
          */
         public Builder body(MLServiceAnalysisParam body) {
             this.putBodyParameter("body", body);
@@ -137,7 +138,7 @@ public class GetMLServiceResultsRequest extends Request {
         }
 
         /**
-         * <p>The version of the algorithm. The algorithm varies based on the version.</p>
+         * <p>The version number of the algorithm. Different versions correspond to different algorithms.</p>
          * 
          * <strong>example:</strong>
          * <p>v1</p>

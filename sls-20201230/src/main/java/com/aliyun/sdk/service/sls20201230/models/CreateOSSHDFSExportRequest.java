@@ -122,7 +122,7 @@ public class CreateOSSHDFSExportRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ali-test-project</p>
+         * <p>my-project</p>
          */
         public Builder project(String project) {
             this.putHostParameter("project", project);
@@ -131,7 +131,7 @@ public class CreateOSSHDFSExportRequest extends Request {
         }
 
         /**
-         * <p>The configuration details of the job.</p>
+         * <p>The job configuration.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(OSSExportConfiguration configuration) {
@@ -142,6 +142,9 @@ public class CreateOSSHDFSExportRequest extends Request {
 
         /**
          * <p>The description of the job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Create an OSS-HDFS data shipping job</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);
@@ -154,7 +157,7 @@ public class CreateOSSHDFSExportRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ali-test-oss-hdfs-job</p>
+         * <p>my-oss-hdfs-job</p>
          */
         public Builder displayName(String displayName) {
             this.putBodyParameter("displayName", displayName);
@@ -163,11 +166,17 @@ public class CreateOSSHDFSExportRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier of the OSS data shipping job.</p>
+         * <p>The name of the job. The naming rules are as follows:</p>
+         * <p>The name must be unique within the same project.</p>
+         * <ul>
+         * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
+         * <li>The name must start and end with a lowercase letter or a digit.</li>
+         * <li>The name must be 4 to 64 characters in length.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>job-123456789-123456</p>
+         * <p>export-osshdfs-1234567890-123456</p>
          */
         public Builder name(String name) {
             this.putBodyParameter("name", name);

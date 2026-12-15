@@ -102,7 +102,7 @@ public class UpdateMetricStoreProcessorRequest extends Request {
         }
 
         /**
-         * <p>The name of the Metricstore.</p>
+         * <p>The name of the MetricStore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class UpdateMetricStoreProcessorRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the ingest processor.</p>
+         * <p>The ID of the write processor.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

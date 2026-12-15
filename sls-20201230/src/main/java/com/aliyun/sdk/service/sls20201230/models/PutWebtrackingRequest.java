@@ -158,9 +158,9 @@ public class PutWebtrackingRequest extends Request {
         }
 
         /**
-         * <p>The logs. Each element is a JSON object that indicates a log.</p>
+         * <p>The list of log entries. Each element is a JSON object that represents a log entry.</p>
          * <blockquote>
-         * <p> <strong>Note</strong>: The time in a log that is collected by using the web tracking feature is the time at which Simple Log Service receives the log. You do not need to configure the <strong>time</strong> field for each log. If this field exists, it is overwritten by the time at which Simple Log Service receives the log.</p>
+         * <p><strong>Note</strong> The time of a log entry collected by Web Tracking is the time when the log entry reaches the server. You do not need to specify the <strong>time</strong> field in each log entry. If this field exists, it is overwritten by the server with the arrival time of the log entry.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          */
@@ -171,7 +171,7 @@ public class PutWebtrackingRequest extends Request {
         }
 
         /**
-         * <p>The source of the logs.</p>
+         * <p>The source of the log.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -184,7 +184,13 @@ public class PutWebtrackingRequest extends Request {
         }
 
         /**
-         * <p>The tags of the logs.</p>
+         * <p>The tags.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;tag1&quot;: &quot;value1&quot;,
+         *     &quot;tag2&quot;: &quot;value2&quot;
+         * }</p>
          */
         public Builder tags(java.util.Map<String, String> tags) {
             this.putBodyParameter("__tags__", tags);
@@ -193,7 +199,7 @@ public class PutWebtrackingRequest extends Request {
         }
 
         /**
-         * <p>The topic of the logs.</p>
+         * <p>The topic of the log.</p>
          * 
          * <strong>example:</strong>
          * <p>topic</p>

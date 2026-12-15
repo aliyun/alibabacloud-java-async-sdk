@@ -151,7 +151,10 @@ public class ETLConfigurationSink extends TeaModel {
         } 
 
         /**
-         * accessKeyId.
+         * <p>The AccessKey ID authorized to write to the destination logstore.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NWzSovGxxxxxxxZoMDTmPndT</p>
          */
         public Builder accessKeyId(String accessKeyId) {
             this.accessKeyId = accessKeyId;
@@ -159,7 +162,10 @@ public class ETLConfigurationSink extends TeaModel {
         }
 
         /**
-         * accessKeySecret.
+         * <p>The AccessKey Secret authorized to write to the destination logstore.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xxxxxxxxxxxxxx</p>
          */
         public Builder accessKeySecret(String accessKeySecret) {
             this.accessKeySecret = accessKeySecret;
@@ -167,7 +173,7 @@ public class ETLConfigurationSink extends TeaModel {
         }
 
         /**
-         * datasets.
+         * <p>The result sets to write.</p>
          */
         public Builder datasets(java.util.List<String> datasets) {
             this.datasets = datasets;
@@ -175,7 +181,10 @@ public class ETLConfigurationSink extends TeaModel {
         }
 
         /**
-         * endpoint.
+         * <p>The endpoint of the region where the destination project is located.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou.log.aliyuncs.com</p>
          */
         public Builder endpoint(String endpoint) {
             this.endpoint = endpoint;
@@ -183,6 +192,7 @@ public class ETLConfigurationSink extends TeaModel {
         }
 
         /**
+         * <p>The destination logstore name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -194,6 +204,7 @@ public class ETLConfigurationSink extends TeaModel {
         }
 
         /**
+         * <p>The output destination name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -205,6 +216,7 @@ public class ETLConfigurationSink extends TeaModel {
         }
 
         /**
+         * <p>The destination project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -216,6 +228,7 @@ public class ETLConfigurationSink extends TeaModel {
         }
 
         /**
+         * <p>The ARN of the role authorized to write to the destination logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -176,7 +176,7 @@ public class UpsertCollectionPolicyRequest extends Request {
         } 
 
         /**
-         * <p>The configurations of centralized storage.</p>
+         * <p>The centralized shipping configuration.</p>
          */
         public Builder centralizeConfig(CentralizeConfig centralizeConfig) {
             this.putBodyParameter("centralizeConfig", centralizeConfig);
@@ -185,7 +185,7 @@ public class UpsertCollectionPolicyRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable centralized storage. Default value: false.</p>
+         * <p>Specifies whether to enable centralized shipping. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -197,7 +197,7 @@ public class UpsertCollectionPolicyRequest extends Request {
         }
 
         /**
-         * <p>The code of the log type.</p>
+         * <p>The log type code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -210,7 +210,7 @@ public class UpsertCollectionPolicyRequest extends Request {
         }
 
         /**
-         * <p>The data configurations. The configuration is returned only for global logs. For example, if productCode is set to sls, the configuration is returned.</p>
+         * <p>The data configuration. This parameter can be configured only when the log type is a global log type. For example, when productCode is sls, this parameter specifies the region to which global logs are collected during the initial configuration.</p>
          */
         public Builder dataConfig(DataConfig dataConfig) {
             this.putBodyParameter("dataConfig", dataConfig);
@@ -219,7 +219,7 @@ public class UpsertCollectionPolicyRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the policy.</p>
+         * <p>Specifies whether to enable the feature.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -232,7 +232,7 @@ public class UpsertCollectionPolicyRequest extends Request {
         }
 
         /**
-         * <p>The configurations of the policy.</p>
+         * <p>The collection rule configuration.</p>
          * <p>This parameter is required.</p>
          */
         public Builder policyConfig(PolicyConfig policyConfig) {
@@ -242,7 +242,7 @@ public class UpsertCollectionPolicyRequest extends Request {
         }
 
         /**
-         * <p>The name must meet the following requirements:</p>
+         * <p>The policy name. The name must meet the following rules:</p>
          * <ul>
          * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
          * <li>The name must start with a letter.</li>
@@ -260,7 +260,7 @@ public class UpsertCollectionPolicyRequest extends Request {
         }
 
         /**
-         * <p>The code of the service.</p>
+         * <p>The product code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -273,7 +273,7 @@ public class UpsertCollectionPolicyRequest extends Request {
         }
 
         /**
-         * <p>The configurations of the resource directory. The account must have activated the resource directory and be a management account or a delegated administrator of the resource directory.</p>
+         * <p>The resource directory configuration. The account must have Resource Directory enabled and act as the management account or a delegated administrator.</p>
          */
         public Builder resourceDirectory(ResourceDirectory resourceDirectory) {
             this.putBodyParameter("resourceDirectory", resourceDirectory);
@@ -367,7 +367,7 @@ public class UpsertCollectionPolicyRequest extends Request {
             } 
 
             /**
-             * <p>The destination logstore for centralized storage. Make sure that the region of the destination logstore is consistent with the region specified by destRegion and the destination logstore belongs to the destination project specified by destProject.</p>
+             * <p>The destination Logstore for centralized shipping. The region of the Logstore must be the same as the value of destRegion, and the Logstore must belong to the destProject project.</p>
              * 
              * <strong>example:</strong>
              * <p>your-sls-logstore-in-beijing</p>
@@ -378,7 +378,7 @@ public class UpsertCollectionPolicyRequest extends Request {
             }
 
             /**
-             * <p>The destination project for centralized storage. Make sure that the region of the destination project is consistent with the region specified by destRegion.</p>
+             * <p>The destination project for centralized shipping. The region of the project must be the same as the value of destRegion.</p>
              * 
              * <strong>example:</strong>
              * <p>your-sls-project-in-beijing</p>
@@ -389,7 +389,7 @@ public class UpsertCollectionPolicyRequest extends Request {
             }
 
             /**
-             * <p>The destination region for centralized storage.</p>
+             * <p>The destination region for centralized shipping.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing</p>
@@ -400,10 +400,10 @@ public class UpsertCollectionPolicyRequest extends Request {
             }
 
             /**
-             * <p>The data retention period for centralized storage. Unit: days. This parameter takes effect only when you use an existing logstore for centralized storage.</p>
+             * <p>The data retention period in days for the destination Logstore of centralized shipping. This parameter takes effect only when the destination Logstore does not exist and is created for the first time.</p>
              * 
              * <strong>example:</strong>
-             * <p>your-sls-logstore-ttl</p>
+             * <p>7</p>
              */
             public Builder destTTL(Integer destTTL) {
                 this.destTTL = destTTL;
@@ -457,7 +457,7 @@ public class UpsertCollectionPolicyRequest extends Request {
             } 
 
             /**
-             * <p>The region for storing the global logs that are collected for the first time.</p>
+             * <p>The region to which global logs are collected. This parameter can be configured only when the log type is a global log type. For example, when productCode is sls, this parameter specifies the region to which global logs are collected during the initial configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing</p>
@@ -554,7 +554,7 @@ public class UpsertCollectionPolicyRequest extends Request {
             } 
 
             /**
-             * <p>The IDs of the instances. This parameter takes effect only when resourceMode is set to instanceMode. Logs are collected only from instances that use the specified IDs.</p>
+             * <p>The collection of instance IDs. This parameter takes effect only when resourceMode is set to instanceMode. Only instances whose IDs are in this collection are collected.</p>
              */
             public Builder instanceIds(java.util.List<String> instanceIds) {
                 this.instanceIds = instanceIds;
@@ -562,7 +562,7 @@ public class UpsertCollectionPolicyRequest extends Request {
             }
 
             /**
-             * <p>The regions of the instances. This parameter takes effect only when resourceMode is set to attributeMode. Wildcard characters are supported. If you leave this parameter empty, region-based filtering is not performed. The system considers that all instances are matched. If you specify a value for this parameter, logs of instances that reside in the specified regions are collected. Logs are collected from an instance only if the resource tags and region of the instance match the specified conditions.</p>
+             * <p>The collection of regions to which the instances belong. This parameter takes effect only when resourceMode is set to attributeMode and supports wildcards. If this parameter is an empty array, no region-based filtering is applied, and all instances meet this filtering condition. Otherwise, only instances in the specified regions are collected. This parameter and resourceTags work together. An instance is collected only when it meets both conditions.</p>
              */
             public Builder regions(java.util.List<String> regions) {
                 this.regions = regions;
@@ -570,7 +570,7 @@ public class UpsertCollectionPolicyRequest extends Request {
             }
 
             /**
-             * <p>The resource collection mode. Valid values: all, attributeMode, and instanceMode. The value all specifies that logs of all instances within your account are collected to the default logstore. The value attributeMode specifies that logs are collected based on the regions of instances and resource tags. The value instanceMode specifies that logs are collected based on instance IDs.</p>
+             * <p>The resource collection mode. If this parameter is set to all, all instances under the account are collected to the default Logstore. If this parameter is set to attributeMode, filtering is performed based on the region property and resource tags of the instances. If this parameter is set to instanceMode, filtering is performed based on the instance IDs.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -582,10 +582,10 @@ public class UpsertCollectionPolicyRequest extends Request {
             }
 
             /**
-             * <p>The resource tags. This parameter takes effect only when resourceMode is set to attributeMode. If you leave this parameter empty, resource tag-based filtering is not performed. The system considers that all instances are matched. If you specify a value for this parameter, logs of instances that use the specified resource tags are collected. Logs are collected from an instance only if the resource tags and region of the instance match the specified conditions.</p>
+             * <p>The resource tags. This parameter takes effect only when resourceMode is set to attributeMode. If this parameter is empty, no tag-based filtering is applied, and all instances meet this filtering condition. Otherwise, only instances that match all the specified resource tags are collected. This parameter and regions work together. An instance is collected only when it meets both conditions.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;tag1&quot;:&quot;value1&quot;,“tag2&quot;:&quot;value2&quot;}</p>
+             * <p>{&quot;tag1&quot;:&quot;value1&quot;,&quot;tag2&quot;:&quot;value2&quot;}</p>
              */
             public Builder resourceTags(java.util.Map<String, ?> resourceTags) {
                 this.resourceTags = resourceTags;
@@ -652,7 +652,7 @@ public class UpsertCollectionPolicyRequest extends Request {
             } 
 
             /**
-             * <p>The mode of the resource directory. Valid values: all and custom.</p>
+             * <p>The account group type in the resource directory. Supports the all mode and the custom mode.</p>
              * 
              * <strong>example:</strong>
              * <p>all,custom</p>
@@ -663,7 +663,7 @@ public class UpsertCollectionPolicyRequest extends Request {
             }
 
             /**
-             * <p>The members. If accountGroupType is set to custom, the members are returned.</p>
+             * <p>The list of member accounts when the resource directory is configured in custom mode.</p>
              */
             public Builder members(java.util.List<String> members) {
                 this.members = members;

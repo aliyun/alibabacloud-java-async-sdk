@@ -74,7 +74,11 @@ public class PutProjectTransferAccelerationRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-project</p>
          */
         public Builder project(String project) {
             this.putHostParameter("project", project);
@@ -83,7 +87,7 @@ public class PutProjectTransferAccelerationRequest extends Request {
         }
 
         /**
-         * <p>Whether to enable transfer acceleration.</p>
+         * <p>Specifies whether to enable transfer acceleration.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

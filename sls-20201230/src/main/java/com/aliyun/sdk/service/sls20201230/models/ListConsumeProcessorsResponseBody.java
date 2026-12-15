@@ -80,7 +80,7 @@ public class ListConsumeProcessorsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of consumption processors for offset.</p>
+         * <p>The number of consume processors returned in the current response.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -91,7 +91,7 @@ public class ListConsumeProcessorsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of consumption processor information.</p>
+         * <p>The list of consume processors.</p>
          */
         public Builder processors(java.util.List<ConsumeProcessor> processors) {
             this.processors = processors;
@@ -99,7 +99,7 @@ public class ListConsumeProcessorsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of consumption processors that meet the query conditions.</p>
+         * <p>The total number of consume processors that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

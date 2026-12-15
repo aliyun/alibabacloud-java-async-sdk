@@ -148,6 +148,7 @@ public class MaxComputeExport extends TeaModel {
         } 
 
         /**
+         * <p>The MaxCompute data shipping configuration.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(MaxComputeExportConfiguration configuration) {
@@ -156,7 +157,10 @@ public class MaxComputeExport extends TeaModel {
         }
 
         /**
-         * createTime.
+         * <p>The time when the job was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1718787534</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -164,7 +168,10 @@ public class MaxComputeExport extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>job description</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MaxComputeExport</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -172,10 +179,11 @@ public class MaxComputeExport extends TeaModel {
         }
 
         /**
+         * <p>job displayName</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>odpsexport-test</p>
+         * <p>MaxComputeExport</p>
          */
         public Builder displayName(String displayName) {
             this.displayName = displayName;
@@ -183,7 +191,10 @@ public class MaxComputeExport extends TeaModel {
         }
 
         /**
-         * lastModifiedTime.
+         * <p>The time when the job was last modified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1718787681</p>
          */
         public Builder lastModifiedTime(Long lastModifiedTime) {
             this.lastModifiedTime = lastModifiedTime;
@@ -191,10 +202,11 @@ public class MaxComputeExport extends TeaModel {
         }
 
         /**
+         * <p>job name</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>export-general-1714033191-584993-hcl</p>
+         * <p>MaxComputeExport</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -202,7 +214,10 @@ public class MaxComputeExport extends TeaModel {
         }
 
         /**
-         * scheduleId.
+         * <p>The job ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c7f01719d9feb105fc9d8df92af62010</p>
          */
         public Builder scheduleId(String scheduleId) {
             this.scheduleId = scheduleId;
@@ -210,7 +225,10 @@ public class MaxComputeExport extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The status of the data shipping job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RUNNING</p>
          */
         public Builder status(String status) {
             this.status = status;

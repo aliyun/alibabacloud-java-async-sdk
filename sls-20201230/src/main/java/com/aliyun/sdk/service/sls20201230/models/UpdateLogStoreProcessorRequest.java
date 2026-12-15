@@ -89,7 +89,7 @@ public class UpdateLogStoreProcessorRequest extends Request {
         } 
 
         /**
-         * <p>The name of the project.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class UpdateLogStoreProcessorRequest extends Request {
         }
 
         /**
-         * <p>The name of the Logstore.</p>
+         * <p>The Logstore name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class UpdateLogStoreProcessorRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the ingest processor.</p>
+         * <p>The identifier of the write processor.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

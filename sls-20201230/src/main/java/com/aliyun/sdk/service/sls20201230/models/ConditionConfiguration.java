@@ -67,7 +67,10 @@ public class ConditionConfiguration extends TeaModel {
         } 
 
         /**
-         * condition.
+         * <p>The evaluate expression.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cnt &gt; 100</p>
          */
         public Builder condition(String condition) {
             this.condition = condition;
@@ -75,7 +78,10 @@ public class ConditionConfiguration extends TeaModel {
         }
 
         /**
-         * countCondition.
+         * <p>The number of entries that match the evaluate expression to return.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><strong>count</strong> &gt; 5</p>
          */
         public Builder countCondition(String countCondition) {
             this.countCondition = countCondition;

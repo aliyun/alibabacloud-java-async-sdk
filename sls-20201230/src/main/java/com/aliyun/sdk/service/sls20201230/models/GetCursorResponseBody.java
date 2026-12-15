@@ -54,7 +54,7 @@ public class GetCursorResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The value of the cursor.</p>
+         * <p>The cursor value.</p>
          * 
          * <strong>example:</strong>
          * <p>MTQ0NzI5OTYwNjg5NjYzMjM1Ng==</p>

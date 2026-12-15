@@ -81,7 +81,15 @@ public class EncryptConf extends TeaModel {
         } 
 
         /**
+         * <p>Specifies whether to enable data encryption. Valid values:</p>
+         * <ul>
+         * <li>true</li>
+         * <li>false</li>
+         * </ul>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder enable(Boolean enable) {
             this.enable = enable;
@@ -89,7 +97,10 @@ public class EncryptConf extends TeaModel {
         }
 
         /**
-         * encrypt_type.
+         * <p>The encryption algorithm. Valid values: default and sm4. If enable is set to true, you must configure this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
          */
         public Builder encryptType(String encryptType) {
             this.encryptType = encryptType;
@@ -97,7 +108,10 @@ public class EncryptConf extends TeaModel {
         }
 
         /**
-         * user_cmk_info.
+         * <p>Optional. If you configure this parameter, the bring-your-own-key (BYOK) key is used. If you do not configure this parameter, the service key of Simple Log Service is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{    &quot;cmk_key_id&quot; : &quot;f5136b95-2420-ab31-xxxxxxxxx&quot;    &quot;arn&quot; :  &quot;acs:ram::13234:role/logsource&quot;    &quot;region_id&quot; : &quot;cn-hangzhou&quot;  }</p>
          */
         public Builder userCmkInfo(EncryptUserCmkConf userCmkInfo) {
             this.userCmkInfo = userCmkInfo;

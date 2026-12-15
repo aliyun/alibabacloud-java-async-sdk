@@ -83,7 +83,11 @@ public class EncryptUserCmkConf extends TeaModel {
         } 
 
         /**
+         * <p>The Alibaba Cloud Resource Name (ARN) of the Resource Access Management (RAM) role.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>acs:ram::13234:role/logsource</p>
          */
         public Builder arn(String arn) {
             this.arn = arn;
@@ -91,7 +95,11 @@ public class EncryptUserCmkConf extends TeaModel {
         }
 
         /**
+         * <p>The ID of the customer master key (CMK) if you use the bring-your-own-key (BYOK) key.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>f5136b95-2420-ab31-xxxxxxxxx</p>
          */
         public Builder cmkKeyId(String cmkKeyId) {
             this.cmkKeyId = cmkKeyId;
@@ -99,7 +107,11 @@ public class EncryptUserCmkConf extends TeaModel {
         }
 
         /**
+         * <p>The ID of the region where the CMK resides.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;

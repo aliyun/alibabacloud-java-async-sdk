@@ -17,6 +17,9 @@ import com.aliyun.sdk.gateway.sls.models.*;
  * <p>OSSIngestionConfigurationSource</p>
  */
 public class OSSIngestionConfigurationSource extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("advancedParameters")
+    private java.util.Map<String, ?> advancedParameters;
+
     @com.aliyun.core.annotation.NameInMap("bucket")
     @com.aliyun.core.annotation.Validation(required = true)
     private String bucket;
@@ -50,6 +53,9 @@ public class OSSIngestionConfigurationSource extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("prefix")
     private String prefix;
 
+    @com.aliyun.core.annotation.NameInMap("processorId")
+    private String processorId;
+
     @com.aliyun.core.annotation.NameInMap("restoreObjectEnabled")
     private Boolean restoreObjectEnabled;
 
@@ -79,6 +85,7 @@ public class OSSIngestionConfigurationSource extends TeaModel {
     private Boolean useMetaIndex;
 
     private OSSIngestionConfigurationSource(Builder builder) {
+        this.advancedParameters = builder.advancedParameters;
         this.bucket = builder.bucket;
         this.compressionCodec = builder.compressionCodec;
         this.encoding = builder.encoding;
@@ -88,6 +95,7 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         this.interval = builder.interval;
         this.pattern = builder.pattern;
         this.prefix = builder.prefix;
+        this.processorId = builder.processorId;
         this.restoreObjectEnabled = builder.restoreObjectEnabled;
         this.roleARN = builder.roleARN;
         this.startTime = builder.startTime;
@@ -109,6 +117,13 @@ public class OSSIngestionConfigurationSource extends TeaModel {
 
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return advancedParameters
+     */
+    public java.util.Map<String, ?> getAdvancedParameters() {
+        return this.advancedParameters;
     }
 
     /**
@@ -175,6 +190,13 @@ public class OSSIngestionConfigurationSource extends TeaModel {
     }
 
     /**
+     * @return processorId
+     */
+    public String getProcessorId() {
+        return this.processorId;
+    }
+
+    /**
      * @return restoreObjectEnabled
      */
     public Boolean getRestoreObjectEnabled() {
@@ -238,6 +260,7 @@ public class OSSIngestionConfigurationSource extends TeaModel {
     }
 
     public static final class Builder {
+        private java.util.Map<String, ?> advancedParameters; 
         private String bucket; 
         private String compressionCodec; 
         private String encoding; 
@@ -247,6 +270,7 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         private String interval; 
         private String pattern; 
         private String prefix; 
+        private String processorId; 
         private Boolean restoreObjectEnabled; 
         private String roleARN; 
         private Long startTime; 
@@ -261,6 +285,7 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         } 
 
         private Builder(OSSIngestionConfigurationSource model) {
+            this.advancedParameters = model.advancedParameters;
             this.bucket = model.bucket;
             this.compressionCodec = model.compressionCodec;
             this.encoding = model.encoding;
@@ -270,6 +295,7 @@ public class OSSIngestionConfigurationSource extends TeaModel {
             this.interval = model.interval;
             this.pattern = model.pattern;
             this.prefix = model.prefix;
+            this.processorId = model.processorId;
             this.restoreObjectEnabled = model.restoreObjectEnabled;
             this.roleARN = model.roleARN;
             this.startTime = model.startTime;
@@ -282,6 +308,18 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         } 
 
         /**
+         * <p>The advanced parameter settings.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;: &quot;test&quot;}</p>
+         */
+        public Builder advancedParameters(java.util.Map<String, ?> advancedParameters) {
+            this.advancedParameters = advancedParameters;
+            return this;
+        }
+
+        /**
+         * <p>oss bucket</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -293,6 +331,7 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
+         * <p>The compression type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -304,6 +343,7 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
+         * <p>The encoding type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -315,7 +355,10 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * endTime.
+         * <p>The files modified before a specific time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714360481</p>
          */
         public Builder endTime(Long endTime) {
             this.endTime = endTime;
@@ -323,6 +366,7 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
+         * <p>oss endpoint</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -334,7 +378,11 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
+         * <p>The format.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;type&quot;:&quot;Line&quot;}</p>
          */
         public Builder format(java.util.Map<String, ?> format) {
             this.format = format;
@@ -342,6 +390,7 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
+         * <p>The interval for checking new files.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -353,7 +402,10 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * pattern.
+         * <p>The regular expression filter for file paths.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>.*</p>
          */
         public Builder pattern(String pattern) {
             this.pattern = pattern;
@@ -361,7 +413,10 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * prefix.
+         * <p>The file path prefix filter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>prefix</p>
          */
         public Builder prefix(String prefix) {
             this.prefix = prefix;
@@ -369,7 +424,21 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * restoreObjectEnabled.
+         * <p>The ID of the write processor.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ingest-processor-1756802123-953901</p>
+         */
+        public Builder processorId(String processorId) {
+            this.processorId = processorId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to import archived files.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder restoreObjectEnabled(Boolean restoreObjectEnabled) {
             this.restoreObjectEnabled = restoreObjectEnabled;
@@ -377,7 +446,10 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * roleARN.
+         * <p>roleArn</p>
+         * 
+         * <strong>example:</strong>
+         * <p>acs:ram::12345:role/aliyunlogdefaultrole</p>
          */
         public Builder roleARN(String roleARN) {
             this.roleARN = roleARN;
@@ -385,7 +457,10 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * startTime.
+         * <p>The files modified after a specific time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714274081</p>
          */
         public Builder startTime(Long startTime) {
             this.startTime = startTime;
@@ -393,7 +468,10 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * tagPackId.
+         * <p>Specifies whether to enable contextual query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder tagPackId(Boolean tagPackId) {
             this.tagPackId = tagPackId;
@@ -401,7 +479,10 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * timeField.
+         * <p>The time field to extract.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><strong>time</strong></p>
          */
         public Builder timeField(String timeField) {
             this.timeField = timeField;
@@ -409,7 +490,10 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * timeFormat.
+         * <p>The format of the time field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>yyyy-MM-dd HH:mm:ss</p>
          */
         public Builder timeFormat(String timeFormat) {
             this.timeFormat = timeFormat;
@@ -417,7 +501,10 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * timePattern.
+         * <p>The regular expression used to extract the time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[0-9]{0,2}/[0-9a-zA-Z]+/[0-9:,]+</p>
          */
         public Builder timePattern(String timePattern) {
             this.timePattern = timePattern;
@@ -425,7 +512,10 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
-         * timeZone.
+         * <p>The time zone used for partitioning the time field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>GMT+08:00</p>
          */
         public Builder timeZone(String timeZone) {
             this.timeZone = timeZone;
@@ -433,6 +523,7 @@ public class OSSIngestionConfigurationSource extends TeaModel {
         }
 
         /**
+         * <p>Specifies whether to use the OSS metadata index.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

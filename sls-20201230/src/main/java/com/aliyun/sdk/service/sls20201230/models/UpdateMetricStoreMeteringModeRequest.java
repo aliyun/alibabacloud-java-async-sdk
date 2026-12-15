@@ -102,6 +102,7 @@ public class UpdateMetricStoreMeteringModeRequest extends Request {
         }
 
         /**
+         * <p>The name of the Metricstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,7 +115,7 @@ public class UpdateMetricStoreMeteringModeRequest extends Request {
         }
 
         /**
-         * <p>The billing mode. Default value: ChargeByFunction. Valid values: ChargeByFunction and ChargeByDataIngest.</p>
+         * <p>The billing method to switch to. ChargeByFunction indicates <a href="https://help.aliyun.com/document_detail/48220.html">pay-by-feature</a>, and ChargeByDataIngest indicates <a href="https://help.aliyun.com/document_detail/2365756.html">pay-by-ingested-data</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -133,6 +133,7 @@ public class UpdateScheduledSQLRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -145,6 +146,7 @@ public class UpdateScheduledSQLRequest extends Request {
         }
 
         /**
+         * <p>The unique name of an existing scheduled query job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -157,6 +159,7 @@ public class UpdateScheduledSQLRequest extends Request {
         }
 
         /**
+         * <p>The configuration of the job.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(ScheduledSQLConfiguration configuration) {
@@ -166,7 +169,10 @@ public class UpdateScheduledSQLRequest extends Request {
         }
 
         /**
-         * description.
+         * <p>The description of the job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Update scheduled SQL task</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);
@@ -175,6 +181,7 @@ public class UpdateScheduledSQLRequest extends Request {
         }
 
         /**
+         * <p>The display name of the job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -187,6 +194,7 @@ public class UpdateScheduledSQLRequest extends Request {
         }
 
         /**
+         * <p>The scheduling configuration of the job.</p>
          * <p>This parameter is required.</p>
          */
         public Builder schedule(Schedule schedule) {

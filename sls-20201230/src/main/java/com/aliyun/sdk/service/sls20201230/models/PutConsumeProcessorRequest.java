@@ -118,7 +118,11 @@ public class PutConsumeProcessorRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-project</p>
          */
         public Builder project(String project) {
             this.putHostParameter("project", project);
@@ -127,7 +131,7 @@ public class PutConsumeProcessorRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the consumption processor.</p>
+         * <p>The ID of the consume processor.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -140,7 +144,7 @@ public class PutConsumeProcessorRequest extends Request {
         }
 
         /**
-         * <p>Consumption processor configuration.</p>
+         * <p>The configuration of the consume processor.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(ConsumeProcessorConfiguration configuration) {
@@ -151,6 +155,9 @@ public class PutConsumeProcessorRequest extends Request {
 
         /**
          * <p>The description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Filter only GET requests</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);

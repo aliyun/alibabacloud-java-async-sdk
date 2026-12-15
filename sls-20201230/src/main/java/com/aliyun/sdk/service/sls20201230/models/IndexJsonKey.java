@@ -120,7 +120,10 @@ public class IndexJsonKey extends TeaModel {
         } 
 
         /**
-         * alias.
+         * <p>The alias.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>myAlias</p>
          */
         public Builder alias(String alias) {
             this.alias = alias;
@@ -128,7 +131,10 @@ public class IndexJsonKey extends TeaModel {
         }
 
         /**
-         * caseSensitive.
+         * <p>The case sensitivity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder caseSensitive(Boolean caseSensitive) {
             this.caseSensitive = caseSensitive;
@@ -136,7 +142,10 @@ public class IndexJsonKey extends TeaModel {
         }
 
         /**
-         * chn.
+         * <p>The inclusion of Chinese characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder chn(Boolean chn) {
             this.chn = chn;
@@ -144,7 +153,10 @@ public class IndexJsonKey extends TeaModel {
         }
 
         /**
-         * doc_value.
+         * <p>The statistics collection.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder docValue(Boolean docValue) {
             this.docValue = docValue;
@@ -152,7 +164,7 @@ public class IndexJsonKey extends TeaModel {
         }
 
         /**
-         * token.
+         * <p>The delimiter.</p>
          */
         public Builder token(java.util.List<String> token) {
             this.token = token;
@@ -160,6 +172,7 @@ public class IndexJsonKey extends TeaModel {
         }
 
         /**
+         * <p>The field type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -187,10 +187,17 @@ public class CreateLogtailPipelineConfigRequest extends Request {
         }
 
         /**
-         * <p>The aggregation plug-ins.</p>
+         * <p>The list of aggregator plugins.</p>
          * <blockquote>
-         * <p> This parameter takes effect only when extended plug-ins are used. You can use only one aggregation plug-in.</p>
+         * <p>Notice: This is valid only when extended processing plugins are used, and you can use at most one aggregator plugin.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[
+         *     {
+         *       &quot;type&quot;: &quot;aggregator_context&quot;
+         *     }
+         *   ]</p>
          */
         public Builder aggregators(java.util.List<java.util.Map<String, ?>> aggregators) {
             this.putBodyParameter("aggregators", aggregators);
@@ -201,16 +208,13 @@ public class CreateLogtailPipelineConfigRequest extends Request {
         /**
          * <p>The name of the configuration.</p>
          * <blockquote>
-         * <p> The name of the configuration must be unique in the project to which the configuration belongs. After the configuration is created, you cannot change the name of the configuration. The name must meet the following requirements:</p>
-         * </blockquote>
+         * <p>The configuration name must be unique within the project to which it belongs and cannot be modified after creation. The naming rules are as follows:</p>
          * <ul>
-         * <li><p>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</p>
-         * </li>
-         * <li><p>The name must start and end with a lowercase letter or a digit.</p>
-         * </li>
-         * <li><p>The name must be 2 to 128 characters in length.</p>
-         * </li>
+         * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
+         * <li>The name must start and end with a lowercase letter or a digit.</li>
+         * <li>The name must be 2 to 128 characters in length.</li>
          * </ul>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -223,9 +227,9 @@ public class CreateLogtailPipelineConfigRequest extends Request {
         }
 
         /**
-         * <p>The output plug-ins.</p>
+         * <p>The list of output plugins.</p>
          * <blockquote>
-         * <p> You can configure only one output plug-in.</p>
+         * <p>Notice: Currently, only one flusher_sls plugin is allowed.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          */
@@ -236,7 +240,14 @@ public class CreateLogtailPipelineConfigRequest extends Request {
         }
 
         /**
-         * <p>The global settings.</p>
+         * <p>The global configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;topicType&quot;: &quot;filepath&quot;,
+         *     &quot;topicFormat&quot;: &quot;/var/log/(.*).log&quot;,
+         *     &quot;enableTimestampNanosecond&quot;: false
+         *   }</p>
          */
         public Builder global(java.util.Map<String, ?> global) {
             this.putBodyParameter("global", global);
@@ -245,9 +256,9 @@ public class CreateLogtailPipelineConfigRequest extends Request {
         }
 
         /**
-         * <p>The input plug-ins.</p>
+         * <p>The list of input plugins.</p>
          * <blockquote>
-         * <p> You can configure only one input plug-in.</p>
+         * <p>Notice: Currently, you can configure only one input plugin.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          */
@@ -258,7 +269,7 @@ public class CreateLogtailPipelineConfigRequest extends Request {
         }
 
         /**
-         * <p>The sample log. You can specify multiple sample logs.</p>
+         * <p>The log sample. Multiple logs are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-06-14 11:13:29.796 | DEBUG    | <strong>main</strong>:<module>:1 - hello world</p>
@@ -270,24 +281,24 @@ public class CreateLogtailPipelineConfigRequest extends Request {
         }
 
         /**
-         * <p>The processing plug-ins.</p>
+         * <p>The list of processing plugins.</p>
          * <blockquote>
-         * <p> Logtail plug-ins for data processing are classified into native plug-ins and extended plug-ins. For more information, see <a href="https://help.aliyun.com/document_detail/64957.html">Overview of Logtail plug-ins for data processing</a>.</p>
+         * <p>Processing plugins are divided into native processing plugins and extended processing plugins. For more information, refer to <a href="https://help.aliyun.com/document_detail/64957.html">Processing plugins</a>.</p>
          * </blockquote>
          * <blockquote>
+         * <p>Notice: </p>
          * </blockquote>
+         * <blockquote>
          * <ul>
-         * <li><p>You can use native plug-ins only to collect text logs.</p>
-         * </li>
-         * <li><p>You cannot add native plug-ins and extended plug-ins at a time.</p>
-         * </li>
-         * <li><p>When you add native plug-ins, take note of the following items:</p>
-         * <ul>
-         * <li>You must add one of the following Logtail plug-ins for data processing as the first plug-in: Data Parsing (Regex Mode), Data Parsing (Delimiter Mode), Data Parsing (JSON Mode), Data Parsing (NGINX Mode), Data Parsing (Apache Mode), and Data Parsing (IIS Mode).</li>
-         * <li>After you add the first plug-in, you can add one Time Parsing plug-in, one Data Filtering plug-in, and multiple Data Masking plug-ins.</li>
+         * <li>Native plugins can only be used to collect text logs.</li>
+         * <li>You cannot add native plugins and extended plugins at the same time.</li>
+         * <li>When you use native plugins, the following requirements must be met:<ul>
+         * <li>The first processing plugin must be a regex parsing plugin, delimiter mode parsing plugin, JSON parsing plugin, NGINX mode parsing plugin, Apache mode parsing plugin, or IIS mode parsing plugin.</li>
+         * <li>Only one time parsing plugin, one filtering plugin, and multiple desensitization plugins are allowed after the first processing plugin.</li>
          * </ul>
          * </li>
          * </ul>
+         * </blockquote>
          */
         public Builder processors(java.util.List<java.util.Map<String, ?>> processors) {
             this.putBodyParameter("processors", processors);
@@ -296,7 +307,13 @@ public class CreateLogtailPipelineConfigRequest extends Request {
         }
 
         /**
-         * task.
+         * <p>The task configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;maxLogSize&quot;: 524288,
+         *     &quot;flushIntervalMs&quot;: 3000
+         * }</p>
          */
         public Builder task(java.util.Map<String, ?> task) {
             this.putBodyParameter("task", task);

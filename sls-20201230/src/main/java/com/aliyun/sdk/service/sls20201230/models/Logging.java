@@ -69,6 +69,7 @@ public class Logging extends TeaModel {
         } 
 
         /**
+         * <p>The settings of the service log feature.</p>
          * <p>This parameter is required.</p>
          */
         public Builder loggingDetails(java.util.List<LoggingDetails> loggingDetails) {
@@ -77,6 +78,7 @@ public class Logging extends TeaModel {
         }
 
         /**
+         * <p>The name of the project to which service logs are stored.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -148,6 +150,7 @@ public class Logging extends TeaModel {
             } 
 
             /**
+             * <p>The logstore name.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -159,6 +162,17 @@ public class Logging extends TeaModel {
             }
 
             /**
+             * <p>The type of the service logs. Valid values:</p>
+             * <ul>
+             * <li>consumergroup_log: the consumption delay logs of consumer groups.</li>
+             * <li>logtail_alarm: the alert logs of Logtail.</li>
+             * <li>operation_log: the operation logs. You are charged for operation logs.</li>
+             * <li>logtail_profile: the collection logs of Logtail.</li>
+             * <li>metering: the metering logs.</li>
+             * <li>logtail_status: the status logs of Logtail.</li>
+             * <li>scheduledsqlalert: the operational logs of scheduled SQL jobs.</li>
+             * <li>etl_alert: the operational logs of data transformation jobs.</li>
+             * </ul>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

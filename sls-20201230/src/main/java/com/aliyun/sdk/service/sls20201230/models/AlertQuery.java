@@ -218,7 +218,10 @@ public class AlertQuery extends TeaModel {
         } 
 
         /**
-         * chartTitle.
+         * <p>The chart title.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>chartExmaple</p>
          */
         public Builder chartTitle(String chartTitle) {
             this.chartTitle = chartTitle;
@@ -226,7 +229,10 @@ public class AlertQuery extends TeaModel {
         }
 
         /**
-         * dashboardId.
+         * <p>The dashboard ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dashboardExample</p>
          */
         public Builder dashboardId(String dashboardId) {
             this.dashboardId = dashboardId;
@@ -234,6 +240,7 @@ public class AlertQuery extends TeaModel {
         }
 
         /**
+         * <p>The end time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -245,7 +252,10 @@ public class AlertQuery extends TeaModel {
         }
 
         /**
-         * powerSqlMode.
+         * <p>Specifies whether Dedicated SQL is enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>auto</p>
          */
         public Builder powerSqlMode(String powerSqlMode) {
             this.powerSqlMode = powerSqlMode;
@@ -253,6 +263,7 @@ public class AlertQuery extends TeaModel {
         }
 
         /**
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -264,6 +275,7 @@ public class AlertQuery extends TeaModel {
         }
 
         /**
+         * <p>The query and analysis statement.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -277,6 +289,7 @@ public class AlertQuery extends TeaModel {
         }
 
         /**
+         * <p>The region.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -288,7 +301,10 @@ public class AlertQuery extends TeaModel {
         }
 
         /**
-         * roleArn.
+         * <p>The role ARN.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>acs:ram::1000000033065:role/aliyunfcserverlessdevsrole</p>
          */
         public Builder roleArn(String roleArn) {
             this.roleArn = roleArn;
@@ -296,6 +312,7 @@ public class AlertQuery extends TeaModel {
         }
 
         /**
+         * <p>The start time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -307,6 +324,7 @@ public class AlertQuery extends TeaModel {
         }
 
         /**
+         * <p>The store name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -318,6 +336,7 @@ public class AlertQuery extends TeaModel {
         }
 
         /**
+         * <p>The store type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -329,6 +348,7 @@ public class AlertQuery extends TeaModel {
         }
 
         /**
+         * <p>The time slice type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -340,7 +360,10 @@ public class AlertQuery extends TeaModel {
         }
 
         /**
-         * ui.
+         * <p>The frontend configuration for scenario-specific alerts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;{&quot;title&quot;:&quot;Business monitoring and alerting&quot;}&quot;</p>
          */
         public Builder ui(String ui) {
             this.ui = ui;

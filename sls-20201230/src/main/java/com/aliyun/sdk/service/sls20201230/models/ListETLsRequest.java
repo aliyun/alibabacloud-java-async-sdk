@@ -114,7 +114,10 @@ public class ListETLsRequest extends Request {
         }
 
         /**
-         * logstore.
+         * <p>The name of the Logstore.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ali-test-logstore</p>
          */
         public Builder logstore(String logstore) {
             this.putQueryParameter("logstore", logstore);
@@ -123,7 +126,10 @@ public class ListETLsRequest extends Request {
         }
 
         /**
-         * offset.
+         * <p>The starting row for the query. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder offset(Integer offset) {
             this.putQueryParameter("offset", offset);
@@ -132,7 +138,10 @@ public class ListETLsRequest extends Request {
         }
 
         /**
-         * size.
+         * <p>Specifies the number of data transformation jobs to return.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder size(Integer size) {
             this.putQueryParameter("size", size);

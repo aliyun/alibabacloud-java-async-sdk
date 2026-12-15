@@ -80,7 +80,7 @@ public class ListMachinesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of machines that are returned on the current page.</p>
+         * <p>The number of machines returned on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -91,7 +91,7 @@ public class ListMachinesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The machines that are returned.</p>
+         * <p>The list of machine information returned.</p>
          */
         public Builder machines(java.util.List<Machine> machines) {
             this.machines = machines;

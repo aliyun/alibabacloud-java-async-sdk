@@ -59,11 +59,11 @@ public class DeleteLoggingRequest extends Request {
         } 
 
         /**
-         * <p>Project名称。</p>
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ali-test-project</p>
+         * <p>test-project</p>
          */
         public Builder project(String project) {
             this.putHostParameter("project", project);

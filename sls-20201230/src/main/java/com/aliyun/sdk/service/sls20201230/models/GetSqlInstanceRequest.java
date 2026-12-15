@@ -59,7 +59,11 @@ public class GetSqlInstanceRequest extends Request {
         } 
 
         /**
+         * <p>Project Name</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-project</p>
          */
         public Builder project(String project) {
             this.putHostParameter("project", project);

@@ -233,7 +233,10 @@ public class ListAiToolsResponse extends Response {
             } 
 
             /**
-             * name.
+             * <p>The field name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>name</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -241,7 +244,7 @@ public class ListAiToolsResponse extends Response {
             }
 
             /**
-             * option.
+             * <p>The optional values for the field.</p>
              */
             public Builder option(java.util.List<String> option) {
                 this.option = option;
@@ -249,7 +252,7 @@ public class ListAiToolsResponse extends Response {
             }
 
             /**
-             * required.
+             * <p>Specifies whether the field is required.</p>
              */
             public Builder required(Boolean required) {
                 this.required = required;
@@ -257,7 +260,10 @@ public class ListAiToolsResponse extends Response {
             }
 
             /**
-             * type.
+             * <p>The field type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>string</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -265,7 +271,10 @@ public class ListAiToolsResponse extends Response {
             }
 
             /**
-             * example.
+             * <p>Field sample</p>
+             * 
+             * <strong>example:</strong>
+             * <p>name</p>
              */
             public Builder example(String example) {
                 this.example = example;
@@ -273,7 +282,10 @@ public class ListAiToolsResponse extends Response {
             }
 
             /**
-             * description.
+             * <p>The field description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>description</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -353,7 +365,7 @@ public class ListAiToolsResponse extends Response {
             } 
 
             /**
-             * fields.
+             * <p>The tool fields.</p>
              */
             public Builder fields(java.util.List<Fields> fields) {
                 this.fields = fields;
@@ -361,7 +373,10 @@ public class ListAiToolsResponse extends Response {
             }
 
             /**
-             * name.
+             * <p>The tool name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>uploadLog</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -369,7 +384,10 @@ public class ListAiToolsResponse extends Response {
             }
 
             /**
-             * description.
+             * <p>The tool description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123111</p>
              */
             public Builder description(String description) {
                 this.description = description;

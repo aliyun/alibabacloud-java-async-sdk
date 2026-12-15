@@ -80,7 +80,7 @@ public class ListAlertsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of alert rules that are returned.</p>
+         * <p>The number of alert rules returned in the current response.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -91,7 +91,7 @@ public class ListAlertsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The alert rules.</p>
+         * <p>The list of alert configurations.</p>
          */
         public Builder results(java.util.List<Alert> results) {
             this.results = results;

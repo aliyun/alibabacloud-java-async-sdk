@@ -335,7 +335,7 @@ public class AlertConfiguration extends TeaModel {
         } 
 
         /**
-         * annotations.
+         * <p>The alert annotations.</p>
          */
         public Builder annotations(java.util.List<AlertTag> annotations) {
             this.annotations = annotations;
@@ -343,6 +343,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
+         * <p>Specifies whether to enable automatic annotation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -354,7 +355,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
-         * conditionConfiguration.
+         * <p>The alert trigger condition.</p>
          */
         public Builder conditionConfiguration(ConditionConfiguration conditionConfiguration) {
             this.conditionConfiguration = conditionConfiguration;
@@ -362,7 +363,10 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
-         * dashboard.
+         * <p>The ID of the dashboard to which the alert is attached.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dasnboardExample</p>
          */
         public Builder dashboard(String dashboard) {
             this.dashboard = dashboard;
@@ -370,6 +374,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The group evaluation configuration.</p>
          * <p>This parameter is required.</p>
          */
         public Builder groupConfiguration(GroupConfiguration groupConfiguration) {
@@ -378,7 +383,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
-         * joinConfigurations.
+         * <p>The configurations for joining the results of query statements.</p>
          */
         public Builder joinConfigurations(java.util.List<JoinConfiguration> joinConfigurations) {
             this.joinConfigurations = joinConfigurations;
@@ -386,7 +391,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
-         * labels.
+         * <p>The alert labels.</p>
          */
         public Builder labels(java.util.List<AlertTag> labels) {
             this.labels = labels;
@@ -394,7 +399,10 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
-         * muteUntil.
+         * <p>The time until which the alert is muted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1698907508</p>
          */
         public Builder muteUntil(Long muteUntil) {
             this.muteUntil = muteUntil;
@@ -402,6 +410,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
+         * <p>Specifies whether to enable no-data alerts.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -413,7 +422,10 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
-         * noDataSeverity.
+         * <p>The severity of no-data alerts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6</p>
          */
         public Builder noDataSeverity(Integer noDataSeverity) {
             this.noDataSeverity = noDataSeverity;
@@ -421,7 +433,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
-         * policyConfiguration.
+         * <p>The configuration for the SLS alert notification service.</p>
          */
         public Builder policyConfiguration(PolicyConfiguration policyConfiguration) {
             this.policyConfiguration = policyConfiguration;
@@ -429,6 +441,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The list of query statements.</p>
          * <p>This parameter is required.</p>
          */
         public Builder queryList(java.util.List<AlertQuery> queryList) {
@@ -437,6 +450,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
+         * <p>Specifies whether to send recovery alerts.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -448,6 +462,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The alert severity configurations.</p>
          * <p>This parameter is required.</p>
          */
         public Builder severityConfigurations(java.util.List<SeverityConfiguration> severityConfigurations) {
@@ -456,7 +471,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
-         * sinkAlerthub.
+         * <p>The configuration for sending alerts to the SLS alert management service.</p>
          */
         public Builder sinkAlerthub(SinkAlerthubConfiguration sinkAlerthub) {
             this.sinkAlerthub = sinkAlerthub;
@@ -464,7 +479,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
-         * sinkCms.
+         * <p>The configuration for sending alerts to Cloud Monitor.</p>
          */
         public Builder sinkCms(SinkCmsConfiguration sinkCms) {
             this.sinkCms = sinkCms;
@@ -472,7 +487,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
-         * sinkEventStore.
+         * <p>The configuration for sending alerts to the eventstore.</p>
          */
         public Builder sinkEventStore(SinkEventStoreConfiguration sinkEventStore) {
             this.sinkEventStore = sinkEventStore;
@@ -480,7 +495,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
-         * tags.
+         * <p>The custom alert tags.</p>
          */
         public Builder tags(java.util.List<String> tags) {
             this.tags = tags;
@@ -488,7 +503,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
-         * templateConfiguration.
+         * <p>The alert template configuration.</p>
          */
         public Builder templateConfiguration(TemplateConfiguration templateConfiguration) {
             this.templateConfiguration = templateConfiguration;
@@ -496,6 +511,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The consecutive trigger threshold.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -507,7 +523,10 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
-         * type.
+         * <p>The type of the alert rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
          */
         public Builder type(String type) {
             this.type = type;
@@ -515,6 +534,7 @@ public class AlertConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The version.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

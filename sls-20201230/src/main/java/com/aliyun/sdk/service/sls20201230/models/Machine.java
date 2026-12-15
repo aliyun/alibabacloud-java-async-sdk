@@ -106,7 +106,10 @@ public class Machine extends TeaModel {
         } 
 
         /**
-         * host-id.
+         * <p>The host ID of the machine.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder hostId(String hostId) {
             this.hostId = hostId;
@@ -114,7 +117,10 @@ public class Machine extends TeaModel {
         }
 
         /**
-         * ip.
+         * <p>The IP address of the machine.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>192.168.xx.x</p>
          */
         public Builder ip(String ip) {
             this.ip = ip;
@@ -122,7 +128,10 @@ public class Machine extends TeaModel {
         }
 
         /**
-         * lastHeartbeatTime.
+         * <p>The last heartbeat time. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1447182247</p>
          */
         public Builder lastHeartbeatTime(Long lastHeartbeatTime) {
             this.lastHeartbeatTime = lastHeartbeatTime;
@@ -130,7 +139,10 @@ public class Machine extends TeaModel {
         }
 
         /**
-         * machine-uniqueid.
+         * <p>The unique identifier of the machine.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3B70F4F1-80F7-46C4-A6C1-100****EE647</p>
          */
         public Builder machineUniqueid(String machineUniqueid) {
             this.machineUniqueid = machineUniqueid;
@@ -138,7 +150,10 @@ public class Machine extends TeaModel {
         }
 
         /**
-         * userdefined-id.
+         * <p>The custom identifier of the machine. This parameter is valid only when the machine group identifier type is set to custom identifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>None</p>
          */
         public Builder userdefinedId(String userdefinedId) {
             this.userdefinedId = userdefinedId;

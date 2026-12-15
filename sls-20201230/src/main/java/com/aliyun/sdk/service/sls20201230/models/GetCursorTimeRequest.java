@@ -104,7 +104,7 @@ public class GetCursorTimeRequest extends Request {
         } 
 
         /**
-         * <p>The name of the project.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -117,11 +117,11 @@ public class GetCursorTimeRequest extends Request {
         }
 
         /**
-         * <p>The name of the Logstore.</p>
+         * <p>The logstore name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>test-logstore</p>
+         * <p>ali-test-logstore</p>
          */
         public Builder logstore(String logstore) {
             this.putPathParameter("logstore", logstore);
@@ -143,7 +143,10 @@ public class GetCursorTimeRequest extends Request {
         }
 
         /**
-         * <p>The cursor.</p>
+         * <p>The cursor for which you want to obtain the timestamp. Call the <a href="https://help.aliyun.com/document_detail/2771314.html">GetCursor</a> operation to obtain a cursor.</p>
+         * <blockquote>
+         * <p>If the value of the cursor is less than the begin cursor or greater than the end cursor, InvalidCursor is returned. If the shard contains no data, the current time is returned.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

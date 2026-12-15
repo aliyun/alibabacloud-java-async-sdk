@@ -74,7 +74,11 @@ public class GetConsumeProcessorRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-project</p>
          */
         public Builder project(String project) {
             this.putHostParameter("project", project);
@@ -83,7 +87,7 @@ public class GetConsumeProcessorRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the consumer processor.</p>
+         * <p>The identifier of the consume processor.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

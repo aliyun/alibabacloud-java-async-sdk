@@ -94,6 +94,7 @@ public class LogGroup extends TeaModel {
         } 
 
         /**
+         * <p>A list of logs.</p>
          * <p>This parameter is required.</p>
          */
         public Builder logItems(java.util.List<LogItem> logItems) {
@@ -102,7 +103,7 @@ public class LogGroup extends TeaModel {
         }
 
         /**
-         * LogTags.
+         * <p>The list of tags for the log.</p>
          */
         public Builder logTags(java.util.List<LogTag> logTags) {
             this.logTags = logTags;
@@ -110,7 +111,10 @@ public class LogGroup extends TeaModel {
         }
 
         /**
-         * Source.
+         * <p>The source of the log. For example, the IP address of the machine that generated the log.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>192.1.1.1</p>
          */
         public Builder source(String source) {
             this.source = source;
@@ -118,7 +122,10 @@ public class LogGroup extends TeaModel {
         }
 
         /**
-         * Topic.
+         * <p>The topic of the log. This is a user-defined field that distinguishes log data with different features.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>topic-test</p>
          */
         public Builder topic(String topic) {
             this.topic = topic;

@@ -121,7 +121,12 @@ public class TemplateConfiguration extends TeaModel {
         } 
 
         /**
-         * aonotations.
+         * <p>The template annotations.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;key&quot;: &quot;value&quot;
+         *   }</p>
          */
         public Builder aonotations(java.util.Map<String, ?> aonotations) {
             this.aonotations = aonotations;
@@ -129,6 +134,7 @@ public class TemplateConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The template ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -140,7 +146,10 @@ public class TemplateConfiguration extends TeaModel {
         }
 
         /**
-         * lang.
+         * <p>The template language.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn</p>
          */
         public Builder lang(String lang) {
             this.lang = lang;
@@ -148,7 +157,12 @@ public class TemplateConfiguration extends TeaModel {
         }
 
         /**
-         * tokens.
+         * <p>The tokens included in the template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;key&quot;: &quot;value&quot;
+         *   }</p>
          */
         public Builder tokens(java.util.Map<String, ?> tokens) {
             this.tokens = tokens;
@@ -156,6 +170,7 @@ public class TemplateConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The templatetype.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -167,7 +182,10 @@ public class TemplateConfiguration extends TeaModel {
         }
 
         /**
-         * version.
+         * <p>The template version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder version(String version) {
             this.version = version;

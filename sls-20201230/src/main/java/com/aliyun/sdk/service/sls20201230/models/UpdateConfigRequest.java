@@ -105,7 +105,7 @@ public class UpdateConfigRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>config-sample</p>
+         * <p>test-sample</p>
          */
         public Builder configName(String configName) {
             this.putPathParameter("configName", configName);

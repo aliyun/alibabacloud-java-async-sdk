@@ -171,7 +171,10 @@ public class MLDataParam extends TeaModel {
         } 
 
         /**
-         * annotationdataId.
+         * <p>The unique identifier of the data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dc74b0f569126bb310e1ba6454c351ac</p>
          */
         public Builder annotationdataId(String annotationdataId) {
             this.annotationdataId = annotationdataId;
@@ -179,7 +182,18 @@ public class MLDataParam extends TeaModel {
         }
 
         /**
-         * annotations.
+         * <p>The annotation information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;annotatedBy&quot;: &quot;xxxx&quot;,
+         *     &quot;updateTime&quot;: 1694761550,
+         *     &quot;results&quot;: [
+         *       {
+         *         &quot;result&quot;: &quot;SPIKE_UP_TYPE&quot;
+         *       }
+         *     ]
+         *   }</p>
          */
         public Builder annotations(java.util.Map<String, MLDataParamAnnotationsValue> annotations) {
             this.annotations = annotations;
@@ -187,7 +201,12 @@ public class MLDataParam extends TeaModel {
         }
 
         /**
-         * config.
+         * <p>The configuration information of the data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;key&quot;: &quot;simulator-nginx-demo&quot;
+         * }</p>
          */
         public Builder config(java.util.Map<String, String> config) {
             this.config = config;
@@ -195,7 +214,10 @@ public class MLDataParam extends TeaModel {
         }
 
         /**
-         * createTime.
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1695094335</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -203,7 +225,10 @@ public class MLDataParam extends TeaModel {
         }
 
         /**
-         * dataHash.
+         * <p>The hash value of the data content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>59db060bd89468245d76416a68a510ac</p>
          */
         public Builder dataHash(String dataHash) {
             this.dataHash = dataHash;
@@ -211,7 +236,10 @@ public class MLDataParam extends TeaModel {
         }
 
         /**
-         * datasetId.
+         * <p>The ID of the associated dataset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cb8cc4eb51a85e823471cdb368fae9be</p>
          */
         public Builder datasetId(String datasetId) {
             this.datasetId = datasetId;
@@ -219,7 +247,10 @@ public class MLDataParam extends TeaModel {
         }
 
         /**
-         * lastModifyTime.
+         * <p>The last modification time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1695094335</p>
          */
         public Builder lastModifyTime(Long lastModifyTime) {
             this.lastModifyTime = lastModifyTime;
@@ -227,7 +258,16 @@ public class MLDataParam extends TeaModel {
         }
 
         /**
-         * predictions.
+         * <p>The model preview result information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;annotatedBy&quot;: &quot;xxx&quot;,
+         *     &quot;updateTime&quot;: 1694761550,
+         *     &quot;results&quot;: [{
+         *         &quot;result&quot;: &quot;SPIKE_UP_TYPE&quot;
+         *     }]
+         * }</p>
          */
         public Builder predictions(java.util.Map<String, MLDataParamPredictionsValue> predictions) {
             this.predictions = predictions;
@@ -235,7 +275,10 @@ public class MLDataParam extends TeaModel {
         }
 
         /**
-         * value.
+         * <p>The data source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xxx/xxx/xxx/</p>
          */
         public Builder value(String value) {
             this.value = value;
@@ -243,7 +286,10 @@ public class MLDataParam extends TeaModel {
         }
 
         /**
-         * valueType.
+         * <p>The data source format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oss</p>
          */
         public Builder valueType(String valueType) {
             this.valueType = valueType;

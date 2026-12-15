@@ -80,7 +80,7 @@ public class ListETLsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of data transformation jobs that are returned.</p>
+         * <p>The number of data transformation jobs returned in the current response.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -91,7 +91,7 @@ public class ListETLsResponseBody extends TeaModel {
         }
 
         /**
-         * results.
+         * <p>The list of data transformation results.</p>
          */
         public Builder results(java.util.List<ETL> results) {
             this.results = results;

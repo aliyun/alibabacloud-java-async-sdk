@@ -67,7 +67,10 @@ public class AlertTag extends TeaModel {
         } 
 
         /**
-         * key.
+         * <p>The key name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>title</p>
          */
         public Builder key(String key) {
             this.key = key;
@@ -75,7 +78,10 @@ public class AlertTag extends TeaModel {
         }
 
         /**
-         * value.
+         * <p>The key value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example value</p>
          */
         public Builder value(String value) {
             this.value = value;

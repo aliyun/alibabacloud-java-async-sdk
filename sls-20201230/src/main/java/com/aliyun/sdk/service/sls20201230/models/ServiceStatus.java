@@ -67,7 +67,10 @@ public class ServiceStatus extends TeaModel {
         } 
 
         /**
-         * enabled.
+         * <p>Indicates whether the service is activated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder enabled(Boolean enabled) {
             this.enabled = enabled;
@@ -75,7 +78,16 @@ public class ServiceStatus extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>Current status.</p>
+         * <ul>
+         * <li>Opened: The service is activated.</li>
+         * <li>NotExist: The service does not exist.</li>
+         * <li>Opening: The service is activating.</li>
+         * <li>Closed: The service has overdue payments and is disabled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>NotExist</p>
          */
         public Builder status(String status) {
             this.status = status;

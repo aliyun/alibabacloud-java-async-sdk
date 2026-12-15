@@ -78,7 +78,7 @@ public class DeleteLogStoreRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ali-test-project</p>
+         * <p>aliyun-test-project</p>
          */
         public Builder project(String project) {
             this.putHostParameter("project", project);

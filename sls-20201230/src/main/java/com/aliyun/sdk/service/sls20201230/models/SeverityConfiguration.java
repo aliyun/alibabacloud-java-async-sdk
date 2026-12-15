@@ -67,7 +67,7 @@ public class SeverityConfiguration extends TeaModel {
         } 
 
         /**
-         * evalCondition.
+         * <p>The trigger condition configurations.</p>
          */
         public Builder evalCondition(ConditionConfiguration evalCondition) {
             this.evalCondition = evalCondition;
@@ -75,7 +75,10 @@ public class SeverityConfiguration extends TeaModel {
         }
 
         /**
-         * severity.
+         * <p>The value of the alert severity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8</p>
          */
         public Builder severity(Integer severity) {
             this.severity = severity;

@@ -104,6 +104,7 @@ public class CreateStoreViewRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,9 +117,9 @@ public class CreateStoreViewRequest extends Request {
         }
 
         /**
-         * <p>The name of the dataset.</p>
+         * <p>The name of the storeview.</p>
          * <ul>
-         * <li>The name can contain lowercase letters, digits, and underscores (_).</li>
+         * <li>The name can contain only lowercase letters, digits, and underscores (_).</li>
          * <li>The name must start with a lowercase letter.</li>
          * <li>The name must be 3 to 62 characters in length.</li>
          * </ul>
@@ -134,7 +135,7 @@ public class CreateStoreViewRequest extends Request {
         }
 
         /**
-         * <p>The type of the dataset. Valid values: metricstore and logstore.</p>
+         * <p>The type of the storeview. Two types are supported. Set storeType to metricstore when you create a storeview for a Metricstore, and to logstore when you create a storeview for a Logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -147,7 +148,7 @@ public class CreateStoreViewRequest extends Request {
         }
 
         /**
-         * <p>The Logstores or Metricstores.</p>
+         * <p>The list of Logstores or Metricstores.</p>
          * <p>This parameter is required.</p>
          */
         public Builder stores(java.util.List<StoreViewStore> stores) {

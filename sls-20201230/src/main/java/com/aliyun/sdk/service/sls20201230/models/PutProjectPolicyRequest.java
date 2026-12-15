@@ -73,7 +73,10 @@ public class PutProjectPolicyRequest extends Request {
         } 
 
         /**
-         * project.
+         * <p>The name of the project.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ali-test-project</p>
          */
         public Builder project(String project) {
             this.putHostParameter("project", project);
@@ -82,7 +85,7 @@ public class PutProjectPolicyRequest extends Request {
         }
 
         /**
-         * <p>The project policy.</p>
+         * <p>The request parameters, which specify the authorization policy.</p>
          * 
          * <strong>example:</strong>
          * <p>{ 	&quot;Version&quot;: &quot;1&quot;, 	&quot;Statement&quot;: [{ 		&quot;Action&quot;: [&quot;log:PostLogStoreLogs&quot;], 		&quot;Resource&quot;: &quot;acs:log:<em>:</em>:project/exampleproject/<em>&quot;, 		&quot;Effect&quot;: &quot;Deny&quot;, 		&quot;Condition&quot;: { 			&quot;StringNotLike&quot;: { 				&quot;acs:SourceVpc&quot;: [&quot;vpc-</em>&quot;] 			} 		} 	}] }</p>

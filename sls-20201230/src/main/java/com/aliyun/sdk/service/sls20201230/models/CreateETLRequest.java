@@ -118,7 +118,7 @@ public class CreateETLRequest extends Request {
         } 
 
         /**
-         * <p>Project name.</p>
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class CreateETLRequest extends Request {
         }
 
         /**
-         * <p>The detailed configuration of the job.</p>
+         * <p>The detailed configuration of the data transformation job.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(ETLConfiguration configuration) {
@@ -141,7 +141,7 @@ public class CreateETLRequest extends Request {
         }
 
         /**
-         * <p>The description of the job.</p>
+         * <p>The description of the data transformation job.</p>
          * 
          * <strong>example:</strong>
          * <p>this is ETL</p>
@@ -153,7 +153,7 @@ public class CreateETLRequest extends Request {
         }
 
         /**
-         * <p>The display name of the job.</p>
+         * <p>The display name of the data transformation job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -166,7 +166,13 @@ public class CreateETLRequest extends Request {
         }
 
         /**
-         * <p>The name of the job (unique within a project).</p>
+         * <p>The name of the job. The name must meet the following requirements:</p>
+         * <p>The name must be unique within the same project.</p>
+         * <ul>
+         * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
+         * <li>The name must start and end with a lowercase letter or a digit.</li>
+         * <li>The name must be 4 to 64 characters in length.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

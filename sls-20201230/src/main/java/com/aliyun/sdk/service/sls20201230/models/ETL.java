@@ -148,6 +148,7 @@ public class ETL extends TeaModel {
         } 
 
         /**
+         * <p>The data transformation configuration.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(ETLConfiguration configuration) {
@@ -156,7 +157,10 @@ public class ETL extends TeaModel {
         }
 
         /**
-         * createTime.
+         * <p>The time when the data transformation job was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714274900</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -164,7 +168,10 @@ public class ETL extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>job description</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Data transformation job</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -172,6 +179,7 @@ public class ETL extends TeaModel {
         }
 
         /**
+         * <p>job displayName</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -183,7 +191,10 @@ public class ETL extends TeaModel {
         }
 
         /**
-         * lastModifiedTime.
+         * <p>The time when the data transformation job was last modified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714274900</p>
          */
         public Builder lastModifiedTime(Long lastModifiedTime) {
             this.lastModifiedTime = lastModifiedTime;
@@ -191,6 +202,7 @@ public class ETL extends TeaModel {
         }
 
         /**
+         * <p>job name</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -202,7 +214,10 @@ public class ETL extends TeaModel {
         }
 
         /**
-         * scheduleId.
+         * <p>The schedule ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>f0eb655e501a8780808d1970ef6d04c4</p>
          */
         public Builder scheduleId(String scheduleId) {
             this.scheduleId = scheduleId;
@@ -210,7 +225,19 @@ public class ETL extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The status of the data transformation job. Valid values:</p>
+         * <ol>
+         * <li>RUNNING: Running.</li>
+         * <li>STOPPING: Stopping.</li>
+         * <li>STOPPED: Stopped.</li>
+         * <li>SUCCEEDED: Succeeded.</li>
+         * <li>FAILED: Failed.</li>
+         * <li>STARTING: Starting.</li>
+         * <li>RESTARTING: Restarting.</li>
+         * </ol>
+         * 
+         * <strong>example:</strong>
+         * <p>RUNNING</p>
          */
         public Builder status(String status) {
             this.status = status;

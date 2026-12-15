@@ -28,7 +28,6 @@ public class GetLogsV2Request extends Request {
 
     @com.aliyun.core.annotation.Header
     @com.aliyun.core.annotation.NameInMap("Accept-Encoding")
-    @com.aliyun.core.annotation.Validation(required = true)
     private String acceptEncoding;
 
     @com.aliyun.core.annotation.Body
@@ -43,6 +42,10 @@ public class GetLogsV2Request extends Request {
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("highlight")
     private Boolean highlight;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("isAccurate")
+    private Boolean isAccurate;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("line")
@@ -86,6 +89,7 @@ public class GetLogsV2Request extends Request {
         this.forward = builder.forward;
         this.from = builder.from;
         this.highlight = builder.highlight;
+        this.isAccurate = builder.isAccurate;
         this.line = builder.line;
         this.offset = builder.offset;
         this.powerSql = builder.powerSql;
@@ -152,6 +156,13 @@ public class GetLogsV2Request extends Request {
     }
 
     /**
+     * @return isAccurate
+     */
+    public Boolean getIsAccurate() {
+        return this.isAccurate;
+    }
+
+    /**
      * @return line
      */
     public Long getLine() {
@@ -214,6 +225,7 @@ public class GetLogsV2Request extends Request {
         private Boolean forward; 
         private Integer from; 
         private Boolean highlight; 
+        private Boolean isAccurate; 
         private Long line; 
         private Long offset; 
         private Boolean powerSql; 
@@ -235,6 +247,7 @@ public class GetLogsV2Request extends Request {
             this.forward = request.forward;
             this.from = request.from;
             this.highlight = request.highlight;
+            this.isAccurate = request.isAccurate;
             this.line = request.line;
             this.offset = request.offset;
             this.powerSql = request.powerSql;
@@ -272,12 +285,13 @@ public class GetLogsV2Request extends Request {
         }
 
         /**
-         * <p>The compression format.</p>
+         * <p>The compression method for the response content. SDK users do not need to specify this parameter because the SDK automatically handles compression and decompression.</p>
          * <ul>
-         * <li>For Java, Python, and Go, only the lz4 and gzip algorithms are supported for decompression.</li>
-         * <li>For PHP, JavaScript, and C#, only the gzip algorithm is supported for decompression.</li>
+         * <li><p>Java, Python, and Go currently support LZ4 and GZIP decompression.</p>
+         * </li>
+         * <li><p>php, JavaScript, and C# currently support only GZIP decompression.</p>
+         * </li>
          * </ul>
-         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>lz4</p>
@@ -289,7 +303,7 @@ public class GetLogsV2Request extends Request {
         }
 
         /**
-         * <p>Specifies whether to page forward or backward for the scan-based query or phrase search.</p>
+         * <p>Specifies whether to page forward or backward in a scan or phrase query.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -301,8 +315,9 @@ public class GetLogsV2Request extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. The value is the log time that is specified when log data is written.</p>
-         * <p>The time range that is specified in this operation is a left-closed, right-open interval. The interval includes the start time specified by the from parameter, but does not include the end time specified by the to parameter. If you specify the same value for the from and to parameters, the interval is invalid, and an error message is returned. The value is a timestamp that follows the UNIX time format. It is the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The start time of the query. This time refers to the log time specified when log data is written.</p>
+         * <p>The time range specified by the from and to request parameters follows the left-closed and right-open principle. This means the time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid and the function directly returns an error.
+         * The time is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -315,7 +330,7 @@ public class GetLogsV2Request extends Request {
         }
 
         /**
-         * <p>Specifies whether to highlight the returned result.</p>
+         * <p>Specifies whether to enable highlighting.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -327,7 +342,19 @@ public class GetLogsV2Request extends Request {
         }
 
         /**
-         * <p>The maximum number of logs to return for the request. This parameter takes effect only when the query parameter is set to a search statement. Valid values: 0 to 100. Default value: 100.</p>
+         * <p>Specifies whether to enable nanosecond-level ordering.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder isAccurate(Boolean isAccurate) {
+            this.putBodyParameter("isAccurate", isAccurate);
+            this.isAccurate = isAccurate;
+            return this;
+        }
+
+        /**
+         * <p>The maximum number of logs to return. This parameter is valid only when the query parameter is set to a query statement rather than an analytic statement. Valid values: 0 to 100. Default value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -339,7 +366,7 @@ public class GetLogsV2Request extends Request {
         }
 
         /**
-         * <p>The line from which the query starts. This parameter takes effect only when the query parameter is set to a search statement. Default value: 0.</p>
+         * <p>The start line of the query. This parameter is valid only when the query parameter is set to a query statement rather than an analytic statement. The value starts from 0. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -351,7 +378,7 @@ public class GetLogsV2Request extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the SQL enhancement feature. By default, the feature is disabled.</p>
+         * <p>Specifies whether to enable Dedicated SQL. By default, Dedicated SQL is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -363,9 +390,9 @@ public class GetLogsV2Request extends Request {
         }
 
         /**
-         * <p>The search statement or query statement. For more information, see the &quot;Log search overview&quot; and &quot;Log analysis overview&quot; topics.</p>
-         * <p>If you add set session parallel_sql=true; to the analytic statement in the query parameter, Dedicated SQL is used. Example: * | set session parallel_sql=true; select count(*) as pv.</p>
-         * <p>Note: If you specify an analytic statement in the query parameter, the line and offset parameters do not take effect in this operation. In this case, we recommend that you set the line and offset parameters to 0 and use the LIMIT clause to specify the number of logs to return on each page. For more information, see the &quot;Perform paged queries&quot; topic.</p>
+         * <p>The query statement or analytic statement. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Query overview</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Analysis overview</a>.</p>
+         * <p>To use Dedicated SQL, add set session parallel_sql=true; to the analytic statement in the query parameter. Example: * | set session parallel_sql=true; select count(*) as pv.</p>
+         * <p>Note: If the query parameter contains an analytic statement (SQL statement), the line and offset parameters of this API operation are invalid. We recommend that you set them to 0 and use the LIMIT syntax in the SQL statement to paginate results. For more information, see Paginate query and analysis results.</p>
          * 
          * <strong>example:</strong>
          * <p>status: 401 | SELECT remote_addr,COUNT(*) as pv GROUP by remote_addr ORDER by pv desc limit 5</p>
@@ -377,8 +404,12 @@ public class GetLogsV2Request extends Request {
         }
 
         /**
-         * <p>Specifies whether to return logs in reverse chronological order of log timestamps. The log timestamps are accurate to minutes. Valid values:</p>
-         * <p>true: Logs are returned in reverse chronological order of log timestamps. false (default): Logs are returned in chronological order of log timestamps. Note: The reverse parameter takes effect only when the query parameter is set to a search statement. The reverse parameter specifies the method used to sort returned logs. If the query parameter is set to a query statement, the reverse parameter does not take effect. The method used to sort returned logs is specified by the ORDER BY clause in the analytic statement. If you use the keyword asc in the ORDER BY clause, the logs are sorted in chronological order. If you use the keyword desc in the ORDER BY clause, the logs are sorted in reverse chronological order. By default, asc is used in the ORDER BY clause.</p>
+         * <p>Specifies whether to return logs in descending order of log timestamps, accurate to the minute. This parameter is valid only when the query parameter is set to a query statement rather than an analytic statement.</p>
+         * <ul>
+         * <li>true: Returns logs in descending order of log timestamps.</li>
+         * <li>false: Returns logs in ascending order of log timestamps. This is the default value.</li>
+         * </ul>
+         * <p>To sort logs in an analytic statement, use the ORDER BY syntax. If ORDER BY is set to ASC, logs are sorted in ascending order. This is the default value. If ORDER BY is set to DESC, logs are sorted in descending order.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -390,7 +421,7 @@ public class GetLogsV2Request extends Request {
         }
 
         /**
-         * <p>The parameter that is used to query data.</p>
+         * <p>The query parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>mode=scan</p>
@@ -402,8 +433,9 @@ public class GetLogsV2Request extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. The value is the log time that is specified when log data is written.</p>
-         * <p>The time range that is specified in this operation is a left-closed, right-open interval. The interval includes the start time specified by the from parameter, but does not include the end time specified by the to parameter. If you specify the same value for the from and to parameters, the interval is invalid, and an error message is returned. The value is a timestamp that follows the UNIX time format. It is the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The end time of the query. This time refers to the log time specified when log data is written.</p>
+         * <p>The time range specified by the from and to request parameters follows the left-closed and right-open principle. This means the time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid and the function directly returns an error.
+         * The time is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -416,7 +448,7 @@ public class GetLogsV2Request extends Request {
         }
 
         /**
-         * <p>The topic of the logs. Default value: double quotation marks (&quot;&quot;).</p>
+         * <p>The log topic. Default value: empty.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>

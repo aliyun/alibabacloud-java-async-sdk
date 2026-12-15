@@ -162,6 +162,7 @@ public class ScheduledSQL extends TeaModel {
         } 
 
         /**
+         * <p>The configuration of the Scheduled SQL job.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(ScheduledSQLConfiguration configuration) {
@@ -170,7 +171,10 @@ public class ScheduledSQL extends TeaModel {
         }
 
         /**
-         * createTime.
+         * <p>The time when the Scheduled SQL job was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714123644</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -178,7 +182,10 @@ public class ScheduledSQL extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description of the scheduled SQL job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>This is a scheduled sql job</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -186,10 +193,11 @@ public class ScheduledSQL extends TeaModel {
         }
 
         /**
+         * <p>The display name of the scheduled SQL job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>scheduleSqlTest</p>
+         * <p>This is a scheduled sql job</p>
          */
         public Builder displayName(String displayName) {
             this.displayName = displayName;
@@ -197,7 +205,10 @@ public class ScheduledSQL extends TeaModel {
         }
 
         /**
-         * lastModifiedTime.
+         * <p>The time when the Scheduled SQL job was last modified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714123644</p>
          */
         public Builder lastModifiedTime(Long lastModifiedTime) {
             this.lastModifiedTime = lastModifiedTime;
@@ -205,10 +216,11 @@ public class ScheduledSQL extends TeaModel {
         }
 
         /**
+         * <p>The name of the scheduled SQL job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>sql-1714123463-225223</p>
+         * <p>test-scheduled-sql</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -216,6 +228,7 @@ public class ScheduledSQL extends TeaModel {
         }
 
         /**
+         * <p>The scheduling settings of the Scheduled SQL job.</p>
          * <p>This parameter is required.</p>
          */
         public Builder schedule(Schedule schedule) {
@@ -224,7 +237,10 @@ public class ScheduledSQL extends TeaModel {
         }
 
         /**
-         * scheduleId.
+         * <p>The ID of the scheduler.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>e73f43732852064ad5d091914e39342f</p>
          */
         public Builder scheduleId(String scheduleId) {
             this.scheduleId = scheduleId;
@@ -232,7 +248,10 @@ public class ScheduledSQL extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The status of the Scheduled SQL job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ENABLED</p>
          */
         public Builder status(String status) {
             this.status = status;

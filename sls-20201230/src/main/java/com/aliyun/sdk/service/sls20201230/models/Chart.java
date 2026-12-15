@@ -111,7 +111,17 @@ public class Chart extends TeaModel {
         } 
 
         /**
+         * <p>action</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *   &quot;type&quot;: &quot;drilldown&quot;,
+         *   &quot;openLogstore&quot;: {
+         *     &quot;logstore&quot;: &quot;nginx-access-log&quot;,
+         *     &quot;query&quot;: &quot;status: 500&quot;
+         *   }
+         * }</p>
          */
         public Builder action(java.util.Map<String, ?> action) {
             this.action = action;
@@ -119,7 +129,24 @@ public class Chart extends TeaModel {
         }
 
         /**
+         * <p>The chart display configuration.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *   &quot;xAxis&quot;: [&quot;time&quot;],
+         *   &quot;yAxis&quot;: [&quot;count&quot;],
+         *   &quot;xPos&quot;: 0,
+         *   &quot;yPos&quot;: 0,
+         *   &quot;width&quot;: 10,
+         *   &quot;height&quot;: 8,
+         *   &quot;showTitle&quot;: true,
+         *   &quot;showLegend&quot;: true,
+         *   &quot;legendPosition&quot;: &quot;bottom&quot;,
+         *   &quot;lineWidth&quot;: 2,
+         *   &quot;showPoint&quot;: true,
+         *   &quot;fillArea&quot;: false
+         * }</p>
          */
         public Builder display(java.util.Map<String, ?> display) {
             this.display = display;
@@ -127,7 +154,17 @@ public class Chart extends TeaModel {
         }
 
         /**
+         * <p>The query configuration.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *   &quot;logstore&quot;: &quot;nginx-access-log&quot;,
+         *   &quot;query&quot;: &quot;(*)| SELECT date_format(<strong>time</strong> - <strong>time</strong> % 60, &quot;%H:%i:%s&quot;) as time, count(1) as count GROUP BY time ORDER BY time&quot;,
+         *   &quot;timeSpanType&quot;: &quot;Relative&quot;,
+         *   &quot;start&quot;: &quot;-1h&quot;,
+         *   &quot;end&quot;: &quot;now&quot;
+         * }</p>
          */
         public Builder search(java.util.Map<String, ?> search) {
             this.search = search;
@@ -135,6 +172,7 @@ public class Chart extends TeaModel {
         }
 
         /**
+         * <p>The chart title.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -146,6 +184,7 @@ public class Chart extends TeaModel {
         }
 
         /**
+         * <p>The chart type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

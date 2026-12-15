@@ -118,6 +118,7 @@ public class CreateDownloadJobRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +131,7 @@ public class CreateDownloadJobRequest extends Request {
         }
 
         /**
-         * <p>下载配置</p>
+         * <p>The download configuration.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(Configuration configuration) {
@@ -140,7 +141,10 @@ public class CreateDownloadJobRequest extends Request {
         }
 
         /**
-         * <p>任务描述</p>
+         * <p>The description of the log download task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Log download task</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);
@@ -149,7 +153,7 @@ public class CreateDownloadJobRequest extends Request {
         }
 
         /**
-         * <p>任务显示名称</p>
+         * <p>The display name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -162,7 +166,13 @@ public class CreateDownloadJobRequest extends Request {
         }
 
         /**
-         * <p>代表资源名称的资源属性字段</p>
+         * <p>The name of the job. The naming rules are as follows:</p>
+         * <p>The job name must be unique within the same project.</p>
+         * <ul>
+         * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
+         * <li>The name must start and end with a lowercase letter or a digit.</li>
+         * <li>The name must be 2 to 64 characters in length.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -289,7 +299,7 @@ public class CreateDownloadJobRequest extends Request {
             } 
 
             /**
-             * <p>对象存储桶</p>
+             * <p>The OSS bucket.</p>
              * 
              * <strong>example:</strong>
              * <p>oss-test-bucket</p>
@@ -300,7 +310,7 @@ public class CreateDownloadJobRequest extends Request {
             }
 
             /**
-             * <p>压缩格式</p>
+             * <p>The compression format. Valid values: zstd, lz4, gzip, and none.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -312,7 +322,7 @@ public class CreateDownloadJobRequest extends Request {
             }
 
             /**
-             * <p>下载文件格式</p>
+             * <p>The format of the downloaded file. Valid values: csv and json.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -324,7 +334,10 @@ public class CreateDownloadJobRequest extends Request {
             }
 
             /**
-             * prefix.
+             * <p>The path prefix in the OSS bucket for the downloaded data.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>download/</p>
              */
             public Builder prefix(String prefix) {
                 this.prefix = prefix;
@@ -332,7 +345,7 @@ public class CreateDownloadJobRequest extends Request {
             }
 
             /**
-             * <p>下载使用roleArn</p>
+             * <p>The role ARN used for downloading.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:ram::0123456789:role/aliyunlogdefaultrole</p>
@@ -343,6 +356,7 @@ public class CreateDownloadJobRequest extends Request {
             }
 
             /**
+             * <p>Set the value to AliyunOSS.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -484,6 +498,7 @@ public class CreateDownloadJobRequest extends Request {
             } 
 
             /**
+             * <p>Specifies whether to allow downloading incomplete results. Valid values: true and false.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -495,7 +510,7 @@ public class CreateDownloadJobRequest extends Request {
             }
 
             /**
-             * <p>起点时间戳（精确到秒）</p>
+             * <p>The start timestamp, accurate to seconds.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -507,7 +522,7 @@ public class CreateDownloadJobRequest extends Request {
             }
 
             /**
-             * <p>源logstore</p>
+             * <p>The source Logstore.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -519,7 +534,7 @@ public class CreateDownloadJobRequest extends Request {
             }
 
             /**
-             * <p>是否启用powerSql</p>
+             * <p>Specifies whether to enable PowerSQL. Valid values: true and false.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -530,7 +545,7 @@ public class CreateDownloadJobRequest extends Request {
             }
 
             /**
-             * <p>查询语句</p>
+             * <p>The query statement.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -544,7 +559,7 @@ public class CreateDownloadJobRequest extends Request {
             }
 
             /**
-             * <p>导出配置</p>
+             * <p>The export configuration.</p>
              * <p>This parameter is required.</p>
              */
             public Builder sink(Sink sink) {
@@ -553,7 +568,7 @@ public class CreateDownloadJobRequest extends Request {
             }
 
             /**
-             * <p>结束时间戳（精确到秒）</p>
+             * <p>The end timestamp, accurate to seconds.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

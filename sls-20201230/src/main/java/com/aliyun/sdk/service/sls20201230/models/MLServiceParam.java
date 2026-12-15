@@ -132,7 +132,10 @@ public class MLServiceParam extends TeaModel {
         } 
 
         /**
-         * description.
+         * <p>The microservice description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Sample service</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -140,7 +143,7 @@ public class MLServiceParam extends TeaModel {
         }
 
         /**
-         * model.
+         * <p>The model configuration required by the microservice.</p>
          */
         public Builder model(Model model) {
             this.model = model;
@@ -148,7 +151,10 @@ public class MLServiceParam extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The microservice name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>service_name</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -156,7 +162,7 @@ public class MLServiceParam extends TeaModel {
         }
 
         /**
-         * resource.
+         * <p>The EPS resource configuration for the microservice.</p>
          */
         public Builder resource(Resource resource) {
             this.resource = resource;
@@ -164,7 +170,10 @@ public class MLServiceParam extends TeaModel {
         }
 
         /**
-         * serviceType.
+         * <p>The microservice type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sls_builtin</p>
          */
         public Builder serviceType(String serviceType) {
             this.serviceType = serviceType;
@@ -172,7 +181,10 @@ public class MLServiceParam extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The microservice status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>running</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -180,7 +192,10 @@ public class MLServiceParam extends TeaModel {
         }
 
         /**
-         * updateTimestamp.
+         * <p>The update time of the microservice.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1695090077</p>
          */
         public Builder updateTimestamp(Long updateTimestamp) {
             this.updateTimestamp = updateTimestamp;
@@ -246,7 +261,10 @@ public class MLServiceParam extends TeaModel {
             } 
 
             /**
-             * modelResourceId.
+             * <p>The model resource ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dwef32423dfa</p>
              */
             public Builder modelResourceId(String modelResourceId) {
                 this.modelResourceId = modelResourceId;
@@ -254,7 +272,10 @@ public class MLServiceParam extends TeaModel {
             }
 
             /**
-             * modelResourceType.
+             * <p>The model resource type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>xxx_type</p>
              */
             public Builder modelResourceType(String modelResourceType) {
                 this.modelResourceType = modelResourceType;
@@ -347,7 +368,10 @@ public class MLServiceParam extends TeaModel {
             } 
 
             /**
-             * cpuLimit.
+             * <p>The CPU resource limit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder cpuLimit(Integer cpuLimit) {
                 this.cpuLimit = cpuLimit;
@@ -355,7 +379,10 @@ public class MLServiceParam extends TeaModel {
             }
 
             /**
-             * gpu.
+             * <p>The required GPU memory size.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
              */
             public Builder gpu(Integer gpu) {
                 this.gpu = gpu;
@@ -363,7 +390,10 @@ public class MLServiceParam extends TeaModel {
             }
 
             /**
-             * memoryLimit.
+             * <p>The memory resources limit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>64</p>
              */
             public Builder memoryLimit(Integer memoryLimit) {
                 this.memoryLimit = memoryLimit;
@@ -371,7 +401,10 @@ public class MLServiceParam extends TeaModel {
             }
 
             /**
-             * replica.
+             * <p>The number of replicas for the microservice.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder replica(Integer replica) {
                 this.replica = replica;

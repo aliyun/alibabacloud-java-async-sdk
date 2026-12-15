@@ -59,13 +59,7 @@ public class DescribeRegionsRequest extends Request {
         } 
 
         /**
-         * <p>The language of the localName parameter that is returned.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li>ja</li>
-         * <li>en</li>
-         * <li>zh</li>
-         * </ul>
+         * <p>The language for the localName parameter in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>

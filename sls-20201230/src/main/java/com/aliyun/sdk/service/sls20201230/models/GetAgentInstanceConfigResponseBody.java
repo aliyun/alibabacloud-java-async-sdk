@@ -119,7 +119,13 @@ public class GetAgentInstanceConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * attributes.
+         * <p>The process-level configuration ownership.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;workspace&quot;: &quot;test-workspace&quot;,
+         *     &quot;service&quot;: &quot;test-service&quot;
+         * }</p>
          */
         public Builder attributes(java.util.Map<String, String> attributes) {
             this.attributes = attributes;
@@ -127,7 +133,10 @@ public class GetAgentInstanceConfigResponseBody extends TeaModel {
         }
 
         /**
-         * config.
+         * <p>The default configurations.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder config(String config) {
             this.config = config;
@@ -135,7 +144,10 @@ public class GetAgentInstanceConfigResponseBody extends TeaModel {
         }
 
         /**
-         * configType.
+         * <p>The process-level configuration type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>apm_biz_trace</p>
          */
         public Builder configType(String configType) {
             this.configType = configType;
@@ -143,7 +155,11 @@ public class GetAgentInstanceConfigResponseBody extends TeaModel {
         }
 
         /**
-         * createTime.
+         * <p>The creation time.</p>
+         * <p>The UNIX timestamp in seconds, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1749543828</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -151,7 +167,7 @@ public class GetAgentInstanceConfigResponseBody extends TeaModel {
         }
 
         /**
-         * grayConfigs.
+         * <p>The grayscale configuration.</p>
          */
         public Builder grayConfigs(java.util.List<AgentInstanceConfigGrayConfigs> grayConfigs) {
             this.grayConfigs = grayConfigs;
@@ -159,7 +175,11 @@ public class GetAgentInstanceConfigResponseBody extends TeaModel {
         }
 
         /**
-         * lastModifyTime.
+         * <p>The modification time.</p>
+         * <p>The UNIX timestamp in seconds, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1749543828</p>
          */
         public Builder lastModifyTime(Long lastModifyTime) {
             this.lastModifyTime = lastModifyTime;

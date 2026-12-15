@@ -93,7 +93,10 @@ public class Histogram extends TeaModel {
         } 
 
         /**
-         * count.
+         * <p>The number of logs that are generated during the subinterval.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder count(Long count) {
             this.count = count;
@@ -101,7 +104,10 @@ public class Histogram extends TeaModel {
         }
 
         /**
-         * from.
+         * <p>The start time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1409529600</p>
          */
         public Builder from(Integer from) {
             this.from = from;
@@ -109,7 +115,14 @@ public class Histogram extends TeaModel {
         }
 
         /**
-         * progress.
+         * <p>Indicates whether the query result in the subinterval is complete. Valid values:</p>
+         * <ul>
+         * <li>Complete: The query is successful, and the complete result is returned.</li>
+         * <li>Incomplete: The query is successful, but the query result is incomplete. To obtain the complete result, you must repeat the request.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Complete</p>
          */
         public Builder progress(String progress) {
             this.progress = progress;
@@ -117,7 +130,10 @@ public class Histogram extends TeaModel {
         }
 
         /**
-         * to.
+         * <p>The end time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1409569200</p>
          */
         public Builder to(Integer to) {
             this.to = to;

@@ -80,7 +80,7 @@ public class ListLogtailPipelineConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The Logtail pipeline configurations that are returned on the current page.</p>
+         * <p>The list of Logtail pipeline configurations returned on the current page.</p>
          */
         public Builder configs(java.util.List<String> configs) {
             this.configs = configs;
@@ -88,7 +88,7 @@ public class ListLogtailPipelineConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of Logtail pipeline configurations that are returned on the current page.</p>
+         * <p>The number of Logtail pipeline configurations returned on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

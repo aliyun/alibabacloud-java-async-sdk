@@ -89,7 +89,7 @@ public class CreateLoggingRequest extends Request {
         } 
 
         /**
-         * <p>The name of the project.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class CreateLoggingRequest extends Request {
         }
 
         /**
-         * <p>The configurations of service logs.</p>
+         * <p>The list of service log configurations.</p>
          * <p>This parameter is required.</p>
          */
         public Builder loggingDetails(java.util.List<LoggingDetails> loggingDetails) {
@@ -112,7 +112,7 @@ public class CreateLoggingRequest extends Request {
         }
 
         /**
-         * <p>The name of the project to which service logs are stored.</p>
+         * <p>The name of the project to which service logs are saved.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -186,7 +186,7 @@ public class CreateLoggingRequest extends Request {
             } 
 
             /**
-             * <p>The name of the Logstore to which service logs of the type are stored.</p>
+             * <p>The name of the Logstore to which this type of service log is saved.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -198,16 +198,16 @@ public class CreateLoggingRequest extends Request {
             }
 
             /**
-             * <p>The type of service logs. Valid values:</p>
+             * <p>The type of the service log. Valid values:</p>
              * <ul>
-             * <li>consumergroup_log: the consumption delay logs of consumer groups.</li>
-             * <li>logtail_alarm: the alert logs of Logtail.</li>
-             * <li>operation_log: the operation logs.</li>
-             * <li>logtail_profile: the collection logs of Logtail.</li>
-             * <li>metering: the metering logs.</li>
-             * <li>logtail_status: the status logs of Logtail.</li>
-             * <li>scheduledsqlalert: the run logs of Scheduled SQL jobs.</li>
-             * <li>etl_alert: the run logs of data transformation jobs.</li>
+             * <li>consumergroup_log: consumer group latency log</li>
+             * <li>logtail_alarm: consumer group latency log</li>
+             * <li>operation_log: Operation logs</li>
+             * <li>logtail_profile: Logtail collection log</li>
+             * <li>metering: metering log</li>
+             * <li>logtail_status: Logtail status log</li>
+             * <li>scheduled_sql_alert: Scheduled SQL job operational log</li>
+             * <li>etl_alert: data transformation job operational log</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 

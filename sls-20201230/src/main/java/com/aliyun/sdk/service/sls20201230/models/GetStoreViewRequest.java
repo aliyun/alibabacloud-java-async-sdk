@@ -87,7 +87,7 @@ public class GetStoreViewRequest extends Request {
         }
 
         /**
-         * <p>The name of the dataset.</p>
+         * <p>The name of the storeview.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

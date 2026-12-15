@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.sls.models.*;
  */
 public class ListProjectRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("description")
+    private String description;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("fetchQuota")
     private Boolean fetchQuota;
 
@@ -39,6 +43,7 @@ public class ListProjectRequest extends Request {
 
     private ListProjectRequest(Builder builder) {
         super(builder);
+        this.description = builder.description;
         this.fetchQuota = builder.fetchQuota;
         this.offset = builder.offset;
         this.projectName = builder.projectName;
@@ -57,6 +62,13 @@ public class ListProjectRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return description
+     */
+    public String getDescription() {
+        return this.description;
     }
 
     /**
@@ -95,6 +107,7 @@ public class ListProjectRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ListProjectRequest, Builder> {
+        private String description; 
         private Boolean fetchQuota; 
         private Integer offset; 
         private String projectName; 
@@ -107,6 +120,7 @@ public class ListProjectRequest extends Request {
 
         private Builder(ListProjectRequest request) {
             super(request);
+            this.description = request.description;
             this.fetchQuota = request.fetchQuota;
             this.offset = request.offset;
             this.projectName = request.projectName;
@@ -115,7 +129,22 @@ public class ListProjectRequest extends Request {
         } 
 
         /**
-         * fetchQuota.
+         * <p>The description of the project, used for filtering.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>abc</p>
+         */
+        public Builder description(String description) {
+            this.putQueryParameter("description", description);
+            this.description = description;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to obtain the quota information of the project.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder fetchQuota(Boolean fetchQuota) {
             this.putQueryParameter("fetchQuota", fetchQuota);
@@ -124,7 +153,7 @@ public class ListProjectRequest extends Request {
         }
 
         /**
-         * <p>The line from which the query starts. Default value: 0.</p>
+         * <p>The starting row for the query. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -136,7 +165,7 @@ public class ListProjectRequest extends Request {
         }
 
         /**
-         * <p>The name of the project.</p>
+         * <p>The name of the project. Fuzzy match is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>ali-test-project</p>
@@ -148,7 +177,10 @@ public class ListProjectRequest extends Request {
         }
 
         /**
-         * resourceGroupId.
+         * <p>The ID of the resource group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-aekzf******sxby</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("resourceGroupId", resourceGroupId);
@@ -157,7 +189,7 @@ public class ListProjectRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 100. This operation can return up to 500 projects.</p>
+         * <p>The number of entries to return on each page for a paged query. Default value: 100. A maximum of 500 projects can be returned.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

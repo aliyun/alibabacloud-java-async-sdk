@@ -29,6 +29,9 @@ public class OSSExportConfiguration extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("sink")
     private Sink sink;
 
+    @com.aliyun.core.annotation.NameInMap("sourceSecureTransport")
+    private Boolean sourceSecureTransport;
+
     @com.aliyun.core.annotation.NameInMap("toTime")
     private Long toTime;
 
@@ -37,6 +40,7 @@ public class OSSExportConfiguration extends TeaModel {
         this.logstore = builder.logstore;
         this.roleArn = builder.roleArn;
         this.sink = builder.sink;
+        this.sourceSecureTransport = builder.sourceSecureTransport;
         this.toTime = builder.toTime;
     }
 
@@ -81,6 +85,13 @@ public class OSSExportConfiguration extends TeaModel {
     }
 
     /**
+     * @return sourceSecureTransport
+     */
+    public Boolean getSourceSecureTransport() {
+        return this.sourceSecureTransport;
+    }
+
+    /**
      * @return toTime
      */
     public Long getToTime() {
@@ -92,6 +103,7 @@ public class OSSExportConfiguration extends TeaModel {
         private String logstore; 
         private String roleArn; 
         private Sink sink; 
+        private Boolean sourceSecureTransport; 
         private Long toTime; 
 
         private Builder() {
@@ -102,11 +114,15 @@ public class OSSExportConfiguration extends TeaModel {
             this.logstore = model.logstore;
             this.roleArn = model.roleArn;
             this.sink = model.sink;
+            this.sourceSecureTransport = model.sourceSecureTransport;
             this.toTime = model.toTime;
         } 
 
         /**
-         * fromTime.
+         * <p>The start time of the time range. If the value is set to 1, the shipping starts from the first entry of data in the Logstore.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1718380800</p>
          */
         public Builder fromTime(Long fromTime) {
             this.fromTime = fromTime;
@@ -114,7 +130,10 @@ public class OSSExportConfiguration extends TeaModel {
         }
 
         /**
-         * logstore.
+         * <p>The name of the Logstore.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-logstore</p>
          */
         public Builder logstore(String logstore) {
             this.logstore = logstore;
@@ -122,7 +141,10 @@ public class OSSExportConfiguration extends TeaModel {
         }
 
         /**
-         * roleArn.
+         * <p>The ARN of the RAM role used to read Simple Log Service data. Specify the ARN of your RAM role.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>acs:ram::1234567890:role/aliyunlogdefaultrole</p>
          */
         public Builder roleArn(String roleArn) {
             this.roleArn = roleArn;
@@ -130,7 +152,7 @@ public class OSSExportConfiguration extends TeaModel {
         }
 
         /**
-         * sink.
+         * <p>The configuration for shipping data to OSS.</p>
          */
         public Builder sink(Sink sink) {
             this.sink = sink;
@@ -138,7 +160,21 @@ public class OSSExportConfiguration extends TeaModel {
         }
 
         /**
-         * toTime.
+         * <p>Specifies whether to use secure transport.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder sourceSecureTransport(Boolean sourceSecureTransport) {
+            this.sourceSecureTransport = sourceSecureTransport;
+            return this;
+        }
+
+        /**
+         * <p>The end time of the time range. If the value is set to 0, the task runs continuously until it is manually stopped.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1718380800</p>
          */
         public Builder toTime(Long toTime) {
             this.toTime = toTime;
@@ -184,9 +220,15 @@ public class OSSExportConfiguration extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("delaySeconds")
         private Long delaySeconds;
 
+        @com.aliyun.core.annotation.NameInMap("enableDynamicPartition")
+        private Boolean enableDynamicPartition;
+
         @com.aliyun.core.annotation.NameInMap("endpoint")
         @com.aliyun.core.annotation.Validation(required = true)
         private String endpoint;
+
+        @com.aliyun.core.annotation.NameInMap("errorOutputPrefix")
+        private String errorOutputPrefix;
 
         @com.aliyun.core.annotation.NameInMap("pathFormat")
         @com.aliyun.core.annotation.Validation(required = true)
@@ -218,7 +260,9 @@ public class OSSExportConfiguration extends TeaModel {
             this.contentType = builder.contentType;
             this.delaySec = builder.delaySec;
             this.delaySeconds = builder.delaySeconds;
+            this.enableDynamicPartition = builder.enableDynamicPartition;
             this.endpoint = builder.endpoint;
+            this.errorOutputPrefix = builder.errorOutputPrefix;
             this.pathFormat = builder.pathFormat;
             this.pathFormatType = builder.pathFormatType;
             this.prefix = builder.prefix;
@@ -292,10 +336,24 @@ public class OSSExportConfiguration extends TeaModel {
         }
 
         /**
+         * @return enableDynamicPartition
+         */
+        public Boolean getEnableDynamicPartition() {
+            return this.enableDynamicPartition;
+        }
+
+        /**
          * @return endpoint
          */
         public String getEndpoint() {
             return this.endpoint;
+        }
+
+        /**
+         * @return errorOutputPrefix
+         */
+        public String getErrorOutputPrefix() {
+            return this.errorOutputPrefix;
         }
 
         /**
@@ -349,7 +407,9 @@ public class OSSExportConfiguration extends TeaModel {
             private String contentType; 
             private Long delaySec; 
             private Long delaySeconds; 
+            private Boolean enableDynamicPartition; 
             private String endpoint; 
+            private String errorOutputPrefix; 
             private String pathFormat; 
             private String pathFormatType; 
             private String prefix; 
@@ -369,7 +429,9 @@ public class OSSExportConfiguration extends TeaModel {
                 this.contentType = model.contentType;
                 this.delaySec = model.delaySec;
                 this.delaySeconds = model.delaySeconds;
+                this.enableDynamicPartition = model.enableDynamicPartition;
                 this.endpoint = model.endpoint;
+                this.errorOutputPrefix = model.errorOutputPrefix;
                 this.pathFormat = model.pathFormat;
                 this.pathFormatType = model.pathFormatType;
                 this.prefix = model.prefix;
@@ -379,10 +441,11 @@ public class OSSExportConfiguration extends TeaModel {
             } 
 
             /**
+             * <p>OSS Bucket</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>test-bucket</p>
+             * <p>my-bucket</p>
              */
             public Builder bucket(String bucket) {
                 this.bucket = bucket;
@@ -390,7 +453,10 @@ public class OSSExportConfiguration extends TeaModel {
             }
 
             /**
-             * bufferInterval.
+             * <p>The shipping interval. Valid values: 300 to 900. Unit: seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>300</p>
              */
             public Builder bufferInterval(Long bufferInterval) {
                 this.bufferInterval = bufferInterval;
@@ -398,7 +464,10 @@ public class OSSExportConfiguration extends TeaModel {
             }
 
             /**
-             * bufferSize.
+             * <p>The size of the shipped object. Valid values: 5 to 256. Unit: MB.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>256</p>
              */
             public Builder bufferSize(Long bufferSize) {
                 this.bufferSize = bufferSize;
@@ -406,7 +475,10 @@ public class OSSExportConfiguration extends TeaModel {
             }
 
             /**
-             * compressionType.
+             * <p>The compression type. Four compression types are supported: snappy, gzip, zstd, and none.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>snappy</p>
              */
             public Builder compressionType(String compressionType) {
                 this.compressionType = compressionType;
@@ -414,7 +486,10 @@ public class OSSExportConfiguration extends TeaModel {
             }
 
             /**
-             * contentDetail.
+             * <p>The content details of the OSS object. Note: The value of this parameter is in JSON format and must be updated based on the value of the contentType parameter.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;null&quot;:&quot;-&quot;,&quot;header&quot;:false,&quot;lineFeed&quot;:&quot;\n&quot;,&quot;quote&quot;:&quot;&quot;,&quot;delimiter&quot;:&quot;,&quot;,&quot;columns&quot;:[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;,&quot;d&quot;]}</p>
              */
             public Builder contentDetail(java.util.Map<String, ?> contentDetail) {
                 this.contentDetail = contentDetail;
@@ -422,7 +497,10 @@ public class OSSExportConfiguration extends TeaModel {
             }
 
             /**
-             * contentType.
+             * <p>The storage format of the OSS object. Four formats are supported: json, parquet, csv, and orc.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>csv</p>
              */
             public Builder contentType(String contentType) {
                 this.contentType = contentType;
@@ -430,7 +508,15 @@ public class OSSExportConfiguration extends TeaModel {
             }
 
             /**
-             * delaySec.
+             * <p>The delayed shipping time.</p>
+             * <blockquote>
+             * <ul>
+             * <li>This field is deprecated.</li>
+             * </ul>
+             * </blockquote>
+             * 
+             * <strong>example:</strong>
+             * <p>123</p>
              */
             public Builder delaySec(Long delaySec) {
                 this.delaySec = delaySec;
@@ -438,7 +524,10 @@ public class OSSExportConfiguration extends TeaModel {
             }
 
             /**
-             * delaySeconds.
+             * <p>The delayed shipping time. The specified time cannot exceed the data retention period of the destination Logstore.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>900</p>
              */
             public Builder delaySeconds(Long delaySeconds) {
                 this.delaySeconds = delaySeconds;
@@ -446,10 +535,25 @@ public class OSSExportConfiguration extends TeaModel {
             }
 
             /**
+             * <p>Specifies whether to enable dynamic partitioning. This parameter takes effect only for OSS data shipping.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>service=${service}/%Y/%m/%d/%H/%M</p>
+             */
+            public Builder enableDynamicPartition(Boolean enableDynamicPartition) {
+                this.enableDynamicPartition = enableDynamicPartition;
+                return this;
+            }
+
+            /**
+             * <ul>
+             * <li>The OSS endpoint. Only internal OSS endpoints in the same region are supported. For more information, see <a href="https://help.aliyun.com/document_detail/31837.html">OSS regions and endpoints</a>. The value format is <code>http://+OSS endpoint</code>.</li>
+             * <li>The OSS-HDFS endpoint. Only internal OSS-HDFS endpoints in the same region are supported.</li>
+             * </ul>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p><a href="http://oss-cn-hangzhou-internal.aliyuncs.com">http://oss-cn-hangzhou-internal.aliyuncs.com</a></p>
+             * <p><a href="https://oss-cn-hangzhou-internal.aliyuncs.com">https://oss-cn-hangzhou-internal.aliyuncs.com</a></p>
              */
             public Builder endpoint(String endpoint) {
                 this.endpoint = endpoint;
@@ -457,6 +561,18 @@ public class OSSExportConfiguration extends TeaModel {
             }
 
             /**
+             * <p>The directory for failed data. This parameter takes effect only for OSS data shipping.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>error/{errorType}/</p>
+             */
+            public Builder errorOutputPrefix(String errorOutputPrefix) {
+                this.errorOutputPrefix = errorOutputPrefix;
+                return this;
+            }
+
+            /**
+             * <p>The partition format. For more information, see <a href="https://help.aliyun.com/document_detail/371934.html">Partition format</a>.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -468,6 +584,7 @@ public class OSSExportConfiguration extends TeaModel {
             }
 
             /**
+             * <p>The type of the partition format.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -479,7 +596,10 @@ public class OSSExportConfiguration extends TeaModel {
             }
 
             /**
-             * prefix.
+             * <p>The prefix of the OSS object.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>prefix-demo/</p>
              */
             public Builder prefix(String prefix) {
                 this.prefix = prefix;
@@ -487,10 +607,11 @@ public class OSSExportConfiguration extends TeaModel {
             }
 
             /**
+             * <p>The ARN of the RAM role used to write data to OSS. Specify the ARN of your RAM role.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>acs:ram::123456789:role/aliyunlogdefaultrole</p>
+             * <p>acs:ram::1234567890:role/aliyunlogdefaultrole</p>
              */
             public Builder roleArn(String roleArn) {
                 this.roleArn = roleArn;
@@ -498,7 +619,10 @@ public class OSSExportConfiguration extends TeaModel {
             }
 
             /**
-             * suffix.
+             * <p>The suffix of the OSS object.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>.json</p>
              */
             public Builder suffix(String suffix) {
                 this.suffix = suffix;
@@ -506,7 +630,10 @@ public class OSSExportConfiguration extends TeaModel {
             }
 
             /**
-             * timeZone.
+             * <p>The time zone. For more information, see <a href="https://help.aliyun.com/document_detail/375323.html">Time zone list</a>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>+0800</p>
              */
             public Builder timeZone(String timeZone) {
                 this.timeZone = timeZone;

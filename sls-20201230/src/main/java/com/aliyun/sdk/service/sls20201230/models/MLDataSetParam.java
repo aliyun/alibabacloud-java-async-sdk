@@ -158,7 +158,10 @@ public class MLDataSetParam extends TeaModel {
         } 
 
         /**
-         * createBy.
+         * <p>The creator of the dataset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sls-console</p>
          */
         public Builder createBy(String createBy) {
             this.createBy = createBy;
@@ -166,7 +169,10 @@ public class MLDataSetParam extends TeaModel {
         }
 
         /**
-         * createTime.
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1695090077</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -174,7 +180,10 @@ public class MLDataSetParam extends TeaModel {
         }
 
         /**
-         * dataType.
+         * <p>The data type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Metric</p>
          */
         public Builder dataType(String dataType) {
             this.dataType = dataType;
@@ -182,7 +191,10 @@ public class MLDataSetParam extends TeaModel {
         }
 
         /**
-         * datasetId.
+         * <p>The unique identifier of the dataset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>d9bd488f6dd42d294495fb780858e83d</p>
          */
         public Builder datasetId(String datasetId) {
             this.datasetId = datasetId;
@@ -190,7 +202,10 @@ public class MLDataSetParam extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description of the dataset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Dataset A</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -198,7 +213,10 @@ public class MLDataSetParam extends TeaModel {
         }
 
         /**
-         * labelId.
+         * <p>The ID of the label system corresponding to the dataset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a191ae4ca615b0ccb93c211fc8a998af</p>
          */
         public Builder labelId(String labelId) {
             this.labelId = labelId;
@@ -206,7 +224,10 @@ public class MLDataSetParam extends TeaModel {
         }
 
         /**
-         * lastModifyTime.
+         * <p>The last modification time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1695090077</p>
          */
         public Builder lastModifyTime(Long lastModifyTime) {
             this.lastModifyTime = lastModifyTime;
@@ -214,7 +235,10 @@ public class MLDataSetParam extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The name of the dataset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sls_builtin_dataset_metric.shapeclassification.anomalydetection</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -222,7 +246,10 @@ public class MLDataSetParam extends TeaModel {
         }
 
         /**
-         * settingType.
+         * <p>The configuration type of the label table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Metric.ShapeClassification.AnomalyDetection</p>
          */
         public Builder settingType(String settingType) {
             this.settingType = settingType;

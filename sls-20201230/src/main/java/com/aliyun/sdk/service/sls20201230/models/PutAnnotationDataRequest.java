@@ -125,7 +125,7 @@ public class PutAnnotationDataRequest extends Request {
         }
 
         /**
-         * <p>The data structure of the request.</p>
+         * <p>The data struct.</p>
          */
         public Builder mlDataParam(MLDataParam mlDataParam) {
             this.putBodyParameter("mlDataParam", mlDataParam);
@@ -135,6 +135,15 @@ public class PutAnnotationDataRequest extends Request {
 
         /**
          * <p>The raw log data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[
+         *         {
+         *             &quot;time&quot;: &quot;1694761550&quot;,
+         *             &quot;cnt&quot;: &quot;45416&quot;,
+         *             &quot;cnt2&quot;: &quot;12454&quot;
+         *         }
+         * ]</p>
          */
         public Builder rawLog(java.util.List<java.util.Map<String, String>> rawLog) {
             this.putBodyParameter("rawLog", rawLog);

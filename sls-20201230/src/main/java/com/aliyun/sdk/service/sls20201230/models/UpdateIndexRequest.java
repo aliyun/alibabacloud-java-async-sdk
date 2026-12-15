@@ -88,7 +88,7 @@ public class UpdateIndexRequest extends Request {
         } 
 
         /**
-         * <p>The name of the project.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +101,7 @@ public class UpdateIndexRequest extends Request {
         }
 
         /**
-         * <p>The name of the Logstore.</p>
+         * <p>The Logstore name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

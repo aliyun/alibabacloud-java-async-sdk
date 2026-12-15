@@ -69,6 +69,7 @@ public class LogContent extends TeaModel {
         } 
 
         /**
+         * <p>The name of the custom key.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -80,6 +81,7 @@ public class LogContent extends TeaModel {
         }
 
         /**
+         * <p>The value of the custom key.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

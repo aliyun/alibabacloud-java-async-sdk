@@ -80,7 +80,7 @@ public class ListProjectResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of returned projects on the current page.</p>
+         * <p>The number of projects returned on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -91,7 +91,10 @@ public class ListProjectResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The projects that meet the query conditions.</p>
+         * <p>The list of projects that meet the query conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Not applicable</p>
          */
         public Builder projects(java.util.List<Project> projects) {
             this.projects = projects;

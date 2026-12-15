@@ -125,7 +125,11 @@ public class ProjectSummary extends TeaModel {
         } 
 
         /**
+         * <p>The time when the project was created.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714360481</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -133,7 +137,11 @@ public class ProjectSummary extends TeaModel {
         }
 
         /**
+         * <p>The description of the project.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>描述信息</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -141,7 +149,11 @@ public class ProjectSummary extends TeaModel {
         }
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ali-test-project</p>
          */
         public Builder projectName(String projectName) {
             this.projectName = projectName;
@@ -149,7 +161,11 @@ public class ProjectSummary extends TeaModel {
         }
 
         /**
+         * <p>The region where the project resides.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder region(String region) {
             this.region = region;
@@ -157,7 +173,11 @@ public class ProjectSummary extends TeaModel {
         }
 
         /**
+         * <p>The ID of the resource group.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acf******sq</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.resourceGroupId = resourceGroupId;
@@ -165,7 +185,11 @@ public class ProjectSummary extends TeaModel {
         }
 
         /**
+         * <p>The time when the project was last updated.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1710230272</p>
          */
         public Builder updateTime(Long updateTime) {
             this.updateTime = updateTime;

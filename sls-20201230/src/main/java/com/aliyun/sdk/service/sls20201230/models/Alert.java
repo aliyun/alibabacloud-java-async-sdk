@@ -149,6 +149,7 @@ public class Alert extends TeaModel {
         } 
 
         /**
+         * <p>The configuration of the alert rule.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(AlertConfiguration configuration) {
@@ -157,7 +158,10 @@ public class Alert extends TeaModel {
         }
 
         /**
-         * createTime.
+         * <p>The time when the alert rule was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1695090077</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -165,7 +169,10 @@ public class Alert extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description of the alert rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Alert Desc</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -173,6 +180,7 @@ public class Alert extends TeaModel {
         }
 
         /**
+         * <p>The name of the alert rule.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -184,7 +192,10 @@ public class Alert extends TeaModel {
         }
 
         /**
-         * lastModifiedTime.
+         * <p>The time when the alert rule was last modified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714274900</p>
          */
         public Builder lastModifiedTime(Long lastModifiedTime) {
             this.lastModifiedTime = lastModifiedTime;
@@ -192,6 +203,7 @@ public class Alert extends TeaModel {
         }
 
         /**
+         * <p>The ID of the alert rule.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -203,6 +215,7 @@ public class Alert extends TeaModel {
         }
 
         /**
+         * <p>The scheduling configuration.</p>
          * <p>This parameter is required.</p>
          */
         public Builder schedule(Schedule schedule) {
@@ -211,7 +224,10 @@ public class Alert extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The status of the alert rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ENABLED/DISABLED</p>
          */
         public Builder status(String status) {
             this.status = status;

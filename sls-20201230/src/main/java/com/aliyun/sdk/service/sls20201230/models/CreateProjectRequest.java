@@ -117,10 +117,12 @@ public class CreateProjectRequest extends Request {
         } 
 
         /**
-         * <p>The disaster recovery type. Valid values:</p>
+         * <p>The data redundancy type.</p>
          * <ul>
-         * <li>LRS: locally redundant storage</li>
-         * <li>ZRS: zone-redundant storage</li>
+         * <li><p>LRS: locally redundant storage.</p>
+         * </li>
+         * <li><p>ZRS: zone-redundant storage.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -146,9 +148,9 @@ public class CreateProjectRequest extends Request {
         }
 
         /**
-         * <p>The project name must be unique in a region. You cannot change the name after you create the project. The name must meet the following requirements:</p>
+         * <p>The project name must be globally unique within an Alibaba Cloud region and cannot be modified after creation. The naming rules are as follows:</p>
          * <ul>
-         * <li>The name must be globally unique.</li>
+         * <li>The project name must be globally unique.</li>
          * <li>The name can contain only lowercase letters, digits, and hyphens (-).</li>
          * <li>The name must start and end with a lowercase letter or a digit.</li>
          * <li>The name must be 3 to 63 characters in length.</li>
@@ -165,12 +167,7 @@ public class CreateProjectRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the recycle bin feature.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li>true</li>
-         * <li>false</li>
-         * </ul>
+         * <p>Specifies whether to enable the recycle bin.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

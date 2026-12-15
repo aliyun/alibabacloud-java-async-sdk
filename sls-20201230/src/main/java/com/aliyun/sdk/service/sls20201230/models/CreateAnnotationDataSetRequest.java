@@ -73,7 +73,7 @@ public class CreateAnnotationDataSetRequest extends Request {
         } 
 
         /**
-         * <p>The data structure of the request.</p>
+         * <p>The request parameters of the dataset struct.</p>
          */
         public Builder body(MLDataSetParam body) {
             this.putBodyParameter("body", body);

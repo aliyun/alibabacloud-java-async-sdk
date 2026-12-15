@@ -118,7 +118,7 @@ public class PutIngestProcessorRequest extends Request {
         } 
 
         /**
-         * <p>The name of the project.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class PutIngestProcessorRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the ingest processor.</p>
+         * <p>The write processor identifier.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class PutIngestProcessorRequest extends Request {
         }
 
         /**
-         * <p>The configuration of the ingest processor.</p>
+         * <p>The configuration details of the write processor.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(IngestProcessorConfiguration configuration) {
@@ -154,7 +154,10 @@ public class PutIngestProcessorRequest extends Request {
         }
 
         /**
-         * <p>The description of the ingest processor.</p>
+         * <p>The description of the write processor.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Extract fields from Nginx logs by using regular expressions</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);
@@ -163,8 +166,11 @@ public class PutIngestProcessorRequest extends Request {
         }
 
         /**
-         * <p>The display name of the ingest processor.</p>
+         * <p>The display name of the write processor.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Nginx log parsing</p>
          */
         public Builder displayName(String displayName) {
             this.putBodyParameter("displayName", displayName);

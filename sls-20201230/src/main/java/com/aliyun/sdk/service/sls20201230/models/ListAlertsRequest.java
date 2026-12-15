@@ -101,6 +101,7 @@ public class ListAlertsRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -113,7 +114,10 @@ public class ListAlertsRequest extends Request {
         }
 
         /**
-         * logstore.
+         * <p>The Logstore from which to retrieve alert rules. Default value: empty.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ali-test-logstore</p>
          */
         public Builder logstore(String logstore) {
             this.putQueryParameter("logstore", logstore);
@@ -122,7 +126,10 @@ public class ListAlertsRequest extends Request {
         }
 
         /**
-         * offset.
+         * <p>The starting row of the query. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder offset(Integer offset) {
             this.putQueryParameter("offset", offset);
@@ -131,7 +138,7 @@ public class ListAlertsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Maximum value: 200. Default value: 10.</p>
+         * <p>The Settings for the number of rows per page in a paging query. Maximum value: 200. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

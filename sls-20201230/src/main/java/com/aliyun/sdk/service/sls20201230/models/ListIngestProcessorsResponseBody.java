@@ -80,7 +80,7 @@ public class ListIngestProcessorsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of entries returned.</p>
+         * <p>The number of entries returned in the current response.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -91,7 +91,7 @@ public class ListIngestProcessorsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ingest processors that are returned.</p>
+         * <p>A list of ingest processors that meet the query conditions.</p>
          */
         public Builder processors(java.util.List<IngestProcessor> processors) {
             this.processors = processors;
@@ -99,7 +99,7 @@ public class ListIngestProcessorsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

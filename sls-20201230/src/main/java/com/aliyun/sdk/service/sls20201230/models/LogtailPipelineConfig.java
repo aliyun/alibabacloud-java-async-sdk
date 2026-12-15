@@ -174,7 +174,14 @@ public class LogtailPipelineConfig extends TeaModel {
         } 
 
         /**
-         * aggregators.
+         * <p>The aggregation plugins.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[
+         *     {
+         *       &quot;type&quot;: &quot;aggregator_context&quot;
+         *     }
+         * ]</p>
          */
         public Builder aggregators(java.util.List<java.util.Map<String, ?>> aggregators) {
             this.aggregators = aggregators;
@@ -182,6 +189,7 @@ public class LogtailPipelineConfig extends TeaModel {
         }
 
         /**
+         * <p>The configuration name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -193,7 +201,10 @@ public class LogtailPipelineConfig extends TeaModel {
         }
 
         /**
-         * createTime.
+         * <p>The creation time, which is a UNIX timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1655176807</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -201,6 +212,7 @@ public class LogtailPipelineConfig extends TeaModel {
         }
 
         /**
+         * <p>The output plugins.</p>
          * <p>This parameter is required.</p>
          */
         public Builder flushers(java.util.List<java.util.Map<String, ?>> flushers) {
@@ -209,7 +221,14 @@ public class LogtailPipelineConfig extends TeaModel {
         }
 
         /**
-         * global.
+         * <p>The global information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;topicType&quot;: &quot;filepath&quot;,
+         *     &quot;topicFormat&quot;: &quot;/var/log/(.*).log&quot;,
+         *     &quot;enableTimestampNanosecond&quot;: false
+         *   }</p>
          */
         public Builder global(java.util.Map<String, ?> global) {
             this.global = global;
@@ -217,6 +236,7 @@ public class LogtailPipelineConfig extends TeaModel {
         }
 
         /**
+         * <p>The input plugins.</p>
          * <p>This parameter is required.</p>
          */
         public Builder inputs(java.util.List<java.util.Map<String, ?>> inputs) {
@@ -225,7 +245,10 @@ public class LogtailPipelineConfig extends TeaModel {
         }
 
         /**
-         * lastModifyTime.
+         * <p>The last modification time, which is a UNIX timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1655176807</p>
          */
         public Builder lastModifyTime(Long lastModifyTime) {
             this.lastModifyTime = lastModifyTime;
@@ -233,7 +256,10 @@ public class LogtailPipelineConfig extends TeaModel {
         }
 
         /**
-         * logSample.
+         * <p>The log sample.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127.0.0.1 - - [10/Jun/2022:12:36:49 +0800] &quot;GET /index.html HTTP/1.1&quot; 200</p>
          */
         public Builder logSample(String logSample) {
             this.logSample = logSample;
@@ -241,7 +267,7 @@ public class LogtailPipelineConfig extends TeaModel {
         }
 
         /**
-         * processors.
+         * <p>The processor plugins.</p>
          */
         public Builder processors(java.util.List<java.util.Map<String, ?>> processors) {
             this.processors = processors;
@@ -249,7 +275,10 @@ public class LogtailPipelineConfig extends TeaModel {
         }
 
         /**
-         * task.
+         * <p>The task configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Type&quot;: &quot;task_example&quot;}</p>
          */
         public Builder task(java.util.Map<String, ?> task) {
             this.task = task;

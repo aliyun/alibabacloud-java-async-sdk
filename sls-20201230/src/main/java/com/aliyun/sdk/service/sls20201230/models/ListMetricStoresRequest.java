@@ -167,7 +167,7 @@ public class ListMetricStoresRequest extends Request {
          * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
-         * <p>500</p>
+         * <p>100</p>
          */
         public Builder size(Integer size) {
             this.putQueryParameter("size", size);

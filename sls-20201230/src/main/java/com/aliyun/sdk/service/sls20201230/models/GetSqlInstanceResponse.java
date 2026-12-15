@@ -220,7 +220,10 @@ public class GetSqlInstanceResponse extends Response {
             } 
 
             /**
-             * name.
+             * <p>The value is group1. This is an internal parameter that you can ignore.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>group1</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -228,7 +231,10 @@ public class GetSqlInstanceResponse extends Response {
             }
 
             /**
-             * cu.
+             * <p>The maximum number of CUs that the Dedicated SQL version can use. A CU is a compute core that can be used for parallel processing when the Dedicated SQL version is running.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder cu(Integer cu) {
                 this.cu = cu;
@@ -236,7 +242,10 @@ public class GetSqlInstanceResponse extends Response {
             }
 
             /**
-             * createTime.
+             * <p>The time when the configuration for the Dedicated SQL version was created. This is a UNIX timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1710230272</p>
              */
             public Builder createTime(Integer createTime) {
                 this.createTime = createTime;
@@ -244,7 +253,10 @@ public class GetSqlInstanceResponse extends Response {
             }
 
             /**
-             * updateTime.
+             * <p>The time when the configuration for the Dedicated SQL version was updated. This is a UNIX timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1710230272</p>
              */
             public Builder updateTime(Integer updateTime) {
                 this.updateTime = updateTime;
@@ -252,7 +264,10 @@ public class GetSqlInstanceResponse extends Response {
             }
 
             /**
-             * useAsDefault.
+             * <p>Indicates whether the Dedicated SQL version is enabled by default for the project. If this parameter is set to true, all query and analysis operations in the project, such as alerts and dashboards, use the Dedicated SQL version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder useAsDefault(Boolean useAsDefault) {
                 this.useAsDefault = useAsDefault;

@@ -120,7 +120,7 @@ public class UpdateOSSExportRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ali-test-project</p>
+         * <p>my-project</p>
          */
         public Builder project(String project) {
             this.putHostParameter("project", project);
@@ -129,11 +129,11 @@ public class UpdateOSSExportRequest extends Request {
         }
 
         /**
-         * <p>The unique name of the job. Make sure that the job exists.</p>
+         * <p>The unique name of an existing job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>job-123456789-123456</p>
+         * <p>export-oss-1234567890-123456</p>
          */
         public Builder ossExportName(String ossExportName) {
             this.putPathParameter("ossExportName", ossExportName);
@@ -142,7 +142,7 @@ public class UpdateOSSExportRequest extends Request {
         }
 
         /**
-         * <p>The configuration details of the job.</p>
+         * <p>The job configuration.</p>
          */
         public Builder configuration(OSSExportConfiguration configuration) {
             this.putBodyParameter("configuration", configuration);
@@ -151,7 +151,10 @@ public class UpdateOSSExportRequest extends Request {
         }
 
         /**
-         * <p>The description of the job.</p>
+         * <p>The job description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Update OSS data shipping job</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);
@@ -163,7 +166,7 @@ public class UpdateOSSExportRequest extends Request {
          * <p>The display name of the job.</p>
          * 
          * <strong>example:</strong>
-         * <p>ali-test-oss-job</p>
+         * <p>my-oss-job</p>
          */
         public Builder displayName(String displayName) {
             this.putBodyParameter("displayName", displayName);

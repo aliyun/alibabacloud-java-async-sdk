@@ -74,6 +74,7 @@ public class StartOSSIngestionRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -86,6 +87,7 @@ public class StartOSSIngestionRequest extends Request {
         }
 
         /**
+         * <p>The name of the OSS import task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

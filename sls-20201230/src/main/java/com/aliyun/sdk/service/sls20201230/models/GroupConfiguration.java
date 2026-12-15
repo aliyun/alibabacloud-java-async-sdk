@@ -68,7 +68,7 @@ public class GroupConfiguration extends TeaModel {
         } 
 
         /**
-         * fields.
+         * <p>The evaluation by group fields.</p>
          */
         public Builder fields(java.util.List<String> fields) {
             this.fields = fields;
@@ -76,6 +76,7 @@ public class GroupConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The evaluation by group type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

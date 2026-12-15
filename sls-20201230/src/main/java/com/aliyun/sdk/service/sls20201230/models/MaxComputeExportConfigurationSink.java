@@ -233,7 +233,14 @@ public class MaxComputeExportConfigurationSink extends TeaModel {
         } 
 
         /**
-         * bufferInterval.
+         * <p>Specifies the minimum time granularity between two data shipping jobs. Unit: seconds. Valid values:</p>
+         * <ul>
+         * <li>1800 (default)</li>
+         * <li>3600</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1800</p>
          */
         public Builder bufferInterval(String bufferInterval) {
             this.bufferInterval = bufferInterval;
@@ -241,6 +248,7 @@ public class MaxComputeExportConfigurationSink extends TeaModel {
         }
 
         /**
+         * <p>The fields that you want to ship.</p>
          * <p>This parameter is required.</p>
          */
         public Builder fields(java.util.List<String> fields) {
@@ -249,7 +257,14 @@ public class MaxComputeExportConfigurationSink extends TeaModel {
         }
 
         /**
-         * filterInvalid.
+         * <p>Specifies whether to filter the invalid content.</p>
+         * <ul>
+         * <li>true (default)</li>
+         * <li>false</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder filterInvalid(Boolean filterInvalid) {
             this.filterInvalid = filterInvalid;
@@ -257,7 +272,10 @@ public class MaxComputeExportConfigurationSink extends TeaModel {
         }
 
         /**
-         * odpsAccessKeyId.
+         * <p>The AccessKey ID used to write data to MaxCompute.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>axxxxxxxxxxxb</p>
          */
         public Builder odpsAccessKeyId(String odpsAccessKeyId) {
             this.odpsAccessKeyId = odpsAccessKeyId;
@@ -265,7 +283,10 @@ public class MaxComputeExportConfigurationSink extends TeaModel {
         }
 
         /**
-         * odpsAccessSecret.
+         * <p>The AccessKey secret used to write data to MaxCompute.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>aaxxxxxxxxxxxxxxxxxxxxxbb</p>
          */
         public Builder odpsAccessSecret(String odpsAccessSecret) {
             this.odpsAccessSecret = odpsAccessSecret;
@@ -273,10 +294,14 @@ public class MaxComputeExportConfigurationSink extends TeaModel {
         }
 
         /**
+         * <p>The endpoint of MaxCompute.</p>
+         * <ul>
+         * <li>⚠️Note: The endpoint of MaxCompute must be the same as that of the Simple Log Service project.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="http://service.cn-hangzhou.maxcompute.aliyun-inc.com/api">http://service.cn-hangzhou.maxcompute.aliyun-inc.com/api</a></p>
+         * <p><a href="https://service.cn-hangzhou-intranet.maxcompute.aliyun-inc.com/api">https://service.cn-hangzhou-intranet.maxcompute.aliyun-inc.com/api</a></p>
          */
         public Builder odpsEndpoint(String odpsEndpoint) {
             this.odpsEndpoint = odpsEndpoint;
@@ -284,6 +309,7 @@ public class MaxComputeExportConfigurationSink extends TeaModel {
         }
 
         /**
+         * <p>The name of the MaxCompute project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -295,10 +321,11 @@ public class MaxComputeExportConfigurationSink extends TeaModel {
         }
 
         /**
+         * <p>The Resource Access Management (RAM) role the data shipping job assumes to write data to MaxCompute.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>acs:ram::123456789:role/aliyunlogdefaultrole</p>
+         * <p>acs:ram::xxxxxxx</p>
          */
         public Builder odpsRolearn(String odpsRolearn) {
             this.odpsRolearn = odpsRolearn;
@@ -306,6 +333,7 @@ public class MaxComputeExportConfigurationSink extends TeaModel {
         }
 
         /**
+         * <p>The name of the MaxCompute table.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -317,7 +345,13 @@ public class MaxComputeExportConfigurationSink extends TeaModel {
         }
 
         /**
-         * odpsTunnelEndpoint.
+         * <p>The Tunnel endpoint of MaxCompute.</p>
+         * <ul>
+         * <li>⚠️Note: The Tunnel endpoint of MaxCompute must be the same as that of the Simple Log Service project.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://dt.cn-hangzhou-intranet.maxcompute.aliyun-inc.com">https://dt.cn-hangzhou-intranet.maxcompute.aliyun-inc.com</a></p>
          */
         public Builder odpsTunnelEndpoint(String odpsTunnelEndpoint) {
             this.odpsTunnelEndpoint = odpsTunnelEndpoint;
@@ -325,6 +359,7 @@ public class MaxComputeExportConfigurationSink extends TeaModel {
         }
 
         /**
+         * <p>The partition key columns that you want to ship.</p>
          * <p>This parameter is required.</p>
          */
         public Builder partitionColumn(java.util.List<String> partitionColumn) {
@@ -333,6 +368,7 @@ public class MaxComputeExportConfigurationSink extends TeaModel {
         }
 
         /**
+         * <p>The time partition format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -344,7 +380,14 @@ public class MaxComputeExportConfigurationSink extends TeaModel {
         }
 
         /**
-         * timeFormatType.
+         * <p>The time partition type. Valid values:</p>
+         * <ul>
+         * <li>StrfTimeFormat (default)</li>
+         * <li>JavaSimpleDateFormat</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>StrfTimeFormat</p>
          */
         public Builder timeFormatType(String timeFormatType) {
             this.timeFormatType = timeFormatType;
@@ -352,6 +395,7 @@ public class MaxComputeExportConfigurationSink extends TeaModel {
         }
 
         /**
+         * <p>The time zone.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

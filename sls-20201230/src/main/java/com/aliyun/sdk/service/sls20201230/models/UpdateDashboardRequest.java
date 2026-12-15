@@ -161,6 +161,11 @@ public class UpdateDashboardRequest extends Request {
 
         /**
          * <p>The attribute values of the dashboard.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;key&quot;: &quot;yyy&quot;
+         * }</p>
          */
         public Builder attribute(java.util.Map<String, String> attribute) {
             this.putBodyParameter("attribute", attribute);
@@ -169,7 +174,7 @@ public class UpdateDashboardRequest extends Request {
         }
 
         /**
-         * <p>The charts on the dashboard.</p>
+         * <p>The charts included in the dashboard.</p>
          * <p>This parameter is required.</p>
          */
         public Builder charts(java.util.List<Chart> charts) {

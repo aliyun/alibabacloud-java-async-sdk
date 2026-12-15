@@ -143,7 +143,7 @@ public class ListLogtailPipelineConfigRequest extends Request {
         }
 
         /**
-         * <p>The name of the Logtail pipeline configuration.</p>
+         * <p>The name of the pipeline configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>logtail-config-sample</p>
@@ -155,7 +155,10 @@ public class ListLogtailPipelineConfigRequest extends Request {
         }
 
         /**
-         * configType.
+         * <p>Specifies the type of configuration to query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>audit</p>
          */
         public Builder configType(String configType) {
             this.putQueryParameter("configType", configType);
@@ -176,7 +179,7 @@ public class ListLogtailPipelineConfigRequest extends Request {
         }
 
         /**
-         * <p>The line from which the query starts.</p>
+         * <p>The offset.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -188,7 +191,7 @@ public class ListLogtailPipelineConfigRequest extends Request {
         }
 
         /**
-         * <p>The number of Logtail pipeline configurations per page.</p>
+         * <p>The number of pipeline configurations per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

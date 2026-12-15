@@ -74,7 +74,11 @@ public class DeleteAgentInstanceConfigRequest extends Request {
         } 
 
         /**
+         * <p>The type of the process-level configuration.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>apm_biz_trace</p>
          */
         public Builder configType(String configType) {
             this.putPathParameter("configType", configType);
@@ -83,7 +87,13 @@ public class DeleteAgentInstanceConfigRequest extends Request {
         }
 
         /**
-         * attributes.
+         * <p>The ownership of the process-level configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;workspace&quot;: &quot;test-workspace&quot;,
+         *     &quot;service&quot;: &quot;test-service&quot;
+         * }</p>
          */
         public Builder attributes(java.util.Map<String, String> attributes) {
             String attributesShrink = shrink(attributes, "attributes", "json");

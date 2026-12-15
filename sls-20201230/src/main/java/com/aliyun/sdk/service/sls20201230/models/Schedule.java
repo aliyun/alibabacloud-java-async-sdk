@@ -120,7 +120,10 @@ public class Schedule extends TeaModel {
         } 
 
         /**
-         * cronExpression.
+         * <p>The cron expression when the scheduling type is Cron.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0/5 * * * *</p>
          */
         public Builder cronExpression(String cronExpression) {
             this.cronExpression = cronExpression;
@@ -128,7 +131,10 @@ public class Schedule extends TeaModel {
         }
 
         /**
-         * delay.
+         * <p>The delayed execution time for scheduled tasks, in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
          */
         public Builder delay(Integer delay) {
             this.delay = delay;
@@ -136,7 +142,10 @@ public class Schedule extends TeaModel {
         }
 
         /**
-         * interval.
+         * <p>The fixed interval when the scheduling type is FixedRate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>60s</p>
          */
         public Builder interval(String interval) {
             this.interval = interval;
@@ -144,7 +153,10 @@ public class Schedule extends TeaModel {
         }
 
         /**
-         * runImmediately.
+         * <p>Specifies whether the scheduled task is executed immediately.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder runImmediately(Boolean runImmediately) {
             this.runImmediately = runImmediately;
@@ -152,7 +164,10 @@ public class Schedule extends TeaModel {
         }
 
         /**
-         * timeZone.
+         * <p>The time zone of the cron expression. Default value: empty, which indicates UTC+8.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>+0800</p>
          */
         public Builder timeZone(String timeZone) {
             this.timeZone = timeZone;
@@ -160,6 +175,7 @@ public class Schedule extends TeaModel {
         }
 
         /**
+         * <p>The scheduling type. Valid values: FixedRate and Cron.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

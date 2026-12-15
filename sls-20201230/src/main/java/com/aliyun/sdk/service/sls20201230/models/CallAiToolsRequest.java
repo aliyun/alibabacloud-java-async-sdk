@@ -88,7 +88,18 @@ public class CallAiToolsRequest extends Request {
         } 
 
         /**
-         * params.
+         * <p>The tool parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;durationMs&quot;: 386.5,
+         *     &quot;modelCalls&quot;: 2,
+         *     &quot;relevanceValidation&quot;: &quot;semantic&quot;,
+         *     &quot;candidateCount&quot;: 1,
+         *     &quot;filtering&quot;: {
+         *         &quot;model_not_relevant&quot;: 0
+         *     }
+         * }</p>
          */
         public Builder params(java.util.Map<String, String> params) {
             this.putBodyParameter("params", params);
@@ -97,7 +108,10 @@ public class CallAiToolsRequest extends Request {
         }
 
         /**
-         * regionId.
+         * <p>The target region ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-shenzhen</p>
          */
         public Builder regionId(String regionId) {
             this.putBodyParameter("regionId", regionId);
@@ -106,7 +120,11 @@ public class CallAiToolsRequest extends Request {
         }
 
         /**
+         * <p>The name of the tool. This parameter is required. It is used to identify and reference the tool and must be unique within the workspace.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>elevator-timeline-tools</p>
          */
         public Builder toolName(String toolName) {
             this.putBodyParameter("toolName", toolName);

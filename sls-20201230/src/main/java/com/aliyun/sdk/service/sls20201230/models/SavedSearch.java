@@ -110,7 +110,11 @@ public class SavedSearch extends TeaModel {
         } 
 
         /**
+         * <p>The display name of the saved search.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Method</p>
          */
         public Builder displayName(String displayName) {
             this.displayName = displayName;
@@ -118,7 +122,11 @@ public class SavedSearch extends TeaModel {
         }
 
         /**
+         * <p>The name of the logstore.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>aliyun-test-logstore</p>
          */
         public Builder logstore(String logstore) {
             this.logstore = logstore;
@@ -126,7 +134,11 @@ public class SavedSearch extends TeaModel {
         }
 
         /**
+         * <p>The name of the saved search.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>savedsearch-name</p>
          */
         public Builder savedsearchName(String savedsearchName) {
             this.savedsearchName = savedsearchName;
@@ -134,7 +146,11 @@ public class SavedSearch extends TeaModel {
         }
 
         /**
+         * <p>The search statement or analytic statement.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>status: 401 | SELECT remote_addr,COUNT(*) as pv GROUP by remote_addr ORDER by pv desc limit 5</p>
          */
         public Builder searchQuery(String searchQuery) {
             this.searchQuery = searchQuery;
@@ -142,7 +158,10 @@ public class SavedSearch extends TeaModel {
         }
 
         /**
-         * topic.
+         * <p>The topic of the log. The default value is an empty string (&quot;&quot;).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>topic</p>
          */
         public Builder topic(String topic) {
             this.topic = topic;

@@ -93,7 +93,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
         } 
 
         /**
-         * currentCount.
+         * <p>The number of entries on the current page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder currentCount(Integer currentCount) {
             this.currentCount = currentCount;
@@ -101,7 +104,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data of the policies that are matched against the query conditions. The data is returned based on paginated results.</p>
+         * <p>The rule data returned based on the pagination settings for the current query conditions.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -109,7 +112,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
         }
 
         /**
-         * statistics.
+         * <p>The statistics returned for the current query conditions.</p>
          */
         public Builder statistics(java.util.List<Statistics> statistics) {
             this.statistics = statistics;
@@ -117,7 +120,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
         }
 
         /**
-         * totalCount.
+         * <p>The total number of entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -209,7 +215,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             } 
 
             /**
-             * destLogstore.
+             * <p>The destination Logstore for centralized delivery.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>your-sls-logstore-in-beijing</p>
              */
             public Builder destLogstore(String destLogstore) {
                 this.destLogstore = destLogstore;
@@ -217,7 +226,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * destProject.
+             * <p>The destination project for centralized delivery.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>your-sls-project-in-beijing</p>
              */
             public Builder destProject(String destProject) {
                 this.destProject = destProject;
@@ -225,7 +237,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * destRegion.
+             * <p>The destination region for centralized delivery.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-beijing</p>
              */
             public Builder destRegion(String destRegion) {
                 this.destRegion = destRegion;
@@ -233,10 +248,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data retention period for centralized storage. Unit: days.</p>
+             * <p>The data retention period in days for the centralized delivery destination.</p>
              * 
              * <strong>example:</strong>
-             * <p>your-sls-logstore-ttl</p>
+             * <p>0</p>
              */
             public Builder destTTL(Integer destTTL) {
                 this.destTTL = destTTL;
@@ -303,7 +318,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             } 
 
             /**
-             * dataProject.
+             * <p>The data project. This parameter takes effect only when the log type is a global log type, such as when productCode is set to sls. If this parameter is empty, logs are collected to the default dedicated project of the account in the specified dataRegion.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>&quot;&quot;</p>
              */
             public Builder dataProject(String dataProject) {
                 this.dataProject = dataProject;
@@ -311,7 +329,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * dataRegion.
+             * <p>The data region. This parameter is supported only when the log type is a global log type, such as when productCode is set to sls. This parameter specifies the region to which global logs are collected during initial configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder dataRegion(String dataRegion) {
                 this.dataRegion = dataRegion;
@@ -404,7 +425,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             } 
 
             /**
-             * instanceIds.
+             * <p>The list of instance IDs.</p>
              */
             public Builder instanceIds(java.util.List<String> instanceIds) {
                 this.instanceIds = instanceIds;
@@ -412,7 +433,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * regions.
+             * <p>The list of regions to which the instances belong.</p>
              */
             public Builder regions(java.util.List<String> regions) {
                 this.regions = regions;
@@ -420,7 +441,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * resourceMode.
+             * <p>The resource collection mode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>all</p>
              */
             public Builder resourceMode(String resourceMode) {
                 this.resourceMode = resourceMode;
@@ -428,7 +452,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * resourceTags.
+             * <p>The resource tags.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;tag1&quot;:&quot;value1&quot;,&quot;tag2&quot;:&quot;value2&quot;}</p>
              */
             public Builder resourceTags(java.util.Map<String, ?> resourceTags) {
                 this.resourceTags = resourceTags;
@@ -495,7 +522,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             } 
 
             /**
-             * accountGroupType.
+             * <p>The account group type in the resource directory. Valid values: all and custom.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>all,custom</p>
              */
             public Builder accountGroupType(String accountGroupType) {
                 this.accountGroupType = accountGroupType;
@@ -503,7 +533,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * members.
+             * <p>The list of member accounts when the resource directory configuration is set to custom mode.</p>
              */
             public Builder members(java.util.List<String> members) {
                 this.members = members;
@@ -687,7 +717,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configuration for centralized storage.</p>
+             * <p>The centralized delivery configuration.</p>
              */
             public Builder centralizeConfig(CentralizeConfig centralizeConfig) {
                 this.centralizeConfig = centralizeConfig;
@@ -695,7 +725,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * centralizeEnabled.
+             * <p>Indicates whether centralized delivery is enabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder centralizeEnabled(Boolean centralizeEnabled) {
                 this.centralizeEnabled = centralizeEnabled;
@@ -703,7 +736,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * dataCode.
+             * <p>The log type code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>access_log</p>
              */
             public Builder dataCode(String dataCode) {
                 this.dataCode = dataCode;
@@ -711,7 +747,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * dataConfig.
+             * <p>The data configuration. This parameter is supported only when the log type is a global log type, such as when productCode is set to sls. Otherwise, this parameter is empty.</p>
              */
             public Builder dataConfig(DataConfig dataConfig) {
                 this.dataConfig = dataConfig;
@@ -719,7 +755,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * enabled.
+             * <p>Indicates whether the rule is enabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -727,7 +766,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * internalPolicy.
+             * <p>Indicates whether the rule is a built-in policy. Built-in rules cannot be modified or deleted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder internalPolicy(Boolean internalPolicy) {
                 this.internalPolicy = internalPolicy;
@@ -735,7 +777,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * policyConfig.
+             * <p>The collection rule configuration.</p>
              */
             public Builder policyConfig(PolicyConfig policyConfig) {
                 this.policyConfig = policyConfig;
@@ -743,7 +785,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * policyName.
+             * <p>The rule name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>your_log_policy</p>
              */
             public Builder policyName(String policyName) {
                 this.policyName = policyName;
@@ -751,7 +796,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * policyUid.
+             * <p>The Alibaba Cloud account ID of the account to which the rule belongs. If the rule is created by a resource directory administrator or a delegated administrator of the resource directory, this parameter is set to the Alibaba Cloud account ID of that administrator.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>148***********50</p>
              */
             public Builder policyUid(String policyUid) {
                 this.policyUid = policyUid;
@@ -759,7 +807,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * productCode.
+             * <p>The product code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>oss</p>
              */
             public Builder productCode(String productCode) {
                 this.productCode = productCode;
@@ -767,7 +818,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * resourceDirectory.
+             * <p>The resource directory configuration. This parameter is empty if no configuration exists.</p>
              */
             public Builder resourceDirectory(ResourceDirectory resourceDirectory) {
                 this.resourceDirectory = resourceDirectory;
@@ -834,7 +885,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             } 
 
             /**
-             * policyName.
+             * <p>The rule name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>policy_name1_from148</p>
              */
             public Builder policyName(String policyName) {
                 this.policyName = policyName;
@@ -842,7 +896,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * policyUid.
+             * <p>The Alibaba Cloud account ID of the account to which the rule belongs. If the rule is created by a resource directory administrator or a delegated administrator of the resource directory, this parameter is set to the Alibaba Cloud account ID of that administrator.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>148***********50</p>
              */
             public Builder policyUid(String policyUid) {
                 this.policyUid = policyUid;
@@ -909,7 +966,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             } 
 
             /**
-             * policySourceList.
+             * <p>The list of rule sources.</p>
              */
             public Builder policySourceList(java.util.List<PolicySourceList> policySourceList) {
                 this.policySourceList = policySourceList;
@@ -917,7 +974,10 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * productCode.
+             * <p>The product code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>oss</p>
              */
             public Builder productCode(String productCode) {
                 this.productCode = productCode;

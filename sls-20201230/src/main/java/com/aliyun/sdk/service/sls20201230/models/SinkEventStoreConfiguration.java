@@ -106,7 +106,10 @@ public class SinkEventStoreConfiguration extends TeaModel {
         } 
 
         /**
-         * enabled.
+         * <p>Specifies whether to send alerts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder enabled(Boolean enabled) {
             this.enabled = enabled;
@@ -114,7 +117,10 @@ public class SinkEventStoreConfiguration extends TeaModel {
         }
 
         /**
-         * endpoint.
+         * <p>endpoint</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-shanghai-intranet.log.aliyuncs.com</p>
          */
         public Builder endpoint(String endpoint) {
             this.endpoint = endpoint;
@@ -122,7 +128,10 @@ public class SinkEventStoreConfiguration extends TeaModel {
         }
 
         /**
-         * eventStore.
+         * <p>The name of the Eventstore.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>exampleStore</p>
          */
         public Builder eventStore(String eventStore) {
             this.eventStore = eventStore;
@@ -130,7 +139,10 @@ public class SinkEventStoreConfiguration extends TeaModel {
         }
 
         /**
-         * project.
+         * <p>The name of the project.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>exampleProject</p>
          */
         public Builder project(String project) {
             this.project = project;
@@ -138,7 +150,10 @@ public class SinkEventStoreConfiguration extends TeaModel {
         }
 
         /**
-         * roleArn.
+         * <p>The Alibaba Cloud Resource Name (ARN) of the Resource Access Management (RAM) role.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>acs:ram::123456789:role/aliyunlogetlrole</p>
          */
         public Builder roleArn(String roleArn) {
             this.roleArn = roleArn;

@@ -67,7 +67,10 @@ public class S3IngestionConfiguration extends TeaModel {
         } 
 
         /**
-         * logstore.
+         * <p>The name of the Logstore.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>myLogstore</p>
          */
         public Builder logstore(String logstore) {
             this.logstore = logstore;
@@ -75,7 +78,7 @@ public class S3IngestionConfiguration extends TeaModel {
         }
 
         /**
-         * source.
+         * <p>The source.</p>
          */
         public Builder source(S3IngestionConfigurationSource source) {
             this.source = source;

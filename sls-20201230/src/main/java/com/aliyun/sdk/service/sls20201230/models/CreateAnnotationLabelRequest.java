@@ -59,7 +59,7 @@ public class CreateAnnotationLabelRequest extends Request {
         } 
 
         /**
-         * <p>The data structure of the request.</p>
+         * <p>The request struct for the tag table.</p>
          */
         public Builder body(MLLabelParam body) {
             this.putBodyParameter("body", body);

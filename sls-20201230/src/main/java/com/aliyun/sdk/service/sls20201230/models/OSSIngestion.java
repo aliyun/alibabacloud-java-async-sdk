@@ -162,6 +162,7 @@ public class OSSIngestion extends TeaModel {
         } 
 
         /**
+         * <p>The configurations of the OSS data import job.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(OSSIngestionConfiguration configuration) {
@@ -170,7 +171,10 @@ public class OSSIngestion extends TeaModel {
         }
 
         /**
-         * createTime.
+         * <p>The time when the data import job was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714360481</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -178,7 +182,10 @@ public class OSSIngestion extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description of the data import job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oss ingestion</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -186,6 +193,7 @@ public class OSSIngestion extends TeaModel {
         }
 
         /**
+         * <p>The display name of the data import job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -197,7 +205,10 @@ public class OSSIngestion extends TeaModel {
         }
 
         /**
-         * lastModifiedTime.
+         * <p>The time when the data import job was last modified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714360481</p>
          */
         public Builder lastModifiedTime(Long lastModifiedTime) {
             this.lastModifiedTime = lastModifiedTime;
@@ -205,6 +216,7 @@ public class OSSIngestion extends TeaModel {
         }
 
         /**
+         * <p>The name of the data import job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -216,6 +228,7 @@ public class OSSIngestion extends TeaModel {
         }
 
         /**
+         * <p>The scheduling settings.</p>
          * <p>This parameter is required.</p>
          */
         public Builder schedule(Schedule schedule) {
@@ -224,7 +237,10 @@ public class OSSIngestion extends TeaModel {
         }
 
         /**
-         * scheduleId.
+         * <p>The ID of the data import job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c7f01719d9feb105fc9d8df92af62010</p>
          */
         public Builder scheduleId(String scheduleId) {
             this.scheduleId = scheduleId;
@@ -232,7 +248,10 @@ public class OSSIngestion extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The status of the data import job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RUNNING</p>
          */
         public Builder status(String status) {
             this.status = status;

@@ -54,7 +54,10 @@ public class SinkAlerthubConfiguration extends TeaModel {
         } 
 
         /**
-         * enabled.
+         * <p>Specifies whether to send alerts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder enabled(Boolean enabled) {
             this.enabled = enabled;

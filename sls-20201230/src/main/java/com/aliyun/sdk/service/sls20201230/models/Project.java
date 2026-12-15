@@ -27,11 +27,14 @@ public class Project extends TeaModel {
     @com.aliyun.core.annotation.Validation(required = true)
     private String description;
 
+    @com.aliyun.core.annotation.NameInMap("internalEndpoint")
+    private String internalEndpoint;
+
+    @com.aliyun.core.annotation.NameInMap("internetEndpoint")
+    private String internetEndpoint;
+
     @com.aliyun.core.annotation.NameInMap("lastModifyTime")
     private String lastModifyTime;
-
-    @com.aliyun.core.annotation.NameInMap("location")
-    private String location;
 
     @com.aliyun.core.annotation.NameInMap("owner")
     private String owner;
@@ -59,8 +62,9 @@ public class Project extends TeaModel {
         this.createTime = builder.createTime;
         this.dataRedundancyType = builder.dataRedundancyType;
         this.description = builder.description;
+        this.internalEndpoint = builder.internalEndpoint;
+        this.internetEndpoint = builder.internetEndpoint;
         this.lastModifyTime = builder.lastModifyTime;
-        this.location = builder.location;
         this.owner = builder.owner;
         this.projectName = builder.projectName;
         this.quota = builder.quota;
@@ -104,17 +108,24 @@ public class Project extends TeaModel {
     }
 
     /**
+     * @return internalEndpoint
+     */
+    public String getInternalEndpoint() {
+        return this.internalEndpoint;
+    }
+
+    /**
+     * @return internetEndpoint
+     */
+    public String getInternetEndpoint() {
+        return this.internetEndpoint;
+    }
+
+    /**
      * @return lastModifyTime
      */
     public String getLastModifyTime() {
         return this.lastModifyTime;
-    }
-
-    /**
-     * @return location
-     */
-    public String getLocation() {
-        return this.location;
     }
 
     /**
@@ -170,8 +181,9 @@ public class Project extends TeaModel {
         private String createTime; 
         private String dataRedundancyType; 
         private String description; 
+        private String internalEndpoint; 
+        private String internetEndpoint; 
         private String lastModifyTime; 
-        private String location; 
         private String owner; 
         private String projectName; 
         private java.util.Map<String, ?> quota; 
@@ -187,8 +199,9 @@ public class Project extends TeaModel {
             this.createTime = model.createTime;
             this.dataRedundancyType = model.dataRedundancyType;
             this.description = model.description;
+            this.internalEndpoint = model.internalEndpoint;
+            this.internetEndpoint = model.internetEndpoint;
             this.lastModifyTime = model.lastModifyTime;
-            this.location = model.location;
             this.owner = model.owner;
             this.projectName = model.projectName;
             this.quota = model.quota;
@@ -199,7 +212,10 @@ public class Project extends TeaModel {
         } 
 
         /**
-         * createTime.
+         * <p>The time when the project was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2021-07-07 14:08:09</p>
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -207,7 +223,10 @@ public class Project extends TeaModel {
         }
 
         /**
-         * dataRedundancyType.
+         * <p>The data redundancy type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>LRS</p>
          */
         public Builder dataRedundancyType(String dataRedundancyType) {
             this.dataRedundancyType = dataRedundancyType;
@@ -215,7 +234,11 @@ public class Project extends TeaModel {
         }
 
         /**
+         * <p>The description of the project.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Description of my-project</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -223,7 +246,32 @@ public class Project extends TeaModel {
         }
 
         /**
-         * lastModifyTime.
+         * <p>The internal endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou-intranet.log.aliyuncs.com</p>
+         */
+        public Builder internalEndpoint(String internalEndpoint) {
+            this.internalEndpoint = internalEndpoint;
+            return this;
+        }
+
+        /**
+         * <p>The public network access endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou.log.aliyuncs.com</p>
+         */
+        public Builder internetEndpoint(String internetEndpoint) {
+            this.internetEndpoint = internetEndpoint;
+            return this;
+        }
+
+        /**
+         * <p>The time when the project was last updated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2022-04-18 13:30:19</p>
          */
         public Builder lastModifyTime(String lastModifyTime) {
             this.lastModifyTime = lastModifyTime;
@@ -231,15 +279,10 @@ public class Project extends TeaModel {
         }
 
         /**
-         * location.
-         */
-        public Builder location(String location) {
-            this.location = location;
-            return this;
-        }
-
-        /**
-         * owner.
+         * <p>The Alibaba Cloud account to which the project belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
          */
         public Builder owner(String owner) {
             this.owner = owner;
@@ -247,7 +290,11 @@ public class Project extends TeaModel {
         }
 
         /**
+         * <p>The name of the project, which is used as part of the host. The project name is globally unique within an Alibaba Cloud region and cannot be modified after creation.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ali-test-project</p>
          */
         public Builder projectName(String projectName) {
             this.projectName = projectName;
@@ -255,7 +302,12 @@ public class Project extends TeaModel {
         }
 
         /**
-         * quota.
+         * <p>project quota</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;key&quot;: &quot;project quota&quot;
+         *   }</p>
          */
         public Builder quota(java.util.Map<String, ?> quota) {
             this.quota = quota;
@@ -263,7 +315,10 @@ public class Project extends TeaModel {
         }
 
         /**
-         * recycleBinEnabled.
+         * <p>Specifies whether the recycle bin is enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder recycleBinEnabled(Boolean recycleBinEnabled) {
             this.recycleBinEnabled = recycleBinEnabled;
@@ -271,7 +326,10 @@ public class Project extends TeaModel {
         }
 
         /**
-         * region.
+         * <p>The region to which the project belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder region(String region) {
             this.region = region;
@@ -279,7 +337,10 @@ public class Project extends TeaModel {
         }
 
         /**
-         * resourceGroupId.
+         * <p>The ID of the resource group to which the project belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acf******sq</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.resourceGroupId = resourceGroupId;
@@ -287,7 +348,14 @@ public class Project extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The status of the project.</p>
+         * <ul>
+         * <li>Normal: normal</li>
+         * <li>Disable: disabled</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Normal</p>
          */
         public Builder status(String status) {
             this.status = status;

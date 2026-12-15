@@ -122,6 +122,7 @@ public class IngestProcessor extends TeaModel {
         } 
 
         /**
+         * <p>The configuration details of the bulk writer.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(IngestProcessorConfiguration configuration) {
@@ -130,7 +131,10 @@ public class IngestProcessor extends TeaModel {
         }
 
         /**
-         * createTime.
+         * <p>The time when the bulk writer was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1717171200</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -138,7 +142,10 @@ public class IngestProcessor extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description of the bulk writer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Filter the content field</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -146,10 +153,11 @@ public class IngestProcessor extends TeaModel {
         }
 
         /**
+         * <p>The display name of the bulk writer.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>字段过滤处理</p>
+         * <p>Field filtering processing</p>
          */
         public Builder displayName(String displayName) {
             this.displayName = displayName;
@@ -157,6 +165,7 @@ public class IngestProcessor extends TeaModel {
         }
 
         /**
+         * <p>The identifier of the bulk writer.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -168,7 +177,10 @@ public class IngestProcessor extends TeaModel {
         }
 
         /**
-         * updateTime.
+         * <p>The time when the bulk writer was last updated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1717171200</p>
          */
         public Builder updateTime(Long updateTime) {
             this.updateTime = updateTime;

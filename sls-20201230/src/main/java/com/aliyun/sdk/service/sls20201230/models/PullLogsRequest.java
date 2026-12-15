@@ -17,9 +17,8 @@ import com.aliyun.sdk.gateway.sls.models.*;
  * <p>PullLogsRequest</p>
  */
 public class PullLogsRequest extends Request {
-    @com.aliyun.core.annotation.Path
+    @com.aliyun.core.annotation.Host
     @com.aliyun.core.annotation.NameInMap("project")
-    @com.aliyun.core.annotation.Validation(required = true)
     private String project;
 
     @com.aliyun.core.annotation.Path
@@ -162,18 +161,20 @@ public class PullLogsRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>ali-test-project</p>
          */
         public Builder project(String project) {
-            this.putPathParameter("project", project);
+            this.putHostParameter("project", project);
             this.project = project;
             return this;
         }
 
         /**
+         * <p>The name of the Logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -186,6 +187,7 @@ public class PullLogsRequest extends Request {
         }
 
         /**
+         * <p>The ID of the shard in the Logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -198,7 +200,10 @@ public class PullLogsRequest extends Request {
         }
 
         /**
-         * Accept-Encoding.
+         * <p>The expected compression format of the data returned by the server. The value lz4 is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>lz4</p>
          */
         public Builder acceptEncoding(String acceptEncoding) {
             this.putHeaderParameter("Accept-Encoding", acceptEncoding);
@@ -207,6 +212,7 @@ public class PullLogsRequest extends Request {
         }
 
         /**
+         * <p>The maximum number of log groups to return. Minimum value: 1. Maximum value: 1000.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -219,6 +225,7 @@ public class PullLogsRequest extends Request {
         }
 
         /**
+         * <p>The cursor that indicates the start position from which to read data.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -231,7 +238,10 @@ public class PullLogsRequest extends Request {
         }
 
         /**
-         * end_cursor.
+         * <p>The end cursor that indicates the position at which to stop reading data. The data at this position is not included.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MTU1NzA1NzQwMTEwMjEzMDkwCg</p>
          */
         public Builder endCursor(String endCursor) {
             this.putQueryParameter("end_cursor", endCursor);
@@ -240,7 +250,7 @@ public class PullLogsRequest extends Request {
         }
 
         /**
-         * <p>The SPL statement that is used to filter data. For more information, see <a href="https://help.aliyun.com/document_detail/2536530.html">SPL instructions</a>.</p>
+         * <p>The filter statement in SPL syntax. For more information, see <a href="https://help.aliyun.com/document_detail/2536530.html">SPL instructions</a>.</p>
          * 
          * <strong>example:</strong>
          * <ul>

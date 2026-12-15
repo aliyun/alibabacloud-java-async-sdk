@@ -54,7 +54,7 @@ public class GetStoreViewIndexResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The index configurations.</p>
+         * <p>The list of index configurations.</p>
          */
         public Builder indexes(java.util.List<Indexes> indexes) {
             this.indexes = indexes;
@@ -133,7 +133,7 @@ public class GetStoreViewIndexResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The index configurations of the Logstore.</p>
+             * <p>The index configuration of the Logstore.</p>
              */
             public Builder index(Index index) {
                 this.index = index;

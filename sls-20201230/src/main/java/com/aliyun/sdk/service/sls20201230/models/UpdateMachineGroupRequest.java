@@ -160,7 +160,7 @@ public class UpdateMachineGroupRequest extends Request {
         }
 
         /**
-         * <p>The attribute of the machine group. This parameter is empty by default.</p>
+         * <p>The attributes of the machine group. Default value: empty.</p>
          */
         public Builder groupAttribute(GroupAttribute groupAttribute) {
             this.putBodyParameter("groupAttribute", groupAttribute);
@@ -183,8 +183,8 @@ public class UpdateMachineGroupRequest extends Request {
         /**
          * <p>The identifier type of the machine group. Valid values:</p>
          * <ul>
-         * <li>ip: The machine group uses IP addresses as identifiers.</li>
-         * <li>userdefined: The machine group uses custom identifiers.</li>
+         * <li>ip: IP-based machine group.</li>
+         * <li>userdefined: custom identifier-based machine group.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -198,15 +198,15 @@ public class UpdateMachineGroupRequest extends Request {
         }
 
         /**
-         * <p>The identifiers of the machines in the machine group.</p>
+         * <p>The identifier information of the machine group.</p>
          * <ul>
-         * <li>If you set machineIdentifyType to ip, enter the IP addresses of the machines.</li>
-         * <li>If you set machineIdentifyType to userdefined, enter a custom identifier.</li>
+         * <li>If machineIdentifyType is set to ip, specify the IP addresses of the servers.</li>
+         * <li>If machineIdentifyType is set to userdefined, specify the custom identifiers.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>[uu_id_1，uu_id_2]</p>
+         * <p>[&quot;uu_id_1&quot;,&quot;uu_id_2&quot;]</p>
          */
         public Builder machineList(java.util.List<String> machineList) {
             this.putBodyParameter("machineList", machineList);
@@ -274,7 +274,7 @@ public class UpdateMachineGroupRequest extends Request {
             } 
 
             /**
-             * <p>The identifier of the external management system on which the machine group depends. This parameter is empty by default.</p>
+             * <p>The identifier of the external management system on which the machine group depends. Default value: empty.</p>
              * 
              * <strong>example:</strong>
              * <p>testgroup2</p>
@@ -285,7 +285,7 @@ public class UpdateMachineGroupRequest extends Request {
             }
 
             /**
-             * <p>The topic of the machine group. This parameter is empty by default.</p>
+             * <p>The topic of the machine group. Default value: empty.</p>
              * 
              * <strong>example:</strong>
              * <p>testtopic2</p>

@@ -74,9 +74,9 @@ public class CreateTicketRequest extends Request {
 
         /**
          * <ul>
-         * <li>The validity period of the access token. Unit: seconds. Default value: 86400, which specifies one day. Valid values: 0 to 86400.</li>
-         * <li>The validity period of the access token is the smaller value between accessTokenExpirationTime and expirationTime.</li>
-         * <li>If you use a Security Token Service (STS) token to call this operation, the validity period of the access token is the smallest value among accessTokenExpirationTime, expirationTime, and the validity period of the STS token.</li>
+         * <li>The expiration time of the access token, in seconds. This specifies the period during which the user can access the page API. Default value: 86400 (one day). Valid values: 0 to 86400 (one day).</li>
+         * <li>The actual expiration time of the access token is the minimum value of accessTokenExpirationTime and expirationTime.</li>
+         * <li>If the API is called by using Security Token Service (STS), the actual expiration time of the access token is the minimum value of accessTokenExpirationTime, expirationTime, and the STS token expiration time.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -90,8 +90,8 @@ public class CreateTicketRequest extends Request {
 
         /**
          * <ul>
-         * <li>You must use the Simple Log Service endpoint for the China (Shanghai) or Singapore region to call the CreateTicket operation. After you obtain the ticket, you can use the ticket regardless of the region.</li>
-         * <li>The validity period for the URL of the console page that you want to embed. Unit: seconds. Default value: 86400 (one day). Valid values: 0 to 2592000 (30 days).</li>
+         * <li>The service endpoint can only be China (Shanghai) or Singapore, but the obtained ticket can be used in all regions.</li>
+         * <li>The expiration time of the embedded page URL, in seconds. Default value: 86400 (one day). Valid values: 0 to 2592000 (30 days).</li>
          * </ul>
          * 
          * <strong>example:</strong>

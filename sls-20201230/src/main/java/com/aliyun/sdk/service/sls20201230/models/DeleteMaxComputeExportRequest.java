@@ -87,7 +87,7 @@ public class DeleteMaxComputeExportRequest extends Request {
         }
 
         /**
-         * <p>The unique name of the MaxCompute data shipping job. Make sure that the job exists.</p>
+         * <p>The name of an existing unique data shipping job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

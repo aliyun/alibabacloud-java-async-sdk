@@ -150,6 +150,12 @@ public class LogtailConfig extends TeaModel {
         } 
 
         /**
+         * <p>The name of the Logtail configuration. The name must be unique within the project to which the configuration belongs. The name cannot be modified after the Logtail configuration is created. Naming rules:</p>
+         * <ul>
+         * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
+         * <li>The name must start and end with a lowercase letter or digit.</li>
+         * <li>The name must be 2 to 128 characters in length.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -161,7 +167,10 @@ public class LogtailConfig extends TeaModel {
         }
 
         /**
-         * createTime.
+         * <p>The time when the Logtail configuration was created. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1655176807</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -169,7 +178,11 @@ public class LogtailConfig extends TeaModel {
         }
 
         /**
+         * <p>The configuration of the log input. For more information, see <a href="https://help.aliyun.com/document_detail/29058.html">inputDetail parameter description</a>.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;logType&quot;: &quot;common_reg_log&quot;, &quot;logPath&quot;: &quot;/var/log/httpd/&quot;, &quot;filePattern&quot;: &quot;access*.log&quot;, &quot;localStorage&quot;: true, &quot;timeFormat&quot;: &quot;%Y/%m/%d %H:%M:%S&quot;, &quot;logBeginRegex&quot;: &quot;.*&quot;, &quot;regex&quot;: &quot;(\w+)(\s+)&quot;, &quot;key&quot; :[&quot;key1&quot;, &quot;key2&quot;], &quot;filterKey&quot;:[&quot;key1&quot;], &quot;filterRegex&quot;:[&quot;regex1&quot;], &quot;fileEncoding&quot;:&quot;utf8&quot;, &quot;topicFormat&quot;: &quot;none&quot;</p>
          */
         public Builder inputDetail(java.util.Map<String, ?> inputDetail) {
             this.inputDetail = inputDetail;
@@ -177,6 +190,11 @@ public class LogtailConfig extends TeaModel {
         }
 
         /**
+         * <p>The method of log input. Valid values:</p>
+         * <ul>
+         * <li><strong>plugin</strong>: Collects logs such as MySQL Binlog by using Logtail plugins.</li>
+         * <li><strong>file</strong>: Collects logs from text files by using fixed modes such as regex mode and separator mode.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -188,7 +206,10 @@ public class LogtailConfig extends TeaModel {
         }
 
         /**
-         * lastModifyTime.
+         * <p>The time when the Logtail configuration was last updated. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1655176807</p>
          */
         public Builder lastModifyTime(Long lastModifyTime) {
             this.lastModifyTime = lastModifyTime;
@@ -196,7 +217,10 @@ public class LogtailConfig extends TeaModel {
         }
 
         /**
-         * logSample.
+         * <p>The log sample.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2022-06-14 11:13:29.796 | DEBUG    | <strong>main</strong>:<module>:1 - hello world</p>
          */
         public Builder logSample(String logSample) {
             this.logSample = logSample;
@@ -204,6 +228,7 @@ public class LogtailConfig extends TeaModel {
         }
 
         /**
+         * <p>The configuration of the log output. For more information, see <a href="https://help.aliyun.com/document_detail/29058.html">outputDetail parameter description</a>.</p>
          * <p>This parameter is required.</p>
          */
         public Builder outputDetail(OutputDetail outputDetail) {
@@ -212,6 +237,7 @@ public class LogtailConfig extends TeaModel {
         }
 
         /**
+         * <p>The method of log output. Only LogService is supported, which means data can only be uploaded to Simple Log Service.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -309,6 +335,7 @@ public class LogtailConfig extends TeaModel {
             } 
 
             /**
+             * <p>The endpoint. For more information, see <a href="https://help.aliyun.com/document_detail/29008.html">Endpoints</a>.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -320,6 +347,7 @@ public class LogtailConfig extends TeaModel {
             }
 
             /**
+             * <p>The Logstore name.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -331,7 +359,10 @@ public class LogtailConfig extends TeaModel {
             }
 
             /**
-             * region.
+             * <p>The region ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder region(String region) {
                 this.region = region;
@@ -339,7 +370,10 @@ public class LogtailConfig extends TeaModel {
             }
 
             /**
-             * telemetryType.
+             * <p>The observable data type of the destination Logstore.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>logs</p>
              */
             public Builder telemetryType(String telemetryType) {
                 this.telemetryType = telemetryType;

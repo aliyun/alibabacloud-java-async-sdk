@@ -67,7 +67,12 @@ public class MLServiceAnalysisParam extends TeaModel {
         } 
 
         /**
-         * input.
+         * <p>input</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{
+         *     &quot;key&quot;: &quot;value&quot;
+         * }]</p>
          */
         public Builder input(java.util.List<java.util.Map<String, String>> input) {
             this.input = input;
@@ -75,7 +80,10 @@ public class MLServiceAnalysisParam extends TeaModel {
         }
 
         /**
-         * parameter.
+         * <p>parameter</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;is_struct&quot;:&quot;true&quot;,&quot;use_gpu&quot;:&quot;false&quot;,&quot;max_fields&quot;:&quot;1&quot;}</p>
          */
         public Builder parameter(java.util.Map<String, String> parameter) {
             this.parameter = parameter;

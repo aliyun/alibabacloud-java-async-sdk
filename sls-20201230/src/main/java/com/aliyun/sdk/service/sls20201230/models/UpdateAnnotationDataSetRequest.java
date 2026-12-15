@@ -85,7 +85,7 @@ public class UpdateAnnotationDataSetRequest extends Request {
         }
 
         /**
-         * <p>The data structure of the request.</p>
+         * <p>The request struct for the dataset.</p>
          */
         public Builder body(MLDataSetParam body) {
             this.putBodyParameter("body", body);

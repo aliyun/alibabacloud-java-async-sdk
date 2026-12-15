@@ -131,7 +131,7 @@ public class CreateMaxComputeExportRequest extends Request {
         }
 
         /**
-         * <p>The setting of the MaxCompute data shipping job.</p>
+         * <p>The configuration of the job.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(MaxComputeExportConfiguration configuration) {
@@ -141,7 +141,10 @@ public class CreateMaxComputeExportRequest extends Request {
         }
 
         /**
-         * <p>The description of the MaxCompute data shipping job.</p>
+         * <p>The description of the job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Create a MaxCompute delivery task</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);
@@ -150,7 +153,7 @@ public class CreateMaxComputeExportRequest extends Request {
         }
 
         /**
-         * <p>The display name of the MaxCompute data shipping job.</p>
+         * <p>The display name of the job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

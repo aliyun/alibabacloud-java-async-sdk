@@ -103,7 +103,7 @@ public class ChangeResourceGroupRequest extends Request {
         } 
 
         /**
-         * <p>The project to which the resource belongs.</p>
+         * <p>The name of the project to which the resource belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>ali-test-project</p>
@@ -115,11 +115,11 @@ public class ChangeResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The <a href="https://help.aliyun.com/document_detail/151181.html">resource group ID</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>rg-aek2i7nhaxifxey</p>
+         * <p>rg-ae******ey</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putBodyParameter("resourceGroupId", resourceGroupId);
@@ -128,7 +128,7 @@ public class ChangeResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource.</p>
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

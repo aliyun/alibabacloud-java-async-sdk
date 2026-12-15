@@ -74,10 +74,11 @@ public class DeleteOSSExportRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ali-test-project</p>
+         * <p>my-project</p>
          */
         public Builder project(String project) {
             this.putHostParameter("project", project);
@@ -86,10 +87,11 @@ public class DeleteOSSExportRequest extends Request {
         }
 
         /**
+         * <p>The name of the existing unique job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>job-123456789-123456</p>
+         * <p>export-oss-1234567890-123456</p>
          */
         public Builder ossExportName(String ossExportName) {
             this.putPathParameter("ossExportName", ossExportName);

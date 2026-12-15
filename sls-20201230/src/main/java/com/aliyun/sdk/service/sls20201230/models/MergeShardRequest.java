@@ -31,11 +31,16 @@ public class MergeShardRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer shard;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("shardCount")
+    private Integer shardCount;
+
     private MergeShardRequest(Builder builder) {
         super(builder);
         this.project = builder.project;
         this.logstore = builder.logstore;
         this.shard = builder.shard;
+        this.shardCount = builder.shardCount;
     }
 
     public static Builder builder() {
@@ -72,10 +77,18 @@ public class MergeShardRequest extends Request {
         return this.shard;
     }
 
+    /**
+     * @return shardCount
+     */
+    public Integer getShardCount() {
+        return this.shardCount;
+    }
+
     public static final class Builder extends Request.Builder<MergeShardRequest, Builder> {
         private String project; 
         private String logstore; 
         private Integer shard; 
+        private Integer shardCount; 
 
         private Builder() {
             super();
@@ -86,9 +99,11 @@ public class MergeShardRequest extends Request {
             this.project = request.project;
             this.logstore = request.logstore;
             this.shard = request.shard;
+            this.shardCount = request.shardCount;
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,6 +116,7 @@ public class MergeShardRequest extends Request {
         }
 
         /**
+         * <p>The name of the Logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -113,7 +129,7 @@ public class MergeShardRequest extends Request {
         }
 
         /**
-         * <p>Shard ID。</p>
+         * <p>The shard ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -122,6 +138,18 @@ public class MergeShardRequest extends Request {
         public Builder shard(Integer shard) {
             this.putPathParameter("shard", shard);
             this.shard = shard;
+            return this;
+        }
+
+        /**
+         * <p>The number of shards to merge. Valid values: 2 to 16. The merge operation starts from the specified shard and merges the specified number of consecutive adjacent read/write shards. If the preceding conditions are not met, an error is reported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        public Builder shardCount(Integer shardCount) {
+            this.putQueryParameter("shardCount", shardCount);
+            this.shardCount = shardCount;
             return this;
         }
 

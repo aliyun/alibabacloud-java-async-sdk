@@ -88,6 +88,7 @@ public class DeleteCollectionPolicyRequest extends Request {
         } 
 
         /**
+         * <p>The rule name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -100,7 +101,10 @@ public class DeleteCollectionPolicyRequest extends Request {
         }
 
         /**
-         * dataCode.
+         * <p>The log type code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>access_log</p>
          */
         public Builder dataCode(String dataCode) {
             this.putQueryParameter("dataCode", dataCode);
@@ -109,7 +113,10 @@ public class DeleteCollectionPolicyRequest extends Request {
         }
 
         /**
-         * productCode.
+         * <p>The product code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oss</p>
          */
         public Builder productCode(String productCode) {
             this.putQueryParameter("productCode", productCode);

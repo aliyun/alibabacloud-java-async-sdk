@@ -80,7 +80,10 @@ public class ListOSSHDFSExportsResponseBody extends TeaModel {
         } 
 
         /**
-         * count.
+         * <p>The number of OSS-HDFS data shipping jobs listed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder count(Integer count) {
             this.count = count;
@@ -88,7 +91,7 @@ public class ListOSSHDFSExportsResponseBody extends TeaModel {
         }
 
         /**
-         * results.
+         * <p>The list of OSS-HDFS data shipping jobs.</p>
          */
         public Builder results(java.util.List<OSSExport> results) {
             this.results = results;
@@ -96,7 +99,10 @@ public class ListOSSHDFSExportsResponseBody extends TeaModel {
         }
 
         /**
-         * total.
+         * <p>The total number of OSS-HDFS data shipping jobs in the specified project.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder total(Integer total) {
             this.total = total;

@@ -67,23 +67,7 @@ public class GetStoreViewResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The type of the dataset.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li><p>metricstore</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- -->
-         * </li>
-         * <li><p>logstore</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- --></li>
-         * </ul>
+         * <p>The type of the storeview.</p>
          * 
          * <strong>example:</strong>
          * <p>logstore</p>
@@ -94,7 +78,7 @@ public class GetStoreViewResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The Logstores or Metricstores.</p>
+         * <p>The list of Logstores or Metricstores.</p>
          */
         public Builder stores(java.util.List<StoreViewStore> stores) {
             this.stores = stores;

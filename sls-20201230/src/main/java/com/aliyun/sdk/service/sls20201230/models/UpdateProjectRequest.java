@@ -88,7 +88,7 @@ public class UpdateProjectRequest extends Request {
         } 
 
         /**
-         * <p>The name of the project.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,12 +114,7 @@ public class UpdateProjectRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the recycle bin feature.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li>true</li>
-         * <li>false</li>
-         * </ul>
+         * <p>Specifies whether to enable the recycle bin.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

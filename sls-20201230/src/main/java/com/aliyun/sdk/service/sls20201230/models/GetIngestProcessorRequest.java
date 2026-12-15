@@ -87,7 +87,7 @@ public class GetIngestProcessorRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the ingest processor.</p>
+         * <p>The identity of the ingest processor.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

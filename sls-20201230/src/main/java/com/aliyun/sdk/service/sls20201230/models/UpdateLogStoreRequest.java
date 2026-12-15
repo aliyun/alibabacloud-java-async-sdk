@@ -69,6 +69,10 @@ public class UpdateLogStoreRequest extends Request {
     private Integer shardCount;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("shardingPolicy")
+    private ShardingPolicy shardingPolicy;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("telemetryType")
     @Deprecated
     private String telemetryType;
@@ -92,6 +96,7 @@ public class UpdateLogStoreRequest extends Request {
         this.maxSplitShard = builder.maxSplitShard;
         this.mode = builder.mode;
         this.shardCount = builder.shardCount;
+        this.shardingPolicy = builder.shardingPolicy;
         this.telemetryType = builder.telemetryType;
         this.ttl = builder.ttl;
     }
@@ -194,6 +199,13 @@ public class UpdateLogStoreRequest extends Request {
     }
 
     /**
+     * @return shardingPolicy
+     */
+    public ShardingPolicy getShardingPolicy() {
+        return this.shardingPolicy;
+    }
+
+    /**
      * @return telemetryType
      */
     public String getTelemetryType() {
@@ -220,6 +232,7 @@ public class UpdateLogStoreRequest extends Request {
         private Integer maxSplitShard; 
         private String mode; 
         private Integer shardCount; 
+        private ShardingPolicy shardingPolicy; 
         private String telemetryType; 
         private Integer ttl; 
 
@@ -241,6 +254,7 @@ public class UpdateLogStoreRequest extends Request {
             this.maxSplitShard = request.maxSplitShard;
             this.mode = request.mode;
             this.shardCount = request.shardCount;
+            this.shardingPolicy = request.shardingPolicy;
             this.telemetryType = request.telemetryType;
             this.ttl = request.ttl;
         } 
@@ -272,10 +286,10 @@ public class UpdateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to record public IP addresses. Default value: false. Valid values:</p>
+         * <p>Specifies whether to record the public IP address and log arrival time. Default value: false.</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li>true: enables the feature. After this feature is enabled, Simple Log Service automatically adds the public IP address of the log source device and the time when the log arrives at the server to the Tag field of the log.</li>
+         * <li>false: disables the feature.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -288,11 +302,7 @@ public class UpdateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable automatic sharding. Valid values:</p>
-         * <ul>
-         * <li>true</li>
-         * <li>false</li>
-         * </ul>
+         * <p>Specifies whether to enable automatic sharding. After this feature is enabled, a shard is automatically split when the write traffic continuously exceeds the limit, which improves write capacity. You must set maxSplitShard (the maximum number of shards after splitting) when you enable automatic sharding.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -304,10 +314,10 @@ public class UpdateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the web tracking feature. Default value: false. Valid values:</p>
+         * <p>Specifies whether to enable the WebTracking feature. Default value: false. You can use the WebTracking feature to collect and analyze user behavior data in browsers or mini programs, such as page views, purchase records, and time on site.</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li>true: enables WebTracking.</li>
+         * <li>false: disables WebTracking.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -320,7 +330,24 @@ public class UpdateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The data structure of the encryption configuration.</p>
+         * <p>The encryption configuration. Encryption is disabled by default.</p>
+         * <p>Example 1 (enable default encryption):</p>
+         * <pre><code>{
+         *     &quot;enable&quot;: true,
+         *     &quot;encrypt_conf&quot;: &quot;default&quot;
+         * }
+         * </code></pre>
+         * <p>Example 2 (enable BYOK encryption):</p>
+         * <pre><code>{
+         *     &quot;enable&quot;: true,
+         *     &quot;encrypt_conf&quot;: &quot;default&quot;,
+         *     &quot;user_cmk_info&quot;: {
+         *         &quot;cmk_key_id&quot;: &quot;xxxxx&quot;,
+         *         &quot;arn&quot;: &quot;acs:ram::112340000000:role/rolename&quot;,
+         *         &quot;region&quot;: &quot;ap-southeast-1&quot;
+         *     }
+         * }
+         * </code></pre>
          */
         public Builder encryptConf(EncryptConf encryptConf) {
             this.putBodyParameter("encrypt_conf", encryptConf);
@@ -329,7 +356,13 @@ public class UpdateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The retention period of data in the hot storage tier of the Logstore. Valid values: 7 to 3000. Unit: days. After the retention period that is specified for the hot storage tier elapses, the data is moved to the Infrequent Access (IA) storage tier. For more information, see <a href="https://help.aliyun.com/document_detail/308645.html">Enable hot and cold-tiered storage for a Logstore</a>.</p>
+         * <p>The retention period of data in the hot tier of the Logstore. Unit: days. Minimum value: 7. The value cannot exceed the value of ttl. By default, all data within the retention period is stored in the hot tier.</p>
+         * <p>After the data storage time exceeds the configured hot data retention period, the data is moved to the infrequent access (IA) tier. When you enable the IA tier, the hot data retention period must be at least 7 days. For more information, see <a href="https://help.aliyun.com/document_detail/308645.html">Intelligent tiering</a>.</p>
+         * <p>Examples:</p>
+         * <ul>
+         * <li>Scenario 1 (hot tier only, 30 days): <code>{&quot;ttl&quot;: 30}</code> or <code>{&quot;ttl&quot;: 30, &quot;hot_ttl&quot;: 30}</code></li>
+         * <li>Scenario 2 (hot tier 7 days, IA tier 23 days): <code>{&quot;ttl&quot;: 30, &quot;hot_ttl&quot;: 7}</code></li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -341,7 +374,14 @@ public class UpdateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The retention period of data in the IA storage tier of the Logstore. You must set this parameter to at least 30 days. After the data retention period that you specify for the IA storage tier elapses, the data is moved to the Archive storage tier.</p>
+         * <p>Infrequent access (IA) tier. No minimum storage time is required. Data must be stored for at least 30 days before being moved to the archive tier.</p>
+         * <p>When the log retention period exceeds the sum of the hot tier retention period and the IA tier retention period, the remaining storage time is converted to archive tier storage.</p>
+         * <p>Examples:</p>
+         * <ul>
+         * <li>Scenario 1 (hot tier 7 days, IA tier 23 days): <code>{&quot;ttl&quot;: 30, &quot;hot_ttl&quot;: 7}</code></li>
+         * <li>Scenario 2 (hot tier 7 days, IA tier 30 days, archive tier 60 days): <code>{&quot;ttl&quot;: 97, &quot;hot_ttl&quot;: 7, &quot;infrequentAccessTTL&quot;: 30}</code></li>
+         * <li>Scenario 3 (hot tier 60 days, IA tier 0 days, archive tier 60 days): <code>{&quot;ttl&quot;: 120, &quot;hot_ttl&quot;: 60, &quot;infrequentAccessTTL&quot;: 0}</code></li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -366,9 +406,9 @@ public class UpdateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of shards into which existing shards can be automatically split. Valid values: 1 to 256.</p>
+         * <p>The maximum number of shards for automatic sharding. Minimum value: 1. Maximum value: 256.</p>
          * <blockquote>
-         * <p> If you set autoSplit to true, you must specify maxSplitShard.</p>
+         * <p>This parameter is required when autoSplit is set to true.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -381,10 +421,10 @@ public class UpdateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The type of the Logstore. Simple Log Service provides two types of Logstores: Standard Logstores and Query Logstores. Valid values:</p>
+         * <p>Simple Log Service provides two types of Logstores: Standard and Query.</p>
          * <ul>
-         * <li><strong>standard</strong>: Standard Logstore. This type of Logstore supports the log analysis feature and is suitable for scenarios such as real-time monitoring and interactive analysis. You can also use this type of Logstore to build a comprehensive observability system.</li>
-         * <li><strong>query</strong>: Query Logstore. This type of Logstore supports high-performance queries. The index traffic fee of a Query Logstore is approximately half that of a Standard Logstore. Query Logstores do not support SQL analysis. Query Logstores are suitable for scenarios in which the amount of data is large, the log retention period is long, or log analysis is not required. If logs are stored for weeks or months, the log retention period is considered long.</li>
+         * <li><strong>standard</strong>: supports one-stop data analytics capabilities of Simple Log Service. This type is suitable for scenarios such as real-time monitoring, interactive analysis, and building complete observability systems.</li>
+         * <li><strong>query</strong>: supports high-performance queries. The index traffic fee is approximately half that of the Standard type. However, SQL analysis is not supported. This type is suitable for scenarios with large data volumes, long storage periods (weeks or months), and no log analysis requirements.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -399,7 +439,7 @@ public class UpdateLogStoreRequest extends Request {
         /**
          * <p>The number of shards.</p>
          * <blockquote>
-         * <p> You cannot call the UpdateLogStore operation to change the number of shards. You can call the SplitShard or MergeShards operation to change the number of shards.</p>
+         * <p>This operation does not support updating the number of shards. You can modify the number of shards only by calling the SplitShard or MergeShards operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -412,10 +452,19 @@ public class UpdateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The type of the observable data. Valid values:</p>
+         * <p>The hash-based write configuration. When data is written, logs are routed to shards based on the configured hash policy. Before configuring this parameter, ensure that the hash ranges of shards are evenly distributed. This configuration may affect write capacity. Proceed with caution.</p>
+         */
+        public Builder shardingPolicy(ShardingPolicy shardingPolicy) {
+            this.putBodyParameter("shardingPolicy", shardingPolicy);
+            this.shardingPolicy = shardingPolicy;
+            return this;
+        }
+
+        /**
+         * <p>The type of observable data. The default value is log data. Valid values:</p>
          * <ul>
-         * <li>None (default): log data.</li>
-         * <li>Metrics: metric data.</li>
+         * <li>None: log data. This is the default value.</li>
+         * <li>Metrics: time series data.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -428,7 +477,7 @@ public class UpdateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The retention period of data. Unit: days. Valid values: 1 to 3650. If you set this parameter to 3650, logs are permanently stored.</p>
+         * <p>The data retention period. Unit: days. Valid values: 1 to 3650. A value of 3650 indicates permanent retention.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

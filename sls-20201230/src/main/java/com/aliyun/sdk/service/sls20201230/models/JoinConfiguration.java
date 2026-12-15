@@ -67,7 +67,10 @@ public class JoinConfiguration extends TeaModel {
         } 
 
         /**
-         * condition.
+         * <p>The condition of the set operation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>$0.id == $1.id</p>
          */
         public Builder condition(String condition) {
             this.condition = condition;
@@ -75,7 +78,10 @@ public class JoinConfiguration extends TeaModel {
         }
 
         /**
-         * type.
+         * <p>The type of the set operation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>left_join</p>
          */
         public Builder type(String type) {
             this.type = type;

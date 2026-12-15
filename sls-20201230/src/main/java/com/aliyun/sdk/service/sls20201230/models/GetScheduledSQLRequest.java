@@ -87,7 +87,7 @@ public class GetScheduledSQLRequest extends Request {
         }
 
         /**
-         * <p>The unique name of the job. Make sure that the job exists.</p>
+         * <p>The unique name of an existing scheduled query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

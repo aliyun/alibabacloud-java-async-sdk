@@ -101,6 +101,7 @@ public class ListOSSIngestionsRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -113,7 +114,10 @@ public class ListOSSIngestionsRequest extends Request {
         }
 
         /**
-         * logstore.
+         * <p>The name of the Logstore.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ali-test-logstore</p>
          */
         public Builder logstore(String logstore) {
             this.putQueryParameter("logstore", logstore);
@@ -122,7 +126,10 @@ public class ListOSSIngestionsRequest extends Request {
         }
 
         /**
-         * offset.
+         * <p>The starting row of the query. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder offset(Integer offset) {
             this.putQueryParameter("offset", offset);
@@ -131,7 +138,10 @@ public class ListOSSIngestionsRequest extends Request {
         }
 
         /**
-         * size.
+         * <p>The number of entries to return. Default value: 10.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder size(Integer size) {
             this.putQueryParameter("size", size);

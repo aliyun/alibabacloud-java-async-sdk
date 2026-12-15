@@ -147,7 +147,7 @@ public class OSSExport extends TeaModel {
         } 
 
         /**
-         * configuration.
+         * <p>Oss Export Configuration</p>
          */
         public Builder configuration(OSSExportConfiguration configuration) {
             this.configuration = configuration;
@@ -155,7 +155,10 @@ public class OSSExport extends TeaModel {
         }
 
         /**
-         * createTime.
+         * <p>The time when the job was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1718787534</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -163,7 +166,10 @@ public class OSSExport extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description of the OSS data shipping job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-oss-job</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -171,10 +177,11 @@ public class OSSExport extends TeaModel {
         }
 
         /**
+         * <p>The display name of the OSS data shipping job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>job-demo</p>
+         * <p>my-oss-job</p>
          */
         public Builder displayName(String displayName) {
             this.displayName = displayName;
@@ -182,7 +189,10 @@ public class OSSExport extends TeaModel {
         }
 
         /**
-         * lastModifiedTime.
+         * <p>The time when the job was last modified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1718787681</p>
          */
         public Builder lastModifiedTime(Long lastModifiedTime) {
             this.lastModifiedTime = lastModifiedTime;
@@ -190,10 +200,11 @@ public class OSSExport extends TeaModel {
         }
 
         /**
+         * <p>The name of the OSS data shipping job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>job-1714109458-123456</p>
+         * <p>export-oss-1234567890-123456</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -201,7 +212,10 @@ public class OSSExport extends TeaModel {
         }
 
         /**
-         * scheduleId.
+         * <p>The job ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c7f01719d9feb105fc9d8df92af62010</p>
          */
         public Builder scheduleId(String scheduleId) {
             this.scheduleId = scheduleId;
@@ -209,7 +223,10 @@ public class OSSExport extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The status of the data shipping job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RUNNING</p>
          */
         public Builder status(String status) {
             this.status = status;

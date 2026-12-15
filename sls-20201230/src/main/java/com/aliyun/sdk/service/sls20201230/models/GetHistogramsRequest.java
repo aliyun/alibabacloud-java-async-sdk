@@ -158,7 +158,7 @@ public class GetHistogramsRequest extends Request {
         }
 
         /**
-         * <p>The start time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The start time of the subinterval. The time is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -171,7 +171,7 @@ public class GetHistogramsRequest extends Request {
         }
 
         /**
-         * <p>The search statement. Only search statements are supported. Analytic statements are not supported. For more information about the syntax of search statements, see <a href="https://help.aliyun.com/document_detail/43772.html">Log search overview</a>.</p>
+         * <p>The query statement. Only query statements are supported. Analytic statements are not supported. For more information about the detailed syntax and limits of query statements, see <a href="https://help.aliyun.com/document_detail/43772.html">Query overview</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>with_pack_meta</p>
@@ -183,7 +183,7 @@ public class GetHistogramsRequest extends Request {
         }
 
         /**
-         * <p>The end time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The end time of the subinterval. The time is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -196,7 +196,7 @@ public class GetHistogramsRequest extends Request {
         }
 
         /**
-         * <p>The topic of the logs.</p>
+         * <p>The topic of the log.</p>
          * 
          * <strong>example:</strong>
          * <p>topic</p>

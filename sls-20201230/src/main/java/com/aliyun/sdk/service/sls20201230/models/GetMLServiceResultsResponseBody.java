@@ -67,7 +67,7 @@ public class GetMLServiceResultsResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The returned data.</p>
          */
         public Builder data(java.util.List<java.util.Map<String, String>> data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class GetMLServiceResultsResponseBody extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The status of the task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;test&quot;:&quot;success&quot;}</p>
          */
         public Builder status(java.util.Map<String, String> status) {
             this.status = status;

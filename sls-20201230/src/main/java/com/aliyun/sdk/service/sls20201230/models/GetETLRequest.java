@@ -73,7 +73,10 @@ public class GetETLRequest extends Request {
         } 
 
         /**
-         * project.
+         * <p>The name of the project.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ali-test-project</p>
          */
         public Builder project(String project) {
             this.putHostParameter("project", project);
@@ -82,7 +85,10 @@ public class GetETLRequest extends Request {
         }
 
         /**
-         * etlName.
+         * <p>The name of the data transformation job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>etl-123456</p>
          */
         public Builder etlName(String etlName) {
             this.putPathParameter("etlName", etlName);

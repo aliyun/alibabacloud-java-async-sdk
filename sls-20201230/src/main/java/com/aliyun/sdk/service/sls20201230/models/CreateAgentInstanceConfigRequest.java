@@ -103,7 +103,13 @@ public class CreateAgentInstanceConfigRequest extends Request {
         } 
 
         /**
-         * attributes.
+         * <p>The ownership of the process-level configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;workspace&quot;: &quot;test-workspace&quot;,
+         *     &quot;service&quot;: &quot;test-service&quot;
+         * }</p>
          */
         public Builder attributes(java.util.Map<String, String> attributes) {
             this.putBodyParameter("attributes", attributes);
@@ -112,7 +118,11 @@ public class CreateAgentInstanceConfigRequest extends Request {
         }
 
         /**
+         * <p>The default configurations.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder config(String config) {
             this.putBodyParameter("config", config);
@@ -121,7 +131,11 @@ public class CreateAgentInstanceConfigRequest extends Request {
         }
 
         /**
+         * <p>The process-level configuration type.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>apm_trace</p>
          */
         public Builder configType(String configType) {
             this.putBodyParameter("configType", configType);
@@ -130,7 +144,7 @@ public class CreateAgentInstanceConfigRequest extends Request {
         }
 
         /**
-         * grayConfigs.
+         * <p>The canary release environment.</p>
          */
         public Builder grayConfigs(java.util.List<AgentInstanceConfigGrayConfigs> grayConfigs) {
             this.putBodyParameter("grayConfigs", grayConfigs);

@@ -67,7 +67,10 @@ public class AgentInstanceConfigGrayConfigs extends TeaModel {
         } 
 
         /**
-         * condition.
+         * <p>The matching rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>appVersion=&quot;1.0.0&quot;</p>
          */
         public Builder condition(String condition) {
             this.condition = condition;
@@ -75,7 +78,10 @@ public class AgentInstanceConfigGrayConfigs extends TeaModel {
         }
 
         /**
-         * content.
+         * <p>The content of the canary release configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;enable&quot;:true}</p>
          */
         public Builder content(String content) {
             this.content = content;

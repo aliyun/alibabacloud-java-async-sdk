@@ -78,7 +78,7 @@ public class GetOSSHDFSExportRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ali-test-project</p>
+         * <p>my-project</p>
          */
         public Builder project(String project) {
             this.putHostParameter("project", project);
@@ -87,11 +87,11 @@ public class GetOSSHDFSExportRequest extends Request {
         }
 
         /**
-         * <p>The unique name of the job. Make sure that the job exists.</p>
+         * <p>The unique name of an existing job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>job-123456789-123456</p>
+         * <p>export-osshdfs-1234567890-123456</p>
          */
         public Builder ossExportName(String ossExportName) {
             this.putPathParameter("ossExportName", ossExportName);

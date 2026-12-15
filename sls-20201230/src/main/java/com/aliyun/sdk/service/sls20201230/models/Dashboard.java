@@ -109,7 +109,13 @@ public class Dashboard extends TeaModel {
         } 
 
         /**
-         * attribute.
+         * <p>The attribute values of the dashboard.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;theme&quot;: &quot;dark&quot;,
+         *     &quot;autoRefresh&quot;: &quot;30s&quot;
+         * }</p>
          */
         public Builder attribute(java.util.Map<String, String> attribute) {
             this.attribute = attribute;
@@ -117,6 +123,7 @@ public class Dashboard extends TeaModel {
         }
 
         /**
+         * <p>The charts included in the dashboard.</p>
          * <p>This parameter is required.</p>
          */
         public Builder charts(java.util.List<Chart> charts) {
@@ -125,6 +132,7 @@ public class Dashboard extends TeaModel {
         }
 
         /**
+         * <p>The internal display name of the dashboard.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -136,7 +144,10 @@ public class Dashboard extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description of the dashboard.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>this is a dashboard</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -144,6 +155,7 @@ public class Dashboard extends TeaModel {
         }
 
         /**
+         * <p>The display name of the dashboard.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

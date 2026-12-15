@@ -68,6 +68,14 @@ public class GetLogsV2ResponseBody extends TeaModel {
 
         /**
          * <p>The returned result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{
+         *     &quot;remote_addr&quot;: &quot;198.51.XXX.XXX&quot;,
+         *     &quot;pv&quot;: &quot;1&quot;,
+         *     &quot;<strong>source</strong>&quot;: &quot;&quot;,
+         *     &quot;<strong>time</strong>&quot;: &quot;1649902984&quot;
+         * }]</p>
          */
         public Builder data(java.util.List<java.util.Map<String, String>> data) {
             this.data = data;
@@ -75,7 +83,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The metadata of the returned data.</p>
+         * <p>The metadata of the response data.</p>
          */
         public Builder meta(Meta meta) {
             this.meta = meta;
@@ -167,7 +175,10 @@ public class GetLogsV2ResponseBody extends TeaModel {
             } 
 
             /**
-             * beginOffset.
+             * <p>The start offset after index filtering for the current scan result.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder beginOffset(Long beginOffset) {
                 this.beginOffset = beginOffset;
@@ -175,7 +186,10 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * endOffset.
+             * <p>The end offset after index filtering for the current scan result.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder endOffset(Long endOffset) {
                 this.endOffset = endOffset;
@@ -183,7 +197,11 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * endTime.
+             * <p>The end time after index filtering for the current scan result.</p>
+             * <p>The time is a UNIX timestamp in milliseconds representing the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1760530000000</p>
              */
             public Builder endTime(Long endTime) {
                 this.endTime = endTime;
@@ -191,7 +209,10 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * scanAll.
+             * <p>Indicates whether all logs have been scanned.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder scanAll(Boolean scanAll) {
                 this.scanAll = scanAll;
@@ -234,7 +255,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
         private Boolean hasSQL;
 
         @com.aliyun.core.annotation.NameInMap("highlights")
-        private java.util.List<java.util.List<LogContent>> highlights;
+        private java.util.List<java.util.Map<String, ?>> highlights;
 
         @com.aliyun.core.annotation.NameInMap("isAccurate")
         private Boolean isAccurate;
@@ -355,7 +376,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
         /**
          * @return highlights
          */
-        public java.util.List<java.util.List<LogContent>> getHighlights() {
+        public java.util.List<java.util.Map<String, ?>> getHighlights() {
             return this.highlights;
         }
 
@@ -451,7 +472,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
             private Double cpuSec; 
             private Long elapsedMillisecond; 
             private Boolean hasSQL; 
-            private java.util.List<java.util.List<LogContent>> highlights; 
+            private java.util.List<java.util.Map<String, ?>> highlights; 
             private Boolean isAccurate; 
             private java.util.List<String> keys; 
             private Integer limited; 
@@ -492,7 +513,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The SQL statement after | in the query statement.</p>
+             * <p>The SQL part after the vertical bar (|) in the query statement.</p>
              * 
              * <strong>example:</strong>
              * <p>select *</p>
@@ -503,7 +524,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * columnTypes.
+             * <p>The column types.</p>
              */
             public Builder columnTypes(java.util.List<String> columnTypes) {
                 this.columnTypes = columnTypes;
@@ -511,7 +532,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows that are returned.</p>
+             * <p>The number of log lines returned by this query request.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -522,7 +543,10 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * cpuCores.
+             * <p>The number of CPU cores used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder cpuCores(Integer cpuCores) {
                 this.cpuCores = cpuCores;
@@ -530,7 +554,10 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * cpuSec.
+             * <p>The core-hours consumed by Dedicated SQL.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.002</p>
              */
             public Builder cpuSec(Double cpuSec) {
                 this.cpuSec = cpuSec;
@@ -538,7 +565,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of time that is consumed by the request. Unit: milliseconds.</p>
+             * <p>The time consumed by this query, in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -560,15 +587,18 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * highlights.
+             * <p>The highlighted content.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[{&quot;remote_addr&quot;:&quot;<em>198.51.XXX.XXX</em>&quot;,&quot;request_method&quot;:&quot;<em>GET</em>&quot;,&quot;status&quot;:&quot;<em>500</em>&quot;}]</p>
              */
-            public Builder highlights(java.util.List<java.util.List<LogContent>> highlights) {
+            public Builder highlights(java.util.List<java.util.Map<String, ?>> highlights) {
                 this.highlights = highlights;
                 return this;
             }
 
             /**
-             * <p>Indicates whether the returned result is accurate to seconds.</p>
+             * <p>Specifies whether to enable nanosecond-level ordering.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -587,7 +617,10 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * limited.
+             * <p>The limit on the number of entries. This parameter is returned if the SQL statement does not contain a LIMIT clause.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder limited(Integer limited) {
                 this.limited = limited;
@@ -595,7 +628,16 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * mode.
+             * <p>The query mode. Valid values:</p>
+             * <ul>
+             * <li>0: Standard query, including SQL queries.</li>
+             * <li>1: Phrase query.</li>
+             * <li>2: Scan.</li>
+             * <li>3: Scan SQL.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder mode(Integer mode) {
                 this.mode = mode;
@@ -603,7 +645,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * phraseQueryInfo.
+             * <p>The phrase query information.</p>
              */
             public Builder phraseQueryInfo(PhraseQueryInfo phraseQueryInfo) {
                 this.phraseQueryInfo = phraseQueryInfo;
@@ -611,7 +653,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of logs that are processed in the request.</p>
+             * <p>The volume of logs processed by the query.</p>
              * 
              * <strong>example:</strong>
              * <p>10000</p>
@@ -622,7 +664,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows that are processed in the query.</p>
+             * <p>The number of rows processed in this query.</p>
              * 
              * <strong>example:</strong>
              * <p>10000</p>
@@ -635,8 +677,8 @@ public class GetLogsV2ResponseBody extends TeaModel {
             /**
              * <p>Indicates whether the query result is complete. Valid values:</p>
              * <ul>
-             * <li>Complete: The query was successful, and the complete result is returned.</li>
-             * <li>Incomplete: The query was successful, but the query result is incomplete. To obtain the complete result, you must call the operation again.</li>
+             * <li>Complete: The query is complete and the returned result is complete.</li>
+             * <li>Incomplete: The query is complete but the returned result is incomplete. You must repeat the request to obtain the complete result.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -648,7 +690,10 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * scanBytes.
+             * <p>The amount of scanned data returned during a scan, in bytes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1024</p>
              */
             public Builder scanBytes(Long scanBytes) {
                 this.scanBytes = scanBytes;
@@ -656,7 +701,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of observable data.</p>
+             * <p>The observable data type.</p>
              * 
              * <strong>example:</strong>
              * <p>None</p>
@@ -675,12 +720,10 @@ public class GetLogsV2ResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The part before | in the query statement.</p>
+             * <p>The part before the vertical bar (|) in the query statement.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>status: 200 and request_method: GET</p>
              */
             public Builder whereQuery(String whereQuery) {
                 this.whereQuery = whereQuery;

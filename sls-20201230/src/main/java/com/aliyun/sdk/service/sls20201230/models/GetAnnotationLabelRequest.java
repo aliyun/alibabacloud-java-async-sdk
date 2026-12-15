@@ -59,7 +59,7 @@ public class GetAnnotationLabelRequest extends Request {
         } 
 
         /**
-         * <p>The tag ID.</p>
+         * <p>The label ID.</p>
          * 
          * <strong>example:</strong>
          * <p>sls_builtin_4e0aba6d9664073513e9954fb57bd799</p>

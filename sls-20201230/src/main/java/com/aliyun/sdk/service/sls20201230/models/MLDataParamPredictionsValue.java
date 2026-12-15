@@ -80,7 +80,10 @@ public class MLDataParamPredictionsValue extends TeaModel {
         } 
 
         /**
-         * annotatedBy.
+         * <p>The annotation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3423423543524523412</p>
          */
         public Builder annotatedBy(String annotatedBy) {
             this.annotatedBy = annotatedBy;
@@ -88,7 +91,10 @@ public class MLDataParamPredictionsValue extends TeaModel {
         }
 
         /**
-         * updateTime.
+         * <p>The update time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1694761550</p>
          */
         public Builder updateTime(Long updateTime) {
             this.updateTime = updateTime;
@@ -96,7 +102,10 @@ public class MLDataParamPredictionsValue extends TeaModel {
         }
 
         /**
-         * results.
+         * <p>The results.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;result&quot;: &quot;SPIKE_UP_TYPE&quot;}]</p>
          */
         public Builder results(java.util.List<java.util.Map<String, String>> results) {
             this.results = results;

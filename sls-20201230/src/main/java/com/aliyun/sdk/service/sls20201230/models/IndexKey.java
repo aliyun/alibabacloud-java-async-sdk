@@ -29,6 +29,9 @@ public class IndexKey extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("doc_value")
     private Boolean docValue;
 
+    @com.aliyun.core.annotation.NameInMap("embedding")
+    private String embedding;
+
     @com.aliyun.core.annotation.NameInMap("index_all")
     private Boolean indexAll;
 
@@ -45,16 +48,21 @@ public class IndexKey extends TeaModel {
     @com.aliyun.core.annotation.Validation(required = true)
     private String type;
 
+    @com.aliyun.core.annotation.NameInMap("vector_index")
+    private String vectorIndex;
+
     private IndexKey(Builder builder) {
         this.alias = builder.alias;
         this.caseSensitive = builder.caseSensitive;
         this.chn = builder.chn;
         this.docValue = builder.docValue;
+        this.embedding = builder.embedding;
         this.indexAll = builder.indexAll;
         this.jsonKeys = builder.jsonKeys;
         this.maxDepth = builder.maxDepth;
         this.token = builder.token;
         this.type = builder.type;
+        this.vectorIndex = builder.vectorIndex;
     }
 
     public static Builder builder() {
@@ -98,6 +106,13 @@ public class IndexKey extends TeaModel {
     }
 
     /**
+     * @return embedding
+     */
+    public String getEmbedding() {
+        return this.embedding;
+    }
+
+    /**
      * @return indexAll
      */
     public Boolean getIndexAll() {
@@ -132,16 +147,25 @@ public class IndexKey extends TeaModel {
         return this.type;
     }
 
+    /**
+     * @return vectorIndex
+     */
+    public String getVectorIndex() {
+        return this.vectorIndex;
+    }
+
     public static final class Builder {
         private String alias; 
         private Boolean caseSensitive; 
         private Boolean chn; 
         private Boolean docValue; 
+        private String embedding; 
         private Boolean indexAll; 
         private java.util.Map<String, IndexJsonKey> jsonKeys; 
         private Long maxDepth; 
         private java.util.List<String> token; 
         private String type; 
+        private String vectorIndex; 
 
         private Builder() {
         } 
@@ -151,15 +175,20 @@ public class IndexKey extends TeaModel {
             this.caseSensitive = model.caseSensitive;
             this.chn = model.chn;
             this.docValue = model.docValue;
+            this.embedding = model.embedding;
             this.indexAll = model.indexAll;
             this.jsonKeys = model.jsonKeys;
             this.maxDepth = model.maxDepth;
             this.token = model.token;
             this.type = model.type;
+            this.vectorIndex = model.vectorIndex;
         } 
 
         /**
-         * alias.
+         * <p>The alias.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>myAlias</p>
          */
         public Builder alias(String alias) {
             this.alias = alias;
@@ -167,7 +196,10 @@ public class IndexKey extends TeaModel {
         }
 
         /**
-         * caseSensitive.
+         * <p>Specifies whether the field is case-sensitive.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder caseSensitive(Boolean caseSensitive) {
             this.caseSensitive = caseSensitive;
@@ -175,7 +207,10 @@ public class IndexKey extends TeaModel {
         }
 
         /**
-         * chn.
+         * <p>Specifies whether the field contains Chinese characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder chn(Boolean chn) {
             this.chn = chn;
@@ -183,7 +218,10 @@ public class IndexKey extends TeaModel {
         }
 
         /**
-         * doc_value.
+         * <p>Specifies whether statistics collection is enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder docValue(Boolean docValue) {
             this.docValue = docValue;
@@ -191,7 +229,21 @@ public class IndexKey extends TeaModel {
         }
 
         /**
-         * index_all.
+         * <p>The name of the embedding model used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sls-multilang-v3</p>
+         */
+        public Builder embedding(String embedding) {
+            this.embedding = embedding;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether auto index is enabled for all text fields in the JSON object.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder indexAll(Boolean indexAll) {
             this.indexAll = indexAll;
@@ -199,7 +251,24 @@ public class IndexKey extends TeaModel {
         }
 
         /**
-         * json_keys.
+         * <p>json key</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;sub_field1&quot;: {
+         *         &quot;alias&quot;: &quot;&quot;,
+         *         &quot;caseSensitive&quot;: false,
+         *         &quot;chn&quot;: false,
+         *         &quot;doc_value&quot;: true,
+         *         &quot;token&quot;: [&quot;,&quot;, &quot; &quot;, &quot;&quot;&quot;, &quot;&quot;&quot;],
+         *         &quot;type&quot;: &quot;text&quot;
+         *     },
+         *     &quot;sub_field2&quot;: {
+         *         &quot;alias&quot;: &quot;&quot;,
+         *         &quot;doc_value&quot;: true,
+         *         &quot;type&quot;: &quot;long&quot;
+         *     }
+         * }</p>
          */
         public Builder jsonKeys(java.util.Map<String, IndexJsonKey> jsonKeys) {
             this.jsonKeys = jsonKeys;
@@ -207,7 +276,10 @@ public class IndexKey extends TeaModel {
         }
 
         /**
-         * max_depth.
+         * <p>The maximum depth.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxDepth(Long maxDepth) {
             this.maxDepth = maxDepth;
@@ -215,7 +287,7 @@ public class IndexKey extends TeaModel {
         }
 
         /**
-         * token.
+         * <p>The delimiter.</p>
          */
         public Builder token(java.util.List<String> token) {
             this.token = token;
@@ -223,6 +295,7 @@ public class IndexKey extends TeaModel {
         }
 
         /**
+         * <p>The field type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -230,6 +303,17 @@ public class IndexKey extends TeaModel {
          */
         public Builder type(String type) {
             this.type = type;
+            return this;
+        }
+
+        /**
+         * <p>The vector index configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>high_recall</p>
+         */
+        public Builder vectorIndex(String vectorIndex) {
+            this.vectorIndex = vectorIndex;
             return this;
         }
 

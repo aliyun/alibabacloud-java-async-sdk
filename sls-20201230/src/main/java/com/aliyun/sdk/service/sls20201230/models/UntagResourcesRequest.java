@@ -102,10 +102,10 @@ public class UntagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to unbind all tags. Default value: false. Valid values:</p>
+         * <p>Specifies whether to remove all tags. Default value: false. Valid values:</p>
          * <ul>
-         * <li>false: unbinds only the tags that match the value of tags.</li>
-         * <li>true: unbinds all tags that are bound to the resource.</li>
+         * <li>false: removes only the tags specified in the tags list.</li>
+         * <li>true: removes all tags that are bound to the resource.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -118,11 +118,11 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The resource IDs. Each time you call this operation, you can unbind tags only from a single resource. Therefore, you can enter only one resource ID.</p>
+         * <p>The list of resource IDs. You can remove tags from only one resource at a time. Therefore, you can specify only one resource ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ali-test-project</p>
+         * <p>[&quot;ali-test-project&quot;]</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
             this.putBodyParameter("resourceId", resourceId);
@@ -133,11 +133,11 @@ public class UntagResourcesRequest extends Request {
         /**
          * <p>The type of the resource. Valid values:</p>
          * <ul>
-         * <li>project</li>
-         * <li>logstore</li>
-         * <li>dashboard</li>
-         * <li>machinegroup</li>
-         * <li>logtailconfig</li>
+         * <li>project: project.</li>
+         * <li>logstore: Logstore.</li>
+         * <li>dashboard: dashboard.</li>
+         * <li>machinegroup: machine group.</li>
+         * <li>logtailconfig: Logtail configuration.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -150,7 +150,7 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tag keys. If you set all to false, only the tags that match the value of this parameter are unbound.</p>
+         * <p>The list of tag keys. When all is set to false, only the tags in this list are removed.</p>
          */
         public Builder tags(java.util.List<String> tags) {
             this.putBodyParameter("tags", tags);

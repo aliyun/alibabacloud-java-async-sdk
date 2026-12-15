@@ -109,7 +109,7 @@ public class MachineGroup extends TeaModel {
         } 
 
         /**
-         * groupAttribute.
+         * <p>The properties of the machine group.</p>
          */
         public Builder groupAttribute(GroupAttribute groupAttribute) {
             this.groupAttribute = groupAttribute;
@@ -117,10 +117,11 @@ public class MachineGroup extends TeaModel {
         }
 
         /**
+         * <p>The name of the machine group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>test-group</p>
+         * <p>machineGroup-1</p>
          */
         public Builder groupName(String groupName) {
             this.groupName = groupName;
@@ -128,7 +129,10 @@ public class MachineGroup extends TeaModel {
         }
 
         /**
-         * groupType.
+         * <p>The type of the machine group. This parameter is currently an empty string.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>“”</p>
          */
         public Builder groupType(String groupType) {
             this.groupType = groupType;
@@ -136,6 +140,13 @@ public class MachineGroup extends TeaModel {
         }
 
         /**
+         * <p>The machine identity type.</p>
+         * <ul>
+         * <li><p>ip: The machine group is identified by IP addresses.</p>
+         * </li>
+         * <li><p>userdefined: The machine group is identified by custom identifiers.</p>
+         * </li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -147,6 +158,7 @@ public class MachineGroup extends TeaModel {
         }
 
         /**
+         * <p>The list of machines.</p>
          * <p>This parameter is required.</p>
          */
         public Builder machineList(java.util.List<String> machineList) {
@@ -213,7 +225,10 @@ public class MachineGroup extends TeaModel {
             } 
 
             /**
-             * externalName.
+             * <p>The identifier of the external management system that the machine group depends on.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testgroup</p>
              */
             public Builder externalName(String externalName) {
                 this.externalName = externalName;
@@ -221,7 +236,10 @@ public class MachineGroup extends TeaModel {
             }
 
             /**
-             * groupTopic.
+             * <p>The topic of the machine group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testtopic</p>
              */
             public Builder groupTopic(String groupTopic) {
                 this.groupTopic = groupTopic;

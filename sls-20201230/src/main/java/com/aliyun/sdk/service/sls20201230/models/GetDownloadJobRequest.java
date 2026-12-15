@@ -74,7 +74,7 @@ public class GetDownloadJobRequest extends Request {
         } 
 
         /**
-         * <p>代表资源名称的资源属性字段</p>
+         * <p>The name of the log download job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,6 +87,7 @@ public class GetDownloadJobRequest extends Request {
         }
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

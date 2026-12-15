@@ -24,7 +24,7 @@ public class GetLogsResponse extends Response {
     private Integer statusCode;
 
     @com.aliyun.core.annotation.NameInMap("body")
-    private java.util.List<java.util.Map<String, ?>> body;
+    private GetLogsResponseBody body;
 
     private GetLogsResponse(BuilderImpl builder) {
         super(builder);
@@ -59,7 +59,7 @@ public class GetLogsResponse extends Response {
     /**
      * @return body
      */
-    public java.util.List<java.util.Map<String, ?>> getBody() {
+    public GetLogsResponseBody getBody() {
         return this.body;
     }
 
@@ -69,7 +69,7 @@ public class GetLogsResponse extends Response {
 
         Builder statusCode(Integer statusCode);
 
-        Builder body(java.util.List<java.util.Map<String, ?>> body);
+        Builder body(GetLogsResponseBody body);
 
         @Override
         GetLogsResponse build();
@@ -81,7 +81,7 @@ public class GetLogsResponse extends Response {
             implements Builder {
         private java.util.Map<String, String> headers; 
         private Integer statusCode; 
-        private java.util.List<java.util.Map<String, ?>> body; 
+        private GetLogsResponseBody body; 
 
         private BuilderImpl() {
             super();
@@ -116,7 +116,7 @@ public class GetLogsResponse extends Response {
          * body.
          */
         @Override
-        public Builder body(java.util.List<java.util.Map<String, ?>> body) {
+        public Builder body(GetLogsResponseBody body) {
             this.body = body;
             return this;
         }

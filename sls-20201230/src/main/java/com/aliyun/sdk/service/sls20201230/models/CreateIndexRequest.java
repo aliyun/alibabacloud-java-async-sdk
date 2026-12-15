@@ -101,7 +101,7 @@ public class CreateIndexRequest extends Request {
         }
 
         /**
-         * <p>The name of the project.</p>
+         * <p>The name of the Project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

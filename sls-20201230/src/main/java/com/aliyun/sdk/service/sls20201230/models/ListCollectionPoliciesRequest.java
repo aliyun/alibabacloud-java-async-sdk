@@ -144,7 +144,10 @@ public class ListCollectionPoliciesRequest extends Request {
         } 
 
         /**
-         * centralProject.
+         * <p>The destination project for centralized delivery. If you specify this parameter, you can perform a reverse query to find how many rules are configured with centralized delivery to the specified centralProject.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>your-central-project1</p>
          */
         public Builder centralProject(String centralProject) {
             this.putQueryParameter("centralProject", centralProject);
@@ -153,7 +156,10 @@ public class ListCollectionPoliciesRequest extends Request {
         }
 
         /**
-         * dataCode.
+         * <p>The log type code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>access_log</p>
          */
         public Builder dataCode(String dataCode) {
             this.putQueryParameter("dataCode", dataCode);
@@ -162,7 +168,10 @@ public class ListCollectionPoliciesRequest extends Request {
         }
 
         /**
-         * instanceId.
+         * <p>The instance ID. If you specify an instance ID, you can perform a reverse query to find the rules that match the instance. This parameter must be used together with productCode and dataCode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>your-test-bucket1</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("instanceId", instanceId);
@@ -171,7 +180,10 @@ public class ListCollectionPoliciesRequest extends Request {
         }
 
         /**
-         * offset.
+         * <p>The start row of the query. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder offset(Integer offset) {
             this.putQueryParameter("offset", offset);
@@ -180,7 +192,10 @@ public class ListCollectionPoliciesRequest extends Request {
         }
 
         /**
-         * policyName.
+         * <p>The rule name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>your_log_policy</p>
          */
         public Builder policyName(String policyName) {
             this.putQueryParameter("policyName", policyName);
@@ -189,7 +204,7 @@ public class ListCollectionPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The code of the service.</p>
+         * <p>The product code.</p>
          * 
          * <strong>example:</strong>
          * <p>oss</p>
@@ -201,7 +216,10 @@ public class ListCollectionPoliciesRequest extends Request {
         }
 
         /**
-         * size.
+         * <p>The number of entries per page in a paged query. Default value: 50. Maximum value: 100.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>50</p>
          */
         public Builder size(Integer size) {
             this.putQueryParameter("size", size);

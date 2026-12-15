@@ -80,7 +80,10 @@ public class ListMaxComputeExportsResponseBody extends TeaModel {
         } 
 
         /**
-         * count.
+         * <p>The number of MaxCompute data shipping jobs returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder count(Integer count) {
             this.count = count;
@@ -88,7 +91,7 @@ public class ListMaxComputeExportsResponseBody extends TeaModel {
         }
 
         /**
-         * results.
+         * <p>The list of MaxCompute data shipping jobs.</p>
          */
         public Builder results(java.util.List<MaxComputeExport> results) {
             this.results = results;
@@ -96,7 +99,10 @@ public class ListMaxComputeExportsResponseBody extends TeaModel {
         }
 
         /**
-         * total.
+         * <p>The total number of MaxCompute data shipping jobs in the specified project.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder total(Integer total) {
             this.total = total;

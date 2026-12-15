@@ -80,7 +80,7 @@ public class ListAgentInstanceConfigsResponseBody extends TeaModel {
         } 
 
         /**
-         * configs.
+         * <p>The process-level configurations.</p>
          */
         public Builder configs(java.util.List<Configs> configs) {
             this.configs = configs;
@@ -88,7 +88,10 @@ public class ListAgentInstanceConfigsResponseBody extends TeaModel {
         }
 
         /**
-         * size.
+         * <p>The number of entries returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder size(Long size) {
             this.size = size;
@@ -96,7 +99,10 @@ public class ListAgentInstanceConfigsResponseBody extends TeaModel {
         }
 
         /**
-         * total.
+         * <p>The total number of entries that match the query conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder total(Long total) {
             this.total = total;
@@ -162,7 +168,10 @@ public class ListAgentInstanceConfigsResponseBody extends TeaModel {
             } 
 
             /**
-             * attributes.
+             * <p>Ownership of the process-level configuration</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;workspace&quot;: &quot;test-workspace&quot;,&quot;service&quot;: &quot;test-service&quot;}</p>
              */
             public Builder attributes(java.util.Map<String, String> attributes) {
                 this.attributes = attributes;
@@ -170,7 +179,10 @@ public class ListAgentInstanceConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * configType.
+             * <p>Type of the process-level configuration</p>
+             * 
+             * <strong>example:</strong>
+             * <p>apm_biz_trace</p>
              */
             public Builder configType(String configType) {
                 this.configType = configType;

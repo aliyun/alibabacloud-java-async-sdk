@@ -80,7 +80,7 @@ public class ListOSSIngestionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of OSS data import jobs that are returned.</p>
+         * <p>The number of OSS import jobs returned.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -91,7 +91,7 @@ public class ListOSSIngestionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The OSS data import jobs.</p>
+         * <p>The list of OSS import jobs.</p>
          */
         public Builder results(java.util.List<OSSIngestion> results) {
             this.results = results;
@@ -99,7 +99,7 @@ public class ListOSSIngestionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of OSS data import jobs in the project.</p>
+         * <p>The total number of OSS import jobs in the specified project.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>

@@ -37,6 +37,9 @@ public class ScheduledSQLConfiguration extends TeaModel {
     @com.aliyun.core.annotation.Validation(required = true)
     private String destRoleArn;
 
+    @com.aliyun.core.annotation.NameInMap("forceComplete")
+    private Boolean forceComplete;
+
     @com.aliyun.core.annotation.NameInMap("fromTime")
     @com.aliyun.core.annotation.Validation(required = true)
     private Long fromTime;
@@ -44,6 +47,10 @@ public class ScheduledSQLConfiguration extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("fromTimeExpr")
     @com.aliyun.core.annotation.Validation(required = true)
     private String fromTimeExpr;
+
+    @com.aliyun.core.annotation.NameInMap("maxConcurrency")
+    @com.aliyun.core.annotation.Validation(maximum = 3, minimum = 1)
+    private Long maxConcurrency;
 
     @com.aliyun.core.annotation.NameInMap("maxRetries")
     @com.aliyun.core.annotation.Validation(required = true)
@@ -85,14 +92,19 @@ public class ScheduledSQLConfiguration extends TeaModel {
     @com.aliyun.core.annotation.Validation(required = true)
     private String toTimeExpr;
 
+    @com.aliyun.core.annotation.NameInMap("usingExactlyOnce")
+    private Boolean usingExactlyOnce;
+
     private ScheduledSQLConfiguration(Builder builder) {
         this.dataFormat = builder.dataFormat;
         this.destEndpoint = builder.destEndpoint;
         this.destLogstore = builder.destLogstore;
         this.destProject = builder.destProject;
         this.destRoleArn = builder.destRoleArn;
+        this.forceComplete = builder.forceComplete;
         this.fromTime = builder.fromTime;
         this.fromTimeExpr = builder.fromTimeExpr;
+        this.maxConcurrency = builder.maxConcurrency;
         this.maxRetries = builder.maxRetries;
         this.maxRunTimeInSeconds = builder.maxRunTimeInSeconds;
         this.parameters = builder.parameters;
@@ -103,6 +115,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         this.sqlType = builder.sqlType;
         this.toTime = builder.toTime;
         this.toTimeExpr = builder.toTimeExpr;
+        this.usingExactlyOnce = builder.usingExactlyOnce;
     }
 
     public static Builder builder() {
@@ -153,6 +166,13 @@ public class ScheduledSQLConfiguration extends TeaModel {
     }
 
     /**
+     * @return forceComplete
+     */
+    public Boolean getForceComplete() {
+        return this.forceComplete;
+    }
+
+    /**
      * @return fromTime
      */
     public Long getFromTime() {
@@ -164,6 +184,13 @@ public class ScheduledSQLConfiguration extends TeaModel {
      */
     public String getFromTimeExpr() {
         return this.fromTimeExpr;
+    }
+
+    /**
+     * @return maxConcurrency
+     */
+    public Long getMaxConcurrency() {
+        return this.maxConcurrency;
     }
 
     /**
@@ -236,14 +263,23 @@ public class ScheduledSQLConfiguration extends TeaModel {
         return this.toTimeExpr;
     }
 
+    /**
+     * @return usingExactlyOnce
+     */
+    public Boolean getUsingExactlyOnce() {
+        return this.usingExactlyOnce;
+    }
+
     public static final class Builder {
         private String dataFormat; 
         private String destEndpoint; 
         private String destLogstore; 
         private String destProject; 
         private String destRoleArn; 
+        private Boolean forceComplete; 
         private Long fromTime; 
         private String fromTimeExpr; 
+        private Long maxConcurrency; 
         private Long maxRetries; 
         private Long maxRunTimeInSeconds; 
         private java.util.Map<String, ?> parameters; 
@@ -254,6 +290,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         private String sqlType; 
         private Long toTime; 
         private String toTimeExpr; 
+        private Boolean usingExactlyOnce; 
 
         private Builder() {
         } 
@@ -264,8 +301,10 @@ public class ScheduledSQLConfiguration extends TeaModel {
             this.destLogstore = model.destLogstore;
             this.destProject = model.destProject;
             this.destRoleArn = model.destRoleArn;
+            this.forceComplete = model.forceComplete;
             this.fromTime = model.fromTime;
             this.fromTimeExpr = model.fromTimeExpr;
+            this.maxConcurrency = model.maxConcurrency;
             this.maxRetries = model.maxRetries;
             this.maxRunTimeInSeconds = model.maxRunTimeInSeconds;
             this.parameters = model.parameters;
@@ -276,9 +315,11 @@ public class ScheduledSQLConfiguration extends TeaModel {
             this.sqlType = model.sqlType;
             this.toTime = model.toTime;
             this.toTimeExpr = model.toTimeExpr;
+            this.usingExactlyOnce = model.usingExactlyOnce;
         } 
 
         /**
+         * <p>The write mode. Three configurations are supported: log2log, log2metric, and metric2metric.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -290,6 +331,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The destination endpoint.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -301,6 +343,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The destination logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -312,6 +355,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The destination project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -323,6 +367,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The ARN of the role used to write data to the destination.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -334,6 +379,18 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>Specifies whether to ensure accurate computation results.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder forceComplete(Boolean forceComplete) {
+            this.forceComplete = forceComplete;
+            return this;
+        }
+
+        /**
+         * <p>The start time. For more information, see <a href="https://help.aliyun.com/document_detail/286459.html">From Logstore to MetricStore</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -345,6 +402,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The start of the SQL time window.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -356,6 +414,18 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The concurrency.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        public Builder maxConcurrency(Long maxConcurrency) {
+            this.maxConcurrency = maxConcurrency;
+            return this;
+        }
+
+        /**
+         * <p>The maximum number of retries upon SQL timeout. Valid values: 1 to 100.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -367,6 +437,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The maximum timeout period for SQL execution. Unit: seconds. Valid values: 60 to 1800.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -378,7 +449,18 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The SQL configuration. For more information, see <a href="https://help.aliyun.com/document_detail/286459.html">From Logstore to MetricStore</a>.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *   addLabels: &quot;{}&quot;,
+         *   hashLabels: &quot;[]&quot;,
+         *   labelKeys: &quot;[&quot;your label1&quot;,&quot;your label2&quot;]&quot;,
+         *   metricKeys: &quot;[&quot;your Indicator1&quot;,&quot;your Indicator2&quot;]&quot;,
+         *   metricName: &quot;&quot;,
+         *   timeKey: &quot;&quot;
+         * }</p>
          */
         public Builder parameters(java.util.Map<String, ?> parameters) {
             this.parameters = parameters;
@@ -386,6 +468,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The resource pool type. A value of enhanced indicates the enhanced resource pool.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -397,6 +480,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The Alibaba Cloud Resource Name (ARN) of the role used to execute the SQL statement.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -408,6 +492,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The analytic statement of the scheduled query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -421,6 +506,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The source logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -432,6 +518,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The SQL type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -443,6 +530,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The end time. For more information, see <a href="https://help.aliyun.com/document_detail/286459.html">From Logstore to MetricStore</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -454,6 +542,7 @@ public class ScheduledSQLConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The end of the SQL time window.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -461,6 +550,14 @@ public class ScheduledSQLConfiguration extends TeaModel {
          */
         public Builder toTimeExpr(String toTimeExpr) {
             this.toTimeExpr = toTimeExpr;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to use the Exactly-Once write protocol.</p>
+         */
+        public Builder usingExactlyOnce(Boolean usingExactlyOnce) {
+            this.usingExactlyOnce = usingExactlyOnce;
             return this;
         }
 

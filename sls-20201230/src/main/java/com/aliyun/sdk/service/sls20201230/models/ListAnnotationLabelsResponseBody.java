@@ -67,7 +67,7 @@ public class ListAnnotationLabelsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The list of tag table structs returned.</p>
          */
         public Builder data(java.util.List<MLLabelParam> data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class ListAnnotationLabelsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of tags that meet the query conditions.</p>
+         * <p>The total number of entries that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

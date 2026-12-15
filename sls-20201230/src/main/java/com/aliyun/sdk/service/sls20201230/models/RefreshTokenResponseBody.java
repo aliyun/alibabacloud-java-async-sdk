@@ -54,7 +54,10 @@ public class RefreshTokenResponseBody extends TeaModel {
         } 
 
         /**
-         * accessToken.
+         * <p>The access token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>eyJ***************.eyJ******************.KUT****************</p>
          */
         public Builder accessToken(String accessToken) {
             this.accessToken = accessToken;

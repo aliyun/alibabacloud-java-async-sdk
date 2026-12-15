@@ -87,7 +87,7 @@ public class GetMetricStoreMeteringModeRequest extends Request {
         }
 
         /**
-         * <p>metricStore</p>
+         * <p>The name of the Metricstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

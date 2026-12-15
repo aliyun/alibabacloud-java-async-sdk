@@ -129,7 +129,7 @@ public class ListDashboardRequest extends Request {
         } 
 
         /**
-         * <p>The name of the project.</p>
+         * <p>The Project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -142,7 +142,10 @@ public class ListDashboardRequest extends Request {
         }
 
         /**
-         * dashboardName.
+         * <p>The dashboard name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dashboard-1609294922657-434834</p>
          */
         public Builder dashboardName(String dashboardName) {
             this.putQueryParameter("dashboardName", dashboardName);
@@ -151,7 +154,10 @@ public class ListDashboardRequest extends Request {
         }
 
         /**
-         * displayName.
+         * <p>The display name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder displayName(String displayName) {
             this.putQueryParameter("displayName", displayName);
@@ -160,7 +166,7 @@ public class ListDashboardRequest extends Request {
         }
 
         /**
-         * <p>The line from which the query starts. Default value: 0.</p>
+         * <p>The row from which the query starts. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -172,7 +178,7 @@ public class ListDashboardRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Maximum value: 500. Default value: 500.</p>
+         * <p>The number of rows per page in a paged query. Maximum value: 500. Default value: 500.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -184,7 +190,7 @@ public class ListDashboardRequest extends Request {
         }
 
         /**
-         * tags.
+         * <p>The tag information.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             String tagsShrink = shrink(tags, "tags", "json");
@@ -253,7 +259,10 @@ public class ListDashboardRequest extends Request {
             } 
 
             /**
-             * key.
+             * <p>The tag key.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>key1</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -261,7 +270,10 @@ public class ListDashboardRequest extends Request {
             }
 
             /**
-             * value.
+             * <p>The tag value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>value1</p>
              */
             public Builder value(String value) {
                 this.value = value;

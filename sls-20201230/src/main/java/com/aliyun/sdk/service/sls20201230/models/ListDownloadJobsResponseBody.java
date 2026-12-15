@@ -80,7 +80,10 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         } 
 
         /**
-         * count.
+         * <p>The number of log download tasks listed in the current response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder count(Integer count) {
             this.count = count;
@@ -88,7 +91,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Array, to return a list of log download tasks.</p>
+         * <p>The array of returned log download tasks.</p>
          */
         public Builder results(java.util.List<Results> results) {
             this.results = results;
@@ -96,7 +99,10 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         }
 
         /**
-         * total.
+         * <p>The total number of records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder total(Integer total) {
             this.total = total;
@@ -214,7 +220,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>对象存储桶</p>
+             * <p>The OSS bucket.</p>
              * 
              * <strong>example:</strong>
              * <p>ali-test-oss-bucket</p>
@@ -225,7 +231,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>压缩格式</p>
+             * <p>The compression format.</p>
              * 
              * <strong>example:</strong>
              * <p>none</p>
@@ -236,7 +242,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>下载文件格式</p>
+             * <p>The format of the downloaded file.</p>
              * 
              * <strong>example:</strong>
              * <p>csv</p>
@@ -247,7 +253,10 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * prefix.
+             * <p>The file prefix used when downloading files to the user&quot;s OSS bucket.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>download/</p>
              */
             public Builder prefix(String prefix) {
                 this.prefix = prefix;
@@ -255,7 +264,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>下载使用roleArn</p>
+             * <p>The ARN of the role used for downloading.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:ram::123456:role/aliyunlogimportossrole</p>
@@ -266,7 +275,10 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * type.
+             * <p>The destination type. Fixed value: AliyunOSS.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AliyunOSS</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -398,7 +410,10 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             } 
 
             /**
-             * allowInComplete.
+             * <p>Specifies whether to allow downloading incomplete results.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder allowInComplete(String allowInComplete) {
                 this.allowInComplete = allowInComplete;
@@ -406,7 +421,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>起点时间戳（精确到秒）</p>
+             * <p>The start timestamp. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
              * 
              * <strong>example:</strong>
              * <p>1722409260</p>
@@ -417,7 +432,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>源logstore</p>
+             * <p>The source Logstore.</p>
              * 
              * <strong>example:</strong>
              * <p>ali-test-logstore</p>
@@ -428,7 +443,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>是否启用powerSql</p>
+             * <p>Specifies whether PowerSQL is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -439,7 +454,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>查询语句</p>
+             * <p>The query statement.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -452,7 +467,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>导出配置</p>
+             * <p>The export configuration for the log download task.</p>
              */
             public Builder sink(Sink sink) {
                 this.sink = sink;
@@ -460,7 +475,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>结束时间戳（精确到秒）</p>
+             * <p>The end timestamp. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
              * 
              * <strong>example:</strong>
              * <p>1722411060</p>
@@ -608,7 +623,10 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             } 
 
             /**
-             * checkSum.
+             * <p>The ETag of the file.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ETASFGASDASQWDasd</p>
              */
             public Builder checkSum(String checkSum) {
                 this.checkSum = checkSum;
@@ -616,7 +634,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>下载错误信息</p>
+             * <p>The error message of the download.</p>
              * 
              * <strong>example:</strong>
              * <p>timeout</p>
@@ -627,7 +645,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>下载执行时间</p>
+             * <p>The execution time of the download. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -638,7 +656,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>下载结果链接</p>
+             * <p>The URL of the download result.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://sls-downloaded-xxxx.csv.gzip?Expiresxxx">https://sls-downloaded-xxxx.csv.gzip?Expiresxxx</a></p>
@@ -649,7 +667,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>下载文件大小</p>
+             * <p>The size of the downloaded file.</p>
              * 
              * <strong>example:</strong>
              * <p>123456</p>
@@ -660,7 +678,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>下载日志条数</p>
+             * <p>The number of downloaded log entries.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -671,7 +689,10 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * notice.
+             * <p>The notification message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test</p>
              */
             public Builder notice(String notice) {
                 this.notice = notice;
@@ -679,7 +700,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>下载进度</p>
+             * <p>The download progress.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -814,7 +835,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>下载配置</p>
+             * <p>The download configuration.</p>
              */
             public Builder configuration(Configuration configuration) {
                 this.configuration = configuration;
@@ -822,7 +843,10 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * createTime.
+             * <p>The creation time of the log download task. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1722411060</p>
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -830,7 +854,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>任务描述</p>
+             * <p>The description of the log download task.</p>
              * 
              * <strong>example:</strong>
              * <p>a download job</p>
@@ -841,7 +865,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>任务显示名称</p>
+             * <p>The display name.</p>
              * 
              * <strong>example:</strong>
              * <p>download-123</p>
@@ -860,7 +884,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>代表资源名称的资源属性字段</p>
+             * <p>The name of the log download task.</p>
              * 
              * <strong>example:</strong>
              * <p>download-123</p>
@@ -871,10 +895,10 @@ public class ListDownloadJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task status.</p>
+             * <p>The status of the task.</p>
              * 
              * <strong>example:</strong>
-             * <p>running</p>
+             * <p>STARTING、RUNNING、SUCCEEDED、ERROR</p>
              */
             public Builder status(String status) {
                 this.status = status;

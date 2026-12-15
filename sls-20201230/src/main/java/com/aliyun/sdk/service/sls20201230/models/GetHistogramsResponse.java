@@ -207,8 +207,8 @@ public class GetHistogramsResponse extends Response {
             } 
 
             /**
-             * <p>The start time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.</p>
-             * <p>The time range that is specified in this operation is a left-closed, right-open interval. The interval includes the start time specified by the from parameter, but does not include the end time specified by the to parameter. If you specify the same value for the from and to parameters, the interval is invalid, and an error message is returned.</p>
+             * <p>The start time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
+             * <p>The time interval is left-inclusive and right-exclusive, meaning it includes the start time but excludes the end time. If the values of from and to are the same, the interval is invalid and the function returns an error.</p>
              * 
              * <strong>example:</strong>
              * <p>1409529600</p>
@@ -219,8 +219,8 @@ public class GetHistogramsResponse extends Response {
             }
 
             /**
-             * <p>The end time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.</p>
-             * <p>The time range that is specified in this operation is a left-closed, right-open interval. The interval includes the start time specified by the from parameter, but does not include the end time specified by the to parameter. If you specify the same value for the from and to parameters, the interval is invalid, and an error message is returned.</p>
+             * <p>The end time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
+             * <p>The time interval is left-inclusive and right-exclusive, meaning it includes the start time but excludes the end time. If the values of from and to are the same, the interval is invalid and the function returns an error.</p>
              * 
              * <strong>example:</strong>
              * <p>1409569200</p>
@@ -231,7 +231,7 @@ public class GetHistogramsResponse extends Response {
             }
 
             /**
-             * <p>The number of logs that are generated within the subinterval.</p>
+             * <p>The number of queried log entries in the subinterval.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -242,9 +242,13 @@ public class GetHistogramsResponse extends Response {
             }
 
             /**
-             * <p>Indicates whether the query and analysis results in the subinterval is complete. Valid values:</p>
-             * <p>Complete: The query is successful, and the complete query and analysis results are returned.</p>
-             * <p>Incomplete: The query is successful, but the query and analysis results are incomplete. To obtain the complete results, you must repeat the request.</p>
+             * <p>Indicates whether the query result in the subinterval is complete. Valid values:</p>
+             * <ul>
+             * <li><p>Complete: The query is complete, and the returned result is complete.</p>
+             * </li>
+             * <li><p>Incomplete: The query is complete, but the returned result is incomplete. Repeat the request to obtain the complete result.</p>
+             * </li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>Complete</p>

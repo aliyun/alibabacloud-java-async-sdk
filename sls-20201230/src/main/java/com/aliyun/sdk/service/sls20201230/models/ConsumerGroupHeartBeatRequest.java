@@ -119,6 +119,7 @@ public class ConsumerGroupHeartBeatRequest extends Request {
         } 
 
         /**
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +145,7 @@ public class ConsumerGroupHeartBeatRequest extends Request {
         }
 
         /**
-         * <p>The name of the consumer group. The name must be unique in a project.</p>
+         * <p>The name of the consumer group. The consumer group name must be unique within the same project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -157,8 +158,11 @@ public class ConsumerGroupHeartBeatRequest extends Request {
         }
 
         /**
-         * <p>The IDs of shards whose data is being consumed.</p>
+         * <p>The list of shard IDs being consumed.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[0]</p>
          */
         public Builder body(java.util.List<Integer> body) {
             this.putBodyParameter("body", body);

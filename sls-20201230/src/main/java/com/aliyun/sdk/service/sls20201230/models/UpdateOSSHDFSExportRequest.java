@@ -118,11 +118,11 @@ public class UpdateOSSHDFSExportRequest extends Request {
         } 
 
         /**
-         * <p>The name of the project.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ali-test-project</p>
+         * <p>my-project</p>
          */
         public Builder project(String project) {
             this.putHostParameter("project", project);
@@ -131,11 +131,11 @@ public class UpdateOSSHDFSExportRequest extends Request {
         }
 
         /**
-         * <p>The unique name of the job. Make sure that the job exists.</p>
+         * <p>The name of the existing unique job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>job-123456789-123456</p>
+         * <p>export-osshdfs-1234567890-123456</p>
          */
         public Builder ossExportName(String ossExportName) {
             this.putPathParameter("ossExportName", ossExportName);
@@ -144,7 +144,7 @@ public class UpdateOSSHDFSExportRequest extends Request {
         }
 
         /**
-         * <p>The configuration details of the job.</p>
+         * <p>The job configuration.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(OSSExportConfiguration configuration) {
@@ -154,7 +154,10 @@ public class UpdateOSSHDFSExportRequest extends Request {
         }
 
         /**
-         * <p>The description of the job.</p>
+         * <p>The job description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Update the OSS-HDFS data shipping job</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);
@@ -167,7 +170,7 @@ public class UpdateOSSHDFSExportRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ali-test-oss-hdfs-job</p>
+         * <p>my-oss-hdfs-job</p>
          */
         public Builder displayName(String displayName) {
             this.putBodyParameter("displayName", displayName);

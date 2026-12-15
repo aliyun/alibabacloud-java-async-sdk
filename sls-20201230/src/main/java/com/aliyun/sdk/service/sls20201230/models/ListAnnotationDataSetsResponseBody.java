@@ -67,7 +67,7 @@ public class ListAnnotationDataSetsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The returned data list.</p>
          */
         public Builder data(java.util.List<MLDataSetParam> data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class ListAnnotationDataSetsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

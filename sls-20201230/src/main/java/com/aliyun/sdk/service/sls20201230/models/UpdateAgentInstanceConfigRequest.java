@@ -103,7 +103,11 @@ public class UpdateAgentInstanceConfigRequest extends Request {
         } 
 
         /**
+         * <p>The process-level configuration type.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>apm_biz_trace</p>
          */
         public Builder configType(String configType) {
             this.putPathParameter("configType", configType);
@@ -112,7 +116,13 @@ public class UpdateAgentInstanceConfigRequest extends Request {
         }
 
         /**
-         * attributes.
+         * <p>The process-level configuration ownership.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;workspace&quot;: &quot;test-workspace&quot;,
+         *     &quot;service&quot;: &quot;test-service&quot;
+         * }</p>
          */
         public Builder attributes(java.util.Map<String, String> attributes) {
             String attributesShrink = shrink(attributes, "attributes", "json");
@@ -122,7 +132,11 @@ public class UpdateAgentInstanceConfigRequest extends Request {
         }
 
         /**
+         * <p>The default configurations.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder config(String config) {
             this.putBodyParameter("config", config);
@@ -131,7 +145,7 @@ public class UpdateAgentInstanceConfigRequest extends Request {
         }
 
         /**
-         * grayConfigs.
+         * <p>The grayscale configurations.</p>
          */
         public Builder grayConfigs(java.util.List<AgentInstanceConfigGrayConfigs> grayConfigs) {
             this.putBodyParameter("grayConfigs", grayConfigs);

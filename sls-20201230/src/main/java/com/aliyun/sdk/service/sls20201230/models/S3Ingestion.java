@@ -18,8 +18,7 @@ import com.aliyun.sdk.gateway.sls.models.*;
  */
 public class S3Ingestion extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("configuration")
-    @com.aliyun.core.annotation.Validation(required = true)
-    private S3IngestionConfigurationSource configuration;
+    private S3IngestionConfiguration configuration;
 
     @com.aliyun.core.annotation.NameInMap("createTime")
     private Long createTime;
@@ -75,7 +74,7 @@ public class S3Ingestion extends TeaModel {
     /**
      * @return configuration
      */
-    public S3IngestionConfigurationSource getConfiguration() {
+    public S3IngestionConfiguration getConfiguration() {
         return this.configuration;
     }
 
@@ -136,7 +135,7 @@ public class S3Ingestion extends TeaModel {
     }
 
     public static final class Builder {
-        private S3IngestionConfigurationSource configuration; 
+        private S3IngestionConfiguration configuration; 
         private Long createTime; 
         private String description; 
         private String displayName; 
@@ -162,15 +161,18 @@ public class S3Ingestion extends TeaModel {
         } 
 
         /**
-         * <p>This parameter is required.</p>
+         * <p>The S3 import configuration.</p>
          */
-        public Builder configuration(S3IngestionConfigurationSource configuration) {
+        public Builder configuration(S3IngestionConfiguration configuration) {
             this.configuration = configuration;
             return this;
         }
 
         /**
-         * createTime.
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714360481</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -178,7 +180,10 @@ public class S3Ingestion extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>job description</p>
+         * 
+         * <strong>example:</strong>
+         * <p>s3 ingestion</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -186,6 +191,7 @@ public class S3Ingestion extends TeaModel {
         }
 
         /**
+         * <p>job displayName</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -197,7 +203,10 @@ public class S3Ingestion extends TeaModel {
         }
 
         /**
-         * lastModifiedTime.
+         * <p>The last modified time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1714360481</p>
          */
         public Builder lastModifiedTime(Long lastModifiedTime) {
             this.lastModifiedTime = lastModifiedTime;
@@ -205,6 +214,7 @@ public class S3Ingestion extends TeaModel {
         }
 
         /**
+         * <p>The import task name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -216,6 +226,7 @@ public class S3Ingestion extends TeaModel {
         }
 
         /**
+         * <p>The scheduling configuration.</p>
          * <p>This parameter is required.</p>
          */
         public Builder schedule(Schedule schedule) {
@@ -224,7 +235,10 @@ public class S3Ingestion extends TeaModel {
         }
 
         /**
-         * scheduleId.
+         * <p>The task ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c7f01719d9feb105fc9d8df92af62010</p>
          */
         public Builder scheduleId(String scheduleId) {
             this.scheduleId = scheduleId;
@@ -232,7 +246,10 @@ public class S3Ingestion extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The import status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RUNNING</p>
          */
         public Builder status(String status) {
             this.status = status;

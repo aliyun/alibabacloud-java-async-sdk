@@ -3,6 +3,7 @@ package com.aliyun.sdk.service.sls20201230;
 
 import com.aliyun.core.http.*;
 import com.aliyun.sdk.service.sls20201230.models.*;
+import darabonba.core.sse.SSEHttpResponseHandler;
 import darabonba.core.utils.*;
 import com.aliyun.sdk.gateway.sls.*;
 import darabonba.core.*;
@@ -30,7 +31,41 @@ public final class DefaultAsyncClient implements AsyncClient {
         this.product = "Sls";
         this.version = "2020-12-30";
         this.endpointRule = "central";
-        this.endpointMap = new java.util.HashMap<>();
+        this.endpointMap = CommonUtil.buildMap(
+            new TeaPair("cn-qingdao", "cn-qingdao.log.aliyuncs.com"),
+            new TeaPair("cn-beijing", "cn-beijing.log.aliyuncs.com"),
+            new TeaPair("cn-zhangjiakou", "cn-zhangjiakou.log.aliyuncs.com"),
+            new TeaPair("cn-huhehaote", "cn-huhehaote.log.aliyuncs.com"),
+            new TeaPair("cn-wulanchabu", "cn-wulanchabu.log.aliyuncs.com"),
+            new TeaPair("cn-hangzhou", "cn-hangzhou.log.aliyuncs.com"),
+            new TeaPair("cn-shanghai", "cn-shanghai.log.aliyuncs.com"),
+            new TeaPair("cn-shenzhen", "cn-shenzhen.log.aliyuncs.com"),
+            new TeaPair("cn-heyuan", "cn-heyuan.log.aliyuncs.com"),
+            new TeaPair("cn-guangzhou", "cn-guangzhou.log.aliyuncs.com"),
+            new TeaPair("cn-chengdu", "cn-chengdu.log.aliyuncs.com"),
+            new TeaPair("cn-hongkong", "cn-hongkong.log.aliyuncs.com"),
+            new TeaPair("ap-northeast-1", "ap-northeast-1.log.aliyuncs.com"),
+            new TeaPair("ap-northeast-2", "ap-northeast-2.log.aliyuncs.com"),
+            new TeaPair("ap-southeast-1", "ap-southeast-1.log.aliyuncs.com"),
+            new TeaPair("ap-southeast-3", "ap-southeast-3.log.aliyuncs.com"),
+            new TeaPair("ap-southeast-5", "ap-southeast-5.log.aliyuncs.com"),
+            new TeaPair("ap-southeast-6", "ap-southeast-6.log.aliyuncs.com"),
+            new TeaPair("ap-southeast-7", "ap-southeast-7.log.aliyuncs.com"),
+            new TeaPair("ap-southeast-8", "ap-southeast-8.log.aliyuncs.com"),
+            new TeaPair("sa-east-1", "sa-east-1.log.aliyuncs.com"),
+            new TeaPair("us-east-1", "us-east-1.log.aliyuncs.com"),
+            new TeaPair("us-west-1", "us-west-1.log.aliyuncs.com"),
+            new TeaPair("eu-west-1", "eu-west-1.log.aliyuncs.com"),
+            new TeaPair("eu-central-1", "eu-central-1.log.aliyuncs.com"),
+            new TeaPair("us-southeast-1", "us-southeast-1.log.aliyuncs.com"),
+            new TeaPair("me-east-1", "me-east-1.log.aliyuncs.com"),
+            new TeaPair("me-central-1", "me-central-1.log.aliyuncs.com"),
+            new TeaPair("cn-hangzhou-finance", "cn-hangzhou-finance.log.aliyuncs.com"),
+            new TeaPair("cn-shanghai-finance-1", "cn-shanghai-finance-1.log.aliyuncs.com"),
+            new TeaPair("cn-shenzhen-finance-1", "cn-shenzhen-finance-1.log.aliyuncs.com"),
+            new TeaPair("cn-beijing-finance-1", "cn-beijing-finance-1.log.aliyuncs.com"),
+            new TeaPair("cn-heyuan-acdr-1", "cn-heyuan-acdr-1-intranet.log.aliyuncs.com")
+        );
         this.REQUEST = TeaRequest.create().setProduct(product).setEndpointRule(endpointRule).setEndpointMap(endpointMap).setVersion(version);
     }
 
@@ -41,7 +76,14 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <ul>
+     * <li>The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>Create an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     *  An AccessKey pair for an Alibaba Cloud account provides full access to all API operations. This poses a security risk. For security reasons, we recommend that you create and use a RAM user for API access or routine O\&amp;M. The RAM user must have the permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
+     * <li>Identify the name and region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>Create a Logtail configuration and obtain its name. For more information, see <a href="https://help.aliyun.com/document_detail/29042.html">CreateConfig</a>.</li>
+     * <li>Create a machine group and obtain its name. For more information, see <a href="https://help.aliyun.com/document_detail/29032.html">CreateMachineGroup</a>.</li>
+     * </ul>
      * 
      * @param request the request parameters of ApplyConfigToMachineGroup  ApplyConfigToMachineGroupRequest
      * @return ApplyConfigToMachineGroupResponse
@@ -61,6 +103,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
+     * 
      * @param request the request parameters of CallAiTools  CallAiToolsRequest
      * @return CallAiToolsResponse
      */
@@ -98,17 +143,17 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>Connections between consumers and Simple Log Service are established by sending heartbeat messages at regular intervals. If Simple Log Service does not receive heartbeat messages from a consumer on schedule, Simple Log Service deletes the consumer.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
-     * <li>The name of the consumer group is obtained. For more information, see <a href="https://help.aliyun.com/document_detail/74964.html">ListConsumerGroup</a>.</li>
+     * <li>The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>Consumers and the server-side establish a connection by sending heartbeats at fixed intervals. If no heartbeat is received within a specified period, the consumer is deleted.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have access permissions for Operation logs and EPS resources of Simple Log Service. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * <li>You have obtained the consumer group name. For more information, see <a href="https://help.aliyun.com/document_detail/74964.html">ListConsumerGroup</a>.</li>
      * </ul>
      * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a Resource Access Management (RAM) access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
@@ -141,8 +186,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  If you do not specify a consumer, you must set <strong>forceSuccess</strong> to <strong>true</strong>. Otherwise, the checkpoint cannot be updated.</p>
      * <ul>
+     * <li>If you do not specify a consumer, you must set <strong>forceSuccess</strong> to <strong>true</strong>. Otherwise, the checkpoint cannot be updated.</li>
      * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
      * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
      * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
@@ -203,6 +248,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
+     * 
      * @param request the request parameters of CreateAnnotationDataSet  CreateAnnotationDataSetRequest
      * @return CreateAnnotationDataSetResponse
      */
@@ -221,6 +269,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
+     * 
      * @param request the request parameters of CreateAnnotationLabel  CreateAnnotationLabelRequest
      * @return CreateAnnotationLabelResponse
      */
@@ -233,6 +284,147 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<CreateAnnotationLabelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>You can create up to 10 API keys in each project.</li>
+     * <li>The <code>apiKeyName</code> must be unique within the project and cannot be modified after creation.</li>
+     * <li>The <code>allowedStores</code> field cannot be empty and supports wildcard matching.</li>
+     * <li>The system automatically generates the plaintext of the API key upon creation. You cannot customize it.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of CreateApiKey  CreateApiKeyRequest
+     * @return CreateApiKeyResponse
+     */
+    @Override
+    public CompletableFuture<CreateApiKeyResponse> createApiKey(CreateApiKeyRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateApiKey").setMethod(HttpMethod.POST).setPathRegex("/apikeys").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateApiKeyResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateApiKeyResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of CreateAzureBlobIngestion  CreateAzureBlobIngestionRequest
+     * @return CreateAzureBlobIngestionResponse
+     */
+    @Override
+    public CompletableFuture<CreateAzureBlobIngestionResponse> createAzureBlobIngestion(CreateAzureBlobIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateAzureBlobIngestion").setMethod(HttpMethod.POST).setPathRegex("/azureblobingestions").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateAzureBlobIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateAzureBlobIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Prerequisites</h2>
+     * <ul>
+     * <li>You must first create a DataAgent and obtain the session thread ID by calling CreateThread.</li>
+     * </ul>
+     * <h2>Streaming response</h2>
+     * <ul>
+     * <li>This operation is a streaming operation. The Content-Type of the response is text/event-stream. After the HTTP status code 200 is returned, events are continuously pushed until an event with the type stream_done is received.</li>
+     * <li>The data field of each event is an independent JSON document rather than a replacement for the entire reply. Process the events in the order of arrival: text replies are provided as incremental fragments, and the execution processes of tools and sub-agents are provided as separate message events.</li>
+     * </ul>
+     * <h2>Two forms of faults</h2>
+     * <ul>
+     * <li>If a fault occurs before the first event arrives, a standard JSON fault response is returned with the corresponding HTTP status code.</li>
+     * <li>If a fault occurs during the streaming output procedure, an event named error is received. The data field of the event contains an error field, and the HTTP status code remains 200. The client must perform simultaneous processing for both cases.</li>
+     * </ul>
+     * <h2>Three usages of action</h2>
+     * <ul>
+     * <li>create (default): Initiates a new round of conversation with messages.</li>
+     * <li>reconnect: Reconnects to an unfinished conversation in the current thread without messages to continue receiving the output.</li>
+     * <li>stop: Terminates the ongoing reply generation.</li>
+     * </ul>
+     * <h2>Scenarios requiring additional input</h2>
+     * <ul>
+     * <li>When the agent requires you to confirm or supplement information, an event with the type interactive is pushed. After completing the interaction on the client side, continue the session by sending a request with the action set to create and including the interaction results.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of CreateChat  CreateChatRequest
+     * @return CreateChatResponse
+     */
+    @Override
+    public CompletableFuture<CreateChatResponse> createChat(CreateChatRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateChat").setMethod(HttpMethod.POST).setPathRegex("/chat").setBodyType(BodyType.BINARY).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateChatResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateChatResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    @Override
+    public <ReturnT> CompletableFuture<ReturnT> createChatWithAsyncResponseHandler(CreateChatRequest request, AsyncResponseHandler<CreateChatResponse, ReturnT> responseHandler) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateChat").setMethod(HttpMethod.POST).setPathRegex("/chat").setBodyType(BodyType.BINARY).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withResponseHandler(responseHandler).withOutput(CreateChatResponse.create());
+            return this.handler.execute(params)
+                    .thenCompose((output) -> CompletableFuture.completedFuture(responseHandler.transform((CreateChatResponse)output)));
+        } catch (Exception e) {
+            CompletableFuture<ReturnT> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    @Override
+    public ResponseIterable<CreateChatResponseBody> createChatWithResponseIterable(CreateChatRequest request) {
+        this.handler.validateRequestModel(request);
+        TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.SSE).setAction("CreateChat").setMethod(HttpMethod.POST).setPathRegex("/chat").setBodyType(BodyType.BINARY).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+        CreateChatResponseBodyIterator iterator = CreateChatResponseBodyIterator.create();
+        ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withHttpResponseHandler(new SSEHttpResponseHandler(iterator));
+        this.handler.execute(params);
+        return new ResponseIterable<>(iterator);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. The actual availability is subject to the console display.</li>
+     * <li>When you bind a custom domain name to a project for the first time, you must call this operation to obtain a verification token, add a corresponding TXT record at the DNS provider of the domain name to prove domain ownership, and then call the PutCname operation to complete the binding.</li>
+     * <li>The token is valid for 72 hours and is stored per project and custom domain name. If you repeatedly call this operation for the same project and custom domain name within the 72-hour validity period, the system idempotently returns the same token and expiration time. If you call this operation again after the token expires, a new token is generated.</li>
+     * <li>If the target custom domain name is already bound to the current project, calling this operation returns a <code>CnameAlreadyBound</code> error.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of CreateCnameToken  CreateCnameTokenRequest
+     * @return CreateCnameTokenResponse
+     */
+    @Override
+    public CompletableFuture<CreateCnameTokenResponse> createCnameToken(CreateCnameTokenRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateCnameToken").setMethod(HttpMethod.POST).setPathRegex("/cname-tokens").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateCnameTokenResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateCnameTokenResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -274,7 +466,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
      * <li>You can create up to 30 consumer groups for a Logstore. The name of a consumer group must be unique in a project.</li>
      * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
+     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
      * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
      * <li>Simple Log Service provides examples of both regular log consumption and consumer group-based log consumption by using Simple Log Service SDK for Java. For more information, see <a href="https://help.aliyun.com/document_detail/120035.html">Consume log data</a> and <a href="https://help.aliyun.com/document_detail/28998.html">Use consumer groups to consume data</a>.</li>
      * </ul>
@@ -311,6 +503,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateContextModel  CreateContextModelRequest
+     * @return CreateContextModelResponse
+     */
+    @Override
+    public CompletableFuture<CreateContextModelResponse> createContextModel(CreateContextModelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateContextModel").setMethod(HttpMethod.POST).setPathRegex("/context-models").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateContextModelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateContextModelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <h3><a href="#"></a>Usage notes</h3>
      * <ul>
@@ -332,6 +542,33 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<CreateDashboardResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>A DataAgent is an agent resource in Simple Log Service. It accesses data in your account by assuming the specified RAM role (roleArn) and uses the associated context models to understand your business metrics. It is used to answer natural language questions, perform analysis, and generate outputs.
+     * Before you call this operation, make sure that:</p>
+     * <ul>
+     * <li>The RAM role specified by roleArn is authorized to be assumed by Simple Log Service. If you call this operation as a RAM user or by assuming a role, the caller must also have the ram:PassRole permission for the role.</li>
+     * <li>The context models to be associated have been created in the same account.
+     * When you create a DataAgent in an account for the first time, Simple Log Service automatically creates the service-linked role AliyunServiceRoleForSLSSemantic for the account and activates the DataAgent service. No additional operations are required. If the caller lacks the permission to create the service-linked role, the operation returns a 401 error. In this case, the Alibaba Cloud account must grant the ram:CreateServiceLinkedRole permission before you retry.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of CreateDataAgent  CreateDataAgentRequest
+     * @return CreateDataAgentResponse
+     */
+    @Override
+    public CompletableFuture<CreateDataAgentResponse> createDataAgent(CreateDataAgentRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateDataAgent").setMethod(HttpMethod.POST).setPathRegex("/dataagents").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateDataAgentResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateDataAgentResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -395,8 +632,44 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateElasticsearchIngestion  CreateElasticsearchIngestionRequest
+     * @return CreateElasticsearchIngestionResponse
+     */
+    @Override
+    public CompletableFuture<CreateElasticsearchIngestionResponse> createElasticsearchIngestion(CreateElasticsearchIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateElasticsearchIngestion").setMethod(HttpMethod.POST).setPathRegex("/elasticsearchingestions").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateElasticsearchIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateElasticsearchIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of CreateGCSIngestion  CreateGCSIngestionRequest
+     * @return CreateGCSIngestionResponse
+     */
+    @Override
+    public CompletableFuture<CreateGCSIngestionResponse> createGCSIngestion(CreateGCSIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateGCSIngestion").setMethod(HttpMethod.POST).setPathRegex("/gcsingestions").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateGCSIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateGCSIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The Host consists of a Project name and a Simple Log Service endpoint. You must specify the Project in the Host.</p>
      * 
      * @param request the request parameters of CreateIndex  CreateIndexRequest
      * @return CreateIndexResponse
@@ -416,18 +689,36 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateKafkaIngestion  CreateKafkaIngestionRequest
+     * @return CreateKafkaIngestionResponse
+     */
+    @Override
+    public CompletableFuture<CreateKafkaIngestionResponse> createKafkaIngestion(CreateKafkaIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateKafkaIngestion").setMethod(HttpMethod.POST).setPathRegex("/kafkaingestions").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateKafkaIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateKafkaIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
-     * <li>You can create up to 200 Logstores in each project.</li>
-     * <li>If the retention period of a log reaches the data retention period that you specified for the Logstore, the log is deleted.</li>
+     * <li>The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">API request host description</a>.</li>
+     * <li>Create and obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations. Using this AccessKey pair is highly risky. We recommend that you create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>Identify the name and region of the project to which the logs you query belong. For more information about how to query, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>You can create up to 200 Logstores in a project.</li>
+     * <li>Logs are deleted when the log retention period reaches the data retention period that you specify.</li>
      * </ul>
-     * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
+     * <h3>Authorization resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant Resource Access Management (RAM) users or RAM roles the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
@@ -460,7 +751,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * @param request the request parameters of CreateLogging  CreateLoggingRequest
      * @return CreateLoggingResponse
@@ -480,9 +771,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The UK (London) region is supported. Supported regions are constantly updated.</p>
-     * 
      * @param request the request parameters of CreateLogtailPipelineConfig  CreateLogtailPipelineConfigRequest
      * @return CreateLogtailPipelineConfigResponse
      */
@@ -502,8 +790,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * @param request the request parameters of CreateMachineGroup  CreateMachineGroupRequest
      * @return CreateMachineGroupResponse
@@ -523,12 +811,30 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateMaterializedView  CreateMaterializedViewRequest
+     * @return CreateMaterializedViewResponse
+     */
+    @Override
+    public CompletableFuture<CreateMaterializedViewResponse> createMaterializedView(CreateMaterializedViewRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateMaterializedView").setMethod(HttpMethod.POST).setPathRegex("/materializedviews").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateMaterializedViewResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateMaterializedViewResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <p>  Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
      * <ul>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">Obtain an AccessKey pair</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have permissions to manage the Operation logs service EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>The name and region of the project to which the logs you want to query belong are identified. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateMaxComputeExport  CreateMaxComputeExportRequest
@@ -550,14 +856,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Metricstores are used to store metric data. For more information, see <a href="https://help.aliyun.com/document_detail/174965.html">Metric data</a>.</p>
+     * <p>A <a href="https://help.aliyun.com/document_detail/171723.html">Metricstore</a> is used to store <a href="https://help.aliyun.com/document_detail/174965.html">time series data</a>.</p>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query metric data is obtained. The information includes the name of the project to which the metric data belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>The Host parameter in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host parameter.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has permissions to call all API operations, which poses high risks. We strongly recommend that you create and use a RAM user to call API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions to the RAM user</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
      * <li>You can create up to 200 Logstores or Metricstores in a project.</li>
-     * <li>Metric data is automatically deleted when the retention period of the metric data ends.</li>
+     * <li>Time series data is deleted when its storage duration reaches the configured data retention period.</li>
+     * <li>A Logstore and a Metricstore in the same project cannot have the same name.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateMetricStore  CreateMetricStoreRequest
@@ -632,6 +939,12 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The project name must be globally unique within an Alibaba Cloud region and cannot be modified after creation.</li>
+     * <li>For the maximum number of projects that can be added to each Alibaba Cloud account, refer to <a href="https://help.aliyun.com/document_detail/86660.html">Basic resources</a>.</li>
+     * </ul>
+     * 
      * @param request the request parameters of CreateProject  CreateProjectRequest
      * @return CreateProjectResponse
      */
@@ -650,12 +963,48 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateResourceRecord  CreateResourceRecordRequest
+     * @return CreateResourceRecordResponse
+     */
+    @Override
+    public CompletableFuture<CreateResourceRecordResponse> createResourceRecord(CreateResourceRecordRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateResourceRecord").setMethod(HttpMethod.POST).setPathRegex("/resources/{resourceName}/records").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateResourceRecordResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateResourceRecordResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of CreateS3Ingestion  CreateS3IngestionRequest
+     * @return CreateS3IngestionResponse
+     */
+    @Override
+    public CompletableFuture<CreateS3IngestionResponse> createS3Ingestion(CreateS3IngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateS3Ingestion").setMethod(HttpMethod.POST).setPathRegex("/s3ingestions").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateS3IngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateS3IngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <h3>Usage notes</h3>
      * <ul>
      * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
      * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
+     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
      * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
      * <li>Limits are imposed when you use Simple Log Service to query logs. We recommend that you specify query statements and query time ranges based on the limits. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Log search overview</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Log analysis overview</a>.</li>
      * </ul>
@@ -710,8 +1059,26 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateSourceModel  CreateSourceModelRequest
+     * @return CreateSourceModelResponse
+     */
+    @Override
+    public CompletableFuture<CreateSourceModelResponse> createSourceModel(CreateSourceModelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateSourceModel").setMethod(HttpMethod.POST).setPathRegex("/source-models").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateSourceModelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateSourceModelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <p>*Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/223777.html">billing</a> of Dedicated SQL.</p>
+     * <p><em>Ensure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/223777.html">pricing</a> of Dedicated SQL before you use this operation.</em>*</p>
      * 
      * @param request the request parameters of CreateSqlInstance  CreateSqlInstanceRequest
      * @return CreateSqlInstanceResponse
@@ -743,6 +1110,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<CreateStoreViewResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>A thread is a continuous conversation context for a DataAgent. After creating a thread, you obtain a thread ID. You can include this ID in CreateChat to ask follow-up questions within the same context. You can create multiple threads under a single DataAgent, and the contexts of different threads are independent of each other. During creation, you can use variables to specify the Simple Log Service project and workspace that the thread focuses on, and use attributes to attach custom tags to the thread.</p>
+     * 
+     * @param request the request parameters of CreateThread  CreateThreadRequest
+     * @return CreateThreadResponse
+     */
+    @Override
+    public CompletableFuture<CreateThreadResponse> createThread(CreateThreadRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateThread").setMethod(HttpMethod.POST).setPathRegex("/dataagents/{name}/threads").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateThreadResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateThreadResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -803,6 +1191,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
+     * 
      * @param request the request parameters of DeleteAnnotationData  DeleteAnnotationDataRequest
      * @return DeleteAnnotationDataResponse
      */
@@ -822,7 +1213,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can delete a dataset only if no data exists in the dataset.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * @param request the request parameters of DeleteAnnotationDataSet  DeleteAnnotationDataSetRequest
      * @return DeleteAnnotationDataSetResponse
@@ -843,7 +1234,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Only non-built-in tags can be deleted.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * @param request the request parameters of DeleteAnnotationLabel  DeleteAnnotationLabelRequest
      * @return DeleteAnnotationLabelResponse
@@ -864,7 +1255,78 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You must use the Simple Log Service endpoint for the China (Shanghai), Singapore, or Heyuan ACDR Auto region to call the operation.</p>
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>This operation deletes an API key with a specified name from a project.</li>
+     * <li>After deletion, the API key immediately becomes invalid and can no longer be used to write data.</li>
+     * <li>Make the operation idempotent: return <code>204 No Content</code> even if the API key does not exist.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of DeleteApiKey  DeleteApiKeyRequest
+     * @return DeleteApiKeyResponse
+     */
+    @Override
+    public CompletableFuture<DeleteApiKeyResponse> deleteApiKey(DeleteApiKeyRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteApiKey").setMethod(HttpMethod.DELETE).setPathRegex("/apikeys/{apiKeyName}").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteApiKeyResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteApiKeyResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DeleteAzureBlobIngestion  DeleteAzureBlobIngestionRequest
+     * @return DeleteAzureBlobIngestionResponse
+     */
+    @Override
+    public CompletableFuture<DeleteAzureBlobIngestionResponse> deleteAzureBlobIngestion(DeleteAzureBlobIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteAzureBlobIngestion").setMethod(HttpMethod.DELETE).setPathRegex("/azureblobingestions/{azureBlobIngestionName}").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteAzureBlobIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteAzureBlobIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually brought online in grayscale across regions. Check the console for the actual availability.</li>
+     * <li>After the deletion succeeds, the system will purge the attach relationship between the custom domain name and the target project, along with the hosted HTTPS certificate. The global ownership undergoes automatic release, allowing other projects to re-authenticate and attach the domain name.</li>
+     * <li>The deletion operation will only purge the attach relationship and certificate configurations on the Simple Log Service side. It does not automatically delete the CNAME or TXT parse records that you added at your DNS parse provider. To clean up these records, manually delete them in the corresponding DNS console.</li>
+     * <li>To disable HTTPS certificate hosting for a custom domain name while retaining the domain name attach relationship, invoke the PutCname operation and change the Settings of <code>certificateConfiguration.deleteCertificate</code> to <code>true</code>. You do not need to invoke this operation.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of DeleteCname  DeleteCnameRequest
+     * @return DeleteCnameResponse
+     */
+    @Override
+    public CompletableFuture<DeleteCnameResponse> deleteCname(DeleteCnameRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteCname").setMethod(HttpMethod.DELETE).setPathRegex("/cname/{domain}").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteCnameResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteCnameResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>This operation is available only at the following endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).</p>
      * 
      * @param request the request parameters of DeleteCollectionPolicy  DeleteCollectionPolicyRequest
      * @return DeleteCollectionPolicyResponse
@@ -936,7 +1398,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <ul>
      * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
      * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
+     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
      * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
      * <li>The name of the consumer group is obtained. For more information, see <a href="https://help.aliyun.com/document_detail/74964.html">ListConsumerGroup</a>.</li>
      * </ul>
@@ -973,6 +1435,42 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of DeleteContextModel  DeleteContextModelRequest
+     * @return DeleteContextModelResponse
+     */
+    @Override
+    public CompletableFuture<DeleteContextModelResponse> deleteContextModel(DeleteContextModelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteContextModel").setMethod(HttpMethod.DELETE).setPathRegex("/context-models/{name}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteContextModelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteContextModelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DeleteContextModelElement  DeleteContextModelElementRequest
+     * @return DeleteContextModelElementResponse
+     */
+    @Override
+    public CompletableFuture<DeleteContextModelElementResponse> deleteContextModelElement(DeleteContextModelElementRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteContextModelElement").setMethod(HttpMethod.DELETE).setPathRegex("/context-models/{name}/elements/{domain}/{kind}/{elementName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteContextModelElementResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteContextModelElementResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <h3><a href="#"></a>Usage notes</h3>
      * <ul>
@@ -994,6 +1492,34 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<DeleteDashboardResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Deletion is irreversible</h2>
+     * <ul>
+     * <li>After deletion, the configurations of the DataAgent, such as the display name, description, system prompt, assumed RAM role, and associated context model, cannot be recovered. If you need the same configurations later, call GetDataAgent to record the current configurations before deletion.</li>
+     * </ul>
+     * <h2>When the DataAgent does not exist</h2>
+     * <ul>
+     * <li>If the name in the path does not exist under the current account, the request fails and returns a resource not found error.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of DeleteDataAgent  DeleteDataAgentRequest
+     * @return DeleteDataAgentResponse
+     */
+    @Override
+    public CompletableFuture<DeleteDataAgentResponse> deleteDataAgent(DeleteDataAgentRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteDataAgent").setMethod(HttpMethod.DELETE).setPathRegex("/dataagents/{name}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteDataAgentResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteDataAgentResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1057,6 +1583,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of DeleteElasticsearchIngestion  DeleteElasticsearchIngestionRequest
+     * @return DeleteElasticsearchIngestionResponse
+     */
+    @Override
+    public CompletableFuture<DeleteElasticsearchIngestionResponse> deleteElasticsearchIngestion(DeleteElasticsearchIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteElasticsearchIngestion").setMethod(HttpMethod.DELETE).setPathRegex("/elasticsearchingestions/{esIngestionName}").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteElasticsearchIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteElasticsearchIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <h3>Usage notes</h3>
      * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
@@ -1097,9 +1641,26 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of DeleteKafkaIngestion  DeleteKafkaIngestionRequest
+     * @return DeleteKafkaIngestionResponse
+     */
+    @Override
+    public CompletableFuture<DeleteKafkaIngestionResponse> deleteKafkaIngestion(DeleteKafkaIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteKafkaIngestion").setMethod(HttpMethod.DELETE).setPathRegex("/kafkaingestions/{kafkaIngestionName}").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteKafkaIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteKafkaIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * @param request the request parameters of DeleteLogStore  DeleteLogStoreRequest
      * @return DeleteLogStoreResponse
@@ -1119,6 +1680,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The host must be specified as a combination of the project name and the Simple Log Service endpoint.</p>
+     * 
      * @param request the request parameters of DeleteLogging  DeleteLoggingRequest
      * @return DeleteLoggingResponse
      */
@@ -1131,6 +1695,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<DeleteLoggingResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The Host is composed of the project name and the Log Service endpoint. You need to specify the project in the Host.</p>
+     * 
+     * @param request the request parameters of DeleteLogs  DeleteLogsRequest
+     * @return DeleteLogsResponse
+     */
+    @Override
+    public CompletableFuture<DeleteLogsResponse> deleteLogs(DeleteLogsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteLogs").setMethod(HttpMethod.POST).setPathRegex("/logstores/{logstore}/deletelogs").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteLogsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteLogsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1159,8 +1744,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * @param request the request parameters of DeleteMachineGroup  DeleteMachineGroupRequest
      * @return DeleteMachineGroupResponse
@@ -1180,12 +1764,30 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of DeleteMaterializedView  DeleteMaterializedViewRequest
+     * @return DeleteMaterializedViewResponse
+     */
+    @Override
+    public CompletableFuture<DeleteMaterializedViewResponse> deleteMaterializedView(DeleteMaterializedViewRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteMaterializedView").setMethod(HttpMethod.DELETE).setPathRegex("/materializedviews/{name}").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteMaterializedViewResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteMaterializedViewResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <p>  Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
      * <ul>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have authorization to manage Operation logs and EPS resources of Simple Log Service. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteMaxComputeExport  DeleteMaxComputeExportRequest
@@ -1291,27 +1893,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>After you delete a project, all logs stored in the project and the configurations of the project are deleted and cannot be restored. Proceed with caution.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project name in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.</li>
+     * <li>After a project is deleted, all log data and configuration information managed by the project are released and cannot be recovered. Proceed with caution before deleting a project to avoid data loss.</li>
      * </ul>
-     * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
-     * <table>
-     * <thead>
-     * <tr>
-     * <th align="left">Action</th>
-     * <th align="left">Resource</th>
-     * </tr>
-     * </thead>
-     * <tbody><tr>
-     * <td align="left"><code>log:DeleteProject</code></td>
-     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code></td>
-     * </tr>
-     * </tbody></table>
      * 
      * @param request the request parameters of DeleteProject  DeleteProjectRequest
      * @return DeleteProjectResponse
@@ -1332,12 +1919,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">API request Host description</a>.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have access permissions for the Simple Log Service EPS resource and Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>The name and region of the project to which the logs you want to query belong are identified. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteProjectPolicy  DeleteProjectPolicyRequest
@@ -1358,12 +1945,48 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of DeleteResourceRecord  DeleteResourceRecordRequest
+     * @return DeleteResourceRecordResponse
+     */
+    @Override
+    public CompletableFuture<DeleteResourceRecordResponse> deleteResourceRecord(DeleteResourceRecordRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteResourceRecord").setMethod(HttpMethod.DELETE).setPathRegex("/resources/{resourceName}/records").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteResourceRecordResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteResourceRecordResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DeleteS3Ingestion  DeleteS3IngestionRequest
+     * @return DeleteS3IngestionResponse
+     */
+    @Override
+    public CompletableFuture<DeleteS3IngestionResponse> deleteS3Ingestion(DeleteS3IngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteS3Ingestion").setMethod(HttpMethod.DELETE).setPathRegex("/s3ingestions/{s3IngestionName}").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteS3IngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteS3IngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <h3>Usage notes</h3>
      * <ul>
      * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
      * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
+     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
      * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
      * <li>After you delete a saved search, it cannot be restored. Proceed with caution.</li>
      * </ul>
@@ -1418,6 +2041,42 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of DeleteSourceModel  DeleteSourceModelRequest
+     * @return DeleteSourceModelResponse
+     */
+    @Override
+    public CompletableFuture<DeleteSourceModelResponse> deleteSourceModel(DeleteSourceModelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteSourceModel").setMethod(HttpMethod.DELETE).setPathRegex("/source-models").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteSourceModelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteSourceModelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DeleteSourceModelElement  DeleteSourceModelElementRequest
+     * @return DeleteSourceModelElementResponse
+     */
+    @Override
+    public CompletableFuture<DeleteSourceModelElementResponse> deleteSourceModelElement(DeleteSourceModelElementRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteSourceModelElement").setMethod(HttpMethod.DELETE).setPathRegex("/source-models/elements/{domain}/{kind}/{name}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteSourceModelElementResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteSourceModelElementResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of DeleteStoreView  DeleteStoreViewRequest
      * @return DeleteStoreViewResponse
      */
@@ -1430,6 +2089,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<DeleteStoreViewResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>After a session is deleted, it can no longer be queried by using GetThread or GetThreadData, and it cannot be recovered. Proceed with caution. Repeatedly calling this operation on the same session does not result in an error.</p>
+     * 
+     * @param request the request parameters of DeleteThread  DeleteThreadRequest
+     * @return DeleteThreadResponse
+     */
+    @Override
+    public CompletableFuture<DeleteThreadResponse> deleteThread(DeleteThreadRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DeleteThread").setMethod(HttpMethod.DELETE).setPathRegex("/dataagents/{name}/threads/{threadId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteThreadResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteThreadResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1472,6 +2152,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of DisableApiKey  DisableApiKeyRequest
+     * @return DisableApiKeyResponse
+     */
+    @Override
+    public CompletableFuture<DisableApiKeyResponse> disableApiKey(DisableApiKeyRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DisableApiKey").setMethod(HttpMethod.POST).setPathRegex("/apikeys/{apiKeyName}/disable").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DisableApiKeyResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DisableApiKeyResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of DisableScheduledSQL  DisableScheduledSQLRequest
      * @return DisableScheduledSQLResponse
      */
@@ -1502,6 +2200,31 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<EnableAlertResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>This operation restores a specified API key from the disabled state to the enabled state.</li>
+     * <li>After the API key is enabled, it can continue to be used to write data.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of EnableApiKey  EnableApiKeyRequest
+     * @return EnableApiKeyResponse
+     */
+    @Override
+    public CompletableFuture<EnableApiKeyResponse> enableApiKey(EnableApiKeyRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("EnableApiKey").setMethod(HttpMethod.POST).setPathRegex("/apikeys/{apiKeyName}/enable").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(EnableApiKeyResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<EnableApiKeyResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1562,6 +2285,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
+     * 
      * @param request the request parameters of GetAnnotationData  GetAnnotationDataRequest
      * @return GetAnnotationDataResponse
      */
@@ -1580,6 +2306,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
+     * 
      * @param request the request parameters of GetAnnotationDataSet  GetAnnotationDataSetRequest
      * @return GetAnnotationDataSetResponse
      */
@@ -1598,6 +2327,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation must be China East 2 (Shanghai) or Singapore.</p>
+     * 
      * @param request the request parameters of GetAnnotationLabel  GetAnnotationLabelRequest
      * @return GetAnnotationLabelResponse
      */
@@ -1610,6 +2342,32 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetAnnotationLabelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>This API retrieves the details of a specified API key by using <code>apiKeyName</code>.</li>
+     * <li>The returned information includes the name, key, status, description, list of allowed logstores, creation time, and update time of the API key.</li>
+     * <li><code>log:GetApiKey</code> is considered a sensitive permission. Exercise caution when calling this API.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of GetApiKey  GetApiKeyRequest
+     * @return GetApiKeyResponse
+     */
+    @Override
+    public CompletableFuture<GetApiKeyResponse> getApiKey(GetApiKeyRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetApiKey").setMethod(HttpMethod.GET).setPathRegex("/apikeys/{apiKeyName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetApiKeyResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetApiKeyResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1659,6 +2417,45 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>After you submit an SQL request using the SubmitAsyncSql operation, you can use this operation to poll the execution status of the request. You can set the polling interval to 1 second or longer. When the query is complete, use the GetAsyncSql operation to retrieve the results in pages.</p>
+     * 
+     * @param request the request parameters of GetAsyncSql  GetAsyncSqlRequest
+     * @return GetAsyncSqlResponse
+     */
+    @Override
+    public CompletableFuture<GetAsyncSqlResponse> getAsyncSql(GetAsyncSqlRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAsyncSql").setMethod(HttpMethod.GET).setPathRegex("/asyncsql/{queryId}").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.NONE).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAsyncSqlResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAsyncSqlResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAzureBlobIngestion  GetAzureBlobIngestionRequest
+     * @return GetAzureBlobIngestionResponse
+     */
+    @Override
+    public CompletableFuture<GetAzureBlobIngestionResponse> getAzureBlobIngestion(GetAzureBlobIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetAzureBlobIngestion").setMethod(HttpMethod.GET).setPathRegex("/azureblobingestions/{azureBlobIngestionName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAzureBlobIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAzureBlobIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
      * 
      * @param request the request parameters of GetCheckPoint  GetCheckPointRequest
@@ -1680,7 +2477,33 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You must use the Simple Log Service endpoint for the China (Shanghai), Singapore, or Heyuan ACDR Auto region to call the operation.</p>
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. Refer to the console for actual availability.</li>
+     * <li>This operation only queries authentication tokens that were generated by calling CreateCnameToken and are still valid. It does not automatically create new tokens.</li>
+     * <li>If no token has been created for the domain name, the token has exceeded the 72-hour validity period, or the token was consumed after being successfully bound, calling this operation returns a <code>404 CnameTokenNotFound</code> error.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of GetCnameToken  GetCnameTokenRequest
+     * @return GetCnameTokenResponse
+     */
+    @Override
+    public CompletableFuture<GetCnameTokenResponse> getCnameToken(GetCnameTokenRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetCnameToken").setMethod(HttpMethod.GET).setPathRegex("/cname-tokens").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetCnameTokenResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetCnameTokenResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>This operation is available only at the following endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).</p>
      * 
      * @param request the request parameters of GetCollectionPolicy  GetCollectionPolicyRequest
      * @return GetCollectionPolicyResponse
@@ -1701,13 +2524,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a RAM user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
-     * <li>The name of the required Logtail configuration is obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29043.html">ListConfig</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. Create and use a RAM user to invoke API operations or perform routine O&amp;M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>You have obtained the name of the Logtail configuration. For more information, see <a href="https://help.aliyun.com/document_detail/29043.html">ListConfig</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of GetConfig  GetConfigRequest
@@ -1752,7 +2575,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <li>You can specify a log as the start log. The time range of a contextual query is one day before and one day after the generation time of the start log.</li>
      * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
      * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
+     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
      * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
      * <li>Indexes are configured before you query logs. For more information, see <a href="https://help.aliyun.com/document_detail/90732.html">Create indexes</a>.</li>
      * <li>The values of the pack_id and pack_meta fields are obtained before you query logs. The fields are internal fields, and you can obtain the values by using the debugging feature of your browser in the Simple Log Service console.</li>
@@ -1790,14 +2613,32 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetContextModel  GetContextModelRequest
+     * @return GetContextModelResponse
+     */
+    @Override
+    public CompletableFuture<GetContextModelResponse> getContextModel(GetContextModelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetContextModel").setMethod(HttpMethod.GET).setPathRegex("/context-models/{name}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetContextModelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetContextModelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>The following content describes the relationships among a cursor, project, Logstore, and shard:<ul>
-     * <li>A project can have multiple Logstores.</li>
-     * <li>A Logstore can have multiple shards.</li>
-     * <li>You can use a cursor to obtain a log in a shard.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>You can use a cursor to obtain the position of a specific log. The relationships among the cursor, project, Logstore, and shard are as follows:<ul>
+     * <li>A project contains multiple Logstores.</li>
+     * <li>Each Logstore contains multiple shards.</li>
+     * <li>You can use a cursor to obtain the position of a specific log.</li>
      * </ul>
      * </li>
      * </ul>
@@ -1820,6 +2661,29 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h3>Description</h3>
+     * <ul>
+     * <li>The host consists of a project name and a Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>Create and obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     * An AccessKey pair that belongs to an Alibaba Cloud account has access permissions on all API operations. Using this AccessKey pair poses a high security threat. For security, we recommend that you create and use a RAM user to call API operations or perform routine operations and maintenance (O\&amp;M). The RAM user must be granted the permissions to perform operations on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
+     * <li>Obtain the project name, the project\&quot;s region, and the logstore name. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a logstore</a>.</li>
+     * </ul>
+     * <h3>Authorization</h3>
+     * <p>The following table describes the authorization information for this operation. Add this information to the Action element of a RAM policy to grant a RAM user or RAM role the permissions to call this API operation.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>Action</th>
+     * <th>Resource description in an authorization policy</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td><code>log:GetCursorOrData</code></td>
+     * <td><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
+     * </tr>
+     * </tbody></table>
+     * 
      * @param request the request parameters of GetCursorTime  GetCursorTimeRequest
      * @return GetCursorTimeResponse
      */
@@ -1865,6 +2729,27 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Returns the complete configuration of a single DataAgent by name, including the assumed RAM role, associated context models, and system prompt. Returns a 404 error if the DataAgent does not exist.</p>
+     * 
+     * @param request the request parameters of GetDataAgent  GetDataAgentRequest
+     * @return GetDataAgentResponse
+     */
+    @Override
+    public CompletableFuture<GetDataAgentResponse> getDataAgent(GetDataAgentRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetDataAgent").setMethod(HttpMethod.GET).setPathRegex("/dataagents/{name}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetDataAgentResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetDataAgentResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetDownloadJob  GetDownloadJobRequest
      * @return GetDownloadJobResponse
      */
@@ -1901,22 +2786,63 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetElasticsearchIngestion  GetElasticsearchIngestionRequest
+     * @return GetElasticsearchIngestionResponse
+     */
+    @Override
+    public CompletableFuture<GetElasticsearchIngestionResponse> getElasticsearchIngestion(GetElasticsearchIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetElasticsearchIngestion").setMethod(HttpMethod.GET).setPathRegex("/elasticsearchingestions/{esIngestionName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetElasticsearchIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetElasticsearchIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetGCSIngestion  GetGCSIngestionRequest
+     * @return GetGCSIngestionResponse
+     */
+    @Override
+    public CompletableFuture<GetGCSIngestionResponse> getGCSIngestion(GetGCSIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetGCSIngestion").setMethod(HttpMethod.GET).setPathRegex("/gcsingestions/{gcsIngestionName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetGCSIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetGCSIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>The time range is evenly divided into subintervals in the responses. If the time range that is specified in the request remains unchanged, the subintervals in the responses also remain unchanged.</li>
-     * <li>If the number of logs in a Logstore significantly changes, Simple Log Service cannot predict the number of times that you must call this operation to obtain the complete result. In this case, you must check the value of the progress parameter in the response of each request and determine whether to call this operation one more time to obtain the complete result. Each time you call this operation, the same number of charge units (CUs) are consumed.</li>
-     * <li>After a log is written to a Logstore, you can call the GetHistograms or GetLogs operation to query the log after a short latency. The latency of a query varies based on the type of the log. Simple Log Service classifies logs into the following types based on the log time:<ul>
-     * <li>Real-time data: The difference between the time record in a log and the current time on Simple Log Service is within the interval (-180 seconds,900 seconds]. For example, if a log was generated at 12:03:00, September 25, 2014 (UTC) and Simple Log Service received the log at 12:05:00, September 25, 2014 (UTC), Simple Log Service processes the log as real-time data. After real-time data is written to a Logstore, the data can be queried with a maximum latency of 3 seconds.</li>
-     * <li>Historical data: The difference between the time record in a log and the current time on Simple Log Service is within the interval [-604,800 seconds,-180 seconds). For example, if a log was generated at 12:00:00, September 25, 2014 (UTC) and Simple Log Service received the log at 12:05:00, September 25, 2014 (UTC), Simple Log Service processes the log as historical data. This type of log is usually generated in data backfill scenarios.
-     * After real-time data is written to a Logstore, the data can be queried with a maximum latency of 3 seconds. For 99.9% of queries, the latency is no more than 1 second.<blockquote>
-     * <p>Simple Log Service calculates the difference between the log time that is specified by the <strong>time</strong> field and the receiving time that is specified by the <strong>tag</strong>:<strong>receive_time</strong> field for each log. The receiving time indicates the time at which Simple Log Service receives the log. If the difference is within the interval (-180 seconds,900 seconds], Simple Log Service processes the log as real-time data. If the difference is within the interval [-604,800 seconds,-180 seconds), Simple Log Service processes the log as historical data.</p>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources (EPS resource), such as Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorization</a>.</li>
+     * <li>The name of the project, the region, and the name of the Logstore to which the logs belong are identified. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
+     * <li>Indexes are configured before you query logs. For more information, see <a href="https://help.aliyun.com/document_detail/90732.html">Create indexes</a>.</li>
+     * <li>The query parameter supports only query statements and does not support analytic statements. For more information about the detailed syntax and limits of query statements, see <a href="https://help.aliyun.com/document_detail/113274.html">Query overview</a>.</li>
+     * <li>The subinterval division method in the response of this operation is always stable. If the time range of the query request remains unchanged, the subinterval division result in the response also remains unchanged.</li>
+     * <li>When the number of logs involved in the query is extremely large, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain the complete results. Therefore, check the progress status value in the returned result of each request to determine whether to repeatedly invoke this operation to obtain the final complete results. Each repeated invocation of this operation consumes the same number of query CUs.</li>
+     * <li>The latency from when a log is written to a Logstore to when the log is queried by using the GetHistograms or GetLogs operation varies based on the written log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:<ul>
+     * <li>Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current server time. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. The latency from when real-time data is written to when it can be queried in the LogSearch interface is 3 seconds.</li>
+     * <li>Historical data: The time point in the log is within the range of [-7 × 86400 seconds, -180 seconds) relative to the current server time. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This typically occurs in data backfill scenarios.
+     *  The maximum latency from when real-time data is written to when it can be queried is 3 seconds. In 99.9% of cases, the query is completed within 1 second.<blockquote>
+     * <p>Simple Log Service calculates the difference between the log time (field name: <strong>time</strong>) and the server receipt time (field name: <strong>tag</strong>:<strong>receive_time</strong>). If the difference is within the range of (-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7 × 86400 seconds, -180 seconds), the log is historical data.</p>
      * </blockquote>
      * </li>
      * </ul>
      * </li>
-     * <li>Simple Log Service provides examples on how to call the GetHistograms operation by using Simple Log Service SDK for Java. For more information, see <a href="https://help.aliyun.com/document_detail/462234.html">Use GetHistograms to query the distribution of logs</a>.</li>
+     * <li>Simple Log Service provides an example of using GetHistograms in the Java SDK. For more information, see <a href="https://help.aliyun.com/document_detail/462234.html">Use GetHistograms to query log distribution</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of GetHistograms  GetHistogramsRequest
@@ -1938,8 +2864,27 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <ul>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The RAM user must have the permissions to manage Operation logs and the EPS resource in Simple Log Service. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant authorization</a>.</li>
+     * <li>You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * </ul>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authentication resources and authorization information of this API operation. You can add this information to the Action element of a Resource Access Management (RAM) access policy statement to grant a Resource Access Management (RAM) user or a RAM role the permissions to invoke this API operation.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th align="left">Action</th>
+     * <th align="left">Resource description in the authorization policy</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td align="left"><code>log:GetIndex</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
+     * </tr>
+     * </tbody></table>
      * 
      * @param request the request parameters of GetIndex  GetIndexRequest
      * @return GetIndexResponse
@@ -1978,8 +2923,54 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <h2>Description</h2>
+     * <ul>
+     * <li>This API operation is used to query the details of a specific node instance in a project.</li>
+     * <li>The <code>callerOwner</code> parameter is an optional options parameter that identifies the owner information of the invoker.</li>
+     * <li>Ensure that the <code>projectName</code>, <code>jobName</code>, and <code>instanceId</code> parameters are correct to obtain the expected response.</li>
+     * <li>This operation supports HTTP and HTTPS protocols and requires a valid AccessKey pair to authenticate.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of GetJobInstance  GetJobInstanceRequest
+     * @return GetJobInstanceResponse
+     */
+    @Override
+    public CompletableFuture<GetJobInstanceResponse> getJobInstance(GetJobInstanceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetJobInstance").setMethod(HttpMethod.GET).setPathRegex("/jobs/{jobName}/jobinstances/{instanceId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetJobInstanceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetJobInstanceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h3>Operation description</h3>
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has the access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the access permissions for Operation logs and the EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * </ul>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th align="left">Action</th>
+     * <th align="left">Resource</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td align="left"><code>log:GetLogStore</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
+     * </tr>
+     * </tbody></table>
      * 
      * @param request the request parameters of GetLogStore  GetLogStoreRequest
      * @return GetLogStoreResponse
@@ -1993,6 +2984,46 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetLogStoreResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The <code>Host</code> in the request syntax consists of the Project name and the Log Service endpoint.</li>
+     * <li>An AccessKey pair is available. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey</a>.
+     * The AccessKey of an Alibaba Cloud account has full permissions on all APIs and poses a high security risk. Use a RAM user to make API calls or perform routine operations. Grant the RAM user the required permissions to access Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>The Project name, region, and Logstore name are obtained. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage Project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstore</a>.</li>
+     * </ul>
+     * <h3>Authorization</h3>
+     * <p>To grant a RAM user or RAM role the permission to call this operation, add the following Action to a RAM permission policy.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th align="left">Action</th>
+     * <th align="left">Resource</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td align="left"><code>log:GetLogStoreConfig</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
+     * </tr>
+     * </tbody></table>
+     * 
+     * @param request the request parameters of GetLogStoreConfig  GetLogStoreConfigRequest
+     * @return GetLogStoreConfigResponse
+     */
+    @Override
+    public CompletableFuture<GetLogStoreConfigResponse> getLogStoreConfig(GetLogStoreConfigRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetLogStoreConfig").setMethod(HttpMethod.GET).setPathRegex("/logstores/{logstore}/config").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.NONE).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetLogStoreConfigResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetLogStoreConfigResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -2039,31 +3070,36 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p><strong>Note</strong> Simple Log Service allows you to create a Scheduled SQL job. For more information, see <a href="https://help.aliyun.com/document_detail/286457.html">Create a scheduled SQL job</a>.</p>
+     * <h3>Operation description</h3>
+     * <blockquote>
+     * <p>Simple Log Service allows you to create scheduled SQL tasks. For more information, see <a href="https://help.aliyun.com/document_detail/286457.html">Create a scheduled SQL task</a>.</p>
+     * </blockquote>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
-     * <li>Limits are imposed when you use Simple Log Service to query logs. We recommend that you specify query statements and query time ranges based on the limits. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Log search overview</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Log analysis overview</a>.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/2766629.html">AccessKey pair</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a RAM user to invoke API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources, including Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and configure authorization</a>.</li>
+     * <li>The name, region, and Logstore name of the project to which the logs you want to query belong are determined. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
+     * <li>Simple Log Service has limits on log queries. Design appropriate query and analytic statements, and configure appropriate query time ranges. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Limits on log queries</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Limits on log analysis</a>.</li>
      * <li>Indexes are configured before you query logs. For more information, see <a href="https://help.aliyun.com/document_detail/90732.html">Create indexes</a>.</li>
-     * <li>If the number of logs in a Logstore significantly changes, Simple Log Service cannot predict the number of times that you must call this operation to obtain the complete results. In this case, you must check the value of the x-log-progress parameter in the response of each request and determine whether to call this operation one more time to obtain the complete results. Each time you call this operation, the same number of charge units (CUs) are consumed.</li>
-     * <li>After a log is written to a Logstore, you can call the GetHistograms or the GetLogs operation to query the log. The latency of the query varies based on the type of the log. Simple Log Service classifies logs into the following types based on log timestamps:<ul>
-     * <li>Real-time data: The difference between the time record in a log of this type and the current time on Simple Log Service is within the interval (-180 seconds,900 seconds\]. For example, if a log was generated at 12:03:00, September 25, 2014 (UTC) and Simple Log Service received the log at 12:05:00, September 25, 2014 (UTC), Simple Log Service processes the log as real-time data. This type of log is usually generated in common scenarios.</li>
-     * <li>Historical data: The difference between the time record in a log of this type and the current time on Simple Log Service is within the interval [-604,800 seconds,-180 seconds). For example, if a log was generated at 12:00:00, September 25, 2014 (UTC) and Simple Log Service received the log at 12:05:00, September 25, 2014 (UTC), Simple Log Service processes the log as historical data. This type of log is usually generated in data backfill scenarios. After real-time data is written to a Logstore, the data can be queried with an approximate latency of 3 seconds.
-     * <strong>Note</strong> Simple Log Service calculates the difference between the log time that is specified by the <strong>time</strong> field and the receiving time that is specified by the <strong>tag</strong>:<strong>receive_time</strong> field for each log. The receiving time indicates when Simple Log Service receives the log. If the difference is within the interval (-180 seconds,900 seconds\], Simple Log Service processes the log as real-time data. If the difference is within the interval [-604,800 seconds,-180 seconds), Simple Log Service processes the log as historical data.</li>
+     * <li>When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain the complete results. Therefore, you must check the x-log-progress status value in the response of each request to determine whether you need to repeatedly invoke this operation to obtain the final complete results. Each repeated invocation of this operation consumes the same number of query CUs.</li>
+     * <li>After logs are written to a Logstore, the latency for the Simple Log Service query operations (GetHistograms and GetLogs) to retrieve the logs varies based on the log type. Simple Log Service classifies logs into the following two types based on the log UNIX timestamp:<ul>
+     * <li>Real-time data: The time point in the log is within the range of (current server time - 180 seconds, current server time + 900 seconds]. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. This usually occurs in normal scenarios.</li>
+     * <li>Historical data: The time point in the log is within the range of [current server time - 7 × 86400 seconds, current server time - 180 seconds). For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This usually occurs in data backfill scenarios.
+     *  The latency from when real-time data is written to when it can be queried is about 3 seconds.<blockquote>
+     * <p>Simple Log Service calculates the difference between the log time (field name: <strong>time</strong>) and the server receipt time (field name: <strong>tag</strong>:<strong>receive_time</strong>). If the difference is within the range of (-180 seconds, 900 seconds], the data is real-time data. If the difference is within the range of [-7 × 86400 seconds, -180 seconds), the data is historical data.</p>
+     * </blockquote>
+     * </li>
      * </ul>
      * </li>
-     * <li>Simple Log Service provides examples on how to call the GetLogs operation by using Simple Log Service SDK for Java and Simple Log Service SDK for Python. For more information, see <a href="https://help.aliyun.com/document_detail/407683.html">Examples of calling the GetLogs operation by using Simple Log Service SDK for Java</a> and <a href="https://help.aliyun.com/document_detail/407684.html">Examples of calling the GetLogs operation by using Simple Log Service SDK for Python</a>.</li>
+     * <li>Simple Log Service provides GetLogs query examples for Java and Python SDKs. For more information, see <a href="https://help.aliyun.com/document_detail/407683.html">Java GetLogs example</a> and <a href="https://help.aliyun.com/document_detail/407684.html">Python GetLogs example</a>.</li>
      * </ul>
      * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant RAM users or RAM roles the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
      * <th align="left">Action</th>
-     * <th align="left">Resource</th>
+     * <th align="left">Resource in authorization policy</th>
      * </tr>
      * </thead>
      * <tbody><tr>
@@ -2079,7 +3115,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     public CompletableFuture<GetLogsResponse> getLogs(GetLogsRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetLogs").setMethod(HttpMethod.GET).setPathRegex("/logstores/{logstore}?type=log").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetLogs").setMethod(HttpMethod.POST).setPathRegex("/logstores/{logstore}/logs").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
             ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetLogsResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {
@@ -2091,13 +3127,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation by using Simple Log Service SDK for Go, Java, or Python. You can call this operation by using Alibaba Cloud SDK for all programming languages.</p>
      * <ul>
-     * <li>When you call this operation, take note of the compression method that you use. The supported compression algorithms vary based on the programming language. For more information, see the description of the Accept-Encoding parameter in this topic.</li>
+     * <li>During the procedure, specify the compression method. Compression algorithms vary across different programming languages. For details, see the Accept-Encoding request parameter.</li>
      * <li>For more information, see <a href="https://help.aliyun.com/document_detail/2771313.html">GetLogs</a>.</li>
      * </ul>
      * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a Resource Access Management (RAM) policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
+     * <p>The following table describes the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant Resource Access Management (RAM) users or RAM roles the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
@@ -2107,7 +3142,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </thead>
      * <tbody><tr>
      * <td align="left"><code>log:GetLogStoreLogs</code></td>
-     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
      * </tr>
      * </tbody></table>
      * 
@@ -2129,9 +3164,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The UK (London) region is supported. Supported regions are constantly updated.</p>
-     * 
      * @param request the request parameters of GetLogtailPipelineConfig  GetLogtailPipelineConfigRequest
      * @return GetLogtailPipelineConfigResponse
      */
@@ -2151,21 +3183,23 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You must obtain the following basic permissions before you call this operation:
-     *     {
-     *         &quot;Version&quot;: &quot;1&quot;,
-     *         &quot;Statement&quot;: [
-     *             {
-     *                 &quot;Action&quot;: [
-     *                     &quot;log:Get*&quot;
-     *                 ],
-     *                 &quot;Resource&quot;: [
-     *                     &quot;acs:log:<em>:</em>:mlservice/sls_builtin_*&quot;
-     *                 ],
-     *                 &quot;Effect&quot;: &quot;Allow&quot;
-     *             }
-     *         ]
-     *     }</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.
+     * The following basic permissions are required:</p>
+     * <pre><code>{
+     *     &quot;Version&quot;: &quot;1&quot;,
+     *     &quot;Statement&quot;: [
+     *         {
+     *             &quot;Action&quot;: [
+     *                 &quot;log:Get*&quot;
+     *             ],
+     *             &quot;Resource&quot;: [
+     *                 &quot;acs:log:*:*:mlservice/sls_builtin_*&quot;
+     *             ],
+     *             &quot;Effect&quot;: &quot;Allow&quot;
+     *         }
+     *     ]
+     * }
+     * </code></pre>
      * 
      * @param request the request parameters of GetMLServiceResults  GetMLServiceResultsRequest
      * @return GetMLServiceResultsResponse
@@ -2206,12 +3240,30 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetMaterializedView  GetMaterializedViewRequest
+     * @return GetMaterializedViewResponse
+     */
+    @Override
+    public CompletableFuture<GetMaterializedViewResponse> getMaterializedView(GetMaterializedViewRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetMaterializedView").setMethod(HttpMethod.GET).setPathRegex("/materializedviews/{name}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetMaterializedViewResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetMaterializedViewResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <p>  Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
      * <ul>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the permissions to manage the EPS resource for Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorization</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of GetMaxComputeExport  GetMaxComputeExportRequest
@@ -2233,15 +3285,16 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Metricstores are used to store metric data. For more information about Metricstores, see <a href="https://help.aliyun.com/document_detail/171723.html">Metricstores</a>. For more information about metric data, see <a href="https://help.aliyun.com/document_detail/174965.html">Metric data</a>. You can call this operation to query the settings of a Metricstore. To query the metric data in a Metricstore, see <a href="https://help.aliyun.com/document_detail/174968.html">Query and analysis</a> and <a href="https://help.aliyun.com/document_detail/2771318.html">GetLogsV2</a>.</p>
+     * <p>A <a href="https://help.aliyun.com/document_detail/171723.html">Metricstore</a> is used to store <a href="https://help.aliyun.com/document_detail/174965.html">time series data</a>.
+     * This operation only queries the configurations of a Metricstore. To query time series data in a Metricstore, see <a href="https://help.aliyun.com/document_detail/174968.html">Query and analysis</a> and <a href="https://help.aliyun.com/document_detail/2771318.html">GetLogsV2</a>.</p>
      * <ul>
-     * <li>You must specify an existing Metricstore.</li>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query metric data is obtained. The information includes the name of the project to which the metric data belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>You must specify an existing Metricstore for this operation.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources, such as Operation logs and EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and configure authorization</a>.</li>
+     * <li>Identify the name and region of the project to which the logs you query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * <li>You can create up to 200 Logstores or Metricstores in a project.</li>
-     * <li>Metric data is automatically deleted when the retention period of the metric data ends.</li>
+     * <li>Time series data is deleted when the data retention period expires.</li>
      * </ul>
      * 
      * @param request the request parameters of GetMetricStore  GetMetricStoreRequest
@@ -2262,6 +3315,18 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>A Metricstore supports two billing methods: <a href="https://help.aliyun.com/document_detail/48220.html">pay-by-feature</a> and <a href="https://help.aliyun.com/document_detail/2365756.html">pay-by-ingested-data</a>.</p>
+     * <ul>
+     * <li>This operation requires an existing Metricstore.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions to the RAM user</a>.</li>
+     * <li>You have identified the project name and region of the logs you query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>Up to 200 Logstores or Metricstores can be created in a single project.</li>
+     * <li>Time series data is deleted after the configured data retention period expires.</li>
+     * </ul>
+     * 
      * @param request the request parameters of GetMetricStoreMeteringMode  GetMetricStoreMeteringModeRequest
      * @return GetMetricStoreMeteringModeResponse
      */
@@ -2335,8 +3400,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <p>The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * @param request the request parameters of GetProject  GetProjectRequest
      * @return GetProjectResponse
@@ -2357,20 +3422,20 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the permissions to manage Simple Log Service Operation logs and the EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>The name and region of the project to which the logs belong are identified. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
      * <li>Indexes are configured before you query logs. For more information, see <a href="https://help.aliyun.com/document_detail/90732.html">Create indexes</a>.</li>
-     * <li>Limits are imposed when you use Simple Log Service to query logs. We recommend that you specify query statements and query time ranges based on the limits. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Log search overview</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Log analysis overview</a>.</li>
-     * <li>You must set query to a standard SQL statement.</li>
-     * <li>You must specify a Logstore in the FROM clause of an SQL statement. A Logstore can be used as an SQL table.</li>
-     * <li>You must specify a time range in an SQL statement by using the <strong>date</strong> or <strong>time</strong> parameter. The value of the <strong>date</strong> parameter is a timestamp. The value of the <strong>time</strong> parameter is an integer, and the unit of the value is seconds.</li>
+     * <li>Simple Log Service has limits on log queries. Design appropriate query and analytic statements and use appropriate query time range Settings. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Limits on log queries</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Limits on log analysis</a>.</li>
+     * <li>The query parameter is a standard SQL query statement.</li>
+     * <li>The Logstore to be queried is specified in the FROM clause of the query statement. You can consider a Logstore as a table in SQL.</li>
+     * <li>You must specify the time range to query in the SQL condition. The time range is specified by <strong>date</strong> (Timestamp type) or <strong>time</strong> (Integer type, in seconds).</li>
      * </ul>
      * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
@@ -2403,12 +3468,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">Host format in API requests</a>.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the required authorization to manage Simple Log Service resources, such as Operation logs and EPS resource settings. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>You have identified the name and region of the project whose logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of GetProjectPolicy  GetProjectPolicyRequest
@@ -2429,12 +3494,48 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetResourceRecord  GetResourceRecordRequest
+     * @return GetResourceRecordResponse
+     */
+    @Override
+    public CompletableFuture<GetResourceRecordResponse> getResourceRecord(GetResourceRecordRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetResourceRecord").setMethod(HttpMethod.GET).setPathRegex("/resources/{resourceName}/records/{recordId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetResourceRecordResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetResourceRecordResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetS3Ingestion  GetS3IngestionRequest
+     * @return GetS3IngestionResponse
+     */
+    @Override
+    public CompletableFuture<GetS3IngestionResponse> getS3Ingestion(GetS3IngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetS3Ingestion").setMethod(HttpMethod.GET).setPathRegex("/s3ingestions/{s3IngestionName}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetS3IngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetS3IngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <h3>Usage notes</h3>
      * <ul>
      * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
      * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
+     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
      * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
      * <li>You can call the ListSavedSearch operation to query the name of a saved search.</li>
      * </ul>
@@ -2489,6 +3590,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation requires an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     * An AccessKey pair for an Alibaba Cloud account grants full access to all APIs. This poses a high security threat. Create and use a RAM user for API access or routine operations and maintenance (O\&amp;M). The RAM user must have permissions to operate Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</p>
+     * 
      * @param request the request parameters of GetSlsService  GetSlsServiceRequest
      * @return GetSlsServiceResponse
      */
@@ -2501,6 +3606,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetSlsServiceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetSourceModelStatus  GetSourceModelStatusRequest
+     * @return GetSourceModelStatusResponse
+     */
+    @Override
+    public CompletableFuture<GetSourceModelStatusResponse> getSourceModelStatus(GetSourceModelStatusRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetSourceModelStatus").setMethod(HttpMethod.GET).setPathRegex("/source-models/status").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetSourceModelStatusResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetSourceModelStatusResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -2561,6 +3684,48 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>A thread is a continuous conversation context of a DataAgent. This operation returns only the basic information of the thread, including the title, status, custom attributes, associated Simple Log Service resources, and creation and update times. To obtain the conversation content of the thread, call GetThreadData. If the thread does not exist or has been deleted, a 404 error is returned.</p>
+     * 
+     * @param request the request parameters of GetThread  GetThreadRequest
+     * @return GetThreadResponse
+     */
+    @Override
+    public CompletableFuture<GetThreadResponse> getThread(GetThreadRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetThread").setMethod(HttpMethod.GET).setPathRegex("/dataagents/{name}/threads/{threadId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetThreadResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetThreadResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The session data is organized in the data array by conversation turn. Each element corresponds to a turn and contains the messages generated in that turn, along with the request ID and Tracing Analysis ID of the request that initiated the turn. The message structure is consistent with the messages returned in the stream of CreateChat. You can use callId and parentCallId to revert the execute hierarchy of the agent, use contents to obtain text content, use events to track node status changes, and use tools and agents to understand the execute procedure. For long sessions, use nextToken to read the data page by page.</p>
+     * 
+     * @param request the request parameters of GetThreadData  GetThreadDataRequest
+     * @return GetThreadDataResponse
+     */
+    @Override
+    public CompletableFuture<GetThreadDataResponse> getThreadData(GetThreadDataRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetThreadData").setMethod(HttpMethod.GET).setPathRegex("/dataagents/{name}/threads/{threadId}/data").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetThreadDataResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetThreadDataResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListAgentInstanceConfigs  ListAgentInstanceConfigsRequest
      * @return ListAgentInstanceConfigsResponse
      */
@@ -2579,6 +3744,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
+     * 
      * @param request the request parameters of ListAiTools  ListAiToolsRequest
      * @return ListAiToolsResponse
      */
@@ -2615,6 +3783,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
+     * 
      * @param request the request parameters of ListAnnotationData  ListAnnotationDataRequest
      * @return ListAnnotationDataResponse
      */
@@ -2633,6 +3804,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
+     * 
      * @param request the request parameters of ListAnnotationDataSets  ListAnnotationDataSetsRequest
      * @return ListAnnotationDataSetsResponse
      */
@@ -2651,6 +3825,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
+     * 
      * @param request the request parameters of ListAnnotationLabels  ListAnnotationLabelsRequest
      * @return ListAnnotationLabelsResponse
      */
@@ -2670,7 +3847,77 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You must use the Simple Log Service endpoint for the China (Shanghai), Singapore, or Heyuan ACDR Auto region to call the operation.</p>
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>You can use the <code>allowedStore</code> parameter to filter the returned API keys and return only the API keys that are allowed to write to a specified Logstore or Metricstore.</li>
+     * <li>If you do not specify the <code>allowedStore</code> parameter, all API keys in the project are returned.</li>
+     * <li>The <code>log:ListApiKeys</code> permission is considered a sensitive permission and must be granted with caution.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of ListApiKeys  ListApiKeysRequest
+     * @return ListApiKeysResponse
+     */
+    @Override
+    public CompletableFuture<ListApiKeysResponse> listApiKeys(ListApiKeysRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListApiKeys").setMethod(HttpMethod.GET).setPathRegex("/apikeys").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListApiKeysResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListApiKeysResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAzureBlobIngestion  ListAzureBlobIngestionRequest
+     * @return ListAzureBlobIngestionResponse
+     */
+    @Override
+    public CompletableFuture<ListAzureBlobIngestionResponse> listAzureBlobIngestion(ListAzureBlobIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAzureBlobIngestion").setMethod(HttpMethod.GET).setPathRegex("/azureblobingestions").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAzureBlobIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAzureBlobIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. Refer to the console for actual availability.</li>
+     * <li>This operation returns all custom domain names bound to the current project and the metadata of their hosted HTTPS certificates. The default upper limit is 10 per project. The response body is a JSON array. If no custom domain names are bound, an empty array <code>[]</code> is returned.</li>
+     * <li>If a custom domain name does not host an HTTPS certificate, the corresponding record does not contain the <code>certificate</code> field. This operation returns only certificate metadata and does not return the plaintext or ciphertext of the private key.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of ListCname  ListCnameRequest
+     * @return ListCnameResponse
+     */
+    @Override
+    public CompletableFuture<ListCnameResponse> listCname(ListCnameRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListCname").setMethod(HttpMethod.GET).setPathRegex("/cname").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListCnameResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListCnameResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>This operation is available only at the following service endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).</p>
      * 
      * @param request the request parameters of ListCollectionPolicies  ListCollectionPoliciesRequest
      * @return ListCollectionPoliciesResponse
@@ -2736,15 +3983,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have permissions to manage the Simple Log Service EPS resource and Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>The name of the project to which the logs you want to query belong, the region, and the name of the Logstore are determined. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
      * </ul>
      * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
+     * <p>The following table lists the authorization information of the API operation. You can add the information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or a RAM role the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
@@ -2777,12 +4024,38 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a RAM user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>This operation queries ContextModel resources under the current account and returns them in descending order of update time.</li>
+     * <li>Three types of filters are supported and can be combined (AND relationship): fuzzy filter by name (<code>name</code>), fuzzy filter by name, display name, or description (<code>keyword</code>), and exact reverse lookup by referenced project (<code>projectName</code>).</li>
+     * <li>The pagination parameter <code>page</code> starts from 1. If <code>page</code> or <code>size</code> exceeds the valid range, the server truncates it to the boundary value without returning an error.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of ListContextModels  ListContextModelsRequest
+     * @return ListContextModelsResponse
+     */
+    @Override
+    public CompletableFuture<ListContextModelsResponse> listContextModels(ListContextModelsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListContextModels").setMethod(HttpMethod.GET).setPathRegex("/context-models").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListContextModelsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListContextModelsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h3>Operation description</h3>
+     * <ul>
+     * <li>The Host in the request syntax consists of the Project name and the Simple Log Service endpoint. You must specify the Project in the Host.</li>
+     * <li>An AccessKey pair has been created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     *  An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user for API access or routine O&amp;M. The RAM user must have permissions to operate Simple Log Service EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorization</a>.</li>
+     * <li>You have determined the name and region of the Project to which the logs you want to query belong. For information about how to query this information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a Project</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of ListDashboard  ListDashboardRequest
@@ -2804,8 +4077,38 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <h2>Filtering</h2>
      * <ul>
+     * <li>The keyword parameter performs case-insensitive substring matching against the name, display name, or description. The % and _ characters in the search term are treated as literals, not wildcards.</li>
+     * </ul>
+     * <h2>Sorting and pagination</h2>
+     * <ul>
+     * <li>Results are sorted by creation time in descending order.</li>
+     * <li>Pagination uses the nextToken cursor. Pass the nextToken returned in the previous response to retrieve the next page. If the response does not contain a nextToken, there are no more pages. This value is an opaque string. Do not parse or construct it.</li>
+     * <li>If maxResults exceeds the valid range, the server silently truncates it to the boundary value without returning an error.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of ListDataAgents  ListDataAgentsRequest
+     * @return ListDataAgentsResponse
+     */
+    @Override
+    public CompletableFuture<ListDataAgentsResponse> listDataAgents(ListDataAgentsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListDataAgents").setMethod(HttpMethod.GET).setPathRegex("/dataagents").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListDataAgentsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListDataAgentsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
      * <li>Only one custom domain name can be bound to each project.</li>
      * </ul>
      * 
@@ -2863,6 +4166,42 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ListElasticsearchIngestions  ListElasticsearchIngestionsRequest
+     * @return ListElasticsearchIngestionsResponse
+     */
+    @Override
+    public CompletableFuture<ListElasticsearchIngestionsResponse> listElasticsearchIngestions(ListElasticsearchIngestionsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListElasticsearchIngestions").setMethod(HttpMethod.GET).setPathRegex("/elasticsearchingestions").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListElasticsearchIngestionsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListElasticsearchIngestionsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListGCSIngestions  ListGCSIngestionsRequest
+     * @return ListGCSIngestionsResponse
+     */
+    @Override
+    public CompletableFuture<ListGCSIngestionsResponse> listGCSIngestions(ListGCSIngestionsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListGCSIngestions").setMethod(HttpMethod.GET).setPathRegex("/gcsingestions").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListGCSIngestionsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListGCSIngestionsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListIngestProcessors  ListIngestProcessorsRequest
      * @return ListIngestProcessorsResponse
      */
@@ -2882,11 +4221,39 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <h2>请求说明</h2>
+     * <ul>
+     * <li>该接口支持通过<code>projectName</code>和<code>jobName</code>路径参数来定位具体的项目与作业。</li>
+     * <li>可选查询参数包括：<code>callerOwner</code>, <code>state</code>, <code>offset</code>, <code>size</code>, <code>start</code>, <code>end</code>，用于进一步过滤或分页结果集。</li>
+     * <li><code>offset</code> 和 <code>size</code> 参数用于控制返回结果的数量及起始位置，实现分页功能。</li>
+     * <li><code>start</code> 和 <code>end</code> 参数允许用户按时间范围筛选实例记录。</li>
+     * <li>调用者可以通过设置<code>state</code>参数来过滤特定状态下的作业实例。</li>
+     * </ul>
+     * 
+     * @param request the request parameters of ListJobInstances  ListJobInstancesRequest
+     * @return ListJobInstancesResponse
+     */
+    @Override
+    public CompletableFuture<ListJobInstancesResponse> listJobInstances(ListJobInstancesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListJobInstances").setMethod(HttpMethod.GET).setPathRegex("/jobs/{jobName}/jobinstances").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListJobInstancesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListJobInstancesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <h3>Usage notes</h3>
      * <ul>
      * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
      * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a RAM user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
+     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a RAM user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
      * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
      * </ul>
      * <h3>Authentication resources</h3>
@@ -2922,9 +4289,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The UK (London) region is supported. Supported regions are constantly updated.</p>
-     * 
      * @param request the request parameters of ListLogtailPipelineConfig  ListLogtailPipelineConfigRequest
      * @return ListLogtailPipelineConfigResponse
      */
@@ -2965,7 +4329,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The Host consists of a project name and a Simple Log Service endpoint. You must specify the project in the Host.</p>
      * 
      * @param request the request parameters of ListMachines  ListMachinesRequest
      * @return ListMachinesResponse
@@ -2985,12 +4349,30 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ListMaterializedViews  ListMaterializedViewsRequest
+     * @return ListMaterializedViewsResponse
+     */
+    @Override
+    public CompletableFuture<ListMaterializedViewsResponse> listMaterializedViews(ListMaterializedViewsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListMaterializedViews").setMethod(HttpMethod.GET).setPathRegex("/materializedviews").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListMaterializedViewsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListMaterializedViewsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <p>  Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
      * <ul>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have access permissions to manage the Simple Log Service EPS resource and Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of ListMaxComputeExports  ListMaxComputeExportsRequest
@@ -3012,8 +4394,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
      * <ul>
+     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
      * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
      * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
      * <li>The information that is required to query metric data is obtained. The information includes the name of the project to which the metric data belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
@@ -3031,6 +4413,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListMetricStoresResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListNextResourceRecord  ListNextResourceRecordRequest
+     * @return ListNextResourceRecordResponse
+     */
+    @Override
+    public CompletableFuture<ListNextResourceRecordResponse> listNextResourceRecord(ListNextResourceRecordRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListNextResourceRecord").setMethod(HttpMethod.GET).setPathRegex("/resources/{resourceName}/next_records").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListNextResourceRecordResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListNextResourceRecordResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3092,8 +4492,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * @param request the request parameters of ListProject  ListProjectRequest
      * @return ListProjectResponse
@@ -3107,6 +4507,42 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListResourceRecord  ListResourceRecordRequest
+     * @return ListResourceRecordResponse
+     */
+    @Override
+    public CompletableFuture<ListResourceRecordResponse> listResourceRecord(ListResourceRecordRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListResourceRecord").setMethod(HttpMethod.GET).setPathRegex("/resources/{resourceName}/records").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListResourceRecordResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListResourceRecordResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListS3Ingestions  ListS3IngestionsRequest
+     * @return ListS3IngestionsResponse
+     */
+    @Override
+    public CompletableFuture<ListS3IngestionsResponse> listS3Ingestions(ListS3IngestionsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListS3Ingestions").setMethod(HttpMethod.GET).setPathRegex("/s3ingestions").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListS3IngestionsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListS3IngestionsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3171,6 +4607,31 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>This operation queries cross-region SourceModel resources in the current account.</li>
+     * <li>It supports exact filtering by region and project name, and supports paging.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of ListSourceModels  ListSourceModelsRequest
+     * @return ListSourceModelsResponse
+     */
+    @Override
+    public CompletableFuture<ListSourceModelsResponse> listSourceModels(ListSourceModelsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListSourceModels").setMethod(HttpMethod.GET).setPathRegex("/source-models").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListSourceModelsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListSourceModelsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListStoreViews  ListStoreViewsRequest
      * @return ListStoreViewsResponse
      */
@@ -3194,7 +4655,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <ul>
      * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
      * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
+     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
      * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
      * <li>For more information, see <a href="https://help.aliyun.com/document_detail/29049.html">Authorization rules</a>. The following types of resources are supported: project, Logstore, dashboard, machine group, and Logtail configuration.</li>
      * </ul>
@@ -3209,7 +4670,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </thead>
      * <tbody><tr>
      * <td align="left"><code>log:ListTagResources</code></td>
-     * <td align="left">The resource format varies based on the resource type.\-<code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code>\-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName}</code>\-<code>acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}</code>\-<code>acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}</code>\-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}</code></td>
+     * <td align="left">The resource format varies based on the resource type.-<code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}</code></td>
      * </tr>
      * </tbody></table>
      * 
@@ -3231,6 +4692,37 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>A thread is a continuous conversation context for a DataAgent. A DataAgent can have multiple threads. This operation queries the list of threads under a specified DataAgent. You can use this operation to resume historical threads, continue unfinished conversations, or clean up unnecessary threads. Each returned thread includes information such as the creation time, update time, status, and version number. To retrieve the thread content, call GetThreadData.</p>
+     * 
+     * @param request the request parameters of ListThreads  ListThreadsRequest
+     * @return ListThreadsResponse
+     */
+    @Override
+    public CompletableFuture<ListThreadsResponse> listThreads(ListThreadsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListThreads").setMethod(HttpMethod.GET).setPathRegex("/dataagents/{name}/threads").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListThreadsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListThreadsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h3>Operation description</h3>
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">API request host description</a>.</li>
+     * <li>Each shard has a range, which is an MD5 left-closed and right-open interval <code>[BeginKey,EndKey)</code>. Shard statuses include readwrite (read/write) and readonly (read-only). You can split and merge shards. For more information, see <a href="https://help.aliyun.com/document_detail/28976.html">Partition (shard)</a>.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has the access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the access permissions for Operation logs and the Simple Log Service EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant authorization</a>.</li>
+     * <li>You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * </ul>
+     * 
      * @param request the request parameters of MergeShard  MergeShardRequest
      * @return MergeShardResponse
      */
@@ -3249,6 +4741,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>An AccessKey pair is required. For more information, see<a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations, which is high risk. We recommend that you create and use a RAM user to call API operations or perform routine O\&amp;M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see<a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user</a>.</p>
+     * 
      * @param request the request parameters of OpenSlsService  OpenSlsServiceRequest
      * @return OpenSlsServiceResponse
      */
@@ -3268,11 +4764,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <blockquote>
+     * <p>Warning: The OpenAPI SDK does not support this operation. Use the <a href="https://help.aliyun.com/document_detail/29063.html">Simple Log Service SDK</a> instead.</p>
+     * </blockquote>
      * <ul>
-     * <li><strong>Warning</strong> You cannot call this operation in OpenAPI Explorer. You can use Simple Log Service SDK to call this operation. For more information, see SLS SDK Reference.</li>
-     * <li>You must specify a shard when you query the logs.</li>
-     * <li>You can query only logs in the Protocol Buffers (protobuf) format. For more information, see <a href="https://help.aliyun.com/document_detail/29055.html">Data encoding</a>.</li>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
+     * <li>You must specify a shard when retrieving logs.</li>
+     * <li>Only data in <a href="https://help.aliyun.com/document_detail/29055.html">Protocol Buffer</a> format is supported.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.</li>
      * </ul>
      * 
      * @param request the request parameters of PullLogs  PullLogsRequest
@@ -3293,6 +4791,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
+     * 
      * @param request the request parameters of PutAnnotationData  PutAnnotationDataRequest
      * @return PutAnnotationDataResponse
      */
@@ -3305,6 +4806,40 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<PutAnnotationDataResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually brought online in grayscale across regions. For specific availability, refer to the console.</li>
+     * <li><strong>Attach a domain name for the first time</strong>: A single project supports up to 10 custom domain names by default. A custom domain name can be attached to only one project globally. Cross-project or cross-region duplicate attachments are not supported. To migrate a domain name, invoke DeleteCname to remove the attachment from the original project first. Before the first attachment, you must invoke CreateCnameToken to obtain an authenticate token and add a TXT record for <code>_dnsauth.&lt;domain&gt;</code> at your DNS parse service provider. The authenticate token is automatically consumed and invalidated after the attachment succeeds.</li>
+     * <li><strong>Update the certificate for an existing domain name</strong>: When you invoke this operation again for a custom domain name already attached to the current project, you do not need to re-authenticate DNS ownership. You can directly update or purge the HTTPS certificate configuration.</li>
+     * <li><strong><code>certificateConfiguration</code> supports four mutually exclusive operation patterns</strong>:<ul>
+     * <li>Retain existing configurations: Do not pass <code>certificateConfiguration</code>, or pass it without any operation fields and with <code>deleteCertificate</code> not set to <code>true</code>. For first-time attachments, no certificate is managed (HTTP only). For existing domain names, the existing managed certificate is retained.</li>
+     * <li>Associate an Alibaba Cloud Certificate Management Service certificate: Pass only <code>certIdentifier</code>. The certificate must belong to the Alibaba Cloud account where the target project resides.</li>
+     * <li>Manually upload a local certificate and private key: Pass both the <code>publicKey</code> and <code>privateKey</code> in PEM encoding. Manual upload is supported only through OpenAPI.</li>
+     * <li>Purge the managed certificate (shutdown HTTPS): Pass only <code>&quot;deleteCertificate&quot;: true</code> to purge the managed certificate and shutdown HTTPS, while retaining the attachment between the domain name and the project.</li>
+     * </ul>
+     * </li>
+     * <li><strong>Certificate authenticate rules</strong>: Only PEM encoding, password-free private keys and RSA or ECDSA (P-256, P-384, P-521 curves) algorithms are supported. The size of the certificate and private key must not exceed 20 KB each. The certificate must be within its validity period, and the domain name attached to the certificate (DNS SAN is authenticated first. If unavailable, Common Name is authenticated) must be an exact match for <code>domain</code> or satisfy single-level wildcard matching.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of PutCname  PutCnameRequest
+     * @return PutCnameResponse
+     */
+    @Override
+    public CompletableFuture<PutCnameResponse> putCname(PutCnameRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("PutCname").setMethod(HttpMethod.POST).setPathRegex("/cname").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(PutCnameResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<PutCnameResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3348,17 +4883,197 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <h3>Operation description</h3>
      * <ul>
-     * <li><strong>Warning</strong> You cannot call this operation in OpenAPI Explorer. You can use Simple Log Service SDK to call this operation. For more information, see SLS SDK Reference.</li>
-     * <li>When you call the PutLogs operation to write logs to Simple Log Service, Simple Log Servicechecks the format of the logs. If a log does not meet the format requirements, the request fails and no logs are written to Simple Log Service.</li>
-     * <li>You can write logs only in the Protocol Buffers (Protobuf) format as log groups. For more information, see <a href="https://help.aliyun.com/document_detail/29055.html">Data encoding</a>.</li>
-     * <li>You can write logs in one of the following modes:<ul>
-     * <li>LoadBalance mode: In this mode, Log Service automatically writes logs to all writable shards in a Logstore. This mode delivers high availability for write operations and is suitable for data consumption scenarios in which you do not need to preserve the order of logs.</li>
-     * <li>KeyHash: In this mode, a key field is added in the URL parameter. Log Service writes logs to a shard based on the key field. The hash key is optional. If you do not configure the hash key, logs are written to shards in LoadBalance mode. For example, you can use the KeyHash mode to write data from a producer, such as an instance, to the shard whose hash value range includes the hash value of the producer name. This ensures that the data that is written to the shard is ordered and the data in the shard is consumed based on the order. This way, when a shard is split or when shards are merged, the data that is associated with the same hash key is stored only in one shard at a point in time. For more information, see <a href="https://help.aliyun.com/document_detail/28976.html">Shard</a>.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have the permissions to manage Simple Log Service resources, including Operation logs and EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>You have identified the name of the project to which the logs you query belong, the region, and the name of the Logstore. For information about how to query, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
+     * </ul>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this API operation.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th align="left">Action</th>
+     * <th align="left">Resource</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td align="left"><code>log:PutLogStoreConfig</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
+     * </tr>
+     * </tbody></table>
+     * 
+     * @param request the request parameters of PutLogStoreConfig  PutLogStoreConfigRequest
+     * @return PutLogStoreConfigResponse
+     */
+    @Override
+    public CompletableFuture<PutLogStoreConfigResponse> putLogStoreConfig(PutLogStoreConfigRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("PutLogStoreConfig").setMethod(HttpMethod.PUT).setPathRegex("/logstores/{logstore}/config").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(PutLogStoreConfigResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<PutLogStoreConfigResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <blockquote>
+     * <ul>
+     * <li>OpenAPI SDKs do not support this operation. Use the <a href="https://help.aliyun.com/document_detail/29063.html">Simple Log Service SDK</a> instead.</li>
+     * </ul>
+     * </blockquote>
+     * <ul>
+     * <li>The server checks the format of the log data written by each PutLogs request. If any log entry in the log data is not in compliance, the entire request fails and no log data is written.</li>
+     * <li>Only log data in <a href="https://help.aliyun.com/document_detail/29055.html">Protocol Buffers (PB) format</a> is supported. The log data is presented in the form of a log group.</li>
+     * <li>Two modes are available for writing log data:<ul>
+     * <li><strong>Load balancing mode (LoadBalance)</strong>: Automatically distributes the write load across all writable shards in the Logstore. This mode provides high write availability and is suitable for data consumption scenarios where strict ordering is not required. Request syntax:<pre><code class="language-plaintext">POST /logstores/logstoreName/shards/lb HTTP/1.1
+     * Authorization: LOG yourAccessKeyId:yourSignature
+     * Content-Type: application/x-protobuf
+     * Content-Length: Content Length
+     * Content-MD5: Content MD5
+     * Date: GMT Date
+     * Host: ProjectName.Endpoint
+     * x-log-apiversion: 0.6.0
+     * x-log-bodyrawsize: BodyRawSize
+     * x-log-compresstype: lz4
+     * x-log-signaturemethod: hmac-sha1
+     * &lt;Compressed log data in PB format&gt;
+     * </code></pre>
+     * </li>
+     * <li><strong>Key-based shard routing mode (KeyHash)</strong>: Adds a key field to the URL parameters to determine which shard the data is written to. This parameter is optional. If no Settings are specified, the system automatically switches to the load balancing write mode. For example, you can hash the name of a producer (such as an instance) to a specific shard to ensure that the data written to and consumed from the shard is strictly ordered. During the shard merging and splitting process, a key is strictly guaranteed to exist in only one shard at any given time. Request syntax:<pre><code class="language-plaintext">POST /logstores/logstoreName/shards/route?key=14d2f850ad6ea48e46e4547edbbb27e0
+     * Authorization: LOG yourAccessKeyId:yourSignature
+     * Content-Type: application/x-protobuf
+     * Content-Length: Content Length
+     * Content-MD5: Content MD5
+     * Date: GMT Date
+     * Host: ProjectName.Endpoint
+     * x-log-apiversion: 0.6.0
+     * x-log-bodyrawsize: BodyRawSize
+     * x-log-compresstype: lz4
+     * x-log-signaturemethod: hmac-sha1
+     * &lt;Compressed log data in PB format&gt;
+     * </code></pre>
+     * </li>
      * </ul>
      * </li>
-     * <li>You can call the PutLogs operation to write up to 10 MB of raw logs at a time. We recommend that you keep the total size of the values for each log in a log group to or below 1 MB. Historical versions of SDKs may have different limits. We recommend that you upgrade your SDK to the latest version.</li>
-     * <li>The references for Log Service SDK for Java and Log Service SDK for Python provide examples on how to call the PutLogs operation. For more information, see <a href="https://help.aliyun.com/document_detail/279525.html">Get started with Simple Log Service SDK for Java</a> and <a href="https://help.aliyun.com/document_detail/284638.html">Get started with Simple Log Service SDK for Python</a>.</li>
+     * <li>The maximum size of raw log data that can be written in a single PutLogs request is 10 MB. We recommend that the value part of each log entry in a log group does not exceed 1 MB. Earlier SDK versions may have different limits. Upgrade to the latest version to resolve such issues.</li>
+     * <li>The SDK reference provides examples of using PutLogs with SDKs such as the Java and Python SDKs.
+     * PB data</li>
+     * </ul>
+     * <hr>
+     * <p>The data fields of compressed log data in PB format are described as follows. For details, see <a href="https://help.aliyun.com/document_detail/29054.html">Data model</a> and <a href="https://help.aliyun.com/document_detail/29055.html">Data encoding methods</a>.</p>
+     * <ul>
+     * <li>Log.<table>
+     * <thead>
+     * <tr>
+     * <th><strong>Parameter</strong></th>
+     * <th><strong>Type</strong></th>
+     * <th><strong>Required</strong></th>
+     * <th><strong>Description</strong></th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>Time</td>
+     * <td>Integer</td>
+     * <td>Yes</td>
+     * <td>The log time. The value is a UNIX timestamp that represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</td>
+     * </tr>
+     * <tr>
+     * <td>Contents</td>
+     * <td>List</td>
+     * <td>Yes</td>
+     * <td>The list of log fields. The list must contain at least one element. For more information about the element type, see the Content table below.</td>
+     * </tr>
+     * </tbody></table>
+     * </li>
+     * <li>Content.<table>
+     * <thead>
+     * <tr>
+     * <th><strong>Parameter</strong></th>
+     * <th><strong>Type</strong></th>
+     * <th><strong>Required</strong></th>
+     * <th><strong>Description</strong></th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>Key</td>
+     * <td>String</td>
+     * <td>Yes</td>
+     * <td>The custom key name.</td>
+     * </tr>
+     * <tr>
+     * <td>Value</td>
+     * <td>String</td>
+     * <td>Yes</td>
+     * <td>The value corresponding to the custom key.</td>
+     * </tr>
+     * </tbody></table>
+     * </li>
+     * <li>LogTag.<table>
+     * <thead>
+     * <tr>
+     * <th><strong>Parameter</strong></th>
+     * <th><strong>Type</strong></th>
+     * <th><strong>Required</strong></th>
+     * <th><strong>Description</strong></th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>Key</td>
+     * <td>String</td>
+     * <td>Yes</td>
+     * <td>The custom key name.</td>
+     * </tr>
+     * <tr>
+     * <td>Value</td>
+     * <td>String</td>
+     * <td>Yes</td>
+     * <td>The value corresponding to the custom key.</td>
+     * </tr>
+     * </tbody></table>
+     * </li>
+     * <li>LogGroup.<table>
+     * <thead>
+     * <tr>
+     * <th><strong>Parameter</strong></th>
+     * <th><strong>Type</strong></th>
+     * <th><strong>Required</strong></th>
+     * <th><strong>Description</strong></th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>Logs</td>
+     * <td>List</td>
+     * <td>Yes</td>
+     * <td>The list of logs. For more information about each element, see the Log table.</td>
+     * </tr>
+     * <tr>
+     * <td>Topic</td>
+     * <td>String</td>
+     * <td>No</td>
+     * <td>The log topic. This is a custom field used to distinguish log data with different characteristics.</td>
+     * </tr>
+     * <tr>
+     * <td>Source</td>
+     * <td>String</td>
+     * <td>No</td>
+     * <td>The source of the log. For example, the IP address of the machine that generated the log.</td>
+     * </tr>
+     * <tr>
+     * <td>LogTags</td>
+     * <td>List</td>
+     * <td>Yes</td>
+     * <td>The list of log tags. For more information about each element, see LogTag.</td>
+     * </tr>
+     * </tbody></table>
+     * </li>
      * </ul>
      * 
      * @param request the request parameters of PutLogs  PutLogsRequest
@@ -3380,13 +5095,16 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>Alibaba Cloud Simple Log Service allows you to configure a project policy to authorize other users to access the specified Log Service resources.<ul>
-     * <li>You must configure a project policy based on policy syntax. Before you configure a project policy, you must be familiar with the Action, Resource, and Condition parameters. For more information, see <a href="https://help.aliyun.com/document_detail/128139.html">RAM</a>.</li>
-     * <li>If you set the Principal element to an asterisk (\<em>) and do not configure the Condition element when you configure a project policy, the policy applies to all users except for the project owner. If you set the Principal element to an asterisk (\</em>) and configure the Condition element when you configure a project policy, the policy applies to all users including the project owner.</li>
-     * <li>You can configure multiple project policies for a project. The total size of the policies cannot exceed 16 KB.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">API request Host description</a>.</li>
+     * <li>Create and obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have permissions to manage Simple Log Service EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions to the RAM user</a>.</li>
+     * <li>Identify the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * <li>A project policy is an authorization policy provided by Simple Log Service. You can use a project policy to authorize other users to access specified Simple Log Service resources.<ul>
+     * <li>Before configuring a project policy by using policy syntax, understand the categorization of Simple Log Service actions, resources, and conditions. For more information, see <a href="https://help.aliyun.com/document_detail/128139.html">Resource Access Management</a>.</li>
+     * <li>When configuring a project policy, if you select an anonymous account (<em>) for the authorized user and do not specify a condition, the project policy takes effect for all users except the project owner. If you select an anonymous account (</em>) for the authorized user and specify a condition, the project policy takes effect for all users, including the project owner.</li>
+     * <li>You can add multiple project policies, but the total size of all project policies cannot exceed 16 KB.</li>
      * </ul>
      * </li>
      * </ul>
@@ -3428,15 +5146,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
-     * <li>You can call this operation to collect logs from web pages or clients.</li>
-     * <li>If you use web tracking to collect logs and you do not call this operation, you can send only one log to Simple Log Service in a request. For more information, see <a href="https://help.aliyun.com/document_detail/31752.html">Use web tracking to collect logs</a>.</li>
-     * <li>If you want to collect a large amount of log data, you can call this operation to send multiple logs to Simple Log Service in one request.</li>
-     * <li>Before you can call this operation to send logs to a Logstore, you must enable web tracking for the Logstore. For more information, see <a href="https://help.aliyun.com/document_detail/31752.html">Use web tracking to collect logs</a>.</li>
-     * <li>You cannot call this operation to send the logs of multiple topics to Simple Log Service at a time.</li>
-     * <li>If you call this operation, anonymous users from the Internet are granted the write permissions on the Logstore. This may generate dirty data because AccessKey pair-based authentication is not performed.</li>
+     * <li>Make sure that you have obtained the project name, region, and Logstore name for the logs. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
+     * <li>This operation is applicable to scenarios where logs are collected from web pages or clients.</li>
+     * <li>When you use Web Tracking to collect logs, a single request can write only one log entry. For more information, see <a href="https://help.aliyun.com/document_detail/31752.html">Use Web Tracking to collect logs</a>.</li>
+     * <li>For scenarios with a large volume of logs, you can call the PutWebTracking operation to combine multiple log entries into a single request.</li>
+     * <li>Before using the PutWebTracking operation to write logs, you must enable Web Tracking for the Logstore. For more information, see <a href="https://help.aliyun.com/document_detail/31752.html">Use Web Tracking to collect logs</a>.</li>
+     * <li>This operation does not support writing log data for multiple topics at the same time.</li>
+     * <li>Calling this operation enables anonymous write access to the Logstore over the Internet. Requests are not authenticated and do not require an AccessKey pair, which may result in dirty data.</li>
      * </ul>
      * 
      * @param request the request parameters of PutWebtracking  PutWebtrackingRequest
@@ -3457,6 +5175,42 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of QueryContextModel  QueryContextModelRequest
+     * @return QueryContextModelResponse
+     */
+    @Override
+    public CompletableFuture<QueryContextModelResponse> queryContextModel(QueryContextModelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("QueryContextModel").setMethod(HttpMethod.POST).setPathRegex("/context-models/{name}/query").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(QueryContextModelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<QueryContextModelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of QuerySourceModel  QuerySourceModelRequest
+     * @return QuerySourceModelResponse
+     */
+    @Override
+    public CompletableFuture<QuerySourceModelResponse> querySourceModel(QuerySourceModelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("QuerySourceModel").setMethod(HttpMethod.POST).setPathRegex("/source-models/query").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(QuerySourceModelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<QuerySourceModelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of RefreshToken  RefreshTokenRequest
      * @return RefreshTokenResponse
      */
@@ -3469,6 +5223,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<RefreshTokenResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of RegenerateSourceModel  RegenerateSourceModelRequest
+     * @return RegenerateSourceModelResponse
+     */
+    @Override
+    public CompletableFuture<RegenerateSourceModelResponse> regenerateSourceModel(RegenerateSourceModelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RegenerateSourceModel").setMethod(HttpMethod.POST).setPathRegex("/source-models/regenerate").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RegenerateSourceModelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RegenerateSourceModelResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3521,6 +5293,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of StartAzureBlobIngestion  StartAzureBlobIngestionRequest
+     * @return StartAzureBlobIngestionResponse
+     */
+    @Override
+    public CompletableFuture<StartAzureBlobIngestionResponse> startAzureBlobIngestion(StartAzureBlobIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("StartAzureBlobIngestion").setMethod(HttpMethod.PUT).setPathRegex("/azureblobingestions/{azureBlobIngestionName}?action=START").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(StartAzureBlobIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<StartAzureBlobIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of StartETL  StartETLRequest
      * @return StartETLResponse
      */
@@ -3539,12 +5329,48 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of StartElasticsearchIngestion  StartElasticsearchIngestionRequest
+     * @return StartElasticsearchIngestionResponse
+     */
+    @Override
+    public CompletableFuture<StartElasticsearchIngestionResponse> startElasticsearchIngestion(StartElasticsearchIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("StartElasticsearchIngestion").setMethod(HttpMethod.PUT).setPathRegex("/elasticsearchingestions/{elasticsearchIngestionName}?action=START").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(StartElasticsearchIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<StartElasticsearchIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of StartGCSIngestion  StartGCSIngestionRequest
+     * @return StartGCSIngestionResponse
+     */
+    @Override
+    public CompletableFuture<StartGCSIngestionResponse> startGCSIngestion(StartGCSIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("StartGCSIngestion").setMethod(HttpMethod.PUT).setPathRegex("/gcsingestions/{gcsIngestionName}?action=START").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(StartGCSIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<StartGCSIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <p>  Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
      * <ul>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the permissions to manage Operation logs and the EPS resource of Simple Log Service. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>You have identified the name and region of the project that contains the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of StartMaxComputeExport  StartMaxComputeExportRequest
@@ -3619,6 +5445,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of StopAzureBlobIngestion  StopAzureBlobIngestionRequest
+     * @return StopAzureBlobIngestionResponse
+     */
+    @Override
+    public CompletableFuture<StopAzureBlobIngestionResponse> stopAzureBlobIngestion(StopAzureBlobIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("StopAzureBlobIngestion").setMethod(HttpMethod.PUT).setPathRegex("/azureblobingestions/{azureBlobIngestionName}?action=STOP").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(StopAzureBlobIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<StopAzureBlobIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of StopETL  StopETLRequest
      * @return StopETLResponse
      */
@@ -3637,12 +5481,52 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of StopElasticsearchIngestion  StopElasticsearchIngestionRequest
+     * @return StopElasticsearchIngestionResponse
+     */
+    @Override
+    public CompletableFuture<StopElasticsearchIngestionResponse> stopElasticsearchIngestion(StopElasticsearchIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("StopElasticsearchIngestion").setMethod(HttpMethod.PUT).setPathRegex("/elasticsearchingestions/{elasticsearchIngestionName}?action=STOP").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(StopElasticsearchIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<StopElasticsearchIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    @Override
+    public void stopElasticsearchIngestionWithResponseIterable(StopElasticsearchIngestionRequest request) {
+    }
+
+    /**
+     * @param request the request parameters of StopGCSIngestion  StopGCSIngestionRequest
+     * @return StopGCSIngestionResponse
+     */
+    @Override
+    public CompletableFuture<StopGCSIngestionResponse> stopGCSIngestion(StopGCSIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("StopGCSIngestion").setMethod(HttpMethod.PUT).setPathRegex("/gcsingestions/{gcsIngestionName}?action=STOP").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(StopGCSIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<StopGCSIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <p>  Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
      * <ul>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has the access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must be granted authorization to operate Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>The name and region of the project to which the logs belong are identified. For more information about how to query, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage Project</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of StopMaxComputeExport  StopMaxComputeExportRequest
@@ -3717,12 +5601,30 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of SubmitAsyncSql  SubmitAsyncSqlRequest
+     * @return SubmitAsyncSqlResponse
+     */
+    @Override
+    public CompletableFuture<SubmitAsyncSqlResponse> submitAsyncSql(SubmitAsyncSqlRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("SubmitAsyncSql").setMethod(HttpMethod.POST).setPathRegex("/asyncsql").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.NONE).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SubmitAsyncSqlResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SubmitAsyncSqlResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <h3>Usage notes</h3>
      * <ul>
      * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
      * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
+     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
      * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
      * <li>For more information, see <a href="https://help.aliyun.com/document_detail/29049.html">Authorization rules</a>. The following types of resources are supported: project, Logstore, dashboard, machine group, and Logtail configuration.</li>
      * </ul>
@@ -3737,7 +5639,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </thead>
      * <tbody><tr>
      * <td align="left"><code>log:TagResources</code></td>
-     * <td align="left">The resource format varies based on the resource type.\-<code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code>\-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName}</code>\-<code>acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}</code>\-<code>acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}</code>\-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}</code></td>
+     * <td align="left">The resource format varies based on the resource type.-<code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}</code></td>
      * </tr>
      * </tbody></table>
      * 
@@ -3760,25 +5662,50 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> For more information, see <a href="https://help.aliyun.com/document_detail/29049.html">Authorization rules</a>. The following types of resources are supported: project, Logstore, dashboard, machine group, and Logtail configuration.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>The name and region of the project to which the logs you want to query belong are determined. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>For authentication rules, see <a href="https://help.aliyun.com/document_detail/29049.html">Authentication overview</a>. Supported resources include project, logstore, dashboard, machineGroup, and logtailConfig.</li>
      * </ul>
      * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a RAM user or RAM role the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
      * <th align="left">Action</th>
-     * <th align="left">Resource</th>
+     * <th align="left">Resource format in authorization policies</th>
      * </tr>
      * </thead>
      * <tbody><tr>
      * <td align="left"><code>log:UntagResources</code></td>
-     * <td align="left">The resource format varies based on the resource type.\-<code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code>\-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName}</code>\-<code>acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}</code>\-<code>acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}</code>\-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}</code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">Different resource types correspond to different formats.</td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName} </code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}</code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}</code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}</code></td>
+     * <td align="left"></td>
      * </tr>
      * </tbody></table>
      * 
@@ -3836,6 +5763,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
+     * 
      * @param request the request parameters of UpdateAnnotationDataSet  UpdateAnnotationDataSetRequest
      * @return UpdateAnnotationDataSetResponse
      */
@@ -3855,7 +5785,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can update only the names of the tags in a tag set.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * @param request the request parameters of UpdateAnnotationLabel  UpdateAnnotationLabelRequest
      * @return UpdateAnnotationLabelResponse
@@ -3869,6 +5799,52 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpdateAnnotationLabelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request notes</h2>
+     * <ul>
+     * <li><code>apiKeyName</code> cannot be modified.</li>
+     * <li><code>allowedStores</code> cannot be empty.</li>
+     * <li>The update takes effect immediately.</li>
+     * <li>You can update the resources even if the API key is in the Disabled state.</li>
+     * <li>This API operation is not used to rotate the plaintext of an API key.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of UpdateApiKey  UpdateApiKeyRequest
+     * @return UpdateApiKeyResponse
+     */
+    @Override
+    public CompletableFuture<UpdateApiKeyResponse> updateApiKey(UpdateApiKeyRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateApiKey").setMethod(HttpMethod.PUT).setPathRegex("/apikeys/{apiKeyName}").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateApiKeyResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateApiKeyResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateAzureBlobIngestion  UpdateAzureBlobIngestionRequest
+     * @return UpdateAzureBlobIngestionResponse
+     */
+    @Override
+    public CompletableFuture<UpdateAzureBlobIngestionResponse> updateAzureBlobIngestion(UpdateAzureBlobIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateAzureBlobIngestion").setMethod(HttpMethod.PUT).setPathRegex("/azureblobingestions/{azureBlobIngestionName}").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateAzureBlobIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateAzureBlobIngestionResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3909,7 +5885,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <ul>
      * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
      * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
+     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
      * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
      * </ul>
      * <h3>Authentication resources</h3>
@@ -3945,9 +5921,27 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of UpdateContextModel  UpdateContextModelRequest
+     * @return UpdateContextModelResponse
+     */
+    @Override
+    public CompletableFuture<UpdateContextModelResponse> updateContextModel(UpdateContextModelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateContextModel").setMethod(HttpMethod.PUT).setPathRegex("/context-models/{name}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateContextModelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateContextModelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * @param request the request parameters of UpdateDashboard  UpdateDashboardRequest
      * @return UpdateDashboardResponse
@@ -3961,6 +5955,43 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpdateDashboardResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Full replacement, not partial update</h2>
+     * <ul>
+     * <li>Optional fields omitted in the request body are reset to empty values instead of retaining their original values. For example, if you only want to modify the description, you must still submit the original values of displayName and systemPrompt. Otherwise, they will be cleared.</li>
+     * <li>Call GetDataAgent to retrieve the current configuration, modify it, and then submit the full replacement.</li>
+     * </ul>
+     * <h2>Required fields</h2>
+     * <ul>
+     * <li>contextModels and roleArn are required. If they are missing, a 400 error is returned. contextModels must be associated with at least one context model.</li>
+     * </ul>
+     * <h2>Unmodifiable name</h2>
+     * <ul>
+     * <li>The name in the path is only used to locate the resource and cannot be modified. To change the name, delete the DataAgent and create a new one.</li>
+     * </ul>
+     * <h2>PassRole permission</h2>
+     * <ul>
+     * <li>When you call this operation as a RAM user or by assuming a role, the caller must have the ram:PassRole permission on the role specified by roleArn. Otherwise, a 401 error is returned.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of UpdateDataAgent  UpdateDataAgentRequest
+     * @return UpdateDataAgentResponse
+     */
+    @Override
+    public CompletableFuture<UpdateDataAgentResponse> updateDataAgent(UpdateDataAgentRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateDataAgent").setMethod(HttpMethod.PUT).setPathRegex("/dataagents/{name}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateDataAgentResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateDataAgentResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3985,9 +6016,45 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of UpdateElasticsearchIngestion  UpdateElasticsearchIngestionRequest
+     * @return UpdateElasticsearchIngestionResponse
+     */
+    @Override
+    public CompletableFuture<UpdateElasticsearchIngestionResponse> updateElasticsearchIngestion(UpdateElasticsearchIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateElasticsearchIngestion").setMethod(HttpMethod.PUT).setPathRegex("/elasticsearchingestions/{elasticsearchIngestionName}").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateElasticsearchIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateElasticsearchIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateGCSIngestion  UpdateGCSIngestionRequest
+     * @return UpdateGCSIngestionResponse
+     */
+    @Override
+    public CompletableFuture<UpdateGCSIngestionResponse> updateGCSIngestion(UpdateGCSIngestionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateGCSIngestion").setMethod(HttpMethod.PUT).setPathRegex("/gcsingestions/{gcsIngestionName}").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateGCSIngestionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateGCSIngestionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <p>The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</p>
      * 
      * @param request the request parameters of UpdateIndex  UpdateIndexRequest
      * @return UpdateIndexResponse
@@ -4008,11 +6075,29 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Log Service endpoint. You must specify a project in Host.</li>
-     * <li>You can call the UpdateLogStore operation to change only the time-to-live (TTL) attribute.</li>
+     * <li>Before updating a Logstore, call the GetLogStore operation to obtain the current Logstore configuration. Modify the configuration as needed and pass it as parameters to the UpdateLogStore operation.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.</li>
+     * <li>An AccessKey pair has been created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     *  An Alibaba Cloud account AccessKey pair has access permissions on all API operations. This poses a high security risk. We recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have the required permissions on Simple Log Service EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorization</a>.</li>
+     * <li>You have determined the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.
+     * Operation logs are generated when you call this operation.</li>
      * </ul>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add the information to the Action element in a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th align="left">Action</th>
+     * <th align="left">Resource</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td align="left"><code>log:UpdateLogStore</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
+     * </tr>
+     * </tbody></table>
      * 
      * @param request the request parameters of UpdateLogStore  UpdateLogStoreRequest
      * @return UpdateLogStoreResponse
@@ -4033,15 +6118,18 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Limits</h2>
-     * <p>If you specify a data encryption method when you configure data encryption settings, you cannot switch to the other method after the configuration. In addition, you cannot change the encryption algorithm or the encryption type. You can only enable or disable the encryption feature by using the enable parameter. If you specify the encryption method by using the service key of Simple Log Service when you configure data encryption settings, you cannot switch to the encryption method by using Bring Your Own Key (BYOK) keys after the configuration.</p>
-     * <h2><a href="#"></a>Create encryption configurations</h2>
-     * <h3><a href="#"></a>Encryption by using service keys</h3>
-     * <p>Simple Log Service is fully responsible for data encryption and key management. No additional operations are required. When you create encryption configurations for the Logstore, you must specify the enable and encryptType parameters.</p>
-     * <h3><a href="#byok"></a>Encryption by using BYOK keys</h3>
-     * <p>You must create a customer master key (CMK) in Key Management Service (KMS). Then, Simple Log Service encrypts logs by using the CMK. When you create encryption configurations for the Logstore, you must specify the enable, encryptType, and userCmkInfo parameters.</p>
-     * <h2><a href="#"></a>Enable or disable the encryption feature</h2>
-     * <p>After you create encryption configurations for the Logstore, you cannot modify the encryptType or userCmkInfo parameters. However, you can enable and disable the encryption feature by using the enable parameter.</p>
+     * <h2>Limits</h2>
+     * <p>After you select an encryption mechanism for data encryption for the first time, you cannot secret key encryption mechanism. You also cannot secret key encryption algorithm or encryption type. You can only enable or disable the encryption feature by using the enable parameter.
+     * For example, if you select the service key provided by Simple Log Service as the encryption mechanism for the first time, you cannot change it to Bring Your Own Key (BYOK) later.</p>
+     * <h2>Create an encryption configuration.</h2>
+     * <h3>Encrypt data by using the service key provided by Simple Log Service</h3>
+     * <p>No additional operations are required. Simple Log Service manages encryption and keys.
+     * When you create an encryption configuration, you must specify the enable and encryptType parameters.</p>
+     * <h3>Encrypt data by using Bring Your Own Key (BYOK)</h3>
+     * <p>You must create a KMS master key first. Simple Log Service uses the key provided by the user to encrypt logs.
+     * When you create an encryption configuration, you must specify the enable, encryptType, and userCmkInfo parameters.</p>
+     * <h2>Enable or disable log encryption</h2>
+     * <p>After you create an encryption configuration for the first time, you cannot change the encryption mechanism. However, you can enable or disable log encryption by using the enable parameter.</p>
      * 
      * @param request the request parameters of UpdateLogStoreEncryption  UpdateLogStoreEncryptionRequest
      * @return UpdateLogStoreEncryptionResponse
@@ -4098,7 +6186,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * @param request the request parameters of UpdateLogging  UpdateLoggingRequest
      * @return UpdateLoggingResponse
@@ -4119,8 +6207,26 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The UK (London) region is supported. Supported regions are constantly updated.</p>
+     * <p>The Host consists of the Project name and the Log Service endpoint. You need to specify the Project in the Host.</p>
      * 
+     * @param request the request parameters of UpdateLogs  UpdateLogsRequest
+     * @return UpdateLogsResponse
+     */
+    @Override
+    public CompletableFuture<UpdateLogsResponse> updateLogs(UpdateLogsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateLogs").setMethod(HttpMethod.POST).setPathRegex("/logstores/{logstore}/updatelogs").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateLogsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateLogsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of UpdateLogtailPipelineConfig  UpdateLogtailPipelineConfigRequest
      * @return UpdateLogtailPipelineConfigResponse
      */
@@ -4140,7 +6246,27 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project name in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a RAM user for API access or routine O&amp;M. The RAM user must have permissions to manage Simple Log Service EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>Identify the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * </ul>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant RAM users or RAM roles the permissions to call this API operation.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th align="left">Action</th>
+     * <th align="left">Resource</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td align="left"><code>log:UpdateMachineGroup</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/machinegroup/{#MachineGroupName}</code></td>
+     * </tr>
+     * </tbody></table>
      * 
      * @param request the request parameters of UpdateMachineGroup  UpdateMachineGroupRequest
      * @return UpdateMachineGroupResponse
@@ -4161,7 +6287,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>In the request syntax, the Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</p>
      * 
      * @param request the request parameters of UpdateMachineGroupMachine  UpdateMachineGroupMachineRequest
      * @return UpdateMachineGroupMachineResponse
@@ -4181,12 +6307,30 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of UpdateMaterializedView  UpdateMaterializedViewRequest
+     * @return UpdateMaterializedViewResponse
+     */
+    @Override
+    public CompletableFuture<UpdateMaterializedViewResponse> updateMaterializedView(UpdateMaterializedViewRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateMaterializedView").setMethod(HttpMethod.PUT).setPathRegex("/materializedviews/{name}").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateMaterializedViewResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateMaterializedViewResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <p>  Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
      * <ul>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations. Using the AccessKey pair to perform operations is highly risky. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have permissions for Operation logs and EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant authorization</a>.</li>
+     * <li>The name and region of the project to which the logs you want to query belong are determined. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateMaxComputeExport  UpdateMaxComputeExportRequest
@@ -4208,15 +6352,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Metricstores are used to store metric data. For more information, see <a href="https://help.aliyun.com/document_detail/174965.html">Metric data</a>.</p>
+     * <p>A <a href="https://help.aliyun.com/document_detail/171723.html">Metricstore</a> is used to store <a href="https://help.aliyun.com/document_detail/174965.html">time series data</a>.</p>
      * <ul>
-     * <li>You must specify an existing Metricstore.</li>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query metric data is obtained. The information includes the name of the project to which the metric data belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>You must specify an existing Metricstore for this operation.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must be granted authorization and access permissions for Operation logs and the Simple Log Service EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>The name and region of the project to which the logs belong are identified. For more information about how to query the information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
      * <li>You can create up to 200 Logstores or Metricstores in a project.</li>
-     * <li>Metric data is automatically deleted when the retention period of the metric data ends.</li>
+     * <li>Time series data is deleted after the specified data retention period expires.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateMetricStore  UpdateMetricStoreRequest
@@ -4237,6 +6381,16 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>A Metricstore supports two billing methods: <a href="https://help.aliyun.com/document_detail/48220.html">pay-by-feature</a> and <a href="https://help.aliyun.com/document_detail/2365756.html">pay-by-ingested-data</a> (billing based on data volume).</p>
+     * <ul>
+     * <li>This operation requires you to specify an existing Metricstore.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access to all API operations, which poses high security risks. We strongly recommend that you create and use a RAM user to call API operations or perform routine O&amp;M. The RAM user must be granted the permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * </ul>
+     * 
      * @param request the request parameters of UpdateMetricStoreMeteringMode  UpdateMetricStoreMeteringModeRequest
      * @return UpdateMetricStoreMeteringModeResponse
      */
@@ -4330,22 +6484,22 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h3>Usage notes</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
+     * <li>The Host parameter consists of a project name and a Simple Log Service endpoint. You must specify a project in the Host parameter.</li>
+     * <li>Make sure that you have an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     * An AccessKey pair for an Alibaba Cloud account has permissions on all API operations, which poses a high security risk. For security, we recommend that you create and use a Resource Access Management (RAM) user to make API calls or perform routine O\&amp;M. The RAM user must have permissions to operate on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
      * </ul>
-     * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
+     * <h3>Authorization resources</h3>
+     * <p>The following table describes the authorization information for this operation. Add this information to the Action element of a RAM policy statement to grant a RAM user or RAM role the permissions to call this operation.</p>
      * <table>
      * <thead>
      * <tr>
-     * <th align="left">Action</th>
-     * <th align="left">Resource</th>
+     * <th>Action</th>
+     * <th>Resource</th>
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td align="left"><code>log:UpdateProject</code></td>
-     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code></td>
+     * <td><code>log:UpdateProject</code></td>
+     * <td><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code></td>
      * </tr>
      * </tbody></table>
      * 
@@ -4367,12 +6521,30 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of UpdateResourceRecord  UpdateResourceRecordRequest
+     * @return UpdateResourceRecordResponse
+     */
+    @Override
+    public CompletableFuture<UpdateResourceRecordResponse> updateResourceRecord(UpdateResourceRecordRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateResourceRecord").setMethod(HttpMethod.PUT).setPathRegex("/resources/{resourceName}/records/{recordId}").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateResourceRecordResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateResourceRecordResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <h3>Usage notes</h3>
      * <ul>
      * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
      * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O&#x26;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
+     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
      * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
      * <li>Limits are imposed when you use Simple Log Service to query logs. We recommend that you specify query statements and query time ranges based on the limits. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Log search overview</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Log analysis overview</a>.</li>
      * </ul>
@@ -4427,6 +6599,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p><em>Before you call this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/223777.html">pricing</a> for Dedicated SQL.</em>*</p>
+     * 
      * @param request the request parameters of UpdateSqlInstance  UpdateSqlInstanceRequest
      * @return UpdateSqlInstanceResponse
      */
@@ -4464,7 +6639,28 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You must use the Simple Log Service endpoint for the China (Shanghai) or Singapore region to call the operation.</p>
+     * <p>You can use this operation to modify the title, status, and custom attributes of a thread. The Simple Log Service project and workspace (variables) associated with the thread during creation cannot be modified by using this operation. The message content in the thread cannot be modified here. To query historical messages, call GetThreadData. To delete a thread, call DeleteThread.</p>
+     * 
+     * @param request the request parameters of UpdateThread  UpdateThreadRequest
+     * @return UpdateThreadResponse
+     */
+    @Override
+    public CompletableFuture<UpdateThreadResponse> updateThread(UpdateThreadRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateThread").setMethod(HttpMethod.PUT).setPathRegex("/dataagents/{name}/threads/{threadId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateThreadResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateThreadResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai), Singapore, or Heyuan Dedicated Cloud for Automotive Compliance (cn-heyuan-acdr-1).</p>
      * 
      * @param request the request parameters of UpsertCollectionPolicy  UpsertCollectionPolicyRequest
      * @return UpsertCollectionPolicyResponse
@@ -4478,6 +6674,60 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpsertCollectionPolicyResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpsertContextModel  UpsertContextModelRequest
+     * @return UpsertContextModelResponse
+     */
+    @Override
+    public CompletableFuture<UpsertContextModelResponse> upsertContextModel(UpsertContextModelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpsertContextModel").setMethod(HttpMethod.POST).setPathRegex("/context-models/{name}/upsert").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpsertContextModelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpsertContextModelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpsertResourceRecord  UpsertResourceRecordRequest
+     * @return UpsertResourceRecordResponse
+     */
+    @Override
+    public CompletableFuture<UpsertResourceRecordResponse> upsertResourceRecord(UpsertResourceRecordRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpsertResourceRecord").setMethod(HttpMethod.PUT).setPathRegex("/resources/{resourceName}/records").setBodyType(BodyType.NONE).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpsertResourceRecordResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpsertResourceRecordResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpsertSourceModel  UpsertSourceModelRequest
+     * @return UpsertSourceModelResponse
+     */
+    @Override
+    public CompletableFuture<UpsertSourceModelResponse> upsertSourceModel(UpsertSourceModelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpsertSourceModel").setMethod(HttpMethod.POST).setPathRegex("/source-models/upsert").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpsertSourceModelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpsertSourceModelResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

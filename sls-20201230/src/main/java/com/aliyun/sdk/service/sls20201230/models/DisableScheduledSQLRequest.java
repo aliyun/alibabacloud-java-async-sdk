@@ -87,7 +87,7 @@ public class DisableScheduledSQLRequest extends Request {
         }
 
         /**
-         * <p>The unique name of the job. Make sure that the job exists.</p>
+         * <p>The unique name of an existing task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -73,7 +73,7 @@ public class ListAnnotationDataSetsRequest extends Request {
         } 
 
         /**
-         * <p>The line from which the query starts.</p>
+         * <p>The starting row of the query.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -85,7 +85,7 @@ public class ListAnnotationDataSetsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The paging Settings for the number of entries per page in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

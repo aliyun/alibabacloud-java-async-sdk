@@ -21,9 +21,14 @@ public class GetProjectRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("project")
     private String project;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("crossRegion")
+    private Boolean crossRegion;
+
     private GetProjectRequest(Builder builder) {
         super(builder);
         this.project = builder.project;
+        this.crossRegion = builder.crossRegion;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class GetProjectRequest extends Request {
         return this.project;
     }
 
+    /**
+     * @return crossRegion
+     */
+    public Boolean getCrossRegion() {
+        return this.crossRegion;
+    }
+
     public static final class Builder extends Request.Builder<GetProjectRequest, Builder> {
         private String project; 
+        private Boolean crossRegion; 
 
         private Builder() {
             super();
@@ -56,6 +69,7 @@ public class GetProjectRequest extends Request {
         private Builder(GetProjectRequest request) {
             super(request);
             this.project = request.project;
+            this.crossRegion = request.crossRegion;
         } 
 
         /**
@@ -68,6 +82,15 @@ public class GetProjectRequest extends Request {
         public Builder project(String project) {
             this.putHostParameter("project", project);
             this.project = project;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to search for the project across regions. Default value: false. If set to true, you can search for the project across regions. This feature is available only in specific regions.</p>
+         */
+        public Builder crossRegion(Boolean crossRegion) {
+            this.putQueryParameter("crossRegion", crossRegion);
+            this.crossRegion = crossRegion;
             return this;
         }
 

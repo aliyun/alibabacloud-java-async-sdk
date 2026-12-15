@@ -122,6 +122,7 @@ public class ConsumeProcessor extends TeaModel {
         } 
 
         /**
+         * <p>The Processor configuration.</p>
          * <p>This parameter is required.</p>
          */
         public Builder configuration(ConsumeProcessorConfiguration configuration) {
@@ -130,7 +131,10 @@ public class ConsumeProcessor extends TeaModel {
         }
 
         /**
-         * createTime.
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1717171200</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -138,7 +142,10 @@ public class ConsumeProcessor extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The Processor description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Filter the content field</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -146,10 +153,11 @@ public class ConsumeProcessor extends TeaModel {
         }
 
         /**
+         * <p>The Processor name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>字段过滤处理</p>
+         * <p>Field filtering</p>
          */
         public Builder displayName(String displayName) {
             this.displayName = displayName;
@@ -157,6 +165,7 @@ public class ConsumeProcessor extends TeaModel {
         }
 
         /**
+         * <p>Processor ID</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -168,7 +177,10 @@ public class ConsumeProcessor extends TeaModel {
         }
 
         /**
-         * updateTime.
+         * <p>The update time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1717171200</p>
          */
         public Builder updateTime(Long updateTime) {
             this.updateTime = updateTime;

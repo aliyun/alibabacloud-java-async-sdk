@@ -80,7 +80,10 @@ public class ListScheduledSQLsResponseBody extends TeaModel {
         } 
 
         /**
-         * count.
+         * <p>The number of scheduled SQL jobs returned in the current response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder count(Integer count) {
             this.count = count;
@@ -88,7 +91,7 @@ public class ListScheduledSQLsResponseBody extends TeaModel {
         }
 
         /**
-         * results.
+         * <p>The list of scheduled SQL jobs.</p>
          */
         public Builder results(java.util.List<ScheduledSQL> results) {
             this.results = results;
@@ -96,7 +99,10 @@ public class ListScheduledSQLsResponseBody extends TeaModel {
         }
 
         /**
-         * total.
+         * <p>The total number of scheduled SQL jobs in the project.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>80</p>
          */
         public Builder total(Integer total) {
             this.total = total;

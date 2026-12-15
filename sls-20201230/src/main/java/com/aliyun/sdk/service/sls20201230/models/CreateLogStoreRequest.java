@@ -30,6 +30,10 @@ public class CreateLogStoreRequest extends Request {
     private Boolean autoSplit;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("enableModify")
+    private Boolean enableModify;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("enable_tracking")
     private Boolean enableTracking;
 
@@ -63,9 +67,17 @@ public class CreateLogStoreRequest extends Request {
     private String processorId;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("resourceGroupId")
+    private String resourceGroupId;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("shardCount")
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer shardCount;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("shardingPolicy")
+    private ShardingPolicy shardingPolicy;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("telemetryType")
@@ -81,6 +93,7 @@ public class CreateLogStoreRequest extends Request {
         this.project = builder.project;
         this.appendMeta = builder.appendMeta;
         this.autoSplit = builder.autoSplit;
+        this.enableModify = builder.enableModify;
         this.enableTracking = builder.enableTracking;
         this.encryptConf = builder.encryptConf;
         this.hotTtl = builder.hotTtl;
@@ -89,7 +102,9 @@ public class CreateLogStoreRequest extends Request {
         this.maxSplitShard = builder.maxSplitShard;
         this.mode = builder.mode;
         this.processorId = builder.processorId;
+        this.resourceGroupId = builder.resourceGroupId;
         this.shardCount = builder.shardCount;
+        this.shardingPolicy = builder.shardingPolicy;
         this.telemetryType = builder.telemetryType;
         this.ttl = builder.ttl;
     }
@@ -126,6 +141,13 @@ public class CreateLogStoreRequest extends Request {
      */
     public Boolean getAutoSplit() {
         return this.autoSplit;
+    }
+
+    /**
+     * @return enableModify
+     */
+    public Boolean getEnableModify() {
+        return this.enableModify;
     }
 
     /**
@@ -185,10 +207,24 @@ public class CreateLogStoreRequest extends Request {
     }
 
     /**
+     * @return resourceGroupId
+     */
+    public String getResourceGroupId() {
+        return this.resourceGroupId;
+    }
+
+    /**
      * @return shardCount
      */
     public Integer getShardCount() {
         return this.shardCount;
+    }
+
+    /**
+     * @return shardingPolicy
+     */
+    public ShardingPolicy getShardingPolicy() {
+        return this.shardingPolicy;
     }
 
     /**
@@ -209,6 +245,7 @@ public class CreateLogStoreRequest extends Request {
         private String project; 
         private Boolean appendMeta; 
         private Boolean autoSplit; 
+        private Boolean enableModify; 
         private Boolean enableTracking; 
         private EncryptConf encryptConf; 
         private Integer hotTtl; 
@@ -217,7 +254,9 @@ public class CreateLogStoreRequest extends Request {
         private Integer maxSplitShard; 
         private String mode; 
         private String processorId; 
+        private String resourceGroupId; 
         private Integer shardCount; 
+        private ShardingPolicy shardingPolicy; 
         private String telemetryType; 
         private Integer ttl; 
 
@@ -230,6 +269,7 @@ public class CreateLogStoreRequest extends Request {
             this.project = request.project;
             this.appendMeta = request.appendMeta;
             this.autoSplit = request.autoSplit;
+            this.enableModify = request.enableModify;
             this.enableTracking = request.enableTracking;
             this.encryptConf = request.encryptConf;
             this.hotTtl = request.hotTtl;
@@ -238,7 +278,9 @@ public class CreateLogStoreRequest extends Request {
             this.maxSplitShard = request.maxSplitShard;
             this.mode = request.mode;
             this.processorId = request.processorId;
+            this.resourceGroupId = request.resourceGroupId;
             this.shardCount = request.shardCount;
+            this.shardingPolicy = request.shardingPolicy;
             this.telemetryType = request.telemetryType;
             this.ttl = request.ttl;
         } 
@@ -257,10 +299,10 @@ public class CreateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to record the <strong>public IP address</strong> and the <strong>log receiving time</strong>. Default value: false. Valid values:</p>
+         * <p>Specifies whether to record the <strong>public IP address</strong> and <strong>log receiving time</strong>. Default value: false.</p>
          * <ul>
-         * <li>true: records the public IP address and the log receiving time. If you set this parameter to true, Simple Log Service automatically adds the public IP address of the device from which the log is collected and the time when Simple Log Service receives the log to the Tag field of the collected log.</li>
-         * <li>false: does not record the public IP address or log receiving time.</li>
+         * <li>true: enables the feature to record the public IP address and log receiving time. After this feature is enabled, Simple Log Service automatically adds the public IP address of the device from which the logs originate and the time when the logs arrive at the server to the tag field of the logs.</li>
+         * <li>false: disables the feature to record the public IP address and log receiving time.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -273,11 +315,7 @@ public class CreateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable automatic sharding. Valid values:</p>
-         * <ul>
-         * <li>true</li>
-         * <li>false</li>
-         * </ul>
+         * <p>Specifies whether to enable automatic sharding. After this feature is enabled, if the log write traffic continuously exceeds the limit, automatic sharding is triggered to improve the write capacity. When you enable automatic sharding, you must configure the maxSplitShard parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -289,11 +327,16 @@ public class CreateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the web tracking feature. Default value: false. Valid values:</p>
-         * <ul>
-         * <li>true</li>
-         * <li>false</li>
-         * </ul>
+         * <p>Specifies whether to enable log modification and deletion.</p>
+         */
+        public Builder enableModify(Boolean enableModify) {
+            this.putBodyParameter("enableModify", enableModify);
+            this.enableModify = enableModify;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable the WebTracking feature. Default value: false. You can use the WebTracking feature to collect and analyze user behavior data in browsers or mini programs, such as page views, purchase records, and time on site.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -305,7 +348,24 @@ public class CreateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The data structure of the encryption configuration. The following parameters are included: <code>enable</code>, <code>encrypt_type</code>, and <code>user_cmk_info</code>. For more information, see <a href="https://help.aliyun.com/document_detail/409461.html">EncryptConf</a>.</p>
+         * <p>The encryption configuration structure, which includes the enable, encrypt_type, and user_cmk_info parameters. For more information, see <a href="https://help.aliyun.com/document_detail/409461.html">EncryptConf</a>.</p>
+         * <p>Example 1 (Enable default encryption configuration):</p>
+         * <pre><code>{
+         *     &quot;enable&quot;: true,
+         *     &quot;encrypt_conf&quot;: &quot;default&quot;
+         * }
+         * </code></pre>
+         * <p>Example 2 (Enable BYOK encryption):</p>
+         * <pre><code>{
+         *     &quot;enable&quot;: true,
+         *     &quot;encrypt_conf&quot;: &quot;default&quot;,
+         *     &quot;user_cmk_info&quot;: {
+         *         &quot;cmk_key_id&quot;: &quot;xxxxx&quot;,
+         *         &quot;arn&quot;: &quot;acs:ram::112340000000:role/rolename&quot;,
+         *         &quot;region&quot;: &quot;cn-hangzhou&quot;
+         *     }
+         * }
+         * </code></pre>
          */
         public Builder encryptConf(EncryptConf encryptConf) {
             this.putBodyParameter("encrypt_conf", encryptConf);
@@ -314,8 +374,13 @@ public class CreateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The data retention period for the hot storage tier. Unit: days. Minimum value: 7. The value of this parameter cannot exceed the value of ttl. If you set this parameter to -1, all data is stored in the hot storage tier.</p>
-         * <p>After the retention period that is specified for the hot storage tier elapses, the data is moved to the Infrequent Access (IA) storage tier. For more information, see <a href="https://help.aliyun.com/document_detail/308645.html">Enable hot and cold-tiered storage for a Logstore</a>.</p>
+         * <p>The retention period of data in the hot tier of the Logstore. Unit: days. Minimum value: 7. The maximum value cannot exceed the value of the ttl parameter. By default, all data is stored in the hot tier within the ttl period.</p>
+         * <p>When the storage time of data exceeds the configured hot data retention period, the data is transitioned to the infrequent access (IA) tier. When you enable the IA tier, the hot data retention period must be at least 7 days. For more information, see <a href="https://help.aliyun.com/document_detail/308645.html">Intelligent tiering</a>.</p>
+         * <p>Examples:</p>
+         * <ul>
+         * <li>Scenario 1 (Enable only the hot tier for 30 days): <code>{&quot;ttl&quot;: 30}</code> or <code>{&quot;ttl&quot;: 30, &quot;hot_ttl&quot;: 30}</code></li>
+         * <li>Scenario 2 (Enable the hot tier for 7 days and the IA tier for 23 days): <code>{&quot;ttl&quot;: 30, &quot;hot_ttl&quot;: 7}</code></li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -327,7 +392,14 @@ public class CreateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The data retention period for the IA storage tier. You must set this parameter to at least 30 days. After the data retention period that you specify for the IA storage tier elapses, the data is moved to the Archive storage tier.</p>
+         * <p>The IA tier. No minimum retention period is required, but data must be retained for at least 30 days before being transitioned to the archive tier.</p>
+         * <p>When the log retention period is greater than the sum of the hot tier retention period and the IA tier retention period, the remaining retention period is applied to the archive tier.</p>
+         * <p>Examples:</p>
+         * <ul>
+         * <li>Scenario 1 (Enable the hot tier for 7 days and the IA tier for 23 days): <code>{&quot;ttl&quot;: 30, &quot;hot_ttl&quot;: 7}</code></li>
+         * <li>Scenario 2 (Enable the hot tier for 7 days, the IA tier for 30 days, and the archive tier for 60 days): <code>{&quot;ttl&quot;: 97, &quot;hot_ttl&quot;: 7, &quot;infrequentAccessTTL&quot;: 30}</code></li>
+         * <li>Scenario 3 (Enable the hot tier for 60 days, the IA tier for 0 days, and the archive tier for 60 days): <code>{&quot;ttl&quot;: 120, &quot;hot_ttl&quot;: 60, &quot;infrequentAccessTTL&quot;: 0}</code></li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -339,12 +411,12 @@ public class CreateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The name of the Logstore. The name must meet the following requirements:</p>
+         * <p>The name of the Logstore. The name must meet the following rules:</p>
          * <ul>
-         * <li>The name must be unique in a project.</li>
+         * <li>The Logstore name must be unique within the same project.</li>
          * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
-         * <li>The name must start and end with a lowercase letter or digit.</li>
-         * <li>The name must be 3 to 63 characters in length.</li>
+         * <li>The name must start and end with a lowercase letter or a digit.</li>
+         * <li>The name must be 2 to 63 characters in length.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -358,9 +430,9 @@ public class CreateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of shards into which existing shards can be automatically split. Valid values: 1 to 256.</p>
+         * <p>The maximum number of shards for automatic sharding. Minimum value: 1. Maximum value: 256.</p>
          * <blockquote>
-         * <p> If you set autoSplit to true, you must specify this parameter.</p>
+         * <p>This parameter is required when the autoSplit parameter is set to true.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -373,10 +445,10 @@ public class CreateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The type of the Logstore. Simple Log Service provides two types of Logstores: Standard Logstores and Query Logstores. Valid values:</p>
+         * <p>Simple Log Service provides two types of Logstores: Standard and Query.</p>
          * <ul>
-         * <li><strong>standard</strong>: Standard Logstore. This type of Logstore supports the log analysis feature and is suitable for scenarios such as real-time monitoring and interactive analysis. You can use this type of Logstore to build a comprehensive observability system.</li>
-         * <li><strong>query</strong>: Query Logstore. This type of Logstore supports high-performance query operations. The index traffic fee of a Query Logstore is approximately half that of a Standard Logstore. Query Logstores do not support SQL analysis. Query Logstores are suitable for scenarios in which the amount of data is large, the data retention period is long, or log analysis is not required. Data retention periods of weeks or months are considered long.</li>
+         * <li><strong>standard</strong>: supports the all-in-one data analytics feature of Simple Log Service. It is suitable for scenarios such as real-time monitoring, interactive analysis, and building a complete observability system.</li>
+         * <li><strong>query</strong>: supports high-performance queries. The index traffic fee is about half of that of the Standard type, but SQL analysis is not supported. It is suitable for scenarios with large data volumes, long storage periods (weeks or months), and no log analysis requirements.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -389,7 +461,10 @@ public class CreateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>IngestProcessor ID</p>
+         * <p>The ID of the write processor.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>processor-nginx-parser-001</p>
          */
         public Builder processorId(String processorId) {
             this.putBodyParameter("processorId", processorId);
@@ -398,9 +473,21 @@ public class CreateLogStoreRequest extends Request {
         }
 
         /**
+         * <p>The ID of the resource group. After you specify this parameter, the Logstore is associated with the resource group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-xxxxxxxx</p>
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            this.putBodyParameter("resourceGroupId", resourceGroupId);
+            this.resourceGroupId = resourceGroupId;
+            return this;
+        }
+
+        /**
          * <p>The number of shards.</p>
          * <blockquote>
-         * <p> You cannot call the CreateLogStore operation to change the number of shards. You can call the SplitShard or MergeShards operation to change the number of shards.</p>
+         * <p>This operation does not support updating the number of shards. You can modify the number of shards only by calling the SplitShard or MergeShards operation.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -414,10 +501,19 @@ public class CreateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The type of the observable data. Valid values:</p>
+         * <p>The hash write configuration. When data is written, logs are routed to shards based on the configured hash policy. Before configuration, ensure that the hash ranges of the shards are even. This may affect the write capacity, so configure it with caution.</p>
+         */
+        public Builder shardingPolicy(ShardingPolicy shardingPolicy) {
+            this.putBodyParameter("shardingPolicy", shardingPolicy);
+            this.shardingPolicy = shardingPolicy;
+            return this;
+        }
+
+        /**
+         * <p>The observable data type. Default value: log data. Valid values:</p>
          * <ul>
-         * <li><strong>None</strong> (default): log data</li>
-         * <li><strong>Metrics</strong>: metric data</li>
+         * <li><strong>None</strong>: log data. This is the default value.</li>
+         * <li><strong>Metrics</strong>: time series data.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -430,7 +526,7 @@ public class CreateLogStoreRequest extends Request {
         }
 
         /**
-         * <p>The data retention period. Unit: days. Valid values: 1 to 3650. If you set this parameter to 3650, data is permanently stored.</p>
+         * <p>The data retention period. Unit: days. Valid values: 1 to 3650. A value of 3650 indicates permanent retention.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
