@@ -67,7 +67,7 @@ public class DescribeZonesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID. This ID is returned regardless of whether the API operation is successful.</p>
+         * <p>The request ID. This ID is returned regardless of whether the API call is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>6AA27F1A-A62C-59C3-BCC7-D1DFA4E7EEA0</p>
@@ -101,11 +101,15 @@ public class DescribeZonesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("LocalName")
         private String localName;
 
+        @com.aliyun.core.annotation.NameInMap("ResourceTypes")
+        private java.util.List<String> resourceTypes;
+
         @com.aliyun.core.annotation.NameInMap("ZoneId")
         private String zoneId;
 
         private Zones(Builder builder) {
             this.localName = builder.localName;
+            this.resourceTypes = builder.resourceTypes;
             this.zoneId = builder.zoneId;
         }
 
@@ -125,6 +129,13 @@ public class DescribeZonesResponseBody extends TeaModel {
         }
 
         /**
+         * @return resourceTypes
+         */
+        public java.util.List<String> getResourceTypes() {
+            return this.resourceTypes;
+        }
+
+        /**
          * @return zoneId
          */
         public String getZoneId() {
@@ -133,6 +144,7 @@ public class DescribeZonesResponseBody extends TeaModel {
 
         public static final class Builder {
             private String localName; 
+            private java.util.List<String> resourceTypes; 
             private String zoneId; 
 
             private Builder() {
@@ -140,17 +152,26 @@ public class DescribeZonesResponseBody extends TeaModel {
 
             private Builder(Zones model) {
                 this.localName = model.localName;
+                this.resourceTypes = model.resourceTypes;
                 this.zoneId = model.zoneId;
             } 
 
             /**
-             * <p>The localized name of the zone.</p>
+             * <p>The local name of the zone.</p>
              * 
              * <strong>example:</strong>
              * <p>Hangzhou Zone A</p>
              */
             public Builder localName(String localName) {
                 this.localName = localName;
+                return this;
+            }
+
+            /**
+             * <p>The list of resource types supported in the zone.</p>
+             */
+            public Builder resourceTypes(java.util.List<String> resourceTypes) {
+                this.resourceTypes = resourceTypes;
                 return this;
             }
 

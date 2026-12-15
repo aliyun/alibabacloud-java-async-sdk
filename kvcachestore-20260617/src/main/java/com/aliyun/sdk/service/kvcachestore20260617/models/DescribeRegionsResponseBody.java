@@ -67,7 +67,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The regions.</p>
+         * <p>The list of regions.</p>
          */
         public Builder regions(java.util.List<Regions> regions) {
             this.regions = regions;
@@ -75,7 +75,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. A request ID is returned regardless of whether the API call is successful.</p>
+         * <p>The request ID. A request ID is returned regardless of whether the API call succeeds.</p>
          * 
          * <strong>example:</strong>
          * <p>019F6DDC-3845-542D-8E2C-60C4CC733BBD</p>
@@ -107,10 +107,14 @@ public class DescribeRegionsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("RegionId")
         private String regionId;
 
+        @com.aliyun.core.annotation.NameInMap("ResourceTypes")
+        private java.util.List<String> resourceTypes;
+
         private Regions(Builder builder) {
             this.localName = builder.localName;
             this.regionEndpoint = builder.regionEndpoint;
             this.regionId = builder.regionId;
+            this.resourceTypes = builder.resourceTypes;
         }
 
         public static Builder builder() {
@@ -142,10 +146,18 @@ public class DescribeRegionsResponseBody extends TeaModel {
             return this.regionId;
         }
 
+        /**
+         * @return resourceTypes
+         */
+        public java.util.List<String> getResourceTypes() {
+            return this.resourceTypes;
+        }
+
         public static final class Builder {
             private String localName; 
             private String regionEndpoint; 
             private String regionId; 
+            private java.util.List<String> resourceTypes; 
 
             private Builder() {
             } 
@@ -154,10 +166,11 @@ public class DescribeRegionsResponseBody extends TeaModel {
                 this.localName = model.localName;
                 this.regionEndpoint = model.regionEndpoint;
                 this.regionId = model.regionId;
+                this.resourceTypes = model.resourceTypes;
             } 
 
             /**
-             * <p>The local name of the region.</p>
+             * <p>The localized name of the region.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -168,7 +181,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint of the region.</p>
+             * <p>The region endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>kvcachestore.cn-hangzhou.aliyuncs.com</p>
@@ -186,6 +199,14 @@ public class DescribeRegionsResponseBody extends TeaModel {
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
+                return this;
+            }
+
+            /**
+             * <p>The resource types supported in the region.</p>
+             */
+            public Builder resourceTypes(java.util.List<String> resourceTypes) {
+                this.resourceTypes = resourceTypes;
                 return this;
             }
 
