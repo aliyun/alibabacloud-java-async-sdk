@@ -237,6 +237,28 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>For a TLS inspection policy to take effect, all the following conditions must be met:</p>
+     * <ol>
+     * <li>A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.</li>
+     * <li>Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.</li>
+     * <li>The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.</li>
+     * <li>The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+     * Requirements for the PCA certificate used for TLS inspection:</li>
+     * </ol>
+     * <ul>
+     * <li>Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.</li>
+     * <li>Supports the ECC encryption algorithm with a key length of 256 bits.</li>
+     * <li>Does not support the SM2 encryption algorithm.</li>
+     * <li>Does not support expired certificates.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of CreateTlsInspectRule  CreateTlsInspectRuleRequest
+     * @return CreateTlsInspectRuleResponse
+     */
+    CompletableFuture<CreateTlsInspectRuleResponse> createTlsInspectRule(CreateTlsInspectRuleRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Creates a virtual private cloud (VPC) firewall for an Enterprise Edition transit router (TR). Before calling this operation, you must create a CEN instance and an Enterprise Edition transit router in the CEN console, and synchronize the transit router to Cloud Firewall. Then, call this operation by using the CenId, TransitRouterId, RegionNo, and RouteMode parameters.</p>
      * 
      * @param request the request parameters of CreateTrFirewallV2  CreateTrFirewallV2Request
@@ -493,6 +515,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteSecurityProxyResponse
      */
     CompletableFuture<DeleteSecurityProxyResponse> deleteSecurityProxy(DeleteSecurityProxyRequest request);
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.</li>
+     * <li>Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of DeleteTlsInspectRule  DeleteTlsInspectRuleRequest
+     * @return DeleteTlsInspectRuleResponse
+     */
+    CompletableFuture<DeleteTlsInspectRuleResponse> deleteTlsInspectRule(DeleteTlsInspectRuleRequest request);
 
     /**
      * @param request the request parameters of DeleteTrFirewallV2  DeleteTrFirewallV2Request
@@ -1990,6 +2024,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListTlsInspectCACertificatesResponse> listTlsInspectCACertificates(ListTlsInspectCACertificatesRequest request);
 
     /**
+     * @param request the request parameters of ListTlsInspectRules  ListTlsInspectRulesRequest
+     * @return ListTlsInspectRulesResponse
+     */
+    CompletableFuture<ListTlsInspectRulesResponse> listTlsInspectRules(ListTlsInspectRulesRequest request);
+
+    /**
      * @param request the request parameters of ListWebFilterRules  ListWebFilterRulesRequest
      * @return ListWebFilterRulesResponse
      */
@@ -2245,8 +2285,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>QPS limit</h2>
-     * <p>This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.</p>
+     * <h2>Rate limit</h2>
+     * <p>The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of ModifyVpcFirewallAclEngineMode  ModifyVpcFirewallAclEngineModeRequest
      * @return ModifyVpcFirewallAclEngineModeResponse
@@ -2508,6 +2548,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateSecurityProxyResponse
      */
     CompletableFuture<UpdateSecurityProxyResponse> updateSecurityProxy(UpdateSecurityProxyRequest request);
+
+    /**
+     * @param request the request parameters of UpdateTlsInspectRule  UpdateTlsInspectRuleRequest
+     * @return UpdateTlsInspectRuleResponse
+     */
+    CompletableFuture<UpdateTlsInspectRuleResponse> updateTlsInspectRule(UpdateTlsInspectRuleRequest request);
 
     /**
      * @param request the request parameters of UpdateWebFilterRules  UpdateWebFilterRulesRequest
