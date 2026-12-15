@@ -126,7 +126,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of this request, used for troubleshooting.</p>
+         * <p>The unique identifier for this request, used for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -157,6 +157,9 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("AmountAfterSavingPlanDeduction")
         private String amountAfterSavingPlanDeduction;
+
+        @com.aliyun.core.annotation.NameInMap("AmountAfterSubscriptionDeduction")
+        private String amountAfterSubscriptionDeduction;
 
         @com.aliyun.core.annotation.NameInMap("BillingDate")
         private String billingDate;
@@ -272,10 +275,14 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ServiceEntity")
         private String serviceEntity;
 
+        @com.aliyun.core.annotation.NameInMap("SubscriptionDeductGrossAmount")
+        private String subscriptionDeductGrossAmount;
+
         private Data(Builder builder) {
             this.amountAfterCouponDeduction = builder.amountAfterCouponDeduction;
             this.amountAfterPromotionDeduction = builder.amountAfterPromotionDeduction;
             this.amountAfterSavingPlanDeduction = builder.amountAfterSavingPlanDeduction;
+            this.amountAfterSubscriptionDeduction = builder.amountAfterSubscriptionDeduction;
             this.billingDate = builder.billingDate;
             this.billingFormula = builder.billingFormula;
             this.billingItemCode = builder.billingItemCode;
@@ -314,6 +321,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             this.savingPlanDeductAmount = builder.savingPlanDeductAmount;
             this.savingPlanDeductListPrice = builder.savingPlanDeductListPrice;
             this.serviceEntity = builder.serviceEntity;
+            this.subscriptionDeductGrossAmount = builder.subscriptionDeductGrossAmount;
         }
 
         public static Builder builder() {
@@ -343,6 +351,13 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
          */
         public String getAmountAfterSavingPlanDeduction() {
             return this.amountAfterSavingPlanDeduction;
+        }
+
+        /**
+         * @return amountAfterSubscriptionDeduction
+         */
+        public String getAmountAfterSubscriptionDeduction() {
+            return this.amountAfterSubscriptionDeduction;
         }
 
         /**
@@ -611,10 +626,18 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             return this.serviceEntity;
         }
 
+        /**
+         * @return subscriptionDeductGrossAmount
+         */
+        public String getSubscriptionDeductGrossAmount() {
+            return this.subscriptionDeductGrossAmount;
+        }
+
         public static final class Builder {
             private String amountAfterCouponDeduction; 
             private String amountAfterPromotionDeduction; 
             private String amountAfterSavingPlanDeduction; 
+            private String amountAfterSubscriptionDeduction; 
             private String billingDate; 
             private String billingFormula; 
             private String billingItemCode; 
@@ -653,6 +676,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             private String savingPlanDeductAmount; 
             private String savingPlanDeductListPrice; 
             private String serviceEntity; 
+            private String subscriptionDeductGrossAmount; 
 
             private Builder() {
             } 
@@ -661,6 +685,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
                 this.amountAfterCouponDeduction = model.amountAfterCouponDeduction;
                 this.amountAfterPromotionDeduction = model.amountAfterPromotionDeduction;
                 this.amountAfterSavingPlanDeduction = model.amountAfterSavingPlanDeduction;
+                this.amountAfterSubscriptionDeduction = model.amountAfterSubscriptionDeduction;
                 this.billingDate = model.billingDate;
                 this.billingFormula = model.billingFormula;
                 this.billingItemCode = model.billingItemCode;
@@ -699,6 +724,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
                 this.savingPlanDeductAmount = model.savingPlanDeductAmount;
                 this.savingPlanDeductListPrice = model.savingPlanDeductListPrice;
                 this.serviceEntity = model.serviceEntity;
+                this.subscriptionDeductGrossAmount = model.subscriptionDeductGrossAmount;
             } 
 
             /**
@@ -713,7 +739,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount after discount, which represents the amount after applying discounts such as website promotions and contract discounts. Coupons are not deducted at this point. When all related fields are available, it equals AmountAfterSavingPlanDeduction - PromotionAmount.</p>
+             * <p>The amount after discount, which represents the amount after applying discounts such as official website discounts and contract discounts. Coupons are not deducted at this point. When all related fields are available, it equals AmountAfterSavingPlanDeduction - PromotionAmount.</p>
              * 
              * <strong>example:</strong>
              * <p>70</p>
@@ -724,10 +750,10 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount after savings plan deduction, which is the remaining amount after deducting the list price portion covered by the savings plan. When all related fields are available, it equals ListPrice - SavingPlanDeductListPrice.</p>
+             * <p>The amount after savings plan deduction, which is the remaining amount after deducting the list price of the savings plan deduction from the total list price. When all related fields are available, it equals ListPrice - SavingPlanDeductListPrice.</p>
              * 
              * <strong>example:</strong>
-             * <p>80</p>
+             * <p>90</p>
              */
             public Builder amountAfterSavingPlanDeduction(String amountAfterSavingPlanDeduction) {
                 this.amountAfterSavingPlanDeduction = amountAfterSavingPlanDeduction;
@@ -735,7 +761,18 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing date, which is the consumption date of the cloud product, in the format of yyyy-MM-dd. It has a value only when summarized by day.</p>
+             * <p>The amount after subscription deduction, which is the total list price minus the total list price deducted by subscriptions. Discounts and coupons are not deducted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>80</p>
+             */
+            public Builder amountAfterSubscriptionDeduction(String amountAfterSubscriptionDeduction) {
+                this.amountAfterSubscriptionDeduction = amountAfterSubscriptionDeduction;
+                return this;
+            }
+
+            /**
+             * <p>The billing date, which is the consumption date of the cloud service, in the format of yyyy-MM-dd. It has a value only when summarized by day.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-01</p>
@@ -746,7 +783,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing formula, which describes how the total list price is calculated. It should be understood in combination with the list price on the Alibaba Cloud website, usage, duration, and other billing factors.</p>
+             * <p>The billing formula, which describes how the total list price is calculated. It should be understood in conjunction with the list price on the official website, usage, duration, and other billing factors.</p>
              * 
              * <strong>example:</strong>
              * <p>List price × Usage × Duration</p>
@@ -790,7 +827,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The usage that is ultimately used for fee calculation. If usage deduction is applied, this is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.</p>
+             * <p>The usage that is ultimately used for fee calculation. When usage deduction applies, this is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -812,7 +849,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration, which represents the purchase or usage duration involved in billing. It has a value only when the billing formula involves time. If duration deduction is applied, this is the duration before deduction minus the deducted duration.</p>
+             * <p>The duration, which represents the purchase or usage duration involved in billing. It has a value only when the billing formula involves time. When duration deduction applies, this is the duration before deduction minus the deducted duration.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -826,7 +863,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
              * <p>The duration unit, used in conjunction with ChargeDuration.</p>
              * 
              * <strong>example:</strong>
-             * <p>Hours</p>
+             * <p>Hour</p>
              */
             public Builder chargeDurationUnit(String chargeDurationUnit) {
                 this.chargeDurationUnit = chargeDurationUnit;
@@ -834,7 +871,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing method. Returns the display name such as subscription or pay-as-you-go.</p>
+             * <p>The billing method. Returns the display name, such as subscription or pay-as-you-go.</p>
              * 
              * <strong>example:</strong>
              * <p>Pay-as-you-go</p>
@@ -845,7 +882,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The commodity code, used to uniquely identify a specific commodity under a cloud product.</p>
+             * <p>The commodity code, used to uniquely identify a specific commodity under a cloud service.</p>
              * 
              * <strong>example:</strong>
              * <p>ecs</p>
@@ -856,7 +893,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The commodity name, which is the display name of a specific commodity under a cloud product.</p>
+             * <p>The commodity name, which is the display name of a specific commodity under a cloud service.</p>
              * 
              * <strong>example:</strong>
              * <p>Sample commodity</p>
@@ -911,7 +948,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when the cloud product generates bills. The billing granularity may differ from the resource management granularity, so it may be different from ResourceId.</p>
+             * <p>The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when a cloud service generates a bill. The billing granularity may differ from the resource management granularity, so it may differ from ResourceId.</p>
              * 
              * <strong>example:</strong>
              * <p>i-example001</p>
@@ -955,7 +992,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this API operation is the total amount. For the unit list price, see ListUnitPrice.</p>
+             * <p>The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this API is the total amount. For the unit list price, see ListUnitPrice.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -966,10 +1003,10 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The price unit, which is the unit corresponding to the list price ListUnitPrice on the Alibaba Cloud website, such as CNY/GB.</p>
+             * <p>The price unit, which is the unit corresponding to the list price ListUnitPrice on the official website, such as CNY/GB.</p>
              * 
              * <strong>example:</strong>
-             * <p>CNY/GB/Hour</p>
+             * <p>CNY/GB/hour</p>
              */
             public Builder listPriceUnit(String listPriceUnit) {
                 this.listPriceUnit = listPriceUnit;
@@ -977,7 +1014,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list price on the Alibaba Cloud website, which is the unit list price of the commodity. It differs in meaning from the total list price ListPrice. In scenarios such as tiered pricing, you cannot recalculate the fee by simply multiplying a single unit price by the total usage.</p>
+             * <p>The list price on the official website, which is the unit list price of the commodity. It differs in meaning from the total list price ListPrice. In scenarios such as tiered pricing, you cannot recalculate the fee by simply multiplying a single unit price by the total usage.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -988,7 +1025,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The product code, used to uniquely identify a specific cloud product.</p>
+             * <p>The product code, used to uniquely identify a specific cloud service.</p>
              * 
              * <strong>example:</strong>
              * <p>ecs</p>
@@ -999,7 +1036,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The product name, which is the display name of the cloud product.</p>
+             * <p>The product name, which is the display name of the cloud service.</p>
              * 
              * <strong>example:</strong>
              * <p>Elastic Compute Service</p>
@@ -1010,7 +1047,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discount amount, which represents the total discounts such as website promotions and contract discounts. Coupon deductions are separately recorded in CouponAmount.</p>
+             * <p>The discount amount, which represents the total discounts such as official website discounts and contract discounts. Coupon deductions are separately recorded in CouponAmount.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1043,7 +1080,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region, which represents the display name of the region where the cloud resource is located. For products sold by region, it usually corresponds to the region selected when placing the order.</p>
+             * <p>The region, which represents the display name of the region where the cloud resource is located. For products sold by region, this usually corresponds to the region selected when placing the order.</p>
              * 
              * <strong>example:</strong>
              * <p>China (Hangzhou)</p>
@@ -1054,7 +1091,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions. The new version of the bill corresponds to the &quot;payable amount (tax inclusive)&quot; caliber. For fee reconciliation, refer to the actual return value of this field.</p>
+             * <p>The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions. In the new version of bills, this corresponds to the payable amount (tax-inclusive) caliber. For fee verification, refer to the actual return value of this field.</p>
              * 
              * <strong>example:</strong>
              * <p>65</p>
@@ -1065,7 +1102,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ID, used to uniquely identify the cloud resource in the corresponding cloud product or service.</p>
+             * <p>The resource ID, used to uniquely identify a cloud resource in the corresponding cloud service.</p>
              * 
              * <strong>example:</strong>
              * <p>i-example001</p>
@@ -1076,7 +1113,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ownership account ID, which is the ID of the account that actually uses the cloud resource instance. It may be different from the purchasing account.</p>
+             * <p>The ID of the resource ownership account, which is the ID of the account that actually uses the cloud resource instance. It may differ from the purchasing account.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123456</p>
@@ -1087,7 +1124,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ownership account name, which is the name of the account that actually uses the cloud resource instance. It may be different from the purchasing account.</p>
+             * <p>The resource ownership account, which is the name of the account that actually uses the cloud resource instance. It may differ from the purchasing account.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="mailto:owner@example.com">owner@example.com</a></p>
@@ -1098,7 +1135,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the account that purchased the resource, which is the ID of the account that placed the order for the cloud resource instance.</p>
+             * <p>The ID of the resource purchasing account, which is the ID of the account that placed the order to purchase the cloud resource instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123456</p>
@@ -1109,7 +1146,7 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the account that purchased the resource, which is the name of the account that placed the order for the cloud resource instance.</p>
+             * <p>The resource purchasing account, which is the name of the account that placed the order to purchase the cloud resource instance.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="mailto:buyer@example.com">buyer@example.com</a></p>
@@ -1131,10 +1168,10 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total list price deducted by the savings plan, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.</p>
+             * <p>The total list price deducted by savings plans, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.</p>
              * 
              * <strong>example:</strong>
-             * <p>20</p>
+             * <p>10</p>
              */
             public Builder savingPlanDeductListPrice(String savingPlanDeductListPrice) {
                 this.savingPlanDeductListPrice = savingPlanDeductListPrice;
@@ -1149,6 +1186,17 @@ public class ListConsumeSummaryResponseBody extends TeaModel {
              */
             public Builder serviceEntity(String serviceEntity) {
                 this.serviceEntity = serviceEntity;
+                return this;
+            }
+
+            /**
+             * <p>The total list price deducted by subscriptions, which is the sum of the total list price deducted by SPN and credit-based deductions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
+             */
+            public Builder subscriptionDeductGrossAmount(String subscriptionDeductGrossAmount) {
+                this.subscriptionDeductGrossAmount = subscriptionDeductGrossAmount;
                 return this;
             }
 

@@ -93,7 +93,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The array of split bill summary records returned in the current request. This array may be empty if no matching records are found.</p>
+         * <p>The array of split bill summary records returned in this request. It may be empty if no matching records are found.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -104,7 +104,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of records per page for the current query.</p>
+         * <p>The maximum number of records per page used in this query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -115,7 +115,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token used to query the next page. If the token is not empty, pass it as the NextToken parameter in the next request. If the token is empty or not returned, no more pages are available. Continue querying as long as the token is not empty, even if the number of returned records is less than MaxResults or the current page is empty.</p>
+         * <p>The token for querying the next page. If it is not empty, use it as the NextToken for the next request. If it is empty or not returned, the pagination ends. Even if the actual number of returned records is less than MaxResults or the current page is empty, you must continue querying as long as the token is not empty.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-token-example</p>
@@ -157,6 +157,9 @@ public class ListSplitSummaryResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("AmountAfterSavingPlanDeduction")
         private String amountAfterSavingPlanDeduction;
+
+        @com.aliyun.core.annotation.NameInMap("AmountAfterSubscriptionDeduction")
+        private String amountAfterSubscriptionDeduction;
 
         @com.aliyun.core.annotation.NameInMap("BillingDate")
         private String billingDate;
@@ -293,6 +296,9 @@ public class ListSplitSummaryResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SplitItemName")
         private String splitItemName;
 
+        @com.aliyun.core.annotation.NameInMap("SubscriptionDeductGrossAmount")
+        private String subscriptionDeductGrossAmount;
+
         @com.aliyun.core.annotation.NameInMap("Zone")
         private String zone;
 
@@ -300,6 +306,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             this.amountAfterCouponDeduction = builder.amountAfterCouponDeduction;
             this.amountAfterPromotionDeduction = builder.amountAfterPromotionDeduction;
             this.amountAfterSavingPlanDeduction = builder.amountAfterSavingPlanDeduction;
+            this.amountAfterSubscriptionDeduction = builder.amountAfterSubscriptionDeduction;
             this.billingDate = builder.billingDate;
             this.billingItemCode = builder.billingItemCode;
             this.billingItemName = builder.billingItemName;
@@ -345,6 +352,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             this.serviceEntity = builder.serviceEntity;
             this.splitItemId = builder.splitItemId;
             this.splitItemName = builder.splitItemName;
+            this.subscriptionDeductGrossAmount = builder.subscriptionDeductGrossAmount;
             this.zone = builder.zone;
         }
 
@@ -375,6 +383,13 @@ public class ListSplitSummaryResponseBody extends TeaModel {
          */
         public String getAmountAfterSavingPlanDeduction() {
             return this.amountAfterSavingPlanDeduction;
+        }
+
+        /**
+         * @return amountAfterSubscriptionDeduction
+         */
+        public String getAmountAfterSubscriptionDeduction() {
+            return this.amountAfterSubscriptionDeduction;
         }
 
         /**
@@ -693,6 +708,13 @@ public class ListSplitSummaryResponseBody extends TeaModel {
         }
 
         /**
+         * @return subscriptionDeductGrossAmount
+         */
+        public String getSubscriptionDeductGrossAmount() {
+            return this.subscriptionDeductGrossAmount;
+        }
+
+        /**
          * @return zone
          */
         public String getZone() {
@@ -703,6 +725,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             private String amountAfterCouponDeduction; 
             private String amountAfterPromotionDeduction; 
             private String amountAfterSavingPlanDeduction; 
+            private String amountAfterSubscriptionDeduction; 
             private String billingDate; 
             private String billingItemCode; 
             private String billingItemName; 
@@ -748,6 +771,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             private String serviceEntity; 
             private String splitItemId; 
             private String splitItemName; 
+            private String subscriptionDeductGrossAmount; 
             private String zone; 
 
             private Builder() {
@@ -757,6 +781,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
                 this.amountAfterCouponDeduction = model.amountAfterCouponDeduction;
                 this.amountAfterPromotionDeduction = model.amountAfterPromotionDeduction;
                 this.amountAfterSavingPlanDeduction = model.amountAfterSavingPlanDeduction;
+                this.amountAfterSubscriptionDeduction = model.amountAfterSubscriptionDeduction;
                 this.billingDate = model.billingDate;
                 this.billingItemCode = model.billingItemCode;
                 this.billingItemName = model.billingItemName;
@@ -802,11 +827,12 @@ public class ListSplitSummaryResponseBody extends TeaModel {
                 this.serviceEntity = model.serviceEntity;
                 this.splitItemId = model.splitItemId;
                 this.splitItemName = model.splitItemName;
+                this.subscriptionDeductGrossAmount = model.subscriptionDeductGrossAmount;
                 this.zone = model.zone;
             } 
 
             /**
-             * <p>The amount after coupon deduction. This value equals AmountAfterPromotionDeduction minus CouponAmount.</p>
+             * <p>The amount after coupon deduction, which equals AmountAfterPromotionDeduction minus CouponAmount.</p>
              * 
              * <strong>example:</strong>
              * <p>85</p>
@@ -817,10 +843,10 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount after discount. This is the amount after official website discounts and contract discounts are applied, but before coupons are deducted. If the savings plan deduction data is complete, this value equals ListPrice minus SavingPlanDeductListPrice minus PromotionAmount. If the savings plan deduction list price is unavailable, this value equals ListPrice minus PromotionAmount.</p>
+             * <p>The amount after discount deduction, which is the amount after official website discounts and contract discounts are applied, but before coupon deductions. When savings plan deduction data is complete, it equals ListPrice minus SavingPlanDeductListPrice minus PromotionAmount. When the savings plan deduction list price is unavailable, it is calculated as ListPrice minus PromotionAmount.</p>
              * 
              * <strong>example:</strong>
-             * <p>90</p>
+             * <p>70</p>
              */
             public Builder amountAfterPromotionDeduction(String amountAfterPromotionDeduction) {
                 this.amountAfterPromotionDeduction = amountAfterPromotionDeduction;
@@ -828,7 +854,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount after savings plan deduction. This value equals ListPrice minus SavingPlanDeductListPrice. This field may be empty if no savings plan deduction data is available.</p>
+             * <p>The amount after savings plan deduction, which equals ListPrice minus SavingPlanDeductListPrice. It may be empty when there is no savings plan deduction data.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -839,7 +865,18 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing date. This is the date when the cloud service was consumed, in the yyyy-MM-dd format. This field has a value only when the data is aggregated by day.</p>
+             * <p>The amount after subscription deduction, which is the list price minus the list price deducted by subscriptions, without deducting discounts or coupons.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>80</p>
+             */
+            public Builder amountAfterSubscriptionDeduction(String amountAfterSubscriptionDeduction) {
+                this.amountAfterSubscriptionDeduction = amountAfterSubscriptionDeduction;
+                return this;
+            }
+
+            /**
+             * <p>The billing date, which is the date when the user consumed the cloud service. The format is yyyy-MM-dd. It has a value only when the data is aggregated by day.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-01</p>
@@ -850,7 +887,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing item code. This is the billing item to which the cloud resource expense belongs. Whether this field has a value depends on the split bill record and summary data.</p>
+             * <p>The billing item code, which is the billing item to which the cloud resource expenses belong. Whether it has a value depends on the split bill records and summary data.</p>
              * 
              * <strong>example:</strong>
              * <p>example_billing_item</p>
@@ -872,7 +909,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing month. This is the month to which the expense belongs, in the yyyy-MM format.</p>
+             * <p>The billing month, which is the month to which the expenses belong. The format is yyyy-MM.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09</p>
@@ -883,7 +920,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The usage. This is the total usage that is billed. You must interpret this value in the context of the product, billing item, and unit. Do not directly add usage values if the units or billing rules differ.</p>
+             * <p>The usage, which is the total usage that is ultimately billed. It must be understood in combination with the product, billing item, and unit. Do not directly add usages if the units or billing rules are different.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -894,7 +931,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The usage unit. This is used in conjunction with BillingQuantity.</p>
+             * <p>The usage unit, used in conjunction with BillingQuantity.</p>
              * 
              * <strong>example:</strong>
              * <p>GB</p>
@@ -905,7 +942,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The usage duration. This is the total duration of purchasing or using the cloud service. This field is used when the corresponding Billable methods include a duration component.</p>
+             * <p>The duration, which is the total duration of purchasing or using cloud products. It is used when the corresponding billing method includes duration.</p>
              * 
              * <strong>example:</strong>
              * <p>24</p>
@@ -916,10 +953,10 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration unit. This is used in conjunction with ChargeDuration.</p>
+             * <p>The duration unit, used in conjunction with ChargeDuration.</p>
              * 
              * <strong>example:</strong>
-             * <p>Hours</p>
+             * <p>Hour</p>
              */
             public Builder chargeDurationUnit(String chargeDurationUnit) {
                 this.chargeDurationUnit = chargeDurationUnit;
@@ -927,7 +964,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the billing method. The value is returned based on the language of the request, such as Subscription or Pay-as-you-go. To filter records, use Subscription or PayAsYouGo.</p>
+             * <p>The display name of the billing method, returned in the requested language, such as Subscription or Pay-As-You-Go. Use Subscription or PayAsYouGo for filtering.</p>
              * 
              * <strong>example:</strong>
              * <p>Pay-as-you-go</p>
@@ -938,7 +975,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The commodity code. This is the unique identifier of a specific commodity under a cloud service.</p>
+             * <p>The commodity code, which is the unique identifier of a specific commodity under a cloud service.</p>
              * 
              * <strong>example:</strong>
              * <p>oss</p>
@@ -960,7 +997,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the transaction type. This identifies the transaction associated with the bill, such as new purchase, renewal, upgrade, downgrade, unsubscription, pay-as-you-go, or adjustment. Do not use the display name as the filter code for ConsumeType.</p>
+             * <p>The display name of the transaction type, which identifies the transaction corresponding to the bill, such as new purchase, renewal, upgrade, downgrade, unsubscription, pay-as-you-go, and adjustment. Do not use the display name as the ConsumeType filter code.</p>
              * 
              * <strong>example:</strong>
              * <p>Pay-as-you-go</p>
@@ -971,7 +1008,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cost category. This indicates the cost category and category value to which the record belongs. The value is returned as a string and can be empty. The specific content is subject to the bill record.</p>
+             * <p>The cost category, which indicates the cost category and category value that the record belongs to. It is returned as a string. The specific content is subject to the bill record and can be empty.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;business&quot;:&quot;commerce&quot;}</p>
@@ -993,7 +1030,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The currency of the amounts and prices.</p>
+             * <p>The currency corresponding to the amounts and prices.</p>
              * 
              * <strong>example:</strong>
              * <p>CNY</p>
@@ -1004,7 +1041,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The financial unit name. A financial unit is used to group or classify expenses and must be maintained by the user.</p>
+             * <p>The name of the financial unit. A financial unit is a unit used to group or classify expenses and must be maintained by the user.</p>
              * 
              * <strong>example:</strong>
              * <p>engineering</p>
@@ -1015,7 +1052,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the summary record. This is used as an opaque string and can be empty. This identifier may change when summary dimensions such as resource groups and tags change.</p>
+             * <p>The identifier of the summary record, used as an opaque string. It can be empty. This identifier may change when summary dimensions such as resource groups and tags change.</p>
              * 
              * <strong>example:</strong>
              * <p>example-split-summary-key</p>
@@ -1026,7 +1063,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID at the billing granularity. This is the dimension used for cost statistics and aggregation when the cloud service generates bills. This ID may differ from the resource ID.</p>
+             * <p>The instance ID at the billing granularity, which is the dimension for cost statistics and aggregation when a cloud service generates bills. It may differ from the resource ID.</p>
              * 
              * <strong>example:</strong>
              * <p>oss-cn-hangzhou-example</p>
@@ -1037,7 +1074,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource name. This is the custom name assigned to the cloud resource by the user. Whether this field has a value depends on whether the product and resource information can be obtained.</p>
+             * <p>The resource name, which is the custom name given to the cloud resource by the user. Whether it has a value depends on whether the product and resource information can be obtained.</p>
              * 
              * <strong>example:</strong>
              * <p>example-resource</p>
@@ -1048,7 +1085,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance specifications. This describes the specifications of the resource or billing item associated with the current record.</p>
+             * <p>The specifications, which describe the specifications of the resource or billing item associated with this record.</p>
              * 
              * <strong>example:</strong>
              * <p>example.spec</p>
@@ -1059,7 +1096,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public IP address. This field is returned only if the product supports it and the relevant resource information can be obtained.</p>
+             * <p>The public IP address. It is returned only when the product supports it and the relevant resource information can be obtained.</p>
              * 
              * <strong>example:</strong>
              * <p>192.0.2.10</p>
@@ -1070,7 +1107,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The private IP address. This field is returned only if the product supports it and the relevant resource information can be obtained.</p>
+             * <p>The private IP address. It is returned only when the product supports it and the relevant resource information can be obtained.</p>
              * 
              * <strong>example:</strong>
              * <p>10.0.0.10</p>
@@ -1081,10 +1118,10 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the line item type. This identifies the nature of the expense on the bill, such as subscription upfront fee, subscription unsubscription fee, pay-as-you-go fee, adjustment fee, or rounding fee. Do not use the display name as the filter code for LineItemType.</p>
+             * <p>The display name of the line item type, which identifies the nature of the expenses generated by the bill, such as subscription prepaid fees, subscription unsubscription fees, pay-as-you-go fees for cloud resources, adjustment fees, and round-down fees. Do not use the display name as the LineItemType filter code.</p>
              * 
              * <strong>example:</strong>
-             * <p>Pay-as-you-go fee</p>
+             * <p>Pay-as-you-go fees for cloud resources</p>
              */
             public Builder lineItemType(String lineItemType) {
                 this.lineItemType = lineItemType;
@@ -1092,7 +1129,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total list price. This is the total list price of the selected configuration.</p>
+             * <p>The total list price, which is the total list price of the selected configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1103,7 +1140,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The price unit. This is used in conjunction with ListUnitPrice.</p>
+             * <p>The price unit, used in conjunction with ListUnitPrice.</p>
              * 
              * <strong>example:</strong>
              * <p>CNY/GB</p>
@@ -1114,7 +1151,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list unit price on the official website. Whether this field has a value depends on the split bill and summary data. Do not multiply the total usage by a single unit price to recalculate all bills.</p>
+             * <p>The list price on the official website, which is the list unit price of the commodity. Whether it has a value depends on the split bill and summary data. Do not multiply the total usage by a unit price to recalculate all bills.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1125,7 +1162,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The product code. This is the unique identifier of a specific cloud service on Alibaba Cloud.</p>
+             * <p>The product code, which is the unique identifier of a specific cloud service on Alibaba Cloud.</p>
              * 
              * <strong>example:</strong>
              * <p>oss</p>
@@ -1139,7 +1176,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
              * <p>The product name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Object Storage Service</p>
+             * <p>Object Storage Service (OSS)</p>
              */
             public Builder productName(String productName) {
                 this.productName = productName;
@@ -1147,7 +1184,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discount amount. This is the total discount applied to the bill, including official website discounts and contract discounts.</p>
+             * <p>The discount amount, which is the total discount applied to the bill, including official website discounts and contract discounts.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1158,7 +1195,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The purchase configuration for billable items, which describes the configurations related to the billable item.</p>
+             * <p>The billable item configuration, which describes the configurations related to this billable item.</p>
              * 
              * <strong>example:</strong>
              * <p>Sample configuration</p>
@@ -1169,7 +1206,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region code. This is the code of the logical region where the cloud resource is located.</p>
+             * <p>The region code, which is the logical region code where the cloud resource is located.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -1180,7 +1217,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region name. This indicates the region selected when the order was placed.</p>
+             * <p>The region name, which indicates the region selected when the order was placed.</p>
              * 
              * <strong>example:</strong>
              * <p>China (Hangzhou)</p>
@@ -1191,10 +1228,10 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The payable amount, including tax. This is the actual amount the user must pay after all discounts, savings plan deductions, and coupons are applied. If all amount fields are populated, this value equals ListPrice minus SavingPlanDeductListPrice minus PromotionAmount minus CouponAmount. Use this field to verify expenses. If other amount fields are missing, do not treat null values as zeros to calculate the payable amount.</p>
+             * <p>The payable amount (tax-inclusive), which is the actual amount the user needs to pay after various discounts, savings plan deductions, and coupons are applied. When all amounts are complete, it equals ListPrice minus SavingPlanDeductListPrice minus PromotionAmount minus CouponAmount. Use this field for expense verification. If other amount fields are missing, do not treat null values as zero to calculate the payable amount.</p>
              * 
              * <strong>example:</strong>
-             * <p>85</p>
+             * <p>75</p>
              */
             public Builder requireAmount(String requireAmount) {
                 this.requireAmount = requireAmount;
@@ -1202,7 +1239,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group. This is the group to which the cloud resource belongs, as configured in the Resource Management console.</p>
+             * <p>The resource group, which is the group where cloud resources are placed as configured by the user in the Resource Management console.</p>
              * 
              * <strong>example:</strong>
              * <p>production</p>
@@ -1213,7 +1250,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ID. This is the identifier used to uniquely identify a resource in a cloud service.</p>
+             * <p>The resource ID, which is the identifier used to uniquely identify a resource in a cloud service.</p>
              * 
              * <strong>example:</strong>
              * <p>example-bucket</p>
@@ -1224,7 +1261,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource ownership account. This is the ID of the account that actually uses the resource, which may differ from the purchasing account.</p>
+             * <p>The ID of the resource ownership account, which is the ID of the account that actually uses the resource. It may differ from the purchaser account.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123456</p>
@@ -1246,7 +1283,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the purchasing account. This is the ID of the account that purchased the resource.</p>
+             * <p>The ID of the resource purchaser account, which is the ID of the account that purchased the resource.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123456</p>
@@ -1257,7 +1294,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the purchasing account.</p>
+             * <p>The name of the resource purchaser account.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="mailto:buyer@example.com">buyer@example.com</a></p>
@@ -1268,7 +1305,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource tag. This is the custom tag added to the Alibaba Cloud resource. The value is returned as a string and can be empty.</p>
+             * <p>The resource tag, which is a custom tag applied to Alibaba Cloud resources by the user. It is returned as a string and can be empty.</p>
              * 
              * <strong>example:</strong>
              * <p>env prod</p>
@@ -1279,7 +1316,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The savings plan deduction amount. This is the committed spend consumed by the savings plan itself. This field has a different meaning from SavingPlanDeductListPrice. The two fields are not interchangeable, and this amount must not be deducted from the payable amount again.</p>
+             * <p>The savings plan deduction amount, which is the committed spend consumed by the savings plan itself. It has a different meaning from SavingPlanDeductListPrice, cannot be used interchangeably, and should not be deducted from the payable amount again.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1290,7 +1327,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total list price deducted by the savings plan. This is the total list price of the pay-as-you-go cloud resources that are offset by the savings plan.</p>
+             * <p>The list price deducted by subscriptions, which is the total list price of pay-as-you-go cloud resources deducted when subscriptions (savings plans) are applied.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1301,7 +1338,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service entity. This is the name of the company that provides the product or service. Alibaba Cloud offers a wide range of products, and some products may be provided by different companies.</p>
+             * <p>The service entity, which is the name of the company that provides the product or service. Alibaba Cloud sells a wide range of products, and some products may be provided by different companies.</p>
              * 
              * <strong>example:</strong>
              * <p>Sample service entity</p>
@@ -1312,7 +1349,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The split item ID. This is the code that corresponds to the specific split granularity of the bill. For example, if OSS is split by bucket, this is the bucket code. This field may be empty for records that are not split.</p>
+             * <p>The split item ID, which is the code corresponding to the specific split granularity of the bill. For example, when OSS is split by bucket, this is the bucket code. It may be empty for records that are not split.</p>
              * 
              * <strong>example:</strong>
              * <p>example-bucket</p>
@@ -1323,7 +1360,7 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The split item name. This is the name that corresponds to the specific split granularity of the bill.</p>
+             * <p>The split item name, which is the name corresponding to the specific split granularity of the bill.</p>
              * 
              * <strong>example:</strong>
              * <p>example-bucket</p>
@@ -1334,7 +1371,18 @@ public class ListSplitSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone. A display name may be returned.</p>
+             * <p>The total list price deducted by subscriptions, which is the sum of the list prices deducted by SPNs and amount-based credits.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
+             */
+            public Builder subscriptionDeductGrossAmount(String subscriptionDeductGrossAmount) {
+                this.subscriptionDeductGrossAmount = subscriptionDeductGrossAmount;
+                return this;
+            }
+
+            /**
+             * <p>The zone. The display name may be returned.</p>
              * 
              * <strong>example:</strong>
              * <p>China (Hangzhou) Zone I</p>
