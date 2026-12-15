@@ -75,7 +75,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -143,6 +143,9 @@ public class ListDataIngestionsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("NormalizationRuleId")
         private String normalizationRuleId;
 
+        @com.aliyun.core.annotation.NameInMap("ProductId")
+        private String productId;
+
         @com.aliyun.core.annotation.NameInMap("RealtimeDataSourceId")
         private String realtimeDataSourceId;
 
@@ -171,6 +174,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             this.dataSourceId = builder.dataSourceId;
             this.normalizationRuleEditable = builder.normalizationRuleEditable;
             this.normalizationRuleId = builder.normalizationRuleId;
+            this.productId = builder.productId;
             this.realtimeDataSourceId = builder.realtimeDataSourceId;
             this.scanDataSourceId = builder.scanDataSourceId;
             this.streamJobId = builder.streamJobId;
@@ -291,6 +295,13 @@ public class ListDataIngestionsResponseBody extends TeaModel {
         }
 
         /**
+         * @return productId
+         */
+        public String getProductId() {
+            return this.productId;
+        }
+
+        /**
          * @return realtimeDataSourceId
          */
         public String getRealtimeDataSourceId() {
@@ -334,6 +345,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             private String dataSourceId; 
             private Boolean normalizationRuleEditable; 
             private String normalizationRuleId; 
+            private String productId; 
             private String realtimeDataSourceId; 
             private String scanDataSourceId; 
             private String streamJobId; 
@@ -358,6 +370,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
                 this.dataSourceId = model.dataSourceId;
                 this.normalizationRuleEditable = model.normalizationRuleEditable;
                 this.normalizationRuleId = model.normalizationRuleId;
+                this.productId = model.productId;
                 this.realtimeDataSourceId = model.realtimeDataSourceId;
                 this.scanDataSourceId = model.scanDataSourceId;
                 this.streamJobId = model.streamJobId;
@@ -398,7 +411,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data ingestion ID.</p>
+             * <p>The ID of the data ingestion.</p>
              * 
              * <strong>example:</strong>
              * <p>alibaba_cloud_sas_netstat_ingestion_173326*******</p>
@@ -451,7 +464,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data ingestion exception status code.</p>
+             * <p>The status code for the abnormal data ingestion state.</p>
              * 
              * <strong>example:</strong>
              * <p>UserUnauthorized</p>
@@ -477,7 +490,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data ingestion template ID.</p>
+             * <p>The ID of the data ingestion template.</p>
              * 
              * <strong>example:</strong>
              * <p>alibaba_cloud_sas_netstat_ingestion</p>
@@ -514,7 +527,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data source ID.</p>
+             * <p>The ID of the data source.</p>
              * 
              * <strong>example:</strong>
              * <p>ds-scpfegri73oyoknbc90c</p>
@@ -536,7 +549,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The normalization rule ID.</p>
+             * <p>The ID of the normalization rule.</p>
              * 
              * <strong>example:</strong>
              * <p>nr-0aywiqdtaqdvwac7xkbjsf3a</p>
@@ -547,7 +560,18 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data source ID in real-time mode.</p>
+             * <p>The product ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>alibaba_cloud_sas</p>
+             */
+            public Builder productId(String productId) {
+                this.productId = productId;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the data source in real-time mode.</p>
              * 
              * <strong>example:</strong>
              * <p>ds-scpfegri73oyoknbc90c</p>
@@ -558,7 +582,7 @@ public class ListDataIngestionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data source ID in scan mode.</p>
+             * <p>The ID of the data source in scan mode.</p>
              * 
              * <strong>example:</strong>
              * <p>ds-scpfegri73oyoknbc90c</p>
