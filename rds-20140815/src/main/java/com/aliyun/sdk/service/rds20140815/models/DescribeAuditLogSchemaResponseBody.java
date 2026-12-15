@@ -288,7 +288,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The summary of the service field policy and the current lake capability version. Re-obtain this information after it changes.</p>
+         * <p>The summary of the service field policy and the current data lake capability version. Re-obtain this value after it changes.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -310,7 +310,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The logical table name of SQL asset details.</p>
+         * <p>The logical table name for SQL analysis details.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -321,7 +321,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of aggregate metrics.</p>
+         * <p>The maximum number of aggregate measures.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -332,7 +332,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of aggregate results.</p>
+         * <p>The maximum number of aggregate result rows.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -365,7 +365,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum total number of list filter values in the entire request.</p>
+         * <p>The maximum total number of filter values in the IN list for the entire request.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -453,7 +453,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The aggregate functions that allow attached filters.</p>
+         * <p>The aggregate functions that allow an attached filter.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;example&quot;]</p>
@@ -475,7 +475,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether dry-run queries are supported.</p>
+         * <p>Indicates whether dry-run query estimation is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -486,7 +486,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the source fields required for NodeId queries in MySQL clusters are available. This applies only to QueryAuditLogs and AggregateAuditLogs.</p>
+         * <p>Indicates whether the source fields required for MySQL cluster NodeId queries are available. This applies only to QueryAuditLogs and AggregateAuditLogs.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -744,7 +744,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the column can be used as a grouping dimension. This cannot be inferred from Aggregatable.</p>
+             * <p>Indicates whether the column can be used as a grouping dimension. You cannot infer this from Aggregatable.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -821,7 +821,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The aggregate functions allowed for the field. This cannot be inferred from the global function list.</p>
+             * <p>The aggregate functions allowed for the field. You cannot infer this from the global function list.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;example&quot;]</p>
@@ -832,7 +832,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The supported filter operators for the field. You cannot use arbitrary operators just because the field is readable.</p>
+             * <p>The filter operators supported by the field. You cannot use arbitrary operators just because the field is readable.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;EQ&quot;]</p>

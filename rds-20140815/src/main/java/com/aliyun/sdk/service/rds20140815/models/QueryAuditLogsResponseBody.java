@@ -256,7 +256,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The estimated number of bytes to be scanned. This is returned during a dry run.</p>
+         * <p>The estimated number of bytes to scan. This is returned only during a dry run.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -267,7 +267,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of records to return for this query.</p>
+         * <p>The maximum number of records returned for this query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -278,7 +278,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cursor for the next page. An empty value indicates that no more data is available.</p>
+         * <p>The token for the next page. An empty value indicates that no more data is available.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-token-from-previous-response</p>
@@ -300,7 +300,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of SQL asset detail records. Each record is a dynamic key-value structure, and the field types are defined by the columns with the same names in Columns.</p>
+         * <p>The list of SQL analysis detail records. Each record uses a dynamic key-value structure, and field types are defined by the corresponding columns in Columns.</p>
          * 
          * <strong>example:</strong>
          * <p>[{}]</p>
@@ -333,7 +333,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The snapshot ID used for the detail pagination chain in this request. Subsequent pages maintain the same snapshot ID.</p>
+         * <p>The snapshot ID used for the detail pagination chain in this request. Subsequent pages use the same snapshot ID.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -355,7 +355,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the result is truncated.</p>
+         * <p>Indicates whether the results are truncated.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -366,7 +366,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of warning messages.</p>
+         * <p>The list of warnings.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;example&quot;]</p>
@@ -513,7 +513,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.</p>
+             * <p>The legacy aggregation capability flag. Grouping is determined by Groupable, and aggregate functions are determined by SupportedAggregateFunctions for this column.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -535,7 +535,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the column can be used as a filter field. This is also subject to the limitations of SupportedOperators.</p>
+             * <p>Indicates whether the column can be used as a filter field. This is also constrained by SupportedOperators.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -546,7 +546,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the field. The original name returned by the current schema is used during the query.</p>
+             * <p>The field name. The original name defined in the current schema is used for queries.</p>
              * 
              * <strong>example:</strong>
              * <p>account</p>
@@ -579,7 +579,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.</p>
+             * <p>The filter operators supported by this field. Not all operators can be used simply because the field is readable.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;EQ&quot;]</p>
@@ -590,7 +590,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The logical type of the field. Values such as numbers, booleans, timestamps, and nulls are processed based on this type.</p>
+             * <p>The logical type of the field. Numerical, Boolean, time, and null values are processed based on this type.</p>
              * 
              * <strong>example:</strong>
              * <p>string</p>
@@ -686,7 +686,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The committed data watermark in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.</p>
+             * <p>The committed data watermark in ISO 8601 format. If this time is earlier than the request end time, the entire window cannot be considered complete.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-01T00:00:00Z</p>
@@ -708,7 +708,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the most recent event in the currently visible data, in ISO 8601 format. This value may be empty.</p>
+             * <p>The time of the latest event in the currently visible data, in ISO 8601 format. This value may be null.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-01T00:00:00Z</p>
@@ -719,7 +719,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current data completeness status. Combine this with CompleteThrough to determine window coverage. The status itself does not prove end-to-end zero loss.</p>
+             * <p>The current data completeness status. Combine this with CompleteThrough to determine window coverage. The status alone does not guarantee end-to-end zero data loss.</p>
              * 
              * <strong>example:</strong>
              * <p>READY</p>
@@ -837,7 +837,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of bytes scanned by this query. This is not equal to the number of bytes returned or downloaded.</p>
+             * <p>The number of bytes scanned in this query. This value does not equal the number of bytes returned or downloaded.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -848,7 +848,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows scanned by this query. This is not equal to the number of rows returned.</p>
+             * <p>The number of rows scanned in this query. This value does not equal the number of rows returned.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

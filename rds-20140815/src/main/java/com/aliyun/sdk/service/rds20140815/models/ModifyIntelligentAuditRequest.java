@@ -117,7 +117,7 @@ public class ModifyIntelligentAuditRequest extends Request {
         } 
 
         /**
-         * <p>The number of days to retain SQL asset details. If omitted, the existing configuration is retained. Default value when enabled for the first time: 7.</p>
+         * <p>The retention period of SQL analysis logs, in days. When you enable the feature through the API for the first time, the default value is 7 days. When you modify an existing configuration, omitting this parameter retains the original setting.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -129,10 +129,10 @@ public class ModifyIntelligentAuditRequest extends Request {
         }
 
         /**
-         * <p>The SQL asset switch. Valid values:</p>
+         * <p>The SQL analysis switch. Valid values:</p>
          * <ul>
-         * <li><strong>enable</strong>: Enables the SQL asset.</li>
-         * <li><strong>disable</strong>: Disables the SQL asset.</li>
+         * <li><strong>enable</strong>: enables SQL analysis.</li>
+         * <li><strong>disable</strong>: disables SQL analysis.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -159,10 +159,10 @@ public class ModifyIntelligentAuditRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to retain legacy SLS SQL asset delivery. If omitted, the existing configuration is retained. Default value when enabled for the first time: <strong>true</strong>. Valid values:</p>
+         * <p>Specifies whether to retain the legacy Simple Log Service (SLS) audit log delivery. If this parameter is omitted, the existing configuration is retained. Default value for first-time enabling: <strong>true</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Retains legacy SLS SQL asset delivery.</li>
-         * <li><strong>false</strong>: Does not retain legacy SLS SQL asset delivery.</li>
+         * <li><strong>true</strong>: retains the legacy SLS audit log delivery.</li>
+         * <li><strong>false</strong>: does not retain the legacy SLS audit log delivery.</li>
          * </ul>
          * 
          * <strong>example:</strong>

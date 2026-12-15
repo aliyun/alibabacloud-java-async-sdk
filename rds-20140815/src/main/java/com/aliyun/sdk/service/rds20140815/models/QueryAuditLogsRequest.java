@@ -242,7 +242,7 @@ public class QueryAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The list of returned fields.</p>
+         * <p>The list of fields to return.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;account&quot;,&quot;db_name&quot;,&quot;sql_command_type&quot;]</p>
@@ -255,7 +255,7 @@ public class QueryAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.</p>
+         * <p>The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;,&quot;Filters&quot;:[{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;}],&quot;Values&quot;:[&quot;example_user&quot;]}</p>
@@ -317,7 +317,7 @@ public class QueryAuditLogsRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.</p>
+         * <p>The ID of the region where the instance resides. The request uses the RDS endpoint of this region.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -415,7 +415,7 @@ public class QueryAuditLogsRequest extends Request {
             } 
 
             /**
-             * <p>The field name allowed by the current schema. This field is not used by logical filter operators.</p>
+             * <p>The field name allowed by the current schema. This field is not used by logical Filter operators.</p>
              * 
              * <strong>example:</strong>
              * <p>account</p>
@@ -426,7 +426,7 @@ public class QueryAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The filter operator. Use the SupportedOperators of this field in the current schema. Logical conditions only support one level of scalar subconditions.</p>
+             * <p>The filter operator. Use the SupportedOperators of the field in the current schema. Logical conditions support only one level of scalar subconditions.</p>
              * 
              * <strong>example:</strong>
              * <p>EQ</p>
@@ -437,7 +437,7 @@ public class QueryAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The value used for single-value filtering, encoded as a string according to the field type. It is not used for IN, NOT_IN, or BETWEEN.</p>
+             * <p>The value used for single-value filtering, encoded as a string according to the field type. This is not used for IN, NOT_IN, or BETWEEN.</p>
              * 
              * <strong>example:</strong>
              * <p>example_user</p>
@@ -671,7 +671,7 @@ public class QueryAuditLogsRequest extends Request {
             }
 
             /**
-             * <p>The sort field.</p>
+             * <p>The field by which to sort.</p>
              * 
              * <strong>example:</strong>
              * <p>account</p>

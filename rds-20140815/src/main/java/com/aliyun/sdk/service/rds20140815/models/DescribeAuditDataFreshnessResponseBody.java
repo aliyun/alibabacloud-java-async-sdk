@@ -104,7 +104,7 @@ public class DescribeAuditDataFreshnessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The last check time.</p>
+         * <p>The time of the last check.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T00:00:00Z</p>
@@ -115,7 +115,7 @@ public class DescribeAuditDataFreshnessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The last successful data lake ingestion time.</p>
+         * <p>The time of the last successful data lake ingestion.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T00:00:00Z</p>
