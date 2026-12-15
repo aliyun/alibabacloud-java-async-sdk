@@ -93,7 +93,7 @@ public class AppAiStaff extends TeaModel {
         } 
 
         /**
-         * <p>The employee ID.</p>
+         * <p>The staff ID.</p>
          * 
          * <strong>example:</strong>
          * <p>370196</p>
@@ -104,7 +104,10 @@ public class AppAiStaff extends TeaModel {
         }
 
         /**
-         * <p>The employee name.</p>
+         * <p>The staff name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Website customer service assistant</p>
          */
         public Builder staffName(String staffName) {
             this.staffName = staffName;
@@ -112,7 +115,10 @@ public class AppAiStaff extends TeaModel {
         }
 
         /**
-         * <p>The employee type.</p>
+         * <p>The staff type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SALE_ASSISTANT</p>
          */
         public Builder staffType(String staffType) {
             this.staffType = staffType;

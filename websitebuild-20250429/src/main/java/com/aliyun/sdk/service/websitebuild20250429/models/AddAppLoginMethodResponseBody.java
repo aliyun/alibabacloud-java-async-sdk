@@ -184,7 +184,7 @@ public class AddAppLoginMethodResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The access denial details returned by the gateway, which is typically a JSON string. This is used only when authentication fails and the gateway provides details.</p>
+         * <p>The access denial details returned by the gateway, typically a JSON string. This parameter is used only when authentication fails and the gateway provides details.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -195,7 +195,7 @@ public class AddAppLoginMethodResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.</p>
+         * <p>Specifies whether the error response allows retries. If true is returned, you can determine whether to retry based on the error message.</p>
          */
         public Builder allowRetry(Boolean allowRetry) {
             this.allowRetry = allowRetry;
@@ -228,7 +228,7 @@ public class AddAppLoginMethodResponseBody extends TeaModel {
          * <p>The dynamic error message returned in the response, which is used to supplement the error context.</p>
          * 
          * <strong>example:</strong>
-         * <p>The BizId parameter is invalid</p>
+         * <p>Invalid BizId parameter</p>
          */
         public Builder dynamicMessage(String dynamicMessage) {
             this.dynamicMessage = dynamicMessage;
@@ -236,7 +236,7 @@ public class AddAppLoginMethodResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of parameters for the error message. This is returned only when the error response contains parameters.</p>
+         * <p>The list of parameters for the error message. This parameter is returned only when the error response contains parameters.</p>
          */
         public Builder errorArgs(java.util.List<?> errorArgs) {
             this.errorArgs = errorArgs;
@@ -244,7 +244,7 @@ public class AddAppLoginMethodResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The registered login method, which includes the login method ID, type, masked login identifier, and registration time.</p>
+         * <p>The registered logon method, which includes the logon method ID, type, masked logon identifier, and registration time.</p>
          */
         public Builder module(Module module) {
             this.module = module;
@@ -252,7 +252,7 @@ public class AddAppLoginMethodResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the API request, which is used to associate request logs and troubleshoot issues.</p>
+         * <p>The unique identifier of the API request, which is used to correlate request logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>6C6B99AC-39EC-5350-874C-204128C905E6</p>
@@ -277,7 +277,7 @@ public class AddAppLoginMethodResponseBody extends TeaModel {
          * <p>The root cause error description returned in the response for issue troubleshooting.</p>
          * 
          * <strong>example:</strong>
-         * <p>System exception</p>
+         * <p>System error</p>
          */
         public Builder rootErrorMsg(String rootErrorMsg) {
             this.rootErrorMsg = rootErrorMsg;
@@ -377,7 +377,7 @@ public class AddAppLoginMethodResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the login method was added, in ISO 8601 format.</p>
+             * <p>The registration time in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-06T08:40:00Z</p>
@@ -388,7 +388,7 @@ public class AddAppLoginMethodResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The application login method ID.</p>
+             * <p>The application logon method ID.</p>
              * 
              * <strong>example:</strong>
              * <p>45d2f3e5-e67c-4fa9-81b4-b475cb9e843e</p>
@@ -399,7 +399,7 @@ public class AddAppLoginMethodResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The masked login identifier. For mobile phone numbers, only the first three and last four digits are displayed.</p>
+             * <p>The masked logon identifier. For a mobile phone number, only the first three digits and the last four digits are displayed.</p>
              * 
              * <strong>example:</strong>
              * <p>138****0000</p>
@@ -410,7 +410,7 @@ public class AddAppLoginMethodResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The login method type. The initial version supports PHONE_OTP.</p>
+             * <p>The logon method type. The initial version supports PHONE_OTP.</p>
              * 
              * <strong>example:</strong>
              * <p>PHONE_OTP</p>

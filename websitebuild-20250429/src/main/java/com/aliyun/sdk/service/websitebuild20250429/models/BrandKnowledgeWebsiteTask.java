@@ -29,14 +29,23 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("CaptureScope")
     private String captureScope;
 
+    @com.aliyun.core.annotation.NameInMap("DeadlineAt")
+    private String deadlineAt;
+
     @com.aliyun.core.annotation.NameInMap("Description")
     private String description;
+
+    @com.aliyun.core.annotation.NameInMap("ErrorCode")
+    private String errorCode;
 
     @com.aliyun.core.annotation.NameInMap("ErrorMessage")
     private String errorMessage;
 
     @com.aliyun.core.annotation.NameInMap("Evidence")
     private java.util.List<BrandKnowledgeProfileEvidence> evidence;
+
+    @com.aliyun.core.annotation.NameInMap("IdentifierList")
+    private java.util.List<String> identifierList;
 
     @com.aliyun.core.annotation.NameInMap("ImportStatus")
     private String importStatus;
@@ -68,6 +77,12 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("ResearchJson")
     private String researchJson;
 
+    @com.aliyun.core.annotation.NameInMap("ResearchReason")
+    private String researchReason;
+
+    @com.aliyun.core.annotation.NameInMap("ResearchStatus")
+    private String researchStatus;
+
     @com.aliyun.core.annotation.NameInMap("SourceDomainType")
     private String sourceDomainType;
 
@@ -85,9 +100,12 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         this.analysisStatus = builder.analysisStatus;
         this.brandName = builder.brandName;
         this.captureScope = builder.captureScope;
+        this.deadlineAt = builder.deadlineAt;
         this.description = builder.description;
+        this.errorCode = builder.errorCode;
         this.errorMessage = builder.errorMessage;
         this.evidence = builder.evidence;
+        this.identifierList = builder.identifierList;
         this.importStatus = builder.importStatus;
         this.knowledgeBaseId = builder.knowledgeBaseId;
         this.latestAnalysisStatus = builder.latestAnalysisStatus;
@@ -98,6 +116,8 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         this.platformFallback = builder.platformFallback;
         this.refreshMaterialId = builder.refreshMaterialId;
         this.researchJson = builder.researchJson;
+        this.researchReason = builder.researchReason;
+        this.researchStatus = builder.researchStatus;
         this.sourceDomainType = builder.sourceDomainType;
         this.sourceUrl = builder.sourceUrl;
         this.status = builder.status;
@@ -145,10 +165,24 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
     }
 
     /**
+     * @return deadlineAt
+     */
+    public String getDeadlineAt() {
+        return this.deadlineAt;
+    }
+
+    /**
      * @return description
      */
     public String getDescription() {
         return this.description;
+    }
+
+    /**
+     * @return errorCode
+     */
+    public String getErrorCode() {
+        return this.errorCode;
     }
 
     /**
@@ -163,6 +197,13 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
      */
     public java.util.List<BrandKnowledgeProfileEvidence> getEvidence() {
         return this.evidence;
+    }
+
+    /**
+     * @return identifierList
+     */
+    public java.util.List<String> getIdentifierList() {
+        return this.identifierList;
     }
 
     /**
@@ -236,6 +277,20 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
     }
 
     /**
+     * @return researchReason
+     */
+    public String getResearchReason() {
+        return this.researchReason;
+    }
+
+    /**
+     * @return researchStatus
+     */
+    public String getResearchStatus() {
+        return this.researchStatus;
+    }
+
+    /**
      * @return sourceDomainType
      */
     public String getSourceDomainType() {
@@ -268,9 +323,12 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         private String analysisStatus; 
         private String brandName; 
         private String captureScope; 
+        private String deadlineAt; 
         private String description; 
+        private String errorCode; 
         private String errorMessage; 
         private java.util.List<BrandKnowledgeProfileEvidence> evidence; 
+        private java.util.List<String> identifierList; 
         private String importStatus; 
         private String knowledgeBaseId; 
         private String latestAnalysisStatus; 
@@ -281,6 +339,8 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         private Boolean platformFallback; 
         private String refreshMaterialId; 
         private String researchJson; 
+        private String researchReason; 
+        private String researchStatus; 
         private String sourceDomainType; 
         private String sourceUrl; 
         private String status; 
@@ -294,9 +354,12 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
             this.analysisStatus = model.analysisStatus;
             this.brandName = model.brandName;
             this.captureScope = model.captureScope;
+            this.deadlineAt = model.deadlineAt;
             this.description = model.description;
+            this.errorCode = model.errorCode;
             this.errorMessage = model.errorMessage;
             this.evidence = model.evidence;
+            this.identifierList = model.identifierList;
             this.importStatus = model.importStatus;
             this.knowledgeBaseId = model.knowledgeBaseId;
             this.latestAnalysisStatus = model.latestAnalysisStatus;
@@ -307,6 +370,8 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
             this.platformFallback = model.platformFallback;
             this.refreshMaterialId = model.refreshMaterialId;
             this.researchJson = model.researchJson;
+            this.researchReason = model.researchReason;
+            this.researchStatus = model.researchStatus;
             this.sourceDomainType = model.sourceDomainType;
             this.sourceUrl = model.sourceUrl;
             this.status = model.status;
@@ -314,7 +379,7 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         } 
 
         /**
-         * <p>The brand analysis result generated by this task.</p>
+         * <p>The brand analysis result generated by the current task.</p>
          */
         public Builder analysis(BrandKnowledgeProfileAnalysis analysis) {
             this.analysis = analysis;
@@ -344,7 +409,7 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         }
 
         /**
-         * <p>The web page capture scope.</p>
+         * <p>The web page reading scope.</p>
          * 
          * <strong>example:</strong>
          * <p>SPECIFIED_URLS</p>
@@ -355,7 +420,18 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         }
 
         /**
-         * <p>The brief description of the brand or collection object.</p>
+         * <p>The absolute deadline for GEO research, which is 60 seconds from acceptance in ISO-8601 format. Refreshing and retrying queries do not reset this deadline.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-11T04:00:00Z</p>
+         */
+        public Builder deadlineAt(String deadlineAt) {
+            this.deadlineAt = deadlineAt;
+            return this;
+        }
+
+        /**
+         * <p>The description of the brand or collection object.</p>
          * 
          * <strong>example:</strong>
          * <p>Provides software services for enterprises</p>
@@ -366,7 +442,18 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         }
 
         /**
-         * <p>The error message displayed upon failure.</p>
+         * <p>The stable error code for the current failed phase. This field is empty when the task is successful or in progress.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>GEO_BRAND_OFFICIAL_SITE_UNREADABLE</p>
+         */
+        public Builder errorCode(String errorCode) {
+            this.errorCode = errorCode;
+            return this;
+        }
+
+        /**
+         * <p>The error message displayed when the task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>Web page fetch failed</p>
@@ -385,6 +472,17 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         }
 
         /**
+         * <p>The brand identifiers confirmed by GEO lightweight research. This field is empty for non-GEO tasks.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;Example Technology&quot;]</p>
+         */
+        public Builder identifierList(java.util.List<String> identifierList) {
+            this.identifierList = identifierList;
+            return this;
+        }
+
+        /**
          * <p>The import status of the web page material.</p>
          * 
          * <strong>example:</strong>
@@ -396,7 +494,7 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         }
 
         /**
-         * <p>The brand knowledge base ID.</p>
+         * <p>The ID of the brand knowledge base.</p>
          * 
          * <strong>example:</strong>
          * <p>bkb_example001</p>
@@ -407,7 +505,7 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         }
 
         /**
-         * <p>The latest brand analysis status of the knowledge base.</p>
+         * <p>The latest brand analysis status for the knowledge base.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCEEDED</p>
@@ -418,7 +516,7 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         }
 
         /**
-         * <p>The latest web page fetch status of the knowledge base.</p>
+         * <p>The latest web page fetch status for the knowledge base.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCEEDED</p>
@@ -429,7 +527,7 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         }
 
         /**
-         * <p>The latest material import status of the knowledge base.</p>
+         * <p>The latest material import status for the knowledge base.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCEEDED</p>
@@ -440,7 +538,7 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         }
 
         /**
-         * <p>The list of web page information discovered or processed in this session.</p>
+         * <p>The list of web page information discovered or processed in the current task.</p>
          */
         public Builder pages(java.util.List<BrandKnowledgeWebsitePage> pages) {
             this.pages = pages;
@@ -459,7 +557,7 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         }
 
         /**
-         * <p>The platform fallback status, indicating that the platform display domain name was used because all custom domain names were inaccessible.</p>
+         * <p>Indicates whether the system has switched to the platform display domain name because all custom domain names are inaccessible.</p>
          */
         public Builder platformFallback(Boolean platformFallback) {
             this.platformFallback = platformFallback;
@@ -467,7 +565,7 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         }
 
         /**
-         * <p>The ID of the material associated with the task to be re-fetched.</p>
+         * <p>The ID of the material associated with the task to refresh.</p>
          * 
          * <strong>example:</strong>
          * <p>bkm_example001</p>
@@ -478,7 +576,7 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         }
 
         /**
-         * <p>The public research conclusion JSON, which includes brand identity, business, competitor clues, unknowns, and the source page IDs for this session.</p>
+         * <p>The public research conclusion JSON, which includes brand identity, business, competitor clues, unknowns, and the source page IDs for the current task.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;brandName&quot;:&quot;Example Technology&quot;,&quot;description&quot;:&quot;Provides collaboration software for enterprises&quot;,&quot;competitors&quot;:[],&quot;unknowns&quot;:[],&quot;sourcePageIds&quot;:[&quot;page_example001&quot;]}</p>
@@ -489,7 +587,29 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         }
 
         /**
-         * <p>The public domain name type finally selected for this session, such as CUSTOM or PLATFORM_PREFIX.</p>
+         * <p>The brief reason or insufficient information prompt for GEO research, excluding web page snippets.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>The main business is confirmed, but no verifiable company entity name has been found yet</p>
+         */
+        public Builder researchReason(String researchReason) {
+            this.researchReason = researchReason;
+            return this;
+        }
+
+        /**
+         * <p>The GEO lightweight research status. Valid values: PENDING, RUNNING, FOUND, PARTIAL, NOT_FOUND, AMBIGUOUS, TIMEOUT, or FAILED.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PARTIAL</p>
+         */
+        public Builder researchStatus(String researchStatus) {
+            this.researchStatus = researchStatus;
+            return this;
+        }
+
+        /**
+         * <p>The public domain name type finally selected for the current task. Valid values: CUSTOM or PLATFORM_PREFIX.</p>
          * 
          * <strong>example:</strong>
          * <p>CUSTOM</p>
@@ -522,7 +642,7 @@ public class BrandKnowledgeWebsiteTask extends TeaModel {
         }
 
         /**
-         * <p>The task ID used to query the processing progress.</p>
+         * <p>The task ID, which is used to query the processing progress.</p>
          * 
          * <strong>example:</strong>
          * <p>bwb_example001</p>

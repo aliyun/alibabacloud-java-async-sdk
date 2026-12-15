@@ -94,6 +94,9 @@ public class AppServiceGroup extends TeaModel {
 
         /**
          * <p>The name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Website delivery service group</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -102,6 +105,9 @@ public class AppServiceGroup extends TeaModel {
 
         /**
          * <p>The QR code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example.com/qrcode/website-delivery.png">https://example.com/qrcode/website-delivery.png</a></p>
          */
         public Builder qrCode(String qrCode) {
             this.qrCode = qrCode;

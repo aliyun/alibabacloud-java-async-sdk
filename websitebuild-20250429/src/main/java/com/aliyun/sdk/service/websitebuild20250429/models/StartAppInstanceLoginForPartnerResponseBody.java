@@ -195,7 +195,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the error response allows retries. If true is returned, you can determine whether to retry based on the error message.</p>
+         * <p>Indicates whether retries are allowed for error responses. If true is returned, you can decide whether to retry based on the error message.</p>
          */
         public Builder allowRetry(Boolean allowRetry) {
             this.allowRetry = allowRetry;
@@ -203,7 +203,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The application name carried in the response, used to locate the service that generated the response.</p>
+         * <p>The application name returned in the response, used to locate the service that generated the response.</p>
          * 
          * <strong>example:</strong>
          * <p>msea-app-builder</p>
@@ -214,7 +214,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic error code carried in the response, used to supplement error diagnostics.</p>
+         * <p>The dynamic error code returned in the response, used to supplement error diagnostics.</p>
          * 
          * <strong>example:</strong>
          * <p>INVALID_ARGUMENT</p>
@@ -225,7 +225,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic error message carried in the response, used to supplement the error context.</p>
+         * <p>The dynamic error message returned in the response, used to supplement error context.</p>
          * 
          * <strong>example:</strong>
          * <p>The BizId parameter is invalid</p>
@@ -236,7 +236,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of parameters for the error message. Returned only when the error response carries parameters.</p>
+         * <p>The parameter list of the error message. Returned only when the error response carries parameters.</p>
          */
         public Builder errorArgs(java.util.List<?> errorArgs) {
             this.errorArgs = errorArgs;
@@ -244,7 +244,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The logon initiation result, which returns a flow or a challenge based on the selected mode.</p>
+         * <p>The logon initiation result. Returns a flow or a challenge based on the selected mode.</p>
          */
         public Builder module(Module module) {
             this.module = module;
@@ -263,7 +263,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The root cause error code carried in the response for issue troubleshooting.</p>
+         * <p>The root cause error code returned in the response for issue troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>SYSTEM.ERROR</p>
@@ -274,7 +274,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The root cause error description carried in the response for issue troubleshooting.</p>
+         * <p>The root cause error description returned in the response for issue troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>System exception</p>
@@ -285,7 +285,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The synchronous execution flag in the common response. Refer to Module for the business processing result.</p>
+         * <p>The synchronous execution flag in the common response. Check Module for the business processing result.</p>
          */
         public Builder synchro(Boolean synchro) {
             this.synchro = synchro;
@@ -388,7 +388,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The validity period of the challenge in seconds.</p>
+             * <p>The challenge validity period in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>300</p>
@@ -399,7 +399,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of seconds to wait before resending the verification code.</p>
+             * <p>The wait time in seconds before the verification code can be resent.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -410,7 +410,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The logon method type. The initial version supports PHONE_OTP.</p>
+             * <p>The logon method type. The first version supports PHONE_OTP.</p>
              * 
              * <strong>example:</strong>
              * <p>PHONE_OTP</p>
@@ -509,7 +509,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returns CONTINUE for v2, and CHALLENGE_REQUIRED upon success in legacy mode.</p>
+             * <p>The status. Returns CONTINUE for v2 and CHALLENGE_REQUIRED upon success in legacy mode.</p>
              * 
              * <strong>example:</strong>
              * <p>CONTINUE</p>

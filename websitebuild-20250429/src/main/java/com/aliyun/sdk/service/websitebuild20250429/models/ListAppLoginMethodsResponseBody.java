@@ -281,7 +281,7 @@ public class ListAppLoginMethodsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of currently valid logon methods and the allowed registration types for the instance.</p>
+         * <p>The list of currently valid logon methods and allowed registration types for the instance.</p>
          */
         public Builder module(Module module) {
             this.module = module;
@@ -528,7 +528,7 @@ public class ListAppLoginMethodsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of valid logon methods. An empty array is returned if no methods are available.</p>
+             * <p>The list of valid logon methods. An empty array is returned if no methods are currently available.</p>
              */
             public Builder loginMethods(java.util.List<LoginMethods> loginMethods) {
                 this.loginMethods = loginMethods;
@@ -536,7 +536,7 @@ public class ListAppLoginMethodsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The allowed registration types for the instance. The standard logon mode supports PHONE_OTP.</p>
+             * <p>The registration types allowed for the instance. The formal logon mode supports PHONE_OTP.</p>
              */
             public Builder supportedTypes(java.util.List<String> supportedTypes) {
                 this.supportedTypes = supportedTypes;
