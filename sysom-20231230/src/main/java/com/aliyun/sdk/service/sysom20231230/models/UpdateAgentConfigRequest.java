@@ -103,7 +103,7 @@ public class UpdateAgentConfigRequest extends Request {
         }
 
         /**
-         * <p>The ID of the component configuration to update.</p>
+         * <p>The ID of the component configuration to be updated.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

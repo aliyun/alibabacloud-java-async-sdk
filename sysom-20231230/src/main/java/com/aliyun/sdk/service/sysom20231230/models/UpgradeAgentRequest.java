@@ -103,7 +103,7 @@ public class UpgradeAgentRequest extends Request {
         }
 
         /**
-         * <p>The version to which the component is updated.</p>
+         * <p>The target version of the component.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class UpgradeAgentRequest extends Request {
         }
 
         /**
-         * <p>The list of instances on which to update the component.</p>
+         * <p>The list of instances for which to update the component.</p>
          * <p>This parameter is required.</p>
          */
         public Builder instances(java.util.List<Instances> instances) {

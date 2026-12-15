@@ -143,7 +143,7 @@ public class GetConfigByNameRequest extends Request {
         }
 
         /**
-         * <p>The entity ID. Default value: &quot;default&quot;.</p>
+         * <p>The entity ID. Default value: default.</p>
          * 
          * <strong>example:</strong>
          * <p>i-bptest</p>
@@ -155,7 +155,7 @@ public class GetConfigByNameRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to use a global UID.</p>
+         * <p>Specifies whether to use the global UID.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

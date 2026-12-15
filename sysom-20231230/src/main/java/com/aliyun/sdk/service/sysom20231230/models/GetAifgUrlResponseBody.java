@@ -91,7 +91,7 @@ public class GetAifgUrlResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response data.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -99,7 +99,7 @@ public class GetAifgUrlResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code description.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -155,7 +155,7 @@ public class GetAifgUrlResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The URL for diagnostic details.</p>
+             * <p>The URL of the diagnostic details.</p>
              * 
              * <strong>example:</strong>
              * <p>/diagnose/detail/qe3Z34sa</p>

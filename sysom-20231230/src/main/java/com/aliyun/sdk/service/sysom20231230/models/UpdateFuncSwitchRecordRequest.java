@@ -277,7 +277,7 @@ public class UpdateFuncSwitchRecordRequest extends Request {
             } 
 
             /**
-             * <p>The configuration process.</p>
+             * <p>The process to configure.</p>
              * 
              * <strong>example:</strong>
              * <p>java</p>
@@ -288,7 +288,7 @@ public class UpdateFuncSwitchRecordRequest extends Request {
             }
 
             /**
-             * <p>The ONCPU tracing switch.</p>
+             * <p>The on-CPU tracing switch.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -299,7 +299,7 @@ public class UpdateFuncSwitchRecordRequest extends Request {
             }
 
             /**
-             * <p>The start duration, in seconds (s).</p>
+             * <p>The duration, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3600</p>
@@ -332,7 +332,7 @@ public class UpdateFuncSwitchRecordRequest extends Request {
             }
 
             /**
-             * <p>The tracing cycle.</p>
+             * <p>The tracing period.</p>
              * 
              * <strong>example:</strong>
              * <p>-1</p>
@@ -354,7 +354,7 @@ public class UpdateFuncSwitchRecordRequest extends Request {
             }
 
             /**
-             * <p>The process PID.</p>
+             * <p>The process ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1243</p>

@@ -106,7 +106,7 @@ public class GetListGpuClusterResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The code. Valid values: Success and Sysom.ACKClusterNotFound.</p>
+         * <p>The response code. Valid values: Success, Sysom.ACKClusterNotFound.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -117,7 +117,7 @@ public class GetListGpuClusterResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of clusters.</p>
+         * <p>The list of returned clusters.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;cluster1&quot;, &quot;cluster2&quot;]</p>
@@ -128,7 +128,7 @@ public class GetListGpuClusterResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message. If the code is not success, the message is the error information.</p>
+         * <p>The error message returned when the code is not Success.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -150,7 +150,7 @@ public class GetListGpuClusterResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of returned entries.</p>
+         * <p>The total number of returned items.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

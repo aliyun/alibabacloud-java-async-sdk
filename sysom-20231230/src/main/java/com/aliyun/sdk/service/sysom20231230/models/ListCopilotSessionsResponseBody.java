@@ -106,7 +106,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned status code. Success indicates that the request is successful. Other values indicate that the request failed.</p>
+         * <p>The returned status code. A value of Success indicates that the request is successful. Other values indicate that the request failed.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -125,7 +125,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page size used for the current request.</p>
+         * <p>The number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -307,7 +307,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The agent ID bound to the current execution round.</p>
+             * <p>The agent ID bound to the current execution turn.</p>
              * 
              * <strong>example:</strong>
              * <p>sysagent</p>
@@ -318,7 +318,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the current execution round was created, in ISO 8601 format.</p>
+             * <p>The time when the current execution turn was created, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T09:00:00+08:00</p>
@@ -340,7 +340,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cumulative number of input tokens for the current round, which is not the incremental usage of the current event.</p>
+             * <p>The cumulative number of input tokens for the current turn. This is not the incremental usage of the current event.</p>
              * 
              * <strong>example:</strong>
              * <p>1200</p>
@@ -351,7 +351,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cumulative number of output tokens for the current round.</p>
+             * <p>The cumulative number of output tokens for the current turn.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -362,7 +362,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the form that is currently waiting for user input. This value is used when submitting user input. This field is empty when there is no form to be filled.</p>
+             * <p>The ID of the form that is waiting for user input. Use this ID when submitting user input. This field is empty if no form is pending.</p>
              * 
              * <strong>example:</strong>
              * <p>iso-boot-validation</p>
@@ -381,7 +381,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
              * <li>completed: The execution is completed.</li>
              * <li>failed: The execution failed.</li>
              * <li>cancelled: The execution is canceled.</li>
-             * <li>outcome_unknown: The outcome is unknown. The session may still be occupied and should not be automatically rerun.</li>
+             * <li>outcome_unknown: The outcome is unknown. The execution may still occupy the session and should not be automatically rerun.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -393,7 +393,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the current execution round, which is used to submit user input, reconnect, or stop the execution.</p>
+             * <p>The ID of the current execution turn. Use this ID to submit user input, reconnect, or stop the execution.</p>
              * 
              * <strong>example:</strong>
              * <p>t001</p>
@@ -404,7 +404,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the current execution round was last updated, in ISO 8601 format.</p>
+             * <p>The time when the current execution turn was last updated, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T09:02:00+08:00</p>
@@ -526,7 +526,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the current scheduled execution. Different runIds are used for multiple triggers of the same scheduled task.</p>
+             * <p>The ID of this scheduled execution. Different triggers of the same scheduled task use different runIds.</p>
              * 
              * <strong>example:</strong>
              * <p>run-example-001</p>
@@ -537,7 +537,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduled trigger time, in ISO 8601 format with time zone. This field is empty when there is no record.</p>
+             * <p>The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if no record exists.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T01:00:00+00:00</p>
@@ -548,7 +548,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when Copilot started processing the current schedule, in ISO 8601 format with time zone. This is not the time when the model outputs the first token.</p>
+             * <p>The time when Copilot started processing this scheduled execution, in ISO 8601 format with a time zone. This is not the time when the model generates the first token.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T01:00:03+00:00</p>
@@ -570,7 +570,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the scheduled task at the time of this trigger.</p>
+             * <p>The name of the scheduled task when this trigger occurred.</p>
              * 
              * <strong>example:</strong>
              * <p>Daily inspection</p>
@@ -789,7 +789,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the execution that currently occupies the session. This field is empty when there is no active execution.</p>
+             * <p>The ID of the execution that currently occupies the session. This field is empty if no active execution exists.</p>
              * 
              * <strong>example:</strong>
              * <p>t001</p>
@@ -800,7 +800,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The agent identifier of the session. The current executor is subject to activeTurn.agentId.</p>
+             * <p>The agent ID of the session. For the current executor, refer to activeTurn.agentId.</p>
              * 
              * <strong>example:</strong>
              * <p>sysagent</p>
@@ -844,7 +844,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The snapshot information when the scheduled task is triggered. This field is returned only for scheduled task sessions and is empty for sessions from other sources.</p>
+             * <p>The snapshot information when the scheduled task is triggered. This field is returned only for sessions created by scheduled tasks and is empty for sessions from other sources.</p>
              */
             public Builder scheduledTask(ScheduledTask scheduledTask) {
                 this.scheduledTask = scheduledTask;
@@ -852,7 +852,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session ID. Use this value when sending questions, querying history, and deleting sessions later.</p>
+             * <p>The session ID. Use this value to send questions, query history, and delete the session in subsequent operations.</p>
              * 
              * <strong>example:</strong>
              * <p>s001</p>
@@ -863,14 +863,14 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source from which the session was created. Valid values:</p>
+             * <p>The source of the session. Valid values:</p>
              * <ul>
-             * <li>openapi: Proactive call.</li>
+             * <li>openapi: API call.</li>
              * <li>cron: Scheduled task.</li>
              * <li>im_dingtalk: DingTalk.</li>
              * <li>im_feishu: Lark.</li>
              * <li>alert: Alert.
-             * This value is determined by the server and is not changed by subsequent follow-up questions.</li>
+             * The server determines this value, and subsequent follow-up questions do not change the source.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -909,7 +909,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user to whom the session belongs. This value is determined by the server based on the caller identity and is not used as a parameter for the client to specify the identity.</p>
+             * <p>The ID of the user who owns the session. The server determines this value based on the caller identity. Do not use this parameter to specify the identity on the client side.</p>
              * 
              * <strong>example:</strong>
              * <p>10001</p>
@@ -992,7 +992,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The page size used for the current request.</p>
+             * <p>The number of entries returned per page.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -1003,7 +1003,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pagination token for the next page. Pass this value back as is in the next request. An empty value indicates that there are no more pages.</p>
+             * <p>The pagination token for the next page. Pass this token as is in the next request. If this field is empty, no more pages exist.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -1014,7 +1014,7 @@ public class ListCopilotSessionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session list.</p>
+             * <p>The sessions.</p>
              */
             public Builder sessions(java.util.List<Sessions> sessions) {
                 this.sessions = sessions;

@@ -127,7 +127,7 @@ public class CreateInstanceInspectionRequest extends Request {
         }
 
         /**
-         * <p>The anomaly items.</p>
+         * <p>The exception items.</p>
          */
         public Builder items(java.util.List<String> items) {
             this.putBodyParameter("items", items);

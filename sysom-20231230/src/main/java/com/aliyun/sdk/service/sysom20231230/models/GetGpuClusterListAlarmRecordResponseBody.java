@@ -125,7 +125,7 @@ public class GetGpuClusterListAlarmRecordResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned when the code is not Success.</p>
+         * <p>The error message returned when the response code is not Success.</p>
          * 
          * <strong>example:</strong>
          * <p>server error</p>
@@ -320,7 +320,7 @@ public class GetGpuClusterListAlarmRecordResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The cluster where the alert is triggered.</p>
+             * <p>The cluster where the alert occurred.</p>
              * 
              * <strong>example:</strong>
              * <p>cluster1</p>
@@ -379,7 +379,7 @@ public class GetGpuClusterListAlarmRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The date and time when the alert is triggered.</p>
+             * <p>The time when the alert was triggered.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-08-22 18:16:25</p>
@@ -482,7 +482,7 @@ public class GetGpuClusterListAlarmRecordResponseBody extends TeaModel {
              *             &quot;style&quot;: {
              *               &quot;opacity&quot;: &quot;0.1&quot;,
              *               &quot;lineWidth&quot;: &quot;1&quot;,
-             *               &quot;selectedStyle&quot;: &quot;\&quot;{\\\&quot;opacity\\\&quot;: 1, \\\&quot;lineWidth\\\&quot;: 1}\&quot;\n&quot;,
+             *               &quot;selectedStyle&quot;: &quot;&quot;{\&quot;opacity\&quot;: 1, \&quot;lineWidth\&quot;: 1}&quot;\n&quot;,
              *               &quot;stroke&quot;: &quot;#e94242&quot;
              *             },
              *             &quot;type&quot;: &quot;GPU&quot;
@@ -518,7 +518,7 @@ public class GetGpuClusterListAlarmRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UUID of the cloud account.</p>
+             * <p>The UUID of the Alibaba Cloud account.</p>
              * 
              * <strong>example:</strong>
              * <p>1234123412352311</p>

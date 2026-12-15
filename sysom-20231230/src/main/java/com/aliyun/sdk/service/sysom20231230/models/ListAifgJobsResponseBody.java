@@ -163,7 +163,7 @@ public class ListAifgJobsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates the read position returned by the current call. An empty value indicates that all data has been read.</p>
+         * <p>The position returned by the current call. An empty value indicates that all data has been read.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -175,7 +175,10 @@ public class ListAifgJobsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination cursor. A non-empty value indicates that more data is available.</p>
+         * <p>The pagination cursor.</p>
+         * <blockquote>
+         * <p>A non-empty value indicates that more data is available.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>U+w1wv2R4ZWR5oZLXD0+Dp4dD+2BRJj42DLT6GrZysw=</p>
@@ -395,7 +398,7 @@ public class ListAifgJobsResponseBody extends TeaModel {
              * <p>The first parameter in the root data.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;key1\&quot;: \&quot;value1\&quot;}</p>
+             * <p>{&quot;key1&quot;: &quot;value1&quot;}</p>
              */
             public Builder params(Object params) {
                 this.params = params;
@@ -447,7 +450,7 @@ public class ListAifgJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the data was submitted.</p>
+             * <p>The data submission time.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-09-01 12:00:00</p>
@@ -458,7 +461,7 @@ public class ListAifgJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the task.</p>
+             * <p>The task ID.</p>
              * 
              * <strong>example:</strong>
              * <p>123456</p>

@@ -192,7 +192,7 @@ public class GetHotspotInstanceListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The field names.</p>
+             * <p>The column names.</p>
              */
             public Builder columns(java.util.List<String> columns) {
                 this.columns = columns;
@@ -200,7 +200,7 @@ public class GetHotspotInstanceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance list.</p>
+             * <p>The list of instances.</p>
              */
             public Builder values(java.util.List<String> values) {
                 this.values = values;

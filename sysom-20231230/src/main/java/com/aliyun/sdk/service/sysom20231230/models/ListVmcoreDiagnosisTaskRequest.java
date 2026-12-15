@@ -60,7 +60,7 @@ public class ListVmcoreDiagnosisTaskRequest extends Request {
         } 
 
         /**
-         * <p>The number of past days for which to query tasks. Maximum value: 30.</p>
+         * <p>The number of past days for which tasks are queried. The maximum value is 30.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

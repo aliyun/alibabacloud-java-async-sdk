@@ -104,7 +104,7 @@ public class GetHotspotTrackingResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -192,7 +192,7 @@ public class GetHotspotTrackingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of field names.</p>
+             * <p>The list of column names.</p>
              */
             public Builder columns(java.util.List<String> columns) {
                 this.columns = columns;
@@ -267,7 +267,7 @@ public class GetHotspotTrackingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of field names.</p>
+             * <p>The list of column names.</p>
              */
             public Builder columns(java.util.List<String> columns) {
                 this.columns = columns;
@@ -296,15 +296,27 @@ public class GetHotspotTrackingResponseBody extends TeaModel {
      * <p>GetHotspotTrackingResponseBody</p>
      */
     public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("cgroup")
+        private String cgroup;
+
         @com.aliyun.core.annotation.NameInMap("flame")
         private Flame flame;
+
+        @com.aliyun.core.annotation.NameInMap("podScope")
+        private String podScope;
 
         @com.aliyun.core.annotation.NameInMap("series")
         private Series series;
 
+        @com.aliyun.core.annotation.NameInMap("table")
+        private String table;
+
         private Data(Builder builder) {
+            this.cgroup = builder.cgroup;
             this.flame = builder.flame;
+            this.podScope = builder.podScope;
             this.series = builder.series;
+            this.table = builder.table;
         }
 
         public static Builder builder() {
@@ -316,10 +328,24 @@ public class GetHotspotTrackingResponseBody extends TeaModel {
         }
 
         /**
+         * @return cgroup
+         */
+        public String getCgroup() {
+            return this.cgroup;
+        }
+
+        /**
          * @return flame
          */
         public Flame getFlame() {
             return this.flame;
+        }
+
+        /**
+         * @return podScope
+         */
+        public String getPodScope() {
+            return this.podScope;
         }
 
         /**
@@ -329,17 +355,41 @@ public class GetHotspotTrackingResponseBody extends TeaModel {
             return this.series;
         }
 
+        /**
+         * @return table
+         */
+        public String getTable() {
+            return this.table;
+        }
+
         public static final class Builder {
+            private String cgroup; 
             private Flame flame; 
+            private String podScope; 
             private Series series; 
+            private String table; 
 
             private Builder() {
             } 
 
             private Builder(Data model) {
+                this.cgroup = model.cgroup;
                 this.flame = model.flame;
+                this.podScope = model.podScope;
                 this.series = model.series;
+                this.table = model.table;
             } 
+
+            /**
+             * <p>The name of the pod to query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sm-20--ee233716-be50-4fe5-83fb-b75ab0476105</p>
+             */
+            public Builder cgroup(String cgroup) {
+                this.cgroup = cgroup;
+                return this;
+            }
 
             /**
              * <p>The flame graph data.</p>
@@ -350,10 +400,32 @@ public class GetHotspotTrackingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data list.</p>
+             * <p>The pod scope for the query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>all</p>
+             */
+            public Builder podScope(String podScope) {
+                this.podScope = podScope;
+                return this;
+            }
+
+            /**
+             * <p>The list of data.</p>
              */
             public Builder series(Series series) {
                 this.series = series;
+                return this;
+            }
+
+            /**
+             * <p>The name of the table to query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>prof_atp_java</p>
+             */
+            public Builder table(String table) {
+                this.table = table;
                 return this;
             }
 

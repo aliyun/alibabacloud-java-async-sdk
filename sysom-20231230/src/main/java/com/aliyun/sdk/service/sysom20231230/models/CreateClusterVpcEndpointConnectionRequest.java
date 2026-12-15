@@ -89,7 +89,7 @@ public class CreateClusterVpcEndpointConnectionRequest extends Request {
         } 
 
         /**
-         * <p>The ACK cluster ID.</p>
+         * <p>The ID of the ACK cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

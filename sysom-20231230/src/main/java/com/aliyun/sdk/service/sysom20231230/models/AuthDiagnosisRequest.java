@@ -87,7 +87,7 @@ public class AuthDiagnosisRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to enable automatic creation of the service-linked role.</p>
+         * <p>Specifies whether to automatically create the service-linked role.</p>
          */
         public Builder autoCreateRole(Boolean autoCreateRole) {
             this.putBodyParameter("autoCreateRole", autoCreateRole);
@@ -96,7 +96,7 @@ public class AuthDiagnosisRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to automatically install the latest version of the agent if it is not already installed.</p>
+         * <p>Specifies whether to automatically install the latest version of the agent if the agent is not installed.</p>
          */
         public Builder autoInstallAgent(Boolean autoInstallAgent) {
             this.putBodyParameter("autoInstallAgent", autoInstallAgent);
@@ -105,7 +105,7 @@ public class AuthDiagnosisRequest extends Request {
         }
 
         /**
-         * <p>The list of instances authorized for diagnostics.</p>
+         * <p>The list of instances to authorize for diagnosis.</p>
          */
         public Builder instances(java.util.List<Instances> instances) {
             this.putBodyParameter("instances", instances);

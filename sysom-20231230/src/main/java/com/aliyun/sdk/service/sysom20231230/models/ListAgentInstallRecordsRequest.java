@@ -143,7 +143,7 @@ public class ListAgentInstallRecordsRequest extends Request {
         } 
 
         /**
-         * <p>The current page number. Pages start from page 1.</p>
+         * <p>The current page number. Pages start from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -155,7 +155,7 @@ public class ListAgentInstallRecordsRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. If you specify this parameter, only the Agent installation records for the specified instance are returned.</p>
+         * <p>Filters the installation records by instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>i-bp118piqcio9tiwgh84b</p>
@@ -179,7 +179,7 @@ public class ListAgentInstallRecordsRequest extends Request {
         }
 
         /**
-         * <p>The Agent ID. If you specify this parameter, only the installation records for the specified Agent are returned. You can use this parameter together with the plugin_version parameter.</p>
+         * <p>Filters the installation records by agent ID. You can use this parameter together with the plugin_version parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>74a86327-3170-412c-8e67-da3389ec56a9</p>
@@ -191,7 +191,7 @@ public class ListAgentInstallRecordsRequest extends Request {
         }
 
         /**
-         * <p>The Agent version. This parameter cannot be used alone. Use it together with the plugin_id parameter to filter the installation records for a specific version of the specified Agent.</p>
+         * <p>Filters the installation records by agent version. This parameter cannot be used alone and must be used together with the plugin_id parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>3.4.0-1</p>
@@ -215,7 +215,7 @@ public class ListAgentInstallRecordsRequest extends Request {
         }
 
         /**
-         * <p>The status used to filter component installation records.</p>
+         * <p>Filters the component installation records by status.</p>
          * 
          * <strong>example:</strong>
          * <p>Installed</p>

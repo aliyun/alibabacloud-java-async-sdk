@@ -125,7 +125,7 @@ public class DescribeMetricListRequest extends Request {
         }
 
         /**
-         * <p>The metric name.</p>
+         * <p>The name of the metric.</p>
          * 
          * <strong>example:</strong>
          * <p>sysom_cpu_graph</p>

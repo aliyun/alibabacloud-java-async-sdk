@@ -244,7 +244,7 @@ public class GetAifgResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The diagnostic results.</p>
+             * <p>The diagnostic result.</p>
              * 
              * <strong>example:</strong>
              * <p>success</p>
@@ -269,7 +269,7 @@ public class GetAifgResultResponseBody extends TeaModel {
              * <p>The root data status.</p>
              * 
              * <strong>example:</strong>
-             * <p>success</p>
+             * <p>Success</p>
              */
             public Builder status(String status) {
                 this.status = status;

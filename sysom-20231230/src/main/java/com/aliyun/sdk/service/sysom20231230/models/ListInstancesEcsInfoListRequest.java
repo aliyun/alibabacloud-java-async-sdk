@@ -130,7 +130,7 @@ public class ListInstancesEcsInfoListRequest extends Request {
         }
 
         /**
-         * <p>Specifies the instance ID to filter the Agent installation status of the specified instance.</p>
+         * <p>Filters the agent installation status for the specified instance.</p>
          * 
          * <strong>example:</strong>
          * <p>i-bp118piqcio9tiwgh84b</p>
@@ -154,7 +154,7 @@ public class ListInstancesEcsInfoListRequest extends Request {
         }
 
         /**
-         * <p>Specifies the component ID to filter the instance information list for the corresponding component.</p>
+         * <p>Filters the list of instance information for the specified component.</p>
          * 
          * <strong>example:</strong>
          * <p>74a86327-3170-412c-8e67-da3389ec56a9</p>
@@ -166,7 +166,7 @@ public class ListInstancesEcsInfoListRequest extends Request {
         }
 
         /**
-         * <p>The region used to filter instances.</p>
+         * <p>Filters instances by region.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

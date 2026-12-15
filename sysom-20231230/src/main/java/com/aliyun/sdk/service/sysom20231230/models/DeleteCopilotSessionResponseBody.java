@@ -93,10 +93,10 @@ public class DeleteCopilotSessionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code.</p>
+         * <p>The status code. Valid values:</p>
          * <ul>
-         * <li>If <code>code</code> is <code>Success</code>, the authorization is successful.</li>
-         * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault message.</li>
+         * <li><code>Success</code>: The authorization is successful.</li>
+         * <li>Other status codes: The authorization failed. If the authorization fails, check the <code>message</code> field for detailed fault information.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -196,7 +196,7 @@ public class DeleteCopilotSessionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the session was deleted.</p>
+             * <p>Indicates whether the deletion was successful.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

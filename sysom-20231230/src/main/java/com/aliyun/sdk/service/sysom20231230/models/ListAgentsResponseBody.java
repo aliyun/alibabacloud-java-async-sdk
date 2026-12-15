@@ -119,8 +119,8 @@ public class ListAgentsResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <ul>
-         * <li><code>code == Success</code> indicates that the authorization is successful.</li>
-         * <li>Other status codes indicate that the authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+         * <li>If <code>code == Success</code>, the authorization is successful.</li>
+         * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault information.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class ListAgentsResponseBody extends TeaModel {
          * <p>The error message.</p>
          * <ul>
          * <li>If <code>code == Success</code>, this field is empty.</li>
-         * <li>Otherwise, this field contains the request error information.</li>
+         * <li>Otherwise, this field contains the error message of the request.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -298,7 +298,7 @@ public class ListAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The uninstall script of the component.</p>
+             * <p>The uninstallation script of the component.</p>
              * 
              * <strong>example:</strong>
              * <p>sysom.sh uninstall</p>
@@ -309,7 +309,7 @@ public class ListAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the component version was last updated.</p>
+             * <p>The time when the component version was updated.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-09-14T20:46:08</p>
@@ -320,7 +320,7 @@ public class ListAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The upgrade script of the component.</p>
+             * <p>The update script of the component.</p>
              * 
              * <strong>example:</strong>
              * <p>sysom.sh upgrade</p>
@@ -331,7 +331,7 @@ public class ListAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version number of the component.</p>
+             * <p>The component version number.</p>
              * 
              * <strong>example:</strong>
              * <p>3.4.0-1</p>
@@ -534,9 +534,9 @@ public class ListAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the component. Valid values:</p>
+             * <p>The component type. Valid values:</p>
              * <ul>
-             * <li>Control: control-type component.</li>
+             * <li>Control: control component.</li>
              * <li>AI: AI component.</li>
              * </ul>
              * 
@@ -549,7 +549,7 @@ public class ListAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the component was last updated.</p>
+             * <p>The time when the component was updated.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-09-14T20:46:08</p>

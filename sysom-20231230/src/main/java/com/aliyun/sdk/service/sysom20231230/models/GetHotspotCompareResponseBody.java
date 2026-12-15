@@ -147,11 +147,7 @@ public class GetHotspotCompareResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API call was successful. Valid values:</p>
-         * <ul>
-         * <li>true: The API call was successful.</li>
-         * <li>false: The API call failed.</li>
-         * </ul>
+         * <p>Indicates whether the API call is successful. Valid values: true: The API call is successful. false: The API call failed.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -466,7 +462,7 @@ public class GetHotspotCompareResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hot spot time series 1.</p>
+             * <p>The first hot spot time series.</p>
              */
             public Builder seriesInstance1(SeriesInstance1 seriesInstance1) {
                 this.seriesInstance1 = seriesInstance1;
@@ -474,7 +470,7 @@ public class GetHotspotCompareResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hot spot time series 2.</p>
+             * <p>The second hot spot time series.</p>
              */
             public Builder seriesInstance2(SeriesInstance2 seriesInstance2) {
                 this.seriesInstance2 = seriesInstance2;

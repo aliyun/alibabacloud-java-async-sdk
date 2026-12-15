@@ -92,7 +92,7 @@ public class StartAIDiffAnalysisRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>task2 parameters. Currently, only comparison with the same analysisId and PID is supported</p>
+         * <p>task2 parameters. Currently, only comparisons with the same analysisId and PID are supported</p>
          */
         public Builder task2(Task2 task2) {
             this.putBodyParameter("task2", task2);
@@ -197,7 +197,7 @@ public class StartAIDiffAnalysisRequest extends Request {
             }
 
             /**
-             * <p>The PIDs of AI job processes. You can specify multiple PIDs separated by commas.</p>
+             * <p>The process IDs of the AI job. You can specify multiple IDs separated by commas.</p>
              */
             public Builder pids(java.util.List<String> pids) {
                 this.pids = pids;
@@ -205,7 +205,7 @@ public class StartAIDiffAnalysisRequest extends Request {
             }
 
             /**
-             * <p>The step end time, calculated based on the selected step number.</p>
+             * <p>The end time of the step, calculated based on the selected step number.</p>
              * 
              * <strong>example:</strong>
              * <p>4660551334179.955</p>
@@ -216,7 +216,7 @@ public class StartAIDiffAnalysisRequest extends Request {
             }
 
             /**
-             * <p>The step start time, calculated based on the selected step number.</p>
+             * <p>The start time of the step, calculated based on the selected step number.</p>
              * 
              * <strong>example:</strong>
              * <p>4660550379415.497</p>
@@ -328,7 +328,7 @@ public class StartAIDiffAnalysisRequest extends Request {
             }
 
             /**
-             * <p>The PIDs of AI job processes. You can specify multiple PIDs separated by commas.</p>
+             * <p>The process IDs of the AI job. You can specify multiple IDs separated by commas.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -340,7 +340,7 @@ public class StartAIDiffAnalysisRequest extends Request {
             }
 
             /**
-             * <p>The step end time, calculated based on the selected step number.</p>
+             * <p>The end time of the step, calculated based on the selected step number.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -352,7 +352,7 @@ public class StartAIDiffAnalysisRequest extends Request {
             }
 
             /**
-             * <p>The step start time, calculated based on the selected step number.</p>
+             * <p>The start time of the step, calculated based on the selected step number.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

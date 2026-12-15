@@ -135,7 +135,7 @@ public class ListAlertStrategiesResponseBody extends TeaModel {
          * <p>The status code.</p>
          * <ul>
          * <li>If <code>code == Success</code>, the authorization is successful.</li>
-         * <li>Other status codes indicate that the authorization failed. If the authorization failed, check the <code>message</code> field for the detailed error message.</li>
+         * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault information.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -155,7 +155,7 @@ public class ListAlertStrategiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of returned results.</p>
+         * <p>The maximum number of results returned.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -235,10 +235,14 @@ public class ListAlertStrategiesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("items")
         private java.util.List<String> items;
 
+        @com.aliyun.core.annotation.NameInMap("levels")
+        private java.util.List<String> levels;
+
         private Strategy(Builder builder) {
             this.clusters = builder.clusters;
             this.destinations = builder.destinations;
             this.items = builder.items;
+            this.levels = builder.levels;
         }
 
         public static Builder builder() {
@@ -270,10 +274,18 @@ public class ListAlertStrategiesResponseBody extends TeaModel {
             return this.items;
         }
 
+        /**
+         * @return levels
+         */
+        public java.util.List<String> getLevels() {
+            return this.levels;
+        }
+
         public static final class Builder {
             private java.util.List<String> clusters; 
             private java.util.List<Integer> destinations; 
             private java.util.List<String> items; 
+            private java.util.List<String> levels; 
 
             private Builder() {
             } 
@@ -282,6 +294,7 @@ public class ListAlertStrategiesResponseBody extends TeaModel {
                 this.clusters = model.clusters;
                 this.destinations = model.destinations;
                 this.items = model.items;
+                this.levels = model.levels;
             } 
 
             /**
@@ -301,10 +314,18 @@ public class ListAlertStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of exception items that receive alerts.</p>
+             * <p>The list of anomaly items that receive alerts.</p>
              */
             public Builder items(java.util.List<String> items) {
                 this.items = items;
+                return this;
+            }
+
+            /**
+             * <p>The collection of alert levels.</p>
+             */
+            public Builder levels(java.util.List<String> levels) {
+                this.levels = levels;
                 return this;
             }
 
@@ -479,7 +500,7 @@ public class ListAlertStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether K8s labels are required.</p>
+             * <p>Indicates whether Kubernetes labels are required.</p>
              */
             public Builder k8sLabel(Boolean k8sLabel) {
                 this.k8sLabel = k8sLabel;

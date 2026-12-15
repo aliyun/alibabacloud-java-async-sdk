@@ -104,7 +104,7 @@ public class CreateClusterVpcEndpointConnectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -112,7 +112,7 @@ public class CreateClusterVpcEndpointConnectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the error code. This parameter is empty if no error occurs.</p>
+         * <p>The error message. This parameter is empty if no error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>

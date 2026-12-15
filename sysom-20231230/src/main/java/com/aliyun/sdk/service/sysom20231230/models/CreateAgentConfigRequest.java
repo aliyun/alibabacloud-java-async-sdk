@@ -90,7 +90,7 @@ public class CreateAgentConfigRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the agent associated with the configuration. You can obtain the agent ID from ListAgents.</p>
+         * <p>The ID of the component to which the configuration applies. You can obtain the component ID by calling the ListAgents operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

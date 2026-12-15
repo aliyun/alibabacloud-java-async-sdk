@@ -146,14 +146,26 @@ public class GetHotspotPidListResponseBody extends TeaModel {
      * <p>GetHotspotPidListResponseBody</p>
      */
     public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("cgroup")
+        private String cgroup;
+
         @com.aliyun.core.annotation.NameInMap("columns")
         private java.util.List<String> columns;
+
+        @com.aliyun.core.annotation.NameInMap("podScope")
+        private String podScope;
+
+        @com.aliyun.core.annotation.NameInMap("table")
+        private String table;
 
         @com.aliyun.core.annotation.NameInMap("values")
         private java.util.List<java.util.List<String>> values;
 
         private Data(Builder builder) {
+            this.cgroup = builder.cgroup;
             this.columns = builder.columns;
+            this.podScope = builder.podScope;
+            this.table = builder.table;
             this.values = builder.values;
         }
 
@@ -166,10 +178,31 @@ public class GetHotspotPidListResponseBody extends TeaModel {
         }
 
         /**
+         * @return cgroup
+         */
+        public String getCgroup() {
+            return this.cgroup;
+        }
+
+        /**
          * @return columns
          */
         public java.util.List<String> getColumns() {
             return this.columns;
+        }
+
+        /**
+         * @return podScope
+         */
+        public String getPodScope() {
+            return this.podScope;
+        }
+
+        /**
+         * @return table
+         */
+        public String getTable() {
+            return this.table;
         }
 
         /**
@@ -180,22 +213,61 @@ public class GetHotspotPidListResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String cgroup; 
             private java.util.List<String> columns; 
+            private String podScope; 
+            private String table; 
             private java.util.List<java.util.List<String>> values; 
 
             private Builder() {
             } 
 
             private Builder(Data model) {
+                this.cgroup = model.cgroup;
                 this.columns = model.columns;
+                this.podScope = model.podScope;
+                this.table = model.table;
                 this.values = model.values;
             } 
 
             /**
-             * <p>The list of field names.</p>
+             * <p>The name of the pod to query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sm-20--ee233716-be50-4fe5-83fb-b75ab0476105</p>
+             */
+            public Builder cgroup(String cgroup) {
+                this.cgroup = cgroup;
+                return this;
+            }
+
+            /**
+             * <p>The list of column names.</p>
              */
             public Builder columns(java.util.List<String> columns) {
                 this.columns = columns;
+                return this;
+            }
+
+            /**
+             * <p>The scope of the pod query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>all</p>
+             */
+            public Builder podScope(String podScope) {
+                this.podScope = podScope;
+                return this;
+            }
+
+            /**
+             * <p>The name of the table to query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>prof_atp_java</p>
+             */
+            public Builder table(String table) {
+                this.table = table;
                 return this;
             }
 

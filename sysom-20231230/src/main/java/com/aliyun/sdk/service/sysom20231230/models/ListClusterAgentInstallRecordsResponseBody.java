@@ -119,8 +119,8 @@ public class ListClusterAgentInstallRecordsResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <ul>
-         * <li><code>code == Success</code>: The authorization succeeded.</li>
-         * <li>Other status codes: The authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault information.</li>
+         * <li>If the value is <code>Success</code>, the authorization is successful.</li>
+         * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault information.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -132,7 +132,7 @@ public class ListClusterAgentInstallRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned result.</p>
+         * <p>The returned results.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -142,8 +142,8 @@ public class ListClusterAgentInstallRecordsResponseBody extends TeaModel {
         /**
          * <p>The error message.</p>
          * <ul>
-         * <li>If <code>code == Success</code>, this field is empty.</li>
-         * <li>Otherwise, this field contains the request error message.</li>
+         * <li>If the value of <code>code</code> is <code>Success</code>, this field is empty.</li>
+         * <li>Otherwise, this field contains the error message of the request.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -155,7 +155,7 @@ public class ListClusterAgentInstallRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of query results.</p>
+         * <p>The total number of queried entries.</p>
          * 
          * <strong>example:</strong>
          * <p>42</p>
@@ -302,7 +302,7 @@ public class ListClusterAgentInstallRecordsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The component configuration ID.</p>
+             * <p>The ID of the component configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>f0078fbb-4213-11f0-a19b-00163e4ae208</p>
@@ -313,7 +313,7 @@ public class ListClusterAgentInstallRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The component configuration name.</p>
+             * <p>The name of the component configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -360,7 +360,7 @@ public class ListClusterAgentInstallRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The component ID.</p>
+             * <p>The plug-in ID.</p>
              * 
              * <strong>example:</strong>
              * <p>74a86327-3170-412c-8e67-da3389ec56a9</p>

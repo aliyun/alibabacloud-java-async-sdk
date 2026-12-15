@@ -108,8 +108,8 @@ public class GetHotSpotUniqListResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <ul>
-         * <li><code>code == Success</code> indicates that the authorization is successful.</li>
-         * <li>Other status codes indicate that the authorization failed. Check the <code>message</code> field for the detailed error message.</li>
+         * <li><code>code == Success</code>: The authorization is successful.</li>
+         * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault message.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -121,7 +121,7 @@ public class GetHotSpotUniqListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -129,7 +129,7 @@ public class GetHotSpotUniqListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The response message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -151,11 +151,7 @@ public class GetHotSpotUniqListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API call is successful. Valid values:</p>
-         * <ul>
-         * <li>true: The API call is successful.</li>
-         * <li>false: The API call failed.</li>
-         * </ul>
+         * <p>Indicates whether the API call is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -178,14 +174,26 @@ public class GetHotSpotUniqListResponseBody extends TeaModel {
      * <p>GetHotSpotUniqListResponseBody</p>
      */
     public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("cgroup")
+        private String cgroup;
+
         @com.aliyun.core.annotation.NameInMap("columns")
         private java.util.List<String> columns;
+
+        @com.aliyun.core.annotation.NameInMap("podScope")
+        private String podScope;
+
+        @com.aliyun.core.annotation.NameInMap("table")
+        private String table;
 
         @com.aliyun.core.annotation.NameInMap("values")
         private java.util.List<String> values;
 
         private Data(Builder builder) {
+            this.cgroup = builder.cgroup;
             this.columns = builder.columns;
+            this.podScope = builder.podScope;
+            this.table = builder.table;
             this.values = builder.values;
         }
 
@@ -198,10 +206,31 @@ public class GetHotSpotUniqListResponseBody extends TeaModel {
         }
 
         /**
+         * @return cgroup
+         */
+        public String getCgroup() {
+            return this.cgroup;
+        }
+
+        /**
          * @return columns
          */
         public java.util.List<String> getColumns() {
             return this.columns;
+        }
+
+        /**
+         * @return podScope
+         */
+        public String getPodScope() {
+            return this.podScope;
+        }
+
+        /**
+         * @return table
+         */
+        public String getTable() {
+            return this.table;
         }
 
         /**
@@ -212,22 +241,61 @@ public class GetHotSpotUniqListResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String cgroup; 
             private java.util.List<String> columns; 
+            private String podScope; 
+            private String table; 
             private java.util.List<String> values; 
 
             private Builder() {
             } 
 
             private Builder(Data model) {
+                this.cgroup = model.cgroup;
                 this.columns = model.columns;
+                this.podScope = model.podScope;
+                this.table = model.table;
                 this.values = model.values;
             } 
+
+            /**
+             * <p>The name of the queried pod.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sm-20--ee233716-be50-4fe5-83fb-b75ab0476105</p>
+             */
+            public Builder cgroup(String cgroup) {
+                this.cgroup = cgroup;
+                return this;
+            }
 
             /**
              * <p>The list of data names.</p>
              */
             public Builder columns(java.util.List<String> columns) {
                 this.columns = columns;
+                return this;
+            }
+
+            /**
+             * <p>The scope of the queried pods.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>all</p>
+             */
+            public Builder podScope(String podScope) {
+                this.podScope = podScope;
+                return this;
+            }
+
+            /**
+             * <p>The name of the queried table.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>prof_atp_java</p>
+             */
+            public Builder table(String table) {
+                this.table = table;
                 return this;
             }
 

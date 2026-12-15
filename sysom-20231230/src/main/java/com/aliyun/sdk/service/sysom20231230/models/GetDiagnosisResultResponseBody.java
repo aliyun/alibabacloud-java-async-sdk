@@ -95,8 +95,8 @@ public class GetDiagnosisResultResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <ul>
-         * <li><code>code == Success</code> indicates that the authorization was successful.</li>
-         * <li>Other status codes indicate that the authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+         * <li>If <code>code</code> is <code>Success</code>, the authorization is successful.</li>
+         * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for detailed fault information.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class GetDiagnosisResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response data.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -118,8 +118,8 @@ public class GetDiagnosisResultResponseBody extends TeaModel {
         /**
          * <p>The error message.</p>
          * <ul>
-         * <li>If <code>code == Success</code>, this field is empty.</li>
-         * <li>Otherwise, this field contains the request error information.</li>
+         * <li>If code is Success, this field is empty.</li>
+         * <li>Otherwise, this field contains the error message of the request.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -620,7 +620,7 @@ public class GetDiagnosisResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The diagnostic type.</p>
+             * <p>The diagnosis type.</p>
              * 
              * <strong>example:</strong>
              * <p>memgraph</p>
@@ -631,13 +631,12 @@ public class GetDiagnosisResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution status of the diagnostic task.</p>
-             * <p>Valid values:</p>
+             * <p>The execution status of the diagnostic task. Valid values:</p>
              * <ul>
-             * <li><strong>Ready</strong>: Ready.</li>
-             * <li><strong>Running</strong>: Running.</li>
-             * <li><strong>Success</strong>: Succeeded.</li>
-             * <li><strong>Fail</strong>: Failed.</li>
+             * <li><strong>Ready</strong>: ready</li>
+             * <li><strong>Running</strong>: running</li>
+             * <li><strong>Success</strong>: successful</li>
+             * <li><strong>Fail</strong>: failed</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -649,7 +648,7 @@ public class GetDiagnosisResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task ID.</p>
+             * <p>The ID of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>grcuU21a</p>
@@ -671,7 +670,7 @@ public class GetDiagnosisResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the diagnostic details.</p>
+             * <p>The URL for diagnostic details.</p>
              * 
              * <strong>example:</strong>
              * <p>/diagnose/detail/qe3Z34sa</p>

@@ -149,7 +149,7 @@ public class ListPodsOfInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of records returned in this request.</p>
+         * <p>The maximum number of records returned by this request.</p>
          * 
          * <strong>example:</strong>
          * <p>42</p>

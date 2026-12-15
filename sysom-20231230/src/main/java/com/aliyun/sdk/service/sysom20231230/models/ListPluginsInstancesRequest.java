@@ -146,7 +146,7 @@ public class ListPluginsInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The page number for paginated queries. This field indicates the current page.</p>
+         * <p>The current page number. This field is available when page number-based pagination is used.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -182,7 +182,7 @@ public class ListPluginsInstancesRequest extends Request {
         }
 
         /**
-         * <p>Filters instances by plug-in installation status.</p>
+         * <p>Filters instances by the plugin installation status.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -207,7 +207,7 @@ public class ListPluginsInstancesRequest extends Request {
         }
 
         /**
-         * <p>Specifies the agent ID to filter the instance list for the specified agent.</p>
+         * <p>Filters instances by the specified agent.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

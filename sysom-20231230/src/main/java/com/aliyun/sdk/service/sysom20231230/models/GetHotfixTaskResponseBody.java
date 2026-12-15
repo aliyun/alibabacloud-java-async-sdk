@@ -95,8 +95,8 @@ public class GetHotfixTaskResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <ul>
-         * <li>If <code>code</code> is <code>Success</code>, the authorization is successful.</li>
-         * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault information.</li>
+         * <li>If <code>code</code> is <code>Success</code>, the authorization succeeds.</li>
+         * <li>Other status codes indicate that the authorization failed. If the authorization failed, check the <code>message</code> field for the detailed error message.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -274,7 +274,7 @@ public class GetHotfixTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hotfix status.</p>
+             * <p>The status of the hotfix.</p>
              * 
              * <strong>example:</strong>
              * <p>CONFLICT</p>
@@ -483,7 +483,7 @@ public class GetHotfixTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation type of the task.</p>
+             * <p>The type of the task operation.</p>
              * 
              * <strong>example:</strong>
              * <p>Install</p>

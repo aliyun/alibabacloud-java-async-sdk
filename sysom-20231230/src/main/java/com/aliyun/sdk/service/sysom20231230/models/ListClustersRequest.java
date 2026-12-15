@@ -143,9 +143,9 @@ public class ListClustersRequest extends Request {
         } 
 
         /**
-         * <p>The cluster ID used to filter clusters.</p>
+         * <p>Filters clusters by cluster ID.</p>
          * <blockquote>
-         * <p>This cluster ID is not the ACK cluster ID. It is the <code>id</code> field returned by this operation.</p>
+         * <p>This cluster ID is not the ACK cluster ID, but the id field in the data returned by this operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -158,6 +158,7 @@ public class ListClustersRequest extends Request {
         }
 
         /**
+         * <p>The cluster status. Valid values:</p>
          * <ul>
          * <li><code>Running</code>: The cluster is managed normally.</li>
          * <li><code>Installing</code>: An installation task is in progress for the cluster.</li>
@@ -176,9 +177,10 @@ public class ListClustersRequest extends Request {
         }
 
         /**
+         * <p>The cluster type. Valid values:</p>
          * <ul>
          * <li><code>ACK</code>: ACK cluster.</li>
-         * <li><code>CUSTOM</code>: Custom cluster. The default cluster belongs to the custom cluster type.</li>
+         * <li><code>CUSTOM</code>: Custom cluster. Default clusters are custom clusters.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -191,7 +193,7 @@ public class ListClustersRequest extends Request {
         }
 
         /**
-         * <p>The current page number (starting from page 1).</p>
+         * <p>The current page number, starting from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -203,7 +205,7 @@ public class ListClustersRequest extends Request {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> Use the cluster_id parameter to filter clusters.</p>
+         * <p><strong>[Deprecated]</strong> This field is deprecated. Use the cluster_id parameter to filter data.</p>
          * 
          * <strong>example:</strong>
          * <p>cb7d4cc26c8f845fb8a8255ffd394820e</p>
@@ -215,7 +217,7 @@ public class ListClustersRequest extends Request {
         }
 
         /**
-         * <p>The name of the plug-in used to filter plug-ins.</p>
+         * <p>Filters clusters by name.</p>
          * 
          * <strong>example:</strong>
          * <p>proxy-next-upstream</p>

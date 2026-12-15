@@ -120,7 +120,7 @@ public class ListClustersResponseBody extends TeaModel {
          * <p>The status code.</p>
          * <ul>
          * <li>If <code>code == Success</code>, the authorization is successful.</li>
-         * <li>Other status codes indicate authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+         * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault information.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -142,8 +142,8 @@ public class ListClustersResponseBody extends TeaModel {
         /**
          * <p>The error message.</p>
          * <ul>
-         * <li>If <code>code == Success</code>, this field is empty.</li>
-         * <li>Otherwise, this field contains the request error information.</li>
+         * <li>If code == Success, this field is empty.</li>
+         * <li>Otherwise, this field contains the request error message.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -305,8 +305,8 @@ public class ListClustersResponseBody extends TeaModel {
              * <p>The actual cluster ID.</p>
              * <blockquote>
              * <ul>
-             * <li>For <code>ACK</code> clusters, this cluster ID is the ACK cluster ID.</li>
-             * <li>For <code>CUSTOM</code> clusters, this cluster ID serves as a unique identifier and has no additional meaning.</li>
+             * <li>For <code>ACK</code> clusters, this cluster ID is the ID of the ACK cluster.</li>
+             * <li>For <code>CUSTOM</code> clusters, this cluster ID serves as a unique identifier and has no other additional meaning.</li>
              * </ul>
              * </blockquote>
              * 
@@ -319,6 +319,7 @@ public class ListClustersResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The cluster status. Valid values:</p>
              * <ul>
              * <li><code>Running</code>: The cluster is managed normally.</li>
              * <li><code>Installing</code>: An installation task is in progress for the cluster.</li>
@@ -336,9 +337,10 @@ public class ListClustersResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The cluster type. Valid values:</p>
              * <ul>
              * <li><code>ACK</code>: ACK cluster.</li>
-             * <li><code>CUSTOM</code>: Custom cluster. The default cluster belongs to the custom cluster type.</li>
+             * <li><code>CUSTOM</code>: Custom cluster. Default clusters are custom clusters.</li>
              * </ul>
              * 
              * <strong>example:</strong>

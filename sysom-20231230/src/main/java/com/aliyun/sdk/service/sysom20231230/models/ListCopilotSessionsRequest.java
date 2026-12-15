@@ -115,7 +115,7 @@ public class ListCopilotSessionsRequest extends Request {
         } 
 
         /**
-         * <p>The agent ID. If this parameter is not specified, all agent sessions of the current user are queried.</p>
+         * <p>The agent ID. If you do not specify this parameter, the system queries all agent sessions of the current user.</p>
          * 
          * <strong>example:</strong>
          * <p>sysagent</p>
@@ -127,7 +127,7 @@ public class ListCopilotSessionsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records per page. Default value: 50. Valid values: 1 to 1000.</p>
+         * <p>The maximum number of entries per page. Default value: 50. Valid values: 1 to 1000.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -139,7 +139,7 @@ public class ListCopilotSessionsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token for the next page. Do not specify this parameter for the first query.</p>
+         * <p>The pagination token for the next page. Do not specify this parameter in the first request.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -151,7 +151,7 @@ public class ListCopilotSessionsRequest extends Request {
         }
 
         /**
-         * <p>The scheduled task ID, which must be a positive integer. If this parameter is specified, sessionType must be omitted or set to cron.</p>
+         * <p>The scheduled task ID, which must be a positive integer. If you specify this parameter, sessionType must be omitted or set to cron.</p>
          * 
          * <strong>example:</strong>
          * <p>42</p>
@@ -163,7 +163,7 @@ public class ListCopilotSessionsRequest extends Request {
         }
 
         /**
-         * <p>The session source. If this parameter is not specified, sessions are not filtered by source.</p>
+         * <p>The session source. If you do not specify this parameter, sessions are not filtered by source.</p>
          * 
          * <strong>example:</strong>
          * <p>openapi</p>

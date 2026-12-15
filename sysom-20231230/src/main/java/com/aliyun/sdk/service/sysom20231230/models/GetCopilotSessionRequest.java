@@ -60,7 +60,7 @@ public class GetCopilotSessionRequest extends Request {
         } 
 
         /**
-         * <p>The session ID. The value must be 1 to 64 characters in length.</p>
+         * <p>The session ID. The length is 1 to 64 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

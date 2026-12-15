@@ -127,7 +127,7 @@ public class ListAlertStrategiesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records to retrieve per request.</p>
+         * <p>The maximum number of records to return per request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -139,7 +139,7 @@ public class ListAlertStrategiesRequest extends Request {
         }
 
         /**
-         * <p>The Policy Name of the alerting policy.</p>
+         * <p>The alert policy name.</p>
          * 
          * <strong>example:</strong>
          * <p>strategy1</p>
@@ -163,7 +163,7 @@ public class ListAlertStrategiesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of items per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

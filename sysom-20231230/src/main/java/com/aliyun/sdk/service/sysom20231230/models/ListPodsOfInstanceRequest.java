@@ -113,7 +113,7 @@ public class ListPodsOfInstanceRequest extends Request {
         }
 
         /**
-         * <p>The current page number (starting from 1).</p>
+         * <p>The current page number, starting from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

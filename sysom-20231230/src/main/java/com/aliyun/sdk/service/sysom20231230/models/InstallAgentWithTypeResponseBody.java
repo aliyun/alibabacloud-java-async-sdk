@@ -95,8 +95,8 @@ public class InstallAgentWithTypeResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <ul>
-         * <li>If <code>code == Success</code>, the authorization is successful.</li>
-         * <li>Other status codes indicate that the authorization failed. If the authorization failed, check the <code>message</code> field for the detailed fault message.</li>
+         * <li>If <code>code</code> is <code>Success</code>, the authorization is successful.</li>
+         * <li>Other status codes indicate that the authorization failed. If the authorization failed, check the <code>message</code> field for the detailed error message to identify the fault.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -183,8 +183,7 @@ public class InstallAgentWithTypeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The task ID.</p>
-             * <p>You can use this task ID to call the GetAgentTask operation to query the execution status of the task.</p>
+             * <p>The task ID. You can use this task ID to call the GetAgentTask operation to query the execution status of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>26b3cd97389c43dcad6bc4901c36fcec</p>

@@ -211,7 +211,7 @@ public class ListAbnormalyEventsRequest extends Request {
         }
 
         /**
-         * <p>The current page number. This field exists when pagination is used.</p>
+         * <p>The current page number. This parameter is required when pagination is used.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -238,7 +238,7 @@ public class ListAbnormalyEventsRequest extends Request {
          * <p>The name of the anomaly event.</p>
          * 
          * <strong>example:</strong>
-         * <p>Node root filesystem usage check</p>
+         * <p>Node root file system usage check</p>
          */
         public Builder event(String event) {
             this.putQueryParameter("event", event);
@@ -271,7 +271,7 @@ public class ListAbnormalyEventsRequest extends Request {
         }
 
         /**
-         * <p>The namespace of the pod.</p>
+         * <p>The namespace of the Pod.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -283,7 +283,7 @@ public class ListAbnormalyEventsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 5. Valid values: 1 to 100.</p>
+         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 5.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -295,7 +295,7 @@ public class ListAbnormalyEventsRequest extends Request {
         }
 
         /**
-         * <p>The pod name.</p>
+         * <p>The Pod name.</p>
          * 
          * <strong>example:</strong>
          * <p>test-pod</p>
@@ -307,7 +307,7 @@ public class ListAbnormalyEventsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to display anomaly events of the pod.</p>
+         * <p>Specifies whether to display the anomaly events of the Pod.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

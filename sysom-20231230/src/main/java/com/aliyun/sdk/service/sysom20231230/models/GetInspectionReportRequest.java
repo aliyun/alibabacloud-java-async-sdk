@@ -59,7 +59,7 @@ public class GetInspectionReportRequest extends Request {
         } 
 
         /**
-         * <p>The inspection report ID.</p>
+         * <p>The ID of the inspection report.</p>
          * 
          * <strong>example:</strong>
          * <p>91bec4c5a168494e8128468e3995df87</p>

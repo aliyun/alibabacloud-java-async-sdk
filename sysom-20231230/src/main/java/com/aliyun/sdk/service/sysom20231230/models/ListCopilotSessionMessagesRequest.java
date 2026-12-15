@@ -130,7 +130,7 @@ public class ListCopilotSessionMessagesRequest extends Request {
         } 
 
         /**
-         * <p>The agent ID retained for compatibility with historical calls. This parameter can be omitted. Currently, the entire session is queried by sessionId, and this parameter does not change the query scope of historical events.</p>
+         * <p>The agent ID retained for backward compatibility with historical calls. This parameter is optional. The entire session is queried based on the sessionId, and this parameter does not affect the query scope of historical events.</p>
          * 
          * <strong>example:</strong>
          * <p>sysagent</p>
@@ -142,7 +142,7 @@ public class ListCopilotSessionMessagesRequest extends Request {
         }
 
         /**
-         * <p>The page size retained for compatibility with historical calls. Default value: 50. Valid values: 1 to 200. For new integrations, use maxResults. If both parameters are passed, maxResults takes precedence.</p>
+         * <p>The page size retained for backward compatibility with historical calls. Default value: 50. Valid values: 1 to 200. For new integrations, use maxResults instead. If both parameters are specified, maxResults takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -166,7 +166,7 @@ public class ListCopilotSessionMessagesRequest extends Request {
         }
 
         /**
-         * <p>The token for the next page. Do not pass this parameter in the first request. For subsequent requests, use the nextToken from the previous response. Clear this value when switching filter conditions.</p>
+         * <p>The token for the next page. Do not specify this parameter in the first request. For subsequent requests, use the nextToken value returned in the previous response. Clear this value when you change the filter conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -178,7 +178,7 @@ public class ListCopilotSessionMessagesRequest extends Request {
         }
 
         /**
-         * <p>The pagination offset retained for compatibility with historical calls. Default value: 0. For new integrations, use nextToken. Do not pass this parameter and nextToken at the same time.</p>
+         * <p>The pagination offset retained for backward compatibility with historical calls. Default value: 0. For new integrations, use nextToken instead. Do not specify this parameter and nextToken at the same time.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

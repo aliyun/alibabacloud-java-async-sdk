@@ -241,7 +241,7 @@ public class StartAIAnalysisRequest extends Request {
         } 
 
         /**
-         * <p>The analysis tool. This parameter does not need to be specified when you call this operation by using OpenAPI.</p>
+         * <p>The analysis tool. This parameter is not required when you call the operation by using OpenAPI.</p>
          * 
          * <strong>example:</strong>
          * <p>gp/pyki/analysis</p>
@@ -253,7 +253,7 @@ public class StartAIAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The data richness.</p>
+         * <p>The data enrichment.</p>
          */
         public Builder analysisParams(java.util.List<String> analysisParams) {
             this.putBodyParameter("analysis_params", analysisParams);
@@ -274,7 +274,7 @@ public class StartAIAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The process name. This parameter is optional.</p>
+         * <p>The process names. This parameter is optional.</p>
          * 
          * <strong>example:</strong>
          * <p>python_test</p>
@@ -286,7 +286,7 @@ public class StartAIAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The creator. This parameter does not need to be specified when you call this operation by using OpenAPI.</p>
+         * <p>The creator. This parameter is not required when you call the operation by using OpenAPI.</p>
          * 
          * <strong>example:</strong>
          * <p>445333</p>
@@ -310,7 +310,7 @@ public class StartAIAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The instance type. This parameter does not need to be specified when you call this operation by using OpenAPI.</p>
+         * <p>The instance type. This parameter is not required when you call the operation by using OpenAPI.</p>
          * 
          * <strong>example:</strong>
          * <p>ip/sn/hostname</p>
@@ -346,7 +346,10 @@ public class StartAIAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The iteration range. The iteration count refers to the number of iterations when the data collection module is activated, which is independent of the AI job iteration count.</p>
+         * <p>The iteration range (the iteration count refers to the number of iterations when the data collection module is activated, which is independent of the iteration count of the AI job).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[5,14]</p>
          */
         public Builder iterationRange(java.util.List<Integer> iterationRange) {
             this.putBodyParameter("iteration_range", iterationRange);
@@ -355,7 +358,7 @@ public class StartAIAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The process IDs (PIDs) of the AI job. Multiple PIDs are supported and separated by commas (,).</p>
+         * <p>The PIDs of the AI job processes. You can specify multiple PIDs separated by commas.</p>
          * 
          * <strong>example:</strong>
          * <p>2421,36547,10043</p>
@@ -379,9 +382,7 @@ public class StartAIAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The AI Infra analysis duration.
-         * Unit: milliseconds.
-         * Default value: 2000.</p>
+         * <p>The AI infrastructure analysis duration. Unit: milliseconds. Default value: 2000.</p>
          * 
          * <strong>example:</strong>
          * <p>2000</p>
@@ -393,7 +394,7 @@ public class StartAIAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The Alibaba Cloud account ID. This parameter does not need to be specified when you call this operation by using OpenAPI.</p>
+         * <p>The Alibaba Cloud user ID. This parameter is not required when you call the operation by using OpenAPI.</p>
          * 
          * <strong>example:</strong>
          * <p>123423414</p>

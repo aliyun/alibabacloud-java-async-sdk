@@ -106,7 +106,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned status code. Success indicates that the request is successful. Other values indicate that the request fails.</p>
+         * <p>The returned status code. A value of Success indicates that the request was successful. Other values indicate that the request failed.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -125,7 +125,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The historical compatibility field, which may be omitted. Use data.maxResults instead.</p>
+         * <p>A backward-compatible field that may be omitted. Use data.maxResults instead.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -216,7 +216,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The readable text content in the event. This field is empty when no readable string is available.</p>
+             * <p>The readable text content in the event. This field is empty if no readable string is available.</p>
              * 
              * <strong>example:</strong>
              * <p>Checking</p>
@@ -401,7 +401,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The human-readable content summary of the event. To restore the complete interactive interface, use the original event in metadata.</p>
+             * <p>The human-readable content summary of the event. To restore the complete interactive interface, use the original event in the metadata.</p>
              */
             public Builder content(java.util.List<Content> content) {
                 this.content = content;
@@ -409,7 +409,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the historical event record, in ISO 8601 format.</p>
+             * <p>The time when the historical event record was created, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T09:00:00+08:00</p>
@@ -420,7 +420,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event position within the session, used for sorting and deduplication.</p>
+             * <p>The position of the event within the session, used for sorting and deduplication.</p>
              * 
              * <strong>example:</strong>
              * <p>12</p>
@@ -453,7 +453,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The complete original event object. The internal fields retain their original protocol names, without recursive naming conversion or the need for further JSON string parsing.</p>
+             * <p>The complete original event object. The internal fields retain their original protocol names, without recursive naming conversion or the need for additional JSON string parsing.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;type&quot;:&quot;TEXT_MESSAGE_CONTENT&quot;,&quot;messageId&quot;:&quot;m001&quot;,&quot;delta&quot;:&quot;Checking.&quot;}</p>
@@ -475,7 +475,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The role in the original event. Returns an empty string when the event does not contain a role.</p>
+             * <p>The role in the original event. Returns an empty string if the event does not contain a role.</p>
              * 
              * <strong>example:</strong>
              * <p>user</p>
@@ -486,7 +486,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the associated execution. This field is empty when there is no associated execution.</p>
+             * <p>The ID of the associated turn. This field is empty if there is no associated turn.</p>
              * 
              * <strong>example:</strong>
              * <p>t001</p>
@@ -497,7 +497,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The per-event token usage. This data is not currently returned. To query the cumulative usage of an execution, call GetCopilotSession.</p>
+             * <p>The token usage per event. This data is not currently returned. To query the cumulative usage of an execution, call GetCopilotSession.</p>
              * 
              * <strong>example:</strong>
              * <p>null</p>
@@ -619,7 +619,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the current scheduled execution. Multiple triggers of the same scheduled task use different runIds.</p>
+             * <p>The ID of this scheduled execution. Multiple triggers of the same scheduled task use different runIds.</p>
              * 
              * <strong>example:</strong>
              * <p>run-example-001</p>
@@ -630,7 +630,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduled trigger time, in ISO 8601 format with time zone. This field is empty when there is no record.</p>
+             * <p>The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if there is no record.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T01:00:00+00:00</p>
@@ -641,7 +641,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when Copilot starts processing the current schedule, in ISO 8601 format with time zone. This is not the time when the model outputs the first token.</p>
+             * <p>The time when Copilot started processing this scheduled task, in ISO 8601 format with a time zone. This is not the time when the model generates the first token.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T01:00:03+00:00</p>
@@ -835,7 +835,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The agent identifier in the session summary, which does not represent the current executor. The current executor is subject to activeTurn.agentId.</p>
+             * <p>The agent identifier in the session summary. This does not represent the current executor. The current executor is determined by activeTurn.agentId.</p>
              * 
              * <strong>example:</strong>
              * <p>sysagent</p>
@@ -846,7 +846,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session creation time, in ISO 8601 format.</p>
+             * <p>The time when the session was created, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T09:00:00+08:00</p>
@@ -879,7 +879,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The snapshot information when the scheduled task is triggered. This field is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.</p>
+             * <p>The snapshot information when the scheduled task is triggered. This is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.</p>
              */
             public Builder scheduledTask(ScheduledTask scheduledTask) {
                 this.scheduledTask = scheduledTask;
@@ -887,7 +887,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session ID. Use this value when sending subsequent questions, querying history, and deleting sessions.</p>
+             * <p>The session ID. Use this value when sending subsequent questions, querying history, and deleting the session.</p>
              * 
              * <strong>example:</strong>
              * <p>s001</p>
@@ -898,14 +898,14 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of session creation. Valid values:</p>
+             * <p>The source from which the session was created. Valid values:</p>
              * <ul>
-             * <li>openapi: active call</li>
-             * <li>cron: scheduled task</li>
-             * <li>im_dingtalk: DingTalk</li>
-             * <li>im_feishu: Lark</li>
-             * <li>alert: alert
-             * This value is determined by the server and is not changed by subsequent follow-up questions.</li>
+             * <li>openapi: Active call.</li>
+             * <li>cron: Scheduled task.</li>
+             * <li>im_dingtalk: DingTalk.</li>
+             * <li>im_feishu: Lark.</li>
+             * <li>alert: Alert.
+             * This value is determined by the server and remains unchanged for subsequent follow-up questions.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -917,7 +917,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last update time of the session, in ISO 8601 format.</p>
+             * <p>The time when the session was last updated, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T09:02:00+08:00</p>
@@ -928,7 +928,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user to whom the session belongs. This value is determined by the server based on the caller identity and is not used as a parameter for the client to specify the identity.</p>
+             * <p>The ID of the user to whom the session belongs. This value is determined by the server based on the calling identity and is not used as a parameter for the client to specify the identity.</p>
              * 
              * <strong>example:</strong>
              * <p>10001</p>
@@ -1051,7 +1051,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The cursor of the last event on the current page, returned as a decimal string. The value is 0 for an empty page. This is not the pagination nextToken and does not indicate that a round of execution has finished.</p>
+             * <p>The cursor of the last event on the current page, returned as a decimal string. The value is 0 for an empty page. This is not the pagination nextToken and does not indicate that a turn of execution has finished.</p>
              * 
              * <strong>example:</strong>
              * <p>12</p>
@@ -1062,7 +1062,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether there are subsequent historical events. Valid values:</p>
+             * <p>Indicates whether there are more historical events. Valid values:</p>
              * <ul>
              * <li>true: Yes.</li>
              * <li>false: No.</li>
@@ -1074,7 +1074,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page size used in the current request.</p>
+             * <p>The page size used for the current request.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -1085,7 +1085,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The historical event records on the current page, sorted in ascending order by eventId. A record does not necessarily represent a complete chat message and may be a chunk of text or a tool invoke.</p>
+             * <p>The historical event records on the current page, sorted in ascending order by eventId. A record does not necessarily represent a complete chat message and may be a text chunk or a fragment used to invoke a tool.</p>
              */
             public Builder messages(java.util.List<Messages> messages) {
                 this.messages = messages;
@@ -1093,7 +1093,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The token for the next page. Pass this token back as is in the next request. An empty value indicates that there is no next page.</p>
+             * <p>The token for the next page. Pass this value back as-is in the next request. An empty value indicates that there are no more pages.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -1104,7 +1104,7 @@ public class ListCopilotSessionMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session summary of the current user. This object does not contain the active execution summary. To query the execution status, call GetCopilotSession.</p>
+             * <p>The session summary of the current user. This object does not contain the active turn summary. To query the execution status, call GetCopilotSession.</p>
              */
             public Builder session(Session session) {
                 this.session = session;

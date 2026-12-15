@@ -114,7 +114,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
         /**
          * <p>The error message.</p>
          * <ul>
-         * <li>If <code>code == Success</code>, this field is empty.</li>
+         * <li>If code is Success, this field is empty.</li>
          * <li>Otherwise, this field contains the request error message.</li>
          * </ul>
          * 
@@ -127,7 +127,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use it for end-to-end diagnostics.</p>
+         * <p>The request ID. It can be used for end-to-end diagnostics.</p>
          * 
          * <strong>example:</strong>
          * <p>5BC79EF5-798B-5499-9683-4E14EBBBF712</p>
@@ -274,7 +274,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the execution turn was created, in ISO 8601 format.</p>
+             * <p>The creation time of the current execution turn, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T01:01:00Z</p>
@@ -285,7 +285,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the execution turn ended, in ISO 8601 format. This field is empty if the execution has not ended.</p>
+             * <p>The end time of the current execution turn, in ISO 8601 format. This field is empty if the turn has not finished.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T01:03:00Z</p>
@@ -296,7 +296,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cumulative number of input tokens in this execution turn.</p>
+             * <p>The cumulative number of input tokens for the current turn.</p>
              * 
              * <strong>example:</strong>
              * <p>1200</p>
@@ -307,7 +307,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cumulative number of output tokens in this execution turn.</p>
+             * <p>The cumulative number of output tokens for the current turn.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -318,7 +318,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the form that is waiting for user input. It is used when you submit user input. This field is empty if no form needs to be filled out.</p>
+             * <p>The ID of the form that is currently waiting for user input. It is used when submitting user input. This field is empty if there is no form to be filled.</p>
              * 
              * <strong>example:</strong>
              * <p>iso-boot-validation</p>
@@ -340,7 +340,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the execution turn. It is used when you submit user input, reconnect, or stop the execution.</p>
+             * <p>The ID of the current execution turn. It is used when submitting user input, reconnecting, or stopping execution.</p>
              * 
              * <strong>example:</strong>
              * <p>e499819f351242dba59ab8af31bc8b0f</p>
@@ -351,7 +351,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the execution turn was last updated, in ISO 8601 format.</p>
+             * <p>The last update time of the current execution turn, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T01:02:00Z</p>
@@ -499,7 +499,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the execution turn was created, in ISO 8601 format.</p>
+             * <p>The creation time of the current execution turn, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T01:01:00Z</p>
@@ -510,7 +510,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the execution turn ended, in ISO 8601 format. This field is empty if the execution has not ended.</p>
+             * <p>The end time of the current execution turn, in ISO 8601 format. This field is empty if the turn has not finished.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T01:03:00Z</p>
@@ -521,7 +521,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cumulative number of input tokens in this execution turn.</p>
+             * <p>The cumulative number of input tokens for the current turn.</p>
              * 
              * <strong>example:</strong>
              * <p>1200</p>
@@ -532,7 +532,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cumulative number of output tokens in this execution turn.</p>
+             * <p>The cumulative number of output tokens for the current turn.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -543,7 +543,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the form that is waiting for user input. It is used when you submit user input. This field is empty if no form needs to be filled out.</p>
+             * <p>The ID of the form that is currently waiting for user input. It is used when submitting user input. This field is empty if there is no form to be filled.</p>
              * 
              * <strong>example:</strong>
              * <p>iso-boot-validation</p>
@@ -565,7 +565,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the execution turn. It is used when you submit user input, reconnect, or stop the execution.</p>
+             * <p>The ID of the current execution turn. It is used when submitting user input, reconnecting, or stopping execution.</p>
              * 
              * <strong>example:</strong>
              * <p>e499819f351242dba59ab8af31bc8b0f</p>
@@ -576,7 +576,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the execution turn was last updated, in ISO 8601 format.</p>
+             * <p>The last update time of the current execution turn, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T01:02:00Z</p>
@@ -698,7 +698,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of this scheduled execution. It is used to associate with the scheduled execution record. Multiple triggers of the same scheduled task use different runIds.</p>
+             * <p>The ID of this scheduled execution, which is used to associate the scheduled execution record. Multiple triggers of the same scheduled task use different runIds.</p>
              * 
              * <strong>example:</strong>
              * <p>run-example-001</p>
@@ -709,7 +709,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if no record exists.</p>
+             * <p>The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if there is no record.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T01:00:00+00:00</p>
@@ -720,7 +720,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the processing of this schedule started, in ISO 8601 format with a time zone.</p>
+             * <p>The time when the processing of this schedule starts, in ISO 8601 format with a time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T01:00:03+00:00</p>
@@ -742,7 +742,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the scheduled task when this trigger occurred. Subsequent changes to the task name do not change this snapshot.</p>
+             * <p>The name of the scheduled task at the time of this trigger. Subsequent changes to the task name do not affect this snapshot.</p>
              * 
              * <strong>example:</strong>
              * <p>Daily inspection</p>
@@ -936,7 +936,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the session was created, in ISO 8601 format.</p>
+             * <p>The creation time of the session, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T01:00:00Z</p>
@@ -958,7 +958,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the most recent execution turn.</p>
+             * <p>The information of the most recent execution.</p>
              */
             public Builder lastTurn(LastTurn lastTurn) {
                 this.lastTurn = lastTurn;
@@ -977,7 +977,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The snapshot information captured when the scheduled task was triggered.</p>
+             * <p>The snapshot information when the scheduled task is triggered.</p>
              */
             public Builder scheduledTask(ScheduledTask scheduledTask) {
                 this.scheduledTask = scheduledTask;
@@ -998,11 +998,11 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             /**
              * <p>The session source. Valid values:</p>
              * <ul>
-             * <li>openapi: API call.</li>
-             * <li>cron: Scheduled task.</li>
-             * <li>im_dingtalk: DingTalk.</li>
-             * <li>im_feishu: Lark.</li>
-             * <li>alert: Alert.</li>
+             * <li>openapi: proactive call</li>
+             * <li>cron: scheduled task</li>
+             * <li>im_dingtalk: DingTalk</li>
+             * <li>im_feishu: Lark</li>
+             * <li>alert: alert</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1016,8 +1016,8 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             /**
              * <p>The session status. Valid values:</p>
              * <ul>
-             * <li>active: The session is not archived.</li>
-             * <li>archived: The session is archived.</li>
+             * <li>active: Not archived.</li>
+             * <li>archived: Archived.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1029,7 +1029,7 @@ public class GetCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the session was last updated, in ISO 8601 format.</p>
+             * <p>The last update time of the session, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-09T01:02:00Z</p>

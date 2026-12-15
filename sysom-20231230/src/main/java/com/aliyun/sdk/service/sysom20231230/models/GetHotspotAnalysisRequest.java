@@ -185,7 +185,7 @@ public class GetHotspotAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The process PID.</p>
+         * <p>The process ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1657494</p>

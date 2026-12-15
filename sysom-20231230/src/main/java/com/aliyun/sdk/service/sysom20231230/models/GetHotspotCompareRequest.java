@@ -192,7 +192,7 @@ public class GetHotspotCompareRequest extends Request {
         } 
 
         /**
-         * <p>The end time 1.</p>
+         * <p>The first end time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -205,7 +205,7 @@ public class GetHotspotCompareRequest extends Request {
         }
 
         /**
-         * <p>The start time 1.</p>
+         * <p>The first start time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -218,7 +218,7 @@ public class GetHotspotCompareRequest extends Request {
         }
 
         /**
-         * <p>The end time 2.</p>
+         * <p>The second end time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -231,7 +231,7 @@ public class GetHotspotCompareRequest extends Request {
         }
 
         /**
-         * <p>The start time 2.</p>
+         * <p>The second start time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -256,7 +256,7 @@ public class GetHotspotCompareRequest extends Request {
         }
 
         /**
-         * <p>The instance 1.</p>
+         * <p>The first instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -269,7 +269,7 @@ public class GetHotspotCompareRequest extends Request {
         }
 
         /**
-         * <p>The instance 2.</p>
+         * <p>The second instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -282,7 +282,7 @@ public class GetHotspotCompareRequest extends Request {
         }
 
         /**
-         * <p>The process of instance 1.</p>
+         * <p>The process of the first instance.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -294,10 +294,10 @@ public class GetHotspotCompareRequest extends Request {
         }
 
         /**
-         * <p>The process of instance 2.</p>
+         * <p>The process of the second instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>i-2zei55fwj8nnu31h3z46</p>
+         * <p>12345</p>
          */
         public Builder pid2(Long pid2) {
             this.putBodyParameter("pid2", pid2);

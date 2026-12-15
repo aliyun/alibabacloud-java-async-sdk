@@ -60,7 +60,7 @@ public class GetCopilotHistoryRequest extends Request {
         } 
 
         /**
-         * <p>The number of historical chat records to request, generally fewer than 100.</p>
+         * <p>The number of historical chat records to request. Typically, this value is less than 100.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

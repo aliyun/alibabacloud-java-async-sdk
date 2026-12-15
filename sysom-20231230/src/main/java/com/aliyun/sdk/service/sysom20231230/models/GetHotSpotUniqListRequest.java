@@ -196,11 +196,11 @@ public class GetHotSpotUniqListRequest extends Request {
         }
 
         /**
-         * <p>The identifier flag.</p>
+         * <p>The flag.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>The default value must be &quot;flag&quot;, which specifies the field to query</p>
+         * <p>The default value must be &quot;flag&quot;, which is the field to query</p>
          */
         public Builder uniq(String uniq) {
             this.putBodyParameter("uniq", uniq);

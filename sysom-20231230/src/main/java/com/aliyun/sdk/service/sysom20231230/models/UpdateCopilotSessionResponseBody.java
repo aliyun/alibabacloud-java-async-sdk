@@ -314,7 +314,7 @@ public class UpdateCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the form that is currently waiting for user input. This ID is used when user input is submitted. This field is empty when no form is pending.</p>
+             * <p>The ID of the form that is currently waiting for user input. This ID is used when submitting user input. This field is empty when no form is pending.</p>
              * 
              * <strong>example:</strong>
              * <p>iso-boot-validation</p>
@@ -325,7 +325,7 @@ public class UpdateCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution status. Valid values: running (in progress), waiting_input (waiting for user input), cancelling (being canceled), completed (completed), failed (failed), cancelled (canceled), and outcome_unknown (the outcome is unknown, the session may still be occupied, and the execution should not be automatically rerun).</p>
+             * <p>The execution status. Valid values: running: The execution is in progress; waiting_input: waiting for user input; cancelling: The execution is being canceled; completed: The execution is completed; failed: The execution failed; cancelled: The execution is canceled; outcome_unknown: The outcome is unknown, and the execution may still occupy the session and should not be automatically rerun.</p>
              * 
              * <strong>example:</strong>
              * <p>running</p>
@@ -539,7 +539,7 @@ public class UpdateCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the form that is currently waiting for user input. This ID is used when user input is submitted. This field is empty when no form is pending.</p>
+             * <p>The ID of the form that is currently waiting for user input. This ID is used when submitting user input. This field is empty when no form is pending.</p>
              * 
              * <strong>example:</strong>
              * <p>iso-boot-validation</p>
@@ -550,7 +550,7 @@ public class UpdateCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution status. Valid values: running (in progress), waiting_input (waiting for user input), cancelling (being canceled), completed (completed), failed (failed), cancelled (canceled), and outcome_unknown (the outcome is unknown, the session may still be occupied, and the execution should not be automatically rerun).</p>
+             * <p>The execution status. Valid values: running: The execution is in progress; waiting_input: waiting for user input; cancelling: The execution is being canceled; completed: The execution is completed; failed: The execution failed; cancelled: The execution is canceled; outcome_unknown: The outcome is unknown, and the execution may still occupy the session and should not be automatically rerun.</p>
              * 
              * <strong>example:</strong>
              * <p>running</p>
@@ -965,7 +965,7 @@ public class UpdateCopilotSessionResponseBody extends TeaModel {
              * <p>The session title.</p>
              * 
              * <strong>example:</strong>
-             * <p>Troubleshoot CPU load</p>
+             * <p>CPU load troubleshooting</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -992,7 +992,7 @@ public class UpdateCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source from which the session was created. Valid values: openapi (proactive call), cron (scheduled task), im_dingtalk (DingTalk), im_feishu (Lark), and alert (alert). This value is determined by the server and is not changed by subsequent follow-up questions.</p>
+             * <p>The source from which the session was created. Valid values: openapi: active call; cron: scheduled task; im_dingtalk: DingTalk; im_feishu: Lark; alert: alert. This value is determined by the server and is not changed by subsequent follow-up questions.</p>
              * 
              * <strong>example:</strong>
              * <p>openapi</p>
@@ -1003,7 +1003,7 @@ public class UpdateCopilotSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session status. Valid values: active (not archived) and archived (archived). This field does not indicate whether the execution has ended.</p>
+             * <p>The session status. Valid values: active: not archived; archived: archived. This field does not indicate whether the execution has ended.</p>
              * 
              * <strong>example:</strong>
              * <p>active</p>

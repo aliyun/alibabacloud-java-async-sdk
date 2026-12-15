@@ -73,7 +73,7 @@ public class UpdateAlertEnabledRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether the alert policy is enabled.</p>
+         * <p>Specifies whether the alert push policy is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -85,7 +85,7 @@ public class UpdateAlertEnabledRequest extends Request {
         }
 
         /**
-         * <p>The ID of the alert policy.</p>
+         * <p>The ID of the alert push policy.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

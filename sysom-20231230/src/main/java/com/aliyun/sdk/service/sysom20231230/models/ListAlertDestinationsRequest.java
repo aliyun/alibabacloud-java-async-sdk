@@ -115,7 +115,7 @@ public class ListAlertDestinationsRequest extends Request {
         } 
 
         /**
-         * <p>The current page number (starting from 1).</p>
+         * <p>The current page number, starting from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -127,7 +127,7 @@ public class ListAlertDestinationsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records to retrieve in a single request.</p>
+         * <p>The maximum number of records to return in a single request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -163,7 +163,7 @@ public class ListAlertDestinationsRequest extends Request {
         }
 
         /**
-         * <p>The number of records per page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

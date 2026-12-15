@@ -95,8 +95,8 @@ public class GetServiceFuncStatusResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <ul>
-         * <li>If <code>code == Success</code>, the authorization succeeds.</li>
-         * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault message.</li>
+         * <li>If <code>code == Success</code>, the authorization succeeded.</li>
+         * <li>Other status codes indicate that the authorization failed. If the authorization failed, check the <code>message</code> field for the detailed fault information.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class GetServiceFuncStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned results.</p>
+         * <p>The returned result.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -118,7 +118,7 @@ public class GetServiceFuncStatusResponseBody extends TeaModel {
         /**
          * <p>The error message.</p>
          * <ul>
-         * <li>If code is Success, this field is empty.</li>
+         * <li>If <code>code == Success</code>, this field is empty.</li>
          * <li>Otherwise, this field contains the request error message.</li>
          * </ul>
          * 
@@ -276,7 +276,7 @@ public class GetServiceFuncStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ONCPU tracing switch.</p>
+             * <p>The on-CPU tracing switch.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -309,7 +309,7 @@ public class GetServiceFuncStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tracing interval.</p>
+             * <p>The tracing cycle.</p>
              * 
              * <strong>example:</strong>
              * <p>-1</p>

@@ -59,7 +59,7 @@ public class GetAlertDestinationRequest extends Request {
         } 
 
         /**
-         * <p>The alert contact ID.</p>
+         * <p>The ID of the alert contact.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

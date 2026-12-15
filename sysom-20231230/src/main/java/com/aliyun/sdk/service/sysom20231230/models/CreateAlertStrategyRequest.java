@@ -117,7 +117,7 @@ public class CreateAlertStrategyRequest extends Request {
         }
 
         /**
-         * <p>The Kubernetes label.</p>
+         * <p>The Kubernetes labels.</p>
          */
         public Builder k8sLabel(Boolean k8sLabel) {
             this.putBodyParameter("k8sLabel", k8sLabel);
@@ -126,7 +126,7 @@ public class CreateAlertStrategyRequest extends Request {
         }
 
         /**
-         * <p>The alert policy name.</p>
+         * <p>The Policy Name of the alerting policy.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -171,10 +171,14 @@ public class CreateAlertStrategyRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("items")
         private java.util.List<String> items;
 
+        @com.aliyun.core.annotation.NameInMap("levels")
+        private java.util.List<String> levels;
+
         private Strategy(Builder builder) {
             this.clusters = builder.clusters;
             this.destinations = builder.destinations;
             this.items = builder.items;
+            this.levels = builder.levels;
         }
 
         public static Builder builder() {
@@ -206,10 +210,18 @@ public class CreateAlertStrategyRequest extends Request {
             return this.items;
         }
 
+        /**
+         * @return levels
+         */
+        public java.util.List<String> getLevels() {
+            return this.levels;
+        }
+
         public static final class Builder {
             private java.util.List<String> clusters; 
             private java.util.List<Integer> destinations; 
             private java.util.List<String> items; 
+            private java.util.List<String> levels; 
 
             private Builder() {
             } 
@@ -218,6 +230,7 @@ public class CreateAlertStrategyRequest extends Request {
                 this.clusters = model.clusters;
                 this.destinations = model.destinations;
                 this.items = model.items;
+                this.levels = model.levels;
             } 
 
             /**
@@ -237,10 +250,18 @@ public class CreateAlertStrategyRequest extends Request {
             }
 
             /**
-             * <p>The collection of anomaly items that trigger alerts.</p>
+             * <p>The collection of anomaly metrics that trigger alerts.</p>
              */
             public Builder items(java.util.List<String> items) {
                 this.items = items;
+                return this;
+            }
+
+            /**
+             * <p>The collection of alert levels.</p>
+             */
+            public Builder levels(java.util.List<String> levels) {
+                this.levels = levels;
                 return this;
             }
 

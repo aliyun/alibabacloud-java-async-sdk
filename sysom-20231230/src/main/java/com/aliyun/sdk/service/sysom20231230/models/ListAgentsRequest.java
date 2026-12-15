@@ -101,7 +101,7 @@ public class ListAgentsRequest extends Request {
         } 
 
         /**
-         * <p>The current page number. Pages start from page 1.</p>
+         * <p>The current page number. Pages start from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -113,7 +113,7 @@ public class ListAgentsRequest extends Request {
         }
 
         /**
-         * <p>Filters plug-ins by plug-in name.</p>
+         * <p>Filters plugins by name.</p>
          * 
          * <strong>example:</strong>
          * <p>SysOM</p>
@@ -137,7 +137,7 @@ public class ListAgentsRequest extends Request {
         }
 
         /**
-         * <p>Filters the list by Agent type. For example, set this parameter to control to retrieve all Agents of the control type.</p>
+         * <p>Filters the list by agent type. For example, set this parameter to control to retrieve all control agents.</p>
          * 
          * <strong>example:</strong>
          * <p>control</p>

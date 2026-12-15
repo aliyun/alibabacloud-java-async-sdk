@@ -95,8 +95,8 @@ public class GetVmcoreDiagnosisTaskResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <ul>
-         * <li><code>code == Success</code> indicates that the authorization is successful.</li>
-         * <li>Other status codes indicate that the authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+         * <li>If <code>code == Success</code>, the authorization is successful.</li>
+         * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault information.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class GetVmcoreDiagnosisTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned result.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -427,7 +427,7 @@ public class GetVmcoreDiagnosisTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task ID.</p>
+             * <p>The ID of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>bbe94a98-4192-4172-b856-95777e0a55d7</p>
@@ -438,7 +438,7 @@ public class GetVmcoreDiagnosisTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task status.</p>
+             * <p>The status of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>running</p>
@@ -449,7 +449,7 @@ public class GetVmcoreDiagnosisTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task type.</p>
+             * <p>The type of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>vmcore</p>
@@ -460,7 +460,7 @@ public class GetVmcoreDiagnosisTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The download links for files related to the task.</p>
+             * <p>The download links for the related files attached to the task.</p>
              */
             public Builder urls(Urls urls) {
                 this.urls = urls;

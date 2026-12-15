@@ -95,8 +95,8 @@ public class DeleteAgentConfigResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <ul>
-         * <li><code>code == Success</code>: Authorization succeeded.</li>
-         * <li>Other status codes indicate that authorization failed. If authorization failed, check the <code>message</code> field for detailed error messages.</li>
+         * <li>If <code>code == Success</code>, the authorization succeeded.</li>
+         * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault message.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -190,7 +190,7 @@ public class DeleteAgentConfigResponseBody extends TeaModel {
              * <p>The task ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>The ID of the currently running task</p>
+             * <p>The ID of the currently executing task</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;

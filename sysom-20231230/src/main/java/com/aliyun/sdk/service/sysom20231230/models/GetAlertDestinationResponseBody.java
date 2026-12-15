@@ -95,8 +95,8 @@ public class GetAlertDestinationResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <ul>
-         * <li><code>code == Success</code> indicates that the authorization is successful.</li>
-         * <li>Other status codes indicate that the authorization failed. Check the <code>message</code> field for the detailed fault message.</li>
+         * <li><code>code == Success</code>: Authorization succeeded.</li>
+         * <li>Other status codes: Authorization failed. Check the <code>message</code> field for the detailed fault message.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -119,7 +119,7 @@ public class GetAlertDestinationResponseBody extends TeaModel {
          * <p>The error message.</p>
          * <ul>
          * <li>If <code>code == Success</code>, this field is empty.</li>
-         * <li>Otherwise, this field contains the request error information.</li>
+         * <li>Otherwise, this field contains the error message of the request.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class GetAlertDestinationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>2D693121-C925-5154-8DF6-C09A8B369822</p>
@@ -289,7 +289,7 @@ public class GetAlertDestinationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alert contact ID.</p>
+             * <p>The ID of the alert contact.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -300,7 +300,7 @@ public class GetAlertDestinationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alert contact name.</p>
+             * <p>The name of the alert contact.</p>
              * 
              * <strong>example:</strong>
              * <p>name1</p>
@@ -347,7 +347,7 @@ public class GetAlertDestinationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID.</p>
+             * <p>The ID of the user.</p>
              * 
              * <strong>example:</strong>
              * <p>1234123412352311</p>

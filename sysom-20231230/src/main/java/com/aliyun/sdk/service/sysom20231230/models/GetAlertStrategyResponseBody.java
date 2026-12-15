@@ -163,10 +163,14 @@ public class GetAlertStrategyResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("items")
         private Object items;
 
+        @com.aliyun.core.annotation.NameInMap("levels")
+        private java.util.List<String> levels;
+
         private Strategy(Builder builder) {
             this.clusters = builder.clusters;
             this.destinations = builder.destinations;
             this.items = builder.items;
+            this.levels = builder.levels;
         }
 
         public static Builder builder() {
@@ -198,10 +202,18 @@ public class GetAlertStrategyResponseBody extends TeaModel {
             return this.items;
         }
 
+        /**
+         * @return levels
+         */
+        public java.util.List<String> getLevels() {
+            return this.levels;
+        }
+
         public static final class Builder {
             private java.util.List<String> clusters; 
             private Object destinations; 
             private Object items; 
+            private java.util.List<String> levels; 
 
             private Builder() {
             } 
@@ -210,10 +222,11 @@ public class GetAlertStrategyResponseBody extends TeaModel {
                 this.clusters = model.clusters;
                 this.destinations = model.destinations;
                 this.items = model.items;
+                this.levels = model.levels;
             } 
 
             /**
-             * <p>The clusters that receive alerts.</p>
+             * <p>The collection of clusters that receive alerts.</p>
              */
             public Builder clusters(java.util.List<String> clusters) {
                 this.clusters = clusters;
@@ -239,6 +252,14 @@ public class GetAlertStrategyResponseBody extends TeaModel {
              */
             public Builder items(Object items) {
                 this.items = items;
+                return this;
+            }
+
+            /**
+             * <p>The collection of alert levels.</p>
+             */
+            public Builder levels(java.util.List<String> levels) {
+                this.levels = levels;
                 return this;
             }
 
@@ -413,7 +434,7 @@ public class GetAlertStrategyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Kubernetes label.</p>
+             * <p>The k8s labels.</p>
              */
             public Builder k8sLabel(Boolean k8sLabel) {
                 this.k8sLabel = k8sLabel;

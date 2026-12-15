@@ -256,7 +256,7 @@ public class ListInstancesWithEcsInfoRequest extends Request {
         } 
 
         /**
-         * <p>The page number for pagination. This field indicates the current page.</p>
+         * <p>The current page number for pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -280,7 +280,7 @@ public class ListInstancesWithEcsInfoRequest extends Request {
         }
 
         /**
-         * <p>Specifies the instance ID to filter the Agent installation status of the specified instance.</p>
+         * <p>Filters the Agent installation status of a specified instance.</p>
          * 
          * <strong>example:</strong>
          * <p>i-bp118piqcio9tiwgh84b</p>
@@ -304,7 +304,7 @@ public class ListInstancesWithEcsInfoRequest extends Request {
         }
 
         /**
-         * <p>The name of the component instance.</p>
+         * <p>The instance name.</p>
          * 
          * <strong>example:</strong>
          * <p>block-load-balancer-hjdm9</p>
@@ -326,7 +326,7 @@ public class ListInstancesWithEcsInfoRequest extends Request {
         }
 
         /**
-         * <p>Filters instances by managed status.</p>
+         * <p>Filters instances by management status.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
