@@ -171,7 +171,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request succeeded.</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -203,6 +203,12 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("DecisionCategory")
         private String decisionCategory;
 
+        @com.aliyun.core.annotation.NameInMap("LinkHop")
+        private Integer linkHop;
+
+        @com.aliyun.core.annotation.NameInMap("LinkParentProviderDocumentId")
+        private String linkParentProviderDocumentId;
+
         @com.aliyun.core.annotation.NameInMap("ProviderDocumentId")
         private String providerDocumentId;
 
@@ -229,6 +235,8 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
             this.ctxdbDocumentId = builder.ctxdbDocumentId;
             this.decision = builder.decision;
             this.decisionCategory = builder.decisionCategory;
+            this.linkHop = builder.linkHop;
+            this.linkParentProviderDocumentId = builder.linkParentProviderDocumentId;
             this.providerDocumentId = builder.providerDocumentId;
             this.reason = builder.reason;
             this.sizeBytes = builder.sizeBytes;
@@ -272,6 +280,20 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
          */
         public String getDecisionCategory() {
             return this.decisionCategory;
+        }
+
+        /**
+         * @return linkHop
+         */
+        public Integer getLinkHop() {
+            return this.linkHop;
+        }
+
+        /**
+         * @return linkParentProviderDocumentId
+         */
+        public String getLinkParentProviderDocumentId() {
+            return this.linkParentProviderDocumentId;
         }
 
         /**
@@ -328,6 +350,8 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
             private String ctxdbDocumentId; 
             private String decision; 
             private String decisionCategory; 
+            private Integer linkHop; 
+            private String linkParentProviderDocumentId; 
             private String providerDocumentId; 
             private String reason; 
             private Long sizeBytes; 
@@ -344,6 +368,8 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
                 this.ctxdbDocumentId = model.ctxdbDocumentId;
                 this.decision = model.decision;
                 this.decisionCategory = model.decisionCategory;
+                this.linkHop = model.linkHop;
+                this.linkParentProviderDocumentId = model.linkParentProviderDocumentId;
                 this.providerDocumentId = model.providerDocumentId;
                 this.reason = model.reason;
                 this.sizeBytes = model.sizeBytes;
@@ -376,7 +402,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fine-grained execution status of the current synchronization item, which indicates the processing result of a single document in the current run. Common valid values include uploaded, uploaded-pending-review, upload-accepted, upload-busy, metadata-updating, metadata-updated, migrated, failed, source-failed, replace, warning, deferred, resume, skip, skipped, unsupported, and cancelled.</p>
+             * <p>The fine-grained execution status of the current synchronization item, which indicates the processing result of a single document in this run. Common valid values include uploaded, uploaded-pending-review, upload-accepted, upload-busy, metadata-updating, metadata-updated, migrated, failed, source-failed, replace, warning, deferred, resume, skip, skipped, unsupported, and cancelled.</p>
              * 
              * <strong>example:</strong>
              * <p>uploaded</p>
@@ -394,6 +420,28 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
              */
             public Builder decisionCategory(String decisionCategory) {
                 this.decisionCategory = decisionCategory;
+                return this;
+            }
+
+            /**
+             * <p>The number of link hops, which indicates how many levels of intra-document links the document has traversed from the user&quot;s selected scope to be brought into this synchronization. The value starts from 1, and the upper limit is determined by the link follow-up depth (linkDepth) in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user&quot;s selected scope (including subdocuments expanded along the folder) are not brought in by links, and null is returned.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder linkHop(Integer linkHop) {
+                this.linkHop = linkHop;
+                return this;
+            }
+
+            /**
+             * <p>The document ID of the source parent document on the source side. This is the previous-hop document whose body contains the link that brought the current document into this synchronization. This field is returned together with LinkHop. For documents within the user&quot;s selected scope, null is returned.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>doc-1234567890</p>
+             */
+            public Builder linkParentProviderDocumentId(String linkParentProviderDocumentId) {
+                this.linkParentProviderDocumentId = linkParentProviderDocumentId;
                 return this;
             }
 
@@ -434,7 +482,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
              * <p>The source path.</p>
              * 
              * <strong>example:</strong>
-             * <p>/Development Documents/Project Plan</p>
+             * <p>/R&amp;D Documents/Project plan</p>
              */
             public Builder sourcePath(String sourcePath) {
                 this.sourcePath = sourcePath;
@@ -456,7 +504,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
              * <p>The title.</p>
              * 
              * <strong>example:</strong>
-             * <p>Project Plan</p>
+             * <p>Project plan</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -563,7 +611,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
              * <p>The data list.</p>
              * 
              * <strong>example:</strong>
-             * <p>[{&quot;SourceRecordId&quot;:&quot;sr-as1llqmkol****&quot;, &quot;ArtifactIndex&quot;:0, &quot;ProviderDocumentId&quot;:&quot;doc-1234567890&quot;, &quot;Title&quot;:&quot;Project Plan&quot;}]</p>
+             * <p>[{&quot;SourceRecordId&quot;:&quot;sr-as1llqmkol****&quot;, &quot;ArtifactIndex&quot;:0, &quot;ProviderDocumentId&quot;:&quot;doc-1234567890&quot;, &quot;Title&quot;:&quot;Project plan&quot;}]</p>
              */
             public Builder items(java.util.List<Items> items) {
                 this.items = items;
@@ -571,7 +619,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number. Pages start from 1.</p>
+             * <p>The page number, starting from 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

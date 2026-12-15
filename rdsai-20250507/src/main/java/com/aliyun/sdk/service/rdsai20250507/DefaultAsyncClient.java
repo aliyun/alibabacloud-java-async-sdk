@@ -1856,7 +1856,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The list API returns paginated results by default. The Page and PageSize parameters are optional. Run records are a list of RunItems that show the processing results of each document in each import run.
+     * <p>By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
      * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</p>
      * 
      * @param request the request parameters of ListContextDatabaseSyncRunItems  ListContextDatabaseSyncRunItemsRequest

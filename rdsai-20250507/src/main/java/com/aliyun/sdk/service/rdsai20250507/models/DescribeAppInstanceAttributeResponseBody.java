@@ -23,6 +23,9 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("AppType")
     private String appType;
 
+    @com.aliyun.core.annotation.NameInMap("Archived")
+    private Boolean archived;
+
     @com.aliyun.core.annotation.NameInMap("BranchName")
     private String branchName;
 
@@ -107,6 +110,7 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
     private DescribeAppInstanceAttributeResponseBody(Builder builder) {
         this.appName = builder.appName;
         this.appType = builder.appType;
+        this.archived = builder.archived;
         this.branchName = builder.branchName;
         this.branchingEnabled = builder.branchingEnabled;
         this.components = builder.components;
@@ -160,6 +164,13 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
      */
     public String getAppType() {
         return this.appType;
+    }
+
+    /**
+     * @return archived
+     */
+    public Boolean getArchived() {
+        return this.archived;
     }
 
     /**
@@ -354,6 +365,7 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
     public static final class Builder {
         private String appName; 
         private String appType; 
+        private Boolean archived; 
         private String branchName; 
         private String branchingEnabled; 
         private java.util.List<Components> components; 
@@ -388,6 +400,7 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
         private Builder(DescribeAppInstanceAttributeResponseBody model) {
             this.appName = model.appName;
             this.appType = model.appType;
+            this.archived = model.archived;
             this.branchName = model.branchName;
             this.branchingEnabled = model.branchingEnabled;
             this.components = model.components;
@@ -441,6 +454,14 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
 
         /**
          * <p>The reserved parameter.</p>
+         */
+        public Builder archived(Boolean archived) {
+            this.archived = archived;
+            return this;
+        }
+
+        /**
+         * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>Reserved parameter</p>
@@ -470,7 +491,7 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The instance ID of the RDS PostgreSQL database instance associated with the AI application.</p>
+         * <p>The instance ID of the RDS PostgreSQL database connected to the AI application.</p>
          * 
          * <strong>example:</strong>
          * <p>pgm-2ze49qv594vi****</p>
@@ -481,7 +502,7 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The EIP instance ID.</p>
+         * <p>The instance ID of the EIP.</p>
          * 
          * <strong>example:</strong>
          * <p>eip-wz9sfo01afag4hxc0utq0</p>
@@ -912,7 +933,7 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
              * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>Reserved parameter</p>
+             * <p>false</p>
              */
             public Builder isSystemKey(Boolean isSystemKey) {
                 this.isSystemKey = isSystemKey;
@@ -934,7 +955,7 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
              * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>Reserved parameter</p>
+             * <p>1073741824</p>
              */
             public Builder slsStorageBytes(Long slsStorageBytes) {
                 this.slsStorageBytes = slsStorageBytes;

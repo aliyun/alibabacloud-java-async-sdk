@@ -1,3 +1,6 @@
+2026-12-15 Version: 3.0.36
+- Generated java-async 2025-05-07 for RdsAi.
+
 2026-12-08 Version: 3.0.35
 - Generated java-async 2025-05-07 for RdsAi.
 
