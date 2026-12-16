@@ -190,7 +190,7 @@ public class DescribeVirtualBorderRoutersForPhysicalConnectionRequest extends Re
         }
 
         /**
-         * <p>The number of entries per page during paging in a paged query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
+         * <p>The number of entries per page for a paging query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -215,7 +215,7 @@ public class DescribeVirtualBorderRoutersForPhysicalConnectionRequest extends Re
         }
 
         /**
-         * <p>The region where the Express Connect circuit is located. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
+         * <p>The region where the Express Connect circuit is located. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -305,7 +305,7 @@ public class DescribeVirtualBorderRoutersForPhysicalConnectionRequest extends Re
             } 
 
             /**
-             * <p>The filter condition. You can specify up to five filter conditions. Supported filter conditions:</p>
+             * <p>The filter condition. You can specify up to five filter conditions. The following filter conditions are supported:</p>
              * <ul>
              * <li><p><strong>PhysicalConnectionId</strong>: instance ID of the Express Connect circuit.</p>
              * </li>
@@ -332,7 +332,7 @@ public class DescribeVirtualBorderRoutersForPhysicalConnectionRequest extends Re
             }
 
             /**
-             * <p>The filter value corresponding to the filter condition. You can specify multiple filter values for a single filter condition. The filter values are evaluated by using the OR logical operator. If a resource matches one of the filter values, it matches the filter condition.</p>
+             * <p>The filter value specified based on the key. You can specify multiple filter values for a single key. The filter values have an OR relationship. If a resource matches one of the filter values, it matches the filter condition.</p>
              * 
              * <strong>example:</strong>
              * <p>Active</p>

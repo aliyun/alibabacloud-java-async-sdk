@@ -131,7 +131,7 @@ public class DescribeIpv6GatewayAttributeRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the IPv6 gateway to query.</p>
+         * <p>The ID of the IPv6 gateway.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -162,7 +162,7 @@ public class DescribeIpv6GatewayAttributeRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the IPv6 gateway. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
+         * <p>The region ID of the IPv6 gateway. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

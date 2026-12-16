@@ -276,7 +276,7 @@ public class SecondApplyPhysicalConnectionLOARequest extends Request {
         }
 
         /**
-         * <p>The name of the customer company that accesses the Express Connect circuit.</p>
+         * <p>The name of the company that connects to the Express Connect circuit.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -361,7 +361,7 @@ public class SecondApplyPhysicalConnectionLOARequest extends Request {
         }
 
         /**
-         * <p>The geographic location where the Express Connect circuit is deployed.</p>
+         * <p>The geographical location where the Express Connect circuit is deployed.</p>
          * 
          * <strong>example:</strong>
          * <p>Hangzhou</p>
@@ -373,7 +373,7 @@ public class SecondApplyPhysicalConnectionLOARequest extends Request {
         }
 
         /**
-         * <p>The region where the Express Connect circuit is deployed. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region where the Express Connect circuit is deployed. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -515,8 +515,8 @@ public class SecondApplyPhysicalConnectionLOARequest extends Request {
             } 
 
             /**
-             * <p>The ID number of the construction engineer. You can enter an ID card number or an international passport number.</p>
-             * <p>You can configure the information of up to 16 construction engineers.</p>
+             * <p>The ID number of the construction engineer. You can enter an ID card number or a passport number.</p>
+             * <p>You can configure information for up to 16 construction engineers.</p>
              * 
              * <strong>example:</strong>
              * <p>5****************9</p>
@@ -530,7 +530,7 @@ public class SecondApplyPhysicalConnectionLOARequest extends Request {
              * <p>The type of the ID document of the construction engineer. Valid values:</p>
              * <ul>
              * <li><strong>IDCard</strong>: ID card.</li>
-             * <li><strong>Passport</strong>: international passport.</li>
+             * <li><strong>Passport</strong>: passport.</li>
              * </ul>
              * 
              * <strong>example:</strong>

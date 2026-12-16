@@ -201,7 +201,7 @@ public class ListTrafficMirrorFiltersRequest extends Request {
         } 
 
         /**
-         * <p>The maximum number of entries to return for the current request. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>10</strong>.</p>
+         * <p>The maximum number of entries to return for the current query. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -213,10 +213,10 @@ public class ListTrafficMirrorFiltersRequest extends Request {
         }
 
         /**
-         * <p>The token that indicates whether a next query is available. Valid values:</p>
+         * <p>The token used to query the next page of results. Valid values:</p>
          * <ul>
-         * <li>For the first query or when no subsequent query is required, leave this parameter empty.</li>
-         * <li>If a subsequent query is required, set the value to the NextToken value returned by the previous API call.</li>
+         * <li>If this is the first query or no subsequent query is required, you do not need to specify this parameter.</li>
+         * <li>If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -300,7 +300,7 @@ public class ListTrafficMirrorFiltersRequest extends Request {
         }
 
         /**
-         * <p>The instance IDs of the traffic mirror filters. The maximum value of <strong>N</strong> is <strong>100</strong>, which means that you can query up to 100 filters at a time.</p>
+         * <p>The instance IDs of the traffic mirror filters. The maximum value of <strong>N</strong> is <strong>100</strong>, which means you can query up to 100 traffic mirror filters at a time.</p>
          * 
          * <strong>example:</strong>
          * <p>tmf-j6cmls82xnc86vtpe****</p>
@@ -383,7 +383,7 @@ public class ListTrafficMirrorFiltersRequest extends Request {
             } 
 
             /**
-             * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.</p>
+             * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.</p>
              * <p>A tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
@@ -395,7 +395,7 @@ public class ListTrafficMirrorFiltersRequest extends Request {
             }
 
             /**
-             * <p>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.</p>
+             * <p>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.</p>
              * <p>A tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>

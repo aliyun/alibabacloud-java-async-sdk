@@ -117,10 +117,10 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether a next query token exists. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no next query exists.</li>
-         * <li>If <strong>NextToken</strong> has a return value, the value is the token for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no next query is to be sent.</li>
+         * <li>If <strong>NextToken</strong> has a return value, the value indicates the token for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -221,7 +221,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
 
             /**
              * <p>The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
-             * <p>The tag key can be up to 64 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag key can be up to 64 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceDept</p>
@@ -233,7 +233,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
 
             /**
              * <p>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</p>
-             * <p>The tag value can be up to 128 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag value can be up to 128 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceJoshua</p>
@@ -694,7 +694,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
              * <p>The physical location of the access device for the Express Connect circuit.</p>
              * 
              * <strong>example:</strong>
-             * <p>Yuhang Economic Development Zone, XX Intersection, Yuhang XX Data Center, Room E***</p>
+             * <p>Intersection of XXX, Yuhang Economic Development Zone, Yuhang XX Data Center, Room E***</p>
              */
             public Builder adLocation(String adLocation) {
                 this.adLocation = adLocation;
@@ -702,7 +702,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud account ID of the shared Express Connect circuits owner.</p>
+             * <p>The Alibaba Cloud account ID of the owner of shared Express Connect circuits.</p>
              * 
              * <strong>example:</strong>
              * <p>15346073170691****</p>
@@ -713,7 +713,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The bandwidth of the Express Connect circuit. Unit: Mbit/s.</p>
+             * <p>The bandwidth of the Express Connect circuit. Unit: Mbps.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -727,8 +727,8 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
              * <p>The business status of the Express Connect circuit. Valid values:</p>
              * <ul>
              * <li><strong>Normal</strong>: Enabled.</li>
-             * <li><strong>FinancialLocked</strong>: Locked due to overdue payment.</li>
-             * <li><strong>SecurityLocked</strong>: Locked for security reasons.</li>
+             * <li><strong>FinancialLocked</strong>: Locked due to overdue payments.</li>
+             * <li><strong>SecurityLocked</strong>: Locked due to security reasons.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -741,7 +741,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
 
             /**
              * <p>The billing method of the Express Connect circuit.</p>
-             * <p>Valid values: <strong>Prepaid</strong>, which indicates subscription.</p>
+             * <p>Valid value: <strong>Prepaid</strong>, which indicates subscription.</p>
              * 
              * <strong>example:</strong>
              * <p>Prepaid</p>
@@ -763,7 +763,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the Express Connect circuit was created. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+             * <p>The time when the Express Connect circuit was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC based on the ISO 8601 standard.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-06-08T12:20:55Z</p>
@@ -785,7 +785,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the Express Connect circuit was enabled. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+             * <p>The time when the Express Connect circuit was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC based on the ISO 8601 standard.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-10-08T10:44:00Z</p>
@@ -796,8 +796,8 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of the shared Express Connect circuits.</p>
-             * <p>The time is displayed in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
+             * <p>The expiration time of shared Express Connect circuits.</p>
+             * <p>The time is displayed in the YYYY-MM-DDThh:mm:ssZ format in UTC based on the ISO 8601 standard.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-11-08T16:00:00Z</p>
@@ -808,8 +808,8 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expected bandwidth value of the shared Express Connect circuits. The expected bandwidth value takes effect only after payment is completed.</p>
-             * <p>Unit: <strong>M</strong> indicates Mbit/s, and <strong>G</strong> indicates Gbit/s.</p>
+             * <p>The expected bandwidth of shared Express Connect circuits. The expected bandwidth takes effect only after the payment is completed.</p>
+             * <p>Unit: <strong>M</strong> indicates Mbps, and <strong>G</strong> indicates Gbps.</p>
              * 
              * <strong>example:</strong>
              * <p>50M</p>
@@ -820,7 +820,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The carrier that provides the physical line for access. Valid values:</p>
+             * <p>The carrier that provides the physical connection. Valid values:</p>
              * <ul>
              * <li><strong>CT</strong>: China Telecom.</li>
              * <li><strong>CU</strong>: China Unicom.</li>
@@ -841,13 +841,13 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             /**
              * <p>The status of the Letter of Authorization (LOA). Valid values:</p>
              * <ul>
-             * <li><strong>Applying</strong>: The LOA application is being processed.</li>
-             * <li><strong>Accept</strong>: The LOA application is approved.</li>
-             * <li><strong>Available</strong>: The LOA is available.</li>
-             * <li><strong>Rejected</strong>: The LOA application is rejected.</li>
-             * <li><strong>Completing</strong>: The Express Connect circuit is under construction.</li>
-             * <li><strong>Complete</strong>: The Express Connect circuit construction is complete.</li>
-             * <li><strong>Deleted</strong>: The LOA is deleted.</li>
+             * <li><strong>Applying</strong>: Applying for the LOA.</li>
+             * <li><strong>Accept</strong>: LOA application approved.</li>
+             * <li><strong>Available</strong>: LOA available.</li>
+             * <li><strong>Rejected</strong>: LOA application rejected.</li>
+             * <li><strong>Completing</strong>: Under construction for the Express Connect circuit.</li>
+             * <li><strong>Complete</strong>: Construction for the Express Connect circuit completed.</li>
+             * <li><strong>Deleted</strong>: LOA deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -870,10 +870,10 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The payer of the shared Express Connect circuits. Valid values:</p>
+             * <p>The payer of the shared Express Connect circuit. Valid values:</p>
              * <ul>
-             * <li><strong>PayByPhysicalConnectionOwner</strong>: The owner of the Express Connect circuit associated with the shared Express Connect circuits is the payer.</li>
-             * <li><strong>PayByVirtualPhysicalConnectionOwner</strong>: The owner of the shared Express Connect circuits is the payer.</li>
+             * <li><strong>PayByPhysicalConnectionOwner</strong>: The owner of the Express Connect circuit associated with the shared Express Connect circuit is the payer.</li>
+             * <li><strong>PayByVirtualPhysicalConnectionOwner</strong>: The owner of the shared Express Connect circuit is the payer.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -885,7 +885,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud account ID that owns the Express Connect circuit.</p>
+             * <p>The Alibaba Cloud account ID of the Express Connect circuit.</p>
              * 
              * <strong>example:</strong>
              * <p>18311773240248****</p>
@@ -907,10 +907,10 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The geographic location of the on-premises data center.</p>
+             * <p>The geographical location of the on-premises data center.</p>
              * 
              * <strong>example:</strong>
-             * <p>No. XX, XX Street, XX District, Hangzhou, Zhejiang Province</p>
+             * <p>No. XX, XX Street, XX District, Hangzhou, Zhejiang</p>
              */
             public Builder peerLocation(String peerLocation) {
                 this.peerLocation = peerLocation;
@@ -918,7 +918,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID of the shared Express Connect circuits.</p>
+             * <p>The instance ID of shared Express Connect circuits.</p>
              * 
              * <strong>example:</strong>
              * <p>pc-bp1mrgfbtmc9brre7****</p>
@@ -940,12 +940,12 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port type of the access device for the Express Connect circuit. Valid values:</p>
+             * <p>The type of the access port for the Express Connect circuit. Valid values:</p>
              * <ul>
              * <li><strong>100Base-T</strong>: 100M Ethernet port.</li>
-             * <li><strong>1000Base-T</strong>: GE electrical port.</li>
+             * <li><strong>1000Base-T</strong>: 1 GE port.</li>
              * <li><strong>1000Base-LX</strong>: GE single-mode optical port (10 km).</li>
-             * <li><strong>10GBase-T</strong>: 10 GE electrical port.</li>
+             * <li><strong>10GBase-T</strong>: 10 GE port.</li>
              * <li><strong>10GBase-LR</strong>: 10 GE single-mode optical port (10 km).</li>
              * <li><strong>40GBase-LR</strong>: 40 GE single-mode optical port.</li>
              * <li><strong>100GBase-LR</strong>: 100 GE single-mode optical port.</li>
@@ -986,7 +986,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group to which the shared Express Connect circuits belong.</p>
+             * <p>The ID of the resource group to which shared Express Connect circuits belong.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-acfm3wmsyui****</p>
@@ -997,8 +997,8 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The bandwidth value of the shared Express Connect circuits.</p>
-             * <p>Unit: <strong>M</strong> indicates Mbit/s, and <strong>G</strong> indicates Gbit/s.</p>
+             * <p>The bandwidth of shared Express Connect circuits.</p>
+             * <p>Unit: <strong>M</strong> indicates Mbps, and <strong>G</strong> indicates Gbps.</p>
              * 
              * <strong>example:</strong>
              * <p>50M</p>
@@ -1011,13 +1011,13 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             /**
              * <p>The status of the Express Connect circuit. Valid values:</p>
              * <ul>
-             * <li><strong>Initial</strong>: The application is under review.</li>
-             * <li><strong>Approved</strong>: The application is approved.</li>
-             * <li><strong>Allocating</strong>: Resources are being allocated.</li>
-             * <li><strong>Allocated</strong>: Under construction.</li>
-             * <li><strong>Confirmed</strong>: Waiting for user confirmation.</li>
+             * <li><strong>Initial</strong>: Applying.</li>
+             * <li><strong>Approved</strong>: Approved.</li>
+             * <li><strong>Allocating</strong>: Allocating resources.</li>
+             * <li><strong>Allocated</strong>: Under construction for connection.</li>
+             * <li><strong>Confirmed</strong>: Pending user confirmation.</li>
              * <li><strong>Enabled</strong>: Enabled.</li>
-             * <li><strong>Rejected</strong>: The application is rejected.</li>
+             * <li><strong>Rejected</strong>: Rejected.</li>
              * <li><strong>Canceled</strong>: Canceled.</li>
              * <li><strong>Allocation Failed</strong>: Resource allocation failed.</li>
              * <li><strong>Terminated</strong>: Terminated.</li>
@@ -1032,7 +1032,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag list.</p>
+             * <p>The list of tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
@@ -1051,10 +1051,10 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business status of the shared Express Connect circuits. Valid values:</p>
+             * <p>The business status of shared Express Connect circuits. Valid values:</p>
              * <ul>
-             * <li><strong>Confirmed</strong>: The shared Express Connect circuits have been accepted.</li>
-             * <li><strong>UnConfirmed</strong>: The shared Express Connect circuits have not been accepted.</li>
+             * <li><strong>Confirmed</strong>: The shared Express Connect circuits have been confirmed and accepted.</li>
+             * <li><strong>UnConfirmed</strong>: The shared Express Connect circuits have not been confirmed and accepted.</li>
              * <li><strong>Deleted</strong>: The shared Express Connect circuits have been deleted.</li>
              * </ul>
              * 
@@ -1067,7 +1067,7 @@ public class ListVirtualPhysicalConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VLAN ID of the shared Express Connect circuits.</p>
+             * <p>The VLAN ID of shared Express Connect circuits.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

@@ -67,7 +67,7 @@ public class CreateSnatEntryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2315DEB7-5E92-423A-91F7-4C1EC9AD****</p>
@@ -78,7 +78,7 @@ public class CreateSnatEntryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the SNAT entry.</p>
+         * <p>The SNAT entry ID.</p>
          * 
          * <strong>example:</strong>
          * <p>snat-kmd6nv8fy****</p>

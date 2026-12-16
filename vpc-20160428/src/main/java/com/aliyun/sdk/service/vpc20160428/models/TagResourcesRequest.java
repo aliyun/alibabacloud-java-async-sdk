@@ -179,8 +179,8 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the resources to which you want to create and attach tags.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
+         * <p>The region ID of the resource to which you want to create and attach tags.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -193,7 +193,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The resource IDs. You can specify up to 50 resource IDs.</p>
+         * <p>The ID of the resource. You can enter up to 50 resource IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -228,11 +228,11 @@ public class TagResourcesRequest extends Request {
          * <ul>
          * <li><strong>VPC</strong>: virtual private cloud (VPC) instance.</li>
          * <li><strong>VSWITCH</strong>: vSwitch instance.</li>
-         * <li><strong>ROUTETABLE</strong>: route table instance.</li>
-         * <li><strong>EIP</strong>: EIP instance.</li>
+         * <li><strong>ROUTETABLE</strong>: routing table instance.</li>
+         * <li><strong>EIP</strong>: elastic IP address (EIP) instance.</li>
          * <li><strong>VPNGATEWAY</strong>: VPN gateway instance.</li>
          * <li><strong>NATGATEWAY</strong>: NAT gateway instance.</li>
-         * <li><strong>COMMONBANDWIDTHPACKAGE</strong>: shared bandwidth instance.</li>
+         * <li><strong>COMMONBANDWIDTHPACKAGE</strong>: Internet Shared Bandwidth instance.</li>
          * <li><strong>PREFIXLIST</strong>: prefix list instance.</li>
          * <li><strong>PUBLICIPADDRESSPOOL</strong>: IPAM pool instance.</li>
          * <li><strong>IPV4GATEWAY</strong>: IPv4 gateway instance.</li>
@@ -241,7 +241,7 @@ public class TagResourcesRequest extends Request {
          * <li><strong>TRAFFICMIRRORFILTER</strong>: traffic mirror filter instance.</li>
          * <li><strong>TRAFFICMIRRORSESSION</strong>: traffic mirror session instance.</li>
          * <li><strong>FLOWLOG</strong>: flow log instance.</li>
-         * <li><strong>HAVIP</strong>: high-availability virtual IP address instance.</li>
+         * <li><strong>HAVIP</strong>: high-availability (active) virtual IP address instance.</li>
          * <li><strong>DHCPOPTIONSSET</strong>: DHCP options set instance.</li>
          * <li><strong>GATEWAYENDPOINT</strong>: gateway endpoint instance.</li>
          * <li><strong>IPV6ADDRESS</strong>: IPv6 address instance.</li>
@@ -333,7 +333,7 @@ public class TagResourcesRequest extends Request {
             } 
 
             /**
-             * <p>The tag key. You must specify at least one tag key and can specify up to 20 tag keys.</p>
+             * <p>The key of the tag. You must enter at least one tag key and can enter up to 20 tag keys.</p>
              * <p>A tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * <blockquote>
              * <p>When you call this operation, the <strong>Tag.N.Key</strong> parameter is required and cannot be an empty string.</p>
@@ -348,7 +348,7 @@ public class TagResourcesRequest extends Request {
             }
 
             /**
-             * <p>The tag value. You must specify at least one tag value and can specify up to 20 tag values.</p>
+             * <p>The value of the tag. You must enter at least one tag value and can enter up to 20 tag values.</p>
              * <p>A tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * <blockquote>
              * <p>When you call this operation, the <strong>Tag.N.Value</strong> parameter is required and can be an empty string.</p>

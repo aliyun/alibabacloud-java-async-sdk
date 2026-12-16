@@ -258,9 +258,9 @@ public class DescribeVpnGatewaysRequest extends Request {
         /**
          * <p>The billing status of the VPN gateway. Valid values:</p>
          * <ul>
-         * <li><p><strong>Normal</strong>: normal.</p>
+         * <li><p><strong>Normal</strong>: Normal.</p>
          * </li>
-         * <li><p><strong>FinancialLocked</strong>: locked due to overdue payment.</p>
+         * <li><p><strong>FinancialLocked</strong>: financial lock due to overdue payment.</p>
          * </li>
          * </ul>
          * 
@@ -276,8 +276,8 @@ public class DescribeVpnGatewaysRequest extends Request {
         /**
          * <p>The type of the VPN gateway. Valid values:</p>
          * <ul>
-         * <li>Traditional: traditional VPN gateway that covers IPsec and SSL features.</li>
-         * <li>Enhanced.SiteToSite: enhanced site-to-cloud VPN that covers only IPsec features.</li>
+         * <li><strong>Traditional</strong>: traditional VPN gateway, which supports both IPsec-VPN and SSL-VPN.</li>
+         * <li><strong>Enhanced.SiteToSite</strong>: enhanced site-to-cloud VPN gateway, which supports only IPsec-VPN.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -290,11 +290,11 @@ public class DescribeVpnGatewaysRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include pending order data. Valid values:</p>
+         * <p>Specifies whether to include unactivated order data. Valid values:</p>
          * <ul>
-         * <li><p><strong>false</strong> (default): does not include pending order data.</p>
+         * <li><p><strong>false</strong> (default): does not include unactivated order data.</p>
          * </li>
-         * <li><p><strong>true</strong>: includes pending order data.</p>
+         * <li><p><strong>true</strong>: includes unactivated order data.</p>
          * </li>
          * </ul>
          * 
@@ -326,7 +326,7 @@ public class DescribeVpnGatewaysRequest extends Request {
         }
 
         /**
-         * <p>The page number of the list. Default value: <strong>1</strong>.</p>
+         * <p>The page number. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -338,7 +338,7 @@ public class DescribeVpnGatewaysRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page for paging queries. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>10</strong>.</p>
+         * <p>The number of entries per page in a paging query. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -365,7 +365,7 @@ public class DescribeVpnGatewaysRequest extends Request {
 
         /**
          * <p>The ID of the resource group to which the VPN gateway belongs.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query resource group IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query the resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmzs372yg****</p>
@@ -397,15 +397,15 @@ public class DescribeVpnGatewaysRequest extends Request {
         /**
          * <p>The status of the VPN gateway. Valid values:</p>
          * <ul>
-         * <li><p><strong>init</strong>: initializing.</p>
+         * <li><p><strong>init</strong>: The VPN gateway is being initialized.</p>
          * </li>
-         * <li><p><strong>provisioning</strong>: preparing.</p>
+         * <li><p><strong>provisioning</strong>: The VPN gateway is being provisioned.</p>
          * </li>
-         * <li><p><strong>active</strong>: Normal.</p>
+         * <li><p><strong>active</strong>: The VPN gateway is active.</p>
          * </li>
-         * <li><p><strong>updating</strong>: updating.</p>
+         * <li><p><strong>updating</strong>: The VPN gateway is being updated.</p>
          * </li>
-         * <li><p><strong>deleting</strong>: deleting.</p>
+         * <li><p><strong>deleting</strong>: The VPN gateway is being deleted.</p>
          * </li>
          * </ul>
          * 

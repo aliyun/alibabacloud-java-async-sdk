@@ -119,7 +119,7 @@ public class ListTrafficMirrorFiltersResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of entries returned for the current query.</p>
+         * <p>The number of entries returned in the current query.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -141,10 +141,10 @@ public class ListTrafficMirrorFiltersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token that indicates whether a next query is available. Valid values:</p>
+         * <p>The token used to query the next page of results. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no subsequent query is available.</li>
-         * <li>If <strong>NextToken</strong> returns a value, the value indicates the token for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no subsequent query is required.</li>
+         * <li>If <strong>NextToken</strong> returns a value, the value indicates the token used to start the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -178,7 +178,7 @@ public class ListTrafficMirrorFiltersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the traffic mirror filters.</p>
+         * <p>The list of traffic mirror filter details.</p>
          */
         public Builder trafficMirrorFilters(java.util.List<TrafficMirrorFilters> trafficMirrorFilters) {
             this.trafficMirrorFilters = trafficMirrorFilters;
@@ -435,10 +435,10 @@ public class ListTrafficMirrorFiltersResponseBody extends TeaModel {
             /**
              * <p>The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:</p>
              * <ul>
-             * <li><strong>ALL</strong>: all protocols</li>
-             * <li><strong>ICMP</strong>: Internet Control Message Protocol</li>
-             * <li><strong>TCP</strong>: Transmission Control Protocol</li>
-             * <li><strong>UDP</strong>: User Datagram Protocol</li>
+             * <li><strong>ALL</strong>: All protocols.</li>
+             * <li><strong>ICMP</strong>: Internet Control Message Protocol.</li>
+             * <li><strong>TCP</strong>: Transmission Control Protocol.</li>
+             * <li><strong>UDP</strong>: User Datagram Protocol.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -474,9 +474,9 @@ public class ListTrafficMirrorFiltersResponseBody extends TeaModel {
             /**
              * <p>The direction of the network traffic. Valid values:</p>
              * <ul>
-             * <li><p><strong>egress</strong>: outbound</p>
+             * <li><p><strong>egress</strong>: Outbound.</p>
              * </li>
-             * <li><p><strong>ingress</strong>: inbound</p>
+             * <li><p><strong>ingress</strong>: Inbound.</p>
              * </li>
              * </ul>
              * 
@@ -513,13 +513,13 @@ public class ListTrafficMirrorFiltersResponseBody extends TeaModel {
             /**
              * <p>The status of the outbound rule. Valid values:</p>
              * <ul>
-             * <li><p><strong>Creating</strong>: creating</p>
+             * <li><p><strong>Creating</strong>: The rule is being created.</p>
              * </li>
-             * <li><p><strong>Created</strong>: created</p>
+             * <li><p><strong>Created</strong>: The rule is created.</p>
              * </li>
-             * <li><p><strong>Modifying</strong>: modifying</p>
+             * <li><p><strong>Modifying</strong>: The rule is being modified.</p>
              * </li>
-             * <li><p><strong>Deleting</strong>: deleting</p>
+             * <li><p><strong>Deleting</strong>: The rule is being deleted.</p>
              * </li>
              * </ul>
              * 
@@ -782,10 +782,10 @@ public class ListTrafficMirrorFiltersResponseBody extends TeaModel {
             /**
              * <p>The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:</p>
              * <ul>
-             * <li><strong>ALL</strong>: all protocols</li>
-             * <li><strong>ICMP</strong>: Internet Control Message Protocol</li>
-             * <li><strong>TCP</strong>: Transmission Control Protocol</li>
-             * <li><strong>UDP</strong>: User Datagram Protocol</li>
+             * <li><strong>ALL</strong>: All protocols.</li>
+             * <li><strong>ICMP</strong>: Internet Control Message Protocol.</li>
+             * <li><strong>TCP</strong>: Transmission Control Protocol.</li>
+             * <li><strong>UDP</strong>: User Datagram Protocol.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -821,9 +821,9 @@ public class ListTrafficMirrorFiltersResponseBody extends TeaModel {
             /**
              * <p>The direction of the network traffic. Valid values:</p>
              * <ul>
-             * <li><p><strong>egress</strong>: outbound</p>
+             * <li><p><strong>egress</strong>: Outbound.</p>
              * </li>
-             * <li><p><strong>ingress</strong>: inbound</p>
+             * <li><p><strong>ingress</strong>: Inbound.</p>
              * </li>
              * </ul>
              * 
@@ -860,13 +860,13 @@ public class ListTrafficMirrorFiltersResponseBody extends TeaModel {
             /**
              * <p>The status of the inbound rule. Valid values:</p>
              * <ul>
-             * <li><p><strong>Creating</strong>: creating</p>
+             * <li><p><strong>Creating</strong>: The rule is being created.</p>
              * </li>
-             * <li><p><strong>Created</strong>: created</p>
+             * <li><p><strong>Created</strong>: The rule is created.</p>
              * </li>
-             * <li><p><strong>Modifying</strong>: modifying</p>
+             * <li><p><strong>Modifying</strong>: The rule is being modified.</p>
              * </li>
-             * <li><p><strong>Deleting</strong>: deleting</p>
+             * <li><p><strong>Deleting</strong>: The rule is being deleted.</p>
              * </li>
              * </ul>
              * 
@@ -1110,7 +1110,7 @@ public class ListTrafficMirrorFiltersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time of the traffic mirror filter. The time is displayed in UTC and follows the ISO 8601 standard. The time is accurate to minutes and in the YYYY-MM-DDThh:mmZ format.</p>
+             * <p>The creation time of the traffic mirror filter. The time is displayed in UTC and follows the ISO 8601 standard. The time is accurate to minutes and formatted as YYYY-MM-DDThh:mmZ.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-09-05T15:26Z</p>
@@ -1121,7 +1121,7 @@ public class ListTrafficMirrorFiltersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the outbound rules.</p>
+             * <p>The list of outbound rule details.</p>
              */
             public Builder egressRules(java.util.List<EgressRules> egressRules) {
                 this.egressRules = egressRules;
@@ -1129,7 +1129,7 @@ public class ListTrafficMirrorFiltersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the inbound rules.</p>
+             * <p>The list of inbound rule details.</p>
              */
             public Builder ingressRules(java.util.List<IngressRules> ingressRules) {
                 this.ingressRules = ingressRules;
@@ -1191,13 +1191,13 @@ public class ListTrafficMirrorFiltersResponseBody extends TeaModel {
             /**
              * <p>The status of the traffic mirror filter. Valid values:</p>
              * <ul>
-             * <li><p><strong>Creating</strong>: creating</p>
+             * <li><p><strong>Creating</strong>: The filter is being created.</p>
              * </li>
-             * <li><p><strong>Created</strong>: created</p>
+             * <li><p><strong>Created</strong>: The filter is created.</p>
              * </li>
-             * <li><p><strong>Modifying</strong>: modifying</p>
+             * <li><p><strong>Modifying</strong>: The filter is being modified.</p>
              * </li>
-             * <li><p><strong>Deleting</strong>: deleting</p>
+             * <li><p><strong>Deleting</strong>: The filter is being deleted.</p>
              * </li>
              * </ul>
              * 

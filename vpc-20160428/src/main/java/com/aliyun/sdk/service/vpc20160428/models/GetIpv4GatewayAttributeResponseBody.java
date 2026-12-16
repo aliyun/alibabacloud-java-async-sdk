@@ -184,7 +184,7 @@ public class GetIpv4GatewayAttributeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The creation time.</p>
+         * <p>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-02-24T09:02:36Z</p>
@@ -212,7 +212,7 @@ public class GetIpv4GatewayAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the IPv4 gateway.</p>
+         * <p>The description of the IPv4 gateway instance.</p>
          * 
          * <strong>example:</strong>
          * <p>new</p>
@@ -234,7 +234,7 @@ public class GetIpv4GatewayAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the IPv4 gateway.</p>
+         * <p>The name of the IPv4 gateway instance.</p>
          * 
          * <strong>example:</strong>
          * <p>name</p>
@@ -245,7 +245,7 @@ public class GetIpv4GatewayAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the route table associated with the IPv4 gateway.</p>
+         * <p>The ID of the route table associated with the IPv4 gateway instance.</p>
          * 
          * <strong>example:</strong>
          * <p>vtb-5ts0ohchwkp3dydt2****</p>
@@ -278,19 +278,19 @@ public class GetIpv4GatewayAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the IPv4 gateway. Valid values:</p>
+         * <p>The status of the IPv4 gateway instance. Valid values:</p>
          * <ul>
-         * <li><p><strong>Creating</strong>: The IPv4 gateway is being created.</p>
+         * <li><p><strong>Creating</strong>: The instance is being created.</p>
          * </li>
-         * <li><p><strong>Created</strong>: The IPv4 gateway is created and available.</p>
+         * <li><p><strong>Created</strong>: The instance is created and available.</p>
          * </li>
-         * <li><p><strong>Modifying</strong>: The IPv4 gateway is being modified.</p>
+         * <li><p><strong>Modifying</strong>: The instance is being modified.</p>
          * </li>
-         * <li><p><strong>Deleting</strong>: The IPv4 gateway is being deleted.</p>
+         * <li><p><strong>Deleting</strong>: The instance is being deleted.</p>
          * </li>
-         * <li><p><strong>Deleted</strong>: The IPv4 gateway is deleted.</p>
+         * <li><p><strong>Deleted</strong>: The instance is deleted.</p>
          * </li>
-         * <li><p><strong>Activating</strong>: The IPv4 gateway is being activated.</p>
+         * <li><p><strong>Activating</strong>: The instance is being activated.</p>
          * </li>
          * </ul>
          * 
@@ -303,7 +303,7 @@ public class GetIpv4GatewayAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tags.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.tags = tags;
@@ -311,7 +311,7 @@ public class GetIpv4GatewayAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the VPC associated with the IPv4 gateway.</p>
+         * <p>The ID of the VPC associated with the IPv4 gateway instance.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-5tsrxlw7dv074gci4****</p>

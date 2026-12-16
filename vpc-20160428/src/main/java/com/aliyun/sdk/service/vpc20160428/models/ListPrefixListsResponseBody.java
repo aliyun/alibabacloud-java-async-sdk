@@ -117,10 +117,10 @@ public class ListPrefixListsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token for the next query. Valid values:</p>
+         * <p>The token used to retrieve the next page of results. Valid values:</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no subsequent query is required.</li>
-         * <li>If <strong>NextToken</strong> is returned, the value indicates the token for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no subsequent pages are available.</li>
+         * <li>If <strong>NextToken</strong> returns a value, the value is the token used to start the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -132,7 +132,7 @@ public class ListPrefixListsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the prefix lists.</p>
+         * <p>The information about the prefix lists returned.</p>
          */
         public Builder prefixLists(java.util.List<PrefixLists> prefixLists) {
             this.prefixLists = prefixLists;
@@ -470,7 +470,7 @@ public class ListPrefixListsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Classless Inter-Domain Routing information of the prefix list.</p>
+             * <p>The Classless Inter-Domain Routing block information of the prefix list.</p>
              */
             public Builder cidrBlocks(java.util.List<String> cidrBlocks) {
                 this.cidrBlocks = cidrBlocks;
@@ -478,7 +478,7 @@ public class ListPrefixListsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the prefix list was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+             * <p>The time when the prefix list was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-07-12T14:22:32Z</p>
@@ -504,7 +504,7 @@ public class ListPrefixListsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries of Classless Inter-Domain Routing in the prefix list.</p>
+             * <p>The maximum number of entries for Classless Inter-Domain Routing blocks in the prefix list.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -589,7 +589,7 @@ public class ListPrefixListsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the prefix list.</p>
+             * <p>The ID of the region where the prefix list resides.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -613,8 +613,8 @@ public class ListPrefixListsResponseBody extends TeaModel {
             /**
              * <p>The sharing type of the prefix list. Valid values:</p>
              * <ul>
-             * <li><strong>Shared</strong>: The prefix list is shared.</li>
-             * <li>Empty: The prefix list is not shared.</li>
+             * <li><strong>Shared</strong>: The prefix list is a shared prefix list.</li>
+             * <li>Empty: The prefix list is not a shared prefix list.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -642,7 +642,7 @@ public class ListPrefixListsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of tags.</p>
+             * <p>The tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;

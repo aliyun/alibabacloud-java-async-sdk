@@ -158,7 +158,7 @@ public class DescribePublicIpAddressRequest extends Request {
         } 
 
         /**
-         * <p>The IP protocol version. Valid values:</p>
+         * <p>The version of the IP protocol. Valid values:</p>
          * <ul>
          * <li><p><strong>ipv4</strong> (default): IPv4.</p>
          * </li>
@@ -206,7 +206,7 @@ public class DescribePublicIpAddressRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page in a paged query.</p>
+         * <p>The number of entries per page for a paged query.</p>
          * <p>Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>100</strong>.</p>
          * 
          * <strong>example:</strong>
@@ -219,8 +219,8 @@ public class DescribePublicIpAddressRequest extends Request {
         }
 
         /**
-         * <p>The region to query.
-         * You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
+         * <p>The ID of the region to query.
+         * You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

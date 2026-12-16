@@ -91,7 +91,7 @@ public class CreateCommonBandwidthPackageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>FF39F653-033E-4CD9-9EDF-3CCA5A71FBC3</p>

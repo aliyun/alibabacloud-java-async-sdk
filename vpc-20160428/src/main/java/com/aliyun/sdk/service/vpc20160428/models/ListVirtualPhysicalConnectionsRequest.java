@@ -214,7 +214,7 @@ public class ListVirtualPhysicalConnectionsRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether the shared Express Connect circuits have been confirmed and accepted by the tenant. Valid values:</p>
+         * <p>Specifies whether the shared Express Connect circuit is confirmed and accepted by the tenant. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Yes.</li>
          * <li><strong>false</strong>: No.</li>
@@ -230,7 +230,7 @@ public class ListVirtualPhysicalConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page when you query results by page. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The number of entries to return on each page. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -242,10 +242,10 @@ public class ListVirtualPhysicalConnectionsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether a next query token exists. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>You do not need to specify this parameter for the first query or if no next query exists.</li>
-         * <li>If a next query exists, set this parameter to the NextToken value returned by the previous API call.</li>
+         * <li>If this is the first query or no next query is to be sent, you do not need to specify this parameter.</li>
+         * <li>If a next query is to be sent, set the value to the NextToken value returned from the last API call.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -258,8 +258,7 @@ public class ListVirtualPhysicalConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Express Connect circuit associated with the shared Express Connect circuits.</p>
-         * <p>In the following content of this topic, the Express Connect circuit associated with the shared Express Connect circuits is referred to as the Express Connect circuit, to distinguish it from the shared Express Connect circuits.</p>
+         * <p>The ID of the Express Connect circuit associated with shared Express Connect circuits. In this topic, the Express Connect circuit associated with shared Express Connect circuits is referred to as the Express Connect circuit to distinguish it from shared Express Connect circuits.</p>
          * 
          * <strong>example:</strong>
          * <p>pc-bp1ciz7ekd2grn1as****</p>
@@ -271,8 +270,8 @@ public class ListVirtualPhysicalConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the shared Express Connect circuits.</p>
-         * <p>You can invoke the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
+         * <p>The region ID of shared Express Connect circuits.</p>
+         * <p>You can invoke the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -285,7 +284,7 @@ public class ListVirtualPhysicalConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group to which the shared Express Connect circuits belong.</p>
+         * <p>The ID of the resource group to which shared Express Connect circuits belong.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmxazb4p****</p>
@@ -297,7 +296,7 @@ public class ListVirtualPhysicalConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The tag list.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.putQueryParameter("Tags", tags);
@@ -306,7 +305,7 @@ public class ListVirtualPhysicalConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The Alibaba Cloud account information of the shared Express Connect circuits owner.</p>
+         * <p>The Alibaba Cloud account information of the owner of shared Express Connect circuits.</p>
          * 
          * <strong>example:</strong>
          * <p>189xxx</p>
@@ -318,11 +317,11 @@ public class ListVirtualPhysicalConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The business status of the shared Express Connect circuits. Valid values:</p>
+         * <p>The business status of shared Express Connect circuits. Valid values:</p>
          * <ul>
          * <li><strong>Normal</strong>: Normal.</li>
-         * <li><strong>FinancialLocked</strong>: Locked due to overdue payment.</li>
-         * <li><strong>SecurityLocked</strong>: Locked for security reasons.</li>
+         * <li><strong>FinancialLocked</strong>: Locked due to overdue payments.</li>
+         * <li><strong>SecurityLocked</strong>: Locked due to security reasons.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -335,7 +334,7 @@ public class ListVirtualPhysicalConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The shared Express Connect circuits information.</p>
+         * <p>Information about shared Express Connect circuits.</p>
          * 
          * <strong>example:</strong>
          * <p>pc-xxx</p>
@@ -347,7 +346,7 @@ public class ListVirtualPhysicalConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The business status information of the shared Express Connect circuits.</p>
+         * <p>The business status information of shared Express Connect circuits.</p>
          * 
          * <strong>example:</strong>
          * <p>pc-xxx</p>
@@ -359,7 +358,7 @@ public class ListVirtualPhysicalConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The VLAN ID of the shared Express Connect circuits.</p>
+         * <p>The VLAN ID of shared Express Connect circuits.</p>
          * 
          * <strong>example:</strong>
          * <p>pc-xxx</p>
@@ -431,7 +430,7 @@ public class ListVirtualPhysicalConnectionsRequest extends Request {
 
             /**
              * <p>The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
-             * <p>The tag key can be up to 64 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag key can be up to 64 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceDept</p>
@@ -443,7 +442,7 @@ public class ListVirtualPhysicalConnectionsRequest extends Request {
 
             /**
              * <p>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</p>
-             * <p>The tag value can be up to 128 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag value can be up to 128 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceJoshua</p>

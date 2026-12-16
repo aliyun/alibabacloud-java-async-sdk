@@ -93,7 +93,7 @@ public class DeleteVpnAttachmentResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code returned by the current task. A value of <strong>200</strong> indicates that the task is successful.</p>
+         * <p>The status code returned for the current task. A value of <strong>200</strong> indicates that the task is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -104,7 +104,7 @@ public class DeleteVpnAttachmentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned by the current task.</p>
+         * <p>The message returned for the current task.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -126,10 +126,10 @@ public class DeleteVpnAttachmentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the current task is successfully executed.</p>
+         * <p>Indicates whether the current task was successfully executed.</p>
          * <ul>
-         * <li><strong>true</strong>: The task is successfully executed.</li>
-         * <li><strong>false</strong>: The task failed to be executed.</li>
+         * <li><strong>true</strong>: The task was successfully executed.</li>
+         * <li><strong>false</strong>: The task was not successfully executed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

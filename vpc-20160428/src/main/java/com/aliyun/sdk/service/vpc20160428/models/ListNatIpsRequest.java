@@ -272,7 +272,7 @@ public class ListNatIpsRequest extends Request {
 
         /**
          * <p>The client token that is used to ensure the idempotence of the request.</p>
-         * <p>You can use the client to generate the token, but you must make sure that the token is unique among multiple requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
          * <blockquote>
          * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
          * </blockquote>
@@ -289,8 +289,8 @@ public class ListNatIpsRequest extends Request {
         /**
          * <p>Specifies whether to only precheck the request. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The system prechecks the request without querying the NAT IP addresses. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <code>DryRunOperation</code> error code is returned.</li>
-         * <li><strong>false</strong> (default): The system sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation.</li>
+         * <li><strong>true</strong>: Sends a precheck request without querying the NAT IP addresses. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error code is returned. If the request passes the precheck, the <code>DryRunOperation</code> error code is returned.</li>
+         * <li><strong>false</strong> (default): Sends a regular request. If the request passes the precheck, the HTTP 2xx status code is returned and the operation is performed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -303,13 +303,13 @@ public class ListNatIpsRequest extends Request {
         }
 
         /**
-         * <p>The origin of the NAT IP addresses to query. Valid values:</p>
+         * <p>The origin of the NAT IP addresses. Valid values:</p>
          * <ul>
-         * <li><p>prefix: NAT IP addresses that belong to an IP prefix.</p>
+         * <li><p>prefix: NAT IP addresses that belong to an IP prefix</p>
          * </li>
-         * <li><p>cidr: Standalone NAT IP addresses that do not belong to any IP prefix.</p>
+         * <li><p>cidr: standalone NAT IP addresses that do not belong to any IP prefix</p>
          * </li>
-         * <li><p>Empty: All NAT IP addresses.</p>
+         * <li><p>Empty: all NAT IP addresses</p>
          * </li>
          * </ul>
          * 
@@ -323,7 +323,7 @@ public class ListNatIpsRequest extends Request {
         }
 
         /**
-         * <p>The CIDR block of the IP prefix to query.</p>
+         * <p>The IP prefix CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.0.0/28</p>
@@ -372,7 +372,7 @@ public class ListNatIpsRequest extends Request {
         }
 
         /**
-         * <p>The instance IDs of the NAT IP addresses to query. Valid values of <strong>N</strong>: <strong>1</strong> to <strong>20</strong>.</p>
+         * <p>The instance IDs of the NAT IP addresses. Valid values of <strong>N</strong>: <strong>1</strong> to <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>vpcnatip-gw8a863sut1zijxh0****</p>
@@ -384,7 +384,7 @@ public class ListNatIpsRequest extends Request {
         }
 
         /**
-         * <p>The name of the NAT IP address to query. Valid values of <strong>N</strong>: <strong>1</strong> to <strong>20</strong>.</p>
+         * <p>The name of the NAT IP address. Valid values of <strong>N</strong>: <strong>1</strong> to <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -396,11 +396,11 @@ public class ListNatIpsRequest extends Request {
         }
 
         /**
-         * <p>The status of the NAT IP addresses to query. Valid values:</p>
+         * <p>The status of the NAT IP addresses. Valid values:</p>
          * <ul>
-         * <li><strong>Available</strong>: Available.</li>
-         * <li><strong>Deleting</strong>: Deleting.</li>
-         * <li><strong>Creating</strong>: Creating.</li>
+         * <li><strong>Available</strong>: The NAT IP address is available.</li>
+         * <li><strong>Deleting</strong>: The NAT IP address is being deleted.</li>
+         * <li><strong>Creating</strong>: The NAT IP address is being created.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -413,10 +413,10 @@ public class ListNatIpsRequest extends Request {
         }
 
         /**
-         * <p>The token that is used to start the next query. Valid values:</p>
+         * <p>The token that is used for the next query. Valid values:</p>
          * <ul>
          * <li>If this is the first query or no next query is to be sent, ignore this parameter.</li>
-         * <li>If a next query is to be sent, set the value to the NextToken value returned in the last API call.</li>
+         * <li>If a next query is to be sent, set the value to the NextToken value returned from the last call.</li>
          * </ul>
          * 
          * <strong>example:</strong>

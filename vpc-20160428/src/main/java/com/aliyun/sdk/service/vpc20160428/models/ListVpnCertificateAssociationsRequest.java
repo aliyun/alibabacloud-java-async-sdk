@@ -132,7 +132,7 @@ public class ListVpnCertificateAssociationsRequest extends Request {
         } 
 
         /**
-         * <p>The list of certificate IDs.</p>
+         * <p>The IDs of the certificates.</p>
          * <p>You can query the associations between up to 20 SSL certificates and VPN gateway instances at a time.</p>
          * 
          * <strong>example:</strong>
@@ -163,7 +163,7 @@ public class ListVpnCertificateAssociationsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1</strong> to <strong>20</strong>. Default value: <strong>10</strong>.</p>
+         * <p>The number of entries to return on each page. Valid values: <strong>1</strong> to <strong>20</strong>. Default value: <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -175,11 +175,11 @@ public class ListVpnCertificateAssociationsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li><p>If this is the first query or no subsequent query exists, leave this parameter empty.</p>
+         * <li><p>If this is your first query or no subsequent query is required, you do not need to specify this parameter.</p>
          * </li>
-         * <li><p>If a subsequent query exists, set this parameter to the <strong>NextToken</strong> value returned by the previous API call.</p>
+         * <li><p>If a subsequent query is required, set this parameter to the <strong>NextToken</strong> value returned by the previous API call.</p>
          * </li>
          * </ul>
          * 
@@ -194,7 +194,7 @@ public class ListVpnCertificateAssociationsRequest extends Request {
 
         /**
          * <p>The region ID of the VPN gateway.</p>
-         * <p>You can call <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> to query the region ID.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -207,8 +207,8 @@ public class ListVpnCertificateAssociationsRequest extends Request {
         }
 
         /**
-         * <p>The list of VPN gateway instance IDs.</p>
-         * <p>You can query the associations between up to 20 VPN gateway instances and SSL certificates at a time.</p>
+         * <p>The VPN gateway instance IDs.</p>
+         * <p>You can query the attachments between up to 20 VPN gateway instances and SSL certificates at a time.</p>
          * 
          * <strong>example:</strong>
          * <p>vpn-bp1q8bgx4xnkm****</p>
