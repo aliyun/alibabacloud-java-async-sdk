@@ -161,11 +161,6 @@ public class ListCustomAgentsRequest extends Request {
 
         /**
          * <p>The visibility levels used to filter results. You can specify multiple values.</p>
-         * 
-         * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
          */
         public Builder visibility(java.util.List<String> visibility) {
             String visibilityShrink = shrink(visibility, "Visibility", "json");

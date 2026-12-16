@@ -82,7 +82,20 @@ public class CreateIdentifyCredentialRequest extends Request {
         }
 
         /**
-         * <p>The user identity credential object.</p>
+         * <p>Required when creating an identity credential. You must specify <code>UserId</code> (the DataWorks user ID of the target user), <code>UserType</code>, and <code>DataSource</code>. In <code>DataSource</code>, <code>Type</code>, <code>Role</code>, <code>UserName</code>, <code>Password</code>, and <code>InstanceId</code> are required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *   &quot;UserId&quot;: &quot;1234567890123456&quot;,
+         *   &quot;UserType&quot;: &quot;SubAccount&quot;,
+         *   &quot;DataSource&quot;: {
+         *     &quot;Type&quot;: &quot;starrocks&quot;,
+         *     &quot;Role&quot;: &quot;RegularUser&quot;,
+         *     &quot;UserName&quot;: &quot;example_user&quot;,
+         *     &quot;Password&quot;: &quot;Example-Password-123!&quot;,
+         *     &quot;InstanceId&quot;: &quot;710000000001&quot;
+         *   }
+         * }</p>
          */
         public Builder identifyCredential(IdentifyCredential identifyCredential) {
             String identifyCredentialShrink = shrink(identifyCredential, "IdentifyCredential", "json");

@@ -388,7 +388,7 @@ public class ListCalendarVersionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether the calendar applies to all workspaces.</p>
+             * <p>Specifies whether the scheduling calendar applies to all workspaces.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -410,7 +410,7 @@ public class ListCalendarVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end date of the calendar validity period, in the <code>yyyy-mm-dd</code> format. This parameter is returned only for strongly constrained calendars.</p>
+             * <p>The end date of the calendar validity period. Format: <code>yyyy-MM-dd</code>. This parameter is returned only for strongly constrained calendars.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-09</p>
@@ -513,7 +513,7 @@ public class ListCalendarVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of applicable workspace IDs. An empty array is returned if AllProjects is set to true.</p>
+             * <p>The IDs of the applicable workspaces. An empty array is returned if AllProjects is set to true.</p>
              */
             public Builder projectIds(java.util.List<Long> projectIds) {
                 this.projectIds = projectIds;
@@ -529,7 +529,7 @@ public class ListCalendarVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start date of the calendar validity period, in the <code>yyyy-mm-dd</code> format. This parameter is returned only for strongly constrained calendars.</p>
+             * <p>The start date of the calendar validity period. Format: <code>yyyy-MM-dd</code>. This parameter is returned only for strongly constrained calendars.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-08</p>
@@ -652,7 +652,7 @@ public class ListCalendarVersionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The complete list of historical versions of the scheduling calendar, sorted in descending order by version number.</p>
+             * <p>The scheduling calendar configurations returned by page in descending order of version numbers. The version list includes the current version.</p>
              */
             public Builder calendarVersions(java.util.List<CalendarVersions> calendarVersions) {
                 this.calendarVersions = calendarVersions;
@@ -682,7 +682,7 @@ public class ListCalendarVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries.</p>
+             * <p>The total number of versions for the scheduling calendar.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

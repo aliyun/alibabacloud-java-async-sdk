@@ -83,7 +83,7 @@ public class GetParameterRequest extends Request {
         }
 
         /**
-         * <p>The ID of the parameter.</p>
+         * <p>The ID of the parameter to query. You can obtain the ID from the PagingInfo.Parameters[].Id field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters">ListParameters</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

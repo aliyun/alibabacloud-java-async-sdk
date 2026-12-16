@@ -221,10 +221,10 @@ public class PreviewTaskParametersRequest extends Request {
         }
 
         /**
-         * <p>The project environment. Valid values:</p>
+         * <p>The workspace environment. Valid values:</p>
          * <ul>
-         * <li>Prod: production</li>
-         * <li>Dev: development
+         * <li>Prod: production environment.</li>
+         * <li>Dev: development environment.
          * Default value: Prod.</li>
          * </ul>
          * 
@@ -238,7 +238,7 @@ public class PreviewTaskParametersRequest extends Request {
         }
 
         /**
-         * <p>The workspace ID. The workspace must belong to the current tenant.</p>
+         * <p>The workspace ID. It must belong to the current calling tenant. You can call the ListProjects operation to query the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -251,7 +251,7 @@ public class PreviewTaskParametersRequest extends Request {
         }
 
         /**
-         * <p>The preview start time for the first scheduling day. The format is HH:mm:ss. Default value: 00:00:00. This parameter takes effect only for non-daily schedules and is used to filter out cycles that occur before this time on the first scheduling day.</p>
+         * <p>The preview start time for the first scheduling day. The format is HH:mm:ss. Default value: 00:00:00. This parameter takes effect only for non-daily scheduling and is used to filter out cycles earlier than this time on the first scheduling day.</p>
          * 
          * <strong>example:</strong>
          * <p>00:00:00</p>

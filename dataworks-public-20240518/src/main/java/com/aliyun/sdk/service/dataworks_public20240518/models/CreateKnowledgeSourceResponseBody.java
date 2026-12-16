@@ -106,7 +106,7 @@ public class CreateKnowledgeSourceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business error code. It is used to determine the error type when the request fails.</p>
+         * <p>The business error code. You can use this code to determine the error type when a request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter</p>
@@ -117,7 +117,7 @@ public class CreateKnowledgeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business data returned upon success.</p>
+         * <p>The business data returned when the request succeeds.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -136,7 +136,7 @@ public class CreateKnowledgeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request, which can be used to troubleshoot issues.</p>
+         * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -281,7 +281,7 @@ public class CreateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</p>
+             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
              */
             public Builder sourceUrls(java.util.List<String> sourceUrls) {
                 this.sourceUrls = sourceUrls;
@@ -359,7 +359,7 @@ public class CreateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</p>
+             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
              */
             public Builder sourceUrls(java.util.List<String> sourceUrls) {
                 this.sourceUrls = sourceUrls;
@@ -437,7 +437,7 @@ public class CreateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</p>
+             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
              */
             public Builder sourceUrls(java.util.List<String> sourceUrls) {
                 this.sourceUrls = sourceUrls;
@@ -713,7 +713,7 @@ public class CreateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</p>
+             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
              */
             public Builder sourceUrls(java.util.List<String> sourceUrls) {
                 this.sourceUrls = sourceUrls;
@@ -932,7 +932,7 @@ public class CreateKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The type of the connector. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.</p>
+             * <p>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.</p>
              * 
              * <strong>example:</strong>
              * <p>WECOM</p>
@@ -1278,7 +1278,7 @@ public class CreateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the source’s purpose. This field is optional.</p>
+             * <p>The description of the purpose. This field is optional.</p>
              * 
              * <strong>example:</strong>
              * <p>Sales metrics and policy documents</p>
@@ -1319,7 +1319,7 @@ public class CreateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name used to identify the source.</p>
+             * <p>The name used by users to identify the source.</p>
              * 
              * <strong>example:</strong>
              * <p>Sales topic project</p>
@@ -1349,7 +1349,7 @@ public class CreateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the source. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).</p>
+             * <p>The source type. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).</p>
              * 
              * <strong>example:</strong>
              * <p>PROJECT</p>

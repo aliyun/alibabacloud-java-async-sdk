@@ -583,10 +583,10 @@ public class UpdateProcessDefinitionRequest extends Request {
             } 
 
             /**
-             * <p>The conditional expression, such as <code>((#type==\\&quot;typeValue\\&quot;))</code> or <code>((#odpsProject==\\&quot;PX_BEIJING_TEST\\&quot;))</code>.</p>
+             * <p>The conditional expression, such as <code>((#type==\&quot;typeValue\&quot;))</code> or <code>((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;))</code>.</p>
              * 
              * <strong>example:</strong>
-             * <p>((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;))</p>
+             * <p>((#odpsProject==&quot;PX_BEIJING_TEST&quot;))</p>
              */
             public Builder expression(String expression) {
                 this.expression = expression;

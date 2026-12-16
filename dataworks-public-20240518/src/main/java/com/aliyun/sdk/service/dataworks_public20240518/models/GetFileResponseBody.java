@@ -119,7 +119,7 @@ public class GetFileResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Details of the file.</p>
+         * <p>The details of the file.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,7 +127,7 @@ public class GetFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Error code.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>Invalid.Tenant.ConnectionNotExists</p>
@@ -138,7 +138,7 @@ public class GetFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Error message.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>The connection does not exist.</p>
@@ -149,7 +149,7 @@ public class GetFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>HTTP status code.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -160,7 +160,7 @@ public class GetFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID. Used for troubleshooting when a fault occurs.</p>
+         * <p>The request ID. You can use the ID to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>0000-ABCD-EFG****</p>
@@ -171,12 +171,10 @@ public class GetFileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the invocation succeeded. Valid values:</p>
+         * <p>Indicates whether the call was successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The invocation succeeded.</p>
-         * </li>
-         * <li><p>false: Failed to invoke.</p>
-         * </li>
+         * <li>true: The call was successful.</li>
+         * <li>false: The call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -207,6 +205,7 @@ public class GetFileResponseBody extends TeaModel {
         private Boolean autoParsing;
 
         @com.aliyun.core.annotation.NameInMap("BizId")
+        @Deprecated
         private Long bizId;
 
         @com.aliyun.core.annotation.NameInMap("BusinessId")
@@ -519,15 +518,10 @@ public class GetFileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Advanced configuration of the job.</p>
-             * <p>This parameter corresponds to &quot;Advanced Settings&quot; in the right-side navigation bar on the editing page of an EMR Data Development job in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
-             * <blockquote>
-             * <p>Currently, EMR Shell jobs do not support advanced parameters.</p>
-             * </blockquote>
-             * <p>For details about advanced parameters for different EMR job types, see <a href="https://help.aliyun.com/document_detail/473077.html">EMR Job Development</a>.</p>
+             * <p>The advanced settings for an EMR data development node. These correspond to Advanced Settings in the right-side pane of the node editor in the DataWorks console. EMR Shell nodes do not support advanced settings. For details about the available settings for other EMR nodes, see Develop EMR nodes.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;priority\&quot;:\&quot;1\&quot;,\&quot;ENABLE_SPARKSQL_JDBC\&quot;:false,\&quot;FLOW_SKIP_SQL_ANALYZE\&quot;:false,\&quot;queue\&quot;:\&quot;default\&quot;}</p>
+             * <p>{&quot;priority&quot;:&quot;1&quot;,&quot;ENABLE_SPARKSQL_JDBC&quot;:false,&quot;FLOW_SKIP_SQL_ANALYZE&quot;:false,&quot;queue&quot;:&quot;default&quot;}</p>
              */
             public Builder advancedSettings(String advancedSettings) {
                 this.advancedSettings = advancedSettings;
@@ -535,14 +529,12 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether automatic parsing is enabled for the file. Valid values:</p>
+             * <p>Indicates whether the automatic parsing feature is enabled for the file. Valid values:</p>
              * <ul>
-             * <li><p>true: The code in the file is automatically parsed.</p>
-             * </li>
-             * <li><p>false: The code in the file is not automatically parsed.</p>
-             * </li>
+             * <li>true: The system automatically parses the code in the file.</li>
+             * <li>false: The system does not automatically parse the code in the file.</li>
              * </ul>
-             * <p>This parameter corresponds to the &quot;Code Parsing&quot; option in the DataWorks console (https\://workbench.data.aliyun.com/console) when you select &quot;Same Cycle&quot; under Schedule Configuration &gt; Schedule Dependency for a Data Development job.</p>
+             * <p>This parameter corresponds to the Code Parsing setting when you select Same Cycle for Scheduling Dependencies in the Scheduling Configuration section of a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -553,7 +545,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Business Process to which the file belongs. This field is deprecated. Use the BusinessId field instead.</p>
+             * <p><strong>[Deprecated]</strong> The ID of the workflow to which the file belongs. Use the BusinessId parameter instead.</p>
              * 
              * <strong>example:</strong>
              * <p>1000001</p>
@@ -564,7 +556,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Business Process ID of the file.</p>
+             * <p>The ID of the workflow to which the file belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>1000001</p>
@@ -575,13 +567,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current commit status of the file. Valid values:</p>
-             * <ul>
-             * <li><p>0: The latest code has not been submitted.</p>
-             * </li>
-             * <li><p>1: The latest code has been submitted.</p>
-             * </li>
-             * </ul>
+             * <p>The current commit status of the file. A value of 0 indicates that the latest code is not committed. A value of 1 indicates that the latest code is committed.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -592,7 +578,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the data source used when executing the job corresponding to the file.</p>
+             * <p>The name of the data source used when the node corresponding to the file is executed.</p>
              * 
              * <strong>example:</strong>
              * <p>odps_source</p>
@@ -603,7 +589,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the file.</p>
+             * <p>The code in the file.</p>
              * 
              * <strong>example:</strong>
              * <p>SHOW TABLES;</p>
@@ -614,7 +600,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>UNIX timestamp when the file was created, in milliseconds.</p>
+             * <p>The timestamp when the file was created. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1593879116000</p>
@@ -625,7 +611,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud User ID of the file creator.</p>
+             * <p>The Alibaba Cloud user ID of the user who created the file.</p>
              * 
              * <strong>example:</strong>
              * <p>424732****</p>
@@ -636,7 +622,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Version number of the latest submitted version of the file.</p>
+             * <p>The latest committed version number of the file.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -649,12 +635,9 @@ public class GetFileResponseBody extends TeaModel {
             /**
              * <p>The deletion status of the file. Valid values:</p>
              * <ul>
-             * <li><p>NORMAL: Not deleted.</p>
-             * </li>
-             * <li><p>RECYCLE_BIN: In the recycle bin.</p>
-             * </li>
-             * <li><p>DELETED: Deleted.</p>
-             * </li>
+             * <li>NORMAL: Not deleted.</li>
+             * <li>RECYCLE_BIN: In the recycle bin.</li>
+             * <li>DELETED: Deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -699,7 +682,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Name of the file.</p>
+             * <p>The name of the file.</p>
              * 
              * <strong>example:</strong>
              * <p>ods_user_info_d</p>
@@ -710,7 +693,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code type of the file. Different file types use different code. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks nodes</a>.</p>
+             * <p>The code type of the file. Different file types use different code. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks node types</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -722,7 +705,7 @@ public class GetFileResponseBody extends TeaModel {
 
             /**
              * <p>Indicates whether the resource file needs to be uploaded to MaxCompute.
-             * Configure this parameter only when the file is a MaxCompute resource file.</p>
+             * This parameter is required only when the file is a MaxCompute resource file.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -733,7 +716,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UNIX timestamp of the most recent edit to the file, in milliseconds.</p>
+             * <p>The timestamp when the file was last edited. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1593879116000</p>
@@ -744,7 +727,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud User ID of the user who last edited the file.</p>
+             * <p>The Alibaba Cloud user ID of the user who last edited the file.</p>
              * 
              * <strong>example:</strong>
              * <p>424732****</p>
@@ -755,7 +738,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the scheduling task generated in the scheduling system after the file is submitted.</p>
+             * <p>The ID of the scheduling node generated in the scheduling system after the file is committed.</p>
              * 
              * <strong>example:</strong>
              * <p>300001</p>
@@ -766,7 +749,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Alibaba Cloud User ID of the file owner.</p>
+             * <p>The Alibaba Cloud user ID of the file owner.</p>
              * 
              * <strong>example:</strong>
              * <p>7775674356****</p>
@@ -777,7 +760,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>If the current file is an internal file of a combined node file, this field identifies the ID of the corresponding combined node file.</p>
+             * <p>The ID of the combo node file to which the current file belongs, if the current file is an internal file of a combo node.</p>
              * 
              * <strong>example:</strong>
              * <p>-1</p>
@@ -788,14 +771,14 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The function module to which the file belongs. Valid values:</p>
+             * <p>The functional module to which the file belongs. Valid values:</p>
              * <ul>
-             * <li>NORMAL: Data Studio.</li>
-             * <li>MANUAL: Manually triggered task.</li>
+             * <li>NORMAL: Data development.</li>
+             * <li>MANUAL: Manually triggered node.</li>
              * <li>MANUAL_BIZ: Manually triggered workflow.</li>
-             * <li>SKIP: Dry-run scheduling in Data Studio.</li>
-             * <li>ADHOCQUERY: Ad-hoc query.</li>
-             * <li>COMPONENT: Component Management.</li>
+             * <li>SKIP: Dry-run scheduling in data development.</li>
+             * <li>ADHOCQUERY: Ad hoc query.</li>
+             * <li>COMPONENT: Component management.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -866,8 +849,8 @@ public class GetFileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The output name of the upstream file on which this file depends.</p>
-             * <p>This parameter corresponds to &quot;Parent Node Output Name&quot; when &quot;Same Cycle&quot; is selected under &quot;Schedule Configuration &gt; Schedule Dependency&quot; for a Data Development job in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>The output name of the upstream file on which the file depends.</p>
+             * <p>This parameter corresponds to the Parent Node Output Name setting when you select Same Cycle for Scheduling Dependencies of a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>project.001_out</p>
@@ -878,12 +861,10 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The method for configuring file dependencies. Valid values:</p>
+             * <p>The method used to configure the dependencies of the file. Valid values:</p>
              * <ul>
-             * <li><p>MANUAL: Manually configured.</p>
-             * </li>
-             * <li><p>AUTO: Automatically parsed.</p>
-             * </li>
+             * <li>MANUAL: Manual configuration.</li>
+             * <li>AUTO: Automatic parsing.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -954,8 +935,8 @@ public class GetFileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The parameter name of the input parameter in the node context. You can reference this parameter in code by using the ${...} syntax.</p>
-             * <p>This parameter corresponds to the &quot;Parameter Name&quot; field under &quot;Schedule Configuration &gt; Node Context &gt; Input Parameters of This Node&quot; in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>The name of the input parameter in the node context. You can reference this parameter in the code by using the ${...} format.</p>
+             * <p>This parameter corresponds to the Parameter Name setting in the Input Parameters of Current Node section of the Node Context tab for a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>input</p>
@@ -967,7 +948,7 @@ public class GetFileResponseBody extends TeaModel {
 
             /**
              * <p>The value source of the input parameter in the node context.</p>
-             * <p>This parameter corresponds to the &quot;Value Source&quot; field under &quot;Schedule Configuration &gt; Node Context &gt; Input Parameters of This Node&quot; in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>This parameter corresponds to the Value Source setting in the Input Parameters of Current Node section of the Node Context tab for a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>project_001.parent_node:outputs</p>
@@ -1037,8 +1018,8 @@ public class GetFileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Output name of the file.</p>
-             * <p>This parameter corresponds to the value in the &quot;Output Name&quot; column when &quot;Same Cycle&quot; is selected under &quot;Schedule Configuration &gt; Schedule Dependency&quot; for a Data Development job in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>The output name of the file.</p>
+             * <p>This parameter corresponds to the value in the Output Name of Current Node column when you select Same Cycle for Scheduling Dependencies of a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>dw_project.002_out</p>
@@ -1049,8 +1030,8 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Output value of the file.</p>
-             * <p>This parameter corresponds to the value in the &quot;Output Table&quot; column when &quot;Same Cycle&quot; is selected under &quot;Schedule Configuration &gt; Schedule Dependency&quot; for a Data Development job in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>The output value of the file.</p>
+             * <p>This parameter corresponds to the value in the Output Table of Current Node column when you select Same Cycle for Scheduling Dependencies of a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>ods_user_info_d</p>
@@ -1149,7 +1130,7 @@ public class GetFileResponseBody extends TeaModel {
              * <p>The description of the output parameter in the node context.</p>
              * 
              * <strong>example:</strong>
-             * <p>It\&quot;s a context output parameter.</p>
+             * <p>It&quot;s a context output parameter.</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1157,8 +1138,8 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parameter name of the output parameter in the node context.</p>
-             * <p>This parameter corresponds to the &quot;Parameter Name&quot; field under &quot;Schedule Configuration &gt; Node Context &gt; Output Parameters of This Node&quot; for a Data Development job in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>The name of the output parameter in the node context.</p>
+             * <p>This parameter corresponds to the Parameter Name setting in the Output Parameters of Current Node section of the Node Context tab for a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>output</p>
@@ -1169,13 +1150,13 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the expression for the node context output parameter. Valid values are as follows:</p>
+             * <p>The type of the expression for the output parameter in the node context. Valid values:</p>
              * <ul>
-             * <li>1: constant</li>
-             * <li>2: variable</li>
-             * <li>3: pass-through variable from a parameter node</li>
+             * <li>1: Constant.</li>
+             * <li>2: Variable.</li>
+             * <li>3: Pass-through variable of a parameter node.</li>
              * </ul>
-             * <p>This parameter corresponds to the &quot;Type&quot; field in the &quot;Schedule Configuration &gt; Node Context &gt; Output Parameters of This Node&quot; section for a Data Development job in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>This parameter corresponds to the Type setting in the Output Parameters of Current Node section of the Node Context tab for a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1187,7 +1168,7 @@ public class GetFileResponseBody extends TeaModel {
 
             /**
              * <p>The expression of the output parameter in the node context.</p>
-             * <p>This parameter corresponds to the &quot;Value&quot; field in the &quot;Schedule Configuration &gt; Node Context &gt; Output Parameters of This Node&quot; section for a Data Development job in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>This parameter corresponds to the Value setting in the Output Parameters of Current Node section of the Node Context tab for a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>${bizdate}</p>
@@ -1517,7 +1498,7 @@ public class GetFileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Whether to apply the schedule configuration immediately after publishing.</p>
+             * <p>Indicates whether the scheduling configurations take effect immediately after the node is published.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1528,9 +1509,9 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time interval between automatic reruns after an error, in milliseconds.</p>
-             * <p>This parameter corresponds to the &quot;Rerun Interval&quot; setting under &quot;Schedule Configuration &gt; Time Properties &gt; Auto Rerun on Error&quot; for a Data Development job in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.<br>
-             * Note that the time unit for &quot;Rerun Interval&quot; in the console is minutes; convert the time accordingly when invoking the API.</p>
+             * <p>The interval between automatic reruns after an error occurs. Unit: milliseconds.</p>
+             * <p>This parameter corresponds to the Rerun Interval setting in the Auto Rerun upon Error section of the Scheduling Configuration tab for a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.
+             * The time unit for the Rerun Interval setting in the console is minutes. Convert the time unit when you call the operation.</p>
              * 
              * <strong>example:</strong>
              * <p>120000</p>
@@ -1541,7 +1522,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of automatic reruns after an error.</p>
+             * <p>The number of automatic reruns after an error occurs.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1552,7 +1533,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Cron Expression for timed scheduling of the file.</p>
+             * <p>The cron expression for the timed scheduling of the file.</p>
              * 
              * <strong>example:</strong>
              * <p>00 05 00 * * ?</p>
@@ -1563,8 +1544,8 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of scheduling cycle, including NOT_DAY (minute, hour) and DAY (day, week, month).</p>
-             * <p>This parameter corresponds to &quot;Schedule Configuration &gt; Time Properties &gt; Scheduling Cycle&quot; for a Data Development job in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>The type of the scheduling cycle. Valid values: NOT_DAY (minute and hour) and DAY (day, week, and month).</p>
+             * <p>This parameter corresponds to the Scheduling Cycle setting in the Schedule section of the Scheduling Configuration tab for a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>DAY</p>
@@ -1575,8 +1556,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>When the DependentType parameter is set to USER_DEFINE, this parameter specifies the IDs of the nodes on which the current file depends. Separate multiple node IDs with commas (,).</p>
-             * <p>This parameter corresponds to the configuration when, in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>, the &quot;Schedule Configuration &gt; Schedule Dependency&quot; of a Data Development job is set to &quot;Previous Cycle&quot; and the dependency option is set to &quot;Other Nodes&quot;.</p>
+             * <p>The IDs of the nodes on which the current file depends when <code>DependentType</code> is <code>USER_DEFINE</code>. Separate multiple IDs with commas (,). This corresponds to selecting Other Nodes as the dependency for the previous cycle in the scheduling dependencies of a data development node.</p>
              * 
              * <strong>example:</strong>
              * <p>5,10,15,20</p>
@@ -1587,16 +1567,12 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The method of depending on the previous cycle. Valid values:</p>
+             * <p>The dependency on the previous cycle. Valid values:</p>
              * <ul>
-             * <li><p>SELF: The dependency is the current node itself.</p>
-             * </li>
-             * <li><p>CHILD: The dependency is direct child nodes.</p>
-             * </li>
-             * <li><p>USER_DEFINE: The dependency is other specified nodes.</p>
-             * </li>
-             * <li><p>NONE: No dependency is selected, meaning the node does not depend on the previous cycle.</p>
-             * </li>
+             * <li>SELF: The node depends on itself.</li>
+             * <li>CHILD: The node depends on its level-1 child nodes.</li>
+             * <li>USER_DEFINE: The node depends on other nodes.</li>
+             * <li>NONE: The node does not depend on the previous cycle.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1608,8 +1584,8 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UNIX timestamp, in milliseconds, when automatic scheduling stops.</p>
-             * <p>This parameter corresponds to the millisecond UNIX timestamp of the end time configured in the &quot;Schedule Configuration &gt; Time Properties &gt; Effective Date&quot; setting for a Data Development job in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>The timestamp when automatic scheduling stops. Unit: milliseconds.</p>
+             * <p>This parameter corresponds to the end time in the Effective Date setting in the Schedule section of the Scheduling Configuration tab for a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>4155787800000</p>
@@ -1620,7 +1596,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Schedule Configuration &gt; Previous Cycle &gt; Whether to ignore the upstream dry-run property.</p>
+             * <p>Indicates whether to skip the dry-run property of upstream nodes in the previous cycle.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1631,7 +1607,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Custom image ID</p>
+             * <p>The ID of the custom image.</p>
              * 
              * <strong>example:</strong>
              * <p>m-bp1h4b5a8ogkbll2f3tr</p>
@@ -1642,7 +1618,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Information about outputs from upstream files on which this file depends.</p>
+             * <p>The output information of the upstream files on which the file depends.</p>
              */
             public Builder inputList(java.util.List<InputList> inputList) {
                 this.inputList = inputList;
@@ -1650,7 +1626,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Return Result.</p>
+             * <p>The returned result.</p>
              */
             public Builder inputParameters(java.util.List<InputParameters> inputParameters) {
                 this.inputParameters = inputParameters;
@@ -1658,7 +1634,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Output information of the file.</p>
+             * <p>The output information of the file.</p>
              */
             public Builder outputList(java.util.List<OutputList> outputList) {
                 this.outputList = outputList;
@@ -1666,7 +1642,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Return Result.</p>
+             * <p>The returned result.</p>
              */
             public Builder outputParameters(java.util.List<OutputParameters> outputParameters) {
                 this.outputParameters = outputParameters;
@@ -1674,8 +1650,8 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Schedule parameter.</p>
-             * <p>This parameter corresponds to the &quot;Schedule Configuration &gt; Parameters&quot; setting for a Data Development job in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>. You can refer to the <a href="https://help.aliyun.com/document_detail/137548.html">Schedule Parameters</a> documentation for configuration details.</p>
+             * <p>The scheduling parameters.</p>
+             * <p>This parameter corresponds to the Parameters section of the Scheduling Configuration tab for a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/137548.html">Configure scheduling parameters</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>a=x b=y</p>
@@ -1686,13 +1662,13 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Rerun property. Valid values:</p>
+             * <p>The rerun policy. Valid values:</p>
              * <ul>
-             * <li>ALL_ALLOWED: The job can be rerun regardless of whether it previously Succeeded or failed.</li>
-             * <li>FAILURE_ALLOWED: The job cannot be rerun if it previously Succeeded, but can be rerun if it previously failed.</li>
-             * <li>ALL_DENIED: The job cannot be rerun regardless of whether it previously Succeeded or failed.</li>
+             * <li>ALL_ALLOWED: The node can be rerun after it succeeds or fails.</li>
+             * <li>FAILURE_ALLOWED: The node cannot be rerun after it succeeds, but can be rerun after it fails.</li>
+             * <li>ALL_DENIED: The node cannot be rerun regardless of whether it succeeds or fails.</li>
              * </ul>
-             * <p>This parameter corresponds to the &quot;Schedule Configuration &gt; Time Properties &gt; Rerun Property&quot; setting for a Data Development job in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>This parameter corresponds to the Rerun parameter in the Schedule section of the Scheduling Configuration tab for a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>ALL_ALLOWED</p>
@@ -1703,7 +1679,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group used when the file is published as a Job and executed. You can call <a href="https://help.aliyun.com/document_detail/173913.html">ListResourceGroups</a> to obtain the list of available resource groups in the workspace.</p>
+             * <p>The resource group used when the node is executed after the file is published as a node. You can call the <a href="https://help.aliyun.com/document_detail/173913.html">ListResourceGroups</a> operation to query the available resource groups in the workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>375827434852437</p>
@@ -1714,12 +1690,12 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The schedule type. Valid values:</p>
+             * <p>The scheduling type. Valid values:</p>
              * <ul>
-             * <li>NORMAL: Normal scheduling task.</li>
-             * <li>MANUAL: Manually triggered task, which is not included in regular scheduling and corresponds to a node in a manually triggered workflow.</li>
-             * <li>PAUSE: Paused task.</li>
-             * <li>SKIP: Dry-run task, which is included in regular scheduling but is immediately marked as Succeeded when scheduled.</li>
+             * <li>NORMAL: Regular scheduling node.</li>
+             * <li>MANUAL: Manually triggered node. It is not triggered by routine scheduling and corresponds to a node in a manually triggered workflow.</li>
+             * <li>PAUSE: Paused node.</li>
+             * <li>SKIP: Dry-run node. It is triggered by routine scheduling, but its status is directly set to successful when the scheduling is started.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1731,8 +1707,8 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UNIX timestamp (in milliseconds) indicating when automatic scheduling starts.</p>
-             * <p>This parameter corresponds to the start time (as a UNIX timestamp in milliseconds) configured under &quot;Schedule Configuration &gt; Time Properties &gt; Effective Date&quot; for a Data Development job in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>The timestamp when automatic scheduling starts. Unit: milliseconds.</p>
+             * <p>This parameter corresponds to the start time in the Effective Date setting in the Schedule section of the Scheduling Configuration tab for a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>936923400000</p>
@@ -1743,8 +1719,8 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether to start immediately after publishing.</p>
-             * <p>This parameter corresponds to the &quot;Start Method&quot; setting under &quot;Configuration &gt; Time Properties&quot; in the right-side navigation bar on the editing page for EMR Spark Streaming and EMR Streaming SQL Data Development jobs in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>Indicates whether the node starts immediately after it is published.</p>
+             * <p>This parameter corresponds to the Startup Method setting in the Schedule section of the Configuration tab for an EMR Spark Streaming or EMR Streaming SQL data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1755,12 +1731,12 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether to pause scheduling. Valid values:</p>
+             * <p>Indicates whether scheduling is paused. Valid values:</p>
              * <ul>
-             * <li>true: Pause scheduling.</li>
-             * <li>false: Do not pause scheduling.</li>
+             * <li>true: Scheduling is paused.</li>
+             * <li>false: Scheduling is not paused.</li>
              * </ul>
-             * <p>This parameter corresponds to the setting &quot;Schedule Type&quot; under &quot;Schedule Configuration &gt; Time Properties&quot; for a Data Development job in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>, when it is set to &quot;pause scheduling&quot;.</p>
+             * <p>This parameter corresponds to the Pause Scheduling setting in the Schedule section of the Scheduling Configuration tab for a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1771,7 +1747,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Timeout definition for scheduling configuration.</p>
+             * <p>The timeout definition in the scheduling configurations.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1828,7 +1804,7 @@ public class GetFileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Link for downloading the resource.</p>
+             * <p>The link to the resource download URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://xx">http://xx</a></p>
@@ -1911,7 +1887,7 @@ public class GetFileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Basic information about the file.</p>
+             * <p>The basic information about the file.</p>
              */
             public Builder file(File file) {
                 this.file = file;
@@ -1919,7 +1895,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The schedule configuration of the file.</p>
+             * <p>The scheduling configurations of the file.</p>
              */
             public Builder nodeConfiguration(NodeConfiguration nodeConfiguration) {
                 this.nodeConfiguration = nodeConfiguration;
@@ -1927,7 +1903,7 @@ public class GetFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Resource download link.</p>
+             * <p>The resource download URL.</p>
              */
             public Builder resourceDownloadLink(ResourceDownloadLink resourceDownloadLink) {
                 this.resourceDownloadLink = resourceDownloadLink;

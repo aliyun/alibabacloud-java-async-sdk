@@ -80,7 +80,7 @@ public class ListCrossProjectDeploymentEnvironmentsResponseBody extends TeaModel
         } 
 
         /**
-         * <p>The business response.</p>
+         * <p>The response data.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;RequestId&quot;:&quot;735894D1-D5E5-50B8-8A6D-041C90A98B23&quot;,&quot;PageNumber&quot;:1,&quot;PageSize&quot;:10,&quot;TotalCount&quot;:1,&quot;DeploymentEnvironments&quot;:[{&quot;DeploymentEnvironmentId&quot;:101,&quot;Name&quot;:&quot;environment-101&quot;,&quot;SourceProjectId&quot;:10,&quot;TargetProjectId&quot;:20,&quot;TargetProjectName&quot;:&quot;target&quot;,&quot;Status&quot;:&quot;Enabled&quot;}]}</p>
@@ -91,7 +91,7 @@ public class ListCrossProjectDeploymentEnvironmentsResponseBody extends TeaModel
         }
 
         /**
-         * <p>The request ID, which is used to locate and troubleshoot this API call.</p>
+         * <p>The request ID used to locate and troubleshoot this API call.</p>
          * 
          * <strong>example:</strong>
          * <p>735894D1-D5E5-50B8-8A6D-041C90A98B23</p>
@@ -102,7 +102,7 @@ public class ListCrossProjectDeploymentEnvironmentsResponseBody extends TeaModel
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -223,7 +223,7 @@ public class ListCrossProjectDeploymentEnvironmentsResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The cross-workspace deployment environment ID.</p>
+             * <p>The ID of the cross-workspace deployment environment.</p>
              * 
              * <strong>example:</strong>
              * <p>101</p>
@@ -234,7 +234,7 @@ public class ListCrossProjectDeploymentEnvironmentsResponseBody extends TeaModel
             }
 
             /**
-             * <p>The environment name.</p>
+             * <p>The name of the environment.</p>
              * 
              * <strong>example:</strong>
              * <p>environment-101</p>
@@ -245,7 +245,7 @@ public class ListCrossProjectDeploymentEnvironmentsResponseBody extends TeaModel
             }
 
             /**
-             * <p>The source project workspace ID.</p>
+             * <p>The ID of the source workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -256,7 +256,7 @@ public class ListCrossProjectDeploymentEnvironmentsResponseBody extends TeaModel
             }
 
             /**
-             * <p>The environment status.</p>
+             * <p>The status of the environment.</p>
              * 
              * <strong>example:</strong>
              * <p>Enabled</p>
@@ -267,7 +267,7 @@ public class ListCrossProjectDeploymentEnvironmentsResponseBody extends TeaModel
             }
 
             /**
-             * <p>The target project workspace ID.</p>
+             * <p>The ID of the target workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -278,7 +278,7 @@ public class ListCrossProjectDeploymentEnvironmentsResponseBody extends TeaModel
             }
 
             /**
-             * <p>The target project workspace name.</p>
+             * <p>The name of the target workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>target</p>
@@ -387,7 +387,7 @@ public class ListCrossProjectDeploymentEnvironmentsResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The list of enabled cross-workspace deployment environments in the source project.</p>
+             * <p>The list of enabled cross-workspace deployment environments in the source workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;DeploymentEnvironmentId&quot;:101,&quot;Name&quot;:&quot;environment-101&quot;,&quot;SourceProjectId&quot;:10,&quot;TargetProjectId&quot;:20,&quot;TargetProjectName&quot;:&quot;target&quot;,&quot;Status&quot;:&quot;Enabled&quot;}]</p>
@@ -409,7 +409,7 @@ public class ListCrossProjectDeploymentEnvironmentsResponseBody extends TeaModel
             }
 
             /**
-             * <p>The number of entries per page.</p>
+             * <p>The number of items per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

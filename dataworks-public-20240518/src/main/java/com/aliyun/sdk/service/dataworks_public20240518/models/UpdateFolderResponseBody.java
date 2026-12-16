@@ -106,7 +106,7 @@ public class UpdateFolderResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>Invalid.Tenant.ConnectionNotExists</p>
@@ -150,7 +150,7 @@ public class UpdateFolderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful</p>
+         * <p>Indicates whether the call was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

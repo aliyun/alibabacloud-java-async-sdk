@@ -67,8 +67,8 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data snapshot that is generated when an extension point event is triggered.</p>
-         * <p>The fields contained in data snapshots vary based on the types of the triggered extension point events. For more information, see the description of the fields.</p>
+         * <p>The data snapshot when the extension point event is triggered.</p>
+         * <p>The valid fields in the data snapshot vary based on the message event type. For more information, refer to the field descriptions of each message event.</p>
          */
         public Builder eventDetail(EventDetail eventDetail) {
             this.eventDetail = eventDetail;
@@ -76,7 +76,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique identifier of the request. This ID is used for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>8abcb91f-d266-4073-b907-2ed670378ed1</p>
@@ -208,7 +208,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The latest version number of the file.</p>
+             * <p>The latest version of the current file.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -219,7 +219,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique identifier of the data source with which the file is associated.</p>
+             * <p>The unique identifier of the data source associated with the file.</p>
              * 
              * <strong>example:</strong>
              * <p>odps_source</p>
@@ -230,7 +230,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the folder to which the file belongs. You can call the <a href="https://help.aliyun.com/document_detail/173952.html">GetFolder</a> operation to query the details of the file based on the folder ID.</p>
+             * <p>The ID of the folder to which the file belongs. You can call the <a href="https://help.aliyun.com/document_detail/173952.html">GetFolder</a> operation to query the file details by folder ID.</p>
              * 
              * <strong>example:</strong>
              * <p>aldurie78l2falure</p>
@@ -241,7 +241,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file owner.</p>
+             * <p>The owner of the file.</p>
              * 
              * <strong>example:</strong>
              * <p>7384234****</p>
@@ -252,7 +252,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the do-while node or for-each node that corresponds to the file.</p>
+             * <p>The node ID of the loop node or traversal node to which the file belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>1234122</p>
@@ -322,8 +322,8 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The output name of the parent file on which the current file depends.</p>
-             * <p>This parameter corresponds to the Output Name of Ancestor Node parameter under Parent Nodes in the Dependencies section of the Properties tab on the Data Studio page in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>The output name of the upstream file on which the file depends.</p>
+             * <p>This parameter corresponds to the &quot;Upstream node output name&quot; under &quot;Scheduling configuration &gt; Scheduling dependencies &gt; Dependent upstream nodes&quot; for data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>dw_project_root</p>
@@ -334,12 +334,10 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mode of the configuration file dependency. Valid values:</p>
+             * <p>The method used to configure file dependencies. Valid values:</p>
              * <ul>
-             * <li><p>MANUAL: Scheduling dependencies are manually configured.</p>
-             * </li>
-             * <li><p>AUTO: Scheduling dependencies are automatically parsed.</p>
-             * </li>
+             * <li>MANUAL: Manual configuration</li>
+             * <li>AUTO: Automatic parsing</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -410,8 +408,8 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The output name of the current file.</p>
-             * <p>This parameter corresponds to the Output Name parameter under Output Name of Current Node in the Dependencies section of the Properties tab on the Data Studio page in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>The output name of the file.</p>
+             * <p>This parameter corresponds to the &quot;Output name&quot; under &quot;Scheduling configuration &gt; Scheduling dependencies &gt; Output name of the current node&quot; for data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>dw_project.002_out</p>
@@ -422,8 +420,8 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The output table name of the current file.</p>
-             * <p>This parameter corresponds to the Output Table Name parameter under Output Name of Current Node in the Dependencies section of the Properties tab on the Data Studio page in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>The output table name of the file.</p>
+             * <p>This parameter corresponds to the &quot;Output table name&quot; under &quot;Scheduling configuration &gt; Scheduling dependencies &gt; Output name of the current node&quot; for data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>ods_user_info_d</p>
@@ -623,7 +621,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The interval at which the node corresponding to the file is automatically rerun. Unit: milliseconds.</p>
+             * <p>The interval for automatic reruns, in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>120000</p>
@@ -645,7 +643,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cron expression that is used to schedule the node corresponding to the file.</p>
+             * <p>The cron expression for scheduling.</p>
              * 
              * <strong>example:</strong>
              * <p>00 05 00 * * ?</p>
@@ -656,8 +654,8 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the scheduling cycle of the node that corresponds to the file. Valid values: NOT_DAY and DAY. The value NOT_DAY indicates that the node is scheduled to run by minute or hour. The value DAY indicates that the node is scheduled to run by day, week, or month.</p>
-             * <p>This parameter corresponds to the Scheduling Cycle parameter in the Schedule section of the Properties tab on the Data Studio page in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>The type of the scheduling cycle. Valid values: NOT_DAY (minute and hour) and DAY (day, week, and month).</p>
+             * <p>This parameter corresponds to the &quot;Scheduling configuration &gt; Time attributes &gt; Scheduling cycle&quot; setting for data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>DAY</p>
@@ -668,8 +666,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the node on which the node that corresponds to the file depends when the DependentType parameter is set to USER_DEFINE. Multiple IDs are separated by commas (,).</p>
-             * <p>The value of this parameter is equivalent to the ID of the node that you specified after you select Other Nodes for Cross-Cycle Dependency (Original Previous-Cycle Dependency) in the Dependencies section of the Properties tab on the Data Studio page in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>The IDs of the nodes on which the current file depends when <code>DependentType</code> is set to <code>USER_DEFINE</code>. Separate multiple IDs with commas (,). In the scheduling dependencies of a data development task, this corresponds to selecting Other Nodes for Cross-cycle Dependencies (previously Previous Cycle).</p>
              * 
              * <strong>example:</strong>
              * <p>5,10,15,20</p>
@@ -680,16 +677,12 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the cross-cycle scheduling dependency of the node. Valid values:</p>
+             * <p>The method used to depend on the previous cycle. Valid values:</p>
              * <ul>
-             * <li><p>SELF: The instance generated for the node in the current cycle depends on the instance generated for the node in the previous cycle.</p>
-             * </li>
-             * <li><p>CHILD: The instance generated for the node in the current cycle depends on the instances generated for the descendant nodes at the nearest level of the node in the previous cycle.</p>
-             * </li>
-             * <li><p>USER_DEFINE: The instance generated for the node in the current cycle depends on the instances generated for one or more specified nodes in the previous cycle.</p>
-             * </li>
-             * <li><p>NONE: No cross-cycle scheduling dependency type is selected for the node.</p>
-             * </li>
+             * <li>SELF: The dependent item is the current node.</li>
+             * <li>CHILD: The dependent item is the first-level child node.</li>
+             * <li>USER_DEFINE: The dependent item is another node.</li>
+             * <li>NONE: No dependent item is selected, which means the node does not depend on the previous cycle.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -701,7 +694,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The output information about the parent files on which the current file depends.</p>
+             * <p>The output information of the upstream files on which the file depends.</p>
              */
             public Builder inputList(java.util.List<InputList> inputList) {
                 this.inputList = inputList;
@@ -709,7 +702,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The output information about the current file.</p>
+             * <p>The output information of the file.</p>
              */
             public Builder outputList(java.util.List<OutputList> outputList) {
                 this.outputList = outputList;
@@ -717,8 +710,8 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduling parameters of the node.</p>
-             * <p>This parameter corresponds to the Scheduling Parameter section of the Properties tab on the Data Studio page in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>. For more information about the configurations of scheduling parameters, see <a href="https://help.aliyun.com/document_detail/137548.html">Configure scheduling parameters</a>.</p>
+             * <p>The scheduling parameters.</p>
+             * <p>This parameter corresponds to the &quot;Scheduling configuration &gt; Parameters&quot; setting for data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>. For more information, see <a href="https://help.aliyun.com/document_detail/137548.html">Scheduling parameters</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>a=x b=y</p>
@@ -729,13 +722,13 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the node that corresponds to the file can be rerun. Valid values:</p>
+             * <p>The rerun mode. Valid values:</p>
              * <ul>
-             * <li>ALL_ALLOWED: The node can be rerun regardless of whether it is successfully run or fails to run.</li>
-             * <li>FAILURE_ALLOWED: The node can be rerun only after it fails to run.</li>
-             * <li>ALL_DENIED: The node cannot be rerun regardless of whether it is successfully run or fails to run.</li>
+             * <li>ALL_ALLOWED: The node can be rerun after a successful or failed run.</li>
+             * <li>FAILURE_ALLOWED: The node cannot be rerun after a successful run, but can be rerun after a failed run.</li>
+             * <li>ALL_DENIED: The node cannot be rerun regardless of whether the previous run was successful or failed.</li>
              * </ul>
-             * <p>This parameter corresponds to the Rerun parameter in the Schedule section of the Properties tab on the Data Studio page in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+             * <p>This parameter corresponds to the &quot;Scheduling configuration &gt; Time attributes &gt; Rerun mode&quot; setting for data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>ALL_ALLOWED</p>
@@ -746,7 +739,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group that is used to run the node that corresponds to the file. You can call the <a href="https://help.aliyun.com/document_detail/173913.html">ListResourceGroups</a> operation to query the available resource groups in the workspace.</p>
+             * <p>The resource group used when the task is executed after the file is deployed as a task. You can call the <a href="https://help.aliyun.com/document_detail/173913.html">ListResourceGroups</a> operation to obtain the list of available resource groups in the workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>375827434852437</p>
@@ -757,16 +750,12 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduling type of the node. Valid values:</p>
+             * <p>The scheduling type. Valid values:</p>
              * <ul>
-             * <li><p>NORMAL: The node is an auto triggered node.</p>
-             * </li>
-             * <li><p>MANUAL: The node is a manually triggered node. Manually triggered nodes cannot be automatically triggered. They correspond to the nodes in the Manually Triggered Workflows pane.</p>
-             * </li>
-             * <li><p>PAUSE: The node is a paused node.</p>
-             * </li>
-             * <li><p>SKIP: The node is a dry-run node. Dry-run nodes are started as scheduled, but the system sets the status of the nodes to successful when it starts to run them.</p>
-             * </li>
+             * <li>NORMAL: Normal scheduled task</li>
+             * <li>MANUAL: Manual task, which is not scheduled on a daily basis and corresponds to a node under a manual workflow</li>
+             * <li>PAUSE: Paused task</li>
+             * <li>SKIP: Dry run task, which is scheduled on a daily basis but is directly set to successful when the scheduling is started</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -954,7 +943,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The type of the change to the file of the current version. Valid values: CREATE, UPDATE, and DELETE.</p>
+             * <p>The change type of the current file version. Valid values: CREATE, UPDATE, and DELETE.</p>
              * 
              * <strong>example:</strong>
              * <p>UPDATE</p>
@@ -965,7 +954,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the file version.</p>
+             * <p>The description of the current file version.</p>
              * 
              * <strong>example:</strong>
              * <p>Second version submission</p>
@@ -976,7 +965,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account that is used to generate the file of the current version.</p>
+             * <p>The ID of the Alibaba Cloud user who generated the current file version.</p>
              * 
              * <strong>example:</strong>
              * <p>7384234****</p>
@@ -987,7 +976,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code in the file of the current version.</p>
+             * <p>The file code that generates the current file version.</p>
              * 
              * <strong>example:</strong>
              * <p>SHOW TABLES;</p>
@@ -998,7 +987,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file ID.</p>
+             * <p>The ID of the file.</p>
              * 
              * <strong>example:</strong>
              * <p>1234123</p>
@@ -1020,7 +1009,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the file.</p>
+             * <p>The additional properties of the file.</p>
              */
             public Builder filePropertyContent(FilePropertyContent filePropertyContent) {
                 this.filePropertyContent = filePropertyContent;
@@ -1028,7 +1017,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file type. The code for files varies based on the file type. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks nodes</a>.</p>
+             * <p>The file type. The code varies based on the file type. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks node collection</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1039,7 +1028,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduling properties of the node that corresponds to the file.</p>
+             * <p>The scheduling property configurations of the file.</p>
              */
             public Builder nodeConfiguration(NodeConfiguration nodeConfiguration) {
                 this.nodeConfiguration = nodeConfiguration;
@@ -1047,7 +1036,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the node that is scheduled.</p>
+             * <p>The ID of the scheduling node.</p>
              * 
              * <strong>example:</strong>
              * <p>421429</p>
@@ -1058,14 +1047,14 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The module to which the file belongs. Valid values:</p>
+             * <p>The functional module to which the file belongs. Valid values:</p>
              * <ul>
-             * <li>NORMAL: The file is used for Data Studio.</li>
-             * <li>MANUAL: The file is used for a manually triggered node.</li>
-             * <li>MANUAL_BIZ: The file is used for a manually triggered workflow.</li>
-             * <li>SKIP: The file is used for a dry-run node in Data Studio.</li>
-             * <li>ADHOCQUERY: The file is used for an ad hoc query.</li>
-             * <li>COMPONENT: The file is used for component management.</li>
+             * <li>NORMAL: Data development</li>
+             * <li>MANUAL: Manual task</li>
+             * <li>MANUAL_BIZ: Manual workflow</li>
+             * <li>SKIP: Dry run scheduling in data development</li>
+             * <li>ADHOCQUERY: Ad hoc query</li>
+             * <li>COMPONENT: Component management</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1277,7 +1266,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code in the file of the current version.</p>
+             * <p>The file code that generates the current file version.</p>
              * 
              * <strong>example:</strong>
              * <p>SHOW TABLES;</p>
@@ -1288,7 +1277,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The latest version number of the file.</p>
+             * <p>The latest version of the current file.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1299,7 +1288,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique identifier of the data source with which the file is associated.</p>
+             * <p>The unique identifier of the data source associated with the file.</p>
              * 
              * <strong>example:</strong>
              * <p>odps_source</p>
@@ -1310,7 +1299,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file ID.</p>
+             * <p>The ID of the file.</p>
              * 
              * <strong>example:</strong>
              * <p>1234123</p>
@@ -1332,7 +1321,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file type. The code for files varies based on the file type. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks nodes</a>.</p>
+             * <p>The file type. The code varies based on the file type. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks node collection</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1343,7 +1332,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the folder to which the file belongs. You can call the <a href="https://help.aliyun.com/document_detail/173952.html">GetFolder</a> operation to query the details of the file based on the folder ID.</p>
+             * <p>The ID of the folder to which the file belongs. You can call the <a href="https://help.aliyun.com/document_detail/173952.html">GetFolder</a> operation to query the file details by folder ID.</p>
              * 
              * <strong>example:</strong>
              * <p>aldurie78l2falure</p>
@@ -1354,7 +1343,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the node that is scheduled.</p>
+             * <p>The ID of the scheduling node.</p>
              * 
              * <strong>example:</strong>
              * <p>421429</p>
@@ -1365,7 +1354,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file owner.</p>
+             * <p>The owner of the file.</p>
              * 
              * <strong>example:</strong>
              * <p>7384234****</p>
@@ -1376,7 +1365,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the do-while node or for-each node that corresponds to the file.</p>
+             * <p>The node ID of the loop node or traversal node to which the file belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>1234122</p>
@@ -1387,14 +1376,14 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The module to which the file belongs. Valid values:</p>
+             * <p>The functional module to which the file belongs. Valid values:</p>
              * <ul>
-             * <li>NORMAL: The file is used for Data Studio.</li>
-             * <li>MANUAL: The file is used for a manually triggered node.</li>
-             * <li>MANUAL_BIZ: The file is used for a manually triggered workflow.</li>
-             * <li>SKIP: The file is used for a dry-run node in Data Studio.</li>
-             * <li>ADHOCQUERY: The file is used for an ad hoc query.</li>
-             * <li>COMPONENT: The file is used for component management.</li>
+             * <li>NORMAL: Data development</li>
+             * <li>MANUAL: Manual task</li>
+             * <li>MANUAL_BIZ: Manual workflow</li>
+             * <li>SKIP: Dry run scheduling in data development</li>
+             * <li>ADHOCQUERY: Ad hoc query</li>
+             * <li>COMPONENT: Component management</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1491,7 +1480,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The code in the file of the current version.</p>
+             * <p>The file code that generates the current file version.</p>
              * 
              * <strong>example:</strong>
              * <p>SHOW TABLES;</p>
@@ -1502,7 +1491,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique identifier of the data source with which the file is associated.</p>
+             * <p>The unique identifier of the data source associated with the file.</p>
              * 
              * <strong>example:</strong>
              * <p>odps_source</p>
@@ -1513,7 +1502,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file ID.</p>
+             * <p>The ID of the file.</p>
              * 
              * <strong>example:</strong>
              * <p>1234123</p>
@@ -1524,7 +1513,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file type. The code for files varies based on the file type. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks nodes</a>.</p>
+             * <p>The file type. The code varies based on the file type. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks node collection</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1620,7 +1609,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the column.</p>
+             * <p>The name of the field.</p>
              * 
              * <strong>example:</strong>
              * <p>ID</p>
@@ -1631,7 +1620,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data type of the column.</p>
+             * <p>The type of the field.</p>
              * 
              * <strong>example:</strong>
              * <p>BIGINT</p>
@@ -1642,7 +1631,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remarks of the column.</p>
+             * <p>The comment of the field.</p>
              * 
              * <strong>example:</strong>
              * <p>ID</p>
@@ -1653,12 +1642,10 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the column is a partition key column. Valid values:</p>
+             * <p>Specifies whether the field is a partition field. Valid values:</p>
              * <ul>
-             * <li><p>true</p>
-             * </li>
-             * <li><p>false</p>
-             * </li>
+             * <li>true: The field is a partition field.</li>
+             * <li>false: The field is not a partition field.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1794,7 +1781,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The columns in the table.</p>
+             * <p>The field information.</p>
              */
             public Builder columns(java.util.List<Columns> columns) {
                 this.columns = columns;
@@ -1802,7 +1789,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remarks of the table.</p>
+             * <p>The comment of the table.</p>
              * 
              * <strong>example:</strong>
              * <p>A new table</p>
@@ -1824,12 +1811,10 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The environment in which the table is used. Valid values:</p>
+             * <p>The environment to which the table belongs. Valid values:</p>
              * <ul>
-             * <li><p>DEV</p>
-             * </li>
-             * <li><p>PROD</p>
-             * </li>
+             * <li>DEV: Development environment</li>
+             * <li>PROD: Production environment</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1841,7 +1826,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lifecycle of the table. Unit: day.</p>
+             * <p>The lifecycle of the table. Unit: days.</p>
              * 
              * <strong>example:</strong>
              * <p>7</p>
@@ -1852,7 +1837,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Location information of the external table.</p>
+             * <p>The location information of the external table.</p>
              * 
              * <strong>example:</strong>
              * <p>hdfs://path/to/object</p>
@@ -1959,8 +1944,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The data snapshot when the file is committed and deployed.</p>
-             * <p>This parameter is valid only if the message type is IDE_FILE_SUBMIT_BEFORE or IDE_FILE_DEPLOY_BEFORE.</p>
+             * <p>The snapshot captured when a file is committed or deployed. This field applies only to <code>IDE_FILE_SUBMIT_BEFORE</code> and <code>IDE_FILE_DEPLOY_BEFORE</code> messages.</p>
              */
             public Builder committedFile(CommittedFile committedFile) {
                 this.committedFile = committedFile;
@@ -1968,7 +1952,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data snapshot when the file is deleted. This parameter is valid only if the message type is IDE_FILE_DELETE_BEFORE.</p>
+             * <p>The snapshot information when a file is deleted. This field is valid when the Message type is IDE_FILE_DELETE_BEFORE.</p>
              */
             public Builder deletedFile(DeletedFile deletedFile) {
                 this.deletedFile = deletedFile;
@@ -1976,7 +1960,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data snapshot when the code in the file is run. This parameter is valid only if the message type is IDE_FILE_EXECUTE_BEFORE.</p>
+             * <p>The snapshot when the file code is executed. This field is valid when the Message type is IDE_FILE_EXECUTE_BEFORE.</p>
              */
             public Builder fileExecutionCommand(FileExecutionCommand fileExecutionCommand) {
                 this.fileExecutionCommand = fileExecutionCommand;
@@ -1984,7 +1968,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data snapshot when the table is committed and deployed. This parameter is valid only if the message type is IDE_TABLE_SUBMIT_BEFORE or IDE_TABLE_DEPLOY_BEFORE.</p>
+             * <p>The snapshot captured when a table is committed or deployed. This field applies to <code>IDE_TABLE_SUBMIT_BEFORE</code> and <code>IDE_TABLE_DEPLOY_BEFORE</code> messages.</p>
              */
             public Builder tableModel(TableModel tableModel) {
                 this.tableModel = tableModel;

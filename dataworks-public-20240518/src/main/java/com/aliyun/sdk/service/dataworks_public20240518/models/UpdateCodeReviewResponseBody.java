@@ -78,7 +78,7 @@ public class UpdateCodeReviewResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the approval is successful. This does not indicate that the publish process is complete.</p>
+         * <p>Indicates whether the approval is successful. This does not mean that the release process is complete.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

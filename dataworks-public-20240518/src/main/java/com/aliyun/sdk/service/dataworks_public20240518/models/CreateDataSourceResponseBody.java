@@ -67,7 +67,7 @@ public class CreateDataSourceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the created data source, which is the unique identifier of the data source.</p>
+         * <p>The ID of the created data source, which identifies the data source created for the development or production environment.</p>
          * 
          * <strong>example:</strong>
          * <p>22130</p>

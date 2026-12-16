@@ -99,7 +99,7 @@ public class UpdateComputeResourceAuthUserMappingsResponseBody extends TeaModel 
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -168,7 +168,7 @@ public class UpdateComputeResourceAuthUserMappingsResponseBody extends TeaModel 
             } 
 
             /**
-             * <p>The change record ID.</p>
+             * <p>The ID of the change record.</p>
              * 
              * <strong>example:</strong>
              * <p>123xx</p>
@@ -179,10 +179,10 @@ public class UpdateComputeResourceAuthUserMappingsResponseBody extends TeaModel 
             }
 
             /**
-             * <p>Indicates whether the operation succeeded. Valid values:</p>
+             * <p>Indicates whether the operation is successful. Valid values:</p>
              * <ul>
-             * <li>success: The update succeeded.</li>
-             * <li>fail: The update failed.</li>
+             * <li>success: The update is successful.</li>
+             * <li>fail: The update fails.</li>
              * </ul>
              * 
              * <strong>example:</strong>

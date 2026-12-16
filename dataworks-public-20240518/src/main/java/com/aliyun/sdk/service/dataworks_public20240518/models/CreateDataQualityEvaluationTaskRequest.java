@@ -428,8 +428,8 @@ public class CreateDataQualityEvaluationTaskRequest extends Request {
             /**
              * <p>The comparison operator. Valid values:</p>
              * <ul>
-             * <li>\&gt;</li>
-             * <li>\&gt;=</li>
+             * <li>&gt;</li>
+             * <li>&gt;=</li>
              * <li>&lt;</li>
              * <li>&lt;=</li>
              * <li>!=</li>
@@ -549,8 +549,8 @@ public class CreateDataQualityEvaluationTaskRequest extends Request {
             /**
              * <p>The comparison operator. Valid values:</p>
              * <ul>
-             * <li>\&gt;</li>
-             * <li>\&gt;=</li>
+             * <li>&gt;</li>
+             * <li>&gt;=</li>
              * <li>&lt;</li>
              * <li>&lt;=</li>
              * <li>!=</li>
@@ -669,8 +669,8 @@ public class CreateDataQualityEvaluationTaskRequest extends Request {
             /**
              * <p>The comparison operator. Valid values:</p>
              * <ul>
-             * <li>\&gt;</li>
-             * <li>\&gt;=</li>
+             * <li>&gt;</li>
+             * <li>&gt;=</li>
              * <li>&lt;</li>
              * <li>&lt;=</li>
              * <li>!=</li>
@@ -965,7 +965,7 @@ public class CreateDataQualityEvaluationTaskRequest extends Request {
              * <p>The SQL statement specified by the user to filter problematic data if the rule is a custom SQL rule.</p>
              * 
              * <strong>example:</strong>
-             * <p>SELECT * FROM ods_api_log WHERE status = \&quot;Error\&quot;;</p>
+             * <p>SELECT * FROM ods_api_log WHERE status = &quot;Error&quot;;</p>
              */
             public Builder errorDataFilter(String errorDataFilter) {
                 this.errorDataFilter = errorDataFilter;
@@ -1115,7 +1115,7 @@ public class CreateDataQualityEvaluationTaskRequest extends Request {
              * <p>The conditions for secondary filtering of irrelevant data during sampling. The maximum length is 16,777,215 characters.</p>
              * 
              * <strong>example:</strong>
-             * <p>status != \&quot;Succeeded\&quot;</p>
+             * <p>status != &quot;Succeeded&quot;</p>
              */
             public Builder samplingFilter(String samplingFilter) {
                 this.samplingFilter = samplingFilter;

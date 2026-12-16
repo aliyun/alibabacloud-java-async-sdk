@@ -126,7 +126,7 @@ public class UpdateComputeResourceAuthUserMappingsRequest extends Request {
         }
 
         /**
-         * <p>The compute resource ID.</p>
+         * <p>The ID of the compute resource.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,7 +139,7 @@ public class UpdateComputeResourceAuthUserMappingsRequest extends Request {
         }
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -244,7 +244,7 @@ public class UpdateComputeResourceAuthUserMappingsRequest extends Request {
             } 
 
             /**
-             * <p>The password of the target system for the mapping, such as an LDAP password.</p>
+             * <p>The password for the target system mapping, such as an LDAP password.</p>
              * 
              * <strong>example:</strong>
              * <p>123xx</p>
@@ -255,7 +255,7 @@ public class UpdateComputeResourceAuthUserMappingsRequest extends Request {
             }
 
             /**
-             * <p>The Alibaba Cloud UID.</p>
+             * <p>The Alibaba Cloud user ID.</p>
              * 
              * <strong>example:</strong>
              * <p>12747300953xxx62</p>
@@ -266,7 +266,7 @@ public class UpdateComputeResourceAuthUserMappingsRequest extends Request {
             }
 
             /**
-             * <p>The username of the target system for the mapping, such as an LDAP username.</p>
+             * <p>The username for the target system mapping, such as an LDAP username.</p>
              * 
              * <strong>example:</strong>
              * <p>lisa</p>

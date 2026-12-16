@@ -239,7 +239,7 @@ public class ListKnowledgeBaseAdministratorsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time of the record, represented as a UNIX timestamp in milliseconds.</p>
+             * <p>The time when the record was created, represented as a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200400000</p>
@@ -250,7 +250,7 @@ public class ListKnowledgeBaseAdministratorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the user. This field is optional and is not used to verify the user’s identity.</p>
+             * <p>The display name of the user. This parameter is optional and is not used to identify the user.</p>
              * 
              * <strong>example:</strong>
              * <p>User A</p>
@@ -363,7 +363,7 @@ public class ListKnowledgeBaseAdministratorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries per page used for the current request. If the input parameter is omitted, the value is 20. This is not the actual number of entries returned on the current page.</p>
+             * <p>The maximum number of entries per page used for this request. If the input parameter is omitted, the value is 20. This is not the actual number of entries returned on the current page.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -374,7 +374,7 @@ public class ListKnowledgeBaseAdministratorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cursor for the next page. If no subsequent pages exist, null is returned.</p>
+             * <p>The pagination token for the next page. If no subsequent pages exist, null is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>eyJvZmZzZXQiOjIwfQ</p>

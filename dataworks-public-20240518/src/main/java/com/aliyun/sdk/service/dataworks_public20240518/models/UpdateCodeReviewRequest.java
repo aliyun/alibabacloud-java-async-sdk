@@ -142,7 +142,7 @@ public class UpdateCodeReviewRequest extends Request {
         }
 
         /**
-         * <p>The final decision. Valid values: Accepted, Rejected.</p>
+         * <p>The final decision. Valid values: Accepted and Rejected.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

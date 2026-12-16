@@ -54,7 +54,7 @@ public class ApproveProcessInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID. Used to locate logs and troubleshoot issues.</p>
+         * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>0bc5df3a17***903790e8e8a</p>

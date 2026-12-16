@@ -49,7 +49,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Adds an administrator. Only the owner or an administrator of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.</p>
+     * <p>Adds an administrator. Only the owner or administrators of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.</p>
      * 
      * @param request the request parameters of AddKnowledgeBaseAdministrator  AddKnowledgeBaseAdministratorRequest
      * @return AddKnowledgeBaseAdministratorResponse
@@ -80,9 +80,9 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation allows you to approve or reject a specified approval process instance by passing in the ProcessInstanceId and approval information (including ApprovalComment and ApprovalAction).</li>
-     * <li>ApprovalAction can be <code>Agree</code> or <code>Deny</code>, indicating approval or rejection respectively.</li>
-     * <li>ApprovalComment is required and records the specific approval opinion.</li>
+     * <li>This operation allows you to approve or reject a specified approval process instance by specifying the <code>ProcessInstanceId</code> and approval information, including <code>ApprovalComment</code> and <code>ApprovalAction</code>.</li>
+     * <li>You can set <code>ApprovalAction</code> to <code>Agree</code> or <code>Deny</code> to approve or reject the request.</li>
+     * <li>The <code>ApprovalComment</code> parameter is required and used to record specific comments for the approval.</li>
      * </ul>
      * 
      * @param request the request parameters of ApproveProcessInstance  ApproveProcessInstanceRequest
@@ -94,7 +94,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <p>This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
      * Archiving only modifies the archive flag of the session and does not stop or delete the session. If Archived is set to true, the session is archived. If Archived is set to false, the session is unarchived. If this parameter is omitted, the default value true is used. You can use the Archived parameter of ListAgentSessions to query archived and unarchived sessions separately.
-     * The caller must have access permissions on the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate that the business operation is successful. You must check JsonRpcResponse.Error. The successful result is located in JsonRpcResponse.Result.</p>
+     * The caller must have access permissions on the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate a successful business operation. You must check JsonRpcResponse.Error. The successful result is located in JsonRpcResponse.Result.</p>
      * 
      * @param request the request parameters of ArchiveAgentSession  ArchiveAgentSessionRequest
      * @return ArchiveAgentSessionResponse
@@ -104,8 +104,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</li>
-     * <li><strong>Before calling this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks has been created.</strong></li>
+     * <li>DataWorks Basic Edition or higher is required.</li>
+     * <li><strong>Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.</strong></li>
      * </ol>
      * 
      * @param request the request parameters of AssociateProjectToImage  AssociateProjectToImageRequest
@@ -139,7 +139,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Professional Edition or a higher edition is required.</p>
+     * <p>DataWorks Professional Edition or higher is required to use this feature.</p>
      * 
      * @param request the request parameters of BatchCreateMetaEntities  BatchCreateMetaEntitiesRequest
      * @return BatchCreateMetaEntitiesResponse
@@ -148,7 +148,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Requires DataWorks Professional Edition or a higher edition.</p>
+     * <p>You must purchase DataWorks Professional Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of BatchDeleteMetaEntities  BatchDeleteMetaEntitiesRequest
      * @return BatchDeleteMetaEntitiesResponse
@@ -157,7 +157,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or later is required.</p>
+     * <p>This operation requires DataWorks Basic Edition or a higher edition.</p>
      * 
      * @param request the request parameters of BatchUpdateTasks  BatchUpdateTasksRequest
      * @return BatchUpdateTasksResponse
@@ -192,7 +192,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>DataWorks Basic Edition or a higher edition is required.</li>
+     * <li>You must purchase DataWorks Basic Edition or higher to use this feature.</li>
      * <li><strong>Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.</strong></li>
      * </ol>
      * 
@@ -204,11 +204,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>DataWorks Basic Edition or higher is required.</li>
+     * <li>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</li>
      * <li>You must have at least one of the following roles in the DataWorks workspace:</li>
      * </ol>
      * <ul>
-     * <li>Tenant owner, workspace administrator, project owner, or O&amp;M engineer.</li>
+     * <li>tenant owner, workspace administrator, project owner, or operator.</li>
      * </ul>
      * 
      * @param request the request parameters of CloneDataSource  CloneDataSourceRequest
@@ -218,14 +218,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
-     * <ul>
-     * <li><strong>Agent name</strong>: Must be unique within the current account.</li>
-     * <li><strong>Model configuration</strong>: Optional. Specifies the model used by the agent and its related settings.</li>
-     * <li><strong>Visibility level</strong>: Defines who can access the agent. Supports account-wide, project-specific, or user-specific visibility.</li>
-     * <li><strong>Visibility scope</strong>: When <code>PROJECT</code> or <code>USER</code> is selected as the visibility level, you must specify the specific project IDs or user IDs.</li>
-     * <li><strong>Other parameters</strong>: Parameters such as the display name and description are optional. Specify them as needed.</li>
-     * </ul>
+     * <p>Creates a custom agent. Name must be unique within the current account. Tools use the same tool type configuration as UpdateAgent.
+     * For official skills, only specify Source=OFFICIAL and SkillId. For official expert suites, only specify Source=OFFICIAL and SuiteId. Do not include Name, Version, VersionSelector, or client artifact fields. For custom resources, the integer Version and VersionSelector cannot be passed at the same time. The version selection capability is subject to the deployment on the target server. Replace the sample resource identifiers with real values that the current identity has permission to use.
+     * If PublishImmediately is omitted or set to false, only a draft is saved. If set to true, the draft is saved first and then a publish request is made. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back first. Do not blindly retry creation.</p>
      * 
      * @param request the request parameters of CreateAgent  CreateAgentRequest
      * @return CreateAgentResponse
@@ -237,15 +232,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <h2>Request description</h2>
      * <ul>
      * <li>This operation creates a new agent session.</li>
-     * <li>Specify the name of the bound agent by using <code>Params.Meta.Agent.AgentName</code>. This parameter is required.<ul>
-     * <li>dataworks_data_agent: DataWorks built-in agent - Data Agent. It provides AI capabilities for the entire data development lifecycle, including data integration, development, O&amp;M, governance, and analysis.</li>
-     * <li>dataworks_chatbi_agent: DataWorks built-in agent - ChatBI. Based on natural language processing and intelligent analysis technologies, it automates the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.</li>
-     * <li>dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant. An enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.</li>
+     * <li>Specify the bound agent name in <code>Params.Meta.Agent.AgentName</code>. This parameter is required.<ul>
+     * <li>dataworks_data_agent: DataWorks built-in agent - Data Agent, which provides AI capabilities for the entire data development lifecycle, including data integration, development, O&amp;M, governance, and analysis.</li>
+     * <li>dataworks_chatbi_agent: DataWorks built-in agent - ChatBI, which uses natural language processing and intelligent analysis technologies to automate the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.</li>
+     * <li>dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant Service, an enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.</li>
      * </ul>
      * </li>
-     * <li>You can specify the session source by using <code>Params.Meta.Config.SessionSource</code> to facilitate subsequent retrieval by source.</li>
-     * <li>You can pass session tags by using <code>Params.Meta.Config.SessionTags[].SessionTagCode</code>.</li>
-     * <li>Set optional initial session configurations by using <code>Params.Meta.InitialConfigOptions</code>. Use <code>Model</code>, <code>Mode</code>, and <code>ReasoningEffort</code> for the model, authorization mode, and reasoning configuration, respectively. After the session is created, save the session ID from the response to send prompts or subscribe to session events later.</li>
+     * <li>You can specify the session source in <code>Params.Meta.Config.SessionSource</code> to facilitate subsequent retrieval by source.</li>
+     * <li>You can pass session tags in <code>Params.Meta.Config.SessionTags[].SessionTagCode</code>.</li>
+     * <li>Set optional initial session configurations in <code>Params.Meta.InitialConfigOptions</code>. Use <code>Model</code>, <code>Mode</code>, and <code>ReasoningEffort</code> for the model, authorization mode, and reasoning configuration, respectively. After the session is created, save the session ID from the response to send prompts or subscribe to session events later.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateAgentSession  CreateAgentSessionRequest
@@ -267,7 +262,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Enterprise Edition to use this feature.</p>
+     * <p>DataWorks Enterprise Edition is required.</p>
      * 
      * @param request the request parameters of CreateCalendar  CreateCalendarRequest
      * @return CreateCalendarResponse
@@ -294,8 +289,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or later is required.
-     * You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, project owner, or O&amp;M engineer.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+     * You must have at least one of the following roles in the DataWorks workspace: Tenant Owner, Workspace Administrator, Project Owner, or O&amp;M engineer.</p>
      * 
      * @param request the request parameters of CreateComputeResource  CreateComputeResourceRequest
      * @return CreateComputeResourceResponse
@@ -323,8 +318,14 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateCrawlerResponse> createCrawler(CreateCrawlerRequest request);
 
     /**
+     * @param request the request parameters of CreateCrossCloudExportPipelineRun  CreateCrossCloudExportPipelineRunRequest
+     * @return CreateCrossCloudExportPipelineRunResponse
+     */
+    CompletableFuture<CreateCrossCloudExportPipelineRunResponse> createCrossCloudExportPipelineRun(CreateCrossCloudExportPipelineRunRequest request);
+
+    /**
      * <b>description</b> :
-     * <p>Creates and finalizes a cross-workspace deployment pipeline. The ObjectIds parameter must contain one and only one top-level object ID from the source workspace. Sub-objects of composite objects such as workflows are automatically included by the system. Passing multiple objects causes parameter validation to fail. You can call ListCrossProjectDeploymentCandidates to query candidate objects. After creation, call ExecCrossProjectPipelineRun to execute the deployment, and call GetCrossProjectPipelineRun to query the status.</p>
+     * <p>Creates and finalizes a cross-workspace deployment pipeline run. <code>ObjectIds</code> must contain exactly one top-level object ID from the source workspace. Child objects of composite objects such as workflows are included automatically. Specifying more than one object causes parameter validation to fail. Call ListCrossProjectDeploymentCandidates to list candidate objects. After you create the run, call ExecCrossProjectPipelineRun to execute it and GetCrossProjectPipelineRun to check its status.</p>
      * 
      * @param request the request parameters of CreateCrossProjectPipelineRun  CreateCrossProjectPipelineRunRequest
      * @return CreateCrossProjectPipelineRunResponse
@@ -339,7 +340,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
+     * <p>DataWorks Basic Edition or a higher edition is required.</p>
+     * <h2>Before you begin</h2>
+     * <p>Use <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs">ListDIJobs</a> to query the target workspace and obtain the ID of an existing synchronization task from <code>PagingInfo.DIJobs[].Id</code>. Then, specify the ID in <code>DIJobId</code>. The target task must be a new-version Data Integration task that supports alerting. Some offline synchronization channels do not support alert creation.
+     * To create a synchronization task, use <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects">ListProjects</a> to query the workspace ID, and configure an available resource group for the task according to the resource settings required by <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateDIJob">CreateDIJob</a>. After the task is created, use the <code>Id</code> in the response as <code>DIJobId</code>.</p>
      * 
      * @param request the request parameters of CreateDIAlarmRule  CreateDIAlarmRuleRequest
      * @return CreateDIAlarmRuleResponse
@@ -349,8 +353,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</li>
-     * <li>This operation creates a data integration synchronization task. Parameters include the source configuration SourceDataSourceSettings and the destination configuration DestinationDataSourceSettings, the supported synchronization type MigrationType, transformation rules defined through TransformationRules for mapping operations such as adding columns and renaming tables, specific tables to synchronize and the mapping rules to apply defined in TableMappings, and task-level settings such as column mappings and scheduling configurations defined in JobSettings.</li>
+     * <li>You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.</li>
+     * <li>This operation creates a Data Integration synchronization task. The parameters include the source data source settings (SourceDataSourceSettings) and destination data source settings (DestinationDataSourceSettings) of the synchronization task, as well as the supported synchronization type (MigrationType). TransformationRules defines mapping rules applied to synchronized tables, such as adding columns and replacing table names. TableMappings defines the specific tables to be synchronized and the mapping rules to be applied to the tables. JobSettings defines the column mappings and cycle settings of the task.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateDIJob  CreateDIJobRequest
@@ -369,7 +373,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or later is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of CreateDataQualityAlertRule  CreateDataQualityAlertRuleRequest
      * @return CreateDataQualityAlertRuleResponse
@@ -414,7 +418,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or later to use this feature.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
      * 
      * @param request the request parameters of CreateDataQualityScan  CreateDataQualityScanRequest
      * @return CreateDataQualityScanResponse
@@ -423,7 +427,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a higher edition is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
      * 
      * @param request the request parameters of CreateDataQualityScanRun  CreateDataQualityScanRunRequest
      * @return CreateDataQualityScanRunResponse
@@ -432,7 +436,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of CreateDataQualityTemplate  CreateDataQualityTemplateRequest
      * @return CreateDataQualityTemplateResponse
@@ -442,7 +446,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You must purchase DataWorks Basic Edition or a more advanced edition to use this API.</li>
+     * <li>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</li>
      * <li>You must have at least one of the following roles in the DataWorks workspace:</li>
      * </ol>
      * <ul>
@@ -505,6 +509,18 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateFunctionResponse> createFunction(CreateFunctionRequest request);
 
     /**
+     * @param request the request parameters of CreateGitMergeRequest  CreateGitMergeRequestRequest
+     * @return CreateGitMergeRequestResponse
+     */
+    CompletableFuture<CreateGitMergeRequestResponse> createGitMergeRequest(CreateGitMergeRequestRequest request);
+
+    /**
+     * @param request the request parameters of CreateGitRepository  CreateGitRepositoryRequest
+     * @return CreateGitRepositoryResponse
+     */
+    CompletableFuture<CreateGitRepositoryResponse> createGitRepository(CreateGitRepositoryRequest request);
+
+    /**
      * <b>description</b> :
      * <blockquote>
      * <p>Notice: This operation does not support batch operations. If you specify multiple publish entities in the parameters, all entities except the first one are ignored.</p>
@@ -518,7 +534,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.</li>
+     * <li>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</li>
      * <li><strong>Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.</strong></li>
      * </ol>
      * 
@@ -538,7 +554,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Creates a knowledge base build task. The tenant and caller identities are determined by the POP authentication context.</p>
+     * <p>Creates a knowledge base build task. The POP authentication context identifies the tenant and the caller.</p>
      * 
      * @param request the request parameters of CreateKnowledgeBaseBuildTask  CreateKnowledgeBaseBuildTaskRequest
      * @return CreateKnowledgeBaseBuildTaskResponse
@@ -574,7 +590,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in query responses.</p>
+     * <p>Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.</p>
      * 
      * @param request the request parameters of CreateKnowledgeSource  CreateKnowledgeSourceRequest
      * @return CreateKnowledgeSourceResponse
@@ -629,7 +645,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of CreateNetwork  CreateNetworkRequest
      * @return CreateNetworkResponse
@@ -649,7 +665,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Professional Edition or higher is required.</p>
+     * <p>You must purchase DataWorks Professional Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of CreateParameter  CreateParameterRequest
      * @return CreateParameterResponse
@@ -670,13 +686,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <p>Activate DataWorks in the target region and call this operation by using an identity that has the permission to manage approval policies in the current tenant. The process definition is created in the tenant to which the calling identity belongs.</p>
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API allows you to create an approval flow definition, including setting basic information such as the policy name, description, type, and subtype.</li>
-     * <li>You can define a list of condition rules (RuleConditions) to specify the conditions under which the approval flow is triggered.</li>
-     * <li>You can configure multiple notification services (NotificationServices) to send notifications to relevant personnel at different stages of the approval flow.</li>
-     * <li>The list of approval nodes (ApprovalNodes) defines the nodes that the approval process must pass through and the approver information.</li>
-     * <li>You can choose whether to immediately enable the newly created approval flow definition.</li>
+     * <li>This operation allows you to create an approval process definition, including settings such as the policy name, description, type, and subtype.</li>
+     * <li>You can define a list of rule conditions (RuleConditions) to specify the conditions under which the approval process is triggered.</li>
+     * <li>You can configure multiple notification services (NotificationServices) to send notifications to relevant personnel at different stages of the approval process.</li>
+     * <li>The list of approval nodes (ApprovalNodes) defines the nodes that the approval process must pass through and the approver information for each node.</li>
+     * <li>The approval process definition is enabled immediately after it is created. To disable it, you can call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/DisableProcessDefinition">DisableProcessDefinition</a> by using the returned Id.</li>
      * <li>Note: Some fields, such as Type, have specific value limits. Refer to the constraint description section in the documentation.</li>
      * </ul>
      * 
@@ -687,7 +705,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of CreateProject  CreateProjectRequest
      * @return CreateProjectResponse
@@ -696,7 +714,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of CreateProjectMember  CreateProjectMemberRequest
      * @return CreateProjectMemberResponse
@@ -768,7 +786,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Creates a personal development environment (ServerIDE) instance. After you specify the DataWorks workspace, resource group, image, and specifications, the instance is created and the instance ID is returned.</p>
+     * <p>Creates a personal development environment (ServerIDE) instance using the specified DataWorks workspace, resource group, image, and specifications. Returns the instance ID.</p>
      * 
      * @param request the request parameters of CreateServerIdeInstance  CreateServerIdeInstanceRequest
      * @return CreateServerIdeInstanceResponse
@@ -780,8 +798,8 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <h2>Request description</h2>
      * <ul>
      * <li>You must specify either the SkillMdOverride or BundleUrl parameter.</li>
-     * <li>You can set Visibility to TENANT, PROJECT, or USER, which indicates that the skill is visible within the account, visible to specified projects, or visible to specified users, respectively.</li>
-     * <li>If Visibility is set to PROJECT, you must specify the IDs of the projects in which the skill is visible by using VisibilityScope.ProjectIds. If Visibility is set to USER, you must specify the IDs of the users who can see the skill by using VisibilityScope.UserIds.</li>
+     * <li>The Visibility parameter can be set to TENANT, PROJECT, or USER. These values indicate that the skill is visible to the tenant, specific projects, or specific users, respectively.</li>
+     * <li>When Visibility is set to PROJECT, you must use VisibilityScope.ProjectIds to specify the list of visible project IDs. When Visibility is set to USER, you must use VisibilityScope.UserIds to specify the list of visible user IDs.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateSkill  CreateSkillRequest
@@ -828,7 +846,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+     * <p>This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for the current account and the target region.
      * Verify the target session before proceeding. A deleted session cannot be recovered by unarchiving it through ArchiveAgentSession. To temporarily hide a session, use ArchiveAgentSession. To stop the current execution, use CancelAgentSession.
      * The caller must have access permissions for the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate a successful business operation. You must check JsonRpcResponse.Error for errors. Successful results are located in JsonRpcResponse.Result.</p>
      * 
@@ -852,7 +870,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <p>DataWorks Enterprise Edition is required.
-     * You cannot delete a scheduling calendar that is referenced by nodes. Remove the node references first.</p>
+     * You cannot delete a scheduling calendar that is referenced by nodes. Dissociate the nodes from the calendar first.</p>
      * 
      * @param request the request parameters of DeleteCalendar  DeleteCalendarRequest
      * @return DeleteCalendarResponse
@@ -948,7 +966,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a more advanced edition is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of DeleteDataQualityAlertRule  DeleteDataQualityAlertRuleRequest
      * @return DeleteDataQualityAlertRuleResponse
@@ -984,7 +1002,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a higher edition is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
      * 
      * @param request the request parameters of DeleteDataQualityScan  DeleteDataQualityScanRequest
      * @return DeleteDataQualityScanResponse
@@ -1009,10 +1027,10 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <ol>
      * <li>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</li>
-     * <li>To call this operation, you must have one of the following roles in DataWorks:</li>
+     * <li>You must have at least one of the following roles in the DataWorks workspace:</li>
      * </ol>
      * <ul>
-     * <li>Tenant Owner, Workspace Administrator, Workspace Owner, and O&amp;M</li>
+     * <li>tenant owner, workspace administrator, project owner, or operator.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteDataSource  DeleteDataSourceRequest
@@ -1072,6 +1090,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteFunctionResponse> deleteFunction(DeleteFunctionRequest request);
 
     /**
+     * @param request the request parameters of DeleteGitRepository  DeleteGitRepositoryRequest
+     * @return DeleteGitRepositoryResponse
+     */
+    CompletableFuture<DeleteGitRepositoryResponse> deleteGitRepository(DeleteGitRepositoryRequest request);
+
+    /**
      * <b>description</b> :
      * <ol>
      * <li>DataWorks Basic Edition or a higher edition is required.</li>
@@ -1112,7 +1136,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.</p>
+     * <p>Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.</p>
      * 
      * @param request the request parameters of DeleteKnowledgeSource  DeleteKnowledgeSourceRequest
      * @return DeleteKnowledgeSourceResponse
@@ -1132,13 +1156,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Request Description</h2>
-     * <p>This API allows you to delete the corresponding MCP Server instance based on the provided MCP Server name. Make sure you have the appropriate permissions and verify that the MCP Server name to be deleted is correct before calling.</p>
-     * <h3>Notes</h3>
-     * <ul>
-     * <li>The deletion operation is irreversible. Proceed with caution.</li>
-     * <li>Ensure that you have sufficient permissions (<code>dataworks:DeleteMcpServer</code>) to perform this operation.</li>
-     * </ul>
+     * <h2>Request description</h2>
+     * <p>Deletes a custom MCP server of the current tenant by using the name of the MCP server (<code>Name</code>). The caller must have the <code>dataworks:DeleteMcpServer</code> permission. Built-in MCP servers cannot be deleted by calling this operation.
+     * Before deleting an MCP server, remove the references to the target MCP server from agents. If the MCP server is still referenced by any agent, the deletion request fails. The deletion operation is irreversible.</p>
      * 
      * @param request the request parameters of DeleteMcpServer  DeleteMcpServerRequest
      * @return DeleteMcpServerResponse
@@ -1167,7 +1187,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
+     * <p>Requires DataWorks Basic Edition or higher.</p>
+     * <h2>Pre-deletion checks</h2>
+     * <p>Use <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups">ListResourceGroups</a> to check the <code>Status</code> of the general-purpose resource group to which the network resource belongs. The resource group must be in the <code>Normal</code> state and must have completed the current creation or modification process. If the resource group creation fails or the resource group is frozen, resolve the resource group status before you delete the network binding.</p>
      * 
      * @param request the request parameters of DeleteNetwork  DeleteNetworkRequest
      * @return DeleteNetworkResponse
@@ -1187,7 +1209,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only in DataWorks Professional Edition and later versions.</p>
+     * <p>Requires DataWorks Professional Edition or higher.</p>
      * 
      * @param request the request parameters of DeleteParameter  DeleteParameterRequest
      * @return DeleteParameterResponse
@@ -1222,7 +1244,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
+     * <p>DataWorks Basic Edition or higher is required.</p>
      * 
      * @param request the request parameters of DeleteProjectMember  DeleteProjectMemberRequest
      * @return DeleteProjectMemberResponse
@@ -1234,6 +1256,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteProjectRoleResponse
      */
     CompletableFuture<DeleteProjectRoleResponse> deleteProjectRole(DeleteProjectRoleRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes a resource file with a specified name in the associated object.</p>
+     * 
+     * @param request the request parameters of DeleteReferenceFile  DeleteReferenceFileRequest
+     * @return DeleteReferenceFileResponse
+     */
+    CompletableFuture<DeleteReferenceFileResponse> deleteReferenceFile(DeleteReferenceFileRequest request);
 
     /**
      * <b>description</b> :
@@ -1250,9 +1281,16 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>This operation requires DataWorks Basic Edition or a later version.</li>
-     * <li><strong>Before you use this operation, ensure you understand the billing method and <a href="https://help.aliyun.com/document_detail/2680173.html">pricing</a> for DataWorks general-purpose resource groups.</strong></li>
-     * <li><strong>Before you use this operation, ensure you have created the Service-Linked Role AliyunServiceRoleForDataWorks.</strong></li>
+     * <li>Before calling this operation, make sure that DataWorks is activated in the requested region. The Basic Edition is sufficient.</li>
+     * <li><strong>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/2680173.html">pricing</a> of DataWorks general-purpose resource groups.</strong></li>
+     * <li><strong>Before calling this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks is created.</strong></li>
+     * </ol>
+     * <h2>Troubleshoot 403 errors</h2>
+     * <p>If <code>AccessDeniedDetail.AuthAction</code> in the response is <code>dataworks:DeleteResourceGroup</code>, troubleshoot RAM permissions by following these steps.</p>
+     * <ol>
+     * <li>Use <code>PolicyType</code> to determine the policy to check. For <code>AccountLevelIdentityBasedPolicy</code>, check the RAM access policy of the identity used to invoke the operation. For <code>SessionPolicy</code>, check the session policy attached when assuming a role. For <code>ControlPolicy</code>, check the control policy of the resource directory. For other types, refer to <a href="https://www.alibabacloud.com/help/en/ram/support/how-to-troubleshoot-an-access-denied-error">Troubleshoot access denied errors in RAM</a>.</li>
+     * <li>Use <code>NoPermissionType</code> to determine the rule to check. If the value is <code>ImplicitDeny</code>, check whether the <code>Allow</code> rule covers the current operation, resource, and condition. If the value is <code>ExplicitDeny</code>, check the matched <code>Deny</code> rule. If it is a control policy of the resource directory, also check whether the operation is within the allowed scope.
+     * If the response only returns a generic 403 error, the error code itself cannot distinguish between RAM permission issues and service activation issues. You can switch to the requested region in the DataWorks console and check the DataWorks edition and activation status for that region in the Purchased Resources and Services section.</li>
      * </ol>
      * 
      * @param request the request parameters of DeleteResourceGroup  DeleteResourceGroupRequest
@@ -1311,12 +1349,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Request Description</h2>
-     * <p>This API is used to delete a Skill with the specified name from DataWorks. The exact name of the Skill to delete must be provided when invoking this API.</p>
-     * <h3>Notes</h3>
+     * <h2>Operation description</h2>
+     * <p>This operation deletes a skill with a specified name from DataWorks. You must specify the exact name of the skill to delete when you call this operation.</p>
+     * <h3>Precautions</h3>
      * <ul>
      * <li>Ensure that you have sufficient permissions to perform the delete operation.</li>
-     * <li>The delete operation is irreversible. Use it with caution.</li>
+     * <li>The delete operation is irreversible. Proceed with caution.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteSkill  DeleteSkillRequest
@@ -1326,7 +1364,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or later to use this feature.</p>
+     * <p>This operation requires DataWorks Basic Edition or a higher edition.</p>
      * 
      * @param request the request parameters of DeleteTask  DeleteTaskRequest
      * @return DeleteTaskResponse
@@ -1369,6 +1407,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DetachDataQualityRulesFromEvaluationTaskResponse> detachDataQualityRulesFromEvaluationTask(DetachDataQualityRulesFromEvaluationTaskRequest request);
 
     /**
+     * @param request the request parameters of DisableGitRepositoryCodeSync  DisableGitRepositoryCodeSyncRequest
+     * @return DisableGitRepositoryCodeSyncResponse
+     */
+    CompletableFuture<DisableGitRepositoryCodeSyncResponse> disableGitRepositoryCodeSync(DisableGitRepositoryCodeSyncRequest request);
+
+    /**
      * <b>description</b> :
      * <ol>
      * <li>You must purchase DataWorks Basic Edition or a higher edition to use this API operation.</li>
@@ -1397,9 +1441,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>This operation requires DataWorks Basic Edition or a later version.</li>
-     * <li><strong>Before calling this operation, ensure you have created the AliyunServiceRoleForDataWorks service-linked role.</strong></li>
+     * <li>DataWorks Basic Edition or a higher edition is required.</li>
+     * <li><strong>Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.</strong></li>
      * </ol>
+     * <h2>Before dissociation</h2>
+     * <p>Call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImageAssociatedProjects">ListImageAssociatedProjects</a> to query the workspaces associated with a custom image. Specify the ID of the image to be dissociated and the workspace ID in the <code>Id</code> and <code>ProjectId</code> parameters, respectively. To associate an image with a workspace, call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/AssociateProjectToImage">AssociateProjectToImage</a>.
+     * If the association between the image and the workspace is not deleted after the pre-check, the returned value of <code>Data</code> is <code>false</code>.</p>
      * 
      * @param request the request parameters of DissociateProjectFromImage  DissociateProjectFromImageRequest
      * @return DissociateProjectFromImageResponse
@@ -1440,6 +1487,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DownloadSemanticResultsResponse> downloadSemanticResults(DownloadSemanticResultsRequest request);
 
     /**
+     * @param request the request parameters of EnableGitRepositoryCodeSync  EnableGitRepositoryCodeSyncRequest
+     * @return EnableGitRepositoryCodeSyncResponse
+     */
+    CompletableFuture<EnableGitRepositoryCodeSyncResponse> enableGitRepositoryCodeSync(EnableGitRepositoryCodeSyncRequest request);
+
+    /**
      * <b>description</b> :
      * <ol>
      * <li>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</li>
@@ -1462,10 +1515,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<EnableProcessDefinitionResponse> enableProcessDefinition(EnableProcessDefinitionRequest request);
 
     /**
+     * <b>description</b> :
+     * <h2>Prerequisites and common errors when you invoke the API</h2>
+     * <ul>
+     * <li>This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
+     * </ul>
+     * 
      * @param request the request parameters of EstablishRelationTableToBusiness  EstablishRelationTableToBusinessRequest
      * @return EstablishRelationTableToBusinessResponse
      */
     CompletableFuture<EstablishRelationTableToBusinessResponse> establishRelationTableToBusiness(EstablishRelationTableToBusinessRequest request);
+
+    /**
+     * @param request the request parameters of ExecCrossCloudImportPipelineRun  ExecCrossCloudImportPipelineRunRequest
+     * @return ExecCrossCloudImportPipelineRunResponse
+     */
+    CompletableFuture<ExecCrossCloudImportPipelineRunResponse> execCrossCloudImportPipelineRun(ExecCrossCloudImportPipelineRunRequest request);
 
     /**
      * @param request the request parameters of ExecCrossProjectPipelineRun  ExecCrossProjectPipelineRunRequest
@@ -1474,10 +1539,16 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ExecCrossProjectPipelineRunResponse> execCrossProjectPipelineRun(ExecCrossProjectPipelineRunRequest request);
 
     /**
+     * @param request the request parameters of ExecGitMergeRequest  ExecGitMergeRequestRequest
+     * @return ExecGitMergeRequestResponse
+     */
+    CompletableFuture<ExecGitMergeRequestResponse> execGitMergeRequest(ExecGitMergeRequestRequest request);
+
+    /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: The stages in a deployment pipeline are sequential. For more information, see the return values of GetPipelineRun. You cannot skip or repeatedly execute a stage.
-     * Notice: The execution process is asynchronous. The return value only indicates whether the execution is successfully triggered, not whether the stage is successfully executed. The execution result is subject to the return values of GetPipelineRun.
+     * <p>Notice: The stages in a deployment pipeline are executed in sequence. For more information, see the response of GetPipelineRun. You cannot skip or repeatedly execute a stage.
+     * Notice: The execution is asynchronous. The response only indicates whether the execution is successfully triggered, not whether the stage is successfully executed. Check the response of GetPipelineRun for the actual execution result.
      * Notice: This operation may not be available in earlier SDK versions. In this case, use the ExecDeploymentStage operation, which uses the same parameters as described in this document.</p>
      * </blockquote>
      * 
@@ -1488,7 +1559,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or later is required to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of ExecuteAdhocWorkflowInstance  ExecuteAdhocWorkflowInstanceRequest
      * @return ExecuteAdhocWorkflowInstanceResponse
@@ -1497,8 +1568,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This API operation queries the most suitable security policy based on the provided control module, submodule, and workspace ID. If a workspace ID is provided, the system preferentially matches policies at the specified workspace level. Otherwise, tenant-level policies are returned. Note that system policies cannot be deleted or modified.</p>
+     * <h2>Before you begin</h2>
+     * <p>Activate DataWorks in the target region. To query the effective policy for a workspace, obtain the workspace ID from PagingInfo.Projects[].Id in the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects">ListProjects</a> API and specify it in WorkspaceId.</p>
+     * <h2>Matching rules</h2>
+     * <p>If WorkspaceId is specified, the system preferentially matches custom policies applicable to the workspace, and then matches tenant-level global policies. If no custom policy is matched, the system default policy is used. If WorkspaceId is omitted, the service matches policies by module and submodule under the current tenant without filtering by workspace. If ControlSubModule is specified, an exact match is required. If it is omitted, only policies without a specified submodule are matched.</p>
      * 
      * @param request the request parameters of FindBestMatchSecurityStrategy  FindBestMatchSecurityStrategyRequest
      * @return FindBestMatchSecurityStrategyResponse
@@ -1508,7 +1581,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API operation retrieves the detailed configuration information of an agent by its name, including but not limited to model configurations, system prompts, and tool lists. You must provide the exact agent name as a parameter in the request.</p>
+     * <p>This API operation retrieves the detailed configuration information of an agent based on the specified agent name. The configuration information includes but is not limited to the model configuration, system prompt, and tool list. You must provide the exact agent name as a parameter in the request.
+     * To query a custom agent, you can first call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCustomAgents">ListCustomAgents</a> to obtain the agent name. <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAgents">ListAgents</a> returns the agents available for a session. However, you may not be able to retrieve the configurations of system agents by using this API operation.</p>
      * 
      * @param request the request parameters of GetAgent  GetAgentRequest
      * @return GetAgentResponse
@@ -1517,11 +1591,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
-     * <ul>
-     * <li>This operation retrieves the metadata and content of a single artifact based on <code>SessionId</code> and <code>ArtifactPath</code>.</li>
-     * <li><code>SessionId</code> and <code>ArtifactPath</code> are required.</li>
-     * </ul>
+     * <h2>Request description</h2>
+     * <p>Retrieves the metadata and body content of a single artifact by using <code>Params.SessionId</code> and <code>Params.ArtifactPath</code>. Both parameters are required.</p>
+     * <h2>Before you begin</h2>
+     * <p>If you do not have a session and an artifact, obtain them in the following order:</p>
+     * <ol>
+     * <li>Call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateAgentSession">CreateAgentSession</a> to create a session and record the returned <code>JsonRpcResponse.Result.SessionId</code>.</li>
+     * <li>Use the session ID to call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/PromptAgentSession">PromptAgentSession</a> to instruct the agent to generate an artifact. Use the ACS v3 signature when you call this streaming API operation.</li>
+     * <li>After the artifact is generated, call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAgentSessionArtifacts">ListAgentSessionArtifacts</a> to list the artifacts in the session.</li>
+     * <li>Pass the same session ID and the <code>JsonRpcResponse.Result.Artifacts[].ArtifactPath</code> returned in the list to this API operation. If you already have these two values, you can directly call this API operation.</li>
+     * </ol>
      * 
      * @param request the request parameters of GetAgentSessionArtifactMeta  GetAgentSessionArtifactMetaRequest
      * @return GetAgentSessionArtifactMetaResponse
@@ -1530,12 +1609,21 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
-     * This API operation provides a read-only SSE subscription and does not submit questions. Use a GET request and maintain streaming reads. Do not read the response as a standard JSON object at once. For long-running tasks that may exceed the timeout of a single request, establish an independent event subscription before calling PromptAgentSession. After creating a session, set SessionCode to the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the built-in SSE of the Prompt stream is used to read the final state and business errors of the current turn.
-     * Events display messages, tool invoke, and execution progress. The establishment of a subscription connection, heartbeats, or an HTTP 200 status code does not indicate task completion. Determine task completion based on the actual final state events and the Prompt invoke results.
-     * When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if the server has returned it. When subscribing for the first time without a cursor, omit these two parameters to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id to 0 attempts to replay from the starting point still in the cache, which does not mean the complete history can be retrieved. Retrieve the complete history by calling LoadAgentSession. Do not generate cursors or epochs yourself, or use local message sequence numbers as replacements.
-     * The event cache is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor is no longer available, restore the history by calling LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refreshing and exception recovery, and should not be called repeatedly to replace real-time event subscriptions. If the Prompt stream times out or disconnects before receiving the business final state, the result of the current turn is unknown, and you can continue to observe the progress through the Events stream. Avoid automatically resending the Prompt. Closing the Events subscription does not trigger CancelAgentSession.
-     * Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session, and cannot be reused across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.</p>
+     * <p>Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.</p>
+     * 
+     * @param request the request parameters of GetAgentSessionConfig  GetAgentSessionConfigRequest
+     * @return GetAgentSessionConfigResponse
+     */
+    CompletableFuture<GetAgentSessionConfigResponse> getAgentSessionConfig(GetAgentSessionConfigRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+     * This API operation provides a read-only SSE subscription and does not submit prompts. Use the GET method and maintain streaming reads. Do not read the response as a single JSON object. When initiating direct HTTP requests, use <a href="https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature">V3 signature</a> (<code>ACS3-HMAC-SHA256</code>). For long-running tasks that may exceed a single request timeout, establish an independent event subscription before sending PromptAgentSession. After creating the session, populate SessionCode with the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the Prompt SSE stream provides the final state and business errors for the current turn.
+     * The Events stream displays messages, tool calls, and execution progress. Use the final-state events and the result of the Prompt call to determine whether the task has completed. A subscription connection, a heartbeat, and an HTTP 200 status code only indicate connection or response status.
+     * When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if returned by the server. Omit both parameters during the initial subscription when no cursor is available to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id=0 attempts to replay from the starting point still in the cache, which does not guarantee retrieval of the complete history. Retrieve the complete history by using LoadAgentSession. Do not generate cursors or epochs, or use local message sequence numbers as replacements.
+     * Event caching is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor becomes unavailable, restore the history by using LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refresh and exception recovery. Do not call it repeatedly to replace real-time event subscriptions. If the Prompt times out or the stream disconnects before receiving the business final state, the result of the current turn is unknown. You can continue to monitor progress through Events. Avoid automatically resending the Prompt. Closing the Events subscription does not initiate CancelAgentSession.
+     * Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session. Do not reuse them across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.</p>
      * 
      * @param request the request parameters of GetAgentSessionEvents  GetAgentSessionEventsRequest
      * @return GetAgentSessionEventsResponse
@@ -1577,6 +1665,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetApplicationContentsResponse> getApplicationContents(GetApplicationContentsRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Queries the progress of a batch table owner transfer task. First, prepare a DataWorks workspace and the MaxCompute tables. Then call SubmitBatchChangeTableOwner to submit the transfer and obtain the BatchId. Use the BatchId to poll this operation until the task reaches a terminal state.</p>
+     * 
      * @param request the request parameters of GetBatchChangeTableOwnerStatus  GetBatchChangeTableOwnerStatusRequest
      * @return GetBatchChangeTableOwnerStatusResponse
      */
@@ -1590,7 +1681,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Enterprise Edition is required to use this API.</p>
+     * <p>DataWorks Enterprise Edition is required.</p>
      * 
      * @param request the request parameters of GetCalendar  GetCalendarRequest
      * @return GetCalendarResponse
@@ -1666,12 +1757,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</li>
-     * <li>You must have at least one of the following roles in the DataWorks workspace:</li>
-     * </ol>
-     * <ul>
+     * <li>You must purchase DataWorks Basic Edition or higher to use this operation.</li>
+     * <li>You must have at least one of the following roles in the DataWorks workspace:<ul>
      * <li>Tenant owner, workspace administrator, deployer, developer, project owner, or operator.</li>
      * </ul>
+     * </li>
+     * </ol>
      * 
      * @param request the request parameters of GetComputeResourceAuthUserMappings  GetComputeResourceAuthUserMappingsRequest
      * @return GetComputeResourceAuthUserMappingsResponse
@@ -1719,12 +1810,24 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
+     * <p>DataWorks Basic Edition or higher is required to use this operation.</p>
      * 
      * @param request the request parameters of GetCreateWorkflowInstancesResult  GetCreateWorkflowInstancesResultRequest
      * @return GetCreateWorkflowInstancesResultResponse
      */
     CompletableFuture<GetCreateWorkflowInstancesResultResponse> getCreateWorkflowInstancesResult(GetCreateWorkflowInstancesResultRequest request);
+
+    /**
+     * @param request the request parameters of GetCrossCloudExportPipelineRun  GetCrossCloudExportPipelineRunRequest
+     * @return GetCrossCloudExportPipelineRunResponse
+     */
+    CompletableFuture<GetCrossCloudExportPipelineRunResponse> getCrossCloudExportPipelineRun(GetCrossCloudExportPipelineRunRequest request);
+
+    /**
+     * @param request the request parameters of GetCrossCloudImportPipelineRun  GetCrossCloudImportPipelineRunRequest
+     * @return GetCrossCloudImportPipelineRunResponse
+     */
+    CompletableFuture<GetCrossCloudImportPipelineRunResponse> getCrossCloudImportPipelineRun(GetCrossCloudImportPipelineRunRequest request);
 
     /**
      * @param request the request parameters of GetCrossProjectPipelineRun  GetCrossProjectPipelineRunRequest
@@ -1740,7 +1843,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a higher edition is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of GetDIJob  GetDIJobRequest
      * @return GetDIJobResponse
@@ -1749,7 +1852,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>DataWorks Basic Edition or higher is required.</p>
      * 
      * @param request the request parameters of GetDIJobLog  GetDIJobLogRequest
      * @return GetDIJobLogResponse
@@ -1758,7 +1861,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a higher edition is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of GetDataQualityAlertRule  GetDataQualityAlertRuleRequest
      * @return GetDataQualityAlertRuleResponse
@@ -1803,7 +1906,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a higher edition is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of GetDataQualityScan  GetDataQualityScanRequest
      * @return GetDataQualityScanResponse
@@ -1812,7 +1915,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or higher is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
      * 
      * @param request the request parameters of GetDataQualityScanRun  GetDataQualityScanRunRequest
      * @return GetDataQualityScanRunResponse
@@ -1821,7 +1924,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this API.</p>
      * 
      * @param request the request parameters of GetDataQualityScanRunLog  GetDataQualityScanRunLogRequest
      * @return GetDataQualityScanRunLogResponse
@@ -1830,7 +1933,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a higher edition is required.</p>
+     * <p>DataWorks Basic Edition or higher is required.</p>
      * 
      * @param request the request parameters of GetDataQualityTemplate  GetDataQualityTemplateRequest
      * @return GetDataQualityTemplateResponse
@@ -1840,11 +1943,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</li>
+     * <li>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</li>
      * <li>You must have at least one of the following roles in the DataWorks workspace:</li>
      * </ol>
      * <ul>
-     * <li>Tenant Owner, Workspace Administrator, Deployment, Developer, Project Owner, or O&amp;M Engineer</li>
+     * <li>tenant owner, workspace administrator, deployer, developer, project owner, or operator.</li>
      * </ul>
      * 
      * @param request the request parameters of GetDataSource  GetDataSourceRequest
@@ -1876,6 +1979,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetDatasetVersionResponse> getDatasetVersion(GetDatasetVersionRequest request);
 
     /**
+     * <b>description</b> :
+     * <h2>Invocation prerequisites and common errors</h2>
+     * <ul>
+     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
+     * </ul>
+     * 
      * @param request the request parameters of GetDeploymentPackage  GetDeploymentPackageRequest
      * @return GetDeploymentPackageResponse
      */
@@ -1906,6 +2015,24 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetFunctionResponse> getFunction(GetFunctionRequest request);
 
     /**
+     * @param request the request parameters of GetGitMergeRequest  GetGitMergeRequestRequest
+     * @return GetGitMergeRequestResponse
+     */
+    CompletableFuture<GetGitMergeRequestResponse> getGitMergeRequest(GetGitMergeRequestRequest request);
+
+    /**
+     * @param request the request parameters of GetGitRepository  GetGitRepositoryRequest
+     * @return GetGitRepositoryResponse
+     */
+    CompletableFuture<GetGitRepositoryResponse> getGitRepository(GetGitRepositoryRequest request);
+
+    /**
+     * @param request the request parameters of GetGitRepositoryLog  GetGitRepositoryLogRequest
+     * @return GetGitRepositoryLogResponse
+     */
+    CompletableFuture<GetGitRepositoryLogResponse> getGitRepositoryLog(GetGitRepositoryLogRequest request);
+
+    /**
      * @param request the request parameters of GetIDEEventDetail  GetIDEEventDetailRequest
      * @return GetIDEEventDetailResponse
      */
@@ -1927,7 +2054,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <ol>
      * <li>DataWorks Basic Edition or higher is required.</li>
-     * <li><strong>Ensure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this API operation.</strong></li>
+     * <li><strong>Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.</strong></li>
      * </ol>
      * 
      * @param request the request parameters of GetImageTestResult  GetImageTestResultRequest
@@ -1952,7 +2079,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Reads a knowledge base build task or instance. The tenant and caller identity are determined by the POP authentication context.</p>
+     * <p>Retrieves a knowledge base build task or instance. The tenant and caller identities are determined by the POP authentication context.</p>
      * 
      * @param request the request parameters of GetKnowledgeBaseBuildTask  GetKnowledgeBaseBuildTaskRequest
      * @return GetKnowledgeBaseBuildTaskResponse
@@ -1970,7 +2097,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the temporary download link for the original artifact package of a successful build instance. The model YAML is obtained through the knowledge object API and is not included in the TGZ result of this API.</p>
+     * <p>Retrieves the temporary download link for the original artifact package of a successful build instance. The model YAML is obtained through the knowledge object API and is not part of the TGZ result returned by this API.</p>
      * 
      * @param request the request parameters of GetKnowledgeBaseBuildTaskResult  GetKnowledgeBaseBuildTaskResultRequest
      * @return GetKnowledgeBaseBuildTaskResultResponse
@@ -1979,7 +2106,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves a knowledge object. The tenant and caller identities are determined by the POP authentication context.</p>
+     * <p>Retrieves a knowledge object. The tenant and caller identity are determined by the POP authentication context.</p>
      * 
      * @param request the request parameters of GetKnowledgeObject  GetKnowledgeObjectRequest
      * @return GetKnowledgeObjectResponse
@@ -1997,7 +2124,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.</p>
+     * <p>Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.</p>
      * 
      * @param request the request parameters of GetKnowledgeSource  GetKnowledgeSourceRequest
      * @return GetKnowledgeSourceResponse
@@ -2070,7 +2197,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only in DataWorks Professional Edition or later.</p>
+     * <p>DataWorks Professional Edition or higher is required.</p>
      * 
      * @param request the request parameters of GetParameter  GetParameterRequest
      * @return GetParameterResponse
@@ -2117,8 +2244,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Request</h2>
-     * <p>This API is used to monitor and manage the status of an approval process. By providing the approval process instance ID, you can query for related information, such as the approval process definition, current approval nodes, and the tasks on each node.</p>
+     * <h2>Request description</h2>
+     * <p>By providing the approval process instance ID, you can query all related information about the instance, such as the approval process definition, approval nodes in the current state, and details of approval tasks on each node. This API operation is primarily used to monitor and manage the status of approval processes.</p>
+     * <h2>Before you begin</h2>
+     * <p>Before calling this API operation, you must activate DataWorks and have the permissions to view the target approval ticket. If the approval ticket involves a workspace, make sure that the calling account has been added to the corresponding workspace.
+     * You can obtain the <code>ProcessInstanceId</code> required for this API operation from the following sources:</p>
+     * <ul>
+     * <li>After submitting a resource permission application, you can obtain the approval process instance ID from <code>Data[]</code> in the response of <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ApplyResourceAccessPermission">ApplyResourceAccessPermission</a>.</li>
+     * <li>When querying existing approval tickets, you can use <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyApplications">ListMyApplications</a>, <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyRelatedApprovals">ListMyRelatedApprovals</a>, or <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListPendingApprovals">ListPendingApprovals</a> and extract <code>Data.Data[].ProcessInstanceId</code> from the list items. When querying the list, you must pass in <code>DefSchema</code> and <code>ResourceType</code>.</li>
+     * </ul>
      * 
      * @param request the request parameters of GetProcessInstance  GetProcessInstanceRequest
      * @return GetProcessInstanceResponse
@@ -2127,7 +2261,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>DataWorks Basic Edition or higher is required.</p>
      * 
      * @param request the request parameters of GetProject  GetProjectRequest
      * @return GetProjectResponse
@@ -2136,7 +2270,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of GetProjectMember  GetProjectMemberRequest
      * @return GetProjectMemberResponse
@@ -2151,6 +2285,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetProjectRoleResponse
      */
     CompletableFuture<GetProjectRoleResponse> getProjectRole(GetProjectRoleRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the metadata and upload status of a reference file. If the file content exists, returns a temporary HTTPS download URL valid for 5 minutes.</p>
+     * 
+     * @param request the request parameters of GetReferenceFile  GetReferenceFileRequest
+     * @return GetReferenceFileResponse
+     */
+    CompletableFuture<GetReferenceFileResponse> getReferenceFile(GetReferenceFileRequest request);
 
     /**
      * @param request the request parameters of GetRerunWorkflowInstancesResult  GetRerunWorkflowInstancesResultRequest
@@ -2212,15 +2355,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <h2>Scenarios</h2>
-     * <p>Queries the detailed status and runtime information of a semantic job run on the executor side. This is used to poll execution progress or troubleshoot run failures.</p>
-     * <h2>Procedure</h2>
+     * <p>Queries the detailed status and runtime information of a specific semantic job run on the executor side to poll the execution progress or troubleshoot run failures.</p>
+     * <h2>Call procedure</h2>
      * <ol>
      * <li>Call <code>RunSemanticJob</code> or <code>ListSemanticJobRuns</code> to obtain the <code>ExecutorJobId</code>.</li>
      * <li>Use the <code>ProjectId</code> returned by the job definition as the <code>ProjectId</code> for this operation.</li>
-     * <li>Determine the current status based on the executor details in <code>Data</code>. If the job is still running, continue polling this operation.</li>
+     * <li>Determine the current status based on the executor details in <code>Data</code>. If the job is still running, you can continue to poll this operation.</li>
      * </ol>
      * <h2>Related operations</h2>
-     * <p>To retrieve logs, call <code>GetSemanticJobLog</code>. To stop a run, call <code>KillSemanticJob</code>.</p>
+     * <p>Call <code>GetSemanticJobLog</code> to retrieve logs. Call <code>KillSemanticJob</code> to stop the run.</p>
      * 
      * @param request the request parameters of GetSemanticJobDetail  GetSemanticJobDetailRequest
      * @return GetSemanticJobDetailResponse
@@ -2247,7 +2390,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the basic information, running status, image, network, dataset, and credential configurations of a specified personal development environment (ServerIDE) instance.</p>
+     * <p>Queries the basic information, running status, image, network, datasets, and credential configurations of a specified personal development environment (ServerIDE) instance.</p>
      * 
      * @param request the request parameters of GetServerIdeInstance  GetServerIdeInstanceRequest
      * @return GetServerIdeInstanceResponse
@@ -2256,11 +2399,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Overview</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li><strong>request parameters</strong>: The name of the target Skill.</li>
-     * <li><strong>response parameters</strong>: The details of the Skill, including its name, description, creator ID, modifier ID, visibility level, visibility scope, the body of the SKILL.md file, a temporary download link for bundle.zip (which requires no authentication and will expire), the creation time, and the last modified time.</li>
-     * <li><strong>Note</strong>: The <code>BundleUrl</code> is a temporary download link. Once the link expires, you must call this operation again to get a new one.</li>
+     * <li><strong>Request parameters</strong>: The name of the skill to retrieve is required.</li>
+     * <li><strong>Response parameters</strong>: Returns the details of the skill, including the name, description, creator ID, last modifier ID, visibility level and scope, SKILL.md body, temporary download URL for bundle.zip (no additional authentication is required, but the URL has an expiration time), creation time, and last modification time.</li>
+     * <li><strong>Precautions</strong>: BundleUrl is a temporary download URL. If the URL expires, you must call this operation again to obtain a new URL.</li>
      * </ul>
      * 
      * @param request the request parameters of GetSkill  GetSkillRequest
@@ -2287,7 +2430,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of GetTask  GetTaskRequest
      * @return GetTaskResponse
@@ -2296,7 +2439,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or later to use this feature.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of GetTaskInstance  GetTaskInstanceRequest
      * @return GetTaskInstanceResponse
@@ -2305,7 +2448,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>This operation requires DataWorks Basic Edition or higher.</p>
      * 
      * @param request the request parameters of GetTaskInstanceLog  GetTaskInstanceLogRequest
      * @return GetTaskInstanceLogResponse
@@ -2314,7 +2457,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a more advanced edition is required.</p>
+     * <p>This operation requires DataWorks Basic Edition or a higher edition.</p>
      * 
      * @param request the request parameters of GetUpdateTaskResult  GetUpdateTaskResultRequest
      * @return GetUpdateTaskResultResponse
@@ -2323,7 +2466,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or higher is required to use this feature.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of GetWorkflow  GetWorkflowRequest
      * @return GetWorkflowResponse
@@ -2338,7 +2481,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
+     * <p>This feature requires DataWorks Basic Edition or higher. Before calling this operation, call ListWorkflowInstances with ProjectId and BizDate to obtain the workflow instance ID. You can query ProjectId by calling ListProjects.</p>
      * 
      * @param request the request parameters of GetWorkflowInstance  GetWorkflowInstanceRequest
      * @return GetWorkflowInstanceResponse
@@ -2356,7 +2499,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of GrantMemberProjectRoles  GrantMemberProjectRolesRequest
      * @return GrantMemberProjectRolesResponse
@@ -2395,6 +2538,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return KillSemanticJobResponse
      */
     CompletableFuture<KillSemanticJobResponse> killSemanticJob(KillSemanticJobRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.</p>
+     * 
+     * @param request the request parameters of ListAgentModels  ListAgentModelsRequest
+     * @return ListAgentModelsResponse
+     */
+    CompletableFuture<ListAgentModelsResponse> listAgentModels(ListAgentModelsRequest request);
 
     /**
      * <b>description</b> :
@@ -2445,6 +2597,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListAlertRulesResponse> listAlertRules(ListAlertRulesRequest request);
 
     /**
+     * <b>description</b> :
+     * <h2>Prerequisites and common errors</h2>
+     * <ul>
+     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
+     * </ul>
+     * 
      * @param request the request parameters of ListBusiness  ListBusinessRequest
      * @return ListBusinessResponse
      */
@@ -2452,7 +2610,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Enterprise Edition is required.</p>
+     * <p>DataWorks Enterprise Edition is required. Before calling this operation, you must create a scheduling calendar by calling CreateCalendar, or query existing calendars and obtain the calendar ID by calling ListCalendars.</p>
      * 
      * @param request the request parameters of ListCalendarVersions  ListCalendarVersionsRequest
      * @return ListCalendarVersionsResponse
@@ -2580,6 +2738,30 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListCrawlersResponse> listCrawlers(ListCrawlersRequest request);
 
     /**
+     * @param request the request parameters of ListCrossCloudDeploymentCandidates  ListCrossCloudDeploymentCandidatesRequest
+     * @return ListCrossCloudDeploymentCandidatesResponse
+     */
+    CompletableFuture<ListCrossCloudDeploymentCandidatesResponse> listCrossCloudDeploymentCandidates(ListCrossCloudDeploymentCandidatesRequest request);
+
+    /**
+     * @param request the request parameters of ListCrossCloudDeploymentEnvironments  ListCrossCloudDeploymentEnvironmentsRequest
+     * @return ListCrossCloudDeploymentEnvironmentsResponse
+     */
+    CompletableFuture<ListCrossCloudDeploymentEnvironmentsResponse> listCrossCloudDeploymentEnvironments(ListCrossCloudDeploymentEnvironmentsRequest request);
+
+    /**
+     * @param request the request parameters of ListCrossCloudExportPipelineRunItems  ListCrossCloudExportPipelineRunItemsRequest
+     * @return ListCrossCloudExportPipelineRunItemsResponse
+     */
+    CompletableFuture<ListCrossCloudExportPipelineRunItemsResponse> listCrossCloudExportPipelineRunItems(ListCrossCloudExportPipelineRunItemsRequest request);
+
+    /**
+     * @param request the request parameters of ListCrossCloudImportPipelineRunItems  ListCrossCloudImportPipelineRunItemsRequest
+     * @return ListCrossCloudImportPipelineRunItemsResponse
+     */
+    CompletableFuture<ListCrossCloudImportPipelineRunItemsResponse> listCrossCloudImportPipelineRunItems(ListCrossCloudImportPipelineRunItemsRequest request);
+
+    /**
      * @param request the request parameters of ListCrossProjectDeploymentCandidates  ListCrossProjectDeploymentCandidatesRequest
      * @return ListCrossProjectDeploymentCandidatesResponse
      */
@@ -2634,7 +2816,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a higher edition is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
      * 
      * @param request the request parameters of ListDIJobEvents  ListDIJobEventsRequest
      * @return ListDIJobEventsResponse
@@ -2643,7 +2825,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>DataWorks Basic Edition or higher is required.</p>
      * 
      * @param request the request parameters of ListDIJobMetrics  ListDIJobMetricsRequest
      * @return ListDIJobMetricsResponse
@@ -2652,7 +2834,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of ListDIJobRunDetails  ListDIJobRunDetailsRequest
      * @return ListDIJobRunDetailsResponse
@@ -2661,7 +2843,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>To use this API, you must purchase DataWorks Basic Edition or a higher edition.</p>
      * 
      * @param request the request parameters of ListDIJobs  ListDIJobsRequest
      * @return ListDIJobsResponse
@@ -2670,7 +2852,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Enterprise Edition or higher to use this operation.</p>
+     * <p>Requires DataWorks Enterprise Edition or later.</p>
      * 
      * @param request the request parameters of ListDataAssetTags  ListDataAssetTagsRequest
      * @return ListDataAssetTagsResponse
@@ -2688,7 +2870,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a higher edition is required.</p>
+     * <p>DataWorks Basic Edition or higher is required.</p>
      * 
      * @param request the request parameters of ListDataQualityAlertRules  ListDataQualityAlertRulesRequest
      * @return ListDataQualityAlertRulesResponse
@@ -2742,7 +2924,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or later to use this feature.</p>
+     * <p>This operation is available in DataWorks Basic Edition and higher editions.</p>
      * 
      * @param request the request parameters of ListDataQualityScanRuns  ListDataQualityScanRunsRequest
      * @return ListDataQualityScanRunsResponse
@@ -2751,7 +2933,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a higher edition is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of ListDataQualityScans  ListDataQualityScansRequest
      * @return ListDataQualityScansResponse
@@ -2760,7 +2942,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of ListDataQualityTemplates  ListDataQualityTemplatesRequest
      * @return ListDataQualityTemplatesResponse
@@ -2786,10 +2968,10 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <ol>
      * <li>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</li>
-     * <li>To call this operation, you must have one of the following roles in DataWorks:</li>
+     * <li>You must have at least one of the following roles in the DataWorks workspace:</li>
      * </ol>
      * <ul>
-     * <li>Tenant Owner, Workspace Administrator, Deploy, Develop, Visitor, Workspace Owner, O&amp;M, Model Designer, Security Administrator, Data Analyst, OpenPlatform Administrator, and Data Governance Administrator</li>
+     * <li>tenant owner, workspace administrator, deployer, developer, guest, project owner, operator, model designer, security administrator, data analyst, development platform administrator, or data governance administrator.</li>
      * </ul>
      * 
      * @param request the request parameters of ListDataSources  ListDataSourcesRequest
@@ -2828,6 +3010,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListDeploymentPackageFilesResponse> listDeploymentPackageFiles(ListDeploymentPackageFilesRequest request);
 
     /**
+     * <b>description</b> :
+     * <h2>Prerequisites and common errors</h2>
+     * <ul>
+     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>), and the error message is <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
+     * </ul>
+     * 
      * @param request the request parameters of ListDeploymentPackages  ListDeploymentPackagesRequest
      * @return ListDeploymentPackagesResponse
      */
@@ -2835,7 +3023,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a more advanced edition is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of ListDownstreamTaskInstances  ListDownstreamTaskInstancesRequest
      * @return ListDownstreamTaskInstancesResponse
@@ -2844,7 +3032,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>This operation requires DataWorks Basic Edition or a higher edition.</p>
      * 
      * @param request the request parameters of ListDownstreamTasks  ListDownstreamTasksRequest
      * @return ListDownstreamTasksResponse
@@ -2863,6 +3051,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListEntitiesInMetaCollectionResponse> listEntitiesInMetaCollection(ListEntitiesInMetaCollectionRequest request);
 
     /**
+     * <b>description</b> :
+     * <h2>Prerequisites to invoke the operation and common errors</h2>
+     * <ul>
+     * <li>This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
+     * </ul>
+     * 
      * @param request the request parameters of ListFileVersions  ListFileVersionsRequest
      * @return ListFileVersionsResponse
      */
@@ -2875,16 +3069,55 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListFilesResponse> listFiles(ListFilesRequest request);
 
     /**
+     * <b>description</b> :
+     * <h2>Prerequisites to invoke and common faults</h2>
+     * <ul>
+     * <li>This API requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke lacks access permissions to the target workspace, the API returns a 403 <code>Forbidden.Access</code> fault (error code <code>9990010001</code>), and the error message is <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
+     * </ul>
+     * 
      * @param request the request parameters of ListFolders  ListFoldersRequest
      * @return ListFoldersResponse
      */
     CompletableFuture<ListFoldersResponse> listFolders(ListFoldersRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Use the DataWorks endpoint in the region where the target workspace resides. You can call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects">ListProjects</a> in the same region to obtain the <code>ProjectId</code> from <code>PagingInfo.Projects[].Id</code>, and then pass <code>Name</code>, <code>Owner</code>, or <code>Type</code> as needed to query data development functions in the workspace. If you encounter a <code>Forbidden.Access</code> error, verify the endpoint region, workspace ID, and access permissions of the calling identity.</p>
+     * 
      * @param request the request parameters of ListFunctions  ListFunctionsRequest
      * @return ListFunctionsResponse
      */
     CompletableFuture<ListFunctionsResponse> listFunctions(ListFunctionsRequest request);
+
+    /**
+     * @param request the request parameters of ListGitMergeRequestChanges  ListGitMergeRequestChangesRequest
+     * @return ListGitMergeRequestChangesResponse
+     */
+    CompletableFuture<ListGitMergeRequestChangesResponse> listGitMergeRequestChanges(ListGitMergeRequestChangesRequest request);
+
+    /**
+     * @param request the request parameters of ListGitMergeRequestFileDetails  ListGitMergeRequestFileDetailsRequest
+     * @return ListGitMergeRequestFileDetailsResponse
+     */
+    CompletableFuture<ListGitMergeRequestFileDetailsResponse> listGitMergeRequestFileDetails(ListGitMergeRequestFileDetailsRequest request);
+
+    /**
+     * @param request the request parameters of ListGitMergeRequestResults  ListGitMergeRequestResultsRequest
+     * @return ListGitMergeRequestResultsResponse
+     */
+    CompletableFuture<ListGitMergeRequestResultsResponse> listGitMergeRequestResults(ListGitMergeRequestResultsRequest request);
+
+    /**
+     * @param request the request parameters of ListGitMergeRequests  ListGitMergeRequestsRequest
+     * @return ListGitMergeRequestsResponse
+     */
+    CompletableFuture<ListGitMergeRequestsResponse> listGitMergeRequests(ListGitMergeRequestsRequest request);
+
+    /**
+     * @param request the request parameters of ListGitRepositories  ListGitRepositoriesRequest
+     * @return ListGitRepositoriesResponse
+     */
+    CompletableFuture<ListGitRepositoriesResponse> listGitRepositories(ListGitRepositoriesRequest request);
 
     /**
      * <b>description</b> :
@@ -2901,8 +3134,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You must purchase DataWorks Basic Edition or later to use this API operation.</li>
-     * <li><strong>Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this API operation.</strong></li>
+     * <li>DataWorks Basic Edition or higher is required.</li>
+     * <li><strong>Before you call this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks is created.</strong></li>
      * </ol>
      * 
      * @param request the request parameters of ListImageTestResults  ListImageTestResultsRequest
@@ -2936,7 +3169,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Lists the administrators. Only the owner or administrators of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.</p>
+     * <p>Lists the administrators. Only the knowledge base owner or administrators can perform this operation. The caller and tenant are determined by the POP authentication context.</p>
      * 
      * @param request the request parameters of ListKnowledgeBaseAdministrators  ListKnowledgeBaseAdministratorsRequest
      * @return ListKnowledgeBaseAdministratorsResponse
@@ -2990,7 +3223,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Lists the currently visible knowledge points in a knowledge base in a paginated manner. You can filter the knowledge points by type, such as GRAPH, WIKI, and KNOWLEDGE_CONTENT.</p>
+     * <p>Lists the currently visible knowledge points in a knowledge base with pagination. You can filter the knowledge points by GRAPH, WIKI, and KNOWLEDGE_CONTENT.</p>
      * 
      * @param request the request parameters of ListKnowledgePoints  ListKnowledgePointsRequest
      * @return ListKnowledgePointsResponse
@@ -2999,7 +3232,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.</p>
+     * <p>Manages knowledge sources for a knowledge base. The identity is determined by the POP context. Credentials are not returned in the response.</p>
      * 
      * @param request the request parameters of ListKnowledgeSources  ListKnowledgeSourcesRequest
      * @return ListKnowledgeSourcesResponse
@@ -3031,14 +3264,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Request</h2>
-     * <p>This operation retrieves a paginated list of all MCP Servers within your account. You can filter the list by search keyword and visibility level, and control pagination by specifying the maximum number of results and a next page token.</p>
-     * <ul>
-     * <li><strong>Q</strong>: Optional. The search keyword for a fuzzy search on MCP Server names.</li>
-     * <li><strong>Visibility</strong>: Optional. The visibility levels for filtering the results. You can specify multiple levels, such as TENANT, PROJECT, or USER.</li>
-     * <li><strong>MaxResults</strong>: Optional. The maximum number of results to return per page. By default, no limit is applied.</li>
-     * <li><strong>NextToken</strong>: Optional. The next page token from a previous response. Use this parameter to retrieve the next page of results.</li>
-     * </ul>
+     * <p>Call this operation in the target region where the MCP server feature is enabled. Results are returned based on the visibility scope of the current caller identity. You can use Q to search by name, or use Visibility to filter by TENANT, PROJECT, or USER.
+     * For pagination, omit NextToken in the first request. The default value of MaxResults is 20, and the maximum value is 100. For subsequent pages, use the PagingInfo.NextToken returned in the previous response. Keep the caller identity, region, and filter conditions consistent within the same pagination session. An empty cursor indicates that the last page has been reached.</p>
      * 
      * @param request the request parameters of ListMcpServers  ListMcpServersRequest
      * @return ListMcpServersResponse
@@ -3072,12 +3299,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>Use <code>NextToken</code> and <code>PageSize</code> to paginate the results.</li>
+     * <li>This operation supports pagination, controlled by the <code>NextToken</code> and <code>PageSize</code> parameters.</li>
      * <li><code>DefSchema</code> is required and specifies the resource type.</li>
-     * <li>Specify multiple resource types in <code>ResourceType</code> to narrow the results.</li>
-     * <li>Use <code>StartTime</code> and <code>EndTime</code> to restrict the query to a time range.</li>
-     * <li>Use <code>Statuses</code> to filter requests by status, such as pending approval or authorization succeeded.</li>
-     * <li>To filter by specific resources or grantees, specify the details in <code>Resource</code> and <code>Grantee</code>.</li>
+     * <li>The <code>ResourceType</code> list can contain multiple resource types for more precise filtering of application tickets.</li>
+     * <li>You can limit the query time range by setting <code>StartTime</code> and <code>EndTime</code>.</li>
+     * <li><code>Statuses</code> allows you to filter application tickets in specific states, such as pending approval or authorized.</li>
+     * <li>If you need to filter by specific resources or authorization objects, you can provide detailed information through the <code>Resource</code> and <code>Grantee</code> fields.</li>
      * </ul>
      * 
      * @param request the request parameters of ListMyApplications  ListMyApplicationsRequest
@@ -3089,10 +3316,10 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation lists permission requests for which the current user is an approver, including requests pending approval and requests that have already been reviewed.</li>
-     * <li>Use <code>Statuses</code> to filter requests by status.</li>
-     * <li>For the first page, omit <code>NextToken</code> or set it to <code>null</code>. For subsequent pages, pass the <code>NextToken</code> value returned in the previous response.</li>
-     * <li><code>PageSize</code> defaults to 10 and supports a maximum of 200.</li>
+     * <li>This operation retrieves all permission application tickets where the current user is an approver, including pending and approved tickets.</li>
+     * <li>You can use the <code>Statuses</code> parameter to filter tickets by specific statuses.</li>
+     * <li><code>NextToken</code> is used for pagination. You can omit it or set it to <code>null</code> in the first request, and pass the <code>NextToken</code> value from the previous response in subsequent requests.</li>
+     * <li>The default value of <code>PageSize</code> is 10, and the maximum value is 200.</li>
      * <li><code>DefSchema</code> and <code>ResourceType</code> are required. Other parameters are optional.</li>
      * </ul>
      * 
@@ -3124,7 +3351,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This feature is available in DataWorks Professional Edition and higher editions.</p>
+     * <p>You must purchase DataWorks Professional Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of ListParameterVersions  ListParameterVersionsRequest
      * @return ListParameterVersionsResponse
@@ -3133,7 +3360,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Professional Edition or later is required.</p>
+     * <p>You must purchase DataWorks Professional Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of ListParameters  ListParametersRequest
      * @return ListParametersResponse
@@ -3156,26 +3383,26 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This operation queries all pending permission requests for which the current logged-on user is the approver. You can filter the applications by using various conditions, such as resource type, time range, and approval status, to accurately locate specific applications.</p>
+     * <p>This operation queries all pending permission applications where the current logged-on user is the approver. You can filter the applications by multiple conditions, such as resource type, time range, and approval status, to locate specific applications.</p>
      * <ul>
-     * <li><strong>ResourceType</strong>: specifies the resource types, such as tables. Multiple values are supported.</li>
-     * <li><strong>Resource</strong>: specifies the exact resource search conditions, such as the project, database, or table name.</li>
-     * <li><strong>StartTime and EndTime</strong>: define the time range when the applications were initiated.</li>
-     * <li><strong>Statuses</strong>: filters the results by approval status, such as viewing only the pending approval status.</li>
-     * <li><strong>Grantee</strong>: filters the applications based on the grantee information.</li>
-     * <li><strong>AccessTypes</strong>: filters the applications based on the specific permission types requested, such as read or update.</li>
-     * <li><strong>PageSize and NextToken</strong>: are used for pagination control. PageSize specifies the number of entries to return per page, and NextToken specifies the cursor required to retrieve the next page.
+     * <li><strong>ResourceType</strong>: Specifies the resource types, such as tables. Multiple values are supported.</li>
+     * <li><strong>Resource</strong>: Specifies the specific resource search conditions, such as the project, database, or table name.</li>
+     * <li><strong>StartTime and EndTime</strong>: Defines the time range when the applications were initiated.</li>
+     * <li><strong>Statuses</strong>: Filters the results by approval status, such as viewing only the pending approval status.</li>
+     * <li><strong>Grantee</strong>: Filters the applications by the grantee information.</li>
+     * <li><strong>AccessTypes</strong>: Filters the applications by the specific permission types requested, such as read or update.</li>
+     * <li><strong>PageSize and NextToken</strong>: Used for pagination control. Specifies the number of items returned per request and the cursor required to retrieve the next page.
      * Precautions:</li>
      * <li>If no filter conditions are provided, all matching records are returned by default.</li>
-     * <li>The <code>NextToken</code> parameter can be left empty or omitted in the first call. For subsequent page requests, you must use the <code>NextToken</code> value provided in the previous response.</li>
+     * <li>The <code>NextToken</code> parameter can be empty or omitted in the first call. For subsequent page requests, use the <code>NextToken</code> value provided in the previous response.</li>
      * <li>The default value of <code>PageSize</code> is 10, and the maximum value is 200. If the specified value exceeds the maximum limit, the maximum value is used.</li>
      * <li>When no more data is available, the <code>HasMore</code> field is set to <code>false</code>, and <code>NextToken</code> is empty or does not exist.</li>
      * </ul>
      * <h2>Response description</h2>
-     * <p>After a successful API call, the response body contains the paginated results and the details of each application, such as the application time, resource description, grantee, and requested permissions. In addition, the status of the approval process and other related metadata are provided.</p>
+     * <p>After a successful API call, the response body contains the paginated results and the details of each application, such as the application time, resource description, grantee, and requested permissions. It also provides the status of the approval process and other related metadata.</p>
      * <ul>
-     * <li><strong>Data</strong>: the paginated result set, which includes information such as the page size (<code>PageSize</code>), cursor (<code>NextToken</code>), and whether more data is available (<code>HasMore</code>).</li>
-     * <li><strong>ApplicationQueryResponse</strong>: the specific content of each application, including the application reason, initiation time, status, and the detailed list of application contents.</li>
+     * <li><strong>Data</strong>: The paginated result set, including the page size (<code>PageSize</code>), cursor (<code>NextToken</code>), and whether more data is available (<code>HasMore</code>).</li>
+     * <li><strong>ApplicationQueryResponse</strong>: The specific content of each application, including the application reason, initiation time, status, and the detailed list of application contents.</li>
      * </ul>
      * 
      * @param request the request parameters of ListPendingApprovals  ListPendingApprovalsRequest
@@ -3192,7 +3419,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: This operation may not be available in earlier versions of the SDK. In this case, use the ListDeployments operation, which uses the same parameters as described in this document.</notice></p>
+     * <p>Notice: This operation may not be available in earlier versions of the SDK. In this case, use the ListDeployments operation, which has the same parameters as described in this document.</p>
      * </blockquote>
      * 
      * @param request the request parameters of ListPipelineRuns  ListPipelineRunsRequest
@@ -3218,7 +3445,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of ListProjectMembers  ListProjectMembersRequest
      * @return ListProjectMembersResponse
@@ -3236,12 +3463,21 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of ListProjects  ListProjectsRequest
      * @return ListProjectsResponse
      */
     CompletableFuture<ListProjectsResponse> listProjects(ListProjectsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paged query on the metadata of reference files by node or workflow. The paging process does not load the content or generate a download URL.</p>
+     * 
+     * @param request the request parameters of ListReferenceFiles  ListReferenceFilesRequest
+     * @return ListReferenceFilesResponse
+     */
+    CompletableFuture<ListReferenceFilesResponse> listReferenceFiles(ListReferenceFilesRequest request);
 
     /**
      * <b>description</b> :
@@ -3360,7 +3596,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the ECS instance types available when creating a personal development environment (ServerIDE). You can filter by CPU or GPU type. If no type is specified, both CPU and GPU instance types are returned.</p>
+     * <p>Queries the available ECS instance types when creating a personal development environment (ServerIDE). You can filter the results by CPU or GPU type. If no type is specified, both CPU and GPU instance types are returned.</p>
      * 
      * @param request the request parameters of ListServerIdeEcsSpecs  ListServerIdeEcsSpecsRequest
      * @return ListServerIdeEcsSpecsResponse
@@ -3369,7 +3605,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the available images for creating a personal development environment (ServerIDE) by using paging. Supports filtering by image name and labels.</p>
+     * <p>Queries the available images for creating a personal development environment (ServerIDE) by using paging, and supports filtering by image name and labels.</p>
      * 
      * @param request the request parameters of ListServerIdeImages  ListServerIdeImagesRequest
      * @return ListServerIdeImagesResponse
@@ -3378,7 +3614,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Lists personal development environment (ServerIDE) instances with pagination. You can filter by workspace, resource group, keyword, owner, and instance subtype.</p>
+     * <p>Queries personal development environment (ServerIDE) instances by paging. You can filter the instances by workspace, resource group, keyword, owner, and instance subtype.</p>
+     * <h2>Instance visibility</h2>
+     * <p>When querying by ProjectId, workspace administrators can perform a conditional query of instances in the workspace. Other invokers can only query their own instances. Before querying instances of other members in the workspace, confirm that the invoking account has administrator permissions for the workspace.</p>
      * 
      * @param request the request parameters of ListServerIdeInstances  ListServerIdeInstancesRequest
      * @return ListServerIdeInstancesResponse
@@ -3387,13 +3625,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
-     * <p>This operation returns a paginated list of skills for the current account. You can filter the results by search keywords and visibility levels.</p>
+     * <h2>Operation description</h2>
+     * <p>This API operation queries the list of skills under the current account by paging and supports filtering by conditions such as search keywords and visibility levels.</p>
      * <ul>
-     * <li><strong>Q</strong>: Optional. The search keyword used for fuzzy match by skill name.</li>
-     * <li><strong>Visibility</strong>: Optional. The visibility levels used to filter the results. You can specify multiple values.</li>
-     * <li><strong>MaxResults</strong>: Optional. The maximum number of entries to return in the current request.</li>
-     * <li><strong>NextToken</strong>: Optional. The paging token used to retrieve the next page of results. Do not specify this parameter in the first request. In subsequent requests, specify the NextToken value returned in the previous response to retrieve the next page.</li>
+     * <li><strong>Q</strong>: optional. Used for fuzzy matching by skill name.</li>
+     * <li><strong>Visibility</strong>: optional. Used to filter by visibility level. Multiple values can be specified.</li>
+     * <li><strong>MaxResults</strong>: optional. Specifies the maximum number of entries to return in this request.</li>
+     * <li><strong>NextToken</strong>: optional. Used to retrieve the next page of data during paging. Do not specify this parameter in the first query. Specify the NextToken returned in the previous query to retrieve the next page.</li>
      * </ul>
      * 
      * @param request the request parameters of ListSkills  ListSkillsRequest
@@ -3420,8 +3658,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this API.
-     * You can only query operation logs generated within the past 31 days.</p>
+     * <p>This operation is available in DataWorks Basic Edition and higher editions.
+     * You can query operation logs from the past 31 days.</p>
      * 
      * @param request the request parameters of ListTaskInstanceOperationLogs  ListTaskInstanceOperationLogsRequest
      * @return ListTaskInstanceOperationLogsResponse
@@ -3430,7 +3668,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or later to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of ListTaskInstances  ListTaskInstancesRequest
      * @return ListTaskInstancesResponse
@@ -3439,8 +3677,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or later is required to use this feature.
-     * Only operation logs from the past 31 days can be queried.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.
+     * You can query only operation logs from the past 31 days.</p>
      * 
      * @param request the request parameters of ListTaskOperationLogs  ListTaskOperationLogsRequest
      * @return ListTaskOperationLogsResponse
@@ -3449,7 +3687,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a later edition to use this feature.</p>
+     * <p>DataWorks Basic Edition or higher is required.</p>
      * 
      * @param request the request parameters of ListTasks  ListTasksRequest
      * @return ListTasksResponse
@@ -3458,7 +3696,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a more advanced edition is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or later to use this feature.</p>
      * 
      * @param request the request parameters of ListUpstreamTaskInstances  ListUpstreamTaskInstancesRequest
      * @return ListUpstreamTaskInstancesResponse
@@ -3468,6 +3706,13 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>A DataWorks workspace is activated in the target region, and you have access permissions for the workspace.</li>
+     * <li>The calling identity is assigned the AliyunDataWorksFullAccess policy or an equivalent DataWorks access policy.</li>
+     * <li>The node ID (Id) can be obtained by calling ListTasks.
+     * If the preceding prerequisites are not met, the operation returns a 403 Forbidden.Access error.</li>
+     * </ul>
      * 
      * @param request the request parameters of ListUpstreamTasks  ListUpstreamTasksRequest
      * @return ListUpstreamTasksResponse
@@ -3482,7 +3727,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or later to use this feature.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this API.
+     * The calling identity must have access to the workspace specified by <code>ProjectId</code>. You can call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects">ListProjects</a> operation in the requested region and check the workspace ID from <code>PagingInfo.Projects[].Id</code>. If you still receive a <code>Forbidden.Access</code> error, go to the member management page of the workspace in the DataWorks console and check whether the current calling identity has access to the workspace.</p>
      * 
      * @param request the request parameters of ListWorkflowInstances  ListWorkflowInstancesRequest
      * @return ListWorkflowInstancesResponse
@@ -3491,7 +3737,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or a later edition to use this feature.</p>
+     * <p>You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.</p>
      * 
      * @param request the request parameters of ListWorkflows  ListWorkflowsRequest
      * @return ListWorkflowsResponse
@@ -3502,12 +3748,14 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation recovers the details of a specified session and returns the agent response in a streaming manner by using Server-Sent Events (SSE).</li>
+     * <li>This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).</li>
      * <li>If the target session does not exist, an error frame with the error code 400 is returned.</li>
-     * <li>The response includes processing information about how the agent handles the request, such as message chunks, thinking process, and tool invocation status updates.</li>
-     * <li>The <code>stopReason</code> field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum number of turns and being canceled.</li>
-     * <li>The returned content complies with the open source Agent Client Protocol (ACP) specification. For more information, see <a href="https://agentclientprotocol.com">https://agentclientprotocol.com</a>.</li>
+     * <li>The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.</li>
+     * <li>The <code>stopReason</code> field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.</li>
+     * <li>The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit <a href="https://agentclientprotocol.com">https://agentclientprotocol.com</a>.</li>
      * </ul>
+     * <h2>Request signature</h2>
+     * <p>When you call this operation directly over HTTP, use <a href="https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature">V3 signatures</a> (<code>ACS3-HMAC-SHA256</code>).</p>
      * 
      * @param request the request parameters of LoadAgentSession  LoadAgentSessionRequest
      * @return LoadAgentSessionResponse
@@ -3551,12 +3799,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Previews the parameter parsing results for each cycle based on the provided script parameters, business date, and scheduling configuration. A task ID is not required.</p>
+     * <p>Previews the parameter parsing results for each cycle based on the provided script parameters, business date, and scheduling configuration. No node ID is required.</p>
      * <ul>
-     * <li>This operation only performs a simulated preview and does not create or run actual tasks. The simulated cycles returned for weekly and monthly schedules cannot be used as the basis for determining actual trigger dates.</li>
+     * <li>This operation only performs a simulated preview and does not create or run real nodes. The simulated cycles returned for weekly and monthly scheduling cannot be used as the basis for determining actual trigger dates.</li>
      * <li><code>Bizdate</code> is the starting business date, normalized to 00:00:00 on that date in the time zone of the service region. <code>TriggerTime</code> is the scheduled trigger time for the corresponding simulated cycle.</li>
-     * <li>System identifiers such as <code>$nodeid</code> use a simulated context. The preview value of <code>$nodeid</code> is <code>0</code>, which does not represent an actual task.</li>
-     * <li>The parsing result for each cycle is indicated by <code>Success</code>. If the parsing is successful, <code>Parameters</code> is returned. If the parsing fails, <code>ErrorMessage</code> is returned, and partial parsing results for the cycle are not returned.</li>
+     * <li>System identifiers such as <code>$nodeid</code> use a simulated context. The preview value of <code>$nodeid</code> is <code>0</code>, which does not represent a real node.</li>
+     * <li>Each cycle uses <code>Success</code> to indicate the parsing result. If the parsing is successful, <code>Parameters</code> is returned. If the parsing fails, <code>ErrorMessage</code> is returned, and partial parsing results for the cycle are not returned.</li>
      * </ul>
      * 
      * @param request the request parameters of PreviewTaskParameters  PreviewTaskParametersRequest
@@ -3568,18 +3816,19 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API operation sends a user prompt to a specified session ID and accepts the agent response as Server-Sent Events (SSE) streams.</li>
-     * <li>The response may include message chunks, thinking procedures, and tool invocation status updates.</li>
-     * <li>If the specified session does not exist, a 400 error is returned in an SSE error frame.</li>
+     * <li>This API operation sends a user prompt to a specified session ID and accepts the response from the agent in a Server-Sent Events (SSE) stream.</li>
+     * <li>When you initiate an HTTP request directly, use <a href="https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature">V3 signature</a> (<code>ACS3-HMAC-SHA256</code>).</li>
+     * <li>The response may include information such as message chunks, reasoning, and tool call status updates.</li>
+     * <li>If the specified session does not exist, an SSE error frame returns a 400 error.</li>
      * <li>The <code>stopReason</code> field indicates the reason why the agent stopped the current conversation turn.</li>
-     * <li>This operation supports multiple types of content blocks as prompt input, such as text and OSS file download links.</li>
-     * <li>You can optionally provide additional metadata in <code>Meta</code> to pass more context to the server.</li>
-     * <li>The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see <a href="https://agentclientprotocol.com">https://agentclientprotocol.com</a>.</li>
-     * <li><strong>Before you use this API operation, make sure that you fully understand the billing methods and pricing of Data Agent</strong>: <a href="https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing">https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing</a></li>
+     * <li>Multiple types of content blocks are supported as prompt input, such as text and OSS file download links.</li>
+     * <li>You can optionally provide additional metadata <code>Meta</code> to pass more context to the server.</li>
+     * <li>The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see <a href="https://agentclientprotocol.com">https://agentclientprotocol.com</a>.</li>
+     * <li><strong>Make sure that you fully understand the billing methods and pricing of the Data Agent product before you invoke this API operation</strong>: <a href="https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing">https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing</a></li>
      * </ul>
      * <h2>Long-running tasks and timeout recovery</h2>
-     * <p>For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and target region, first establish an Events subscription and then call PromptAgentSession to read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
-     * If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Do not automatically resend the prompt.</p>
+     * <p>For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and destination region, establish an Events subscription before sending PromptAgentSession, and read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
+     * If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Avoid automatically resending the Prompt.</p>
      * 
      * @param request the request parameters of PromptAgentSession  PromptAgentSessionRequest
      * @return PromptAgentSessionResponse
@@ -3591,8 +3840,13 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You must purchase DataWorks Basic Edition or later to use this operation.</li>
-     * <li><strong>Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.</strong></li>
+     * <li>You must purchase DataWorks Basic Edition or higher to use this operation.</li>
+     * <li>Before calling this operation, create the service-linked role <code>AliyunServiceRoleForDataWorks</code>.</li>
+     * </ol>
+     * <h2>Pre-publish checks</h2>
+     * <ol>
+     * <li>Call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/RunImageTest">RunImageTest</a> to test the target image. The test requires a general-purpose resource group ID (<code>ResourceGroupId</code>), which you can obtain by calling <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups">ListResourceGroups</a>.</li>
+     * <li>Call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImageTestResults">ListImageTestResults</a> by using the same image ID. After you confirm that the <code>PublishStage</code> of the test is <code>UNPUBLISHED</code> (the test has passed and the image is pending publication), call this operation.</li>
      * </ol>
      * 
      * @param request the request parameters of PublishImage  PublishImageRequest
@@ -3622,7 +3876,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or later to use this operation.</p>
+     * <p>DataWorks Basic Edition or higher is required.
+     * The caller must have the <strong>remove upstream dependencies of instances</strong> permission in the workspace to which the target instance belongs. First, call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a> to obtain the ID of the target instance from <code>PagingInfo.TaskInstances[].Id</code>. Then, pass this ID to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListUpstreamTaskInstances">ListUpstreamTaskInstances</a> to obtain the IDs of the direct upstream instances to remove from <code>PagingInfo.UpstreamTaskInstances[].TaskInstance.Id</code>, and specify them in <code>UpstreamTaskInstanceIds</code>.</p>
      * 
      * @param request the request parameters of RemoveTaskInstanceDependencies  RemoveTaskInstanceDependenciesRequest
      * @return RemoveTaskInstanceDependenciesResponse
@@ -3636,6 +3891,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<RenameFunctionResponse> renameFunction(RenameFunctionRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation, ensure that DataWorks is activated in the target region and the caller has permissions to edit data development nodes in the workspace specified by ProjectId. You can obtain the workspace ID from PagingInfo.Projects[].Id returned by <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects">ListProjects</a>. Then, call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListNodes">ListNodes</a> in the workspace to get the target node ID from PagingInfo.Nodes[].Id, and submit it with the new Name.
+     * If a Forbidden.Access error is returned indicating that Enterprise Edition or Ultimate Edition is required, activate the corresponding edition in the target region before calling this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/dataworks/datastudio">Data development FAQ</a>.</p>
+     * 
      * @param request the request parameters of RenameNode  RenameNodeRequest
      * @return RenameNodeResponse
      */
@@ -3648,6 +3907,14 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<RenameResourceResponse> renameResource(RenameResourceRequest request);
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <ol>
+     * <li>Activate DataWorks and create a workspace. You can call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects">ListProjects</a> to query existing workspaces and use the ID of the target workspace in the response as the value of ProjectId.</li>
+     * <li>Ensure that the calling account has data development edit permissions for the target workspace.</li>
+     * <li>Call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListWorkflowDefinitions">ListWorkflowDefinitions</a> in the target workspace to query the workflow that you want to rename, and pass its ID to the Id parameter.</li>
+     * </ol>
+     * 
      * @param request the request parameters of RenameWorkflowDefinition  RenameWorkflowDefinitionRequest
      * @return RenameWorkflowDefinitionResponse
      */
@@ -3655,7 +3922,18 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Replies to a permission_request issued by the DataAgent daemon. Supports submitting answers to ask_user_question or canceling the current interaction. The PermissionRequestId must be obtained from params.data.requestId in the _qwen/notify event (params.kind=permission_request) of the original PromptAgentSession SSE. The reply only returns whether it is accepted. Subsequent execution events are still returned through the original PromptAgentSession SSE. Do not repeatedly submit the same round of prompt.</p>
+     * <h2>Prerequisites</h2>
+     * <ul>
+     * <li>Call CreateAgentSession to create a session, and then call PromptAgentSession to establish a Server-Sent Events (SSE) connection to activate the DataAgent daemon. The daemon shares the same lifecycle as the SSE connection and is immediately released when the connection is disconnected.</li>
+     * <li>If no active SSE connection exists, this operation cannot complete the reply and returns the error code 5225072769238040781.</li>
+     * <li>Complete workflow: CreateAgentSession → PromptAgentSession (SSE) → Wait for the <code>permission_request</code> event → ReplyAgentSession.</li>
+     * </ul>
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>This operation is used to reply to a <code>permission_request</code> issued by the DataAgent daemon. You can submit answers to <code>ask_user_question</code> or cancel the current interaction.</li>
+     * <li>The <code>PermissionRequestId</code> must be obtained from the SSE event of the original PromptAgentSession (the <code>params.data.requestId</code> where <code>params.kind=permission_request</code> in the <code>_qwen/notify</code> event). Do not construct it manually.</li>
+     * <li>The reply result only indicates whether the reply is accepted. Subsequent execution events are still returned through the SSE of the original PromptAgentSession. Do not submit duplicate replies for the same prompt round.</li>
+     * </ul>
      * 
      * @param request the request parameters of ReplyAgentSession  ReplyAgentSessionRequest
      * @return ReplyAgentSessionResponse
@@ -3664,7 +3942,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Requires DataWorks Basic Edition or higher.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of RerunTaskInstances  RerunTaskInstancesRequest
      * @return RerunTaskInstancesResponse
@@ -3679,7 +3957,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or later is required.</p>
+     * <p>DataWorks Basic Edition or higher is required.</p>
      * 
      * @param request the request parameters of ResumeTaskInstances  ResumeTaskInstancesRequest
      * @return ResumeTaskInstancesResponse
@@ -3688,7 +3966,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous references.</p>
+     * <p>Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.</p>
      * 
      * @param request the request parameters of RetrieveKnowledgePoints  RetrieveKnowledgePointsRequest
      * @return RetrieveKnowledgePointsResponse
@@ -3697,7 +3975,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Retries a knowledge base build task instance. The tenant and caller identity are determined by the POP authentication context.</p>
+     * <p>Retries a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.</p>
      * 
      * @param request the request parameters of RetryKnowledgeBaseBuildTaskInstance  RetryKnowledgeBaseBuildTaskInstanceRequest
      * @return RetryKnowledgeBaseBuildTaskInstanceResponse
@@ -3706,7 +3984,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Revokes user retrieval permissions. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.</p>
+     * <p>Revokes the retrieval permissions of a user. Only the owner or administrator of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.</p>
      * 
      * @param request the request parameters of RevokeKnowledgeBaseRetrieval  RevokeKnowledgeBaseRetrievalRequest
      * @return RevokeKnowledgeBaseRetrievalResponse
@@ -3715,7 +3993,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a more advanced edition is required to use this operation.</p>
+     * <p>This operation is available only in DataWorks Basic Edition or higher.</p>
      * 
      * @param request the request parameters of RevokeMemberProjectRoles  RevokeMemberProjectRolesRequest
      * @return RevokeMemberProjectRolesResponse
@@ -3736,7 +4014,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only in DataWorks Professional Edition or a later version.</p>
+     * <p>You must purchase DataWorks Professional Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of RollbackParameter  RollbackParameterRequest
      * @return RollbackParameterResponse
@@ -3796,6 +4074,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.</p>
+     * 
+     * @param request the request parameters of SetAgentSessionConfig  SetAgentSessionConfigRequest
+     * @return SetAgentSessionConfigResponse
+     */
+    CompletableFuture<SetAgentSessionConfigResponse> setAgentSessionConfig(SetAgentSessionConfigRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>You must purchase DataWorks Basic Edition or later to use this operation.</p>
      * 
      * @param request the request parameters of SetSuccessTaskInstances  SetSuccessTaskInstancesRequest
@@ -3823,7 +4110,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or later to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of StartWorkflowInstances  StartWorkflowInstancesRequest
      * @return StartWorkflowInstancesResponse
@@ -3893,12 +4180,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.
-     * Instance termination mechanism and precautions:</p>
+     * <p>To use this operation, you must purchase DataWorks Basic Edition or a higher edition.</p>
+     * <h2>How DataWorks stops instances</h2>
      * <ol>
-     * <li>Instance termination is an asynchronous operation. Sending a termination request does not mean that the instance stops immediately. Continue to query the instance status after the request to confirm the termination result. If external compute resources are involved, you must also verify the actual status of the remote job.</li>
-     * <li>The DataWorks instance status may not be consistent with the remote job status. For tasks that rely on external compute resources (such as MaxCompute, EMR, and SSH), DataWorks sends a termination request to the remote end through a client. Due to network exceptions, client compatibility, and other factors, the DataWorks instance may be marked as failed while the remote job is still running. Therefore, you cannot determine that the remote job has terminated based only on the DataWorks instance status. Go to the corresponding computing platform to check the status and manually terminate the job if necessary to prevent the job from continuing to run or consuming additional resources.</li>
-     * <li>Pay special attention to MaxCompute tasks that run in public scheduling resource groups. DataWorks public scheduling resource groups will be taken offline soon. Due to component version and compatibility limitations, the termination commands for some MaxCompute tasks may not take effect on the remote end. In this case, go to MaxCompute to query the actual status of the corresponding instance. If it is still running, execute the kill operation in MaxCompute and confirm again that it has terminated.</li>
+     * <li>Stopping an instance is asynchronous. An instance may continue to run after you send a stop request. Keep checking the instance status until you can confirm the outcome. If the task uses external compute resources, also check the status of the remote job.</li>
+     * <li>The status of a DataWorks instance can differ from that of the remote job. For tasks that use external compute resources, such as MaxCompute, EMR, and SSH tasks, DataWorks sends a stop request through a client. Network or client compatibility issues can cause DataWorks to mark the instance as failed while the remote job continues to run. Always check the job status on the corresponding compute platform. If necessary, stop the job manually to prevent it from continuing to consume resources.</li>
+     * <li>Pay special attention to MaxCompute tasks that use shared resource groups for scheduling. DataWorks will retire these resource groups soon. Component version and compatibility limitations may prevent stop requests from taking effect in MaxCompute. Check the status of the corresponding MaxCompute instance. If it is still running, use the Kill operation in MaxCompute and verify that the instance has stopped.</li>
      * </ol>
      * 
      * @param request the request parameters of StopTaskInstances  StopTaskInstancesRequest
@@ -3908,7 +4195,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
+     * <p>This operation is available in DataWorks Basic Edition and higher editions.</p>
      * 
      * @param request the request parameters of StopWorkflowInstances  StopWorkflowInstancesRequest
      * @return StopWorkflowInstancesResponse
@@ -3929,7 +4216,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.</p>
+     * <p>To use this operation, you must purchase DataWorks Basic Edition or a higher edition.</p>
      * 
      * @param request the request parameters of SuspendTaskInstances  SuspendTaskInstancesRequest
      * @return SuspendTaskInstancesResponse
@@ -3938,7 +4225,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Enterprise Edition or higher to use this operation.</p>
+     * <p>DataWorks Enterprise Edition or later is required.</p>
      * 
      * @param request the request parameters of TagDataAssets  TagDataAssetsRequest
      * @return TagDataAssetsResponse
@@ -3948,9 +4235,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</li>
-     * <li>You must have at least one of the following roles in the DataWorks project space:&lt;br&gt;
-     *  Tenant Owner, Workspace Administrator, Deployer, Developer, Project Owner, or Operator.</li>
+     * <li>You must purchase DataWorks Basic Edition or higher to use this operation.</li>
+     * <li>You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, deployer, developer, project owner, or operator.</li>
      * </ol>
      * 
      * @param request the request parameters of TestDataSourceConnectivity  TestDataSourceConnectivityRequest
@@ -3978,11 +4264,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+     * <p>This API operation is available only when the canary release feature is enabled. Before calling this operation, make sure that the canary release feature is enabled for the current account and the target region.
      * Updates a custom agent that the current identity has administrative permissions for. The Name parameter is used to locate the target agent and is not used for renaming. Call GetAgent first to read the current AgentVersion, and explicitly pass ExpectedVersion during the update. If a conflict occurs, re-read the version and verify the differences instead of blindly overwriting.
-     * Omit reference lists that do not need to be modified. The current new backend retains existing references for empty arrays of Tools, Skills, and CallableAgents, but clears references for an empty array of ExpertSuites. A unified empty array clearing rule cannot be used. Tools already includes Kind and the corresponding tool configurations, using the same structure as CreateAgent. Specifying only Name is not a valid tool configuration.
-     * For official skills, specify only Source=OFFICIAL and SkillId. For official suites, specify only Source=OFFICIAL and SuiteId, without mixing in name, version, or artifact fields. The integer Version and VersionSelector for custom resources are mutually exclusive. The version selection capability depends on the deployment of the target server.
-     * If PublishImmediately is omitted or set to false, only the definition is saved. If it is set to true, a new draft version is saved before requesting publication. Saving and publishing are not atomic operations. If publishing fails, the draft version may have already been incremented. In this case, call GetAgent to read the current version before deciding whether to retry, to avoid generating duplicate versions.</p>
+     * Omit reference lists that do not need to be modified. The new backend retains existing references for empty arrays of Tools, Skills, and CallableAgents, but clears references for an empty array of ExpertSuites. A unified empty array clearing rule cannot be used. Tools already include Kind and the corresponding tool configurations, using the same structure as CreateAgent. Specifying only Name does not constitute a valid tool configuration.
+     * For official skills, specify only Source=OFFICIAL and SkillId. For official suites, specify only Source=OFFICIAL and SuiteId, without mixing in name, version, or artifact fields. The integer Version and VersionSelector of custom resources are mutually exclusive. The version selection capability depends on the deployment of the target server.
+     * If PublishImmediately is omitted or set to false, only the definition is saved. If it is set to true, a new draft version is saved before a publish request is made. Saving and publishing are not atomic operations. If publishing fails, the draft version may have already been incremented. In this case, call GetAgent to read the current version before deciding whether to retry, to avoid generating duplicate versions.</p>
      * 
      * @param request the request parameters of UpdateAgent  UpdateAgentRequest
      * @return UpdateAgentResponse
@@ -3991,7 +4277,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the title of an agent session accessible by the current identity without changing the task execution status.</p>
+     * <p>Modifies the title of an agent session accessible to the current identity without changing the task execution status.</p>
      * 
      * @param request the request parameters of UpdateAgentSessionTitle  UpdateAgentSessionTitleRequest
      * @return UpdateAgentSessionTitleResponse
@@ -4050,7 +4336,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>DataWorks Basic Edition or later is required.</li>
+     * <li>DataWorks Basic Edition or a higher edition is required.</li>
      * <li>You must have at least one of the following roles in the DataWorks workspace: tenant owner, tenant administrator, workspace administrator, project owner, or O&amp;M engineer.</li>
      * </ol>
      * 
@@ -4062,7 +4348,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>DataWorks Basic Edition or a higher edition is required.</li>
+     * <li>You must purchase DataWorks Basic Edition or higher to use this feature.</li>
      * <li>You must have at least one of the following roles in the DataWorks workspace:</li>
      * <li>Tenant owner, tenant administrator, workspace administrator, project owner, or O&amp;M engineer.</li>
      * </ol>
@@ -4118,7 +4404,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</p>
+     * <p>You must purchase DataWorks Enterprise Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of UpdateDataAssetTag  UpdateDataAssetTagRequest
      * @return UpdateDataAssetTagResponse
@@ -4127,7 +4413,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or later is required.</p>
+     * <p>DataWorks Basic Edition or higher is required.</p>
      * 
      * @param request the request parameters of UpdateDataQualityAlertRule  UpdateDataQualityAlertRuleRequest
      * @return UpdateDataQualityAlertRuleResponse
@@ -4163,7 +4449,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a higher edition is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of UpdateDataQualityScan  UpdateDataQualityScanRequest
      * @return UpdateDataQualityScanResponse
@@ -4172,7 +4458,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or a higher edition is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of UpdateDataQualityTemplate  UpdateDataQualityTemplateRequest
      * @return UpdateDataQualityTemplateResponse
@@ -4182,11 +4468,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>DataWorks Basic Edition or later is required.</li>
+     * <li>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</li>
      * <li>You must have at least one of the following roles in the DataWorks workspace:</li>
      * </ol>
      * <ul>
-     * <li>Tenant Owner, Tenant Administrator, Workspace Administrator, Project Owner, or O&amp;M Engineer.</li>
+     * <li>tenant owner, tenant administrator, workspace administrator, project owner, or operator.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateDataSource  UpdateDataSourceRequest
@@ -4225,6 +4511,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateFunctionResponse> updateFunction(UpdateFunctionRequest request);
 
     /**
+     * @param request the request parameters of UpdateGitRepository  UpdateGitRepositoryRequest
+     * @return UpdateGitRepositoryResponse
+     */
+    CompletableFuture<UpdateGitRepositoryResponse> updateGitRepository(UpdateGitRepositoryRequest request);
+
+    /**
      * @param request the request parameters of UpdateIDEEventResult  UpdateIDEEventResultRequest
      * @return UpdateIDEEventResultResponse
      */
@@ -4244,7 +4536,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Updates a knowledge base. The tenant and caller identities are determined by the POP authentication context.</p>
+     * <p>Updates a knowledge base. The tenant and caller identity are determined by the POP authentication context.</p>
      * 
      * @param request the request parameters of UpdateKnowledgeBase  UpdateKnowledgeBaseRequest
      * @return UpdateKnowledgeBaseResponse
@@ -4262,7 +4554,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Updates a knowledge object. The tenant and caller identities are determined by the POP authentication context.</p>
+     * <p>Updates a knowledge object. The tenant and caller identity are determined by the POP authentication context.</p>
      * 
      * @param request the request parameters of UpdateKnowledgeObject  UpdateKnowledgeObjectRequest
      * @return UpdateKnowledgeObjectResponse
@@ -4271,7 +4563,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.</p>
+     * <p>Manages knowledge sources in a knowledge base. The identity is determined by the POP context. Credentials are omitted from query responses.</p>
      * 
      * @param request the request parameters of UpdateKnowledgeSource  UpdateKnowledgeSourceRequest
      * @return UpdateKnowledgeSourceResponse
@@ -4326,7 +4618,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only in DataWorks Professional Edition and later.</p>
+     * <p>DataWorks Professional Edition or higher is required.</p>
      * 
      * @param request the request parameters of UpdateParameter  UpdateParameterRequest
      * @return UpdateParameterResponse
@@ -4350,7 +4642,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This feature requires DataWorks Basic Edition or a later version.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
      * 
      * @param request the request parameters of UpdateProject  UpdateProjectRequest
      * @return UpdateProjectResponse
@@ -4358,6 +4650,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateProjectResponse> updateProject(UpdateProjectRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>The caller must have role management permissions for the target workspace. If you call this operation as a RAM user or RAM role, you must also be granted the <code>dataworks:UpdateProjectRole</code> permission.</p>
+     * 
      * @param request the request parameters of UpdateProjectRole  UpdateProjectRoleRequest
      * @return UpdateProjectRoleResponse
      */
@@ -4383,13 +4678,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Usage</h2>
+     * <h2>Before you begin</h2>
+     * <p>Activate DataWorks in the target region and use an identity with tenant-level security policy management permissions to call this operation. Obtain the policy ID of the current tenant from <code>PagingInfo.SecurityStrategies[].Id</code> in the response of <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListSecurityStrategies">ListSecurityStrategies</a>, and then verify the scope and configuration of the existing policy by calling <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetSecurityStrategy">GetSecurityStrategy</a>.</p>
+     * <h2>Update rules</h2>
      * <ul>
-     * <li>Use this API to update a specified security policy, including its name, description, associated workspace IDs, and policy content.</li>
-     * <li>You cannot modify some properties of default system policies, such as the schema name and control module.</li>
-     * <li>When <code>ControlDwScope</code> is set to <code>Workspace</code>, use the <code>Workspaces</code> parameter to associate the policy with specific workspaces.</li>
-     * <li>When updating the policy content (<code>Content</code>), ensure that the provided controllers (<code>Controllers</code>) conform to the requirements of the selected schema.</li>
-     * <li>The optional <code>ClientToken</code> parameter ensures request idempotence.</li>
+     * <li>For workspace-level policies, submit the updated complete list of workspace IDs in <code>Workspaces</code>. To retain the existing scope, pass back the original list. For tenant-level policies, <code>Workspaces</code> must not contain any workspaces.</li>
+     * <li>For system default policies, only <code>Content.Controllers</code> can be adjusted in the control configuration. When updating control items, <code>Controllers</code> must comply with the schema used by the policy.</li>
+     * <li>You can use <code>ClientToken</code> to ensure request idempotence.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateSecurityStrategy  UpdateSecurityStrategyRequest
@@ -4399,7 +4694,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Updates the configuration of a specified personal development environment (ServerIDE) instance. You can modify the CU, image, instance name, VPC, dataset, and credential configurations. If the CU and image parameters are not specified, the existing instance configurations are retained.</p>
+     * <p>Updates the configuration of the specified personal development environment (ServerIDE) instance. You can change the number of compute units (CUs), image, instance name, virtual private cloud (VPC), datasets, and credential configuration. If the CU and image parameters are omitted, the instance retains its current settings for both.</p>
      * 
      * @param request the request parameters of UpdateServerIdeInstance  UpdateServerIdeInstanceRequest
      * @return UpdateServerIdeInstanceResponse
@@ -4409,7 +4704,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API allows you to update an existing Skill and create a new version based on the current highest version or a specified version. Fields not provided in the request retain their original values. You can update the Skill content by providing either <code>SkillMdOverride</code> or <code>BundleUrl</code>. You can also set additional information such as the visibility scope.</p>
+     * <p>This API allows you to update an existing skill and create a new version based on the current highest version or a specified version. Fields that are not provided in the request remain unchanged. You can update the skill content by providing either <code>SkillMdOverride</code> or <code>BundleUrl</code>. Additionally, you can configure extra information such as the visibility scope.</p>
      * 
      * @param request the request parameters of UpdateSkill  UpdateSkillRequest
      * @return UpdateSkillResponse
@@ -4419,7 +4714,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You must have DataWorks Basic Edition or a higher edition to use this feature.</li>
+     * <li>You must purchase DataWorks Basic Edition or a more advanced edition to use this operation.
+     * Before you call this operation, call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetTable">GetTable</a> in the target region to verify the target table and the returned Table.Id, and then set Id to this value. The caller must have the permissions to edit the business metadata of the table. To update only custom attributes, pass CustomAttributes and omit Readme to retain the existing readme.</li>
      * </ol>
      * 
      * @param request the request parameters of UpdateTableBusinessMetadata  UpdateTableBusinessMetadataRequest
@@ -4437,10 +4733,10 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API operation is asynchronous. You must call the <code>GetUpdateTaskResult</code> operation to poll the update result.</li>
-     * <li>This API operation is used to update the information of a specified node, including but not limited to the node name, description, and owner.</li>
-     * <li>The modifications are synced to Data Studio, and a new saved version is generated in Data Studio.</li>
-     * <li>You can set detailed parameters such as the trigger mode, runtime environment configuration, and dependencies of the node.</li>
+     * <li>This API operation is asynchronous. You must call the GetUpdateTaskResult operation to poll the update result.</li>
+     * <li>This API operation updates the information of a specified node, including but not limited to the node name, description, and owner.</li>
+     * <li>The modifications are synchronized to Data Studio, and a new saved version is created in Data Studio.</li>
+     * <li>You can configure detailed parameters such as the trigger mode, runtime environment configurations, and dependencies of the node.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateTaskAsync  UpdateTaskAsyncRequest
@@ -4450,7 +4746,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or later to use this operation.</p>
+     * <p>To use this operation, you must purchase DataWorks Basic Edition or a higher edition.</p>
      * 
      * @param request the request parameters of UpdateTaskInstances  UpdateTaskInstancesRequest
      * @return UpdateTaskInstancesResponse
@@ -4465,7 +4761,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or later to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
      * 
      * @param request the request parameters of UpdateWorkflow  UpdateWorkflowRequest
      * @return UpdateWorkflowResponse
@@ -4486,18 +4782,18 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
-     * Uploads a local file to an agent session that the current caller has access to, and references the file in the conversation. The size of a single file ranges from 1 byte to 10,485,760 bytes (10 MiB). The caller must have access permissions to the target session and the dataworks:UploadAgentSessionFile permission.
+     * <p>This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for your account and the target region.
+     * Uploads a local file to an agent session that the caller has access to, and references the file in the conversation. The size of a single file ranges from 1 byte to 10,485,760 bytes (10 MiB). The caller must have access permissions to the target session and the dataworks:UploadAgentSessionFile permission.
      * Call sequence.</p>
      * <ol>
-     * <li>Use the SessionId of an existing session, set UploadMode to prepare, and pass the original file name, the byte count Size, and the 32-character lowercase hexadecimal ContentMd5 of the original bytes. The prepare step returns UploadId and Signature, issuing only the upload URL without starting a cold session instance.</li>
-     * <li>Within the validity period of the signature, send an HTTP PUT request to Signature.Url with the original file bytes as the request body, using all the request headers returned in Signature.Headers. The URL and request headers must be used exactly as provided. The ContentMd5 parameter is in hexadecimal format, while the Content-MD5 signature header is Base64-encoded. The two are not interchangeable. The signature is valid for 5 minutes. For the exact expiration time, see ExpiresAt.</li>
-     * <li>After the PUT request succeeds, set UploadMode to complete, pass the UploadId returned by prepare, and keep SessionId, Name, Size, and ContentMd5 consistent. The server resumes the session, and the runtime within the instance downloads the staged object, verifies the size and MD5, writes it to the working directory, and returns Id, Name, RelativePath, and Size. Repeated complete calls use the same UploadId. The same attachment receipt is returned only when the existing file content is identical.</li>
-     * <li>Call PromptAgentSession, add a content block with Type set to resource_link, Name set to the original file name, and Uri set to dataagent-attachment: followed by RelativePath in Params.Prompt, and send it along with the text content block. The backend resolves the reference to the working directory of the session based on the current authenticated session.
-     * For the sample file sample.csv, the original bytes are hello followed by a line feed, Size is 6, and ContentMd5 is b1946ac92492d2347c6235b4d2611184. The SessionId example session and the upload identifier examples are used only to illustrate the parameter structure. Actual calls must use a created session and the values returned by prepare. The Signature.Url example is used only to illustrate the format. The actual PUT request must use the complete signed URL returned by the current prepare call.
+     * <li>Use the SessionId of an existing session, set UploadMode to prepare, and pass the original file name, the byte size Size, and the 32-character lowercase hexadecimal ContentMd5 of the original bytes. The prepare mode returns UploadId and Signature. It only issues an upload URL and does not start a cold session instance.</li>
+     * <li>Within the validity period of the signature, send an HTTP PUT request to Signature.Url. Set the request body to the original bytes of the file and use all the request headers returned in Signature.Headers. The URL and request headers must be used exactly as returned. The ContentMd5 parameter is in hexadecimal format, whereas the Content-MD5 signature header is Base64-encoded. The two formats are not interchangeable. The signature is valid for 5 minutes. For the exact expiration time, see ExpiresAt.</li>
+     * <li>After the PUT request succeeds, set UploadMode to complete, pass the UploadId returned by prepare, and keep SessionId, Name, Size, and ContentMd5 consistent. The server resumes the session. The runtime in the instance downloads the staged object, verifies the size and MD5 hash, writes the file to the working directory, and returns Id, Name, RelativePath, and Size. Repeated complete calls use the same UploadId. The same attachment receipt is returned only when the existing file content is identical.</li>
+     * <li>Call PromptAgentSession. Add a content block with Type set to resource_link, Name set to the original file name, and Uri set to dataagent-attachment: followed by RelativePath in Params.Prompt, and send it together with the text content block. The backend resolves the reference to the working directory of the session based on the current authenticated session.
+     * For the sample file sample.csv, the original bytes are hello followed by a line feed. Size is 6, and ContentMd5 is b1946ac92492d2347c6235b4d2611184. The SessionId example session and the upload identifier examples are used only to illustrate the parameter structure. For actual calls, you must use a created session and the values returned by prepare. The Signature.Url example is used only to illustrate the format. For the actual PUT request, you must use the complete signed URL returned by the current prepare call.
      * Error handling.
-     * You must check the outer POP/BFF failures, JsonRpcResponse.Error, and the expected result fields simultaneously. Missing upload stages or size limit exceedances may result in an HTTP 400 response from the gateway, such as MissingUploadMode or InvalidSize. Business rejections such as object not found or metadata mismatch return an HTTP 400 response with a general Code 400 in the public POP, and the Message retains the actual business code, such as SESSION_ATTACHMENT_OBJECT_MISMATCH. Dependency failures, HTTP 5xx errors, timeouts, and unknown execution results must not be treated as parameter rejections or successful uploads, and automatic write retries must not be performed. When the result is unknown, retain the original upload metadata and UploadId, and verify the result first.
-     * This API operation does not accept ContentBase64. Signature expiration only invalidates the upload authorization and does not indicate that the staged object has been deleted. This description does not guarantee an automatic cleanup cycle for the object.</li>
+     * You must check the outer POP/BFF failures, JsonRpcResponse.Error, and the expected result fields at the same time. Missing upload stages or oversized files may result in an HTTP 400 error returned by the gateway, such as MissingUploadMode or InvalidSize. Business rejections such as non-existent objects or metadata mismatches return an HTTP 400 error and a general Code 400 in the public POP. The Message field retains the actual business code, such as SESSION_ATTACHMENT_OBJECT_MISMATCH. Dependency failures, HTTP 5xx errors, timeouts, and unknown execution results must not be treated as parameter rejections or successful uploads. Do not automatically retry the write operation. When the result is unknown, retain the original upload metadata and UploadId, and verify the result first.
+     * This API operation does not accept ContentBase64. Signature expiration only invalidates the upload authorization and does not indicate that the staged object is deleted. This documentation does not guarantee an automatic cleanup cycle for objects.</li>
      * </ol>
      * 
      * @param request the request parameters of UploadAgentSessionFile  UploadAgentSessionFileRequest

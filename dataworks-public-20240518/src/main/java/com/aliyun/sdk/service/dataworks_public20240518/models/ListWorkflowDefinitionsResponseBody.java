@@ -75,7 +75,7 @@ public class ListWorkflowDefinitionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
+         * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>8C3ED0C5-ABAB-55E1-854B-DAC02B11XXXX</p>
@@ -216,7 +216,7 @@ public class ListWorkflowDefinitionsResponseBody extends TeaModel {
             /**
              * <p>The ID of the script.</p>
              * <blockquote>
-             * <p>Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. <strong>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK</strong>. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.</p>
+             * <p>Notice: The data type of this field is Long in SDK versions earlier than 8.0.0, and String in SDK 8.0.0 and later. <strong>This change does not affect the normal use of the SDK. The parameter is still returned based on the data type defined in the SDK</strong>. However, if you upgrade the SDK across version 8.0.0, the data type change may cause project compilation failures. In this case, you must manually correct the data type.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -409,7 +409,7 @@ public class ListWorkflowDefinitionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the workflow.</p>
+             * <p>The description.</p>
              * 
              * <strong>example:</strong>
              * <p>Workflow description</p>
@@ -422,7 +422,7 @@ public class ListWorkflowDefinitionsResponseBody extends TeaModel {
             /**
              * <p>The unique identifier of the workflow.</p>
              * <blockquote>
-             * <p>Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. <strong>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK</strong>. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.</p>
+             * <p>Notice: The data type of this field is Long in SDK versions earlier than 8.0.0, and String in SDK 8.0.0 and later. <strong>This change does not affect the normal use of the SDK. The parameter is still returned based on the data type defined in the SDK</strong>. However, if you upgrade the SDK across version 8.0.0, the data type change may cause project compilation failures. In this case, you must manually correct the data type.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -456,7 +456,7 @@ public class ListWorkflowDefinitionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The owner of the workflow.</p>
+             * <p>The owner.</p>
              * 
              * <strong>example:</strong>
              * <p>110755000425XXXX</p>
@@ -587,7 +587,7 @@ public class ListWorkflowDefinitionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of the page to return.</p>
+             * <p>The page number of the page to return.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -620,7 +620,7 @@ public class ListWorkflowDefinitionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of queried workflows.</p>
+             * <p>The list of workflows returned.</p>
              */
             public Builder workflowDefinitions(java.util.List<WorkflowDefinitions> workflowDefinitions) {
                 this.workflowDefinitions = workflowDefinitions;

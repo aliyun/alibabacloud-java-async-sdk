@@ -225,7 +225,7 @@ public class UpdateAgentResponseBody extends TeaModel {
              * <p>The suite description of the bound version.</p>
              * 
              * <strong>example:</strong>
-             * <p>Data analytics expert capability collection</p>
+             * <p>Data analytics expert capability set</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -266,7 +266,7 @@ public class UpdateAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the expert suite.</p>
+             * <p>The expert suite source.</p>
              * 
              * <strong>example:</strong>
              * <p>OFFICIAL</p>
@@ -277,7 +277,7 @@ public class UpdateAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the expert suite.</p>
+             * <p>The expert suite ID.</p>
              * 
              * <strong>example:</strong>
              * <p>suite_example</p>
@@ -311,6 +311,111 @@ public class UpdateAgentResponseBody extends TeaModel {
 
             public ExpertSuites build() {
                 return new ExpertSuites(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateAgentResponseBody} extends {@link TeaModel}
+     *
+     * <p>UpdateAgentResponseBody</p>
+     */
+    public static class InitialConfigOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Mode")
+        private String mode;
+
+        @com.aliyun.core.annotation.NameInMap("Model")
+        private String model;
+
+        @com.aliyun.core.annotation.NameInMap("ReasoningEffort")
+        private String reasoningEffort;
+
+        private InitialConfigOptions(Builder builder) {
+            this.mode = builder.mode;
+            this.model = builder.model;
+            this.reasoningEffort = builder.reasoningEffort;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static InitialConfigOptions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        /**
+         * @return model
+         */
+        public String getModel() {
+            return this.model;
+        }
+
+        /**
+         * @return reasoningEffort
+         */
+        public String getReasoningEffort() {
+            return this.reasoningEffort;
+        }
+
+        public static final class Builder {
+            private String mode; 
+            private String model; 
+            private String reasoningEffort; 
+
+            private Builder() {
+            } 
+
+            private Builder(InitialConfigOptions model) {
+                this.mode = model.mode;
+                this.model = model.model;
+                this.reasoningEffort = model.reasoningEffort;
+            } 
+
+            /**
+             * <p>The default execution mode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>plan</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            /**
+             * <p>The default model identifier.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen4-max</p>
+             */
+            public Builder model(String model) {
+                this.model = model;
+                return this;
+            }
+
+            /**
+             * <p>The default reasoning effort.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>high</p>
+             */
+            public Builder reasoningEffort(String reasoningEffort) {
+                this.reasoningEffort = reasoningEffort;
+                return this;
+            }
+
+            public InitialConfigOptions build() {
+                return new InitialConfigOptions(this);
             } 
 
         } 
@@ -430,7 +535,7 @@ public class UpdateAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the skill.</p>
+             * <p>The skill source.</p>
              * 
              * <strong>example:</strong>
              * <p>OFFICIAL</p>
@@ -488,6 +593,9 @@ public class UpdateAgentResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("GmtModifiedTime")
         private Long gmtModifiedTime;
 
+        @com.aliyun.core.annotation.NameInMap("InitialConfigOptions")
+        private InitialConfigOptions initialConfigOptions;
+
         @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
 
@@ -499,6 +607,7 @@ public class UpdateAgentResponseBody extends TeaModel {
             this.expertSuites = builder.expertSuites;
             this.gmtCreateTime = builder.gmtCreateTime;
             this.gmtModifiedTime = builder.gmtModifiedTime;
+            this.initialConfigOptions = builder.initialConfigOptions;
             this.name = builder.name;
             this.skills = builder.skills;
         }
@@ -540,6 +649,13 @@ public class UpdateAgentResponseBody extends TeaModel {
         }
 
         /**
+         * @return initialConfigOptions
+         */
+        public InitialConfigOptions getInitialConfigOptions() {
+            return this.initialConfigOptions;
+        }
+
+        /**
          * @return name
          */
         public String getName() {
@@ -558,6 +674,7 @@ public class UpdateAgentResponseBody extends TeaModel {
             private java.util.List<ExpertSuites> expertSuites; 
             private Long gmtCreateTime; 
             private Long gmtModifiedTime; 
+            private InitialConfigOptions initialConfigOptions; 
             private String name; 
             private java.util.List<Skills> skills; 
 
@@ -569,6 +686,7 @@ public class UpdateAgentResponseBody extends TeaModel {
                 this.expertSuites = model.expertSuites;
                 this.gmtCreateTime = model.gmtCreateTime;
                 this.gmtModifiedTime = model.gmtModifiedTime;
+                this.initialConfigOptions = model.initialConfigOptions;
                 this.name = model.name;
                 this.skills = model.skills;
             } 
@@ -593,7 +711,7 @@ public class UpdateAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the agent was created. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The agent creation time. It is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1780555634000</p>
@@ -604,7 +722,7 @@ public class UpdateAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the agent was last modified. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The last time the agent was modified. It is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1780555634000</p>
@@ -615,7 +733,15 @@ public class UpdateAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the agent.</p>
+             * <p>The default configurations of the agent after the current save operation. Sessions and single-turn prompts can overwrite these settings by field.</p>
+             */
+            public Builder initialConfigOptions(InitialConfigOptions initialConfigOptions) {
+                this.initialConfigOptions = initialConfigOptions;
+                return this;
+            }
+
+            /**
+             * <p>The agent name.</p>
              * 
              * <strong>example:</strong>
              * <p>my-agent</p>

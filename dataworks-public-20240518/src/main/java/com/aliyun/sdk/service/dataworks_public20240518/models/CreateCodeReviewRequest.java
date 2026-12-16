@@ -130,7 +130,7 @@ public class CreateCodeReviewRequest extends Request {
         }
 
         /**
-         * <p>The description of the code review. The maximum length is 1,024 characters.</p>
+         * <p>The review description. The maximum length is 1,024 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>Code review</p>
@@ -142,7 +142,7 @@ public class CreateCodeReviewRequest extends Request {
         }
 
         /**
-         * <p>The ID of a single release pipeline.</p>
+         * <p>The ID of a single deployment pipeline run.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -168,7 +168,7 @@ public class CreateCodeReviewRequest extends Request {
         }
 
         /**
-         * <p>Specifies the reviewers. Separate multiple accounts with commas (,). At least one reviewer is required, and the maximum length is 512 characters after deduplication.</p>
+         * <p>The reviewers. Specify at least one account. Separate multiple accounts with commas (,). After duplicate accounts are removed, the comma-separated list can be up to 512 characters long.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

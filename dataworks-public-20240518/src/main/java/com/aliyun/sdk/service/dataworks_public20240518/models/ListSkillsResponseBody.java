@@ -67,7 +67,7 @@ public class ListSkillsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The pagination information.</p>
+         * <p>The pagination result.</p>
          */
         public Builder pagingInfo(PagingInfo pagingInfo) {
             this.pagingInfo = pagingInfo;
@@ -113,6 +113,9 @@ public class ListSkillsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
 
+        @com.aliyun.core.annotation.NameInMap("SkillId")
+        private String skillId;
+
         @com.aliyun.core.annotation.NameInMap("Visibility")
         private String visibility;
 
@@ -122,6 +125,7 @@ public class ListSkillsResponseBody extends TeaModel {
             this.gmtCreateTime = builder.gmtCreateTime;
             this.modifierId = builder.modifierId;
             this.name = builder.name;
+            this.skillId = builder.skillId;
             this.visibility = builder.visibility;
         }
 
@@ -169,6 +173,13 @@ public class ListSkillsResponseBody extends TeaModel {
         }
 
         /**
+         * @return skillId
+         */
+        public String getSkillId() {
+            return this.skillId;
+        }
+
+        /**
          * @return visibility
          */
         public String getVisibility() {
@@ -181,6 +192,7 @@ public class ListSkillsResponseBody extends TeaModel {
             private String gmtCreateTime; 
             private String modifierId; 
             private String name; 
+            private String skillId; 
             private String visibility; 
 
             private Builder() {
@@ -192,6 +204,7 @@ public class ListSkillsResponseBody extends TeaModel {
                 this.gmtCreateTime = model.gmtCreateTime;
                 this.modifierId = model.modifierId;
                 this.name = model.name;
+                this.skillId = model.skillId;
                 this.visibility = model.visibility;
             } 
 
@@ -249,6 +262,17 @@ public class ListSkillsResponseBody extends TeaModel {
              */
             public Builder name(String name) {
                 this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The stable resource identifier of the skill.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>skill_mj7a4p2x9k3q</p>
+             */
+            public Builder skillId(String skillId) {
+                this.skillId = skillId;
                 return this;
             }
 
@@ -349,7 +373,7 @@ public class ListSkillsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum number of entries returned in the current response.</p>
+             * <p>The maximum number of entries returned in this request.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -379,7 +403,7 @@ public class ListSkillsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries that meet the specified conditions.</p>
+             * <p>The total number of entries that meet the conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>

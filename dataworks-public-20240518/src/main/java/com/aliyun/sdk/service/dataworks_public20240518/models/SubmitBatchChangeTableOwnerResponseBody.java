@@ -80,7 +80,7 @@ public class SubmitBatchChangeTableOwnerResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The submit result of the batch table ownership transfer task.</p>
+         * <p>The submission result of the batch table owner transfer task.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -181,7 +181,7 @@ public class SubmitBatchChangeTableOwnerResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The batch transfer task ID. You can use this ID to call GetBatchChangeTableOwnerStatus to query the task progress.</p>
+             * <p>The ID of the batch transfer task. You can use this ID to call GetBatchChangeTableOwnerStatus to query the progress.</p>
              * 
              * <strong>example:</strong>
              * <p>524257_xxxxx</p>
@@ -203,7 +203,7 @@ public class SubmitBatchChangeTableOwnerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of tables submitted in this batch.</p>
+             * <p>The total number of tables submitted in the current batch.</p>
              * 
              * <strong>example:</strong>
              * <p>13</p>

@@ -137,7 +137,7 @@ public class GetDIJobRequest extends Request {
         }
 
         /**
-         * <p>The instance ID.</p>
+         * <p>The ID of the data integration synchronization task. You can obtain the ID from the <code>PagingInfo.DIJobs[].Id</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs">ListDIJobs</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>11588</p>
@@ -149,7 +149,7 @@ public class GetDIJobRequest extends Request {
         }
 
         /**
-         * <p>The DataWorks workspace ID. You can call the ListProjects operation to obtain the workspace ID.</p>
+         * <p>The ID of the DataWorks workspace. You can call the ListProjects operation to obtain the workspace ID.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -161,7 +161,7 @@ public class GetDIJobRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return detailed configuration information, which includes TransformationRules, TableMappings, and JobSettings. Default value: true.</p>
+         * <p>Specifies whether to return detailed configuration information. The detailed configuration information includes TransformationRules, TableMappings, and JobSettings. Default value: true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

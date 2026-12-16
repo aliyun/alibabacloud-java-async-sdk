@@ -109,7 +109,7 @@ public class StopWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The list of workflow instance IDs. You can call ListWorkflowInstances to query workflow instance IDs.</p>
+         * <p>The IDs of the workflow instances to stop. You can obtain them from the <code>PagingInfo.WorkflowInstances[].Id</code> field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListWorkflowInstances">ListWorkflowInstances</a> operation.</p>
          * <p>This parameter is required.</p>
          */
         public Builder ids(java.util.List<Long> ids) {

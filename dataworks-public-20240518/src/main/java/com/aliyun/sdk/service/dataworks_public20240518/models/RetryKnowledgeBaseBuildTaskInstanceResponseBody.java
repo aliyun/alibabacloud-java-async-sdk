@@ -106,7 +106,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business error code. You can use this code to determine the error type when a request fails.</p>
+         * <p>The business error code, which is used to determine the error type when the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter</p>
@@ -117,7 +117,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business data returned upon a successful request.</p>
+         * <p>The business data returned when the request is successful.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -125,7 +125,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The secure error message returned when the request fails.</p>
+         * <p>The secure error message when the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The request parameters are invalid</p>
@@ -136,7 +136,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+         * <p>The unique identifier of the request, which can be used to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -213,7 +213,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Builder compute capacity. Valid values: 4 to 16. If this parameter is omitted during creation, the default value is 4. The read operation returns the effective value.</p>
+             * <p>The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -320,7 +320,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The content language used for the current execution.</p>
+             * <p>The content locale used for the current execution.</p>
              * 
              * <strong>example:</strong>
              * <p>zh-CN</p>
@@ -342,7 +342,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DataWorks workspace ID used for the current execution. This ID is frozen from the task definition when the instance is created.</p>
+             * <p>The DataWorks workspace ID used for the current run. This ID is frozen from the task definition when the instance is created.</p>
              * 
              * <strong>example:</strong>
              * <p>67890</p>
@@ -420,7 +420,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The business error code. You can use this code to determine the error type when a request fails.</p>
+             * <p>The business error code, which is used to determine the error type when the request fails.</p>
              * 
              * <strong>example:</strong>
              * <p>InvalidParameter</p>
@@ -431,7 +431,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The secure error message returned when the request fails.</p>
+             * <p>The secure error message when the request fails.</p>
              * 
              * <strong>example:</strong>
              * <p>The request parameters are invalid</p>
@@ -582,7 +582,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating database, schema, or table identifiers.</p>
+             * <p>The metadata entity ID returned by Data Map. The client passes this value as-is without concatenating database, schema, or table identifiers.</p>
              * 
              * <strong>example:</strong>
              * <p>maxcompute-table:::project_name:schema_name:table_name</p>
@@ -593,7 +593,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this field based on the Data Map identity. The presence of an enumeration value does not guarantee that all engines support it.</p>
+             * <p>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee support across all engines.</p>
              * 
              * <strong>example:</strong>
              * <p>TABLE</p>
@@ -663,7 +663,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating database, schema, or table identifiers.</p>
+             * <p>The metadata entity ID returned by Data Map. The client passes this value as-is without concatenating database, schema, or table identifiers.</p>
              * 
              * <strong>example:</strong>
              * <p>maxcompute-table:::project_name:schema_name:table_name</p>
@@ -674,7 +674,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this field based on the Data Map identity. The presence of an enumeration value does not guarantee that all engines support it.</p>
+             * <p>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee support across all engines.</p>
              * 
              * <strong>example:</strong>
              * <p>TABLE</p>
@@ -791,7 +791,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix this field with SourceIds for external connector synchronization scopes.</p>
+             * <p>The knowledge object IDs required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix these IDs with SourceIds for external connector synchronization scopes.</p>
              */
             public Builder knowledgeObjectIds(java.util.List<String> knowledgeObjectIds) {
                 this.knowledgeObjectIds = knowledgeObjectIds;
@@ -807,7 +807,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this field is required and the allowed source types are determined by the task input scenario. Refer to the following table for details.</p>
+             * <p>The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this field is required and the allowed source types depend on the task input scenario. Refer to the following table.</p>
              */
             public Builder sourceIds(java.util.List<String> sourceIds) {
                 this.sourceIds = sourceIds;
@@ -1151,7 +1151,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The snapshot of the model, content language, and runtime resources for the current execution. This snapshot does not change when the task is updated.</p>
+             * <p>The snapshot of the model, content locale, and runtime resources for the current execution. This snapshot does not change when the task is updated.</p>
              */
             public Builder configSnapshot(ConfigSnapshot configSnapshot) {
                 this.configSnapshot = configSnapshot;
@@ -1159,7 +1159,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance was created.</p>
+             * <p>The time when the instance was created. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200400000</p>
@@ -1181,7 +1181,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error code and secure error message returned when the request fails.</p>
+             * <p>The error code and secure error message when the request fails.</p>
              */
             public Builder error(Error error) {
                 this.error = error;
@@ -1189,7 +1189,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the execution finished. This field is optional.</p>
+             * <p>The time when the execution finished. The value is a UNIX timestamp in milliseconds. This field is optional.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200060000</p>
@@ -1200,7 +1200,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The confirmed ModelId and VersionNo for model imports only. For their structure, see GetKnowledgeBaseBuildTaskInstance.</p>
+             * <p>Model import only: the confirmed ModelId and VersionNo. For the structure, refer to the instance Get documentation.</p>
              */
             public Builder generatedModels(java.util.List<GeneratedModels> generatedModels) {
                 this.generatedModels = generatedModels;
@@ -1227,7 +1227,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the execution started. This field is optional.</p>
+             * <p>The time when the execution started. The value is a UNIX timestamp in milliseconds. This field is optional.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200001000</p>
@@ -1271,7 +1271,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger type of the current execution, which can be manual, periodic, or a supported event.</p>
+             * <p>The trigger type of the current execution, such as manual, periodic, or supported events.</p>
              * 
              * <strong>example:</strong>
              * <p>MANUAL</p>

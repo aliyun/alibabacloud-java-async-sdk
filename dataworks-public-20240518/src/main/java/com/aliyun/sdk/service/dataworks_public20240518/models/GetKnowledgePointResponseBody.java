@@ -106,7 +106,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.</p>
+         * <p>The business error code. This field may be omitted when the request is successful. For failures, the common error response protocol applies.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter</p>
@@ -125,7 +125,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.</p>
+         * <p>The readable description of the business error. This field may be omitted when the request is successful. Provide the RequestId when troubleshooting failures.</p>
          * 
          * <strong>example:</strong>
          * <p>The request parameters are invalid.</p>
@@ -294,7 +294,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The association cardinality from the start node to the end node. Valid values: ONE_TO_ONE, ONE_TO_MANY, MANY_TO_ONE, and MANY_TO_MANY. This parameter is returned when the cardinality is reliable.</p>
+             * <p>The association cardinality from the start node to the end node. Returns ONE_TO_ONE, ONE_TO_MANY, MANY_TO_ONE, or MANY_TO_MANY when reliable.</p>
              * 
              * <strong>example:</strong>
              * <p>MANY_TO_ONE</p>
@@ -305,7 +305,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The equivalent association field pairing for the nodes at both ends. Composite keys are returned in full.</p>
+             * <p>The pairs of fields used to join the two endpoint nodes on equal values. Composite keys are returned in full.</p>
              */
             public Builder joinKeys(java.util.List<JoinKeys> joinKeys) {
                 this.joinKeys = joinKeys;
@@ -437,10 +437,10 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The readable supplementary description of the current node or relationship. This parameter is omitted when no reliable content is available.</p>
+             * <p>The readable supplementary description of the current node or relationship. This field is omitted when no reliable content is available.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sales revenue is calculated based on the actual paid amount of orders</p>
+             * <p>Sales are calculated based on the actual paid amount of orders</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -459,7 +459,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The NodeId of the start node of the relationship. The start node must exist in the Graph.Nodes of the same page.</p>
+             * <p>The NodeId of the start node of the relationship. The start node should exist in Graph.Nodes on the same page.</p>
              * 
              * <strong>example:</strong>
              * <p>node-sales</p>
@@ -470,7 +470,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The typed field association information for verified relationships. This parameter is omitted when no reliable and complete field pairing is available.</p>
+             * <p>The typed field association information of the verified relationship. This field is omitted when no reliable and complete field pairing is available.</p>
              */
             public Builder join(Join join) {
                 this.join = join;
@@ -478,7 +478,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.</p>
+             * <p>The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.</p>
              * 
              * <strong>example:</strong>
              * <p>12345678-1234-4234-8234-123456789abc</p>
@@ -489,7 +489,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public relationship type from the start node to the end node. For example, CALCULATED_FROM indicates that the start node is calculated based on the end node. You cannot infer the complete formula based solely on the type.</p>
+             * <p>The public relationship type from the start node to the end node. For example, CALCULATED_FROM indicates that the start node is calculated based on the end node. You cannot infer the complete formula solely based on the type.</p>
              * 
              * <strong>example:</strong>
              * <p>CALCULATED_FROM</p>
@@ -500,7 +500,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The NodeId of the end node of the relationship. The end node must exist in the Graph.Nodes of the same page.</p>
+             * <p>The NodeId of the end node of the relationship. The end node should exist in Graph.Nodes on the same page.</p>
              * 
              * <strong>example:</strong>
              * <p>node-orders</p>
@@ -536,6 +536,12 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("EntityId")
         private String entityId;
 
+        @com.aliyun.core.annotation.NameInMap("Expression")
+        private String expression;
+
+        @com.aliyun.core.annotation.NameInMap("ExpressionDialect")
+        private String expressionDialect;
+
         @com.aliyun.core.annotation.NameInMap("KnowledgeBaseId")
         private String knowledgeBaseId;
 
@@ -553,6 +559,8 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             this.definition = builder.definition;
             this.description = builder.description;
             this.entityId = builder.entityId;
+            this.expression = builder.expression;
+            this.expressionDialect = builder.expressionDialect;
             this.knowledgeBaseId = builder.knowledgeBaseId;
             this.name = builder.name;
             this.nodeId = builder.nodeId;
@@ -596,6 +604,20 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         }
 
         /**
+         * @return expression
+         */
+        public String getExpression() {
+            return this.expression;
+        }
+
+        /**
+         * @return expressionDialect
+         */
+        public String getExpressionDialect() {
+            return this.expressionDialect;
+        }
+
+        /**
          * @return knowledgeBaseId
          */
         public String getKnowledgeBaseId() {
@@ -628,6 +650,8 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             private String definition; 
             private String description; 
             private String entityId; 
+            private String expression; 
+            private String expressionDialect; 
             private String knowledgeBaseId; 
             private String name; 
             private String nodeId; 
@@ -641,6 +665,8 @@ public class GetKnowledgePointResponseBody extends TeaModel {
                 this.definition = model.definition;
                 this.description = model.description;
                 this.entityId = model.entityId;
+                this.expression = model.expression;
+                this.expressionDialect = model.expressionDialect;
                 this.knowledgeBaseId = model.knowledgeBaseId;
                 this.name = model.name;
                 this.nodeId = model.nodeId;
@@ -648,7 +674,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of reliable aliases for the node. This parameter is omitted when no aliases are available.</p>
+             * <p>The list of reliable aliases for the node. This field may be omitted when no aliases are available.</p>
              */
             public Builder aliases(java.util.List<String> aliases) {
                 this.aliases = aliases;
@@ -656,10 +682,10 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reliable business definition of the graph node. This parameter is omitted when no public definition is available.</p>
+             * <p>The reliable business definition of the graph node. This field is omitted when no public definition is available.</p>
              * 
              * <strong>example:</strong>
-             * <p>The sum of the actual paid amounts of paid orders</p>
+             * <p>Sum of the actual paid amounts of paid orders</p>
              */
             public Builder definition(String definition) {
                 this.definition = definition;
@@ -667,10 +693,10 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The readable supplementary description of the current node or relationship. This parameter is omitted when no reliable content is available.</p>
+             * <p>The readable supplementary description of the current node or relationship. This field is omitted when no reliable content is available.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sales revenue is calculated based on the actual paid amount of orders</p>
+             * <p>Sales are calculated based on the actual paid amount of orders</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -678,7 +704,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset ID in DataWorks Data Map that can be reliably located. This is not the NodeId of the graph node. This parameter is omitted when no unique and reliable asset mapping is available.</p>
+             * <p>The asset ID in DataWorks Data Map that can be reliably located. This is not the NodeId of the graph node. This field is omitted when no unique and reliable asset mapping is available.</p>
              * 
              * <strong>example:</strong>
              * <p>maxcompute-table:::sales:public:orders</p>
@@ -689,7 +715,29 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.</p>
+             * <p>The published and verifiable complete metric calculation expression. This field is omitted when no reliable formula is available.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>COUNT(DISTINCT refund_id)</p>
+             */
+            public Builder expression(String expression) {
+                this.expression = expression;
+                return this;
+            }
+
+            /**
+             * <p>The expression dialect explicitly marked in the published definition. This field is omitted when no dialect is marked.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sql</p>
+             */
+            public Builder expressionDialect(String expressionDialect) {
+                this.expressionDialect = expressionDialect;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.</p>
              * 
              * <strong>example:</strong>
              * <p>12345678-1234-4234-8234-123456789abc</p>
@@ -703,7 +751,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
              * <p>The display name of the graph node.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sales revenue</p>
+             * <p>Sales</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -711,7 +759,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the node in the current knowledge base graph. You can use this value as the Id parameter when Type is set to GRAPH to read the local graph of this node.</p>
+             * <p>The ID of the node in the current knowledge base graph. You can use this value as the Id when Type is set to GRAPH to read the local graph of this node.</p>
              * 
              * <strong>example:</strong>
              * <p>node-sales</p>
@@ -722,7 +770,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business category of the graph node, such as TABLE for a data table. This is not the read category of the knowledge point.</p>
+             * <p>The business category of the graph node. For example, TABLE indicates a data table. This is not the read category of the knowledge point.</p>
              * 
              * <strong>example:</strong>
              * <p>TABLE</p>
@@ -839,7 +887,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.</p>
+             * <p>The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.</p>
              * 
              * <strong>example:</strong>
              * <p>12345678-1234-4234-8234-123456789abc</p>
@@ -850,7 +898,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>All visible endpoints involved by the entry node and the relationships on the current page, deduplicated by NodeId. Subsequent pages still include the entry node.</p>
+             * <p>The entry node and all visible endpoints involved in the relationships on the current page, deduplicated by NodeId. Subsequent pages still include the entry node.</p>
              */
             public Builder nodes(java.util.List<Nodes> nodes) {
                 this.nodes = nodes;
@@ -869,7 +917,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the current graph was last published. This parameter is returned when the time is reliable.</p>
+             * <p>The time when the current graph was last published, in UNIX milliseconds. Returned when a valid publish time is obtained.</p>
              * 
              * <strong>example:</strong>
              * <p>1794373200000</p>
@@ -952,7 +1000,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The temporary HTTPS download URL of the original file, which is valid for 2 hours. This parameter is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.</p>
+             * <p>The temporary HTTPS download URL of the original file, valid for 2 hours. This field is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.com/sales-policy.pdf">https://example.com/sales-policy.pdf</a></p>
@@ -1057,10 +1105,10 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</p>
+             * <p>The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sales revenue is aggregated based on the actual paid amount of paid orders</p>
+             * <p>Sales are aggregated by the actual paid amount of paid orders</p>
              */
             public Builder content(String content) {
                 this.content = content;
@@ -1068,7 +1116,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The download information of the uploaded original document explicitly associated with the current content. This parameter is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.</p>
+             * <p>The download information of the uploaded original document explicitly associated with the current content. This field is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.</p>
              */
             public Builder sources(java.util.List<Sources> sources) {
                 this.sources = sources;
@@ -1079,7 +1127,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
              * <p>The display title of the current knowledge point.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sales revenue</p>
+             * <p>Sales</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -1240,7 +1288,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The temporary HTTPS download URL of the original file, which is valid for 2 hours. This parameter is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.</p>
+             * <p>The temporary HTTPS download URL of the original file, valid for 2 hours. This field is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.com/sales-policy.pdf">https://example.com/sales-policy.pdf</a></p>
@@ -1345,10 +1393,10 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</p>
+             * <p>The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sales revenue is aggregated based on the actual paid amount of paid orders</p>
+             * <p>Sales are aggregated by the actual paid amount of paid orders</p>
              */
             public Builder content(String content) {
                 this.content = content;
@@ -1356,7 +1404,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The download information of the uploaded original document explicitly associated with the current content. This parameter is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.</p>
+             * <p>The download information of the uploaded original document explicitly associated with the current content. This field is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.</p>
              */
             public Builder sources(java.util.List<WikiSources> sources) {
                 this.sources = sources;
@@ -1367,7 +1415,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
              * <p>The display title of the current knowledge point.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sales revenue</p>
+             * <p>Sales</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -1512,7 +1560,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The one-hop local graph with the requested Id as the entry point. This parameter is returned only when Type is set to GRAPH. It includes the entry point, the relationships on the current page, and their visible endpoints.</p>
+             * <p>The one-hop local graph with the requested Id as the entry point. This field is returned only when Type is set to GRAPH. It includes the entry point, the relationships on the current page, and their visible endpoints.</p>
              */
             public Builder graph(Graph graph) {
                 this.graph = graph;
@@ -1531,7 +1579,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.</p>
+             * <p>The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.</p>
              * 
              * <strong>example:</strong>
              * <p>12345678-1234-4234-8234-123456789abc</p>
@@ -1542,7 +1590,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The title, Markdown body, and optional sources of the knowledge content. This parameter is returned only when Type is set to KNOWLEDGE_CONTENT.</p>
+             * <p>The title, Markdown body, and optional sources of the knowledge content. This field is returned only when Type is set to KNOWLEDGE_CONTENT.</p>
              */
             public Builder knowledgeContent(KnowledgeContent knowledgeContent) {
                 this.knowledgeContent = knowledgeContent;
@@ -1550,7 +1598,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.</p>
+             * <p>The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.</p>
              * 
              * <strong>example:</strong>
              * <p>eyJvZmZzZXQiOjIwfQ</p>
@@ -1561,7 +1609,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The read category of the knowledge point. Valid values: GRAPH for local graphs, WIKI for topic pages, and KNOWLEDGE_CONTENT for knowledge content.</p>
+             * <p>The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.</p>
              * 
              * <strong>example:</strong>
              * <p>GRAPH</p>
@@ -1580,7 +1628,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The title, Markdown body, and optional sources of the topic page. This parameter is returned only when Type is set to WIKI.</p>
+             * <p>The title, Markdown body, and optional sources of the topic page. This field is returned only when Type is set to WIKI.</p>
              */
             public Builder wiki(Wiki wiki) {
                 this.wiki = wiki;

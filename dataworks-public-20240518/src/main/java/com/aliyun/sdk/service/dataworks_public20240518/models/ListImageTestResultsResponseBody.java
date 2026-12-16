@@ -88,7 +88,7 @@ public class ListImageTestResultsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
+         * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>6A6CBE87-9F91-1323-B680-E7A7065XXXXX</p>
@@ -99,7 +99,7 @@ public class ListImageTestResultsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -252,7 +252,7 @@ public class ListImageTestResultsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation time, which is a 64-bit timestamp.</p>
+             * <p>The operation time. The value is a 64-bit timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1727055811000</p>

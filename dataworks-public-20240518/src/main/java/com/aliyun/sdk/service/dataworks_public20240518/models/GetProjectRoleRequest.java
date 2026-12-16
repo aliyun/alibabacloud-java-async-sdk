@@ -119,7 +119,7 @@ public class GetProjectRoleRequest extends Request {
          * </li>
          * <li><p>role_project_data_analyst: data analyst</p>
          * </li>
-         * <li><p>role_project_pe: O\&amp;M engineer</p>
+         * <li><p>role_project_pe: O&amp;M engineer</p>
          * </li>
          * <li><p>role_project_erd: model designer</p>
          * </li>

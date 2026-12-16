@@ -75,7 +75,7 @@ public class GetDataQualityTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The API request ID, which is generated as a UUID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0bc14115***159376359</p>
@@ -222,7 +222,7 @@ public class GetDataQualityTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the data quality rule template was created.</p>
+             * <p>The creation time of the rule template. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1606724043000</p>
@@ -247,7 +247,7 @@ public class GetDataQualityTemplateResponseBody extends TeaModel {
              * <p>The ID of the data quality rule template.</p>
              * 
              * <strong>example:</strong>
-             * <p>10001</p>
+             * <p>USER_DEFINED:2001</p>
              */
             public Builder id(String id) {
                 this.id = id;
@@ -255,7 +255,7 @@ public class GetDataQualityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the data quality rule template was updated.</p>
+             * <p>The last modification time of the rule template. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1606724043000</p>
@@ -266,7 +266,7 @@ public class GetDataQualityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last updater of the data quality rule template.</p>
+             * <p>The user who last updated the data quality rule template.</p>
              * 
              * <strong>example:</strong>
              * <p>238428342865</p>
@@ -299,16 +299,12 @@ public class GetDataQualityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specific configurations of the data quality rule template. For more information, see <a href="~2963394~">Data quality Spec configuration description</a>.</p>
+             * <p>The specific configurations of the data quality rule template. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration instructions</a>.</p>
              * 
              * <strong>example:</strong>
-             * <p>{
-             *     &quot;assertion&quot;: &quot;anomaly detection fro id_not_null_cnt&quot;,
-             *     &quot;id_not_null_cnt&quot;: {
-             *         &quot;query&quot;: &quot;SELECT COUNT(*) AS cnt FROM ${tableName} WHERE dt = \&quot;$[yyyymmdd-1]\&quot;;&quot;
-             *     },
-             *     &quot;identity&quot;: &quot;819cf1f8-29be-4f94-a9d0-c5c06c0c3d2a&quot;
-             * }</p>
+             * <p>name: Order table row count check
+             * catalog: Data quality/Completeness
+             * assertion: &quot;row_count &gt; 0&quot;</p>
              */
             public Builder spec(String spec) {
                 this.spec = spec;

@@ -67,7 +67,7 @@ public class CreateAlertRuleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the custom rule.</p>
+         * <p>The ID of the created alert rule. You can pass this ID to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule">GetAlertRule</a> to query the rule details.</p>
          * 
          * <strong>example:</strong>
          * <p>123123</p>
@@ -78,7 +78,7 @@ public class CreateAlertRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
+         * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>A6C6B486-E3A2-5D52-9E76-D9380485D946</p>

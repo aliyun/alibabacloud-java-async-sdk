@@ -75,7 +75,7 @@ public class ListDIJobMetricsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use the ID to query logs and troubleshoot issues.</p>
+         * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>691CA452-D37A-4ED0-9441</p>
@@ -144,7 +144,8 @@ public class ListDIJobMetricsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The point in time at which data is sampled based on the metric.</p>
+             * <p>The sampling time.</p>
+             * <p>The value is a 10-digit number, such as <code>1716881141</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1716881141</p>
@@ -225,7 +226,7 @@ public class ListDIJobMetricsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The name of the queried metric.</p>
              * 
              * <strong>example:</strong>
              * <p>JobDelay</p>
@@ -236,7 +237,7 @@ public class ListDIJobMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metric series, consisting of sampling times and sampled values at different points in time.</p>
+             * <p>The metric array, which consists of a series of sampling times and values at different points in time.</p>
              */
             public Builder seriesList(java.util.List<SeriesList> seriesList) {
                 this.seriesList = seriesList;
@@ -290,7 +291,7 @@ public class ListDIJobMetricsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The metrics returned.</p>
+             * <p>The list of task metrics.</p>
              */
             public Builder jobMetrics(java.util.List<JobMetrics> jobMetrics) {
                 this.jobMetrics = jobMetrics;

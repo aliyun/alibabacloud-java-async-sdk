@@ -186,8 +186,8 @@ public class ListMyApplicationsRequest extends Request {
 
         /**
          * <p>Filters by resource type.</p>
-         * <p>Note: The resource types supported by the system are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.name.</p>
-         * <p>For more information, see <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for Alibaba Cloud International site</a>.</p>
+         * <p>Note: The resource types supported by the system for applications are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.name.</p>
+         * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -200,7 +200,7 @@ public class ListMyApplicationsRequest extends Request {
         }
 
         /**
-         * <p>The end of the request submission time range, as a timestamp in milliseconds.</p>
+         * <p>The end of the application submission time range, as a timestamp in milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -237,8 +237,8 @@ public class ListMyApplicationsRequest extends Request {
         }
 
         /**
-         * <p>Filters by exact or generalized resource. The resource description is constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.</p>
-         * <p>For more information, see <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for Alibaba Cloud International site</a>.</p>
+         * <p>Performs exact or generalized filtering based on resources. The resource description is constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.</p>
+         * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
          */
         public Builder resource(Resource resource) {
             String resourceShrink = shrink(resource, "Resource", "json");
@@ -248,9 +248,9 @@ public class ListMyApplicationsRequest extends Request {
         }
 
         /**
-         * <p>Filters by least privilege resource type.</p>
+         * <p>Filters by the least privilege resource type.</p>
          * <p>Note: The least privilege resource types are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.resources[*].isValidLeaf being true.</p>
-         * <p>For more information, see <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for Alibaba Cloud International site</a>.</p>
+         * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
          * <p>This parameter is required.</p>
          */
         public Builder resourceType(java.util.List<String> resourceType) {
@@ -261,7 +261,7 @@ public class ListMyApplicationsRequest extends Request {
         }
 
         /**
-         * <p>The start of the request submission time range, as a timestamp in milliseconds.</p>
+         * <p>The start of the application submission time range, as a timestamp in milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -276,17 +276,17 @@ public class ListMyApplicationsRequest extends Request {
         /**
          * <p>Filters by approval status. Valid values:</p>
          * <ul>
-         * <li>WaitApproval: pending approval</li>
-         * <li>Confirmed: pending authorization</li>
-         * <li>RejectApproval: approval rejected</li>
-         * <li>AuthorizeSucceed: authorization succeeded</li>
-         * <li>AuthorizeFailed: authorization failed</li>
-         * <li>Deleted: deleted</li>
-         * <li>Canceled: withdrawn</li>
+         * <li>WaitApproval: Pending approval.</li>
+         * <li>Confirmed: Pending authorization.</li>
+         * <li>RejectApproval: Approval rejected.</li>
+         * <li>AuthorizeSucceed: Authorization succeeded.</li>
+         * <li>AuthorizeFailed: Authorization failed.</li>
+         * <li>Deleted: Deleted.</li>
+         * <li>Canceled: Withdrawn.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>Deleted</p>
+         * <p>[&quot;Deleted&quot;]</p>
          */
         public Builder statuses(java.util.List<String> statuses) {
             String statusesShrink = shrink(statuses, "Statuses", "json");
@@ -369,8 +369,8 @@ public class ListMyApplicationsRequest extends Request {
 
             /**
              * <p>The resource type.</p>
-             * <p>Note: The resource types supported by the system are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.name.</p>
-             * <p>For more information, see <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for Alibaba Cloud International site</a>.</p>
+             * <p>Note: The resource types supported by the system for applications are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.name.</p>
+             * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
              * 
              * <strong>example:</strong>
              * <p>MaxCompute</p>
@@ -382,7 +382,7 @@ public class ListMyApplicationsRequest extends Request {
 
             /**
              * <p>The resource parsing version is constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.version.</p>
-             * <p><a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for Alibaba Cloud International site</a></p>
+             * <p><a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
              * 
              * <strong>example:</strong>
              * <p>v1.0.0</p>
@@ -395,7 +395,7 @@ public class ListMyApplicationsRequest extends Request {
             /**
              * <p>The resource metadata.</p>
              * <p>Note: The metadata is constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.resources. A valid resource declaration must include the full-path metadata declaration from level 0 to the validLeaf level.</p>
-             * <p>For more information, see <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for Alibaba Cloud International site</a>.</p>
+             * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;workspace&quot;: &quot;449056&quot;, &quot;project&quot;: &quot;sync_destination&quot;}</p>

@@ -123,7 +123,7 @@ public class RemoveTaskInstanceDependenciesRequest extends Request {
         }
 
         /**
-         * <p>The node instance ID.</p>
+         * <p>The ID of the downstream task instance from which you want to remove upstream dependencies. You can obtain the ID from PagingInfo.TaskInstances[].Id in the response of <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -136,7 +136,7 @@ public class RemoveTaskInstanceDependenciesRequest extends Request {
         }
 
         /**
-         * <p>The upstream node instance IDs.</p>
+         * <p>The IDs of the upstream task instances from which you want to remove dependencies. You can specify up to 100 IDs at a time. You can obtain the IDs from PagingInfo.UpstreamTaskInstances[].TaskInstance.Id in the response of <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListUpstreamTaskInstances">ListUpstreamTaskInstances</a>.</p>
          */
         public Builder upstreamTaskInstanceIds(java.util.List<Long> upstreamTaskInstanceIds) {
             String upstreamTaskInstanceIdsShrink = shrink(upstreamTaskInstanceIds, "UpstreamTaskInstanceIds", "json");

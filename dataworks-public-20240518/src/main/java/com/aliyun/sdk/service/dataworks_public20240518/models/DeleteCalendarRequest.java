@@ -83,7 +83,7 @@ public class DeleteCalendarRequest extends Request {
         }
 
         /**
-         * <p>The ID of the scheduling calendar.</p>
+         * <p>The ID of the scheduling calendar to delete. You can obtain the ID from the <code>PagingInfo.Calendars[].Id</code> field returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCalendars">ListCalendars</a> operation. Dissociate tasks from the calendar before deletion.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

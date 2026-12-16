@@ -200,7 +200,7 @@ public class GetKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The DataWorks data source ID. The server uses this ID to resolve the associated workspace, environment, and data source type.</p>
+             * <p>The ID of the DataWorks data source. The server uses this ID to resolve the associated workspace, environment, and data source type.</p>
              * 
              * <strong>example:</strong>
              * <p>12345</p>
@@ -518,7 +518,7 @@ public class GetKnowledgeSourceResponseBody extends TeaModel {
              * <p>The display name verified by the server. This field is not used for identity verification.</p>
              * 
              * <strong>example:</strong>
-             * <p>R&amp;D knowledge</p>
+             * <p>R&amp;D Knowledge</p>
              */
             public Builder spaceName(String spaceName) {
                 this.spaceName = spaceName;
@@ -585,7 +585,7 @@ public class GetKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The WeCom bot ID.</p>
+             * <p>The ID of the WeCom bot.</p>
              * 
              * <strong>example:</strong>
              * <p>bot-001</p>
@@ -702,7 +702,7 @@ public class GetKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The team site address.</p>
+             * <p>The URL of the team site.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://www.yuque.com">https://www.yuque.com</a></p>
@@ -746,7 +746,7 @@ public class GetKnowledgeSourceResponseBody extends TeaModel {
              * <p>The team name. This is read-only display information.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sample team</p>
+             * <p>Sample Team</p>
              */
             public Builder teamName(String teamName) {
                 this.teamName = teamName;
@@ -800,7 +800,7 @@ public class GetKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Yuque team configuration. Each team independently selects the synchronization scope.</p>
+             * <p>The Yuque team configurations. Each team independently selects the synchronization scope.</p>
              */
             public Builder teams(java.util.List<Teams> teams) {
                 this.teams = teams;
@@ -1050,7 +1050,7 @@ public class GetKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The optional environment type that restricts read access to Dev or Prod. If this field is not specified, it does not mean that cross-environment read access is granted.</p>
+             * <p>The environment type. This optional field restricts the read environment to Dev or Prod. If this field is not specified, it does not mean that you have the permissions to read both environments.</p>
              * 
              * <strong>example:</strong>
              * <p>Prod</p>
@@ -1061,7 +1061,7 @@ public class GetKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DataWorks workspace ID. This is a source location field.</p>
+             * <p>The ID of the DataWorks workspace. This field is used to locate the source.</p>
              * 
              * <strong>example:</strong>
              * <p>12345</p>
@@ -1248,7 +1248,7 @@ public class GetKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time. The value is a timestamp in milliseconds.</p>
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200000000</p>
@@ -1281,7 +1281,7 @@ public class GetKnowledgeSourceResponseBody extends TeaModel {
              * <p>The optional description of the purpose.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sales metrics and policy documents</p>
+             * <p>Sales Metrics and Policy Documents</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1308,7 +1308,7 @@ public class GetKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time. The value is a timestamp in milliseconds.</p>
+             * <p>The last modification time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200300000</p>
@@ -1322,7 +1322,7 @@ public class GetKnowledgeSourceResponseBody extends TeaModel {
              * <p>The name used by users to identify the source.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sales topic project</p>
+             * <p>Sales Topic Project</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1349,7 +1349,7 @@ public class GetKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source type. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).</p>
+             * <p>The type of the source. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).</p>
              * 
              * <strong>example:</strong>
              * <p>PROJECT</p>

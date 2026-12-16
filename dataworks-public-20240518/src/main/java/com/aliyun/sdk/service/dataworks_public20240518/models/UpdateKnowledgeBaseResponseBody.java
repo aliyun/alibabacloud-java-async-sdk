@@ -304,7 +304,7 @@ public class UpdateKnowledgeBaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The access role of the current caller. Valid values: OWNER, ADMIN, and VIEWER. This field is read-only and cannot be set in a request.</p>
+             * <p>The read-only access role of the current caller. Valid values: OWNER, ADMIN, and VIEWER. This is not a write parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>OWNER</p>
@@ -315,7 +315,7 @@ public class UpdateKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time.</p>
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200400000</p>
@@ -326,7 +326,7 @@ public class UpdateKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user-maintained description. This parameter is optional.</p>
+             * <p>The user-maintained description. This field is optional.</p>
              * 
              * <strong>example:</strong>
              * <p>Sales metrics and policy documents</p>
@@ -348,7 +348,7 @@ public class UpdateKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the last configuration modification.</p>
+             * <p>The time when the configuration was last modified. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200300000</p>
@@ -381,7 +381,7 @@ public class UpdateKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public status. Valid values: ACTIVE (normal) and DELETED (deleted). The Get and List operations return only normal and visible knowledge bases. A successful deletion returns DELETED.</p>
+             * <p>The public status. Valid values: ACTIVE (normal) and DELETED (deleted). Get and List operations return only normal and visible knowledge bases. A successful deletion returns DELETED.</p>
              * 
              * <strong>example:</strong>
              * <p>ACTIVE</p>
@@ -392,7 +392,7 @@ public class UpdateKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The personal or enterprise type of the knowledge base. The valid values are aligned with the existing permission rules.</p>
+             * <p>The personal or enterprise type of the knowledge base. The valid values align with the existing permission rules.</p>
              * 
              * <strong>example:</strong>
              * <p>PROJECT_SPACE_BUILD</p>

@@ -67,7 +67,7 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The JSON-RPC response object.</p>
+         * <p>The JSON-RPC response result.</p>
          */
         public Builder jsonRpcResponse(JsonRpcResponse jsonRpcResponse) {
             this.jsonRpcResponse = jsonRpcResponse;
@@ -75,7 +75,7 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. You can use it to trace the request in logs.</p>
+         * <p>The <code>trace_id</code> of the request. You can use it to correlate with logs.</p>
          * 
          * <strong>example:</strong>
          * <p>CE70C54F-A3BD-5C19-88EF-2A7D3451C449</p>
@@ -157,7 +157,7 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The content of the artifact.</p>
+             * <p>The artifact content.</p>
              * 
              * <strong>example:</strong>
              * <p>This is md content</p>
@@ -168,7 +168,7 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the artifact.</p>
+             * <p>The artifact name.</p>
              * 
              * <strong>example:</strong>
              * <p>mock_report.md</p>
@@ -179,7 +179,7 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The path of the artifact.</p>
+             * <p>The artifact path.</p>
              * 
              * <strong>example:</strong>
              * <p>mock/mock_report.md</p>
@@ -262,7 +262,7 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID from the original request.</p>
+             * <p>The ID provided by the requester. This value is returned as-is.</p>
              * 
              * <strong>example:</strong>
              * <p>300010555</p>
@@ -273,7 +273,7 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JSON-RPC version. The value is <code>2.0</code>.</p>
+             * <p>The JSON-RPC version. Fixed at 2.0.</p>
              * 
              * <strong>example:</strong>
              * <p>2.0</p>
@@ -284,7 +284,7 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Contains the metadata and content of the artifact.</p>
+             * <p>The metadata of the model artifact.</p>
              */
             public Builder result(Result result) {
                 this.result = result;

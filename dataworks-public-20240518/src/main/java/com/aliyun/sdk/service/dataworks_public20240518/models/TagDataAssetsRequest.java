@@ -178,10 +178,10 @@ public class TagDataAssetsRequest extends Request {
         }
 
         /**
-         * <p>The data asset type. Valid values:</p>
+         * <p>The data asset type.</p>
          * <ul>
-         * <li>Data table (ACS::DataWorks::Table)</li>
-         * <li>Scheduling task (ACS::DataWorks::Task)</li>
+         * <li>DataWorks table (<code>ACS::DataWorks::Table</code>)</li>
+         * <li>DataWorks scheduled task (<code>ACS::DataWorks::Task</code>)</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -197,8 +197,8 @@ public class TagDataAssetsRequest extends Request {
         /**
          * <p>The workspace environment to which the data asset belongs. Valid values:</p>
          * <ul>
-         * <li>Dev: development environment</li>
-         * <li>Prod: production environment</li>
+         * <li>Dev (development environment)</li>
+         * <li>Prod (production environment)</li>
          * </ul>
          * 
          * <strong>example:</strong>

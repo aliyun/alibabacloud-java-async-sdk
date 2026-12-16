@@ -124,7 +124,7 @@ public class ListSkillsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return in the current request.</p>
+         * <p>The maximum number of entries to return in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -136,7 +136,7 @@ public class ListSkillsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Do not specify this parameter in the first request. In subsequent requests, specify the <code>NextToken</code> value returned in the previous response to retrieve the next page.</p>
+         * <p>The pagination token. Do not specify this parameter in the first query. Specify the <code>NextToken</code> returned in the previous query to retrieve the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -148,7 +148,7 @@ public class ListSkillsRequest extends Request {
         }
 
         /**
-         * <p>The search keyword used for fuzzy matching by skill name.</p>
+         * <p>The search keyword for fuzzy matching by skill name.</p>
          * 
          * <strong>example:</strong>
          * <p>analysis</p>
@@ -160,7 +160,7 @@ public class ListSkillsRequest extends Request {
         }
 
         /**
-         * <p>The visibility levels used to filter the results. You can specify multiple values.</p>
+         * <p>The visibility levels used for filtering. Multiple values can be specified.</p>
          */
         public Builder visibility(java.util.List<String> visibility) {
             String visibilityShrink = shrink(visibility, "Visibility", "json");

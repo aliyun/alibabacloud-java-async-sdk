@@ -254,7 +254,7 @@ public class UpdateWorkflowRequest extends Request {
         }
 
         /**
-         * <p>The client unique code of the workflow, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.</p>
+         * <p>The client unique code of the workflow, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.</p>
          * 
          * <strong>example:</strong>
          * <p>Workflow_0bc5213917368545132902xxxxxxxx</p>
@@ -288,10 +288,10 @@ public class UpdateWorkflowRequest extends Request {
         }
 
         /**
-         * <p>The project environment.</p>
+         * <p>The project environment. Valid values:</p>
          * <ul>
-         * <li>Prod: Production.</li>
-         * <li>Dev: Development.</li>
+         * <li>Prod: production</li>
+         * <li>Dev: development</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -319,8 +319,8 @@ public class UpdateWorkflowRequest extends Request {
         /**
          * <p>The instance generation mode. Valid values:</p>
          * <ul>
-         * <li>T+1: Generates the instance on the next day.</li>
-         * <li>Immediately: Generates the instance immediately. Note: Periodic instances are generated normally only if the scheduled time of the workflow is at least 10 minutes after the workflow publish time. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish workflows during this period, but instances are not regenerated after submission.</li>
+         * <li>T+1: Generated on the next day.</li>
+         * <li>Immediately: Generated immediately. Note: Periodic instances are generated normally only if the scheduled time of the workflow is at least 10 minutes after the workflow is published. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish workflows during this period, but instances are not regenerated after submission.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -485,12 +485,12 @@ public class UpdateWorkflowRequest extends Request {
             } 
 
             /**
-             * <p>The dependency type.</p>
+             * <p>The dependency type. Valid values:</p>
              * <ul>
-             * <li>CrossCycleDependsOnChildren: Cross-cycle dependency on first-level child nodes.</li>
-             * <li>CrossCycleDependsOnSelf: Cross-cycle dependency on the node itself.</li>
-             * <li>CrossCycleDependsOnOtherNode: Cross-cycle dependency on other nodes.</li>
-             * <li>Normal: Same-cycle dependency.</li>
+             * <li>CrossCycleDependsOnChildren: cross-cycle dependency on child nodes of the first level</li>
+             * <li>CrossCycleDependsOnSelf: cross-cycle dependency on the node itself</li>
+             * <li>CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes</li>
+             * <li>Normal: same-cycle dependency</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -503,7 +503,7 @@ public class UpdateWorkflowRequest extends Request {
             }
 
             /**
-             * <p>The output identifier of the upstream task. This field is returned for same-cycle dependencies with an input configured.</p>
+             * <p>The output identifier of the upstream node. This field is returned when the dependency type is <code>Normal</code> and the input content is specified.</p>
              * 
              * <strong>example:</strong>
              * <p>pre.odps_sql_demo_0</p>
@@ -514,7 +514,7 @@ public class UpdateWorkflowRequest extends Request {
             }
 
             /**
-             * <p>The ID of the upstream task. This field is returned for a cross-cycle dependency on another node or a same-cycle dependency with no input configured.</p>
+             * <p>The ID of the upstream node. This field is returned when the dependency type is <code>CrossCycleDependsOnOtherNode</code> or <code>Normal</code> and the input content is not specified. This field is not returned in other cases.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -849,12 +849,12 @@ public class UpdateWorkflowRequest extends Request {
             } 
 
             /**
-             * <p>The dependency type.</p>
+             * <p>The dependency type. Valid values:</p>
              * <ul>
-             * <li>CrossCycleDependsOnChildren: Cross-cycle dependency on first-level child nodes.</li>
-             * <li>CrossCycleDependsOnSelf: Cross-cycle dependency on the node itself.</li>
-             * <li>CrossCycleDependsOnOtherNode: Cross-cycle dependency on other nodes.</li>
-             * <li>Normal: Same-cycle dependency.</li>
+             * <li>CrossCycleDependsOnChildren: cross-cycle dependency on child nodes of the first level</li>
+             * <li>CrossCycleDependsOnSelf: cross-cycle dependency on the node itself</li>
+             * <li>CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes</li>
+             * <li>Normal: same-cycle dependency</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -867,7 +867,7 @@ public class UpdateWorkflowRequest extends Request {
             }
 
             /**
-             * <p>The output identifier of the upstream task. This field is returned for same-cycle dependencies with an input configured.</p>
+             * <p>The output identifier of the upstream node. This field is returned when the dependency type is <code>Normal</code> and the input content is specified.</p>
              * 
              * <strong>example:</strong>
              * <p>pre.odps_sql_demo_0</p>
@@ -878,7 +878,7 @@ public class UpdateWorkflowRequest extends Request {
             }
 
             /**
-             * <p>The ID of the upstream task. This field is returned for a cross-cycle dependency on another node or a same-cycle dependency with no input configured.</p>
+             * <p>The ID of the upstream node. This field is returned when the dependency type is <code>CrossCycleDependsOnOtherNode</code> or <code>Normal</code> and the input content is not specified. This field is not returned in other cases.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -973,12 +973,12 @@ public class UpdateWorkflowRequest extends Request {
             }
 
             /**
-             * <p>The type. Valid values:</p>
+             * <p>The variable type. Valid values:</p>
              * <ul>
-             * <li>Constant: Constant.</li>
-             * <li>PassThrough: Parameter node output.</li>
-             * <li>System: Variable.</li>
-             * <li>NodeOutput: Script output.</li>
+             * <li>Constant: constant</li>
+             * <li>PassThrough: parameter node output</li>
+             * <li>System: variable</li>
+             * <li>NodeOutput: script output</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -1197,12 +1197,12 @@ public class UpdateWorkflowRequest extends Request {
             }
 
             /**
-             * <p>The type. Valid values:</p>
+             * <p>The variable type. Valid values:</p>
              * <ul>
-             * <li>Constant: Constant.</li>
-             * <li>PassThrough: Parameter node output.</li>
-             * <li>System: Variable.</li>
-             * <li>NodeOutput: Script output.</li>
+             * <li>Constant: constant</li>
+             * <li>PassThrough: parameter node output</li>
+             * <li>System: variable</li>
+             * <li>NodeOutput: script output</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -1374,7 +1374,7 @@ public class UpdateWorkflowRequest extends Request {
             } 
 
             /**
-             * <p>The number of compute units (CUs) consumed by the task execution configuration.</p>
+             * <p>The number of compute units (CUs) consumed during task execution.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -1632,11 +1632,11 @@ public class UpdateWorkflowRequest extends Request {
             } 
 
             /**
-             * <p>The running mode when the task is triggered. This parameter takes effect only when type is set to Scheduler. Valid values:</p>
+             * <p>The running mode upon triggering. This parameter takes effect only when type is set to Scheduler. Valid values:</p>
              * <ul>
-             * <li>Pause: Paused.</li>
-             * <li>Skip: Dry run.</li>
-             * <li>Normal: Normal execution.</li>
+             * <li>Pause: The task is paused.</li>
+             * <li>Skip: The task performs a dry run.</li>
+             * <li>Normal: The task runs normally.</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -1649,10 +1649,10 @@ public class UpdateWorkflowRequest extends Request {
             }
 
             /**
-             * <p>The trigger type.</p>
+             * <p>The trigger type. Valid values:</p>
              * <ul>
-             * <li>Scheduler: Triggered by a scheduling cycle.</li>
-             * <li>Manual: Triggered manually.</li>
+             * <li>Scheduler: triggered by a scheduling cycle</li>
+             * <li>Manual: manually triggered</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1974,7 +1974,7 @@ public class UpdateWorkflowRequest extends Request {
             }
 
             /**
-             * <p>The client unique code of the task, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating a task, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.</p>
+             * <p>The client unique code of the task, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a task, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.</p>
              * 
              * <strong>example:</strong>
              * <p>Task_0bc5213917368545132902xxxxxxxx</p>
@@ -2012,10 +2012,10 @@ public class UpdateWorkflowRequest extends Request {
             }
 
             /**
-             * <p>The project environment.</p>
+             * <p>The project environment. Valid values:</p>
              * <ul>
-             * <li>Prod: Production.</li>
-             * <li>Dev: Development.</li>
+             * <li>Prod: production</li>
+             * <li>Dev: development</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2093,7 +2093,7 @@ public class UpdateWorkflowRequest extends Request {
              * <ul>
              * <li>AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.</li>
              * <li>FailureAllowed: The task can be rerun only if it fails.</li>
-             * <li>AllAllowed: The task can be rerun whether it succeeds or fails.</li>
+             * <li>AllAllowed: The task can be rerun regardless of whether it succeeds or fails.</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -2117,7 +2117,7 @@ public class UpdateWorkflowRequest extends Request {
             }
 
             /**
-             * <p>The runtime environment configurations, such as the resource group information.</p>
+             * <p>The runtime environment configuration, such as the resource group information.</p>
              * <p>This parameter is required.</p>
              */
             public Builder runtimeResource(RuntimeResource runtimeResource) {
@@ -2153,7 +2153,7 @@ public class UpdateWorkflowRequest extends Request {
             }
 
             /**
-             * <p>The trigger mode of the task.</p>
+             * <p>The trigger method of the task.</p>
              * <p>This parameter is required.</p>
              */
             public Builder trigger(TasksTrigger trigger) {
@@ -2271,7 +2271,7 @@ public class UpdateWorkflowRequest extends Request {
             }
 
             /**
-             * <p>The time when the scheduled trigger stops taking effect. This parameter takes effect only when Type is set to Scheduler. Format: <code>yyyy-mm-dd hh:mm:ss</code>.</p>
+             * <p>The end time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. Format: <code>yyyy-mm-dd hh:mm:ss</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>9999-01-01 00:00:00</p>
@@ -2282,7 +2282,7 @@ public class UpdateWorkflowRequest extends Request {
             }
 
             /**
-             * <p>The time when the scheduled trigger takes effect. This parameter takes effect only when Type is set to Scheduler. Format: <code>yyyy-mm-dd hh:mm:ss</code>.</p>
+             * <p>The start time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. Format: <code>yyyy-mm-dd hh:mm:ss</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1970-01-01 00:00:00</p>
@@ -2293,10 +2293,10 @@ public class UpdateWorkflowRequest extends Request {
             }
 
             /**
-             * <p>The trigger type.</p>
+             * <p>The trigger type. Valid values:</p>
              * <ul>
-             * <li>Scheduler: Triggered by a scheduling cycle.</li>
-             * <li>Manual: Triggered manually.</li>
+             * <li>Scheduler: triggered by a scheduling cycle</li>
+             * <li>Manual: manually triggered</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 

@@ -183,7 +183,7 @@ public class CreateAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>This field is not returned during creation. Use GetAgent to explicitly query the published version to obtain the fixed official suite artifact version.</p>
+             * <p>The artifact version of the official suite.</p>
              * 
              * <strong>example:</strong>
              * <p>0.1.0.202610211408</p>
@@ -227,7 +227,7 @@ public class CreateAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved version selection strategy is returned only for personal or enterprise resources and is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. This field is not returned for official resources.</p>
+             * <p>The version selection expression.</p>
              * 
              * <strong>example:</strong>
              * <p>^1.2.3</p>
@@ -239,6 +239,111 @@ public class CreateAgentResponseBody extends TeaModel {
 
             public ExpertSuites build() {
                 return new ExpertSuites(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateAgentResponseBody} extends {@link TeaModel}
+     *
+     * <p>CreateAgentResponseBody</p>
+     */
+    public static class InitialConfigOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Mode")
+        private String mode;
+
+        @com.aliyun.core.annotation.NameInMap("Model")
+        private String model;
+
+        @com.aliyun.core.annotation.NameInMap("ReasoningEffort")
+        private String reasoningEffort;
+
+        private InitialConfigOptions(Builder builder) {
+            this.mode = builder.mode;
+            this.model = builder.model;
+            this.reasoningEffort = builder.reasoningEffort;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static InitialConfigOptions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        /**
+         * @return model
+         */
+        public String getModel() {
+            return this.model;
+        }
+
+        /**
+         * @return reasoningEffort
+         */
+        public String getReasoningEffort() {
+            return this.reasoningEffort;
+        }
+
+        public static final class Builder {
+            private String mode; 
+            private String model; 
+            private String reasoningEffort; 
+
+            private Builder() {
+            } 
+
+            private Builder(InitialConfigOptions model) {
+                this.mode = model.mode;
+                this.model = model.model;
+                this.reasoningEffort = model.reasoningEffort;
+            } 
+
+            /**
+             * <p>The default execution mode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>plan</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            /**
+             * <p>The default model identifier.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen4-max</p>
+             */
+            public Builder model(String model) {
+                this.model = model;
+                return this;
+            }
+
+            /**
+             * <p>The default reasoning effort.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>high</p>
+             */
+            public Builder reasoningEffort(String reasoningEffort) {
+                this.reasoningEffort = reasoningEffort;
+                return this;
+            }
+
+            public InitialConfigOptions build() {
+                return new InitialConfigOptions(this);
             } 
 
         } 
@@ -360,7 +465,7 @@ public class CreateAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This field is not returned during creation. Use GetAgent to explicitly query the published version to obtain the fixed official artifact version.</p>
+             * <p>The artifact version of the official skill.</p>
              * 
              * <strong>example:</strong>
              * <p>0.6.0.202608201110</p>
@@ -393,7 +498,7 @@ public class CreateAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The release version number of the custom skill.</p>
+             * <p>The published version number of the custom skill.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -404,7 +509,7 @@ public class CreateAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved version selection strategy is returned only for personal or enterprise resources and is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. This field is not returned for official resources.</p>
+             * <p>The version selection expression.</p>
              * 
              * <strong>example:</strong>
              * <p>^1.2.3</p>
@@ -437,6 +542,9 @@ public class CreateAgentResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("GmtModifiedTime")
         private Long gmtModifiedTime;
 
+        @com.aliyun.core.annotation.NameInMap("InitialConfigOptions")
+        private InitialConfigOptions initialConfigOptions;
+
         @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
 
@@ -447,6 +555,7 @@ public class CreateAgentResponseBody extends TeaModel {
             this.expertSuites = builder.expertSuites;
             this.gmtCreateTime = builder.gmtCreateTime;
             this.gmtModifiedTime = builder.gmtModifiedTime;
+            this.initialConfigOptions = builder.initialConfigOptions;
             this.name = builder.name;
             this.skills = builder.skills;
         }
@@ -481,6 +590,13 @@ public class CreateAgentResponseBody extends TeaModel {
         }
 
         /**
+         * @return initialConfigOptions
+         */
+        public InitialConfigOptions getInitialConfigOptions() {
+            return this.initialConfigOptions;
+        }
+
+        /**
          * @return name
          */
         public String getName() {
@@ -498,6 +614,7 @@ public class CreateAgentResponseBody extends TeaModel {
             private java.util.List<ExpertSuites> expertSuites; 
             private Long gmtCreateTime; 
             private Long gmtModifiedTime; 
+            private InitialConfigOptions initialConfigOptions; 
             private String name; 
             private java.util.List<Skills> skills; 
 
@@ -508,12 +625,13 @@ public class CreateAgentResponseBody extends TeaModel {
                 this.expertSuites = model.expertSuites;
                 this.gmtCreateTime = model.gmtCreateTime;
                 this.gmtModifiedTime = model.gmtModifiedTime;
+                this.initialConfigOptions = model.initialConfigOptions;
                 this.name = model.name;
                 this.skills = model.skills;
             } 
 
             /**
-             * <p>The saved suite references. Official resources return the source and directory ID. The published artifact version is represented by PackageVersion.</p>
+             * <p>The associated expert suites.</p>
              */
             public Builder expertSuites(java.util.List<ExpertSuites> expertSuites) {
                 this.expertSuites = expertSuites;
@@ -521,7 +639,7 @@ public class CreateAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time, expressed as a timestamp in milliseconds.</p>
+             * <p>The time when the agent was created. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1780555634000</p>
@@ -532,7 +650,7 @@ public class CreateAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time, expressed as a timestamp in milliseconds.</p>
+             * <p>The time when the agent was last modified. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1780555634000</p>
@@ -543,7 +661,15 @@ public class CreateAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the agent.</p>
+             * <p>The default configurations of the agent after this save operation. Sessions and single-turn prompts can overwrite the settings by field.</p>
+             */
+            public Builder initialConfigOptions(InitialConfigOptions initialConfigOptions) {
+                this.initialConfigOptions = initialConfigOptions;
+                return this;
+            }
+
+            /**
+             * <p>The agent name.</p>
              * 
              * <strong>example:</strong>
              * <p>my-agent</p>
@@ -554,7 +680,7 @@ public class CreateAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved skill references. Official skills return a fixed PackageVersion after the agent is published.</p>
+             * <p>The associated skills.</p>
              */
             public Builder skills(java.util.List<Skills> skills) {
                 this.skills = skills;

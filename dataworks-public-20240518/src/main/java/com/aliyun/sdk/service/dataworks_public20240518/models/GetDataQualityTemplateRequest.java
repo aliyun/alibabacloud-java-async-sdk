@@ -82,10 +82,10 @@ public class GetDataQualityTemplateRequest extends Request {
         }
 
         /**
-         * <p>The data quality rule template ID.</p>
+         * <p>The ID of the data quality rule template. You can use the <code>Id</code> returned when the template is created, or obtain it from <code>PageInfo.DataQualityTemplates[].Id</code> in the response of <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityTemplates">ListDataQualityTemplates</a>.</p>
          * 
          * <strong>example:</strong>
-         * <p>a7ef0634-20ec-4a7c-a214-54020f91XXXX</p>
+         * <p>USER_DEFINED:2001</p>
          */
         public Builder id(String id) {
             this.putQueryParameter("Id", id);

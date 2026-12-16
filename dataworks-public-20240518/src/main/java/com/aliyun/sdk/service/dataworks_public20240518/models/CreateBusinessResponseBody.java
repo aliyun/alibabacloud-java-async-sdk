@@ -119,7 +119,7 @@ public class CreateBusinessResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the business process.</p>
+         * <p>The ID of the workflow.</p>
          * 
          * <strong>example:</strong>
          * <p>100001</p>
@@ -130,12 +130,7 @@ public class CreateBusinessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code. Description:</p>
-         * <ul>
-         * <li>If the request was successful, this parameter is not returned.</li>
-         * <li>If the request failed, this parameter is returned.</li>
-         * </ul>
-         * <p>For more information, see the error codes in this topic.</p>
+         * <p>The error code. The <code>ErrorCode</code> field is returned only when the request fails. For details, see the error code list for this operation.</p>
          * 
          * <strong>example:</strong>
          * <p>Invalid.Tenant.ConnectionNotExists</p>
@@ -168,7 +163,7 @@ public class CreateBusinessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the request. You can use this ID to troubleshoot issues.</p>
+         * <p>The unique ID of the request. You can use the ID to troubleshoot issues when an error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>0000-ABCD-EFG****</p>
@@ -179,10 +174,10 @@ public class CreateBusinessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Specifies whether the call was successful. Valid values:</p>
          * <ul>
-         * <li>true: The request was successful.</li>
-         * <li>false: The request failed.</li>
+         * <li>true: The call was successful.</li>
+         * <li>false: The call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

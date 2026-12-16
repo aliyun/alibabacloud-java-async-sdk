@@ -82,7 +82,7 @@ public class GetDataQualityScanRequest extends Request {
         }
 
         /**
-         * <p>The ID of the monitor.</p>
+         * <p>The ID of the data quality scan. You can obtain the ID from the PageInfo.DataQualityScans[].Id parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans">ListDataQualityScans</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>

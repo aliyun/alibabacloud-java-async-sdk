@@ -111,7 +111,7 @@ public class ListUpstreamTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The instance ID.</p>
+         * <p>The task instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

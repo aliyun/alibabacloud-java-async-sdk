@@ -39,6 +39,10 @@ public class CreateSkillRequest extends Request {
     private String name;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("PublishImmediately")
+    private Boolean publishImmediately;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("SkillMdOverride")
     private String skillMdOverride;
 
@@ -61,6 +65,7 @@ public class CreateSkillRequest extends Request {
         this.description = builder.description;
         this.extra = builder.extra;
         this.name = builder.name;
+        this.publishImmediately = builder.publishImmediately;
         this.skillMdOverride = builder.skillMdOverride;
         this.versionNote = builder.versionNote;
         this.visibility = builder.visibility;
@@ -116,6 +121,13 @@ public class CreateSkillRequest extends Request {
     }
 
     /**
+     * @return publishImmediately
+     */
+    public Boolean getPublishImmediately() {
+        return this.publishImmediately;
+    }
+
+    /**
      * @return skillMdOverride
      */
     public String getSkillMdOverride() {
@@ -149,6 +161,7 @@ public class CreateSkillRequest extends Request {
         private String description; 
         private java.util.Map<String, ?> extra; 
         private String name; 
+        private Boolean publishImmediately; 
         private String skillMdOverride; 
         private String versionNote; 
         private String visibility; 
@@ -165,6 +178,7 @@ public class CreateSkillRequest extends Request {
             this.description = request.description;
             this.extra = request.extra;
             this.name = request.name;
+            this.publishImmediately = request.publishImmediately;
             this.skillMdOverride = request.skillMdOverride;
             this.versionNote = request.versionNote;
             this.visibility = request.visibility;
@@ -181,7 +195,7 @@ public class CreateSkillRequest extends Request {
         }
 
         /**
-         * <p>The downloadable URL (HTTP or HTTPS) of the bundle.zip file. This parameter and SkillMdOverride are mutually exclusive.</p>
+         * <p>The <strong>download URL of bundle.zip</strong> (HTTP or HTTPS). This parameter and SkillMdOverride are mutually exclusive.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/skill.zip">https://example.com/skill.zip</a></p>
@@ -193,7 +207,7 @@ public class CreateSkillRequest extends Request {
         }
 
         /**
-         * <p>The description of the skill.</p>
+         * <p>The <strong>skill description</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>Data analytics skill</p>
@@ -218,7 +232,7 @@ public class CreateSkillRequest extends Request {
         }
 
         /**
-         * <p>The name of the skill. The name must be unique within the current account.</p>
+         * <p>The <strong>skill name</strong>, which must be unique within the current account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -231,7 +245,19 @@ public class CreateSkillRequest extends Request {
         }
 
         /**
-         * <p>The body of the SKILL.md file. This parameter and BundleUrl are mutually exclusive. If you do not provide a bundle, use this field to create a lightweight skill that contains only the SKILL.md file.</p>
+         * <p>Specifies whether to publish the current skill version immediately after saving. If this parameter is omitted, set to null, or set to false, only a draft is saved. If this parameter is set to true, the existing publish validation is reused to publish the exact saved version. If the publication fails, the saved draft is retained and the original error is returned. Call GetSkill to read the data back before retrying.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder publishImmediately(Boolean publishImmediately) {
+            this.putBodyParameter("PublishImmediately", publishImmediately);
+            this.publishImmediately = publishImmediately;
+            return this;
+        }
+
+        /**
+         * <p>The body of SKILL.md. This parameter and BundleUrl are mutually exclusive. If you do not provide a bundle, use this field to create a lightweight skill that contains only SKILL.md.</p>
          * 
          * <strong>example:</strong>
          * <hr>
@@ -247,7 +273,7 @@ public class CreateSkillRequest extends Request {
         }
 
         /**
-         * <p>The release notes of the version.</p>
+         * <p>The <strong>version note</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>Initial version</p>
@@ -259,7 +285,7 @@ public class CreateSkillRequest extends Request {
         }
 
         /**
-         * <p>The visibility level. Valid values: TENANT: visible within the account. PROJECT: visible to specified projects. USER: visible to specified users.</p>
+         * <p>The <strong>visibility level</strong>. TENANT: visible to the tenant. PROJECT: visible to specified projects. USER: visible to specified users.</p>
          * 
          * <strong>example:</strong>
          * <p>TENANT</p>
@@ -271,7 +297,7 @@ public class CreateSkillRequest extends Request {
         }
 
         /**
-         * <p>The visibility scope. Specify the corresponding field based on the value of Visibility.</p>
+         * <p>The visibility scope. The corresponding field is used based on the value of Visibility.</p>
          */
         public Builder visibilityScope(VisibilityScope visibilityScope) {
             String visibilityScopeShrink = shrink(visibilityScope, "VisibilityScope", "json");
@@ -340,7 +366,7 @@ public class CreateSkillRequest extends Request {
             } 
 
             /**
-             * <p>The IDs of the projects in which the skill is visible. This field takes effect when Visibility is set to PROJECT.</p>
+             * <p>The list of visible project IDs. This parameter takes effect when Visibility is set to PROJECT.</p>
              */
             public Builder projectIds(java.util.List<String> projectIds) {
                 this.projectIds = projectIds;
@@ -348,7 +374,7 @@ public class CreateSkillRequest extends Request {
             }
 
             /**
-             * <p>The IDs of the users who can see the skill. This field takes effect when Visibility is set to USER.</p>
+             * <p>The list of visible user IDs. This parameter takes effect when Visibility is set to USER.</p>
              */
             public Builder userIds(java.util.List<String> userIds) {
                 this.userIds = userIds;

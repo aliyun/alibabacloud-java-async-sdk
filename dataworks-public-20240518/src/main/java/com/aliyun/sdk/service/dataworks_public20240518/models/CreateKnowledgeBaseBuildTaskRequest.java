@@ -228,7 +228,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
         }
 
         /**
-         * <p>The idempotency token for the creation request.</p>
+         * <p>The client token that is used to ensure the idempotence of the creation request.</p>
          * 
          * <strong>example:</strong>
          * <p>task-create-001</p>
@@ -264,7 +264,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
         }
 
         /**
-         * <p>Specifies the input scope by selecting projects, entities, sources, or files based on the type.</p>
+         * <p>The input scope, which includes projects, entities, sources, or files selected based on the task type.</p>
          * <p>This parameter is required.</p>
          */
         public Builder input(Input input) {
@@ -275,7 +275,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
         }
 
         /**
-         * <p>The ID of the knowledge base to which the task belongs.</p>
+         * <p>The ID of the knowledge base that the task belongs to.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -337,7 +337,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
         }
 
         /**
-         * <p>The manual or periodic trigger configuration.</p>
+         * <p>The trigger configuration, which can be manual or periodic.</p>
          */
         public Builder trigger(Trigger trigger) {
             String triggerShrink = shrink(trigger, "Trigger", "json");
@@ -347,7 +347,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
         }
 
         /**
-         * <p>The available build types.</p>
+         * <p>The supported build types.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -419,7 +419,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
             } 
 
             /**
-             * <p>The metadata entity ID returned by Data Map. The client must pass this value as is and must not concatenate database, schema, or table identifiers.</p>
+             * <p>The metadata entity ID returned by Data Map. The client must pass this ID as is and must not concatenate database, schema, or table identifiers.</p>
              * 
              * <strong>example:</strong>
              * <p>maxcompute-table:::project_name:schema_name:table_name</p>
@@ -430,7 +430,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
             }
 
             /**
-             * <p>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.</p>
+             * <p>The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this value by using the Data Map identity. The presence of an enumerated value does not guarantee that all engines support it.</p>
              * 
              * <strong>example:</strong>
              * <p>TABLE</p>
@@ -539,7 +539,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
             } 
 
             /**
-             * <p>The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The list cannot be empty and must contain unique values.</p>
+             * <p>The Data Map entities, such as databases, schemas, and tables, selected for data asset-scoped building. The list cannot be empty and must contain unique values.</p>
              */
             public Builder entities(java.util.List<Entities> entities) {
                 this.entities = entities;
@@ -547,7 +547,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
             }
 
             /**
-             * <p>Required when building from document objects in the current knowledge base. The list cannot be empty and must contain unique values. Each item is the KnowledgeObjectId of a DOCUMENT type object in the current knowledge base. This parameter cannot be mixed with SourceIds for external connector synchronization scopes.</p>
+             * <p>The IDs of the knowledge objects. This parameter is required, cannot be empty, and must contain unique values when building from document objects in the current knowledge base. Each item is the KnowledgeObjectId of a DOCUMENT type object in the current knowledge base. This parameter cannot be mixed with SourceIds for external connector synchronization scopes.</p>
              */
             public Builder knowledgeObjectIds(java.util.List<String> knowledgeObjectIds) {
                 this.knowledgeObjectIds = knowledgeObjectIds;
@@ -555,7 +555,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
             }
 
             /**
-             * <p>The IDs of the DataWorks workspaces selected for workspace-scoped builds. The list cannot be empty and must contain unique values.</p>
+             * <p>The IDs of the DataWorks workspaces selected for workspace-scoped building. The list cannot be empty and must contain unique values.</p>
              */
             public Builder projectIds(java.util.List<Long> projectIds) {
                 this.projectIds = projectIds;
@@ -641,7 +641,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
             } 
 
             /**
-             * <p>The Builder compute specifications. Valid values: 4 to 16. If this parameter is omitted during creation, the default value is 4. The actual valid value is returned in read operations.</p>
+             * <p>The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -652,7 +652,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
             }
 
             /**
-             * <p>The ID of the DataWorks resource group used by the actual Builder nodes. The server validates that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.</p>
+             * <p>The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-001</p>
@@ -735,7 +735,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
             } 
 
             /**
-             * <p>The DataWorks scheduling cron expression. This parameter is provided only when the mode is set to PERIODIC.</p>
+             * <p>The cron expression for DataWorks scheduling. This parameter is only provided when the trigger mode is PERIODIC.</p>
              * 
              * <strong>example:</strong>
              * <p>0 0 2 * * ?</p>
@@ -746,7 +746,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable or disable automatic periodic triggering. This parameter is provided only when the mode is set to PERIODIC and does not indicate the instance status.</p>
+             * <p>Specifies whether to enable or disable automatic periodic triggering. This parameter is only provided when the trigger mode is PERIODIC and does not indicate the instance status.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -754,7 +754,7 @@ public class CreateKnowledgeBaseBuildTaskRequest extends Request {
             }
 
             /**
-             * <p>The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.</p>
+             * <p>The trigger mode. Valid values: <code>MANUAL</code> and <code>PERIODIC</code>. Manual tasks do not create instances automatically.</p>
              * 
              * <strong>example:</strong>
              * <p>MANUAL</p>

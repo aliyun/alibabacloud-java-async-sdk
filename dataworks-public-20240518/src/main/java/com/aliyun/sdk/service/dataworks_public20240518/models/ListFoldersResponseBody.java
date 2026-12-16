@@ -119,7 +119,7 @@ public class ListFoldersResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of folders that meet the specified conditions.</p>
+         * <p>The list of folders that meet the query conditions.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -160,7 +160,7 @@ public class ListFoldersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use this ID to troubleshoot issues.</p>
+         * <p>The request ID. You can use the ID to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>0000-ABCD-****</p>

@@ -152,7 +152,11 @@ public class UpdateAlertRuleRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the rule.</p>
+         * <p>Specifies whether to enable the alert rule. This parameter is required. Valid values:</p>
+         * <ul>
+         * <li>true: Enabled.</li>
+         * <li>false: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -164,7 +168,7 @@ public class UpdateAlertRuleRequest extends Request {
         }
 
         /**
-         * <p>The rule ID.</p>
+         * <p>The ID of the alert rule to update. You can obtain the ID from the PagingInfo.AlertRules[].Id parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAlertRules">ListAlertRules</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>105412</p>
@@ -176,7 +180,7 @@ public class UpdateAlertRuleRequest extends Request {
         }
 
         /**
-         * <p>The name of the rule.</p>
+         * <p>The name of the alert rule. This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>collection_name</p>
@@ -188,7 +192,7 @@ public class UpdateAlertRuleRequest extends Request {
         }
 
         /**
-         * <p>The configuration for the alert notification.</p>
+         * <p>The alert notification configuration.</p>
          */
         public Builder notification(Notification notification) {
             String notificationShrink = shrink(notification, "Notification", "json");
@@ -198,7 +202,7 @@ public class UpdateAlertRuleRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud account used by the owner of the rule.</p>
+         * <p>The UID of the Alibaba Cloud account of the alert rule owner. This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>193379****</p>
@@ -210,7 +214,7 @@ public class UpdateAlertRuleRequest extends Request {
         }
 
         /**
-         * <p>The alert triggering condition.</p>
+         * <p>The condition that triggers the alert. This parameter is required.</p>
          */
         public Builder triggerCondition(TriggerCondition triggerCondition) {
             String triggerConditionShrink = shrink(triggerCondition, "TriggerCondition", "json");
@@ -292,7 +296,7 @@ public class UpdateAlertRuleRequest extends Request {
             } 
 
             /**
-             * <p>The additional configuration of the alert recipient. If the ReceiverType parameter is set to DingdingUrl, you can set this parameter to {&quot;atAll&quot;:true} to remind all members in a DingTalk group.</p>
+             * <p>The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to <code>{&quot;atAll&quot;:true}</code> to mention all members.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;atAll&quot;:true}</p>
@@ -303,13 +307,13 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The type of the alert recipient. Valid valves:</p>
+             * <p>The alert recipient type. Valid values:</p>
              * <ul>
-             * <li>AliUid: Alibaba Cloud account ID.</li>
-             * <li>ShiftSchedule: the personnel in a shift schedule.</li>
-             * <li>TaskOwner: the task owner. The task owner can receive custom alerts and event alerts.</li>
-             * <li>Owner: the baseline owner. The baseline owner can receive baseline alerts.</li>
-             * <li>WebhookUrl: URL of a custom webhook.</li>
+             * <li>AliUid: Alibaba Cloud UID.</li>
+             * <li>ShiftSchedule: Shift schedule.</li>
+             * <li>TaskOwner: Node owner. This value applies to custom alerting and event alerting.</li>
+             * <li>Owner: Owner. This value applies to baseline alerting.</li>
+             * <li>WebhookUrl: Custom webhook URL.</li>
              * <li>DingdingUrl: DingTalk webhook URL.</li>
              * <li>FeishuUrl: Lark webhook URL.</li>
              * <li>WeixinUrl: WeCom webhook URL.</li>
@@ -324,7 +328,7 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The alert recipients.</p>
+             * <p>The values of the alert recipients.</p>
              */
             public Builder receiverValues(java.util.List<String> receiverValues) {
                 this.receiverValues = receiverValues;
@@ -443,7 +447,7 @@ public class UpdateAlertRuleRequest extends Request {
             } 
 
             /**
-             * <p>The alert notification channels.</p>
+             * <p>The list of alert channels.</p>
              */
             public Builder channels(java.util.List<String> channels) {
                 this.channels = channels;
@@ -451,7 +455,7 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The interval at which an alert notification is sent. Unit: minutes. Valid values: [5,10000].</p>
+             * <p>The alert interval. Unit: minutes. Valid values: 5 to 10000.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -462,7 +466,7 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of times an alert notification can be sent within a calendar day. Valid values: [1, 10000].</p>
+             * <p>The maximum number of alerts per calendar day. Valid values: 1 to 10000.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -481,10 +485,10 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The end time for silence. The time is in the HH:mm:ss format.</p>
+             * <p>The end time of the alert silence period. Use the 24-hour clock. Format: <code>HH:mm</code>.</p>
              * 
              * <strong>example:</strong>
-             * <p>00:00:00</p>
+             * <p>23:00</p>
              */
             public Builder silenceEndTime(String silenceEndTime) {
                 this.silenceEndTime = silenceEndTime;
@@ -492,10 +496,10 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The start time for silence. The time is in the HH:mm:ss format.</p>
+             * <p>The start time of the alert silence period. Use the 24-hour clock. Format: <code>HH:mm</code>.</p>
              * 
              * <strong>example:</strong>
-             * <p>00:00:00</p>
+             * <p>22:00</p>
              */
             public Builder silenceStartTime(String silenceStartTime) {
                 this.silenceStartTime = silenceStartTime;
@@ -562,7 +566,7 @@ public class UpdateAlertRuleRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the scheduling cycle of the instance. Valid values: [1,288].</p>
+             * <p>The cycle ID. Valid values: 1 to 288.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -573,7 +577,7 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The latest completion time of the instance within the scheduling cycle. The time is in the hh:mm format. Valid values of hh: [0,47]. Valid values of mm: [0,59].</p>
+             * <p>The deadline for completion, in <code>hh:mm</code> format. Valid values for <code>hh</code>: 0 to 47. Valid values for <code>mm</code>: 0 to 59.</p>
              * 
              * <strong>example:</strong>
              * <p>01:00</p>
@@ -630,7 +634,7 @@ public class UpdateAlertRuleRequest extends Request {
             } 
 
             /**
-             * <p>The configurations of the scheduling cycle and timeout period of the instance.</p>
+             * <p>The list of cycle and time configurations.</p>
              */
             public Builder cycleAndTime(java.util.List<CycleAndTime> cycleAndTime) {
                 this.cycleAndTime = cycleAndTime;
@@ -697,7 +701,7 @@ public class UpdateAlertRuleRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to trigger an alert if a batch task is automatically rerun upon a failure.</p>
+             * <p>Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -708,7 +712,7 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The IDs of the real-time computing tasks. This parameter is required when you monitor real-time computing tasks.</p>
+             * <p>The IDs of the real-time computing tasks to monitor.</p>
              */
             public Builder streamTaskIds(java.util.List<Long> streamTaskIds) {
                 this.streamTaskIds = streamTaskIds;
@@ -762,7 +766,7 @@ public class UpdateAlertRuleRequest extends Request {
             } 
 
             /**
-             * <p>The maximum number of instances on which an error occurs. Valid values: [1,10000].</p>
+             * <p>The number of task instances with errors. Valid values: 1 to 10000.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -819,7 +823,7 @@ public class UpdateAlertRuleRequest extends Request {
             } 
 
             /**
-             * <p>The maximum percentage of instances on which an error occurs in the workspace to the total number of instances. Valid values: [1-100].</p>
+             * <p>The percentage of instances with errors. Valid values: 1 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -889,7 +893,7 @@ public class UpdateAlertRuleRequest extends Request {
             } 
 
             /**
-             * <p>The maximum percentage of fluctuation in the number of auto triggered node instances that are generated in your workspace. Valid values: [1-100].</p>
+             * <p>The percentage of fluctuation in the number of transferred instances. Valid values: 1 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -900,14 +904,11 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The way in which the number of auto triggered node instances that are generated in your workspace fluctuates. Valid values:</p>
+             * <p>The type of fluctuation in the number of transferred instances. Valid values:</p>
              * <ul>
-             * <li><p>abs: the absolute value. The number of instances increases or decreases.</p>
-             * </li>
-             * <li><p>increase: The number of instances increases.</p>
-             * </li>
-             * <li><p>decrease: The number of instances decreases.</p>
-             * </li>
+             * <li>abs: Absolute value.</li>
+             * <li>increase: Increase.</li>
+             * <li>decrease: Decrease.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1022,7 +1023,7 @@ public class UpdateAlertRuleRequest extends Request {
             } 
 
             /**
-             * <p>The latest completion time of the instance. The period is in the hh:mm format. Valid values of hh: [0,47]. Valid values of mm: [0,59].</p>
+             * <p>The deadline for completion, in <code>hh:mm</code> format. Valid values for <code>hh</code>: 0 to 47. Valid values for <code>mm</code>: 0 to 59.</p>
              * 
              * <strong>example:</strong>
              * <p>12:00</p>
@@ -1157,7 +1158,7 @@ public class UpdateAlertRuleRequest extends Request {
             } 
 
             /**
-             * <p>The configuration for an alert of the CycleUnfinished type.</p>
+             * <p>The settings for alerts when a cycle has not finished.</p>
              */
             public Builder cycleUnfinished(CycleUnfinished cycleUnfinished) {
                 this.cycleUnfinished = cycleUnfinished;
@@ -1165,7 +1166,7 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The configuration for an alert of the Error type.</p>
+             * <p>The alert configuration for error alerting.</p>
              */
             public Builder error(Error error) {
                 this.error = error;
@@ -1173,7 +1174,7 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The configuration for an alert of the InstanceErrorCount type.</p>
+             * <p>The alert configuration for node instance error count alerting.</p>
              */
             public Builder instanceErrorCount(InstanceErrorCount instanceErrorCount) {
                 this.instanceErrorCount = instanceErrorCount;
@@ -1181,7 +1182,7 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The configuration for an alert of the InstanceErrorPercentage type.</p>
+             * <p>The alert configuration for node instance error percentage alerting.</p>
              */
             public Builder instanceErrorPercentage(InstanceErrorPercentage instanceErrorPercentage) {
                 this.instanceErrorPercentage = instanceErrorPercentage;
@@ -1189,7 +1190,7 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The configuration for an alert of the InstanceTransferFluctuate type.</p>
+             * <p>The alert configuration for transferred instance fluctuation alerting.</p>
              */
             public Builder instanceTransferFluctuate(InstanceTransferFluctuate instanceTransferFluctuate) {
                 this.instanceTransferFluctuate = instanceTransferFluctuate;
@@ -1197,7 +1198,7 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The configuration for an alert of the Timeout type.</p>
+             * <p>The alert configuration for timeout alerting.</p>
              */
             public Builder timeout(Timeout timeout) {
                 this.timeout = timeout;
@@ -1205,7 +1206,7 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The configuration for an alert of the UnFinished type.</p>
+             * <p>The settings for alerts when an instance has not finished.</p>
              */
             public Builder unFinished(UnFinished unFinished) {
                 this.unFinished = unFinished;
@@ -1285,7 +1286,7 @@ public class UpdateAlertRuleRequest extends Request {
             } 
 
             /**
-             * <p>The nodes that are not to be monitored.</p>
+             * <p>The whitelist of monitored tasks.</p>
              */
             public Builder allowTasks(java.util.List<Long> allowTasks) {
                 this.allowTasks = allowTasks;
@@ -1293,7 +1294,7 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The IDs of monitored objects.</p>
+             * <p>The list of monitored object IDs.</p>
              */
             public Builder ids(java.util.List<Long> ids) {
                 this.ids = ids;
@@ -1301,12 +1302,12 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The type of the monitored objects. Valid values:</p>
+             * <p>The monitored object type. Valid values:</p>
              * <ul>
-             * <li>Task: node</li>
-             * <li>Baseline: baseline</li>
-             * <li>Project: workspace</li>
-             * <li>BizProcess: workflow</li>
+             * <li>Task: Node.</li>
+             * <li>Baseline: Baseline.</li>
+             * <li>Project: Workspace.</li>
+             * <li>BizProcess: Business flow.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1390,7 +1391,7 @@ public class UpdateAlertRuleRequest extends Request {
             } 
 
             /**
-             * <p>The extended information about the rule. This parameter is required for specific types of alerts.</p>
+             * <p>The extension information. This parameter is required for specific trigger conditions.</p>
              */
             public Builder extension(Extension extension) {
                 this.extension = extension;
@@ -1398,7 +1399,7 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The monitored objects.</p>
+             * <p>The monitored object.</p>
              */
             public Builder target(Target target) {
                 this.target = target;
@@ -1406,25 +1407,23 @@ public class UpdateAlertRuleRequest extends Request {
             }
 
             /**
-             * <p>The alert type. Valid values:</p>
+             * <p>The type of the trigger condition. The value is case-sensitive. Valid values:</p>
              * <ul>
-             * <li>Finished: An instance finishes running.</li>
-             * <li>UnFinished: An instance does not finish running before a specified point in time.</li>
-             * <li>Error: An error occurs on an instance.</li>
-             * <li>CycleUnfinished: An instance does not finish running as expected within a specific cycle.</li>
-             * <li>Timeout: An instance times out.</li>
-             * <li>InstanceTransferComplete: An instance is generated by the auto triggered node.</li>
-             * <li>InstanceTransferFluctuate: The number of generated instances fluctuates.</li>
-             * <li>ExhaustedError: An error persists after an instance is automatically rerun.</li>
-             * <li>InstanceKeyword: An instance with errors contains specified keywords.</li>
-             * <li>InstanceErrorCount: The number of instances on which an error occurs reaches a specified threshold.</li>
-             * <li>InstanceErrorPercentage: The proportion of instances on which an error occurs in the workspace to the total number of instances reaches a specified threshold.</li>
-             * <li>ResourceGroupPercentage: The usage rate of the resource group reaches a specified threshold.</li>
-             * <li>ResourceGroupWaitCount: The number of instances that are waiting for resources in the resource group reaches a specified threshold.</li>
+             * <li>Finished: The instance is completed.</li>
+             * <li>UnFinished: The instance is not completed.</li>
+             * <li>Error: An error occurs on the instance.</li>
+             * <li>CycleUnfinished: The instance cycle is not completed.</li>
+             * <li>Timeout: The instance times out.</li>
+             * <li>InstanceTransferComplete: The task is transferred to an instance.</li>
+             * <li>InstanceTransferFluctuate: The number of instances fluctuates.</li>
+             * <li>ExhaustedError: An error still occurs after automatic reruns.</li>
+             * <li>InstanceKeyword: The error instance contains a keyword.</li>
+             * <li>InstanceErrorCount: The number of error instances.</li>
+             * <li>InstanceErrorPercentage: The percentage of error instances.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>ERROR</p>
+             * <p>Error</p>
              */
             public Builder type(String type) {
                 this.type = type;

@@ -87,7 +87,7 @@ public class GetAgentSessionArtifactMetaRequest extends Request {
         } 
 
         /**
-         * <p>A client-provided ID that is echoed in the response.</p>
+         * <p>The ID provided by the requester. This value is returned as-is.</p>
          * 
          * <strong>example:</strong>
          * <p>900335678024</p>
@@ -99,7 +99,7 @@ public class GetAgentSessionArtifactMetaRequest extends Request {
         }
 
         /**
-         * <p>The JSON-RPC version. The value is <code>2.0</code>.</p>
+         * <p>The JSON-RPC version. Fixed at 2.0.</p>
          * 
          * <strong>example:</strong>
          * <p>2.0</p>
@@ -111,7 +111,7 @@ public class GetAgentSessionArtifactMetaRequest extends Request {
         }
 
         /**
-         * <p>The container for business parameters.</p>
+         * <p>The business parameters.</p>
          */
         public Builder params(Params params) {
             String paramsShrink = shrink(params, "Params", "json");
@@ -180,7 +180,7 @@ public class GetAgentSessionArtifactMetaRequest extends Request {
             } 
 
             /**
-             * <p>The path of the artifact. Required.</p>
+             * <p>The artifact path. This parameter is required.</p>
              * 
              * <strong>example:</strong>
              * <p>mock/mock_report.md</p>
@@ -191,7 +191,7 @@ public class GetAgentSessionArtifactMetaRequest extends Request {
             }
 
             /**
-             * <p>The ID of the session. Required.</p>
+             * <p>The session ID. This parameter is required.</p>
              * 
              * <strong>example:</strong>
              * <p>sess_0f12abc34</p>

@@ -324,7 +324,7 @@ public class ListCodeReviewsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The creation time as a timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1793145600000</p>
@@ -346,7 +346,7 @@ public class ListCodeReviewsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The review description provided upon creation.</p>
+             * <p>The review description provided at creation.</p>
              * 
              * <strong>example:</strong>
              * <p>Code review</p>
@@ -357,7 +357,7 @@ public class ListCodeReviewsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the final approver. This field is empty if no approval decision has been made.</p>
+             * <p>The account ID of the final reviewer. This value is empty if the review has not been approved.</p>
              * 
              * <strong>example:</strong>
              * <p>209000000000000001</p>
@@ -368,7 +368,7 @@ public class ListCodeReviewsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique ID of the review.</p>
+             * <p>The unique identifier of the review.</p>
              * 
              * <strong>example:</strong>
              * <p>review-id</p>
@@ -379,7 +379,7 @@ public class ListCodeReviewsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The modification time as a timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1793145600000</p>
@@ -445,7 +445,7 @@ public class ListCodeReviewsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The approval time. This field is empty if no approval decision has been made.</p>
+             * <p>The review time. This value is empty if the review has not been approved. The value is a 13-digit UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1793145660000</p>

@@ -67,7 +67,7 @@ public class UploadAgentSessionFileResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The JSON-RPC response. Returns Result on success and Error on protocol errors.</p>
+         * <p>The JSON-RPC response. Returns Result upon success and Error upon a protocol error.</p>
          */
         public Builder jsonRpcResponse(JsonRpcResponse jsonRpcResponse) {
             this.jsonRpcResponse = jsonRpcResponse;
@@ -286,7 +286,7 @@ public class UploadAgentSessionFileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The expiration time of the current upload signature in ISO 8601 UTC string format. The trailing Z indicates UTC, and fractional seconds may be included. The signature is valid for 5 minutes. Signature expiration does not indicate that the staged object has been deleted.</p>
+             * <p>The expiration time of the current upload signature, represented as an ISO 8601 UTC string. The trailing Z indicates UTC, and fractional seconds may be included. The signature is valid for 5 minutes. Signature expiration does not indicate that the staged object is deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-12T09:46:33.477365753Z</p>
@@ -297,7 +297,7 @@ public class UploadAgentSessionFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>All signed request headers that must be included in the PUT request. The names and values must be used exactly as provided. This includes Content-Type, Content-MD5, Content-Length, x-oss-object-acl, and x-oss-forbid-overwrite.</p>
+             * <p>All signed request headers that must be included in the PUT request. The names and values must be used exactly as returned. This includes Content-Type, Content-MD5, Content-Length, x-oss-object-acl, and x-oss-forbid-overwrite.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Content-Type&quot;:&quot;application/octet-stream&quot;,&quot;Content-MD5&quot;:&quot;sZRqySSS0jR8YjW00mERhA==&quot;,&quot;Content-Length&quot;:&quot;6&quot;,&quot;x-oss-object-acl&quot;:&quot;private&quot;,&quot;x-oss-forbid-overwrite&quot;:&quot;true&quot;}</p>
@@ -308,7 +308,7 @@ public class UploadAgentSessionFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The complete signed HTTPS PUT URL returned by prepare, which must be used exactly as provided for the upload. The example displayed for this field does not contain a valid signature. The actual request must use the complete signed URL returned by the current prepare call.</p>
+             * <p>The complete signed HTTPS PUT URL returned by the prepare stage. It must be used exactly as returned for the upload. The example displayed for this field does not contain a valid signature. For actual requests, use the value returned in the current call.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://attachments.example.test/signed">https://attachments.example.test/signed</a></p>
@@ -430,7 +430,7 @@ public class UploadAgentSessionFileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The attachment identifier.</p>
+             * <p>The ID of the attachment.</p>
              * 
              * <strong>example:</strong>
              * <p>bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</p>
@@ -452,7 +452,7 @@ public class UploadAgentSessionFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The relative path in the session working directory.</p>
+             * <p>The relative path in the working directory of the session.</p>
              * 
              * <strong>example:</strong>
              * <p>upload/session_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.csv</p>
@@ -463,7 +463,7 @@ public class UploadAgentSessionFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time-limited object storage signature returned by prepare.</p>
+             * <p>The time-limited Object Storage Service (OSS) signature returned by the prepare stage.</p>
              */
             public Builder signature(Signature signature) {
                 this.signature = signature;
@@ -471,7 +471,7 @@ public class UploadAgentSessionFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of file bytes saved in the instance.</p>
+             * <p>The number of bytes of the file saved in the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>6</p>
@@ -482,7 +482,7 @@ public class UploadAgentSessionFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The staged upload identifier issued by prepare.</p>
+             * <p>The staged upload ID issued by the prepare stage.</p>
              * 
              * <strong>example:</strong>
              * <p>bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</p>
@@ -591,7 +591,7 @@ public class UploadAgentSessionFileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The JSON-RPC fault message. This field is not returned on success.</p>
+             * <p>The JSON-RPC fault message. This field is not returned upon success.</p>
              */
             public Builder error(Error error) {
                 this.error = error;
@@ -599,7 +599,7 @@ public class UploadAgentSessionFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JSON-RPC correlation identifier for the current request, which is passed by the caller and returned as is.</p>
+             * <p>The JSON-RPC correlation ID for the current request. It is passed by the caller and returned exactly as passed.</p>
              * 
              * <strong>example:</strong>
              * <p>attachment-rpc-001</p>
@@ -621,7 +621,7 @@ public class UploadAgentSessionFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Issues the staged upload URL or returns the attachment information after writing to the instance.</p>
+             * <p>Issues a staged upload URL or returns the attachment information after the file is written to the instance.</p>
              */
             public Builder result(Result result) {
                 this.result = result;
@@ -629,7 +629,7 @@ public class UploadAgentSessionFileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The response time as a UNIX timestamp in milliseconds.</p>
+             * <p>The response time, represented as a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1789549200000</p>

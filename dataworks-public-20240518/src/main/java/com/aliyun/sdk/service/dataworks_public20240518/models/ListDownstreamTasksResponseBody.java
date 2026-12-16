@@ -75,7 +75,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
+         * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>22C97E95-F023-56B5-8852-B1A77A17XXXX</p>
@@ -214,7 +214,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of compute units (CUs) consumed during task execution.</p>
+             * <p>The number of compute units (CUs) consumed during node execution.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -225,7 +225,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the image configured for task execution.</p>
+             * <p>The ID of the image configured for node execution.</p>
              * 
              * <strong>example:</strong>
              * <p>i-xxxxxx</p>
@@ -236,7 +236,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the scheduling resource group configured for task execution.</p>
+             * <p>The identifier of the scheduling resource group configured for node execution.</p>
              * 
              * <strong>example:</strong>
              * <p>S_res_group_524258031846018_1684XXXXXXXXX</p>
@@ -369,7 +369,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of periodic triggering. This parameter takes effect only when Type is set to Scheduler.</p>
+             * <p>The expiration time of cycle triggering. This parameter takes effect only when Type is set to Scheduler.</p>
              * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>9999-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
              * 
              * <strong>example:</strong>
@@ -381,7 +381,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution mode when the task is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:</p>
+             * <p>The execution mode when the trigger is fired. This parameter takes effect only when Type is set to Scheduler. Valid values:</p>
              * <ul>
              * <li>Pause: Paused.</li>
              * <li>Skip: Dry run.</li>
@@ -397,8 +397,8 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective time of periodic triggering. This parameter takes effect only when Type is set to Scheduler.</p>
-             * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>1970-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
+             * <p>The start time of the periodic trigger. This field applies when <code>Type</code> is set to <code>Scheduler</code>.</p>
+             * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, for example, <code>1970-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>1970-01-01 00:00:00</p>
@@ -422,8 +422,8 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             /**
              * <p>The trigger type. Valid values:</p>
              * <ul>
-             * <li>Scheduler: Triggered by a scheduling cycle.</li>
-             * <li>Manual: Manually triggered.</li>
+             * <li>Scheduler: Triggered by a scheduled cycle.</li>
+             * <li>Manual: Triggered manually.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -777,7 +777,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the user who created the task.</p>
+             * <p>The account ID of the user who created the node.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -822,7 +822,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique identifier of the task.</p>
+             * <p>The unique identifier of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -860,7 +860,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the user who updated the task.</p>
+             * <p>The account ID of the user who updated the node.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -882,7 +882,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the task owner.</p>
+             * <p>The account ID of the node owner.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -893,7 +893,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task priority. Valid values: 1 to 8.</p>
+             * <p>The node priority. Valid values: 1 to 8.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -915,7 +915,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The retry interval, in seconds.</p>
+             * <p>The retry time interval, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -926,11 +926,11 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rerun configuration of the task. Valid values:</p>
+             * <p>The rerun configuration of the node. Valid values:</p>
              * <ul>
-             * <li>AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.</li>
-             * <li>FailureAllowed: The task can be rerun only when it fails.</li>
-             * <li>AllAllowed: The task can be rerun regardless of whether it succeeds or fails.</li>
+             * <li>AllDenied: The node cannot be rerun regardless of whether it succeeds or fails.</li>
+             * <li>FailureAllowed: The node can be rerun only if it fails.</li>
+             * <li>AllAllowed: The node can be rerun regardless of whether it succeeds or fails.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -942,7 +942,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of retries. This parameter takes effect only when the task is configured to be rerunnable.</p>
+             * <p>The number of retries. This parameter takes effect only when the node is configured to be rerunnable.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -961,7 +961,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task execution timeout period, in seconds.</p>
+             * <p>The node execution timeout period, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3600</p>
@@ -972,7 +972,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger method of the task.</p>
+             * <p>The trigger mode of the node.</p>
              */
             public Builder trigger(Trigger trigger) {
                 this.trigger = trigger;
@@ -980,7 +980,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task type.</p>
+             * <p>The node type.</p>
              * 
              * <strong>example:</strong>
              * <p>ODPS_SQL</p>
@@ -991,7 +991,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workflow to which the task belongs.</p>
+             * <p>The ID of the workflow to which the node belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -1076,7 +1076,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the task.</p>
+             * <p>The detailed information of the node.</p>
              */
             public Builder task(Task task) {
                 this.task = task;
@@ -1213,7 +1213,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of compute units (CUs) consumed during task execution.</p>
+             * <p>The number of compute units (CUs) consumed during node execution.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -1224,7 +1224,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the image configured for task execution.</p>
+             * <p>The ID of the image configured for node execution.</p>
              * 
              * <strong>example:</strong>
              * <p>i-xxxxxx</p>
@@ -1235,7 +1235,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the scheduling resource group configured for task execution.</p>
+             * <p>The identifier of the scheduling resource group configured for node execution.</p>
              * 
              * <strong>example:</strong>
              * <p>S_res_group_524258031846018_1684XXXXXXXXX</p>
@@ -1368,7 +1368,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of periodic triggering. This parameter takes effect only when Type is set to Scheduler.</p>
+             * <p>The expiration time of cycle triggering. This parameter takes effect only when Type is set to Scheduler.</p>
              * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>9999-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
              * 
              * <strong>example:</strong>
@@ -1380,7 +1380,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The running mode when the task is triggered. This parameter takes effect only when Type is set to Scheduler.</p>
+             * <p>The running mode upon triggering. This parameter takes effect only when Type is set to Scheduler.</p>
              * 
              * <strong>example:</strong>
              * <p>Normal</p>
@@ -1391,8 +1391,8 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective time of periodic triggering. This parameter takes effect only when Type is set to Scheduler.</p>
-             * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>1970-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
+             * <p>The start time of the periodic trigger. This field applies when <code>Type</code> is set to <code>Scheduler</code>.</p>
+             * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, for example, <code>1970-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>1970-01-01 00:00:00</p>
@@ -1794,7 +1794,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the user who created the task.</p>
+             * <p>The account ID of the user who created the node.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -1839,7 +1839,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique identifier of the task.</p>
+             * <p>The unique identifier of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -1877,7 +1877,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the user who updated the task.</p>
+             * <p>The account ID of the user who updated the node.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -1899,7 +1899,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the task owner.</p>
+             * <p>The account ID of the node owner.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -1910,7 +1910,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task priority. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</p>
+             * <p>The node priority. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1943,7 +1943,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The retry interval, in seconds.</p>
+             * <p>The retry time interval, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -1954,7 +1954,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rerun configuration of the task.</p>
+             * <p>The rerun configuration of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>AllAllowed</p>
@@ -1965,7 +1965,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of retries. This parameter takes effect only when the task is configured to be rerunnable.</p>
+             * <p>The number of retries. This parameter takes effect only when the node is configured to be rerunnable.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1999,7 +1999,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task execution timeout period, in seconds.</p>
+             * <p>The node execution timeout period, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3600</p>
@@ -2010,7 +2010,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger method of the task.</p>
+             * <p>The trigger mode of the node.</p>
              */
             public Builder trigger(TasksTrigger trigger) {
                 this.trigger = trigger;
@@ -2018,7 +2018,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task type.</p>
+             * <p>The node type.</p>
              * 
              * <strong>example:</strong>
              * <p>ODPS_SQL</p>
@@ -2029,7 +2029,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workflow to which the task belongs.</p>
+             * <p>The ID of the workflow to which the node belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -2063,6 +2063,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
         private Integer pageSize;
 
         @com.aliyun.core.annotation.NameInMap("Tasks")
+        @Deprecated
         private java.util.List<Tasks> tasks;
 
         @com.aliyun.core.annotation.NameInMap("TotalCount")
@@ -2138,7 +2139,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of downstream tasks.</p>
+             * <p>The list of downstream nodes. Each item contains the node information and dependency type.</p>
              */
             public Builder downstreamTasks(java.util.List<DownstreamTasks> downstreamTasks) {
                 this.downstreamTasks = downstreamTasks;
@@ -2168,7 +2169,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> The list of tasks. Use DownstreamTasks instead.</p>
+             * <p><strong>[Deprecated]</strong> The list of nodes. Use DownstreamTasks instead.</p>
              */
             public Builder tasks(java.util.List<Tasks> tasks) {
                 this.tasks = tasks;
@@ -2176,7 +2177,7 @@ public class ListDownstreamTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries.</p>
+             * <p>The total number of downstream nodes for this node.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>

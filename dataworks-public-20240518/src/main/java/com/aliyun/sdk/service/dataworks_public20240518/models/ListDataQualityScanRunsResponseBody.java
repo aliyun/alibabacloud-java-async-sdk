@@ -155,7 +155,7 @@ public class ListDataQualityScanRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parameter value. You can use a scheduling time expression.</p>
+             * <p>The parameter value. A scheduling time expression can be used.</p>
              * 
              * <strong>example:</strong>
              * <p>$[yyyy-mm-dd-1]</p>
@@ -264,8 +264,7 @@ public class ListDataQualityScanRunsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The start time of the data quality monitoring run.</p>
-             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+             * <p>The creation time of the run record. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -276,8 +275,7 @@ public class ListDataQualityScanRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the data quality monitoring run.</p>
-             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+             * <p>The last update time of the run record. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -440,7 +438,7 @@ public class ListDataQualityScanRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries.</p>
+             * <p>The total number of data quality monitoring run records that meet the query conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>324</p>

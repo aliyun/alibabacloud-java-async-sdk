@@ -225,8 +225,7 @@ public class RerunWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The data timestamp specified for the manual workflow instance run, used for matching.</p>
-         * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+         * <p>The business date of the manual workflow instances to be filtered. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710239005403</p>
@@ -238,8 +237,7 @@ public class RerunWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The end trigger time (creation time) of the manual workflow instance used for matching. This parameter must be used together with StartTriggerTime.</p>
-         * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+         * <p>The end time of the creation time range used to filter manual workflow instances. This parameter must be used together with StartTriggerTime. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710239005403</p>
@@ -253,8 +251,8 @@ public class RerunWorkflowInstancesRequest extends Request {
         /**
          * <p>The project environment. Valid values:</p>
          * <ul>
-         * <li>Prod: Production.</li>
-         * <li>Dev: Development.</li>
+         * <li>Prod: production.</li>
+         * <li>Dev: development.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -267,7 +265,7 @@ public class RerunWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The matching conditions for the internal instances of the manual workflow instance.</p>
+         * <p>The filter conditions for the internal instances of the manual workflow instance.</p>
          */
         public Builder filter(Filter filter) {
             String filterShrink = shrink(filter, "Filter", "json");
@@ -277,7 +275,7 @@ public class RerunWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The list of manual workflow instance IDs used for matching.</p>
+         * <p>The list of manual workflow instance IDs to match.</p>
          */
         public Builder ids(java.util.List<Long> ids) {
             String idsShrink = shrink(ids, "Ids", "json");
@@ -287,7 +285,7 @@ public class RerunWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The name of the manual workflow used for fuzzy matching.</p>
+         * <p>The name of the manual workflow for fuzzy matching.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -299,7 +297,7 @@ public class RerunWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The project ID.</p>
+         * <p>The ID of the DataWorks workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -312,8 +310,7 @@ public class RerunWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The start trigger time (creation time) of the manual workflow instance used for matching. This parameter must be used together with EndTriggerTime.</p>
-         * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+         * <p>The start time of the creation time range used to filter manual workflow instances. This parameter must be used together with EndTriggerTime. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710239005403</p>
@@ -325,7 +322,7 @@ public class RerunWorkflowInstancesRequest extends Request {
         }
 
         /**
-         * <p>The running status of the manual workflow instance used for matching.</p>
+         * <p>The running status of the manual workflow instances to match.</p>
          * 
          * <strong>example:</strong>
          * <p>Failure</p>
@@ -339,7 +336,7 @@ public class RerunWorkflowInstancesRequest extends Request {
         /**
          * <p>The type of the workflow instance. Valid values:</p>
          * <ul>
-         * <li>ManualWorkflow: Manual workflow.</li>
+         * <li>ManualWorkflow: manual workflow.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -475,7 +472,7 @@ public class RerunWorkflowInstancesRequest extends Request {
             }
 
             /**
-             * <p>The task IDs of the internal tasks in the manual workflow used for matching.</p>
+             * <p>The IDs of the internal tasks in the manual workflow to match.</p>
              */
             public Builder taskIds(java.util.List<Long> taskIds) {
                 this.taskIds = taskIds;
@@ -483,7 +480,7 @@ public class RerunWorkflowInstancesRequest extends Request {
             }
 
             /**
-             * <p>The running statuses of the internal instances of the manual workflow instance used for matching.</p>
+             * <p>The running statuses of the internal instances of the manual workflow instance to match.</p>
              */
             public Builder taskInstanceStatuses(java.util.List<String> taskInstanceStatuses) {
                 this.taskInstanceStatuses = taskInstanceStatuses;
@@ -491,7 +488,7 @@ public class RerunWorkflowInstancesRequest extends Request {
             }
 
             /**
-             * <p>The name of the internal task in the manual workflow used for matching.</p>
+             * <p>The name of the internal task in the manual workflow to match.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -502,7 +499,7 @@ public class RerunWorkflowInstancesRequest extends Request {
             }
 
             /**
-             * <p>The types of the internal tasks in the manual workflow used for matching.</p>
+             * <p>The types of the internal tasks in the manual workflow to match.</p>
              */
             public Builder taskTypes(java.util.List<String> taskTypes) {
                 this.taskTypes = taskTypes;

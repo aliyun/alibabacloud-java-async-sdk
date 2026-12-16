@@ -98,7 +98,7 @@ public class AssociateProjectToImageRequest extends Request {
         }
 
         /**
-         * <p>The image ID.</p>
+         * <p>The ID of the image to associate with the workspace. Only custom images of the current tenant are supported. You can call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImages">ListImages</a> operation, select the target image where <code>Official=false</code> in <code>PagingInfo.ImageList[]</code>, and use the <code>Id</code> from the same record.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

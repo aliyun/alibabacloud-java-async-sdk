@@ -67,7 +67,7 @@ public class CreateDataQualityScanResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the created data source sharing rule, which is the unique identifier of the data source sharing rule.</p>
+         * <p>The ID of the created data quality monitor.</p>
          * 
          * <strong>example:</strong>
          * <p>676303114031776</p>

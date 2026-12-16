@@ -106,7 +106,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business error code returned when the request fails. This field is not returned when the request is successful.</p>
+         * <p>The business error code returned when the request fails. This field is not returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter</p>
@@ -117,7 +117,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The knowledge base information returned upon successful creation.</p>
+         * <p>The knowledge base information returned after the knowledge base is created.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -125,7 +125,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned when the request fails. This field is not returned when the request is successful.</p>
+         * <p>The error message returned when the request fails. This field is not returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>The request parameters are invalid</p>
@@ -136,7 +136,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the request. You can use this ID to troubleshoot issues.</p>
+         * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -304,7 +304,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The access role of the current caller for the knowledge base. Upon successful creation, the value is OWNER, which indicates the owner.</p>
+             * <p>The access role of the current caller for the knowledge base. If the knowledge base is created, the value is OWNER, which indicates the owner.</p>
              * 
              * <strong>example:</strong>
              * <p>OWNER</p>
@@ -315,7 +315,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the knowledge base. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The time when the knowledge base was created. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200000000</p>
@@ -329,7 +329,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
              * <p>The description of the knowledge base. This field may not be returned if it is not set.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sales metrics and business policies</p>
+             * <p>Sales metrics and business policy knowledge</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -348,7 +348,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time of the knowledge base. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The time when the knowledge base was last modified. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200000000</p>
@@ -370,7 +370,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DataWorks user ID of the knowledge base owner, which is determined by the server based on the caller identity.</p>
+             * <p>The DataWorks user ID of the knowledge base owner. The server determines this value based on the caller identity.</p>
              * 
              * <strong>example:</strong>
              * <p>1000000000000000</p>
@@ -381,7 +381,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the knowledge base. Upon successful creation, the value is ACTIVE, which indicates that the knowledge base is available for normal use.</p>
+             * <p>The status of the knowledge base. If the knowledge base is created, the value is ACTIVE, which indicates that the knowledge base is available for normal use.</p>
              * 
              * <strong>example:</strong>
              * <p>ACTIVE</p>

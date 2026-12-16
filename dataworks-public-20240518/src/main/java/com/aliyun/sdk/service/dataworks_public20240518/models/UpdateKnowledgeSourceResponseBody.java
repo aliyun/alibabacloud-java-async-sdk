@@ -106,7 +106,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business error code. You can use this code to determine the error type when the request fails.</p>
+         * <p>The business error code. You can use this code to determine the error type when a request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter</p>
@@ -117,7 +117,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business data returned when the request is successful.</p>
+         * <p>The business data returned upon success.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -125,7 +125,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned when the request fails.</p>
+         * <p>The secure error message returned when the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The request parameters are invalid</p>
@@ -136,7 +136,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. Use it to troubleshoot issues.</p>
+         * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -200,7 +200,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The DataWorks data source ID. The server uses this ID to resolve the associated workspace, environment, and data source type.</p>
+             * <p>The ID of the DataWorks data source. The server uses this ID to resolve the associated workspace, environment, and data source type.</p>
              * 
              * <strong>example:</strong>
              * <p>12345</p>
@@ -270,7 +270,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The application ID of Feishu or Lark. This is not the AppSecret.</p>
+             * <p>The ID of the Feishu or Lark application. This is not the AppSecret.</p>
              * 
              * <strong>example:</strong>
              * <p>app-001</p>
@@ -348,7 +348,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The application ID of Feishu or Lark. This is not the AppSecret.</p>
+             * <p>The ID of the Feishu or Lark application. This is not the AppSecret.</p>
              * 
              * <strong>example:</strong>
              * <p>app-001</p>
@@ -426,7 +426,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The application ID of Feishu or Lark. This is not the AppSecret.</p>
+             * <p>The ID of the Feishu or Lark application. This is not the AppSecret.</p>
              * 
              * <strong>example:</strong>
              * <p>app-001</p>
@@ -504,7 +504,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The identity of the shared space.</p>
+             * <p>The ID of the shared space.</p>
              * 
              * <strong>example:</strong>
              * <p>space-001</p>
@@ -518,7 +518,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
              * <p>The display name verified by the server. This field is not used for identity verification.</p>
              * 
              * <strong>example:</strong>
-             * <p>R&amp;D knowledge</p>
+             * <p>R&amp;D Knowledge</p>
              */
             public Builder spaceName(String spaceName) {
                 this.spaceName = spaceName;
@@ -585,7 +585,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The WeCom bot ID.</p>
+             * <p>The ID of the WeCom bot.</p>
              * 
              * <strong>example:</strong>
              * <p>bot-001</p>
@@ -746,7 +746,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
              * <p>The name of the team. This is read-only display information.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sample team</p>
+             * <p>Sample Team</p>
              */
             public Builder teamName(String teamName) {
                 this.teamName = teamName;
@@ -932,7 +932,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. This value cannot be changed after creation.</p>
+             * <p>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The value cannot be changed after creation.</p>
              * 
              * <strong>example:</strong>
              * <p>WECOM</p>
@@ -951,7 +951,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DingTalk configuration. This parameter is present only when the connector type is DINGTALK.</p>
+             * <p>Present only when the connector type is DingTalk.</p>
              */
             public Builder dingTalk(DingTalk dingTalk) {
                 this.dingTalk = dingTalk;
@@ -959,7 +959,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Feishu configuration. This parameter is present only when the connector type is FEISHU.</p>
+             * <p>Present only when the connector type is Feishu.</p>
              */
             public Builder feishu(Feishu feishu) {
                 this.feishu = feishu;
@@ -967,7 +967,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Lark configuration. This parameter is present only when the connector type is LARK.</p>
+             * <p>Present only when the connector type is Lark.</p>
              */
             public Builder lark(Lark lark) {
                 this.lark = lark;
@@ -975,7 +975,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The WeCom configuration. This parameter is present only when the connector type is WECOM.</p>
+             * <p>Present only when the connector type is WeCom.</p>
              */
             public Builder weCom(WeCom weCom) {
                 this.weCom = weCom;
@@ -983,7 +983,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Yuque configuration. This parameter is present only when the connector type is YUQUE.</p>
+             * <p>Present only when the connector type is Yuque.</p>
              */
             public Builder yuque(Yuque yuque) {
                 this.yuque = yuque;
@@ -1050,7 +1050,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Optional. Limits the read environment to Dev or Prod. If this parameter is not specified, cross-environment read access is not granted.</p>
+             * <p>Optional. Restricts reads to <code>Dev</code> or <code>Prod</code>. If this field is omitted, the caller still needs authorization to read either environment.</p>
              * 
              * <strong>example:</strong>
              * <p>Prod</p>
@@ -1061,7 +1061,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DataWorks workspace ID, which is used to locate the source.</p>
+             * <p>The ID of the DataWorks workspace. This field is used to locate the source.</p>
              * 
              * <strong>example:</strong>
              * <p>12345</p>
@@ -1270,7 +1270,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data source information. This field is available only when Type is set to DATA_SOURCE.</p>
+             * <p>This field is available only when Type is set to DATA_SOURCE.</p>
              */
             public Builder dataSource(DataSource dataSource) {
                 this.dataSource = dataSource;
@@ -1278,7 +1278,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional description of the purpose.</p>
+             * <p>The description of the purpose. This field is optional.</p>
              * 
              * <strong>example:</strong>
              * <p>Sales metrics and policy documents</p>
@@ -1289,7 +1289,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The document information. This field is available only when Type is set to DOCUMENT.</p>
+             * <p>This field is available only when Type is set to DOCUMENT.</p>
              */
             public Builder document(Document document) {
                 this.document = document;
@@ -1319,7 +1319,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name users use to identify the source.</p>
+             * <p>The name used to identify the source.</p>
              * 
              * <strong>example:</strong>
              * <p>Sales Project</p>
@@ -1330,7 +1330,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The project information. This field is available only when Type is set to PROJECT.</p>
+             * <p>This field is available only when Type is set to PROJECT.</p>
              */
             public Builder project(Project project) {
                 this.project = project;
@@ -1349,7 +1349,7 @@ public class UpdateKnowledgeSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source type. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).</p>
+             * <p>The type of the source. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).</p>
              * 
              * <strong>example:</strong>
              * <p>PROJECT</p>

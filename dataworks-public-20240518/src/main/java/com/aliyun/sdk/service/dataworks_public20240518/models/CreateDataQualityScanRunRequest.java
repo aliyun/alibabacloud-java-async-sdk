@@ -124,7 +124,7 @@ public class CreateDataQualityScanRunRequest extends Request {
         }
 
         /**
-         * <p>The ID of the data quality monitoring task.</p>
+         * <p>The ID of the data quality monitoring task to run. This parameter is required. Call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans">ListDataQualityScans</a> operation to query the quality monitoring tasks in the destination workspace, read the <code>Id</code> from the target record in <code>PageInfo.DataQualityScans[]</code>, and use the corresponding <code>ProjectId</code> to submit the run.</p>
          * 
          * <strong>example:</strong>
          * <p>20000001</p>
@@ -158,7 +158,7 @@ public class CreateDataQualityScanRunRequest extends Request {
         }
 
         /**
-         * <p>The schedule resource group used when the data quality monitoring task runs. This shares the same data structure as the scheduling API.</p>
+         * <p>The scheduling resource group used during the runtime of the data quality monitoring task. This parameter shares the same data structure as the scheduling API.</p>
          */
         public Builder runtimeResource(RuntimeResource runtimeResource) {
             String runtimeResourceShrink = shrink(runtimeResource, "RuntimeResource", "json");
@@ -227,7 +227,7 @@ public class CreateDataQualityScanRunRequest extends Request {
             } 
 
             /**
-             * <p>The parameter name. Currently supported parameter:</p>
+             * <p>The parameter name. Supported parameters:</p>
              * <ul>
              * <li>triggerTime</li>
              * </ul>
@@ -242,13 +242,10 @@ public class CreateDataQualityScanRunRequest extends Request {
             }
 
             /**
-             * <p>The parameter value:</p>
-             * <ul>
-             * <li>If the parameter name is triggerTime, the value must be the timestamp of the scheduling time.</li>
-             * </ul>
+             * <p>The value of the run parameter. If <code>Name</code> is <code>triggerTime</code>, specify the millisecond-level UNIX timestamp corresponding to the scheduling time as a string.</p>
              * 
              * <strong>example:</strong>
-             * <p>1775812636</p>
+             * <p>1775812636000</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -328,7 +325,7 @@ public class CreateDataQualityScanRunRequest extends Request {
             } 
 
             /**
-             * <p>The CU configuration reserved for the resource group when running the data quality monitoring task.</p>
+             * <p>The reserved compute unit (CU) configuration when the resource group runs the data quality monitoring task.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -339,7 +336,7 @@ public class CreateDataQualityScanRunRequest extends Request {
             }
 
             /**
-             * <p>The resource group ID.</p>
+             * <p>The ID of the resource group.</p>
              * 
              * <strong>example:</strong>
              * <p>e9455a13-ff00-4965-833c-337546ba4854</p>
@@ -350,7 +347,7 @@ public class CreateDataQualityScanRunRequest extends Request {
             }
 
             /**
-             * <p>The image settings used when running the data quality monitoring task on the resource group.</p>
+             * <p>The image settings when the resource group is used to run the data quality monitoring task.</p>
              * 
              * <strong>example:</strong>
              * <p>i-xxxxxx</p>

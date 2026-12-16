@@ -67,7 +67,7 @@ public class GetRerunWorkflowInstancesResultResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID, used for log tracing and troubleshooting.</p>
+         * <p>The request ID. You can use it to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>22C97E95-F023-56B5-8852-B1A77A17XXXX</p>
@@ -78,7 +78,7 @@ public class GetRerunWorkflowInstancesResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The result of the workflow instance rerun.</p>
+         * <p>The rerun result of the workflow instance.</p>
          */
         public Builder result(Result result) {
             this.result = result;
@@ -144,7 +144,7 @@ public class GetRerunWorkflowInstancesResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The failure message. Returned if the rerun fails.</p>
+             * <p>The failure message. This field is returned when the rerun operation fails.</p>
              * 
              * <strong>example:</strong>
              * <p>Invalid Param xxx</p>
@@ -155,7 +155,7 @@ public class GetRerunWorkflowInstancesResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status. NotRun Success Failure</p>
+             * <p>The status of the asynchronous rerun operation. <code>NotRun</code> indicates that the operation has not been executed, <code>Success</code> indicates that the operation succeeded, and <code>Failure</code> indicates that the operation failed.</p>
              * 
              * <strong>example:</strong>
              * <p>Success</p>

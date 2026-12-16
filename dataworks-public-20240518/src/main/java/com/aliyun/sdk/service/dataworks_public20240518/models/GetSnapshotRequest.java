@@ -86,7 +86,7 @@ public class GetSnapshotRequest extends Request {
         }
 
         /**
-         * <p>The unique ID of the snapshot.</p>
+         * <p>The unique ID of the snapshot. You can obtain this ID from the Snapshots[].Id field returned by the ListSnapshots operation when you specify the Namespace, ObjectId, and Type parameters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

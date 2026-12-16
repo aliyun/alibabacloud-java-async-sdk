@@ -67,7 +67,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Data quality monitoring details.</p>
+         * <p>The details of the data quality scan.</p>
          */
         public Builder dataQualityScan(DataQualityScan dataQualityScan) {
             this.dataQualityScan = dataQualityScan;
@@ -75,7 +75,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>204EAF68-CCE3-5112-8DA0-E7A60F02XXXX</p>
@@ -157,15 +157,11 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The type of the compute engine. Only EMR compute engines support these settings.</p>
-             * <p>Valid values:</p>
+             * <p>The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:</p>
              * <ul>
-             * <li><p>Hive: Hive SQL</p>
-             * </li>
-             * <li><p>Spark: Spark SQL</p>
-             * </li>
-             * <li><p>Kyuubi</p>
-             * </li>
+             * <li>Hive: Hive SQL</li>
+             * <li>Spark: Spark SQL</li>
+             * <li>Kyuubi</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -177,10 +173,10 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Additional Hive engine parameters. Currently, only the mapreduce.job.queuename parameter is supported.</p>
+             * <p>The additional parameter settings when the Hive engine is used. Currently, only the queue can be configured by using mapreduce.job.queuename.</p>
              * 
              * <strong>example:</strong>
-             * <p>mapreduce.job.queuename=dq_queue</p>
+             * <p>{&quot;mapreduce.job.queuename&quot;: &quot;dq_queue&quot;}</p>
              */
             public Builder hiveConf(java.util.Map<String, ?> hiveConf) {
                 this.hiveConf = hiveConf;
@@ -188,10 +184,10 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Additional Spark engine parameters. Currently, only the spark.yarn.queue parameter is supported.</p>
+             * <p>The additional parameter settings when the Spark engine is used. Currently, only the queue can be configured by using spark.yarn.queue.</p>
              * 
              * <strong>example:</strong>
-             * <p>spark.yarn.queue=dq_queue</p>
+             * <p>{&quot;spark.yarn.queue&quot;: &quot;dq_queue&quot;}</p>
              */
             public Builder sparkConf(java.util.Map<String, ?> sparkConf) {
                 this.sparkConf = sparkConf;
@@ -271,13 +267,10 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The workspace environment to which the compute engine belongs.</p>
-             * <p>Valid values:</p>
+             * <p>The workspace environment to which the compute engine belongs. Valid values:</p>
              * <ul>
-             * <li><p>Prod: production environment .</p>
-             * </li>
-             * <li><p>Dev: development environment.</p>
-             * </li>
+             * <li>Prod: production environment</li>
+             * <li>Dev: development environment</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -289,7 +282,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the compute engine, which is a unique identifier.</p>
+             * <p>The name of the compute engine, which serves as a unique identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>polardb_to_holo</p>
@@ -300,7 +293,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>More settings for data quality monitor at runtime.</p>
+             * <p>The additional settings for the data quality scan at runtime.</p>
              */
             public Builder runtime(Runtime runtime) {
                 this.runtime = runtime;
@@ -367,13 +360,13 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Hook trigger condition. The hook will run if the condition is met. Currently, only one type of expression syntax is supported:</p>
+             * <p>The trigger condition of the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:</p>
              * <ul>
-             * <li>You can specify multiple combinations of rule severity levels and validation statuses using an expression such as <code>results.any { r -&gt; r.status == \\&quot;Fail\\&quot; &amp;&amp; r.rule.severity == \\&quot;Normal\\&quot; || r.status == \\&quot;Error\\&quot; &amp;&amp; r.rule.severity == \\&quot;High\\&quot; || r.status == \\&quot;Warn\\&quot; &amp;&amp; r.rule.severity == \\&quot;High\\&quot; }</code>. This expression means the condition is met if any executed rule has a result of Fail with severity Normal, Error with severity High, or Warn with severity High. In the condition expression, the values of severity and status are predefined enums. The values of severity must match those defined in the Spec, and the values of status must match those in DataQualityResult.</li>
+             * <li>Specify multiple groups of rule severity levels and rule check statuses. For example, <code>results.any { r -&gt; r.status == \&quot;Fail\&quot; &amp;&amp; r.rule.severity == \&quot;Normal\&quot; || r.status == \&quot;Error\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; || r.status == \&quot;Warn\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</code> indicates that when you execute the rules, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The enumerations of severity in the conditional expression are consistent with those in the spec, and the enumerations of status are consistent with those in DataQualityResult.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>results.any { r -&gt; r.status == \&quot;Fail\&quot; &amp;&amp; r.rule.severity == \&quot;Normal\&quot; || r.status == \&quot;Error\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; || r.status == \&quot;Warn\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</p>
+             * <p>results.any { r -&gt; r.status == &quot;Fail&quot; &amp;&amp; r.rule.severity == &quot;Normal&quot; || r.status == &quot;Error&quot; &amp;&amp; r.rule.severity == &quot;High&quot; || r.status == &quot;Warn&quot; &amp;&amp; r.rule.severity == &quot;High&quot; }</p>
              */
             public Builder condition(String condition) {
                 this.condition = condition;
@@ -381,10 +374,9 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the Hook.</p>
-             * <p>Valid values:</p>
+             * <p>The type of the hook. Valid values:</p>
              * <ul>
-             * <li>BlockTaskInstance: BlockTaskInstance: Blocks the scheduling of the task instance.</li>
+             * <li>BlockTaskInstance: blocks the scheduling of the node instance.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -455,7 +447,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The parameter value.</p>
+             * <p>The name of the parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>e2e_autolabel</p>
@@ -466,7 +458,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parameter name.</p>
+             * <p>The value of the parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -549,7 +541,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Reserved compute units (CU) for the resource group.</p>
+             * <p>The reserved compute units (CUs) of the resource group.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -560,7 +552,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group ID.</p>
+             * <p>The ID of the resource group.</p>
              * 
              * <strong>example:</strong>
              * <p>122878</p>
@@ -571,7 +563,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The image ID used in the runtime configuration.</p>
+             * <p>The ID of the image used for the runtime configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>hp-tlp-e2e-repo-registry-vpc.cn-heyuan-acdr-1.cr.aliyuncs.com/hp-service/worker:9b28b6d-202506091008</p>
@@ -641,7 +633,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>If the trigger mode is set to BySchedule, the scheduling task ID must be specified.</p>
+             * <p>The IDs of the scheduled nodes that trigger the data quality scan when the trigger method is set to BySchedule.</p>
              */
             public Builder taskIds(java.util.List<Long> taskIds) {
                 this.taskIds = taskIds;
@@ -649,13 +641,10 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger mode of the monitoring task.</p>
-             * <p>Valid values:</p>
+             * <p>The trigger method of the data quality scan. Valid values:</p>
              * <ul>
-             * <li><p>ByManual: Manual trigger. This is the default setting.</p>
-             * </li>
-             * <li><p>BySchedule: Triggered by a scheduled task instance.</p>
-             * </li>
+             * <li>ByManual: manually triggered, which is the default value.</li>
+             * <li>BySchedule: triggered by a scheduled node instance.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -895,7 +884,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The compute engine used at runtime. Optional. If not specified, the data source defined in the Spec is used.</p>
+             * <p>The compute engine used when the data quality scan runs. This parameter can be left empty. If it is not specified, the data source connection specified in the spec is used.</p>
              */
             public Builder computeResource(ComputeResource computeResource) {
                 this.computeResource = computeResource;
@@ -903,7 +892,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the data quality monitor.</p>
+             * <p>The time when the data quality scan was created. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1731550150000</p>
@@ -914,7 +903,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who creates the data quality monitor.</p>
+             * <p>The ID of the user who created the data quality scan.</p>
              * 
              * <strong>example:</strong>
              * <p>2374924198591250</p>
@@ -925,7 +914,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data quality monitor description.</p>
+             * <p>The description of the data quality scan.</p>
              * 
              * <strong>example:</strong>
              * <p>aily data quality scanning of ods tables.</p>
@@ -936,7 +925,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Hook configurations after the data quality monitoring run ends.</p>
+             * <p>The hook configuration after the data quality scan finishes running.</p>
              */
             public Builder hooks(java.util.List<Hooks> hooks) {
                 this.hooks = hooks;
@@ -944,7 +933,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data quality monitoring ID.</p>
+             * <p>The ID of the data quality scan.</p>
              * 
              * <strong>example:</strong>
              * <p>10001</p>
@@ -955,7 +944,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Last modified time of the data quality monitor.</p>
+             * <p>The time when the data quality scan was last modified. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1731550150000</p>
@@ -966,7 +955,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who last modifies the data quality monitor.</p>
+             * <p>The ID of the user who last modified the data quality scan.</p>
              * 
              * <strong>example:</strong>
              * <p>23482597582479</p>
@@ -977,7 +966,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data quality monitor name.</p>
+             * <p>The name of the data quality scan.</p>
              * 
              * <strong>example:</strong>
              * <p>data_quality_scan_001</p>
@@ -988,7 +977,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who owns the data quality monitor.</p>
+             * <p>The ID of the owner of the data quality scan.</p>
              * 
              * <strong>example:</strong>
              * <p>231263586109857423</p>
@@ -999,7 +988,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The definition of execution parameters for the data quality monitor.</p>
+             * <p>The execution parameters defined for the data quality scan.</p>
              */
             public Builder parameters(java.util.List<Parameters> parameters) {
                 this.parameters = parameters;
@@ -1007,7 +996,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The workspace ID where the data quality monitor resides. You can obtain the workspace ID by calling the <a href="https://help.aliyun.com/document_detail/2780068.html">ListProjects</a> operation.</p>
+             * <p>The ID of the DataWorks workspace to which the data quality scan belongs. You can obtain the workspace ID by calling the <a href="https://help.aliyun.com/document_detail/2780068.html">ListProjects</a> operation.</p>
              * 
              * <strong>example:</strong>
              * <p>101</p>
@@ -1018,7 +1007,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group used during the running of the data quality monitor.</p>
+             * <p>The resource group used when the data quality scan runs.</p>
              */
             public Builder runtimeResource(RuntimeResource runtimeResource) {
                 this.runtimeResource = runtimeResource;
@@ -1026,7 +1015,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Spec code for the content of the data quality monitoring. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality Spec configuration description</a>.</p>
+             * <p>The spec code of the data quality scan. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -1062,7 +1051,7 @@ public class GetDataQualityScanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger configurations of the data quality monitoring task.</p>
+             * <p>The trigger configuration of the data quality scan.</p>
              */
             public Builder trigger(Trigger trigger) {
                 this.trigger = trigger;

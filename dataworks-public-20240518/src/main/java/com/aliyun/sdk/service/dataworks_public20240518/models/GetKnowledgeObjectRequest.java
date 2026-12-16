@@ -112,7 +112,7 @@ public class GetKnowledgeObjectRequest extends Request {
         }
 
         /**
-         * <p>The ID of the knowledge base.</p>
+         * <p>The knowledge base ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -138,7 +138,7 @@ public class GetKnowledgeObjectRequest extends Request {
         }
 
         /**
-         * <p>Applies only to semantic models. Specifies the version to read. If omitted, the operation returns the published version if available, or the latest version otherwise.</p>
+         * <p>The version to retrieve. This field is supported only for semantic models. If omitted, the service returns the published version if one exists, or the latest version otherwise.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

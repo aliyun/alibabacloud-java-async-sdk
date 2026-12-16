@@ -75,7 +75,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
+         * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>22C97E95-F023-56B5-8852-B1A77A17XXXX</p>
@@ -131,7 +131,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The data source name.</p>
+             * <p>The name of the data source.</p>
              * 
              * <strong>example:</strong>
              * <p>mysql_test</p>
@@ -201,7 +201,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The machine on which the task runs.</p>
+             * <p>The execution machine.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-shanghai.1.2</p>
@@ -212,7 +212,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique run ID.</p>
+             * <p>The unique ID of the run.</p>
              * 
              * <strong>example:</strong>
              * <p>T3_123</p>
@@ -295,7 +295,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The compute unit (CU) consumption configured for the task.</p>
+             * <p>The CU consumption configured for the task.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -306,7 +306,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The image ID configured for the task.</p>
+             * <p>The ID of the image configured for task execution.</p>
              * 
              * <strong>example:</strong>
              * <p>i-xxxxxx</p>
@@ -816,7 +816,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
 
             /**
              * <p>The business date.</p>
-             * <p>The value is a 13-digit number, for example, 1710239005403.</p>
+             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -828,7 +828,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
 
             /**
              * <p>The creation time.</p>
-             * <p>The value is a 13-digit number, for example, 1710239005403.</p>
+             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -850,7 +850,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data source information associated with the instance.</p>
+             * <p>The information about the data source associated with the instance.</p>
              */
             public Builder dataSource(DataSource dataSource) {
                 this.dataSource = dataSource;
@@ -869,10 +869,10 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The project environment.</p>
+             * <p>The project environment. Valid values:</p>
              * <ul>
-             * <li>Prod: production.</li>
-             * <li>Dev: development.</li>
+             * <li>Prod: Production.</li>
+             * <li>Dev: Development.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -884,8 +884,8 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance finished running.</p>
-             * <p>The value is a 13-digit number, for example, 1710239005403.</p>
+             * <p>The completion time.</p>
+             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -908,7 +908,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
 
             /**
              * <p>The modification time.</p>
-             * <p>The value is a 13-digit number, for example, 1710239005403.</p>
+             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -919,7 +919,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the user who last modified the instance.</p>
+             * <p>The account ID of the user who modified the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -941,7 +941,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The period number. Indicates which scheduling cycle of the day the task instance belongs to.</p>
+             * <p>The cycle sequence number. This indicates the cycle round of the task instance on the current day.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -952,7 +952,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task running priority. Minimum value: 1. Maximum value: 8. A larger value indicates a higher priority. Default value: 1.</p>
+             * <p>The running priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -963,10 +963,10 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The project environment.</p>
+             * <p>The project environment. Valid values:</p>
              * <ul>
-             * <li>Prod: production.</li>
-             * <li>Dev: development.</li>
+             * <li>Prod: Production.</li>
+             * <li>Dev: Development.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -989,11 +989,11 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rerun configuration of the node. Valid values:</p>
+             * <p>The configuration that specifies whether the task can be rerun. Valid values:</p>
              * <ul>
-             * <li>AllDenied: The node cannot be rerun regardless of whether it fails or succeeds.</li>
-             * <li>FailureAllowed: The node can be rerun only after it fails.</li>
-             * <li>AllAllowed: The node can be rerun regardless of whether it fails or succeeds.</li>
+             * <li>AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.</li>
+             * <li>FailureAllowed: The task can be rerun only if it fails.</li>
+             * <li>AllAllowed: The task can be rerun regardless of whether it succeeds or fails.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1005,7 +1005,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current run number, starting from 1 by default.</p>
+             * <p>The current run count, starting at 1 by default.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1016,7 +1016,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance runtime information.</p>
+             * <p>The runtime information of the instance.</p>
              */
             public Builder runtime(Runtime runtime) {
                 this.runtime = runtime;
@@ -1024,7 +1024,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The runtime environment configuration, such as resource group information.</p>
+             * <p>The runtime environment configuration, such as the resource group information.</p>
              */
             public Builder runtimeResource(RuntimeResource runtimeResource) {
                 this.runtimeResource = runtimeResource;
@@ -1032,8 +1032,8 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance started running.</p>
-             * <p>The value is a 13-digit number, for example, 1710239005403.</p>
+             * <p>The start time.</p>
+             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -1044,17 +1044,16 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance running status.</p>
-             * <p>Valid values:</p>
+             * <p>The running status of the instance. Valid values:</p>
              * <ul>
-             * <li>NotRun: not run.</li>
-             * <li>Running: running.</li>
-             * <li>WaitTime: waiting for TriggerTime.</li>
-             * <li>CheckingCondition: checking branch conditions.</li>
-             * <li>WaitResource: waiting for resources.</li>
-             * <li>Failure: execution failed.</li>
-             * <li>Success: execution succeeded.</li>
-             * <li>Checking: submitted for data quality checking.</li>
+             * <li>NotRun: Not run.</li>
+             * <li>Running: Running.</li>
+             * <li>WaitTime: Waiting for the trigger time.</li>
+             * <li>CheckingCondition: Checking branch conditions.</li>
+             * <li>WaitResource: Waiting for resources.</li>
+             * <li>Failure: Execution failed.</li>
+             * <li>Success: Execution succeeded.</li>
+             * <li>Checking: Submitted for data quality check.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1066,11 +1065,10 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The dependency type.</p>
-             * <p>Valid values:</p>
+             * <p>The dependency type. Valid values:</p>
              * <ul>
-             * <li>Normal: same-cycle dependency.</li>
-             * <li>CrossCycle: cross-cycle dependency.</li>
+             * <li>Normal: Same-cycle dependency.</li>
+             * <li>CrossCycle: Cross-cycle dependency.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1115,8 +1113,8 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period for task execution, in seconds.</p>
-             * <p>Note: The scheduling system rounds the configured value to whole hours.</p>
+             * <p>The task execution timeout, in seconds.</p>
+             * <p>The scheduling system rounds the configured value to a whole number of hours.</p>
              * 
              * <strong>example:</strong>
              * <p>3600</p>
@@ -1127,12 +1125,11 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The run mode when the instance is triggered. This parameter takes effect when TriggerType is set to Scheduler.</p>
-             * <p>Valid values:</p>
+             * <p>The running mode at the time of triggering. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:</p>
              * <ul>
-             * <li>Pause: paused</li>
-             * <li>Skip: dry run</li>
-             * <li>Normal: normal execution</li>
+             * <li>Pause: Paused.</li>
+             * <li>Skip: Dry run.</li>
+             * <li>Normal: Normal execution.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1145,7 +1142,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
 
             /**
              * <p>The scheduled trigger time.</p>
-             * <p>The value is a 13-digit number, for example, 1710239005403.</p>
+             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -1156,11 +1153,10 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger type.</p>
-             * <p>Valid values:</p>
+             * <p>The trigger type. Valid values:</p>
              * <ul>
-             * <li>Scheduler: triggered by a scheduling cycle.</li>
-             * <li>Manual: triggered manually.</li>
+             * <li>Scheduler: Triggered by a scheduling cycle.</li>
+             * <li>Manual: Triggered manually.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1172,7 +1168,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workflow to which the instance belongs.</p>
+             * <p>The ID of the workflow to which the task belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -1183,7 +1179,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workflow instance to which the instance belongs.</p>
+             * <p>The ID of the workflow instance to which the task belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -1194,15 +1190,14 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the workflow instance to which the instance belongs.</p>
-             * <p>Valid values:</p>
+             * <p>The type of the workflow instance to which the task belongs. Valid values:</p>
              * <ul>
-             * <li>SmokeTest: test.</li>
-             * <li>SupplementData: data backfill.</li>
-             * <li>Manual: manual.</li>
-             * <li>ManualWorkflow: manual workflow.</li>
-             * <li>Normal: scheduled run.</li>
-             * <li>ManualFlow: manually executed business workflow.</li>
+             * <li>SmokeTest: Test.</li>
+             * <li>SupplementData: Data backfill.</li>
+             * <li>Manual: Manual.</li>
+             * <li>ManualWorkflow: Manual workflow.</li>
+             * <li>Normal: Periodic scheduling.</li>
+             * <li>ManualFlow: Manually executed business flow.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1214,7 +1209,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the workflow to which the instance belongs.</p>
+             * <p>The name of the workflow to which the task belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>Test workflow</p>
@@ -1271,7 +1266,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The data source name.</p>
+             * <p>The name of the data source.</p>
              * 
              * <strong>example:</strong>
              * <p>mysql_test</p>
@@ -1341,7 +1336,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The machine on which the task runs.</p>
+             * <p>The execution machine.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-shanghai.1.2</p>
@@ -1352,7 +1347,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique run ID.</p>
+             * <p>The unique ID of the run.</p>
              * 
              * <strong>example:</strong>
              * <p>T3_123</p>
@@ -1435,7 +1430,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The compute unit (CU) consumption configured for the task.</p>
+             * <p>The CU consumption configured for the task.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -1446,7 +1441,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The image ID configured for the task.</p>
+             * <p>The ID of the image configured for task execution.</p>
              * 
              * <strong>example:</strong>
              * <p>i-xxxxxx</p>
@@ -1929,7 +1924,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
 
             /**
              * <p>The business date.</p>
-             * <p>The value is a 13-digit number, for example, 1710239005403.</p>
+             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -1941,7 +1936,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
 
             /**
              * <p>The creation time.</p>
-             * <p>The value is a 13-digit number, for example, 1710239005403.</p>
+             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -1963,7 +1958,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data source information associated with the instance.</p>
+             * <p>The information about the data source associated with the instance.</p>
              */
             public Builder dataSource(TaskInstanceDataSource dataSource) {
                 this.dataSource = dataSource;
@@ -1982,10 +1977,10 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The environment of the target data source. Valid values:</p>
+             * <p>The environment to which the destination data source belongs. Valid values:</p>
              * <ul>
-             * <li>Dev: development environment.</li>
-             * <li>Prod: production environment.</li>
+             * <li>Dev: Development environment.</li>
+             * <li>Prod: Production environment.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1997,8 +1992,8 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance finished running.</p>
-             * <p>The value is a 13-digit number, for example, 1710239005403.</p>
+             * <p>The completion time.</p>
+             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -2021,7 +2016,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
 
             /**
              * <p>The modification time.</p>
-             * <p>The value is a 13-digit number, for example, 1710239005403.</p>
+             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -2032,7 +2027,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the user who last modified the instance.</p>
+             * <p>The account ID of the user who modified the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -2054,7 +2049,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The period number. Indicates which scheduling cycle of the day the task instance belongs to.</p>
+             * <p>The cycle sequence number. This indicates the cycle round of the task instance on the current day.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2065,7 +2060,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task running priority. Minimum value: 1. Maximum value: 8. A larger value indicates a higher priority. Default value: 1.</p>
+             * <p>The running priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2098,7 +2093,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current run number, starting from 1 by default.</p>
+             * <p>The current run count, starting at 1 by default.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2109,7 +2104,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance runtime information.</p>
+             * <p>The runtime information of the instance.</p>
              */
             public Builder runtime(TaskInstanceRuntime runtime) {
                 this.runtime = runtime;
@@ -2117,7 +2112,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The runtime environment configuration, such as resource group information.</p>
+             * <p>The runtime environment configuration, such as the resource group information.</p>
              */
             public Builder runtimeResource(TaskInstanceRuntimeResource runtimeResource) {
                 this.runtimeResource = runtimeResource;
@@ -2125,8 +2120,8 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance started running.</p>
-             * <p>The value is a 13-digit number, for example, 1710239005403.</p>
+             * <p>The start time.</p>
+             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -2137,18 +2132,17 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance running status.</p>
-             * <p>Valid values:</p>
+             * <p>The status of the instance. Valid values:</p>
              * <ul>
-             * <li>NotRun: not run.</li>
-             * <li>Running: running.</li>
-             * <li>WaitTime: waiting for TriggerTime.</li>
-             * <li>CheckingCondition: checking branch conditions.</li>
-             * <li>WaitResource: waiting for resources.</li>
-             * <li>Failure: execution failed.</li>
-             * <li>Success: execution succeeded.</li>
-             * <li>Checking: submitted for data quality checking.</li>
-             * <li>WaitTrigger: waiting for an external trigger. Trigger-based nodes enter this state after the waiting period.</li>
+             * <li>NotRun: Not run.</li>
+             * <li>Running: Running.</li>
+             * <li>WaitTime: Waiting for the trigger time.</li>
+             * <li>CheckingCondition: Checking branch conditions.</li>
+             * <li>WaitResource: Waiting for resources.</li>
+             * <li>Failure: Execution failed.</li>
+             * <li>Success: Execution succeeded.</li>
+             * <li>Checking: Submitted for data quality check.</li>
+             * <li>WaitTrigger: Waiting for an external trigger. A trigger node changes to this status after the waiting period ends.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2193,8 +2187,8 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period for task execution, in seconds.</p>
-             * <p>Note: The scheduling system rounds the configured value to whole hours.</p>
+             * <p>The task execution timeout, in seconds.</p>
+             * <p>The scheduling system rounds the configured value to a whole number of hours.</p>
              * 
              * <strong>example:</strong>
              * <p>3600</p>
@@ -2205,12 +2199,11 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The run mode when the instance is triggered. This parameter takes effect when TriggerType is set to Scheduler.</p>
-             * <p>Valid values:</p>
+             * <p>The running mode at the time of triggering. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:</p>
              * <ul>
-             * <li>Pause: paused.</li>
-             * <li>Skip: dry run.</li>
-             * <li>Normal: normal run.</li>
+             * <li>Pause: Paused.</li>
+             * <li>Skip: Dry run.</li>
+             * <li>Normal: Normal execution.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2223,7 +2216,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
 
             /**
              * <p>The scheduled trigger time.</p>
-             * <p>The value is a 13-digit number, for example, 1710239005403.</p>
+             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -2234,11 +2227,10 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger type.</p>
-             * <p>Valid values:</p>
+             * <p>The trigger type. Valid values:</p>
              * <ul>
-             * <li>Scheduler: triggered by a scheduling cycle.</li>
-             * <li>Manual: triggered manually.</li>
+             * <li>Scheduler: Triggered by a scheduling cycle.</li>
+             * <li>Manual: Triggered manually.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2250,7 +2242,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workflow to which the instance belongs.</p>
+             * <p>The ID of the workflow to which the task belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -2261,7 +2253,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workflow instance to which the instance belongs.</p>
+             * <p>The ID of the workflow instance to which the task belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -2272,14 +2264,13 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the workflow instance to which the instance belongs.</p>
-             * <p>Valid values:</p>
+             * <p>The type of the workflow instance to which the task belongs. Valid values:</p>
              * <ul>
-             * <li>Normal: scheduled run.</li>
-             * <li>Manual: manual task.</li>
-             * <li>SmokeTest: test.</li>
-             * <li>SupplementData: data backfill.</li>
-             * <li>ManualWorkflow: manual workflow.</li>
+             * <li>Normal: Periodic scheduling.</li>
+             * <li>Manual: Manual task.</li>
+             * <li>SmokeTest: Test.</li>
+             * <li>SupplementData: Data backfill.</li>
+             * <li>ManualWorkflow: Manual workflow.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2291,7 +2282,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the workflow to which the instance belongs.</p>
+             * <p>The name of the workflow to which the task belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>Test workflow</p>
@@ -2361,11 +2352,10 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The dependency type.</p>
-             * <p>Valid values:</p>
+             * <p>The dependency type. Valid values:</p>
              * <ul>
-             * <li>Normal: same-cycle dependency.</li>
-             * <li>CrossCycle: cross-cycle dependency.</li>
+             * <li>Normal: Same-cycle dependency.</li>
+             * <li>CrossCycle: Cross-cycle dependency.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2505,7 +2495,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> The list of task instances. This field is deprecated. Use UpstreamTaskInstances instead.</p>
+             * <p><strong>[Deprecated]</strong> The list of task instances. Use UpstreamTaskInstances instead.</p>
              */
             public Builder taskInstances(java.util.List<TaskInstances> taskInstances) {
                 this.taskInstances = taskInstances;
@@ -2513,7 +2503,7 @@ public class ListUpstreamTaskInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of records.</p>
+             * <p>The total number of entries.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>

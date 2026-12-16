@@ -75,7 +75,7 @@ public class ListFunctionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. Used for troubleshooting when an error occurs.</p>
+         * <p>The request ID. You can use this ID to troubleshoot errors.</p>
          * 
          * <strong>example:</strong>
          * <p>89FB2BF0-EB00-5D03-9C34-05931001XXXX</p>
@@ -352,9 +352,9 @@ public class ListFunctionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The script ID.</p>
+             * <p>The ID of the script.</p>
              * <blockquote>
-             * <p>Notice: This field was of the Long type in SDK versions earlier than 8.0.0 and is of the String type in SDK 8.0.0 and later. <strong>This change does not affect normal SDK usage. The parameter is still returned in the type defined in the SDK</strong>. Only when you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures, and you need to manually correct the data type.</p>
+             * <p>Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. <strong>This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK</strong>. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -366,7 +366,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The script path.</p>
+             * <p>The path of the script.</p>
              * 
              * <strong>example:</strong>
              * <p>XXX/OpenAPI/function/function_name</p>
@@ -704,7 +704,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of resource files for the ARM cluster.</p>
+             * <p>The list of ARM cluster resource files.</p>
              * 
              * <strong>example:</strong>
              * <p>xxx.jar,yyy.jar</p>
@@ -715,7 +715,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fully qualified class name of the UDF function.</p>
+             * <p>The fully qualified class name of the UDF.</p>
              * 
              * <strong>example:</strong>
              * <p>com.demo.Main</p>
@@ -726,7 +726,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The command description.</p>
+             * <p>The description of the command.</p>
              * 
              * <strong>example:</strong>
              * <p>testUdf(xx,yy)</p>
@@ -737,7 +737,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp when the UDF function was created.</p>
+             * <p>The timestamp when the UDF was created.</p>
              * 
              * <strong>example:</strong>
              * <p>1655953028000</p>
@@ -748,7 +748,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data source information of the UDF function.</p>
+             * <p>The data source information of the UDF.</p>
              */
             public Builder dataSource(DataSource dataSource) {
                 this.dataSource = dataSource;
@@ -756,7 +756,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database name. This field is used only when the function type is EMR Function.</p>
+             * <p>The name of the database. This parameter is used only when the function type is EMR Function.</p>
              * 
              * <strong>example:</strong>
              * <p>EMR_lake</p>
@@ -778,10 +778,10 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The embedded function code content.</p>
+             * <p>The content of the embedded function code.</p>
              * 
              * <strong>example:</strong>
-             * <p>print(\&quot;hello,world!\&quot;)</p>
+             * <p>print(&quot;hello,world!&quot;)</p>
              */
             public Builder embeddedCode(String embeddedCode) {
                 this.embeddedCode = embeddedCode;
@@ -789,7 +789,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The embedded code type.</p>
+             * <p>The type of the embedded code.</p>
              * <p>Valid values:</p>
              * <ul>
              * <li>Python2</li>
@@ -808,10 +808,10 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The embedded resource type.</p>
+             * <p>The type of the embedded resource.</p>
              * <p>Valid values:</p>
              * <ul>
-             * <li>File: common resource file</li>
+             * <li>File: regular resource file</li>
              * <li>Embedded: embedded resource</li>
              * </ul>
              * 
@@ -824,7 +824,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The example description.</p>
+             * <p>The description of the example.</p>
              * 
              * <strong>example:</strong>
              * <p>Example description &gt;&gt;&gt; select tsetUdf(xx,yy);
@@ -836,7 +836,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The implementation code of the function. The list of resource files.</p>
+             * <p>The implementation code of the function and the list of resource files.</p>
              * 
              * <strong>example:</strong>
              * <p>xxx.jar,yyy.jar</p>
@@ -847,9 +847,9 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique identifier of the UDF function.</p>
+             * <p>The unique identifier of the UDF.</p>
              * <blockquote>
-             * <p>Notice: This field was of the Long type in SDK versions earlier than 8.0.0 and is of the String type in SDK 8.0.0 and later. <strong>This change does not affect normal SDK usage. The parameter is still returned in the type defined in the SDK</strong>. Only when you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures, and you need to manually correct the data type.</p>
+             * <p>Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. <strong>This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK</strong>. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -861,8 +861,8 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The modification time.</p>
-             * <p>The value is a 13-digit number, such as <code>1655953028000</code>.</p>
+             * <p>The time when the UDF was updated.</p>
+             * <p>The value is a 13-digit timestamp, such as <code>1655953028000</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1655953028000</p>
@@ -873,7 +873,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the UDF function.</p>
+             * <p>The name of the UDF.</p>
              * 
              * <strong>example:</strong>
              * <p>Function name</p>
@@ -884,7 +884,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The owner of the UDF function.</p>
+             * <p>The owner of the UDF.</p>
              * 
              * <strong>example:</strong>
              * <p>110755000425XXXX</p>
@@ -895,7 +895,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parameter description.</p>
+             * <p>The description of the parameters.</p>
              * 
              * <strong>example:</strong>
              * <p>xx: parameter information XXX
@@ -907,7 +907,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the project to which the UDF function belongs.</p>
+             * <p>The ID of the project to which the UDF belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>307XXX</p>
@@ -918,7 +918,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The return value description.</p>
+             * <p>The description of the return value.</p>
              * 
              * <strong>example:</strong>
              * <p>The return value is a string.</p>
@@ -929,7 +929,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The runtime resource group information.</p>
+             * <p>The information about the runtime resource group.</p>
              */
             public Builder runtimeResource(RuntimeResource runtimeResource) {
                 this.runtimeResource = runtimeResource;
@@ -937,7 +937,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The script information of the UDF function.</p>
+             * <p>The script information of the UDF.</p>
              */
             public Builder script(Script script) {
                 this.script = script;
@@ -945,15 +945,15 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the UDF function.</p>
+             * <p>The type of the UDF.</p>
              * <p>Valid values:</p>
              * <ul>
-             * <li>Math: mathematical operation function</li>
+             * <li>Math: mathematical operation functions</li>
              * <li>Aggregate: aggregate functions</li>
-             * <li>String: character string processing function</li>
-             * <li>Date: date function</li>
-             * <li>Analytic: window function</li>
-             * <li>Other: other function</li>
+             * <li>String: string processing functions</li>
+             * <li>Date: date functions</li>
+             * <li>Analytic: window functions</li>
+             * <li>Other: other functions</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1058,7 +1058,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the returned data. Used for pagination.</p>
+             * <p>The page number of the returned data.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1069,7 +1069,7 @@ public class ListFunctionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries per page.</p>
+             * <p>The number of entries returned per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

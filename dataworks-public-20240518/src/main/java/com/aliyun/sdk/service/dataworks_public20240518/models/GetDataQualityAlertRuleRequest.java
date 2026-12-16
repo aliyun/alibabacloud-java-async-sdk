@@ -82,7 +82,7 @@ public class GetDataQualityAlertRuleRequest extends Request {
         }
 
         /**
-         * <p>The data quality monitoring alert rule ID.</p>
+         * <p>The ID of the data quality alert rule. You can obtain the ID from the <code>PageInfo.DataQualityAlertRules[].Id</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules">ListDataQualityAlertRules</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>113642</p>

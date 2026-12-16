@@ -168,7 +168,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
         }
 
         /**
-         * <p>The complete configuration for Type=DATA_SOURCE.</p>
+         * <p>The full configuration for Type=DATA_SOURCE.</p>
          */
         public Builder dataSource(DataSource dataSource) {
             String dataSourceShrink = shrink(dataSource, "DataSource", "json");
@@ -190,7 +190,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
         }
 
         /**
-         * <p>The complete configuration for Type=DOCUMENT. Credentials are not returned after they are written.</p>
+         * <p>The full configuration for Type=DOCUMENT. Credentials are not returned in the response after being saved.</p>
          */
         public Builder document(Document document) {
             String documentShrink = shrink(document, "Document", "json");
@@ -225,7 +225,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
         }
 
         /**
-         * <p>The complete configuration for Type=PROJECT.</p>
+         * <p>The full configuration for Type=PROJECT.</p>
          */
         public Builder project(Project project) {
             String projectShrink = shrink(project, "Project", "json");
@@ -235,7 +235,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
         }
 
         /**
-         * <p>The source ID.</p>
+         * <p>The ID of the source.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -294,7 +294,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             } 
 
             /**
-             * <p>The DataWorks data source ID. The server uses this ID to resolve the associated workspace, environment, and data source type.</p>
+             * <p>The ID of the DataWorks data source. The server uses this ID to resolve the associated workspace, environment, and data source type.</p>
              * 
              * <strong>example:</strong>
              * <p>12345</p>
@@ -364,7 +364,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             } 
 
             /**
-             * <p>The MCP authorization credential for the DingTalk document connector. This credential is used only for creation or updates and is not returned in the response.</p>
+             * <p>The MCP authorization credential for the DingTalk document connector. It is used only for creation or updates and is not returned in the response.</p>
              * 
              * <strong>example:</strong>
              * <p>123456****</p>
@@ -455,7 +455,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             } 
 
             /**
-             * <p>The application ID of Feishu or Lark. This is not the AppSecret.</p>
+             * <p>The ID of the Feishu or Lark application. This is not the AppSecret.</p>
              * 
              * <strong>example:</strong>
              * <p>app-001</p>
@@ -466,7 +466,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             }
 
             /**
-             * <p>The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.</p>
+             * <p>The secret of the Feishu or Lark application. It is used only for creation or updates and is not returned in the response.</p>
              * 
              * <strong>example:</strong>
              * <p>123456****</p>
@@ -557,7 +557,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             } 
 
             /**
-             * <p>The application ID of Feishu or Lark. This is not the AppSecret.</p>
+             * <p>The ID of the Feishu or Lark application. This is not the AppSecret.</p>
              * 
              * <strong>example:</strong>
              * <p>app-001</p>
@@ -568,7 +568,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             }
 
             /**
-             * <p>The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.</p>
+             * <p>The secret of the Feishu or Lark application. It is used only for creation or updates and is not returned in the response.</p>
              * 
              * <strong>example:</strong>
              * <p>123456****</p>
@@ -659,7 +659,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             } 
 
             /**
-             * <p>The WeCom bot ID.</p>
+             * <p>The ID of the WeCom bot.</p>
              * 
              * <strong>example:</strong>
              * <p>bot-001</p>
@@ -670,7 +670,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             }
 
             /**
-             * <p>The secret of the WeCom bot. This secret is used only for creation or updates and is not returned in the response.</p>
+             * <p>The secret of the WeCom bot. It is used only for creation or updates and is not returned in the response.</p>
              * 
              * <strong>example:</strong>
              * <p>123456****</p>
@@ -780,7 +780,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             }
 
             /**
-             * <p>The Yuque team access credential. This credential is used only for creation or updates and is not returned in the response.</p>
+             * <p>The access credential for the Yuque team. It is used only for creation or updates and is not returned in the response.</p>
              * 
              * <strong>example:</strong>
              * <p>123456****</p>
@@ -956,7 +956,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             } 
 
             /**
-             * <p>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. This value cannot be changed after creation.</p>
+             * <p>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The value cannot be changed after creation.</p>
              * 
              * <strong>example:</strong>
              * <p>WECOM</p>
@@ -967,7 +967,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             }
 
             /**
-             * <p>The DingTalk configuration. This parameter is present only when the connector type is DINGTALK.</p>
+             * <p>Present only when the connector type is DingTalk.</p>
              */
             public Builder dingTalk(DingTalk dingTalk) {
                 this.dingTalk = dingTalk;
@@ -975,7 +975,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             }
 
             /**
-             * <p>The Feishu configuration. This parameter is present only when the connector type is FEISHU.</p>
+             * <p>Present only when the connector type is Feishu.</p>
              */
             public Builder feishu(Feishu feishu) {
                 this.feishu = feishu;
@@ -983,7 +983,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             }
 
             /**
-             * <p>The Lark configuration. This parameter is present only when the connector type is LARK.</p>
+             * <p>Present only when the connector type is Lark.</p>
              */
             public Builder lark(Lark lark) {
                 this.lark = lark;
@@ -991,7 +991,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             }
 
             /**
-             * <p>The WeCom configuration. This parameter is present only when the connector type is WECOM.</p>
+             * <p>Present only when the connector type is WeCom.</p>
              */
             public Builder weCom(WeCom weCom) {
                 this.weCom = weCom;
@@ -999,7 +999,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             }
 
             /**
-             * <p>The Yuque configuration. This parameter is present only when the connector type is YUQUE.</p>
+             * <p>Present only when the connector type is Yuque.</p>
              */
             public Builder yuque(Yuque yuque) {
                 this.yuque = yuque;
@@ -1066,7 +1066,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             } 
 
             /**
-             * <p>Optional. Limits the read environment to Dev or Prod. If this parameter is not specified, cross-environment read access is not granted.</p>
+             * <p>Optional. Restricts reads to <code>Dev</code> or <code>Prod</code>. If this field is omitted, the caller still needs authorization to read either environment.</p>
              * 
              * <strong>example:</strong>
              * <p>Prod</p>
@@ -1077,7 +1077,7 @@ public class UpdateKnowledgeSourceRequest extends Request {
             }
 
             /**
-             * <p>The DataWorks workspace ID, which is used to locate the source.</p>
+             * <p>The ID of the DataWorks workspace. This field is used to locate the source.</p>
              * 
              * <strong>example:</strong>
              * <p>12345</p>

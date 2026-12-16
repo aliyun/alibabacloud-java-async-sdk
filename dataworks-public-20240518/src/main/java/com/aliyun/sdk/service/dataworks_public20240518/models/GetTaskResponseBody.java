@@ -67,7 +67,7 @@ public class GetTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>22C97E95-F023-56B5-8852-B1A77A17XXXX</p>
@@ -78,7 +78,7 @@ public class GetTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the task.</p>
+         * <p>The detailed information about the task.</p>
          */
         public Builder task(Task task) {
             this.task = task;
@@ -216,14 +216,10 @@ public class GetTaskResponseBody extends TeaModel {
             /**
              * <p>The dependency type. Valid values:</p>
              * <ul>
-             * <li><p>CrossCycleDependsOnChildren: cross-cycle dependency on level-1 descendant nodes</p>
-             * </li>
-             * <li><p>CrossCycleDependsOnSelf: cross-cycle dependency on the current node</p>
-             * </li>
-             * <li><p>CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes</p>
-             * </li>
-             * <li><p>Normal: same-cycle scheduling dependency</p>
-             * </li>
+             * <li>CrossCycleDependsOnChildren: Cross-cycle dependency on first-level child nodes.</li>
+             * <li>CrossCycleDependsOnSelf: Cross-cycle dependency on the node itself.</li>
+             * <li>CrossCycleDependsOnOtherNode: Cross-cycle dependency on other nodes.</li>
+             * <li>Normal: Same-cycle dependency.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -235,7 +231,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the output of the ancestor task. This parameter is returned only if <code>same-cycle scheduling dependencies</code> and the node input are configured.</p>
+             * <p>The output identifier of the upstream task. This field is returned when the dependency type is <code>Normal</code> and the input content is specified.</p>
              * 
              * <strong>example:</strong>
              * <p>pre.odps_sql_demo_0</p>
@@ -246,7 +242,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the upstream task. This field is returned for cross-cycle dependencies on other nodes, or for same-cycle dependencies when input content is not configured. It is not returned in other cases.</p>
+             * <p>The ID of the upstream task. This field is returned when the dependency type is <code>CrossCycleDependsOnOtherNode</code> or <code>Normal</code> and the input content is not specified. This field is not returned in other cases.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -342,10 +338,10 @@ public class GetTaskResponseBody extends TeaModel {
             /**
              * <p>The type. Valid values:</p>
              * <ul>
-             * <li>Constant: constant</li>
-             * <li>PassThrough: parameter node output</li>
-             * <li>System: variable</li>
-             * <li>NodeOutput: script output</li>
+             * <li>Constant: Constant.</li>
+             * <li>PassThrough: Parameter node output.</li>
+             * <li>System: Variable.</li>
+             * <li>NodeOutput: Script output.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -414,7 +410,7 @@ public class GetTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The variables.</p>
+             * <p>The list of variable definitions.</p>
              */
             public Builder variables(java.util.List<Variables> variables) {
                 this.variables = variables;
@@ -468,7 +464,7 @@ public class GetTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The identifier of the output.</p>
+             * <p>The output identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>pre.odps_sql_demo_0</p>
@@ -564,10 +560,10 @@ public class GetTaskResponseBody extends TeaModel {
             /**
              * <p>The type. Valid values:</p>
              * <ul>
-             * <li>Constant: constant</li>
-             * <li>PassThrough: parameter node output</li>
-             * <li>System: variable</li>
-             * <li>NodeOutput: script output</li>
+             * <li>Constant: Constant.</li>
+             * <li>PassThrough: Parameter node output.</li>
+             * <li>System: Variable.</li>
+             * <li>NodeOutput: Script output.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -649,7 +645,7 @@ public class GetTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The task outputs.</p>
+             * <p>The list of task output definitions.</p>
              */
             public Builder taskOutputs(java.util.List<TaskOutputs> taskOutputs) {
                 this.taskOutputs = taskOutputs;
@@ -657,7 +653,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The variables.</p>
+             * <p>The list of variable definitions.</p>
              */
             public Builder variables(java.util.List<OutputsVariables> variables) {
                 this.variables = variables;
@@ -737,7 +733,7 @@ public class GetTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of compute units (CUs) configured for task running.</p>
+             * <p>The compute unit (CU) consumption configured for task execution.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -748,7 +744,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the image configured for task running.</p>
+             * <p>The ID of the image configured for task execution.</p>
              * 
              * <strong>example:</strong>
              * <p>i-xxxxxx</p>
@@ -759,7 +755,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group for scheduling configured for task running.</p>
+             * <p>The identifier of the scheduling resource group configured for task execution.</p>
              * 
              * <strong>example:</strong>
              * <p>S_res_group_524258031846018_1684XXXXXXXXX</p>
@@ -840,7 +836,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The script parameters.</p>
+             * <p>The list of script parameters.</p>
              * 
              * <strong>example:</strong>
              * <p>para1=$bizdate</p>
@@ -980,7 +976,7 @@ public class GetTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of CUs configured for task running.</p>
+             * <p>The compute unit (CU) consumption configured for task execution.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -991,7 +987,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the image configured for task running.</p>
+             * <p>The ID of the image configured for task execution.</p>
              * 
              * <strong>example:</strong>
              * <p>i-xxxxxx</p>
@@ -1002,7 +998,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group for scheduling configured for task running.</p>
+             * <p>The identifier of the scheduling resource group configured for task execution.</p>
              * 
              * <strong>example:</strong>
              * <p>S_res_group_524258031846018_1684XXXXXXXXX</p>
@@ -1111,7 +1107,7 @@ public class GetTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The CRON expression of the task. This parameter takes effect only if the Type parameter is set to Scheduler.</p>
+             * <p>The cron expression. This parameter takes effect only when Type is set to Scheduler.</p>
              * 
              * <strong>example:</strong>
              * <p>00 00 00 * * ?</p>
@@ -1122,7 +1118,8 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.</p>
+             * <p>The expiration time of the cycle trigger. This parameter takes effect only when Type is set to Scheduler.</p>
+             * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>9999-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>9999-01-01 00:00:00</p>
@@ -1133,11 +1130,11 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The running mode of the task after it is triggered. This parameter takes effect only if the Type parameter is set to Scheduler. Valid values:</p>
+             * <p>The running mode when triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:</p>
              * <ul>
-             * <li>Pause: paused</li>
-             * <li>Skip: dry run</li>
-             * <li>Normal: normal operation</li>
+             * <li>Pause: Paused.</li>
+             * <li>Skip: Dry run.</li>
+             * <li>Normal: Normal execution.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1149,7 +1146,8 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.</p>
+             * <p>The time when periodic triggering starts. This parameter applies only when <code>Type</code> is set to <code>Scheduler</code>.</p>
+             * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>1970-01-01 00:00:00</code>. This example does not include a time zone identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>1970-01-01 00:00:00</p>
@@ -1162,10 +1160,8 @@ public class GetTaskResponseBody extends TeaModel {
             /**
              * <p>The trigger type. Valid values:</p>
              * <ul>
-             * <li><p>Scheduler: periodic scheduling</p>
-             * </li>
-             * <li><p>Manual: manual scheduling</p>
-             * </li>
+             * <li>Scheduler: Triggered by a scheduling cycle.</li>
+             * <li>Manual: Triggered manually.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1500,7 +1496,7 @@ public class GetTaskResponseBody extends TeaModel {
              * <p>The baseline ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>The baseline ID.</p>
+             * <p>12345</p>
              */
             public Builder baselineId(Long baselineId) {
                 this.baselineId = baselineId;
@@ -1508,7 +1504,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time.</p>
+             * <p>The creation time. The value is a 13-digit number, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -1519,7 +1515,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the creator.</p>
+             * <p>The account ID of the user who created the task.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -1530,7 +1526,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the associated data source.</p>
+             * <p>The associated data source information.</p>
              */
             public Builder dataSource(SubTasksDataSource dataSource) {
                 this.dataSource = dataSource;
@@ -1538,7 +1534,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the task.</p>
+             * <p>The description.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -1549,12 +1545,10 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The environment of the workspace. Valid values:</p>
+             * <p>The project environment. Valid values:</p>
              * <ul>
-             * <li><p>Prod: production environment</p>
-             * </li>
-             * <li><p>Dev: development environment</p>
-             * </li>
+             * <li>Prod: production</li>
+             * <li>Dev: development</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1566,7 +1560,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task ID.</p>
+             * <p>The unique identifier of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -1577,7 +1571,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The modification time.</p>
+             * <p>The update time. The value is a 13-digit number, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -1588,7 +1582,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the modifier.</p>
+             * <p>The account ID of the user who updated the task.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -1621,7 +1615,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</p>
+             * <p>The task priority. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1632,12 +1626,10 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The environment of the workspace. This parameter is deprecated and replaced by the EnvType parameter. Valid values:</p>
+             * <p>The project environment. <strong>[Deprecated]</strong> Use EnvType instead. Valid values:</p>
              * <ul>
-             * <li><p>Prod: production environment</p>
-             * </li>
-             * <li><p>Dev: development environment</p>
-             * </li>
+             * <li>Prod: production</li>
+             * <li>Dev: development</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1649,7 +1641,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The workspace ID.</p>
+             * <p>The ID of the DataWorks workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1660,7 +1652,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rerun interval. Unit: seconds.</p>
+             * <p>The retry time interval in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>180</p>
@@ -1671,14 +1663,11 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rerun mode. Valid values:</p>
+             * <p>The configuration that specifies whether the task can be rerun. Valid values:</p>
              * <ul>
-             * <li><p>AllDenied: The task cannot be rerun regardless of whether the task is successfully run or fails to be run.</p>
-             * </li>
-             * <li><p>FailureAllowed: The task can be rerun only after it fails to be run.</p>
-             * </li>
-             * <li><p>AllAllowed: The task can be rerun regardless of whether the task is successfully run or fails to be run.</p>
-             * </li>
+             * <li>AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.</li>
+             * <li>FailureAllowed: The task can be rerun only when it fails.</li>
+             * <li>AllAllowed: The task can be rerun regardless of whether it succeeds or fails.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1690,7 +1679,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of times that the task is rerun. This parameter takes effect only if the RerunMode parameter is set to AllAllowed or FailureAllowed.</p>
+             * <p>The number of retries. This parameter takes effect only when the task is configured to allow reruns.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1701,7 +1690,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The runtime environment configuration of the task, such as the resource group.</p>
+             * <p>The runtime environment configuration, such as resource group information.</p>
              */
             public Builder runtimeResource(SubTasksRuntimeResource runtimeResource) {
                 this.runtimeResource = runtimeResource;
@@ -1709,7 +1698,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period of task running. Unit: seconds.</p>
+             * <p>The task execution timeout period, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3600</p>
@@ -1720,7 +1709,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The method to trigger task scheduling.</p>
+             * <p>The task trigger method.</p>
              */
             public Builder trigger(Trigger trigger) {
                 this.trigger = trigger;
@@ -1728,7 +1717,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the task.</p>
+             * <p>The task type.</p>
              * 
              * <strong>example:</strong>
              * <p>ODPS_SQL</p>
@@ -1809,7 +1798,7 @@ public class GetTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The subtasks.</p>
+             * <p>The list of subtasks.</p>
              */
             public Builder subTasks(java.util.List<SubTasks> subTasks) {
                 this.subTasks = subTasks;
@@ -1817,14 +1806,11 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the subtask. Valid values:</p>
+             * <p>The subtask type. Valid values:</p>
              * <ul>
-             * <li><p>DoWhile: do-while node</p>
-             * </li>
-             * <li><p>Combined: node group</p>
-             * </li>
-             * <li><p>ForEach: for-each node</p>
-             * </li>
+             * <li>DoWhile: do-while node</li>
+             * <li>Combined: combined node</li>
+             * <li>ForEach: for-each node</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2015,7 +2001,7 @@ public class GetTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The CRON expression of the task. This parameter takes effect only if the Type parameter is set to Scheduler.</p>
+             * <p>The cron expression. This parameter takes effect only when Type is set to Scheduler.</p>
              * 
              * <strong>example:</strong>
              * <p>00 00 00 * * ?</p>
@@ -2026,7 +2012,8 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.</p>
+             * <p>The expiration time of the cycle trigger. This parameter takes effect only when Type is set to Scheduler.</p>
+             * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>9999-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>9999-01-01 00:00:00</p>
@@ -2037,11 +2024,11 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The running mode of the task after it is triggered. This parameter takes effect only if the Type parameter is set to Scheduler. Valid values:</p>
+             * <p>The running mode when triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:</p>
              * <ul>
-             * <li>Pause: paused</li>
-             * <li>Skip: dry run</li>
-             * <li>Normal: normal operation</li>
+             * <li>Pause: Paused.</li>
+             * <li>Skip: Dry run.</li>
+             * <li>Normal: Normal execution.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2053,7 +2040,8 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.</p>
+             * <p>The time when periodic triggering starts. This parameter applies only when <code>Type</code> is set to <code>Scheduler</code>.</p>
+             * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>1970-01-01 00:00:00</code>. This example does not include a time zone identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>1970-01-01 00:00:00</p>
@@ -2066,10 +2054,8 @@ public class GetTaskResponseBody extends TeaModel {
             /**
              * <p>The trigger type. Valid values:</p>
              * <ul>
-             * <li><p>Scheduler: periodic scheduling</p>
-             * </li>
-             * <li><p>Manual: manual scheduling</p>
-             * </li>
+             * <li>Scheduler: Triggered by a scheduling cycle.</li>
+             * <li>Manual: Triggered manually.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2503,7 +2489,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time.</p>
+             * <p>The creation time of the scheduled task. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -2514,7 +2500,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the creator.</p>
+             * <p>The account ID of the user who created the task.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -2525,7 +2511,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the associated data source.</p>
+             * <p>The associated data source information.</p>
              */
             public Builder dataSource(DataSource dataSource) {
                 this.dataSource = dataSource;
@@ -2541,7 +2527,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the task.</p>
+             * <p>The description.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -2552,12 +2538,10 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The environment of the workspace. Valid values:</p>
+             * <p>The project environment. Valid values:</p>
              * <ul>
-             * <li><p>Prod: production environment</p>
-             * </li>
-             * <li><p>Dev: development environment</p>
-             * </li>
+             * <li>Prod: production</li>
+             * <li>Dev: development</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2590,8 +2574,8 @@ public class GetTaskResponseBody extends TeaModel {
             /**
              * <p>The instance generation mode. Valid values:</p>
              * <ul>
-             * <li>T+1: generated the next day</li>
-             * <li>Immediately: generated immediately</li>
+             * <li>T+1: Generated on the next day.</li>
+             * <li>Immediately: Generated immediately.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2603,7 +2587,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The modification time.</p>
+             * <p>The last update time of the scheduled task. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -2614,7 +2598,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the modifier.</p>
+             * <p>The account ID of the user who updated the task.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -2625,7 +2609,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the task.</p>
+             * <p>The name.</p>
              * 
              * <strong>example:</strong>
              * <p>SQL node</p>
@@ -2655,7 +2639,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</p>
+             * <p>The task priority. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2666,12 +2650,10 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The environment of the workspace. This parameter is deprecated and replaced by the EnvType parameter. Valid values:</p>
+             * <p>The project environment. <strong>[Deprecated]</strong> Use EnvType instead. Valid values:</p>
              * <ul>
-             * <li><p>Prod: production environment</p>
-             * </li>
-             * <li><p>Dev: development environment</p>
-             * </li>
+             * <li>Prod: production</li>
+             * <li>Dev: development</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2683,7 +2665,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The workspace ID.</p>
+             * <p>The ID of the DataWorks workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -2694,7 +2676,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rerun interval. Unit: seconds.</p>
+             * <p>The retry time interval, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -2705,14 +2687,11 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rerun mode. Valid values:</p>
+             * <p>The configuration that specifies whether the task can be rerun. Valid values:</p>
              * <ul>
-             * <li><p>AllDenied: The task cannot be rerun regardless of whether the task is successfully run or fails to be run.</p>
-             * </li>
-             * <li><p>FailureAllowed: The task can be rerun only after it fails to be run.</p>
-             * </li>
-             * <li><p>AllAllowed: The task can be rerun regardless of whether the task is successfully run or fails to be run.</p>
-             * </li>
+             * <li>AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.</li>
+             * <li>FailureAllowed: The task can be rerun only when it fails.</li>
+             * <li>AllAllowed: The task can be rerun regardless of whether it succeeds or fails.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2724,7 +2703,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of times that the task is rerun. This parameter takes effect only if the RerunMode parameter is set to AllAllowed or FailureAllowed.</p>
+             * <p>The number of retries. This parameter takes effect only when the task is configured to allow reruns.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -2735,7 +2714,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of the runtime environment, such as the resource group information.</p>
+             * <p>The runtime environment configuration, such as resource group information.</p>
              */
             public Builder runtimeResource(RuntimeResource runtimeResource) {
                 this.runtimeResource = runtimeResource;
@@ -2751,7 +2730,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of the subtasks, such as a do-while node.</p>
+             * <p>The nested configuration for complex tasks, such as loop nodes.</p>
              */
             public Builder subTasks(TaskSubTasks subTasks) {
                 this.subTasks = subTasks;
@@ -2759,7 +2738,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags.</p>
+             * <p>The list of node tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
@@ -2767,7 +2746,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period of task running. Unit: seconds.</p>
+             * <p>The task execution timeout period, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3600</p>
@@ -2778,7 +2757,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The method to trigger task scheduling.</p>
+             * <p>The task trigger method.</p>
              */
             public Builder trigger(TaskTrigger trigger) {
                 this.trigger = trigger;
@@ -2786,7 +2765,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the task.</p>
+             * <p>The task type.</p>
              * 
              * <strong>example:</strong>
              * <p>ODPS_SQL</p>

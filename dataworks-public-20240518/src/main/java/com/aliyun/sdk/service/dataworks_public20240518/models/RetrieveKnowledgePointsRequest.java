@@ -30,6 +30,10 @@ public class RetrieveKnowledgePointsRequest extends Request {
     private java.util.List<String> knowledgeBaseIds;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("KnowledgePointTypes")
+    private java.util.List<String> knowledgePointTypes;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("MaxResults")
     @com.aliyun.core.annotation.Validation(maximum = 50, minimum = 1)
     private Integer maxResults;
@@ -44,6 +48,7 @@ public class RetrieveKnowledgePointsRequest extends Request {
         this.regionId = builder.regionId;
         this.focusObjects = builder.focusObjects;
         this.knowledgeBaseIds = builder.knowledgeBaseIds;
+        this.knowledgePointTypes = builder.knowledgePointTypes;
         this.maxResults = builder.maxResults;
         this.query = builder.query;
     }
@@ -83,6 +88,13 @@ public class RetrieveKnowledgePointsRequest extends Request {
     }
 
     /**
+     * @return knowledgePointTypes
+     */
+    public java.util.List<String> getKnowledgePointTypes() {
+        return this.knowledgePointTypes;
+    }
+
+    /**
      * @return maxResults
      */
     public Integer getMaxResults() {
@@ -100,6 +112,7 @@ public class RetrieveKnowledgePointsRequest extends Request {
         private String regionId; 
         private java.util.List<FocusObjects> focusObjects; 
         private java.util.List<String> knowledgeBaseIds; 
+        private java.util.List<String> knowledgePointTypes; 
         private Integer maxResults; 
         private String query; 
 
@@ -112,6 +125,7 @@ public class RetrieveKnowledgePointsRequest extends Request {
             this.regionId = request.regionId;
             this.focusObjects = request.focusObjects;
             this.knowledgeBaseIds = request.knowledgeBaseIds;
+            this.knowledgePointTypes = request.knowledgePointTypes;
             this.maxResults = request.maxResults;
             this.query = request.query;
         } 
@@ -136,7 +150,7 @@ public class RetrieveKnowledgePointsRequest extends Request {
         }
 
         /**
-         * <p>A list of 1 to 50 unique knowledge base IDs that restricts the search. If you omit this parameter, the operation discovers knowledge bases within the caller’s authorized scope. If you provide IDs, the operation checks access to each knowledge base and the entire request fails if the caller lacks access to any of them.</p>
+         * <p>The list of knowledge base IDs to search. Specify 1 to 50 unique IDs. If omitted, the service discovers knowledge bases that the caller is authorized to access. If specified, the service checks access to each knowledge base. The entire request fails if the caller lacks access to any of them.</p>
          */
         public Builder knowledgeBaseIds(java.util.List<String> knowledgeBaseIds) {
             String knowledgeBaseIdsShrink = shrink(knowledgeBaseIds, "KnowledgeBaseIds", "json");
@@ -146,7 +160,17 @@ public class RetrieveKnowledgePointsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of hits across all knowledge bases. Default value: 10. Valid values: 1 to 50. This parameter does not specify the quota for each knowledge base or the page size.</p>
+         * <p>The types of knowledge points to include in the search. Specify 1 to 3 distinct types: <code>GRAPH</code> (knowledge graph), <code>WIKI</code> (wiki page), or <code>KNOWLEDGE_CONTENT</code> (knowledge content). If omitted, no type filter is applied. If you specify <code>FocusObjects</code>, the list must include <code>GRAPH</code>. The service returns results for a selected type only if it finds relevant matches of that type.</p>
+         */
+        public Builder knowledgePointTypes(java.util.List<String> knowledgePointTypes) {
+            String knowledgePointTypesShrink = shrink(knowledgePointTypes, "KnowledgePointTypes", "json");
+            this.putBodyParameter("KnowledgePointTypes", knowledgePointTypesShrink);
+            this.knowledgePointTypes = knowledgePointTypes;
+            return this;
+        }
+
+        /**
+         * <p>The maximum number of hits across all knowledge bases combined. Default value: 10. Valid values: 1 to 50. This is not a quota per knowledge base, nor is it a page size.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -158,7 +182,7 @@ public class RetrieveKnowledgePointsRequest extends Request {
         }
 
         /**
-         * <p>The natural language question. The length cannot exceed 256 Unicode code points after leading and trailing whitespaces are removed.</p>
+         * <p>The natural language question. After trimming leading and trailing whitespace, the question must be non-empty and contain no more than 256 Unicode code points.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -246,7 +270,7 @@ public class RetrieveKnowledgePointsRequest extends Request {
             } 
 
             /**
-             * <p>The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</p>
+             * <p>The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated <code>KnowledgeBaseId</code> and <code>Type</code>. Do not parse or convert it.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -258,7 +282,7 @@ public class RetrieveKnowledgePointsRequest extends Request {
             }
 
             /**
-             * <p>The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.</p>
+             * <p>The ID of the knowledge base that contains the knowledge point. Use it with <code>Type</code> and <code>Id</code> to locate the knowledge point.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -270,7 +294,7 @@ public class RetrieveKnowledgePointsRequest extends Request {
             }
 
             /**
-             * <p>The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.</p>
+             * <p>The category used to read the knowledge point. Use <code>GRAPH</code> for current focus objects and graph nodes.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

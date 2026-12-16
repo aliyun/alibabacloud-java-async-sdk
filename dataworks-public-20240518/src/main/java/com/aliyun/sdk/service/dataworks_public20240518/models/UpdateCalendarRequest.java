@@ -241,7 +241,8 @@ public class UpdateCalendarRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the calendar applies to all workspaces. Default value: false. Valid values:</p>
+         * <p>Specifies whether the calendar applies to all workspaces. Default value: false.</p>
+         * <p>Valid values:</p>
          * <ul>
          * <li>true: All workspaces.</li>
          * <li>false: The workspaces specified by ProjectIds.</li>
@@ -270,7 +271,7 @@ public class UpdateCalendarRequest extends Request {
         }
 
         /**
-         * <p>The end date of the calendar validity period, in the <code>yyyy-mm-dd</code> format. Required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.</p>
+         * <p>The end date of the calendar validity period, in the yyyy-MM-dd format. Required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-09</p>
@@ -282,7 +283,8 @@ public class UpdateCalendarRequest extends Request {
         }
 
         /**
-         * <p>The expiration reminder. Required when Type is set to StrongConstraint. Valid values:</p>
+         * <p>The expiration reminder. Required when Type is set to StrongConstraint.</p>
+         * <p>Valid values:</p>
          * <ul>
          * <li>OneMonthBefore: One month in advance.</li>
          * <li>OneWeekBefore: One week in advance.</li>
@@ -299,7 +301,8 @@ public class UpdateCalendarRequest extends Request {
         }
 
         /**
-         * <p>The default scheduling policy for dates that are not configured. Required when Type is set to WeakConstraint. Valid values:</p>
+         * <p>The default scheduling policy for unspecified dates. Required when Type is set to WeakConstraint.</p>
+         * <p>Valid values:</p>
          * <ul>
          * <li>Normal: Normal scheduling.</li>
          * <li>Pause: Pause scheduling.</li>
@@ -316,7 +319,7 @@ public class UpdateCalendarRequest extends Request {
         }
 
         /**
-         * <p>The ID of the scheduling calendar.</p>
+         * <p>The ID of the scheduling calendar to be updated. You can obtain the ID from the PagingInfo.Calendars[].Id field returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCalendars">ListCalendars</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -329,7 +332,8 @@ public class UpdateCalendarRequest extends Request {
         }
 
         /**
-         * <p>The scheduling policy after the calendar expires. Required when Type is set to StrongConstraint. Valid values:</p>
+         * <p>The scheduling policy after the calendar expires. Required when Type is set to StrongConstraint.</p>
+         * <p>Valid values:</p>
          * <ul>
          * <li>Normal: Normal scheduling.</li>
          * <li>Pause: Pause scheduling.</li>
@@ -384,7 +388,7 @@ public class UpdateCalendarRequest extends Request {
         }
 
         /**
-         * <p>The start date of the calendar validity period, in the <code>yyyy-mm-dd</code> format. Required when Type is set to StrongConstraint.</p>
+         * <p>The start date of the calendar validity period, in the yyyy-MM-dd format. Required when Type is set to StrongConstraint.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-08</p>
@@ -396,7 +400,8 @@ public class UpdateCalendarRequest extends Request {
         }
 
         /**
-         * <p>The calendar type. Valid values:</p>
+         * <p>The calendar type.</p>
+         * <p>Valid values:</p>
          * <ul>
          * <li>StrongConstraint: Strong constraint calendar.</li>
          * <li>WeakConstraint: Weak constraint calendar.</li>
@@ -472,7 +477,7 @@ public class UpdateCalendarRequest extends Request {
             } 
 
             /**
-             * <p>The list of normal scheduling dates.</p>
+             * <p>The list of normal scheduling dates. For a weak constraint calendar, you must specify at least one normal scheduling date.</p>
              */
             public Builder normalDates(java.util.List<String> normalDates) {
                 this.normalDates = normalDates;

@@ -101,7 +101,7 @@ public class IdentifyCredential extends TeaModel {
         }
 
         /**
-         * <p>The workspace ID. This parameter is optional.</p>
+         * <p>The ID of the workspace. This parameter is optional.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -112,10 +112,10 @@ public class IdentifyCredential extends TeaModel {
         }
 
         /**
-         * <p>The user ID. For a role, add the ROLE_ prefix.</p>
+         * <p>The DataWorks user ID (baseId) of the target user. This parameter is required when you create an identity credential. To configure a credential for a workspace member, call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectMembers">ListProjectMembers</a> operation and obtain the ID of the target member from PagingInfo.ProjectMembers[].UserId. If UserType is set to Role, prefix the role ID with ROLE_.</p>
          * 
          * <strong>example:</strong>
-         * <p>ROLE_300888674340307309</p>
+         * <p>1234567890123456</p>
          */
         public Builder userId(String userId) {
             this.userId = userId;
@@ -127,11 +127,11 @@ public class IdentifyCredential extends TeaModel {
          * <ul>
          * <li>PrimaryAccount: Alibaba Cloud account.</li>
          * <li>SubAccount: RAM user.</li>
-         * <li>Role: role.</li>
+         * <li>Role: Role.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>primaryAccount</p>
+         * <p>SubAccount</p>
          */
         public Builder userType(String userType) {
             this.userType = userType;
@@ -249,7 +249,7 @@ public class IdentifyCredential extends TeaModel {
             } 
 
             /**
-             * <p>The data source instance ID.</p>
+             * <p>The ID of the data source instance.</p>
              * 
              * <strong>example:</strong>
              * <p>710007423244</p>
@@ -260,7 +260,7 @@ public class IdentifyCredential extends TeaModel {
             }
 
             /**
-             * <p>The data source instance name.</p>
+             * <p>The name of the data source instance.</p>
              * 
              * <strong>example:</strong>
              * <p>rm-2zez82ho69yex7s7g</p>
@@ -271,7 +271,7 @@ public class IdentifyCredential extends TeaModel {
             }
 
             /**
-             * <p>The data source password.</p>
+             * <p>The password of the data source.</p>
              * 
              * <strong>example:</strong>
              * <p>ExamplePass***2026</p>
@@ -284,12 +284,12 @@ public class IdentifyCredential extends TeaModel {
             /**
              * <p>The data source user type. Valid values:</p>
              * <ul>
-             * <li>Admin: administrator.</li>
-             * <li>RegularUser: regular user.</li>
+             * <li>Admin</li>
+             * <li>RegularUser</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>admin</p>
+             * <p>RegularUser</p>
              */
             public Builder role(String role) {
                 this.role = role;
@@ -305,7 +305,7 @@ public class IdentifyCredential extends TeaModel {
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>hologres</p>
+             * <p>starrocks</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -313,7 +313,7 @@ public class IdentifyCredential extends TeaModel {
             }
 
             /**
-             * <p>The data source username.</p>
+             * <p>The username of the data source.</p>
              * 
              * <strong>example:</strong>
              * <p>tom</p>

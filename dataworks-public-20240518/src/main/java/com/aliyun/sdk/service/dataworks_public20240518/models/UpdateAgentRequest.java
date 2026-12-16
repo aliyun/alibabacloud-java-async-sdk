@@ -42,6 +42,10 @@ public class UpdateAgentRequest extends Request {
     private java.util.List<ExpertSuites> expertSuites;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("InitialConfigOptions")
+    private InitialConfigOptions initialConfigOptions;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Metadata")
     private java.util.Map<String, ?> metadata;
 
@@ -86,6 +90,7 @@ public class UpdateAgentRequest extends Request {
         this.displayName = builder.displayName;
         this.expectedVersion = builder.expectedVersion;
         this.expertSuites = builder.expertSuites;
+        this.initialConfigOptions = builder.initialConfigOptions;
         this.metadata = builder.metadata;
         this.model = builder.model;
         this.name = builder.name;
@@ -150,6 +155,13 @@ public class UpdateAgentRequest extends Request {
      */
     public java.util.List<ExpertSuites> getExpertSuites() {
         return this.expertSuites;
+    }
+
+    /**
+     * @return initialConfigOptions
+     */
+    public InitialConfigOptions getInitialConfigOptions() {
+        return this.initialConfigOptions;
     }
 
     /**
@@ -222,6 +234,7 @@ public class UpdateAgentRequest extends Request {
         private String displayName; 
         private Integer expectedVersion; 
         private java.util.List<ExpertSuites> expertSuites; 
+        private InitialConfigOptions initialConfigOptions; 
         private java.util.Map<String, ?> metadata; 
         private java.util.Map<String, ?> model; 
         private String name; 
@@ -244,6 +257,7 @@ public class UpdateAgentRequest extends Request {
             this.displayName = request.displayName;
             this.expectedVersion = request.expectedVersion;
             this.expertSuites = request.expertSuites;
+            this.initialConfigOptions = request.initialConfigOptions;
             this.metadata = request.metadata;
             this.model = request.model;
             this.name = request.name;
@@ -265,7 +279,7 @@ public class UpdateAgentRequest extends Request {
         }
 
         /**
-         * <p>The list of callable sub-agent references. For non-empty references, the referenced sub-agents must be visible. The agent cannot reference itself or form a call loop. Omit this parameter if no modification is required. Do not use an empty array to express general retention or clearing semantics.</p>
+         * <p>The list of callable sub-agent references. Non-empty references must be visible, and cannot reference themselves or form call loops. Omit this parameter if no modification is needed. Do not use an empty array to express general retention or clearing semantics.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;Name&quot;:&quot;data-analysis&quot;}]</p>
@@ -302,7 +316,7 @@ public class UpdateAgentRequest extends Request {
         }
 
         /**
-         * <p>The agent definition version used for concurrency control. We recommend explicitly specifying the AgentVersion you just obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.</p>
+         * <p>The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -314,7 +328,7 @@ public class UpdateAgentRequest extends Request {
         }
 
         /**
-         * <p>The list of expert suite references. If omitted, the existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.</p>
+         * <p>The list of expert suite references. If omitted, existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;SuiteId&quot;:&quot;suite_example&quot;,&quot;Version&quot;:3}]</p>
@@ -327,7 +341,17 @@ public class UpdateAgentRequest extends Request {
         }
 
         /**
-         * <p>The extended metadata. If omitted, the existing metadata is retained. If provided, the business metadata is updated, and the server retains the protected system metadata.</p>
+         * <p>Updates the default configurations of the agent by field. Omitted fields retain their original values. If this object is passed together with the legacy Model parameter, the specified fields in this object override the corresponding legacy values.</p>
+         */
+        public Builder initialConfigOptions(InitialConfigOptions initialConfigOptions) {
+            String initialConfigOptionsShrink = shrink(initialConfigOptions, "InitialConfigOptions", "json");
+            this.putBodyParameter("InitialConfigOptions", initialConfigOptionsShrink);
+            this.initialConfigOptions = initialConfigOptions;
+            return this;
+        }
+
+        /**
+         * <p>The extended metadata. If omitted, the existing metadata is retained. If passed, the business metadata is updated, and the server retains the protected system metadata.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -368,7 +392,12 @@ public class UpdateAgentRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to publish the agent immediately after the update. If this parameter is set to true, the operation saves a new draft version before requesting publication. If this parameter is set to false or omitted, it saves only the definition. Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying to avoid blindly repeating the update.</p>
+         * <p>Specifies whether to publish the agent immediately after the update. Valid values:</p>
+         * <ul>
+         * <li>true: Saves a new draft version and then requests publication.</li>
+         * <li>false or omitted: Saves only the definition.
+         * Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying, instead of blindly repeating the update.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -380,7 +409,7 @@ public class UpdateAgentRequest extends Request {
         }
 
         /**
-         * <p>The list of skill references. Omit this parameter if no modification is required. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.</p>
+         * <p>The list of skill references. Omit this parameter if no modification is needed. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;Source&quot;:&quot;OFFICIAL&quot;,&quot;SkillId&quot;:&quot;dataworks-semantic&quot;}]</p>
@@ -405,7 +434,7 @@ public class UpdateAgentRequest extends Request {
         }
 
         /**
-         * <p>The list of tool references. Omit this parameter if no modification is required. The current new backend retains existing tools even for an empty array. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot include only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.</p>
+         * <p>The list of tool references. Omit this parameter if no modification is needed. The new backend retains existing tools even if an empty array is passed. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot contain only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;Kind&quot;:&quot;MCP_TOOLSET&quot;,&quot;McpServerName&quot;:&quot;mcp-a&quot;,&quot;McpItems&quot;:[&quot;only-this-tool&quot;]}]</p>
@@ -418,7 +447,7 @@ public class UpdateAgentRequest extends Request {
         }
 
         /**
-         * <p>The visibility level.<br>TENANT: visible within the account.<br>PROJECT: visible to specified projects.<br>USER: visible to specified users.</p>
+         * <p>The visibility level.<br>Valid values:<br>- <code>TENANT</code>: Visible within the account.<br>- <code>PROJECT</code>: Visible to specified projects.<br>- <code>USER</code>: Visible to specified users.</p>
          * 
          * <strong>example:</strong>
          * <p>TENANT</p>
@@ -430,7 +459,7 @@ public class UpdateAgentRequest extends Request {
         }
 
         /**
-         * <p>The visibility scope. The corresponding field is used based on the Visibility value.</p>
+         * <p>The visibility scope. The applicable fields depend on the Visibility value.</p>
          */
         public Builder visibilityScope(VisibilityScope visibilityScope) {
             String visibilityScopeShrink = shrink(visibilityScope, "VisibilityScope", "json");
@@ -582,7 +611,7 @@ public class UpdateAgentRequest extends Request {
             } 
 
             /**
-             * <p>The source of the expert suite. OFFICIAL: official suite. DB or omitted: custom suite. Both types of references use SuiteId, and the version fields apply only to custom resources.</p>
+             * <p>The source of the expert suite. OFFICIAL: official suite. DB or omitted: custom suite. Both types of references use SuiteId, and version fields apply only to custom resources.</p>
              * 
              * <strong>example:</strong>
              * <p>OFFICIAL</p>
@@ -615,7 +644,7 @@ public class UpdateAgentRequest extends Request {
             }
 
             /**
-             * <p>The semantic version selection expression of the custom expert suite, such as ^1.2.3. Use this parameter only when the target server has deployed the custom resource version selection capability. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.</p>
+             * <p>The semantic version selection expression of the custom expert suite, such as ^1.2.3. Use this parameter only when the custom resource version selection capability is deployed on the target server. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.</p>
              * 
              * <strong>example:</strong>
              * <p>^1.2.3</p>
@@ -627,6 +656,111 @@ public class UpdateAgentRequest extends Request {
 
             public ExpertSuites build() {
                 return new ExpertSuites(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateAgentRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateAgentRequest</p>
+     */
+    public static class InitialConfigOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Mode")
+        private String mode;
+
+        @com.aliyun.core.annotation.NameInMap("Model")
+        private String model;
+
+        @com.aliyun.core.annotation.NameInMap("ReasoningEffort")
+        private String reasoningEffort;
+
+        private InitialConfigOptions(Builder builder) {
+            this.mode = builder.mode;
+            this.model = builder.model;
+            this.reasoningEffort = builder.reasoningEffort;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static InitialConfigOptions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        /**
+         * @return model
+         */
+        public String getModel() {
+            return this.model;
+        }
+
+        /**
+         * @return reasoningEffort
+         */
+        public String getReasoningEffort() {
+            return this.reasoningEffort;
+        }
+
+        public static final class Builder {
+            private String mode; 
+            private String model; 
+            private String reasoningEffort; 
+
+            private Builder() {
+            } 
+
+            private Builder(InitialConfigOptions model) {
+                this.mode = model.mode;
+                this.model = model.model;
+                this.reasoningEffort = model.reasoningEffort;
+            } 
+
+            /**
+             * <p>The default execution mode. Valid values: plan, default, auto-edit, auto, and yolo.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>plan</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            /**
+             * <p>The identifier of the model used by default by the agent. The actual model selection is based on the available models in the catalog at execution time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen4-max</p>
+             */
+            public Builder model(String model) {
+                this.model = model;
+                return this;
+            }
+
+            /**
+             * <p>The default reasoning effort. Valid values: none, default, low, medium, high, xhigh, and max.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>high</p>
+             */
+            public Builder reasoningEffort(String reasoningEffort) {
+                this.reasoningEffort = reasoningEffort;
+                return this;
+            }
+
+            public InitialConfigOptions build() {
+                return new InitialConfigOptions(this);
             } 
 
         } 
@@ -768,7 +902,7 @@ public class UpdateAgentRequest extends Request {
             }
 
             /**
-             * <p>The semantic version selection expression of the custom skill, such as ^1.2.3. Use this parameter only when the target server has deployed the custom resource version selection capability. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.</p>
+             * <p>The semantic version selection expression of the custom skill, such as ^1.2.3. Use this parameter only when the custom resource version selection capability is deployed on the target server. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.</p>
              * 
              * <strong>example:</strong>
              * <p>^1.2.3</p>
@@ -888,7 +1022,7 @@ public class UpdateAgentRequest extends Request {
             }
 
             /**
-             * <p>The tool type. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For BUILTIN_TOOLSET, BuiltinName must also be specified. For MCP_TOOLSET, McpServerName must also be specified. The target server validates the reference based on the tool type.</p>
+             * <p>The type of the tool. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For BUILTIN_TOOLSET, BuiltinName must also be specified. For MCP_TOOLSET, McpServerName must also be specified. The target server validates the reference based on the tool type.</p>
              * 
              * <strong>example:</strong>
              * <p>MCP_TOOLSET</p>
@@ -899,7 +1033,7 @@ public class UpdateAgentRequest extends Request {
             }
 
             /**
-             * <p>The list of selected MCP tool names. If this parameter is omitted or an empty array is provided, no filtering by tool name is performed. Each item must be an actual tool name in the target service.</p>
+             * <p>The list of selected MCP tool names. If this parameter is omitted or an empty array is passed, no filtering by tool name is performed. Each item must be the name of a tool that actually exists in the target service.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;only-this-tool&quot;]</p>
@@ -910,7 +1044,7 @@ public class UpdateAgentRequest extends Request {
             }
 
             /**
-             * <p>The MCP service name. This parameter is required when Kind is set to MCP_TOOLSET. The service must be one that the current invoker has permissions to reference and that has an active published version.</p>
+             * <p>The MCP service name. This parameter is required when Kind is set to MCP_TOOLSET. The service must be one that the current invoker has permissions to reference and has an active published version.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp-a</p>
@@ -921,7 +1055,7 @@ public class UpdateAgentRequest extends Request {
             }
 
             /**
-             * <p>A field retained from the legacy model. Specifying only Name does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.</p>
+             * <p>A reserved field for the legacy model. Specifying only Name does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.</p>
              * 
              * <strong>example:</strong>
              * <p>search_tables</p>
@@ -991,7 +1125,7 @@ public class UpdateAgentRequest extends Request {
             } 
 
             /**
-             * <p>The list of visible project IDs. This parameter takes effect when Visibility is set to PROJECT.</p>
+             * <p>The list of visible project IDs. This parameter takes effect only when Visibility is set to <code>PROJECT</code>.</p>
              */
             public Builder projectIds(java.util.List<String> projectIds) {
                 this.projectIds = projectIds;
@@ -999,7 +1133,7 @@ public class UpdateAgentRequest extends Request {
             }
 
             /**
-             * <p>The list of visible user IDs. This parameter is used when Visibility is set to USER.</p>
+             * <p>The list of visible user IDs. This parameter takes effect only when Visibility is set to USER.</p>
              */
             public Builder userIds(java.util.List<String> userIds) {
                 this.userIds = userIds;

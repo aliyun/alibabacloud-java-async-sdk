@@ -446,8 +446,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The business date.</p>
-             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+             * <p>The business date. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -458,8 +457,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time.</p>
-             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+             * <p>The creation time of the workflow instance. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -483,8 +481,8 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             /**
              * <p>The project environment. Valid values:</p>
              * <ul>
-             * <li>Prod (Production)</li>
-             * <li>Dev (Development)</li>
+             * <li>Prod: Production.</li>
+             * <li>Dev: Development.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -496,8 +494,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The completion time.</p>
-             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+             * <p>The time when the workflow instance finished running. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -519,8 +516,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time.</p>
-             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+             * <p>The last modification time of the workflow instance. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -531,7 +527,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the user who updated the workflow instance.</p>
+             * <p>The account ID of the user who last modified the workflow instance.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -564,7 +560,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The project ID.</p>
+             * <p>The ID of the DataWorks workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -575,8 +571,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time.</p>
-             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+             * <p>The time when the workflow instance started running. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -620,7 +615,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
              * <ul>
              * <li>Normal: Periodic scheduling.</li>
              * <li>Manual: Manual task.</li>
-             * <li>SmokeTest: Smoke test.</li>
+             * <li>SmokeTest: Test.</li>
              * <li>SupplementData: Data backfill.</li>
              * <li>ManualWorkflow: Manual workflow.</li>
              * <li>TriggerWorkflow: Triggered workflow.</li>
@@ -635,7 +630,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.</p>
+             * <p>The unified workflow instance ID. This field has the same value for all workflow instances within a specific business date under a single trigger.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -646,7 +641,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workflow to which the instance belongs.</p>
+             * <p>The ID of the associated workflow.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -671,7 +666,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the task instance corresponding to the workflow instance.</p>
+             * <p>The task instance ID corresponding to the workflow instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -789,7 +784,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries.</p>
+             * <p>The total number of workflow instances that meet the query conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>

@@ -119,7 +119,7 @@ public class ListFileVersionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The version list of the file.</p>
+         * <p>The list of file versions.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -409,7 +409,7 @@ public class ListFileVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp in milliseconds when the file version was generated.</p>
+             * <p>The timestamp when the file version was generated, in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1593881265000</p>
@@ -420,7 +420,7 @@ public class ListFileVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud user ID that generated this file version.</p>
+             * <p>The ID of the Alibaba Cloud user that generated this file version.</p>
              * 
              * <strong>example:</strong>
              * <p>73842342****</p>
@@ -431,7 +431,7 @@ public class ListFileVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file code that generated this file version.</p>
+             * <p>The code of the file in this version.</p>
              * 
              * <strong>example:</strong>
              * <p>SHOW TABLES;</p>
@@ -442,7 +442,7 @@ public class ListFileVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file name that generated this file version.</p>
+             * <p>The name of the file for this version.</p>
              * 
              * <strong>example:</strong>
              * <p>ods_user_info_d</p>
@@ -453,7 +453,7 @@ public class ListFileVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The basic text information that generated this file version.</p>
+             * <p>The basic text information of this file version.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;fileName&quot;:&quot;ods_user_info_d&quot;,&quot;fileType&quot;:10}</p>
@@ -475,10 +475,10 @@ public class ListFileVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether this file version is the latest version in the production environment.</p>
+             * <p>Indicates whether this file version is the latest version in the current production environment. Valid values:</p>
              * <ul>
-             * <li>true: The version is the latest version.</li>
-             * <li>false: The version is not the latest version.</li>
+             * <li>true: It is the latest version.</li>
+             * <li>false: It is not the latest version.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -490,7 +490,7 @@ public class ListFileVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduling configuration that generated this file version.</p>
+             * <p>The scheduling configuration of this file version.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;cycleType&quot;:0,&quot;cronExpress&quot;:&quot;00 05 00 * * ?&quot;}</p>
@@ -501,7 +501,7 @@ public class ListFileVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the scheduling node associated with the file version.</p>
+             * <p>The ID of the scheduling task that corresponds to the file version.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -523,7 +523,7 @@ public class ListFileVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The functional module to which the file belongs. Valid values: NORMAL (Data Studio), MANUAL (manual node), MANUAL_BIZ (manual workflow), SKIP (dry-run scheduling in Data Studio), ADHOCQUERY (ad hoc query), and COMPONENT (component management).</p>
+             * <p>The functional module to which the file belongs. Valid values: NORMAL (DataStudio), MANUAL (manual task), MANUAL_BIZ (manual workflow), SKIP (dry-run scheduling in DataStudio), ADHOCQUERY (ad hoc query), and COMPONENT (component management).</p>
              * 
              * <strong>example:</strong>
              * <p>NORMAL</p>
@@ -638,7 +638,7 @@ public class ListFileVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the current page.</p>
+             * <p>The number of entries on the current page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

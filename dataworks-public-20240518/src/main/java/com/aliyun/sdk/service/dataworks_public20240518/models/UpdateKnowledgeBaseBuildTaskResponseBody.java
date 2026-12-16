@@ -213,7 +213,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The metadata entity ID returned by Data Map. The client must pass this value as is and must not concatenate database, schema, or table identifiers.</p>
+             * <p>The metadata entity ID returned by Data Map. The client must pass this value as is without concatenating database, schema, or table identifiers.</p>
              * 
              * <strong>example:</strong>
              * <p>maxcompute-table:::project_name:schema_name:table_name</p>
@@ -224,7 +224,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.</p>
+             * <p>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on Data Map identities. The presence of an enum value does not guarantee that all engines support it.</p>
              * 
              * <strong>example:</strong>
              * <p>TABLE</p>
@@ -341,7 +341,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required when building from document objects in this knowledge base. The list cannot be empty and must contain unique values. Each item is a KnowledgeObjectId with Type=DOCUMENT in this knowledge base. Do not mix this with SourceIds for external connector synchronization scopes.</p>
+             * <p>Required when building from document objects in the current knowledge base. The list cannot be empty and must contain unique values. Each item is the KnowledgeObjectId of a document with Type=DOCUMENT in the current knowledge base. Do not mix this with SourceIds used for external connector synchronization scopes.</p>
              */
             public Builder knowledgeObjectIds(java.util.List<String> knowledgeObjectIds) {
                 this.knowledgeObjectIds = knowledgeObjectIds;
@@ -357,7 +357,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of registered sources in this knowledge base. The list must contain unique values. Whether this parameter is required and the allowed source types depend on the task input scenario. See the following table.</p>
+             * <p>The IDs of registered sources in the current knowledge base. The list must contain unique values. Whether this parameter is required and the allowed source types depend on the task input scenario. For more information, see the following table.</p>
              */
             public Builder sourceIds(java.util.List<String> sourceIds) {
                 this.sourceIds = sourceIds;
@@ -365,7 +365,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The YAML upload session ID in this knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.</p>
+             * <p>The YAML upload session ID in the current knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.</p>
              * 
              * <strong>example:</strong>
              * <p>upload-yaml-001</p>
@@ -435,7 +435,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The compute specifications of the Builder. Valid values: 4 to 16. If this parameter is omitted during creation, the valid value is 4. The read operation returns the valid value.</p>
+             * <p>The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -446,7 +446,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DataWorks resource group ID used by the actual Builder node. The server validates that it is available in the workspace corresponding to the top-level ProjectId of the task.</p>
+             * <p>The DataWorks resource group ID used by the actual builder nodes. The server validates that this resource group is available in the workspace corresponding to the top-level ProjectId of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-001</p>
@@ -529,7 +529,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The DataWorks scheduling cron expression. This parameter is provided only when Mode is set to PERIODIC.</p>
+             * <p>The DataWorks scheduling cron expression. This parameter is only provided when Mode is set to PERIODIC.</p>
              * 
              * <strong>example:</strong>
              * <p>0 0 2 * * ?</p>
@@ -540,7 +540,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether periodic automatic triggering is enabled. This parameter is provided only when Mode is set to PERIODIC. This parameter does not indicate the instance status.</p>
+             * <p>Specifies whether to enable or disable periodic automatic triggering. This parameter is only provided when Mode is set to PERIODIC and does not indicate the instance status.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -548,7 +548,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.</p>
+             * <p>The trigger mode. Valid values: MANUAL and PERIODIC. Automatic creation of instances is not supported for manual nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>MANUAL</p>
@@ -761,7 +761,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The content language of this task. This parameter is optional and is explicitly selected when the task is created.</p>
+             * <p>The content language of the task. This parameter is optional and is explicitly selected when the task is created.</p>
              * 
              * <strong>example:</strong>
              * <p>zh-CN</p>
@@ -772,7 +772,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time.</p>
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200000000</p>
@@ -802,7 +802,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The associated knowledge base.</p>
+             * <p>The ID of the knowledge base that the task belongs to.</p>
              * 
              * <strong>example:</strong>
              * <p>12345678-1234-4234-8234-123456789abc</p>
@@ -824,7 +824,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the definition was last modified.</p>
+             * <p>The time when the definition was last modified. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200300000</p>
@@ -838,7 +838,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
              * <p>The task name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sales Project Knowledge Building</p>
+             * <p>Sales Project Knowledge Build</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -857,7 +857,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task runtime resource group and Builder compute specifications.</p>
+             * <p>The runtime resource group and builder compute specifications for the task.</p>
              */
             public Builder runtimeResource(RuntimeResource runtimeResource) {
                 this.runtimeResource = runtimeResource;
@@ -884,7 +884,7 @@ public class UpdateKnowledgeBaseBuildTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task type. Valid values: PROJECT_SPACE_BUILD, SEMANTIC_GRAPH, DOCUMENT_GRAPH, DOCUMENT_SYNC, DOCUMENT_SYNC_AND_GRAPH, and SEMANTIC_MODEL. SEMANTIC_MODEL is used only for YAML import.</p>
+             * <p>The task type. Valid values: PROJECT_SPACE_BUILD, SEMANTIC_GRAPH, DOCUMENT_GRAPH, DOCUMENT_SYNC, DOCUMENT_SYNC_AND_GRAPH, and SEMANTIC_MODEL. SEMANTIC_MODEL is only used for YAML imports.</p>
              * 
              * <strong>example:</strong>
              * <p>PROJECT_SPACE_BUILD</p>

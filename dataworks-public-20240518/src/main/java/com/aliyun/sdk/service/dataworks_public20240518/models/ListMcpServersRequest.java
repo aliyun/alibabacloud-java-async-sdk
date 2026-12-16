@@ -124,7 +124,7 @@ public class ListMcpServersRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results to return per page.</p>
+         * <p>The maximum number of entries to return for this request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -136,7 +136,7 @@ public class ListMcpServersRequest extends Request {
         }
 
         /**
-         * <p>The next page token from a previous response. Use this token to retrieve the next page of results. Leave this parameter empty for the first request.</p>
+         * <p>The pagination token. Do not specify this parameter for the first query. For subsequent queries, specify the NextToken returned in the previous response to retrieve the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>
@@ -148,7 +148,7 @@ public class ListMcpServersRequest extends Request {
         }
 
         /**
-         * <p>The search keyword for a fuzzy search on MCP Server names.</p>
+         * <p>The search keyword for fuzzy matching by MCP server name.</p>
          * 
          * <strong>example:</strong>
          * <p>mcp</p>
@@ -160,12 +160,10 @@ public class ListMcpServersRequest extends Request {
         }
 
         /**
-         * <p>The visibility levels for filtering the results. You can specify multiple levels.</p>
+         * <p>The visibility levels used to filter results. You can specify multiple values.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>[&quot;TENANT&quot;]</p>
          */
         public Builder visibility(java.util.List<String> visibility) {
             String visibilityShrink = shrink(visibility, "Visibility", "json");

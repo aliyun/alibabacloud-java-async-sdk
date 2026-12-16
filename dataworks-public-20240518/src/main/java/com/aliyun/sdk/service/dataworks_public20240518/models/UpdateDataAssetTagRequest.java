@@ -161,7 +161,7 @@ public class UpdateDataAssetTagRequest extends Request {
         }
 
         /**
-         * <p>The list of tag values.</p>
+         * <p>The list of tag values. Tag values cannot change after the tag is created. Omit this parameter from update requests.</p>
          */
         public Builder values(java.util.List<String> values) {
             String valuesShrink = shrink(values, "Values", "json");

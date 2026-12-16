@@ -183,7 +183,7 @@ public class CreateParameterRequest extends Request {
         }
 
         /**
-         * <p>The name of the parameter. It must be unique within the workspace. It must start with &quot;workspace.&quot;. The subsequent content must start with a letter and can contain only letters, underscores, and digits. The total length of the name cannot exceed 255 characters.</p>
+         * <p>The name of the parameter. The name must be unique within the workspace. It must start with &quot;workspace.&quot;. The subsequent content must start with a letter and can contain only letters, underscores, and digits. The total length of the name cannot exceed 255 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -196,7 +196,7 @@ public class CreateParameterRequest extends Request {
         }
 
         /**
-         * <p>The account ID of the owner.</p>
+         * <p>The ID of the account of the owner.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -209,7 +209,7 @@ public class CreateParameterRequest extends Request {
         }
 
         /**
-         * <p>The workspace ID. This parameter is required when Scope is set to Project.</p>
+         * <p>The ID of the workspace. This parameter is required when Scope is set to Project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -222,7 +222,7 @@ public class CreateParameterRequest extends Request {
         }
 
         /**
-         * <p>The parameter value configurations. This parameter is required for the production environment. If duplicate environment configurations exist in the array, the subsequent configurations do not take effect.</p>
+         * <p>Sets the values of the parameter in different environments. When you create a parameter, you must specify a production environment configuration by setting EnvType to Prod and providing a non-empty Value. To configure the development environment, add another configuration with EnvType set to Dev. If multiple configurations are specified for the same environment, the last one takes precedence.</p>
          * <p>This parameter is required.</p>
          */
         public Builder properties(java.util.List<Properties> properties) {
@@ -233,7 +233,7 @@ public class CreateParameterRequest extends Request {
         }
 
         /**
-         * <p>The scope of the parameter. Default value: Project. Other types are currently not supported.</p>
+         * <p>The scope of the parameter. Default value: Project. Other types are not supported.</p>
          * 
          * <strong>example:</strong>
          * <p>Project</p>
@@ -247,9 +247,9 @@ public class CreateParameterRequest extends Request {
         /**
          * <p>The type. Valid values:</p>
          * <ul>
-         * <li>PlainConstant: plaintext constant.</li>
-         * <li>SecretConstant: ciphertext constant.</li>
-         * <li>Variable: variable.</li>
+         * <li>PlainConstant: Constant (plaintext).</li>
+         * <li>SecretConstant: Constant (ciphertext).</li>
+         * <li>Variable: Variable.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -324,8 +324,8 @@ public class CreateParameterRequest extends Request {
             /**
              * <p>The project environment. Valid values:</p>
              * <ul>
-             * <li>Prod: production.</li>
-             * <li>Dev: development.</li>
+             * <li>Prod: Production.</li>
+             * <li>Dev: Development.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -337,7 +337,7 @@ public class CreateParameterRequest extends Request {
             }
 
             /**
-             * <p>The parameter value. Only Chinese characters, letters, digits, and specific special characters are allowed, such as /, :, ., [, ], ,, \, \&quot;, &quot;, _, =, ?, space, carriage return, line feed, +, -, *, %, &amp;, @, !, $, #, {, and }.</p>
+             * <p>The value of the parameter. Only Chinese characters, letters, digits, and specific special characters are allowed, such as /, :, ., [, ], ,, , &quot;, &quot;, _, =, ?, space, carriage return, line feed, +, -, *, %, &amp;, @, !, $, #, {, and }.</p>
              * 
              * <strong>example:</strong>
              * <p>value123</p>

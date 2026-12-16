@@ -139,7 +139,7 @@ public class DeleteFolderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. Used for troubleshooting when an error occurs.</p>
+         * <p>The request ID. You can use the request ID to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>0000-ABCD-EFG****</p>
@@ -152,10 +152,8 @@ public class DeleteFolderResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the call was successful. Valid values:</p>
          * <ul>
-         * <li><p>true: success.</p>
-         * </li>
-         * <li><p>false: failure.</p>
-         * </li>
+         * <li>true: The call was successful.</li>
+         * <li>false: The call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

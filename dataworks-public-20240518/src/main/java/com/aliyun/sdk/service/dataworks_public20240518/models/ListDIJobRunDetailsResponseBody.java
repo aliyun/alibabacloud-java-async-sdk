@@ -75,7 +75,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use the ID to query logs and troubleshoot issues.</p>
+         * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>691CA452-D37A-4ED0-9441</p>
@@ -339,7 +339,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the database in the destination.</p>
+             * <p>The name of the destination database.</p>
              * 
              * <strong>example:</strong>
              * <p>dst_db</p>
@@ -350,7 +350,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the destination.</p>
+             * <p>The name of the destination data source.</p>
              * 
              * <strong>example:</strong>
              * <p>dst_name</p>
@@ -361,7 +361,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the schema of the destination.</p>
+             * <p>The name of the destination schema.</p>
              * 
              * <strong>example:</strong>
              * <p>dst_schema</p>
@@ -372,7 +372,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table in the destination.</p>
+             * <p>The name of the destination table.</p>
              * 
              * <strong>example:</strong>
              * <p>dst_name</p>
@@ -383,7 +383,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message that is returned if an error occurs during full batch synchronization. If no error occurs, no value is returned for this parameter.</p>
+             * <p>The error message of full batch migration. This parameter is empty if no error occurs.</p>
              * 
              * <strong>example:</strong>
              * <p>sync table t1 fail.</p>
@@ -394,7 +394,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of full batch synchronization.</p>
+             * <p>The status of full batch migration.</p>
              * 
              * <strong>example:</strong>
              * <p>Finished</p>
@@ -405,7 +405,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of errors that occur during full synchronization.</p>
+             * <p>The number of error records in the full batch synchronization of the table.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -416,7 +416,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of bytes that are synchronized during full synchronization.</p>
+             * <p>The total amount of data in the full batch synchronization of the table. Unit: bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -427,7 +427,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of data records that are synchronized during full synchronization.</p>
+             * <p>The total number of records in the full batch synchronization of the table.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -438,7 +438,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message that is returned if an error occurs during real-time synchronization. If no error occurs, no value is returned for this parameter.</p>
+             * <p>The error message of real-time synchronization. This parameter is empty if no error occurs.</p>
              * 
              * <strong>example:</strong>
              * <p>sync table t1 fail.</p>
@@ -460,7 +460,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database in the source.</p>
+             * <p>The name of the source database.</p>
              * 
              * <strong>example:</strong>
              * <p>db_name</p>
@@ -471,7 +471,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the source.</p>
+             * <p>The name of the source data source.</p>
              * 
              * <strong>example:</strong>
              * <p>ds_name</p>
@@ -482,7 +482,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the schema of the source.</p>
+             * <p>The name of the source schema.</p>
              * 
              * <strong>example:</strong>
              * <p>schema_name</p>
@@ -493,7 +493,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table in the source.</p>
+             * <p>The name of the source table.</p>
              * 
              * <strong>example:</strong>
              * <p>table_name</p>
@@ -504,7 +504,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message that is returned if an error occurs during schema synchronization. If no error occurs, no value is returned for this parameter.</p>
+             * <p>The error message of schema synchronization. This parameter is empty if no error occurs.</p>
              * 
              * <strong>example:</strong>
              * <p>create table t1 fail.</p>
@@ -515,7 +515,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The synchronization status of the schema.</p>
+             * <p>The status of schema synchronization.</p>
              * 
              * <strong>example:</strong>
              * <p>Finished</p>
@@ -611,7 +611,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The running information about the synchronization task.</p>
+             * <p>The list of synchronization progress records returned by table, including the running information of schema synchronization, full batch synchronization, and real-time synchronization.</p>
              */
             public Builder jobRunInfos(java.util.List<JobRunInfos> jobRunInfos) {
                 this.jobRunInfos = jobRunInfos;
@@ -619,7 +619,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number.</p>
+             * <p>The page number of the returned page.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -641,7 +641,7 @@ public class ListDIJobRunDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries that meet the conditions.</p>
+             * <p>The total number of table synchronization progress records that meet the query conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>131</p>

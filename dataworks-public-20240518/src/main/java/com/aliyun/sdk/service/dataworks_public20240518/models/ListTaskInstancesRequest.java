@@ -378,7 +378,7 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The business date. Typically, this is 00:00:00 of the day before the scheduled time of the scheduled instance, in the format of a millisecond-level timestamp, such as 1743350400000.</p>
+         * <p>The business date. Typically, this is 00:00:00 of the day before the scheduled time of the periodic instance, in the format of a millisecond-level timestamp, such as 1743350400000.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -391,7 +391,7 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The filter conditions. The value must be in JSON format. Multiple filter conditions are connected by the logical AND operator. Supported fields: <code>startedTimeStart</code>, <code>startedTimeEnd</code>, <code>finishedTimeStart</code>, <code>finishedTimeEnd</code>, <code>createTimeStart</code>, and <code>createTimeEnd</code>.</p>
+         * <p>The filter conditions in JSON format. Multiple filter conditions are connected by the AND logical operator. Supported fields: startedTimeStart, startedTimeEnd, finishedTimeStart, finishedTimeEnd, createTimeStart, and createTimeEnd.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -410,7 +410,7 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The task instance ID. Task instances may be rerun. If you specify this parameter, the response includes historical information about reruns. Each piece of historical information is distinguished by RunNumber.</p>
+         * <p>If you specify a single task instance ID, the operation returns the paginated run history of the instance. You can use the returned <code>RunNumber</code> to distinguish the initial run from reruns.</p>
          * 
          * <strong>example:</strong>
          * <p>1234</p>
@@ -422,7 +422,7 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The list of task instance IDs. You can use this parameter to query multiple task instances in batches based on task instance IDs.</p>
+         * <p>The list of task instance IDs to query. Specify this parameter to query multiple instances in batches and omit the <code>Id</code> parameter.</p>
          */
         public Builder ids(java.util.List<Long> ids) {
             String idsShrink = shrink(ids, "Ids", "json");
@@ -468,10 +468,10 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The project environment.</p>
+         * <p>The project environment. Valid values:</p>
          * <ul>
-         * <li>Prod: Production.</li>
-         * <li>Dev: Development.</li>
+         * <li>Prod: Production environment.</li>
+         * <li>Dev: Development environment.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -484,7 +484,7 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The project ID.</p>
+         * <p>The ID of the DataWorks workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -509,20 +509,20 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The sort field. Fields such as scheduled time and start time are supported. The format is &quot;Sort field + Sort order (Desc/Asc)&quot; (Asc can be omitted). The valid values for the sort field are as follows:</p>
+         * <p>The sort field. Fields such as scheduled time and start time are supported. The format is Sort field + Sort order (Desc/Asc). Asc can be omitted. Valid values for the sort field:</p>
          * <ul>
-         * <li><p><code>TriggerTime (Desc/Asc)</code></p>
+         * <li><p>TriggerTime (Desc/Asc)</p>
          * </li>
-         * <li><p><code>StartedTime (Desc/Asc)</code></p>
+         * <li><p>StartedTime (Desc/Asc)</p>
          * </li>
-         * <li><p><code>FinishedTime (Desc/Asc)</code></p>
+         * <li><p>FinishedTime (Desc/Asc)</p>
          * </li>
-         * <li><p><code>CreateTime (Desc/Asc)</code></p>
+         * <li><p>CreateTime (Desc/Asc)</p>
          * </li>
-         * <li><p><code>Id (Desc/Asc)</code></p>
-         * <p>Default value: <code>Id Desc</code>.</p>
+         * <li><p>Id (Desc/Asc)</p>
          * </li>
          * </ul>
+         * <p>Default value: Id Desc.</p>
          * 
          * <strong>example:</strong>
          * <p>Id Desc</p>
@@ -536,12 +536,12 @@ public class ListTaskInstancesRequest extends Request {
         /**
          * <p>The status of the task instance. Valid values:</p>
          * <ul>
-         * <li><code>NotRun</code>: Not run.</li>
-         * <li><code>Running</code>: Running.</li>
-         * <li><code>Failure</code>: Failed.</li>
-         * <li><code>Success</code>: Successful.</li>
-         * <li><code>WaitTime</code>: Waiting for scheduled time.</li>
-         * <li><code>WaitResource</code>: Waiting for resources.</li>
+         * <li>NotRun: Not run.</li>
+         * <li>Running: Running.</li>
+         * <li>Failure: Failed.</li>
+         * <li>Success: Succeeded.</li>
+         * <li>WaitTime: Waiting for the scheduled time.</li>
+         * <li>WaitResource: Waiting for resources.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -566,7 +566,7 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The list of task IDs. You can use this parameter to query task instances in batches based on task IDs.</p>
+         * <p>The IDs of the tasks. You can specify multiple task IDs to query task instances in batches.</p>
          */
         public Builder taskIds(java.util.List<Long> taskIds) {
             String taskIdsShrink = shrink(taskIds, "TaskIds", "json");
@@ -576,7 +576,7 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The name of the task. Fuzzy match is supported.</p>
+         * <p>The name of the task. Fuzzy search is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>SQL node</p>
@@ -588,7 +588,7 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The task type. For the valid values of TaskType for different nodes, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks nodes</a>.</p>
+         * <p>The task type. For the valid values of TaskType for each node, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks nodes</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>ODPS_SQL</p>
@@ -600,11 +600,11 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The running mode upon triggering. This parameter takes effect only when TriggerType is set to Scheduler.</p>
+         * <p>The run mode upon triggering. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:</p>
          * <ul>
          * <li>Pause: Paused.</li>
          * <li>Skip: Dry run.</li>
-         * <li>Normal: Normal execution.</li>
+         * <li>Normal: Normal run.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -617,7 +617,7 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The trigger type.</p>
+         * <p>The trigger type. Valid values:</p>
          * <ul>
          * <li>Scheduler: Triggered by periodic scheduling.</li>
          * <li>Manual: Triggered manually.</li>
@@ -645,7 +645,7 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the workflow to which the task belongs.</p>
+         * <p>The ID of the associated workflow.</p>
          * 
          * <strong>example:</strong>
          * <p>1234</p>
@@ -657,7 +657,7 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the workflow instance.</p>
+         * <p>The ID of the associated workflow instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1234</p>
@@ -669,9 +669,9 @@ public class ListTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The type of the workflow instance.</p>
+         * <p>The type of the workflow instance to which the task belongs. Valid values:</p>
          * <ul>
-         * <li>SmokeTest: Test.</li>
+         * <li>SmokeTest: Smoke test.</li>
          * <li>Manual: Manual task.</li>
          * <li>SupplementData: Data backfill.</li>
          * <li>ManualWorkflow: Manual workflow.</li>

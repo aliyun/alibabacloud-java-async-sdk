@@ -97,7 +97,7 @@ public class PublishImageRequest extends Request {
         }
 
         /**
-         * <p>The image ID.</p>
+         * <p>The ID of the image.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -110,7 +110,7 @@ public class PublishImageRequest extends Request {
         }
 
         /**
-         * <p>The ID of the image publishing execution, which is used as an idempotency token.</p>
+         * <p>The image publication execution ID, which is used as an idempotency token.</p>
          * 
          * <strong>example:</strong>
          * <p>582d4896-d224-413b-b883-239eeebe0bc5</p>

@@ -67,7 +67,7 @@ public class CreateIdentifyCredentialResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>success true or false</p>
+         * <p>The additional response fields. A successful response may only include <code>RequestId</code>. The result of the call is determined by the HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>{   &quot;HttpStatusCode&quot;: 200,   &quot;Success&quot;: true }</p>
@@ -78,7 +78,7 @@ public class CreateIdentifyCredentialResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The request ID, which is used to troubleshoot API call issues.</p>
          * 
          * <strong>example:</strong>
          * <p>0000-ABCD-EFG****</p>

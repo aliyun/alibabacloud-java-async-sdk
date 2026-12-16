@@ -82,10 +82,10 @@ public class DeleteDataQualityAlertRuleRequest extends Request {
         }
 
         /**
-         * <p>The ID of the data quality rule template.</p>
+         * <p>The ID of the data quality monitoring alert rule. You can obtain the ID from the <code>PageInfo.DataQualityAlertRules[].Id</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules">ListDataQualityAlertRules</a> operation.</p>
          * 
          * <strong>example:</strong>
-         * <p>a7ef0634-20ec-4a7c-a214-54020f91XXXX</p>
+         * <p>446899</p>
          */
         public Builder id(Long id) {
             this.putBodyParameter("Id", id);

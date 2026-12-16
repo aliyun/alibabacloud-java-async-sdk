@@ -237,7 +237,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The metadata entity ID returned by Data Map. The client passes this ID as is and does not concatenate database, schema, or table identifiers.</p>
+             * <p>The metadata entity ID returned by Data Map. The client must pass this ID as is and must not concatenate database, schema, or table identifiers.</p>
              * 
              * <strong>example:</strong>
              * <p>maxcompute-table:::project_name:schema_name:table_name</p>
@@ -248,7 +248,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this against Data Map identities. The presence of an enum value does not guarantee that all engines support it.</p>
+             * <p>The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.</p>
              * 
              * <strong>example:</strong>
              * <p>TABLE</p>
@@ -365,7 +365,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the knowledge objects. This field is required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix this field with SourceIds for external connector synchronization scopes.</p>
+             * <p>The knowledge object IDs. This parameter is required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix this parameter with SourceIds for external connector synchronization scopes.</p>
              */
             public Builder knowledgeObjectIds(java.util.List<String> knowledgeObjectIds) {
                 this.knowledgeObjectIds = knowledgeObjectIds;
@@ -381,7 +381,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this field is required and the allowed source types depend on the task input scenario. For more information, see the following table.</p>
+             * <p>The IDs of the registered sources in the knowledge base. The values must be deduplicated. Whether this parameter is required and the allowed source types depend on the task input scenario. See the following table for details.</p>
              */
             public Builder sourceIds(java.util.List<String> sourceIds) {
                 this.sourceIds = sourceIds;
@@ -459,7 +459,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Builder compute specifications. Valid values: 4 to 16. If this parameter is omitted during creation, the default value 4 is used. The actual value is returned when reading.</p>
+             * <p>The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -470,7 +470,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.</p>
+             * <p>The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that it is available in the workspace corresponding to the top-level ProjectId of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-001</p>
@@ -553,7 +553,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The DataWorks scheduling cron expression. This field is provided only when the trigger mode is PERIODIC.</p>
+             * <p>The cron expression for DataWorks scheduling. This parameter is provided only when the trigger mode is PERIODIC.</p>
              * 
              * <strong>example:</strong>
              * <p>0 0 2 * * ?</p>
@@ -564,7 +564,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether periodic automatic triggering is enabled. This field is provided only when the trigger mode is PERIODIC and does not indicate the instance status.</p>
+             * <p>Specifies whether to enable automatic periodic triggering. This parameter is provided only when the trigger mode is PERIODIC. It does not indicate the instance status.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -572,7 +572,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.</p>
+             * <p>The trigger mode. Valid values: <code>MANUAL</code> and <code>PERIODIC</code>. Manual tasks do not create instances automatically.</p>
              * 
              * <strong>example:</strong>
              * <p>MANUAL</p>
@@ -785,7 +785,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The content language of the task. This field is optional and is explicitly selected when the task is created.</p>
+             * <p>The content language selected when the task was created. This field is optional.</p>
              * 
              * <strong>example:</strong>
              * <p>zh-CN</p>
@@ -796,7 +796,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time.</p>
+             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200400000</p>
@@ -807,7 +807,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the task. This field is optional.</p>
+             * <p>The task description. This parameter is optional.</p>
              * 
              * <strong>example:</strong>
              * <p>Sales metrics and policy documents</p>
@@ -826,7 +826,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The knowledge base to which the task belongs.</p>
+             * <p>The ID of the knowledge base that the task belongs to.</p>
              * 
              * <strong>example:</strong>
              * <p>12345678-1234-4234-8234-123456789abc</p>
@@ -837,7 +837,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model configured for tasks that require a model. You can specify a model ID or set this parameter to AUTO. If this parameter is omitted during creation, the default value AUTO is used. Do not configure this parameter for tasks that do not call a model.</p>
+             * <p>The LLM model. For tasks that require a model, you can specify a model ID or set this parameter to AUTO. If this parameter is omitted during creation, the default value is AUTO. Do not configure this parameter for tasks that do not call a model.</p>
              * 
              * <strong>example:</strong>
              * <p>AUTO</p>
@@ -848,7 +848,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the definition was last modified.</p>
+             * <p>The time when the definition was last modified. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200300000</p>
@@ -859,7 +859,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the task.</p>
+             * <p>The task name.</p>
              * 
              * <strong>example:</strong>
              * <p>Project workspace knowledge build</p>
@@ -881,7 +881,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group and Builder compute specifications for running the task.</p>
+             * <p>The resource group and Builder compute specifications for task execution.</p>
              */
             public Builder runtimeResource(RuntimeResource runtimeResource) {
                 this.runtimeResource = runtimeResource;
@@ -908,7 +908,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task type. Valid values: PROJECT_SPACE_BUILD, SEMANTIC_GRAPH, DOCUMENT_GRAPH, DOCUMENT_SYNC, DOCUMENT_SYNC_AND_GRAPH, and SEMANTIC_MODEL. The SEMANTIC_MODEL value is used only for YAML import.</p>
+             * <p>The task type. Valid values: PROJECT_SPACE_BUILD, SEMANTIC_GRAPH, DOCUMENT_GRAPH, DOCUMENT_SYNC, DOCUMENT_SYNC_AND_GRAPH, and SEMANTIC_MODEL. SEMANTIC_MODEL is used only for YAML import.</p>
              * 
              * <strong>example:</strong>
              * <p>PROJECT_SPACE_BUILD</p>
@@ -978,7 +978,7 @@ public class ListKnowledgeBaseBuildTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The cursor for the next page. If there is no next page, the value is null.</p>
+             * <p>The pagination token for the next page. The value is null if no next page exists.</p>
              * 
              * <strong>example:</strong>
              * <p>eyJvZmZzZXQiOjIwfQ</p>

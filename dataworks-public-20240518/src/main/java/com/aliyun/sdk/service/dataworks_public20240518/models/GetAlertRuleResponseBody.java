@@ -67,7 +67,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the custom alert rule.</p>
+         * <p>The details of the custom rule.</p>
          */
         public Builder alertRule(AlertRule alertRule) {
             this.alertRule = alertRule;
@@ -75,7 +75,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
+         * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>8abcb91f-d266-4073-b907-2ed****</p>
@@ -157,7 +157,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The additional configuration required by the alert recipient. If ReceiverType is DingdingUrl, you can set {&quot;atAll&quot;:true} to @ all members.</p>
+             * <p>The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to {&quot;atAll&quot;:true} to mention all members.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;atAll&quot;:true}</p>
@@ -168,16 +168,16 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the alert recipient. Valid values:</p>
+             * <p>The alert recipient type. Valid values:</p>
              * <ul>
-             * <li>AliUid: Alibaba Cloud UID.</li>
-             * <li>ShiftSchedule: shift schedule.</li>
-             * <li>TaskOwner: node owner. Applicable to custom alerting and event alerting.</li>
-             * <li>Owner: owner. Applicable to baseline alerting.</li>
-             * <li>WebhookUrl: custom webhook URL.</li>
-             * <li>DingdingUrl: DingTalk webhook URL.</li>
-             * <li>FeishuUrl: Lark webhook URL.</li>
-             * <li>WeixinUrl: WeCom webhook URL.</li>
+             * <li>AliUid: Alibaba Cloud UID</li>
+             * <li>ShiftSchedule: shift schedule</li>
+             * <li>TaskOwner: node owner, applicable to custom alerting and event alerting</li>
+             * <li>Owner: owner, applicable to baseline alerting</li>
+             * <li>WebhookUrl: custom webhook URL</li>
+             * <li>DingdingUrl: DingTalk webhook URL</li>
+             * <li>FeishuUrl: Lark webhook URL</li>
+             * <li>WeixinUrl: WeCom webhook URL</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -189,7 +189,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The values of the alert recipient.</p>
+             * <p>The values of the alert recipients.</p>
              */
             public Builder receiverValues(java.util.List<String> receiverValues) {
                 this.receiverValues = receiverValues;
@@ -327,7 +327,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of alerts within a calendar day. Valid values: 1 to 10000.</p>
+             * <p>The maximum number of alerts per calendar day. Valid values: 1 to 10000.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -346,10 +346,10 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the mute period. Format: HH:mm:ss.</p>
+             * <p>The end time of the alert silence period, in the 24-hour format <code>HH:mm</code>.</p>
              * 
              * <strong>example:</strong>
-             * <p>00:00:00</p>
+             * <p>23:00</p>
              */
             public Builder silenceEndTime(String silenceEndTime) {
                 this.silenceEndTime = silenceEndTime;
@@ -357,10 +357,10 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the mute period. Format: HH:mm:ss.</p>
+             * <p>The start time of the alert silence period, in the 24-hour format <code>HH:mm</code>.</p>
              * 
              * <strong>example:</strong>
-             * <p>00:00:00</p>
+             * <p>22:00</p>
              */
             public Builder silenceStartTime(String silenceStartTime) {
                 this.silenceStartTime = silenceStartTime;
@@ -438,7 +438,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout time. Format: hh:mm. Valid values of hh: 0 to 47. Valid values of mm: 0 to 59.</p>
+             * <p>The deadline for completion, in <code>hh:mm</code> format. Valid values for <code>hh</code>: 0 to 47. Valid values for <code>mm</code>: 0 to 59.</p>
              * 
              * <strong>example:</strong>
              * <p>12:00</p>
@@ -562,7 +562,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether to generate an alert when a batch task is automatically rerun due to a failure.</p>
+             * <p>Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -573,7 +573,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of real-time computing nodes to monitor.</p>
+             * <p>The IDs of the real-time computing tasks to monitor.</p>
              */
             public Builder streamTaskIds(java.util.List<Long> streamTaskIds) {
                 this.streamTaskIds = streamTaskIds;
@@ -627,7 +627,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of failed instances. Valid values: 1 to 10000.</p>
+             * <p>The number of error instances. Valid values: 1 to 10000.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -684,7 +684,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The percentage of failed instances. Valid values: 1 to 100.</p>
+             * <p>The percentage of error instances. Valid values: 1 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -754,7 +754,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The fluctuation percentage. Valid values: 1 to 100.</p>
+             * <p>The fluctuation percentage of the task-to-instance transfer. Valid values: 1 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -765,11 +765,11 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fluctuation type. Valid values:</p>
+             * <p>The fluctuation type of the task-to-instance transfer. Valid values:</p>
              * <ul>
-             * <li>abs: absolute value.</li>
-             * <li>increase: increase.</li>
-             * <li>decrease: decrease.</li>
+             * <li>abs: absolute value</li>
+             * <li>increase: increase</li>
+             * <li>decrease: decrease</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -827,7 +827,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The timeout duration, in minutes.</p>
+             * <p>The timeout period, in minutes.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -884,7 +884,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The not-completed time. Format: hh:mm. Valid values of hh: 0 to 47. Valid values of mm: 0 to 59.</p>
+             * <p>The deadline for completion, in <code>hh:mm</code> format. Valid values for <code>hh</code>: 0 to 47. Valid values for <code>mm</code>: 0 to 59.</p>
              * 
              * <strong>example:</strong>
              * <p>12:00</p>
@@ -1019,7 +1019,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The cycle-not-completed alert configuration.</p>
+             * <p>The settings for alerts when a cycle has not finished.</p>
              */
             public Builder cycleUnfinished(CycleUnfinished cycleUnfinished) {
                 this.cycleUnfinished = cycleUnfinished;
@@ -1051,7 +1051,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance count fluctuation alert configuration.</p>
+             * <p>The task-to-instance transfer fluctuation alert configuration.</p>
              */
             public Builder instanceTransferFluctuate(InstanceTransferFluctuate instanceTransferFluctuate) {
                 this.instanceTransferFluctuate = instanceTransferFluctuate;
@@ -1067,7 +1067,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The not-completed alert configuration.</p>
+             * <p>The settings for alerts when an instance has not finished.</p>
              */
             public Builder unFinished(UnFinished unFinished) {
                 this.unFinished = unFinished;
@@ -1147,7 +1147,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The whitelist of monitored nodes.</p>
+             * <p>The whitelist of monitored tasks.</p>
              */
             public Builder allowTasks(java.util.List<Long> allowTasks) {
                 this.allowTasks = allowTasks;
@@ -1165,10 +1165,10 @@ public class GetAlertRuleResponseBody extends TeaModel {
             /**
              * <p>The monitored object type. Valid values:</p>
              * <ul>
-             * <li>Task: node.</li>
-             * <li>Baseline: baseline.</li>
-             * <li>Project: workspace.</li>
-             * <li>BizProcess: business process flow.</li>
+             * <li>Task: node</li>
+             * <li>Baseline: baseline</li>
+             * <li>Project: workspace</li>
+             * <li>BizProcess: business flow</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1252,7 +1252,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The extension information. Required for certain trigger conditions.</p>
+             * <p>The extension information. This parameter is required for some trigger conditions.</p>
              */
             public Builder extension(Extension extension) {
                 this.extension = extension;
@@ -1268,21 +1268,21 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the alert trigger. Valid values:</p>
+             * <p>The type of the trigger condition. Valid values:</p>
              * <ul>
-             * <li>Finished: instance completed.</li>
-             * <li>UnFinished: instance not completed.</li>
-             * <li>Error: instance failed.</li>
-             * <li>CycleUnfinished: instance cycle not completed.</li>
-             * <li>Timeout: instance timed out.</li>
-             * <li>InstanceTransferComplete: node-to-instance conversion completed.</li>
-             * <li>InstanceTransferFluctuate: instance count fluctuation.</li>
-             * <li>ExhaustedError: instance still failed after automatic reruns.</li>
-             * <li>InstanceKeyword: failed instance contains keyword.</li>
-             * <li>InstanceErrorCount: number of failed instances.</li>
-             * <li>InstanceErrorPercentage: percentage of failed instances.</li>
-             * <li>ResourceGroupPercentage: resource group utilization.</li>
-             * <li>ResourceGroupWaitCount: number of instances waiting for resource group resources.</li>
+             * <li>Finished: the instance is completed</li>
+             * <li>UnFinished: the instance is not completed</li>
+             * <li>Error: an error occurs on the instance</li>
+             * <li>CycleUnfinished: the instance cycle is not completed</li>
+             * <li>Timeout: the instance times out</li>
+             * <li>InstanceTransferComplete: the task-to-instance transfer is completed</li>
+             * <li>InstanceTransferFluctuate: the number of instances fluctuates</li>
+             * <li>ExhaustedError: an error still occurs after automatic reruns</li>
+             * <li>InstanceKeyword: the error instance contains a keyword</li>
+             * <li>InstanceErrorCount: the number of error instances</li>
+             * <li>InstanceErrorPercentage: the proportion of error instances </li>
+             * <li>ResourceGroupPercentage: the resource group utilization rate</li>
+             * <li>ResourceGroupWaitCount: the number of instances waiting for resources in the resource group</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1416,7 +1416,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the custom alert rule.</p>
+             * <p>The ID of the custom rule.</p>
              * 
              * <strong>example:</strong>
              * <p>16035</p>
@@ -1427,7 +1427,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the custom alert rule.</p>
+             * <p>The name of the custom rule.</p>
              * 
              * <strong>example:</strong>
              * <p>error_rule</p>
@@ -1446,7 +1446,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud UID of the owner of the custom alert rule.</p>
+             * <p>The Alibaba Cloud UID of the owner of the custom rule.</p>
              * 
              * <strong>example:</strong>
              * <p>279961421580845157</p>
@@ -1457,7 +1457,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The condition that triggers the alert.</p>
+             * <p>The conditions that trigger the alert.</p>
              */
             public Builder triggerCondition(TriggerCondition triggerCondition) {
                 this.triggerCondition = triggerCondition;

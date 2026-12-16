@@ -163,7 +163,7 @@ public class ListKnowledgeSourcesRequest extends Request {
         }
 
         /**
-         * <p>Filters the results by source type.</p>
+         * <p>The source type used to filter results.</p>
          * 
          * <strong>example:</strong>
          * <p>PROJECT</p>

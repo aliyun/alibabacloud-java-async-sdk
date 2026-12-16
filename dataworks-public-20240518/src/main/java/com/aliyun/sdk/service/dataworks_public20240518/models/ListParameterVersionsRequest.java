@@ -125,7 +125,7 @@ public class ListParameterVersionsRequest extends Request {
         }
 
         /**
-         * <p>The parameter ID.</p>
+         * <p>The ID of the parameter whose version records you want to query. You can obtain the ID from the <code>PagingInfo.Parameters[].Id</code> field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters">ListParameters</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -138,7 +138,7 @@ public class ListParameterVersionsRequest extends Request {
         }
 
         /**
-         * <p>Specifies the page number of the results to return. Default value: 1.</p>
+         * <p>The page number. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -150,7 +150,7 @@ public class ListParameterVersionsRequest extends Request {
         }
 
         /**
-         * <p>Specifies the number of entries to return per page. Default value: 20.</p>
+         * <p>The number of entries to return on each page. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -162,9 +162,11 @@ public class ListParameterVersionsRequest extends Request {
         }
 
         /**
-         * <p>Specifies the sort criterion in the format \<sort field> \<sort order>. You can omit Asc for ascending order. The only valid value for the sort field is:</p>
+         * <p>The sort order by version number. Valid values:</p>
          * <ul>
-         * <li>Version (Desc/Asc)</li>
+         * <li><code>Version Desc</code>: descending order.</li>
+         * <li><code>Version Asc</code>: ascending order.
+         * If you omit this parameter or specify only <code>Version</code>, the versions are sorted in descending order.</li>
          * </ul>
          * 
          * <strong>example:</strong>

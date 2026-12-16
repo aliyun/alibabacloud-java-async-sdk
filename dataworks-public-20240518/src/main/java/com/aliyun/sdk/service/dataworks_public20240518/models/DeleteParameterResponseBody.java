@@ -67,7 +67,7 @@ public class DeleteParameterResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6A6CBE87-9F91-1323-B680-E7A7065XXXXX</p>
@@ -78,7 +78,7 @@ public class DeleteParameterResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Whether the request was successful.</p>
+         * <p>Indicates whether the parameter is successfully deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

@@ -125,10 +125,10 @@ public class UpdateParameterRequest extends Request {
         }
 
         /**
-         * <p>The parameter description.</p>
+         * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>This is a test parameter.</p>
+         * <p>This is a test parameter</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("Description", description);
@@ -137,7 +137,7 @@ public class UpdateParameterRequest extends Request {
         }
 
         /**
-         * <p>The parameter ID.</p>
+         * <p>The ID of the parameter to be updated. You can obtain the ID from the <code>PagingInfo.Parameters[].Id</code> field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters">ListParameters</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -150,7 +150,7 @@ public class UpdateParameterRequest extends Request {
         }
 
         /**
-         * <p>The owner\&quot;s account ID.</p>
+         * <p>The account ID of the owner.</p>
          * 
          * <strong>example:</strong>
          * <p>123456789</p>
@@ -162,7 +162,7 @@ public class UpdateParameterRequest extends Request {
         }
 
         /**
-         * <p>The parameter value configuration. This parameter is required for the production environment. If you specify the same environment multiple times, only the first configuration is used.</p>
+         * <p>The property configurations of the parameter values to be updated. You can omit this parameter if you only update the owner or description. If you specify <code>Prod</code>, the value cannot be empty. If the same environment is specified multiple times, the last item is used.</p>
          */
         public Builder properties(java.util.List<Properties> properties) {
             String propertiesShrink = shrink(properties, "Properties", "json");
@@ -233,10 +233,8 @@ public class UpdateParameterRequest extends Request {
             /**
              * <p>The project environment.</p>
              * <ul>
-             * <li><p><code>Prod</code>: the production environment</p>
-             * </li>
-             * <li><p><code>Dev</code>: the development environment</p>
-             * </li>
+             * <li>Prod: Production.</li>
+             * <li>Dev: Development.</li>
              * </ul>
              * 
              * <strong>example:</strong>

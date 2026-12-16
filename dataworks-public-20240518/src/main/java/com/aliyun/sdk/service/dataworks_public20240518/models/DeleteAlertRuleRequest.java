@@ -82,7 +82,7 @@ public class DeleteAlertRuleRequest extends Request {
         }
 
         /**
-         * <p>The ID of the custom rule.</p>
+         * <p>The ID of the alert rule to delete. You can obtain the ID from the <code>PagingInfo.AlertRules[].Id</code> field returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAlertRules">ListAlertRules</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>105412</p>

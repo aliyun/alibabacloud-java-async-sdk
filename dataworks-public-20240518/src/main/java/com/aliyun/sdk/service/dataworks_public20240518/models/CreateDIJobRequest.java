@@ -315,7 +315,7 @@ public class CreateDIJobRequest extends Request {
         }
 
         /**
-         * <p>The type of the destination data source. Valid values: Hologres, OSS-HDFS, OSS, MaxCompute, LogHub, StarRocks, DataHub, AnalyticDB_For_MySQL, Kafka, Hive.</p>
+         * <p>The type of the destination data source. Valid values: Hologres, OSS-HDFS, OSS, MaxCompute, LogHub, StarRocks, DataHub, AnalyticDB_For_MySQL, Kafka, and Hive.</p>
          * 
          * <strong>example:</strong>
          * <p>Hologres</p>
@@ -471,13 +471,13 @@ public class CreateDIJobRequest extends Request {
          *    id          BIGINT PRIMARY KEY,
          *    &quot;decimal&quot;   DECIMAL(38,18)
          * );
-         * CALL SET_TABLE_PROPERTY(\&quot;public.auto_holo_2661647_dst\&quot;, \&quot;time_to_live_in_seconds\&quot;, \&quot;3153600000\&quot;);
-         * CALL SET_TABLE_PROPERTY(\&quot;public.auto_holo_2661647_dst\&quot;, \&quot;orientation\&quot;, \&quot;column\&quot;);
-         * CALL SET_TABLE_PROPERTY(\&quot;public.auto_holo_2661647_dst\&quot;, \&quot;binlog.level\&quot;, \&quot;replica\&quot;);
-         * CALL SET_TABLE_PROPERTY(\&quot;public.auto_holo_2661647_dst\&quot;, \&quot;binlog.ttl\&quot;, \&quot;2592000\&quot;);
-         * CALL SET_TABLE_PROPERTY(\&quot;public.auto_holo_2661647_dst\&quot;, \&quot;bitmap_columns\&quot;, \&quot;&quot;text&quot;,&quot;char&quot;,&quot;varchar&quot;\&quot;);
-         * CALL SET_TABLE_PROPERTY(\&quot;public.auto_holo_2661647_dst\&quot;, \&quot;dictionary_encoding_columns\&quot;, \&quot;&quot;text&quot;:auto,&quot;bytea&quot;:auto,&quot;char&quot;:auto,&quot;varchar&quot;:auto\&quot;);
-         * CALL SET_TABLE_PROPERTY(\&quot;public.auto_holo_2661647_dst\&quot;, \&quot;distribution_key\&quot;, \&quot;&quot;id&quot;\&quot;);
+         * CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;time_to_live_in_seconds&quot;, &quot;3153600000&quot;);
+         * CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;orientation&quot;, &quot;column&quot;);
+         * CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;binlog.level&quot;, &quot;replica&quot;);
+         * CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;binlog.ttl&quot;, &quot;2592000&quot;);
+         * CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;bitmap_columns&quot;, &quot;&quot;text&quot;,&quot;char&quot;,&quot;varchar&quot;&quot;);
+         * CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;dictionary_encoding_columns&quot;, &quot;&quot;text&quot;:auto,&quot;bytea&quot;:auto,&quot;char&quot;:auto,&quot;varchar&quot;:auto&quot;);
+         * CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;distribution_key&quot;, &quot;&quot;id&quot;&quot;);
          * COMMIT;
          * &quot;,
          *                 &quot;ddlType&quot;: &quot;STRUCT&quot;
@@ -532,7 +532,7 @@ public class CreateDIJobRequest extends Request {
         }
 
         /**
-         * <p>The task-level settings, including DDL handling policies, source-to-destination column data type mapping policies, and task runtime parameters.</p>
+         * <p>The settings at the synchronization task level, including DDL processing policies, column data type mapping policies between the source and destination, and task runtime parameters.</p>
          */
         public Builder jobSettings(JobSettings jobSettings) {
             String jobSettingsShrink = shrink(jobSettings, "JobSettings", "json");
@@ -544,13 +544,14 @@ public class CreateDIJobRequest extends Request {
         /**
          * <p>The task type. Valid values:</p>
          * <ul>
-         * <li><p>DatabaseRealtimeMigration: real-time migration of entire databases. Performs streaming synchronization of multiple tables from multiple source databases. Supports full-only, incremental-only, or full and incremental synchronization.</p>
+         * <li><p>DatabaseRealtimeMigration: Real-time synchronization of an entire database. This type synchronizes multiple tables from multiple source databases in streaming mode. It supports full synchronization only, incremental synchronization only, or both full and incremental synchronization.</p>
          * </li>
-         * <li><p>DatabaseOfflineMigration: offline migration of entire databases. Performs batch synchronization of multiple tables from multiple source databases. Supports full-only, incremental-only, or full and incremental synchronization.</p>
+         * <li><p>DatabaseOfflineMigration: Offline synchronization of an entire database. This type synchronizes multiple tables from multiple source databases in batch mode. It supports full synchronization only, incremental synchronization only, or both full and incremental synchronization.</p>
          * </li>
-         * <li><p>SingleTableRealtimeMigration: real-time migration of a single table. Performs streaming synchronization of a single source table.</p>
+         * <li><p>SingleTableRealtimeMigration: Real-time synchronization of a single table. This type synchronizes a single source table in streaming mode.</p>
          * </li>
          * </ul>
+         * <p>The task type must be used in combination with the source data source type, destination data source type, and MigrationType. For example, to synchronize an entire MySQL database to Hologres in real time, set SourceDataSourceType to MySQL, DestinationDataSourceType to Hologres, JobType to DatabaseRealtimeMigration, and MigrationType to FullAndRealtimeIncremental. This configuration performs full synchronization first and then continuous incremental synchronization. For other source and destination data sources, refer to <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/supported-data-source-types-and-read-and-write-operations/">Supported data source types and read and write operations</a> to select a synchronization scenario.</p>
          * 
          * <strong>example:</strong>
          * <p>DatabaseRealtimeMigration</p>
@@ -564,11 +565,11 @@ public class CreateDIJobRequest extends Request {
         /**
          * <p>The synchronization type. Valid values:</p>
          * <ul>
-         * <li>FullAndRealtimeIncremental: full and real-time incremental synchronization for entire databases in real time.</li>
-         * <li>RealtimeIncremental: real-time incremental synchronization for single tables in real time.</li>
-         * <li>Full: full synchronization for entire databases offline.</li>
-         * <li>OfflineIncremental: offline incremental synchronization for entire databases offline.</li>
-         * <li>FullAndOfflineIncremental: full and offline incremental synchronization for entire databases offline.</li>
+         * <li>FullAndRealtimeIncremental: Full and real-time incremental synchronization, which applies to real-time synchronization of an entire database.</li>
+         * <li>RealtimeIncremental: Real-time incremental synchronization, which applies to real-time synchronization of a single table.</li>
+         * <li>Full: Full synchronization, which applies to offline synchronization of an entire database.</li>
+         * <li>OfflineIncremental: Offline incremental synchronization, which applies to offline synchronization of an entire database.</li>
+         * <li>FullAndOfflineIncremental: Full and offline incremental synchronization, which applies to offline synchronization of an entire database.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -606,7 +607,7 @@ public class CreateDIJobRequest extends Request {
 
         /**
          * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace management page to obtain the ID.</p>
-         * <p>This parameter specifies the DataWorks workspace for this API call.</p>
+         * <p>This parameter is used to determine the DataWorks workspace used when you invoke this API.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -618,7 +619,7 @@ public class CreateDIJobRequest extends Request {
         }
 
         /**
-         * <p>The resource settings.</p>
+         * <p>The resource settings of the synchronization task. This parameter is required when you configure the task by using request parameters. When you use FileSpec to create a task, specify the resource settings in the resourceSettings node of the script.</p>
          */
         public Builder resourceSettings(ResourceSettings resourceSettings) {
             String resourceSettingsShrink = shrink(resourceSettings, "ResourceSettings", "json");
@@ -638,7 +639,7 @@ public class CreateDIJobRequest extends Request {
         }
 
         /**
-         * <p>The type of the source data source. Valid values: PolarDB, MySQL, Kafka, LogHub, Hologres, Oracle, OceanBase, MongoDB, RedShift, Hive, SQLServer, Doris, ClickHouse.</p>
+         * <p>The type of the source data source. Valid values: PolarDB, MySQL, Kafka, LogHub, Hologres, Oracle, OceanBase, MongoDB, RedShift, Hive, SQLServer, Doris, and ClickHouse.</p>
          * 
          * <strong>example:</strong>
          * <p>MySQL</p>
@@ -650,7 +651,7 @@ public class CreateDIJobRequest extends Request {
         }
 
         /**
-         * <p>The list of synchronization object transformation mappings. Each element describes a group of source object selection rules and the transformation rules applied to that group.</p>
+         * <p>The list of transformation mappings for synchronization objects. Each element in the list describes a set of source object selection rules and a list of transformation rules applied to the selected synchronization objects.</p>
          * <blockquote>
          * <p>[ { &quot;SourceObjectSelectionRules&quot;:[ { &quot;ObjectType&quot;:&quot;Database&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;biz_db&quot; }, { &quot;ObjectType&quot;:&quot;Schema&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;s1&quot; }, { &quot;ObjectType&quot;:&quot;Table&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;table1&quot; } ], &quot;TransformationRuleNames&quot;:[ { &quot;RuleName&quot;:&quot;my_database_rename_rule&quot;, &quot;RuleActionType&quot;:&quot;Rename&quot;, &quot;RuleTargetType&quot;:&quot;Schema&quot; } ] } ]</p>
          * </blockquote>
@@ -663,7 +664,7 @@ public class CreateDIJobRequest extends Request {
         }
 
         /**
-         * <p>The list of synchronization object transformation rule definitions.</p>
+         * <p>The list of transformation rule definitions for synchronization objects.</p>
          * <blockquote>
          * <p>[ { &quot;RuleName&quot;:&quot;my_database_rename_rule&quot;, &quot;RuleActionType&quot;:&quot;Rename&quot;, &quot;RuleTargetType&quot;:&quot;Schema&quot;, &quot;RuleExpression&quot;:&quot;{&quot;expression&quot;:&quot;${srcDatasoureName}_${srcDatabaseName}&quot;}&quot; } ]</p>
          * </blockquote>
@@ -722,8 +723,8 @@ public class CreateDIJobRequest extends Request {
             } 
 
             /**
-             * <p>Specify either this parameter or DataSourceName. This parameter specifies custom data source connection configuration information, including the instance ID, access identity, and instance region.</p>
-             * <p>This parameter supports only data source configuration in instance mode (ConnectionPropertiesMode). Different data sources have different property specifications. For more information, see <a href="https://help.aliyun.com/document_detail/2852465.html">Data source connection information ConnectionProperties</a>.</p>
+             * <p>Specify either this parameter or DataSourceName. This parameter specifies the custom connection configuration of the data source, including the instance ID, access identity, and instance region.</p>
+             * <p>This parameter is supported only when the data source is configured in instance mode (ConnectionPropertiesMode). Different data sources have different property specifications. For more information, see <a href="https://help.aliyun.com/document_detail/2852465.html">Connection properties of data sources</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>{ &quot;instanceId&quot;: &quot;rm-2ze09gn3x6xxx&quot;, &quot;password&quot;: &quot;xxxx&quot;, &quot;database&quot;: &quot;agent&quot;, &quot;username&quot;: &quot;zmtest&quot; &quot;regionId&quot;: &quot;cn-beijing&quot; }</p>
@@ -871,7 +872,7 @@ public class CreateDIJobRequest extends Request {
             } 
 
             /**
-             * <p>The destination data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, or binary. The available types vary by data source type.</p>
+             * <p>The destination data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, or binary. Data types vary based on the data source type.</p>
              * 
              * <strong>example:</strong>
              * <p>text</p>
@@ -882,7 +883,7 @@ public class CreateDIJobRequest extends Request {
             }
 
             /**
-             * <p>The source data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, or binary. The available types vary by data source type.</p>
+             * <p>The source data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, or binary. Data types vary based on the data source type.</p>
              * 
              * <strong>example:</strong>
              * <p>bigint</p>
@@ -954,8 +955,8 @@ public class CreateDIJobRequest extends Request {
             /**
              * <p>The synchronization type that requires cycle scheduling. Valid values:</p>
              * <ul>
-             * <li>Full: full synchronization.</li>
-             * <li>OfflineIncremental: offline incremental synchronization.</li>
+             * <li>Full: Full synchronization.</li>
+             * <li>OfflineIncremental: Offline incremental synchronization.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1037,11 +1038,11 @@ public class CreateDIJobRequest extends Request {
             } 
 
             /**
-             * <p>The handling action. Valid values:</p>
+             * <p>The processing action. Valid values:</p>
              * <ul>
-             * <li>Ignore: ignores the DDL operation.</li>
-             * <li>Critical: reports an error.</li>
-             * <li>Normal: processes the DDL operation normally.</li>
+             * <li>Ignore: Ignores the DDL operation.</li>
+             * <li>Critical: Reports an error.</li>
+             * <li>Normal: Processes the DDL operation normally.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1055,13 +1056,13 @@ public class CreateDIJobRequest extends Request {
             /**
              * <p>The DDL type. Valid values:</p>
              * <ul>
-             * <li>RenameColumn: renames a column.</li>
-             * <li>ModifyColumn: modifies a column.</li>
-             * <li>CreateTable: creates a table.</li>
-             * <li>TruncateTable: truncates a table.</li>
-             * <li>DropTable: drops a table.</li>
-             * <li>DropColumn: drops a column.</li>
-             * <li>AddColumn: adds a column.</li>
+             * <li>RenameColumn: Renames a column.</li>
+             * <li>ModifyColumn: Modifies a column.</li>
+             * <li>CreateTable: Creates a table.</li>
+             * <li>TruncateTable: Truncates a table.</li>
+             * <li>DropTable: Drops a table.</li>
+             * <li>DropColumn: Drops a column.</li>
+             * <li>AddColumn: Adds a column.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1134,14 +1135,14 @@ public class CreateDIJobRequest extends Request {
             /**
              * <p>The setting name. Valid values:</p>
              * <ul>
-             * <li>src.offline.datasource.max.connection: the maximum number of connections to the source for offline batch tasks.</li>
-             * <li>dst.offline.truncate: specifies whether to truncate the destination table.</li>
-             * <li>runtime.offline.speed.limit.enable: specifies whether to enable throttling for offline batch tasks.</li>
-             * <li>runtime.offline.concurrent: the concurrency of offline batch synchronization tasks.</li>
-             * <li>runtime.enable.auto.create.schema: specifies whether to automatically create a schema on the destination.</li>
-             * <li>runtime.realtime.concurrent: the concurrency of real-time tasks.</li>
-             * <li>runtime.realtime.failover.minute.dataxcdc: the wait time in minutes before restarting after a failover failure.</li>
-             * <li>runtime.realtime.failover.times.dataxcdc: the number of restart attempts after a failover failure.</li>
+             * <li>src.offline.datasource.max.connection: The maximum number of connections to the source for offline batch tasks.</li>
+             * <li>dst.offline.truncate: Specifies whether to truncate the destination table.</li>
+             * <li>runtime.offline.speed.limit.enable: Specifies whether to enable throttling for offline batch tasks.</li>
+             * <li>runtime.offline.concurrent: The concurrency of offline batch synchronization tasks.</li>
+             * <li>runtime.enable.auto.create.schema: Specifies whether to automatically create a schema at the destination.</li>
+             * <li>runtime.realtime.concurrent: The concurrency of real-time tasks.</li>
+             * <li>runtime.realtime.failover.minute.dataxcdc: The wait time in minutes for failover restart.</li>
+             * <li>runtime.realtime.failover.times.dataxcdc: The number of failover restart attempts.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1262,15 +1263,15 @@ public class CreateDIJobRequest extends Request {
             } 
 
             /**
-             * <p>The channel-related task settings. You can configure special settings for specific channels. Currently supported channels include Holo2Holo (synchronization from Hologres to Hologres) and Holo2Kafka (synchronization from Hologres to Kafka).</p>
+             * <p>The channel-related task settings. You can configure specific channels. Currently, Holo2Holo (synchronization from Hologres to Hologres) and Holo2Kafka (synchronization from Hologres to Kafka) are supported.</p>
              * <ol>
              * <li>Holo2Kafka</li>
              * </ol>
              * <ul>
              * <li>Example: {&quot;destinationChannelSettings&quot;:{&quot;kafkaClientProperties&quot;:[{&quot;key&quot;:&quot;linger.ms&quot;,&quot;value&quot;:&quot;100&quot;}],&quot;keyColumns&quot;:[&quot;col3&quot;],&quot;writeMode&quot;:&quot;canal&quot;}}</li>
-             * <li>kafkaClientProperties: Kafka producer parameters used when writing to Kafka.</li>
-             * <li>keyColumns: the columns whose values are written to Kafka.</li>
-             * <li>writeMode: the Kafka write format. Currently supports json and canal.</li>
+             * <li>kafkaClientProperties: the Kafka producer parameters used when writing to Kafka.</li>
+             * <li>keyColumns: the Kafka columns whose values need to be written.</li>
+             * <li>writeMode: the Kafka write format. Valid values: json and canal.</li>
              * </ul>
              * <ol start="2">
              * <li>Holo2Holo</li>
@@ -1278,11 +1279,11 @@ public class CreateDIJobRequest extends Request {
              * <ul>
              * <li><p>Example: {&quot;destinationChannelSettings&quot;:{&quot;conflictMode&quot;:&quot;replace&quot;,&quot;dynamicColumnAction&quot;:&quot;replay&quot;,&quot;writeMode&quot;:&quot;replay&quot;}}</p>
              * </li>
-             * <li><p>conflictMode: the conflict handling policy when writing to Hologres. Valid values: replace (overwrite) and ignore.</p>
+             * <li><p>conflictMode: the conflict processing policy when writing to Hologres. Valid values: replace (overwrite) and ignore (ignore).</p>
              * </li>
-             * <li><p>writeMode: the write mode for Hologres. Valid values: replay and insert.</p>
+             * <li><p>writeMode: the method to write to Hologres. Valid values: replay (replay) and insert (insert).</p>
              * </li>
-             * <li><p>dynamicColumnAction: the dynamic column handling mode when writing to Hologres. Valid values: replay, insert, and ignore.</p>
+             * <li><p>dynamicColumnAction: the method to write dynamic columns to Hologres. Valid values: replay (replay), insert (insert), and ignore (ignore).</p>
              * </li>
              * </ul>
              * 
@@ -1307,7 +1308,7 @@ public class CreateDIJobRequest extends Request {
             }
 
             /**
-             * <p>The column data type mapping array.</p>
+             * <p>The array of column data type mappings.</p>
              * <blockquote>
              * <p>[&quot;ColumnDataTypeSettings&quot;:[ { &quot;SourceDataType&quot;:&quot;Bigint&quot;, &quot;DestinationDataType&quot;:&quot;Text&quot; } ]</p>
              * </blockquote>
@@ -1326,7 +1327,7 @@ public class CreateDIJobRequest extends Request {
             }
 
             /**
-             * <p>The DDL handling settings array.</p>
+             * <p>The array of DDL processing settings.</p>
              * <blockquote>
              * <p>[&quot;DDLHandlingSettings&quot;:[ { &quot;Type&quot;:&quot;Insert&quot;, &quot;Action&quot;:&quot;Normal&quot; } ]</p>
              * </blockquote>
@@ -1404,7 +1405,7 @@ public class CreateDIJobRequest extends Request {
             } 
 
             /**
-             * <p>The number of compute units (CUs) of the data integration resource group used for offline synchronization.</p>
+             * <p>The number of CUs used by the Data Integration resource group for offline synchronization.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1415,7 +1416,7 @@ public class CreateDIJobRequest extends Request {
             }
 
             /**
-             * <p>The name of the data integration resource group used for offline synchronization.</p>
+             * <p>The name of the Data Integration resource group used for offline synchronization.</p>
              * 
              * <strong>example:</strong>
              * <p>S_res_group_111_222</p>
@@ -1485,7 +1486,7 @@ public class CreateDIJobRequest extends Request {
             } 
 
             /**
-             * <p>The number of CUs of the data integration resource group used for real-time synchronization.</p>
+             * <p>The number of CUs used by the Data Integration resource group for real-time synchronization.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1496,7 +1497,7 @@ public class CreateDIJobRequest extends Request {
             }
 
             /**
-             * <p>The name of the data integration resource group used for real-time synchronization.</p>
+             * <p>The name of the Data Integration resource group used for real-time synchronization.</p>
              * 
              * <strong>example:</strong>
              * <p>S_res_group_111_222</p>
@@ -1566,7 +1567,7 @@ public class CreateDIJobRequest extends Request {
             } 
 
             /**
-             * <p>The number of CUs of the scheduling resource group used for offline synchronization nodes.</p>
+             * <p>The number of CUs used by the scheduling resource group for the offline synchronization node.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1577,7 +1578,7 @@ public class CreateDIJobRequest extends Request {
             }
 
             /**
-             * <p>The name of the scheduling resource group used for offline synchronization nodes.</p>
+             * <p>The name of the scheduling resource group used for the offline synchronization node.</p>
              * 
              * <strong>example:</strong>
              * <p>S_res_group_222_333</p>
@@ -1660,7 +1661,7 @@ public class CreateDIJobRequest extends Request {
             } 
 
             /**
-             * <p>The offline synchronization resource settings.</p>
+             * <p>The resources for offline synchronization.</p>
              */
             public Builder offlineResourceSettings(OfflineResourceSettings offlineResourceSettings) {
                 this.offlineResourceSettings = offlineResourceSettings;
@@ -1668,7 +1669,7 @@ public class CreateDIJobRequest extends Request {
             }
 
             /**
-             * <p>The real-time synchronization resource settings.</p>
+             * <p>The resources for real-time synchronization.</p>
              */
             public Builder realtimeResourceSettings(RealtimeResourceSettings realtimeResourceSettings) {
                 this.realtimeResourceSettings = realtimeResourceSettings;
@@ -1676,7 +1677,7 @@ public class CreateDIJobRequest extends Request {
             }
 
             /**
-             * <p>The schedule resource settings.</p>
+             * <p>The scheduling resources.</p>
              */
             public Builder scheduleResourceSettings(ScheduleResourceSettings scheduleResourceSettings) {
                 this.scheduleResourceSettings = scheduleResourceSettings;
@@ -1756,8 +1757,8 @@ public class CreateDIJobRequest extends Request {
             } 
 
             /**
-             * <p>Specify either this parameter or DataSourceName. This parameter specifies custom data source connection configuration information, including the instance ID, access identity, and instance region.</p>
-             * <p>This parameter supports only data source configuration in instance mode (ConnectionPropertiesMode). Different data sources have different property specifications. For more information, see <a href="https://help.aliyun.com/document_detail/2852465.html">Data source connection information ConnectionProperties</a>.</p>
+             * <p>Specify either this parameter or DataSourceName. This parameter specifies the custom connection configuration of the data source, including the instance ID, access identity, and instance region.</p>
+             * <p>This parameter is supported only when the data source is configured in instance mode (ConnectionPropertiesMode). Different data sources have different property specifications. For more information, see <a href="https://help.aliyun.com/document_detail/2852465.html">Connection properties of data sources</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>{ &quot;instanceId&quot;: &quot;rm-2ze09gn3x6xxx&quot;, &quot;password&quot;: &quot;xxxx&quot;, &quot;database&quot;: &quot;agent&quot;, &quot;username&quot;: &quot;zmtest&quot; &quot;regionId&quot;: &quot;cn-beijing&quot; }</p>
@@ -1768,7 +1769,7 @@ public class CreateDIJobRequest extends Request {
             }
 
             /**
-             * <p>The database encoding.</p>
+             * <p>The encoding format of the database.</p>
              * 
              * <strong>example:</strong>
              * <p>UTF-8</p>
@@ -1988,9 +1989,9 @@ public class CreateDIJobRequest extends Request {
             /**
              * <p>The object type. Valid values:</p>
              * <ul>
-             * <li>Table</li>
-             * <li>Schema</li>
-             * <li>Database</li>
+             * <li>Table: table</li>
+             * <li>Schema: schema</li>
+             * <li>Database: database</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2076,13 +2077,13 @@ public class CreateDIJobRequest extends Request {
             /**
              * <p>The action type. Valid values:</p>
              * <ul>
-             * <li>DefinePrimaryKey: defines a primary key.</li>
-             * <li>Rename: renames an object.</li>
-             * <li>AddColumn: adds a column.</li>
-             * <li>HandleDml: handles DML operations.</li>
-             * <li>DefineIncrementalCondition: defines an incremental condition.</li>
-             * <li>DefineCycleScheduleSettings: defines cycle scheduling settings.</li>
-             * <li>DefinePartitionKey: defines a partition key.</li>
+             * <li>DefinePrimaryKey: Defines the primary key.</li>
+             * <li>Rename: Renames the object.</li>
+             * <li>AddColumn: Adds a column.</li>
+             * <li>HandleDml: Processes DML operations.</li>
+             * <li>DefineIncrementalCondition: Defines the incremental condition.</li>
+             * <li>DefineCycleScheduleSettings: Defines the cycle scheduling settings.</li>
+             * <li>DefinePartitionKey: Defines the partition key.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2094,7 +2095,7 @@ public class CreateDIJobRequest extends Request {
             }
 
             /**
-             * <p>The rule name. The name must be unique within the same action type and target type combination. The name cannot exceed 50 characters in length.</p>
+             * <p>The name of the rule. The rule name must be unique under a specific combination of action type and target type, and cannot exceed 50 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>rename_rule_1</p>
@@ -2105,11 +2106,11 @@ public class CreateDIJobRequest extends Request {
             }
 
             /**
-             * <p>The target type on which the action is applied. Valid values:</p>
+             * <p>The target type of the action. Valid values:</p>
              * <ul>
-             * <li>Table</li>
-             * <li>Schema</li>
-             * <li>Database</li>
+             * <li>Table: table</li>
+             * <li>Schema: schema</li>
+             * <li>Database: database</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2180,7 +2181,7 @@ public class CreateDIJobRequest extends Request {
             } 
 
             /**
-             * <p>Each rule selects a set of source objects to synchronize. Multiple rules together select a single table.</p>
+             * <p>Each rule selects a set of source objects to be synchronized. Multiple rules combine to select a single table.</p>
              */
             public Builder sourceObjectSelectionRules(java.util.List<SourceObjectSelectionRules> sourceObjectSelectionRules) {
                 this.sourceObjectSelectionRules = sourceObjectSelectionRules;
@@ -2188,7 +2189,7 @@ public class CreateDIJobRequest extends Request {
             }
 
             /**
-             * <p>The list of synchronization object transformation rule definitions. Each element represents one transformation rule.</p>
+             * <p>The list of transformation rule definitions for synchronization objects. Each element in the list represents a transformation rule definition.</p>
              */
             public Builder transformationRules(java.util.List<TableMappingsTransformationRules> transformationRules) {
                 this.transformationRules = transformationRules;
@@ -2283,13 +2284,13 @@ public class CreateDIJobRequest extends Request {
             /**
              * <p>The action type. Valid values:</p>
              * <ul>
-             * <li>DefinePrimaryKey: defines a primary key.</li>
-             * <li>Rename: renames an object.</li>
-             * <li>AddColumn: adds a column.</li>
-             * <li>HandleDml: handles DML operations.</li>
-             * <li>DefineIncrementalCondition: defines an incremental condition.</li>
-             * <li>DefineCycleScheduleSettings: defines cycle scheduling settings.</li>
-             * <li>DefinePartitionKey: defines a partition key.</li>
+             * <li>DefinePrimaryKey: Defines the primary key.</li>
+             * <li>Rename: Renames the object.</li>
+             * <li>AddColumn: Adds a column.</li>
+             * <li>HandleDml: Processes DML operations.</li>
+             * <li>DefineIncrementalCondition: Defines the incremental condition.</li>
+             * <li>DefineCycleScheduleSettings: Defines the cycle scheduling settings.</li>
+             * <li>DefinePartitionKey: Defines the partition key.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2307,35 +2308,35 @@ public class CreateDIJobRequest extends Request {
              * </ol>
              * <ul>
              * <li>Example: {&quot;expression&quot;:&quot;${srcDatasourceName}_${srcDatabaseName}_0922&quot; }</li>
-             * <li>expression: the rename transformation rule expression. The expression supports the following variables: ${srcDatasourceName} (source data source name), ${srcDatabaseName} (source database name), and ${srcTableName} (source table name).</li>
+             * <li>expression: the expression for the rename transformation rule. Supported variables in the expression include: ${srcDatasourceName} (source data source name), ${srcDatabaseName} (source database name), and ${srcTableName} (source table name).</li>
              * </ul>
              * <ol start="2">
              * <li>Add column rule (AddColumn)</li>
              * </ol>
              * <ul>
              * <li>Example: {&quot;columns&quot;:[{&quot;columnName&quot;:&quot;my_add_column&quot;,&quot;columnValueType&quot;:&quot;Constant&quot;,&quot;columnValue&quot;:&quot;123&quot;}]}</li>
-             * <li>If not specified, the default rule is to neither add columns nor perform replication.</li>
-             * <li>columnName: the name of the additional column.</li>
-             * <li>columnValueType: the value type of the additional column. Valid values: Constant and Variable.</li>
-             * <li>columnValue: the value of the additional column. When columnValueType is set to Constant, the value is a custom constant of the String type. When columnValueType is set to Variable, the value is a built-in variable. Valid built-in variables: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).</li>
+             * <li>If not specified, the default rule is to add no columns and perform no replication.</li>
+             * <li>columnName: the name of the added column.</li>
+             * <li>columnValueType: the value type of the added column. Valid values: Constant and Variable.</li>
+             * <li>columnValue: the value of the added column. When columnValueType is set to Constant, the value is a custom constant of the String type. When columnValueType is set to Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).</li>
              * </ul>
              * <ol start="3">
-             * <li>Define primary key columns for the destination table (DefinePrimaryKey)</li>
+             * <li>Specify the primary key column names of the destination table (DefinePrimaryKey)</li>
              * </ol>
              * <ul>
              * <li>Example: {&quot;columns&quot;:[&quot;ukcolumn1&quot;,&quot;ukcolumn2&quot;]}</li>
-             * <li>If not specified, the source primary key columns are used by default.</li>
-             * <li>When the destination table already exists: the data integration system does not modify the destination table schema. If the specified primary key columns are not in the destination column set, the node reports an error upon startup.</li>
-             * <li>When the destination table uses automatic creation: the data integration system automatically creates the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, the node reports an error upon startup.</li>
+             * <li>If not specified, the primary key columns of the source table are used by default.</li>
+             * <li>When the destination is an existing table: the Data Integration system does not modify the table schema structure of the destination table. If the specified primary key columns are not in the column set of the destination table, an error is reported when the node starts.</li>
+             * <li>When the destination is an automatic creation table: the Data Integration system performs automatic creation of the table schema structure of the destination table, and the table schema structure includes the defined primary key columns. If the specified primary key columns are not in the column set of the destination table, an error is reported when the node starts.</li>
              * </ul>
              * <ol start="4">
-             * <li>DML operations handling rule (HandleDml)</li>
+             * <li>DML processing rule (HandleDml)</li>
              * </ol>
              * <ul>
              * <li>Example: {&quot;dmlPolicies&quot;:[{&quot;dmlType&quot;:&quot;Delete&quot;,&quot;dmlAction&quot;:&quot;Filter&quot;,&quot;filterCondition&quot;:&quot;id &gt; 1&quot;}]}</li>
-             * <li>If not specified, the default rule is Normal for Insert, Update, and Delete.</li>
+             * <li>If not specified, the default rule is Normal for Insert, Update, and Delete operations.</li>
              * <li>dmlType: the DML operations type. Valid values: Insert, Update, and Delete.</li>
-             * <li>dmlAction: the DML operations handling policy. Valid values: Normal (process normally), Ignore (ignore), Filter (conditionally process normally, used when dmlType is Update or Delete), and LogicalDelete (logical delete).</li>
+             * <li>dmlAction: the DML processing policy. Valid values: Normal (normal processing), Ignore (ignore), Filter (conditional normal processing, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).</li>
              * <li>filterCondition: the DML filter condition, used when dmlAction is set to Filter.</li>
              * </ul>
              * <ol start="5">
@@ -2346,14 +2347,14 @@ public class CreateDIJobRequest extends Request {
              * <li>Specifies the incremental filter condition.</li>
              * </ul>
              * <ol start="6">
-             * <li>Cycle scheduling parameters (DefineCycleScheduleSettings)</li>
+             * <li>Periodic scheduling parameters (DefineCycleScheduleSettings)</li>
              * </ol>
              * <ul>
              * <li>Example: {&quot;cronExpress&quot;:&quot; * * * * * *&quot;, &quot;cycleType&quot;:&quot;1&quot;}</li>
-             * <li>Specifies the cycle node scheduling parameters.</li>
+             * <li>Specifies the scheduling parameters for the scheduled task.</li>
              * </ul>
              * <ol start="7">
-             * <li>Define partition key (DefinePartitionKey)</li>
+             * <li>Specify the partition key (DefinePartitionKey)</li>
              * </ol>
              * <ul>
              * <li>Example: {&quot;columns&quot;:[&quot;id&quot;]}</li>
@@ -2371,7 +2372,7 @@ public class CreateDIJobRequest extends Request {
             }
 
             /**
-             * <p>The rule name. When the action type and target type are the same, the rule name must be unique. The name cannot exceed 50 characters in length.</p>
+             * <p>The name of the rule. When the action type and the target type of the action are the same, the rule name must be unique and cannot exceed 50 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>rename_rule_1</p>
@@ -2382,11 +2383,11 @@ public class CreateDIJobRequest extends Request {
             }
 
             /**
-             * <p>The target type on which the action is applied. Valid values:</p>
+             * <p>The target type of the action. Valid values:</p>
              * <ul>
-             * <li>Table</li>
-             * <li>Schema</li>
-             * <li>Database</li>
+             * <li>Table: table</li>
+             * <li>Schema: schema</li>
+             * <li>Database: database</li>
              * </ul>
              * 
              * <strong>example:</strong>

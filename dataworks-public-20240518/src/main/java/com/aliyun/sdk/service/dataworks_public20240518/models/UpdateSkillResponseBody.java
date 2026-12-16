@@ -78,7 +78,7 @@ public class UpdateSkillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The Skill details.</p>
+         * <p>The skill details.</p>
          */
         public Builder skill(Skill skill) {
             this.skill = skill;
@@ -144,7 +144,7 @@ public class UpdateSkillResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The IDs of the projects in which the Skill is visible.</p>
+             * <p>The list of visible project IDs.</p>
              */
             public Builder projectIds(java.util.List<String> projectIds) {
                 this.projectIds = projectIds;
@@ -152,7 +152,7 @@ public class UpdateSkillResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the users to whom the Skill is visible.</p>
+             * <p>The list of visible user IDs.</p>
              */
             public Builder userIds(java.util.List<String> userIds) {
                 this.userIds = userIds;
@@ -194,6 +194,18 @@ public class UpdateSkillResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
 
+        @com.aliyun.core.annotation.NameInMap("PublishedVersion")
+        private Integer publishedVersion;
+
+        @com.aliyun.core.annotation.NameInMap("SkillId")
+        private String skillId;
+
+        @com.aliyun.core.annotation.NameInMap("SkillVersion")
+        private Integer skillVersion;
+
+        @com.aliyun.core.annotation.NameInMap("Status")
+        private String status;
+
         @com.aliyun.core.annotation.NameInMap("Visibility")
         private String visibility;
 
@@ -208,6 +220,10 @@ public class UpdateSkillResponseBody extends TeaModel {
             this.gmtModifiedTime = builder.gmtModifiedTime;
             this.modifierId = builder.modifierId;
             this.name = builder.name;
+            this.publishedVersion = builder.publishedVersion;
+            this.skillId = builder.skillId;
+            this.skillVersion = builder.skillVersion;
+            this.status = builder.status;
             this.visibility = builder.visibility;
             this.visibilityScope = builder.visibilityScope;
         }
@@ -270,6 +286,34 @@ public class UpdateSkillResponseBody extends TeaModel {
         }
 
         /**
+         * @return publishedVersion
+         */
+        public Integer getPublishedVersion() {
+            return this.publishedVersion;
+        }
+
+        /**
+         * @return skillId
+         */
+        public String getSkillId() {
+            return this.skillId;
+        }
+
+        /**
+         * @return skillVersion
+         */
+        public Integer getSkillVersion() {
+            return this.skillVersion;
+        }
+
+        /**
+         * @return status
+         */
+        public String getStatus() {
+            return this.status;
+        }
+
+        /**
          * @return visibility
          */
         public String getVisibility() {
@@ -291,6 +335,10 @@ public class UpdateSkillResponseBody extends TeaModel {
             private String gmtModifiedTime; 
             private String modifierId; 
             private String name; 
+            private Integer publishedVersion; 
+            private String skillId; 
+            private Integer skillVersion; 
+            private String status; 
             private String visibility; 
             private VisibilityScope visibilityScope; 
 
@@ -305,15 +353,19 @@ public class UpdateSkillResponseBody extends TeaModel {
                 this.gmtModifiedTime = model.gmtModifiedTime;
                 this.modifierId = model.modifierId;
                 this.name = model.name;
+                this.publishedVersion = model.publishedVersion;
+                this.skillId = model.skillId;
+                this.skillVersion = model.skillVersion;
+                this.status = model.status;
                 this.visibility = model.visibility;
                 this.visibilityScope = model.visibilityScope;
             } 
 
             /**
-             * <p>The SKILL.md body content.</p>
+             * <p>The body of SKILL.md.</p>
              * 
              * <strong>example:</strong>
-             * <p>Putting an elephant in a refrigerator takes three steps: open the refrigerator door, put the elephant in, and close the refrigerator door</p>
+             * <p>Putting an elephant into a refrigerator involves three steps: open the refrigerator door, put the elephant in, and close the refrigerator door</p>
              */
             public Builder body(String body) {
                 this.body = body;
@@ -321,7 +373,7 @@ public class UpdateSkillResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creator ID.</p>
+             * <p>The ID of the creator.</p>
              * 
              * <strong>example:</strong>
              * <p>123456</p>
@@ -332,7 +384,7 @@ public class UpdateSkillResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Skill description.</p>
+             * <p>The description of the skill.</p>
              * 
              * <strong>example:</strong>
              * <p>Data analytics skill</p>
@@ -343,7 +395,7 @@ public class UpdateSkillResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time (millisecond timestamp).</p>
+             * <p>The creation time as a timestamp in milliseconds.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
              * 
              * <strong>example:</strong>
@@ -355,7 +407,7 @@ public class UpdateSkillResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time (millisecond timestamp).</p>
+             * <p>The last modification time as a timestamp in milliseconds.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
              * 
              * <strong>example:</strong>
@@ -367,7 +419,7 @@ public class UpdateSkillResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modifier ID.</p>
+             * <p>The ID of the last modifier.</p>
              * 
              * <strong>example:</strong>
              * <p>123456</p>
@@ -378,13 +430,57 @@ public class UpdateSkillResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Skill name.</p>
+             * <p>The name of the skill.</p>
              * 
              * <strong>example:</strong>
              * <p>my-skill</p>
              */
             public Builder name(String name) {
                 this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The integer version number of the currently published skill. This field is empty if the skill has not been published. If <code>PublishImmediately</code> is <code>true</code> and publishing succeeds, this field contains the version saved by this request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder publishedVersion(Integer publishedVersion) {
+                this.publishedVersion = publishedVersion;
+                return this;
+            }
+
+            /**
+             * <p>The stable resource identifier of the skill.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>skill_mj7a4p2x9k3q</p>
+             */
+            public Builder skillId(String skillId) {
+                this.skillId = skillId;
+                return this;
+            }
+
+            /**
+             * <p>The integer definition version saved in this request. You can use it as ExpectedVersion for concurrency control in subsequent updates.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder skillVersion(Integer skillVersion) {
+                this.skillVersion = skillVersion;
+                return this;
+            }
+
+            /**
+             * <p>The current status of the skill. Saving a new draft does not automatically clear the existing publish pointer. Check both SkillVersion and PublishedVersion to determine the status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PUBLISHED</p>
+             */
+            public Builder status(String status) {
+                this.status = status;
                 return this;
             }
 

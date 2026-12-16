@@ -26,6 +26,16 @@ public class ListPipelineRunsRequest extends Request {
     private String creator;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ModifyTimeFrom")
+    @com.aliyun.core.annotation.Validation()
+    private Long modifyTimeFrom;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ModifyTimeTo")
+    @com.aliyun.core.annotation.Validation()
+    private Long modifyTimeTo;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ObjectId")
     private String objectId;
 
@@ -52,6 +62,8 @@ public class ListPipelineRunsRequest extends Request {
         super(builder);
         this.regionId = builder.regionId;
         this.creator = builder.creator;
+        this.modifyTimeFrom = builder.modifyTimeFrom;
+        this.modifyTimeTo = builder.modifyTimeTo;
         this.objectId = builder.objectId;
         this.pageNumber = builder.pageNumber;
         this.pageSize = builder.pageSize;
@@ -84,6 +96,20 @@ public class ListPipelineRunsRequest extends Request {
      */
     public String getCreator() {
         return this.creator;
+    }
+
+    /**
+     * @return modifyTimeFrom
+     */
+    public Long getModifyTimeFrom() {
+        return this.modifyTimeFrom;
+    }
+
+    /**
+     * @return modifyTimeTo
+     */
+    public Long getModifyTimeTo() {
+        return this.modifyTimeTo;
     }
 
     /**
@@ -124,6 +150,8 @@ public class ListPipelineRunsRequest extends Request {
     public static final class Builder extends Request.Builder<ListPipelineRunsRequest, Builder> {
         private String regionId; 
         private String creator; 
+        private Long modifyTimeFrom; 
+        private Long modifyTimeTo; 
         private String objectId; 
         private Integer pageNumber; 
         private Integer pageSize; 
@@ -138,6 +166,8 @@ public class ListPipelineRunsRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.creator = request.creator;
+            this.modifyTimeFrom = request.modifyTimeFrom;
+            this.modifyTimeTo = request.modifyTimeTo;
             this.objectId = request.objectId;
             this.pageNumber = request.pageNumber;
             this.pageSize = request.pageSize;
@@ -163,6 +193,30 @@ public class ListPipelineRunsRequest extends Request {
         public Builder creator(String creator) {
             this.putQueryParameter("Creator", creator);
             this.creator = creator;
+            return this;
+        }
+
+        /**
+         * <p>The lower bound of the last update time of the pipeline. The value is a UNIX timestamp in milliseconds and is inclusive. You can specify only the lower bound. If you do not specify this parameter, the lower bound is not limited. If you specify both this parameter and ModifyTimeTo, the value of this parameter must be less than or equal to the value of ModifyTimeTo. This parameter is used to filter the last update time of the pipeline and does not indicate the exact time of the production offline event.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1793548800000</p>
+         */
+        public Builder modifyTimeFrom(Long modifyTimeFrom) {
+            this.putQueryParameter("ModifyTimeFrom", modifyTimeFrom);
+            this.modifyTimeFrom = modifyTimeFrom;
+            return this;
+        }
+
+        /**
+         * <p>The upper bound of the last update time of the pipeline. The value is a UNIX timestamp in milliseconds and is inclusive. You can specify only the upper bound. If you do not specify this parameter, the upper bound is not limited. If you specify both this parameter and ModifyTimeFrom, the value of this parameter must be greater than or equal to the value of ModifyTimeFrom. This parameter is used to filter the last update time of the pipeline and does not indicate the exact time of the production offline event.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1793635200000</p>
+         */
+        public Builder modifyTimeTo(Long modifyTimeTo) {
+            this.putQueryParameter("ModifyTimeTo", modifyTimeTo);
+            this.modifyTimeTo = modifyTimeTo;
             return this;
         }
 
@@ -203,8 +257,8 @@ public class ListPipelineRunsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the DataWorks workspace. You can logon to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace management page to obtain the ID.</p>
-         * <p>This parameter specifies the DataWorks workspace for the current API invoke operation.</p>
+         * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the ID.</p>
+         * <p>This parameter specifies the DataWorks workspace in which you invoke the current API.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -220,12 +274,12 @@ public class ListPipelineRunsRequest extends Request {
          * <p>The current status of the deployment pipeline. This parameter is used as a filter condition.</p>
          * <p>Valid values:</p>
          * <ul>
-         * <li>Init: Initialized.</li>
-         * <li>Running: Running.</li>
-         * <li>Success: Succeeded.</li>
-         * <li>Fail: Failed.</li>
-         * <li>Termination: Terminated.</li>
-         * <li>Cancel: Canceled.</li>
+         * <li>Init: The pipeline is initialized.</li>
+         * <li>Running: The pipeline is running.</li>
+         * <li>Success: The pipeline succeeded.</li>
+         * <li>Fail: The pipeline failed.</li>
+         * <li>Termination: The pipeline is terminated.</li>
+         * <li>Cancel: The pipeline is canceled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -98,7 +98,7 @@ public class GetKnowledgeBaseBuildTaskInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the knowledge base.</p>
+         * <p>The ID of the associated knowledge base.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

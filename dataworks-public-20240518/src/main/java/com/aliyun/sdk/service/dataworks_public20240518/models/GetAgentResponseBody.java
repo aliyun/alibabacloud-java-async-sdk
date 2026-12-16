@@ -67,7 +67,7 @@ public class GetAgentResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the created agent.</p>
+         * <p>The details of the agent.</p>
          */
         public Builder agent(Agent agent) {
             this.agent = agent;
@@ -170,7 +170,7 @@ public class GetAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The display name of the sub-agent.</p>
+             * <p>The sub-agent display name.</p>
              * 
              * <strong>example:</strong>
              * <p>Sub-assistant</p>
@@ -181,7 +181,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the sub-agent.</p>
+             * <p>The sub-agent name.</p>
              * 
              * <strong>example:</strong>
              * <p>sub-agent</p>
@@ -192,7 +192,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the sub-agent.</p>
+             * <p>The sub-agent source.</p>
              * 
              * <strong>example:</strong>
              * <p>custom</p>
@@ -203,12 +203,10 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version number of the sub-agent.</p>
+             * <p>The sub-agent version number.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>1</p>
              */
             public Builder version(Integer version) {
                 this.version = version;
@@ -410,7 +408,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>An optional suite summary field that is not returned by current new DataAgent applications. A missing value does not indicate version 0. This field cannot be used as the Version for UpdateAgent and must be omitted when writing back references. For the fixed version of official artifacts, read PackageVersion.</p>
+             * <p>An optional suite summary field. Not returned by current new Data Agent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.</p>
              * 
              * <strong>example:</strong>
              * <p>1.2.0</p>
@@ -432,7 +430,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the expert suite.</p>
+             * <p>The expert suite ID.</p>
              * 
              * <strong>example:</strong>
              * <p>suite_example</p>
@@ -443,7 +441,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returned only when a personal or enterprise suite explicitly specifies a fixed integer version in the reference. Not returned for official suites. A missing value is not 0. If the SDK initializes a missing integer to 0, it must be omitted when writing back. For official items, only Source and SuiteId are written back, and Version, VersionSelector, SemanticVersion, or PackageVersion are not passed.</p>
+             * <p>Returned only for personal or enterprise suites when a fixed integer version is explicitly specified. Not returned for official suites. An unreturned value does not mean 0. If the SDK initializes the default integer to 0, it must be omitted during write-back. For official items, only Source and SuiteId are written back. Do not pass Version, VersionSelector, SemanticVersion, or PackageVersion.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -454,7 +452,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returned only for personal or enterprise resources to indicate the saved version selection policy, which is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. Not returned for official resources.</p>
+             * <p>Returned only for personal or enterprise resources to indicate the saved version selection policy. This parameter is mutually exclusive with the fixed integer Version and does not represent the specific revision actually loaded in a session. Not returned for official resources.</p>
              * 
              * <strong>example:</strong>
              * <p>^1.2.3</p>
@@ -466,6 +464,111 @@ public class GetAgentResponseBody extends TeaModel {
 
             public ExpertSuites build() {
                 return new ExpertSuites(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetAgentResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetAgentResponseBody</p>
+     */
+    public static class InitialConfigOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Mode")
+        private String mode;
+
+        @com.aliyun.core.annotation.NameInMap("Model")
+        private String model;
+
+        @com.aliyun.core.annotation.NameInMap("ReasoningEffort")
+        private String reasoningEffort;
+
+        private InitialConfigOptions(Builder builder) {
+            this.mode = builder.mode;
+            this.model = builder.model;
+            this.reasoningEffort = builder.reasoningEffort;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static InitialConfigOptions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        /**
+         * @return model
+         */
+        public String getModel() {
+            return this.model;
+        }
+
+        /**
+         * @return reasoningEffort
+         */
+        public String getReasoningEffort() {
+            return this.reasoningEffort;
+        }
+
+        public static final class Builder {
+            private String mode; 
+            private String model; 
+            private String reasoningEffort; 
+
+            private Builder() {
+            } 
+
+            private Builder(InitialConfigOptions model) {
+                this.mode = model.mode;
+                this.model = model.model;
+                this.reasoningEffort = model.reasoningEffort;
+            } 
+
+            /**
+             * <p>The default execution mode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>plan</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            /**
+             * <p>The default model identifier.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen4-max</p>
+             */
+            public Builder model(String model) {
+                this.model = model;
+                return this;
+            }
+
+            /**
+             * <p>The default reasoning effort.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>high</p>
+             */
+            public Builder reasoningEffort(String reasoningEffort) {
+                this.reasoningEffort = reasoningEffort;
+                return this;
+            }
+
+            public InitialConfigOptions build() {
+                return new InitialConfigOptions(this);
             } 
 
         } 
@@ -576,7 +679,7 @@ public class GetAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The additional configuration of the model.</p>
+             * <p>The additional configuration for the model.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -598,7 +701,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the model.</p>
+             * <p>The model name.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen3-max</p>
@@ -753,7 +856,7 @@ public class GetAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the skill.</p>
+             * <p>The skill name.</p>
              * 
              * <strong>example:</strong>
              * <p>my-skill</p>
@@ -764,7 +867,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returns the fixed official artifact version when querying a published snapshot with a specified AgentVersion. Not returned when querying a draft or a custom skill.</p>
+             * <p>Returns the fixed official artifact version when querying a published snapshot by specifying AgentVersion. Not returned when querying a draft or a custom skill.</p>
              * 
              * <strong>example:</strong>
              * <p>0.6.0.202608201110</p>
@@ -775,7 +878,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the official skill.</p>
+             * <p>The official skill ID.</p>
              * 
              * <strong>example:</strong>
              * <p>dataworks-semantic</p>
@@ -786,7 +889,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>OFFICIAL indicates an official catalog resource. Omitted or DB indicates an original personal or enterprise resource.</p>
+             * <p>OFFICIAL indicates an official catalog resource. Omitted or DB indicates an existing personal or enterprise resource.</p>
              * 
              * <strong>example:</strong>
              * <p>OFFICIAL</p>
@@ -797,12 +900,10 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version number of the skill.</p>
+             * <p>The skill version number.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>1</p>
              */
             public Builder version(Integer version) {
                 this.version = version;
@@ -810,7 +911,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returned only for personal or enterprise resources to indicate the saved version selection policy, which is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. Not returned for official resources.</p>
+             * <p>Returned only for personal or enterprise resources to indicate the saved version selection policy. This parameter is mutually exclusive with the fixed integer Version and does not represent the specific revision actually loaded in a session. Not returned for official resources.</p>
              * 
              * <strong>example:</strong>
              * <p>^1.2.3</p>
@@ -906,7 +1007,7 @@ public class GetAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p><strong>The name of the built-in tool. Valid when Kind is builtin.</strong></p>
+             * <p><strong>The built-in tool name. Valid only when Kind is <code>builtin</code>.</strong></p>
              * 
              * <strong>example:</strong>
              * <p>builtin_sql</p>
@@ -928,7 +1029,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>The selected MCP tool items. Valid when Kind is mcp.</strong></p>
+             * <p><strong>The selected MCP tool items. Valid only when Kind is <code>mcp</code>.</strong></p>
              */
             public Builder mcpItems(java.util.List<String> mcpItems) {
                 this.mcpItems = mcpItems;
@@ -936,7 +1037,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>The name of the associated MCP server. Valid when Kind is mcp.</strong></p>
+             * <p><strong>The name of the associated MCP server. Valid only when Kind is <code>mcp</code>.</strong></p>
              * 
              * <strong>example:</strong>
              * <p>server-name</p>
@@ -1059,6 +1160,9 @@ public class GetAgentResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("GmtModifiedTime")
         private Long gmtModifiedTime;
 
+        @com.aliyun.core.annotation.NameInMap("InitialConfigOptions")
+        private InitialConfigOptions initialConfigOptions;
+
         @com.aliyun.core.annotation.NameInMap("Metadata")
         private java.util.Map<String, ?> metadata;
 
@@ -1098,6 +1202,7 @@ public class GetAgentResponseBody extends TeaModel {
             this.expertSuites = builder.expertSuites;
             this.gmtCreateTime = builder.gmtCreateTime;
             this.gmtModifiedTime = builder.gmtModifiedTime;
+            this.initialConfigOptions = builder.initialConfigOptions;
             this.metadata = builder.metadata;
             this.model = builder.model;
             this.modifierId = builder.modifierId;
@@ -1172,6 +1277,13 @@ public class GetAgentResponseBody extends TeaModel {
          */
         public Long getGmtModifiedTime() {
             return this.gmtModifiedTime;
+        }
+
+        /**
+         * @return initialConfigOptions
+         */
+        public InitialConfigOptions getInitialConfigOptions() {
+            return this.initialConfigOptions;
         }
 
         /**
@@ -1253,6 +1365,7 @@ public class GetAgentResponseBody extends TeaModel {
             private java.util.List<ExpertSuites> expertSuites; 
             private Long gmtCreateTime; 
             private Long gmtModifiedTime; 
+            private InitialConfigOptions initialConfigOptions; 
             private java.util.Map<String, ?> metadata; 
             private Model model; 
             private String modifierId; 
@@ -1276,6 +1389,7 @@ public class GetAgentResponseBody extends TeaModel {
                 this.expertSuites = model.expertSuites;
                 this.gmtCreateTime = model.gmtCreateTime;
                 this.gmtModifiedTime = model.gmtModifiedTime;
+                this.initialConfigOptions = model.initialConfigOptions;
                 this.metadata = model.metadata;
                 this.model = model.model;
                 this.modifierId = model.modifierId;
@@ -1289,7 +1403,7 @@ public class GetAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The definition version read in this request. When updating the current definition, use this value as the ExpectedVersion for UpdateAgent to prevent overwriting new versions submitted by other callers. The version read from a historical snapshot does not represent the current version.</p>
+             * <p>The definition version read in this request. When updating the current definition, use this value as the ExpectedVersion parameter of UpdateAgent to prevent overwriting new versions submitted by other callers. The version read from a historical snapshot does not represent the current version.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1341,7 +1455,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expert suites bound to the agent definition, including a fixed integer revision number or a version selection policy. Official resources continue to use PackageVersion to indicate the artifact version.</p>
+             * <p>The expert suites associated with the agent definition, including fixed integer revision numbers or version selection policies. Official resources continue to use PackageVersion to indicate the artifact version.</p>
              */
             public Builder expertSuites(java.util.List<ExpertSuites> expertSuites) {
                 this.expertSuites = expertSuites;
@@ -1349,7 +1463,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time, expressed as a timestamp in milliseconds.</p>
+             * <p>The creation time (millisecond timestamp).</p>
              * 
              * <strong>example:</strong>
              * <p>1780555634000</p>
@@ -1360,13 +1474,21 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modified time, expressed as a timestamp in milliseconds.</p>
+             * <p>The last modified time (millisecond timestamp).</p>
              * 
              * <strong>example:</strong>
              * <p>1780555634000</p>
              */
             public Builder gmtModifiedTime(Long gmtModifiedTime) {
                 this.gmtModifiedTime = gmtModifiedTime;
+                return this;
+            }
+
+            /**
+             * <p>The normalized default values for the agent. Sessions and single-turn prompts can override these values by field.</p>
+             */
+            public Builder initialConfigOptions(InitialConfigOptions initialConfigOptions) {
+                this.initialConfigOptions = initialConfigOptions;
                 return this;
             }
 

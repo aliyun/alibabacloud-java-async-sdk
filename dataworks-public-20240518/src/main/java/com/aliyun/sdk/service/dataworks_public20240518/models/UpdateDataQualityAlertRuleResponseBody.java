@@ -67,7 +67,7 @@ public class UpdateDataQualityAlertRuleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0bc14115***159376359</p>

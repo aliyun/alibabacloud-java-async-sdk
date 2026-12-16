@@ -67,7 +67,7 @@ public class UpdateFunctionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID. You can troubleshoot issues based on the ID.</p>
+         * <p>The request ID. You can use this ID to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>12123960-CB2C-5086-868E-C6C1D024****</p>
@@ -78,9 +78,9 @@ public class UpdateFunctionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
-         * <p>true</p>
-         * <p>false</p>
+         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <p>true: The call was successful.</p>
+         * <p>false: The call failed.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

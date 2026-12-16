@@ -67,7 +67,7 @@ public class GetCreateWorkflowInstancesResultResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>22C97E95-F023-56B5-8852-B1A77A17XXXX</p>
@@ -78,7 +78,7 @@ public class GetCreateWorkflowInstancesResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation result of the workflow instance.</p>
+         * <p>The workflow instance creation results.</p>
          */
         public Builder result(Result result) {
             this.result = result;
@@ -183,7 +183,7 @@ public class GetCreateWorkflowInstancesResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error message. This parameter is returned only if the creation fails.</p>
+             * <p>The reason for the creation failure.</p>
              * 
              * <strong>example:</strong>
              * <p>Invalid Param xxx</p>
@@ -194,7 +194,12 @@ public class GetCreateWorkflowInstancesResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation status. Valid values: Creating (creation in progress), Created (creation succeeded), and CreateFailure (creation failed).</p>
+             * <p>The creation status. Valid values:</p>
+             * <ul>
+             * <li>Creating: The creation is in progress.</li>
+             * <li>Created: The creation succeeded.</li>
+             * <li>CreateFailure: The creation failed.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>Created</p>
@@ -205,7 +210,7 @@ public class GetCreateWorkflowInstancesResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Unified workflow instance ID. For all task instances triggered under the same business date in a single trigger, the value of this field is identical. This field is returned after successful creation.</p>
+             * <p>The unified workflow instance IDs. The value of this field is the same for all task instances within a specific business date for a single trigger. This field is returned after the creation succeeds.</p>
              */
             public Builder unifiedWorkflowInstanceIds(java.util.List<Long> unifiedWorkflowInstanceIds) {
                 this.unifiedWorkflowInstanceIds = unifiedWorkflowInstanceIds;
@@ -213,7 +218,7 @@ public class GetCreateWorkflowInstancesResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The workflow instance IDs. This parameter is returned only if the creation is successful.</p>
+             * <p>The IDs of the successfully created workflow instances. You can pass an ID to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetWorkflowInstance">GetWorkflowInstance</a> to query the instance details.</p>
              */
             public Builder workflowInstanceIds(java.util.List<Long> workflowInstanceIds) {
                 this.workflowInstanceIds = workflowInstanceIds;
@@ -221,7 +226,7 @@ public class GetCreateWorkflowInstancesResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of task instance IDs corresponding to the workflow instance. This field is returned after successful creation.</p>
+             * <p>The IDs of the task instances associated with the workflows. The IDs correspond to the values in <code>WorkflowInstanceIds</code> in sequence. This parameter is returned when the creation succeeds.</p>
              */
             public Builder workflowTaskInstanceIds(java.util.List<Long> workflowTaskInstanceIds) {
                 this.workflowTaskInstanceIds = workflowTaskInstanceIds;

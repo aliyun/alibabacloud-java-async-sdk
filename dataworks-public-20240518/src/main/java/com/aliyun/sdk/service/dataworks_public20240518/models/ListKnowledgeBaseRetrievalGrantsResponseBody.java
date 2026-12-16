@@ -125,7 +125,7 @@ public class ListKnowledgeBaseRetrievalGrantsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned when the request fails.</p>
+         * <p>The security error message returned when the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The request parameters are invalid</p>
@@ -226,7 +226,7 @@ public class ListKnowledgeBaseRetrievalGrantsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The knowledge base ID.</p>
+             * <p>The ID of the knowledge base.</p>
              * 
              * <strong>example:</strong>
              * <p>12345678-1234-4234-8234-123456789abc</p>
@@ -237,7 +237,7 @@ public class ListKnowledgeBaseRetrievalGrantsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DataWorks user ID of the principal that receives the share. When a principal is added, the system verifies whether the user is a member of the same tenant.</p>
+             * <p>The DataWorks user ID of the share recipient. When a grant is added, DataWorks verifies that the recipient belongs to the same tenant.</p>
              * 
              * <strong>example:</strong>
              * <p>1000000000000000</p>
@@ -248,7 +248,7 @@ public class ListKnowledgeBaseRetrievalGrantsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of principal that receives the share. Default value: USER. Only USER is supported in the initial release.</p>
+             * <p>The object type to accept the share. Default value: USER. Only USER is allowed in the initial phase.</p>
              * 
              * <strong>example:</strong>
              * <p>USER</p>
@@ -331,7 +331,7 @@ public class ListKnowledgeBaseRetrievalGrantsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The user grants on the current page.</p>
+             * <p>The retrieval grants for users on the current page.</p>
              */
             public Builder knowledgeBaseRetrievalGrants(java.util.List<KnowledgeBaseRetrievalGrants> knowledgeBaseRetrievalGrants) {
                 this.knowledgeBaseRetrievalGrants = knowledgeBaseRetrievalGrants;
@@ -339,7 +339,7 @@ public class ListKnowledgeBaseRetrievalGrantsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries per page used in the current request. If you do not specify this parameter in the request, the value is 20. This value is not the actual number of entries returned on the current page.</p>
+             * <p>The maximum number of entries per page used in the current request. If the input parameter is not specified, the value is 20. This value is not the actual number of entries returned on the current page.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -350,7 +350,7 @@ public class ListKnowledgeBaseRetrievalGrantsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cursor for the next page. If no subsequent pages exist, null is returned.</p>
+             * <p>The pagination token for the next page. If no more pages are available, null is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>eyJvZmZzZXQiOjIwfQ</p>

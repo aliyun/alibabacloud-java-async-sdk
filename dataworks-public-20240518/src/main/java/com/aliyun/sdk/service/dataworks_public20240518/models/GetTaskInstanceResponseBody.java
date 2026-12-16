@@ -67,7 +67,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>22C97E95-F023-56B5-8852-B1A77****</p>
@@ -227,10 +227,10 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             /**
              * <p>The type of the variable. Valid values:</p>
              * <ul>
-             * <li>Constant: The variable is a constant.</li>
-             * <li>PassThrough: The variable is the output of a parameter node.</li>
-             * <li>System: The variable is a system variable.</li>
-             * <li>NodeOutput: The variable is the script output.</li>
+             * <li>Constant: Constant.</li>
+             * <li>PassThrough: Output of a parameter node.</li>
+             * <li>System: System variable.</li>
+             * <li>NodeOutput: Script output.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -449,10 +449,10 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             /**
              * <p>The type of the variable. Valid values:</p>
              * <ul>
-             * <li>Constant: The variable is a constant.</li>
-             * <li>PassThrough: The variable is the output of a parameter node.</li>
-             * <li>System: The variable is a system variable.</li>
-             * <li>NodeOutput: The variable is the script output.</li>
+             * <li>Constant: Constant.</li>
+             * <li>PassThrough: Output of a parameter node.</li>
+             * <li>System: System variable.</li>
+             * <li>NodeOutput: Script output.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -609,7 +609,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The machine on which the task is executed.</p>
+             * <p>The machine where the task is executed.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-shanghai.1.2</p>
@@ -1495,7 +1495,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the data source associated with the instance.</p>
+             * <p>The data source associated with the instance.</p>
              */
             public Builder dataSource(DataSource dataSource) {
                 this.dataSource = dataSource;
@@ -1596,7 +1596,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The period number. This indicates the sequence of the execution cycle for the task instance on the current day.</p>
+             * <p>The period sequence number, which indicates the cycle round of the task instance on the current day.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1607,7 +1607,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</p>
+             * <p>The running priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1633,7 +1633,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The project ID.</p>
+             * <p>The ID of the DataWorks workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1644,10 +1644,10 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration that specifies whether the task can be rerun. Valid values:</p>
+             * <p>Specifies whether the task can be rerun. Valid values:</p>
              * <ul>
-             * <li>AllDenied: The task cannot be rerun regardless of whether it fails or succeeds.</li>
-             * <li>AllAllowed: The task can be rerun regardless of whether it fails or succeeds.</li>
+             * <li>AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.</li>
+             * <li>AllAllowed: The task can be rerun regardless of whether it succeeds or fails.</li>
              * <li>FailureAllowed: The task can be rerun only if it fails.</li>
              * </ul>
              * 
@@ -1660,7 +1660,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current number of runs. Default value: 1.</p>
+             * <p>The run sequence number of the task instance, starting from <code>1</code>. The sequence number increments each time the task is rerun.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1679,7 +1679,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the resource group associated with the instance.</p>
+             * <p>The resource group associated with the instance.</p>
              */
             public Builder runtimeResource(RuntimeResource runtimeResource) {
                 this.runtimeResource = runtimeResource;
@@ -1687,7 +1687,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the execution script.</p>
+             * <p>The script execution information.</p>
              */
             public Builder script(Script script) {
                 this.script = script;
@@ -1708,15 +1708,15 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             /**
              * <p>The running status of the instance. Valid values:</p>
              * <ul>
-             * <li>NotRun: Not run.</li>
-             * <li>Running: Running.</li>
-             * <li>WaitTime: Waiting for the trigger time.</li>
-             * <li>CheckingCondition: Checking branch conditions.</li>
-             * <li>WaitResource: Waiting for resources.</li>
-             * <li>Failure: Execution failed.</li>
-             * <li>Success: Execution succeeded.</li>
-             * <li>Checking: Submitted for data quality check.</li>
-             * <li>WaitTrigger: Waiting for an external trigger. Triggered nodes change to this status after the waiting time.</li>
+             * <li>NotRun: The instance is not run.</li>
+             * <li>Running: The instance is running.</li>
+             * <li>WaitTime: The instance is waiting for the trigger time.</li>
+             * <li>CheckingCondition: The branch condition is being checked.</li>
+             * <li>WaitResource: The instance is waiting for resources.</li>
+             * <li>Failure: The execution failed.</li>
+             * <li>Success: The execution succeeded.</li>
+             * <li>Checking: The instance is submitted for data quality check.</li>
+             * <li>WaitTrigger: The instance is waiting for an external trigger. A trigger node changes to this status after the waiting time.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1728,7 +1728,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of task tags.</p>
+             * <p>The list of node tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
@@ -1769,8 +1769,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period for task execution, in seconds.</p>
-             * <p>Note: The scheduling system rounds the configured value to the nearest hour.</p>
+             * <p>The timeout period for task execution, in seconds. Note: The scheduling system rounds the configured value to a whole number of hours.</p>
              * 
              * <strong>example:</strong>
              * <p>3600</p>
@@ -1781,18 +1780,18 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The run mode upon trigger. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:</p>
+             * <p>The running mode when the task is triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:</p>
              * <ul>
-             * <li>Normal: The task is a normal scheduled task and is scheduled on a daily basis.</li>
-             * <li>Manual: The task is a manual task and is not scheduled on a daily basis.</li>
-             * <li>Pause: The task is paused. It is scheduled on a daily basis, but is directly set to failed when the scheduling is triggered.</li>
-             * <li>Skip: The task performs a dry run. It is scheduled on a daily basis, but is directly set to successful when the scheduling is triggered.</li>
-             * <li>SkipUnchoose: The task is an unselected task in a temporary workflow. It exists only in temporary workflows and is directly set to successful when the scheduling is triggered.</li>
-             * <li>SkipCycle: The task is a weekly or monthly task that has not reached its execution cycle. It is scheduled on a daily basis, but is directly set to successful when the scheduling is triggered.</li>
-             * <li>ConditionUnchoose: The downstream node is not selected by an upstream branch (IF) node. The task is directly set to a dry run.</li>
-             * <li>RealtimeDeprecated: The task is an expired periodic instance generated in real time. It is directly set to successful.</li>
-             * <li>PauseCalendar: The instance is paused due to a referenced calendar.</li>
-             * <li>SkipCalendar: The instance performs a dry run due to a referenced calendar.</li>
+             * <li>Normal: Normal scheduled task, which is scheduled on a daily basis.</li>
+             * <li>Manual: Manual task, which is not scheduled on a daily basis.</li>
+             * <li>Pause: Paused task, which is scheduled on a daily basis but is directly set to failed when the scheduling starts.</li>
+             * <li>Skip: Dry-run task, which is scheduled on a daily basis but is directly set to successful when the scheduling starts.</li>
+             * <li>SkipUnchoose: Unselected task in a temporary workflow. This type of task exists only in temporary workflows and is directly set to successful when the scheduling starts.</li>
+             * <li>SkipCycle: Weekly or monthly task that has not reached its running cycle. It is scheduled on a daily basis but is directly set to successful when the scheduling starts.</li>
+             * <li>ConditionUnchoose: Downstream node that is not selected by an upstream branch (IF) node. The task directly becomes a dry-run task.</li>
+             * <li>RealtimeDeprecated: Real-time generated periodic instance that has expired. Instances of this type are directly set to successful.</li>
+             * <li>PauseCalendar: Instance paused due to a referenced calendar.</li>
+             * <li>SkipCalendar: Instance set to dry-run due to a referenced calendar.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1817,8 +1816,8 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             /**
              * <p>The trigger type. You can obtain the trigger type from the Trigger.Type response parameter of the GetTask operation. Valid values:</p>
              * <ul>
-             * <li>Scheduler: The task is triggered by a scheduling cycle.</li>
-             * <li>Manual: The task is triggered manually.</li>
+             * <li>Scheduler: Triggered by a scheduling cycle.</li>
+             * <li>Manual: Manually triggered.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1841,7 +1840,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance starts waiting for resources.</p>
+             * <p>The time when the instance entered the resource waiting state. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -1852,7 +1851,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance starts waiting for the scheduled trigger. The value is a 13-digit UNIX timestamp in milliseconds.</p>
+             * <p>The time when the instance entered the trigger waiting state. The value is a 13-digit UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -1863,7 +1862,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workflow to which the task instance belongs.</p>
+             * <p>The ID of the workflow.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -1874,7 +1873,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workflow instance to which the task instance belongs.</p>
+             * <p>The ID of the workflow instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -1885,14 +1884,14 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the workflow instance to which the task instance belongs. Valid values:</p>
+             * <p>The type of the workflow instance. Valid values:</p>
              * <ul>
-             * <li>SmokeTest: The instance is a smoke test.</li>
-             * <li>SupplementData: The instance is for data backfill.</li>
-             * <li>Manual: The instance is a manual task.</li>
-             * <li>ManualWorkflow: The instance is a manual workflow.</li>
-             * <li>Normal: The instance uses periodic scheduling.</li>
-             * <li>ManualFlow: The instance is a manually executed business flow.</li>
+             * <li>SmokeTest: Test.</li>
+             * <li>SupplementData: Data backfill.</li>
+             * <li>Manual: Manual task.</li>
+             * <li>ManualWorkflow: Manual workflow.</li>
+             * <li>Normal: Periodic scheduling.</li>
+             * <li>ManualFlow: Manually executed business flow.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1904,7 +1903,7 @@ public class GetTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the workflow to which the task instance belongs.</p>
+             * <p>The name of the workflow.</p>
              * 
              * <strong>example:</strong>
              * <p>Test workflow</p>

@@ -401,7 +401,7 @@ public class GetBatchChangeTableOwnerStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of tables in the batch.</p>
+             * <p>The total number of tables in the current batch.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>

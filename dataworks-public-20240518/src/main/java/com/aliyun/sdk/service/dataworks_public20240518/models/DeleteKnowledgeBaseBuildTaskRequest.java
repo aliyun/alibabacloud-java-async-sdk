@@ -98,7 +98,7 @@ public class DeleteKnowledgeBaseBuildTaskRequest extends Request {
         }
 
         /**
-         * <p>The ID of the knowledge base.</p>
+         * <p>The ID of the knowledge base to which the task belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

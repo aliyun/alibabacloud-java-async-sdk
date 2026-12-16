@@ -160,7 +160,7 @@ public class GetFileVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the request. You can use this ID to troubleshoot issues.</p>
+         * <p>The unique ID of the request. You can use the ID to troubleshoot issues when an error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>0000-ABCD-EFG****</p>
@@ -409,7 +409,7 @@ public class GetFileVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp when the file version was generated, in milliseconds.</p>
+             * <p>The millisecond timestamp when the file version was generated.</p>
              * 
              * <strong>example:</strong>
              * <p>1593881265000</p>
@@ -420,7 +420,7 @@ public class GetFileVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud user ID that generated this file version.</p>
+             * <p>The ID of the Alibaba Cloud user that generated this file version.</p>
              * 
              * <strong>example:</strong>
              * <p>7384234****</p>
@@ -431,7 +431,7 @@ public class GetFileVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file code that generated this file version.</p>
+             * <p>The file code in this version.</p>
              * 
              * <strong>example:</strong>
              * <p>SHOW TABLES;</p>
@@ -442,7 +442,7 @@ public class GetFileVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the file that generated this file version.</p>
+             * <p>The file name in this version.</p>
              * 
              * <strong>example:</strong>
              * <p>ods_user_info_d</p>
@@ -453,7 +453,7 @@ public class GetFileVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The basic file information when this file version was generated.</p>
+             * <p>The basic properties of the file in this version.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;fileName&quot;:&quot;ods_user_info_d&quot;,&quot;fileType&quot;:10}</p>
@@ -475,10 +475,10 @@ public class GetFileVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether this file version is the latest version in the production environment. Valid values:</p>
+             * <p>Indicates whether this file version is the latest version in the current production environment. Valid values:</p>
              * <ul>
-             * <li>true: The version is the latest version.</li>
-             * <li>false: The version is not the latest version.</li>
+             * <li>true: It is the latest version.</li>
+             * <li>false: It is not the latest version.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -501,7 +501,7 @@ public class GetFileVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the scheduling node associated with the file version when it was generated.</p>
+             * <p>The ID of the scheduling node that corresponds to the file version when it was generated.</p>
              * 
              * <strong>example:</strong>
              * <p>3000001</p>
@@ -514,12 +514,12 @@ public class GetFileVersionResponseBody extends TeaModel {
             /**
              * <p>The current status of the file version. Valid values:</p>
              * <ul>
-             * <li>COMMITTING: The version is being committed.</li>
-             * <li>COMMITTED or CHECK_OK: The version has been committed.</li>
-             * <li>PACKAGED: The version is ready for deployment.</li>
-             * <li>DEPLOYING: The version is being deployed.</li>
-             * <li>DEPLOYED: The version has been deployed.</li>
-             * <li>CANCELLED: The deployment has been canceled.</li>
+             * <li>COMMITTING: committing</li>
+             * <li>COMMITTED or CHECK_OK: committed</li>
+             * <li>PACKAGED: ready for deployment</li>
+             * <li>DEPLOYING: deploying</li>
+             * <li>DEPLOYED: deployed</li>
+             * <li>CANCELLED: canceled</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -533,10 +533,10 @@ public class GetFileVersionResponseBody extends TeaModel {
             /**
              * <p>The functional module to which the file belongs. Valid values:</p>
              * <ul>
-             * <li>0: NORMAL (Data Studio)</li>
-             * <li>1: MANUAL (manual node)</li>
+             * <li>0: NORMAL (DataStudio)</li>
+             * <li>1: MANUAL (manual task)</li>
              * <li>2: MANUAL_BIZ (manual workflow)</li>
-             * <li>3: SKIP (dry-run scheduling in Data Studio)</li>
+             * <li>3: SKIP (dry-run scheduling in DataStudio)</li>
              * <li>10: ADHOCQUERY (ad hoc query)</li>
              * <li>30: COMPONENT (component management)</li>
              * </ul>

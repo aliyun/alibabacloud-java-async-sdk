@@ -159,10 +159,10 @@ public class GetWorkflowResponseBody extends TeaModel {
             /**
              * <p>The dependency type. Valid values:</p>
              * <ul>
-             * <li>CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes.</li>
-             * <li>CrossCycleDependsOnSelf: cross-cycle dependency on the node itself.</li>
-             * <li>CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes.</li>
-             * <li>Normal: same-cycle dependency.</li>
+             * <li>CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes</li>
+             * <li>CrossCycleDependsOnSelf: cross-cycle dependency on itself</li>
+             * <li>CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes</li>
+             * <li>Normal: same-cycle dependency</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -174,7 +174,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The output identifier of the upstream task. This field is returned when the dependency type is same-cycle dependency and the input content is configured.</p>
+             * <p>The output identifier of the upstream task. This field is returned when the dependency type is Normal and the input content is configured.</p>
              * 
              * <strong>example:</strong>
              * <p>pre.odps_sql_demo_0</p>
@@ -185,7 +185,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the upstream task. This field is returned when the dependency type is cross-cycle dependency on other nodes or same-cycle dependency without input content configured. It is not returned in other cases.</p>
+             * <p>The ID of the upstream task. This field is returned when the dependency type is CrossCycleDependsOnOtherNode or Normal without input content configured. It is not returned in other cases.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -299,7 +299,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of task output definitions.</p>
+             * <p>The list of node output definitions.</p>
              */
             public Builder taskOutputs(java.util.List<TaskOutputs> taskOutputs) {
                 this.taskOutputs = taskOutputs;
@@ -517,7 +517,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of compute units (CUs) consumed during task execution.</p>
+             * <p>The CU consumption configured for node execution.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -528,7 +528,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the image configured for task execution.</p>
+             * <p>The ID of the image configured for node execution.</p>
              * 
              * <strong>example:</strong>
              * <p>i-xxxxxx</p>
@@ -539,7 +539,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the scheduling resource group configured for task execution.</p>
+             * <p>The identifier of the resource group for scheduling configured for node execution.</p>
              * 
              * <strong>example:</strong>
              * <p>S_res_group_524258031846018_1684XXXXXXXXX</p>
@@ -880,7 +880,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The client unique code of the task, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the task, the system automatically generates one and uniquely binds the code to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.</p>
+             * <p>The client unique code of the node, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the node, the system automatically generates a code and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.</p>
              * 
              * <strong>example:</strong>
              * <p>Task_0bc5213917368545132902xxxxxxxx</p>
@@ -892,7 +892,7 @@ public class GetWorkflowResponseBody extends TeaModel {
 
             /**
              * <p>The creation time.</p>
-             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+             * <p>The time is a 13-digit timestamp, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -903,7 +903,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the user who created the task.</p>
+             * <p>The account ID of the user who created the node.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -935,8 +935,8 @@ public class GetWorkflowResponseBody extends TeaModel {
             /**
              * <p>The project environment. Valid values:</p>
              * <ul>
-             * <li>Prod: production.</li>
-             * <li>Dev: development.</li>
+             * <li>Prod: Production.</li>
+             * <li>Dev: Development.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -948,7 +948,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the task.</p>
+             * <p>The ID of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -960,7 +960,7 @@ public class GetWorkflowResponseBody extends TeaModel {
 
             /**
              * <p>The modification time.</p>
-             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+             * <p>The time is a 13-digit timestamp, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -971,7 +971,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the user who modified the task.</p>
+             * <p>The account ID of the user who last modified the node.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -982,7 +982,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the task.</p>
+             * <p>The name of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>SQL node</p>
@@ -993,7 +993,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the task owner.</p>
+             * <p>The account ID of the node owner.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -1004,7 +1004,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</p>
+             * <p>The priority of the node. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1037,11 +1037,11 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the task can be rerun. Valid values:</p>
+             * <p>The configuration that specifies whether a node can be rerun. Valid values:</p>
              * <ul>
-             * <li>AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.</li>
-             * <li>FailureAllowed: The task can be rerun only when it fails.</li>
-             * <li>AllAllowed: The task can be rerun after either success or failure.</li>
+             * <li>AllDenied: Neither failed nor successful nodes can be rerun.</li>
+             * <li>FailureAllowed: Only failed nodes can be rerun.</li>
+             * <li>AllAllowed: Both failed and successful nodes can be rerun.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1053,7 +1053,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of retries. This parameter takes effect only when the task is configured to allow reruns.</p>
+             * <p>The number of retries. This parameter takes effect only when the node is configured to be rerunnable.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1072,7 +1072,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period for task execution, in seconds.</p>
+             * <p>The timeout period for node execution, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3600</p>
@@ -1083,11 +1083,11 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The running mode when the task is triggered. Valid values:</p>
+             * <p>The running mode when the trigger is fired. Valid values:</p>
              * <ul>
-             * <li>Pause: paused.</li>
-             * <li>Skip: dry run.</li>
-             * <li>Normal: normal running.</li>
+             * <li>Pause: Paused.</li>
+             * <li>Skip: Dry run.</li>
+             * <li>Normal: Normal operation.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1099,7 +1099,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the task.</p>
+             * <p>The type of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>ODPS_SQL</p>
@@ -1110,7 +1110,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workflow to which the task belongs.</p>
+             * <p>The ID of the workflow to which the node belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>1234</p>
@@ -1231,7 +1231,7 @@ public class GetWorkflowResponseBody extends TeaModel {
 
             /**
              * <p>The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.</p>
-             * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>1970-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
+             * <p>The time is in the <code>yyyy-MM-dd HH:mm:ss</code> format, such as <code>1970-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>1970-01-01 00:00:00</p>
@@ -1242,11 +1242,11 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The running mode when the workflow is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:</p>
+             * <p>The execution mode when triggered. This parameter takes effect when type is set to Scheduler. Valid values:</p>
              * <ul>
-             * <li>Pause: paused.</li>
-             * <li>Skip: dry run.</li>
-             * <li>Normal: normal running.</li>
+             * <li>Pause: The workflow is paused.</li>
+             * <li>Skip: The workflow performs a dry run.</li>
+             * <li>Normal: The workflow runs normally.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1258,8 +1258,8 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time for periodic triggers. This parameter takes effect only when Type is set to Scheduler.</p>
-             * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>1970-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
+             * <p>The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.</p>
+             * <p>The time is in the <code>yyyy-MM-dd HH:mm:ss</code> format, such as <code>1970-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>1970-01-01 00:00:00</p>
@@ -1270,10 +1270,10 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger type. Valid values:</p>
+             * <p>The type of the trigger method. Valid values:</p>
              * <ul>
-             * <li>Scheduler: triggered by a scheduling period.</li>
-             * <li>Manual: manually triggered.</li>
+             * <li>Scheduler: Triggered periodically by scheduling.</li>
+             * <li>Manual: Triggered manually.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1539,7 +1539,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The client unique code of the workflow, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the workflow, the system automatically generates one and uniquely binds the code to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.</p>
+             * <p>The client unique code of the workflow, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the workflow, the system automatically generates a code and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.</p>
              * 
              * <strong>example:</strong>
              * <p>Workflow_0bc5213917368545132902xxxxxxxx</p>
@@ -1551,7 +1551,7 @@ public class GetWorkflowResponseBody extends TeaModel {
 
             /**
              * <p>The creation time.</p>
-             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+             * <p>The time is a 13-digit timestamp, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -1594,8 +1594,8 @@ public class GetWorkflowResponseBody extends TeaModel {
             /**
              * <p>The project environment. Valid values:</p>
              * <ul>
-             * <li>Prod: production.</li>
-             * <li>Dev: development.</li>
+             * <li>Prod: Production.</li>
+             * <li>Dev: Development.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1619,7 +1619,7 @@ public class GetWorkflowResponseBody extends TeaModel {
 
             /**
              * <p>The modification time.</p>
-             * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+             * <p>The time is a 13-digit timestamp, such as <code>1710239005403</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1710239005403</p>
@@ -1630,7 +1630,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the user who modified the workflow.</p>
+             * <p>The account ID of the user who last modified the workflow.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -1701,7 +1701,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of tasks.</p>
+             * <p>The list of nodes.</p>
              */
             public Builder tasks(java.util.List<Tasks> tasks) {
                 this.tasks = tasks;
@@ -1709,7 +1709,7 @@ public class GetWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger method.</p>
+             * <p>The trigger configuration.</p>
              */
             public Builder trigger(Trigger trigger) {
                 this.trigger = trigger;

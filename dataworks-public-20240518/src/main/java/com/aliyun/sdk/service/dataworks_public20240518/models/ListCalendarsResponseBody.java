@@ -152,7 +152,7 @@ public class ListCalendarsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of non-scheduling dates. Tasks perform dry runs on these dates.</p>
+             * <p>The list of non-scheduling dates. Nodes perform dry runs on these dates.</p>
              */
             public Builder skipDates(java.util.List<String> skipDates) {
                 this.skipDates = skipDates;
@@ -410,7 +410,7 @@ public class ListCalendarsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end date of the calendar validity period. Format: <code>yyyy-mm-dd</code>. This parameter is returned only for strongly constrained calendars.</p>
+             * <p>The end date of the calendar validity period. Format: <code>yyyy-MM-dd</code>. This parameter is returned only for strongly constrained calendars.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-09</p>
@@ -421,7 +421,8 @@ public class ListCalendarsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration reminder. This parameter is returned only for strongly constrained calendars. Valid values:</p>
+             * <p>The expiration reminder. This parameter is returned only for strongly constrained calendars.</p>
+             * <p>Valid values:</p>
              * <ul>
              * <li>OneMonthBefore: One month in advance.</li>
              * <li>OneWeekBefore: One week in advance.</li>
@@ -437,7 +438,8 @@ public class ListCalendarsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default scheduling policy for dates that are not configured. This parameter is returned only for weakly constrained calendars. Valid values:</p>
+             * <p>The default scheduling policy for dates that are not specified. This parameter is returned only for weakly constrained calendars.</p>
+             * <p>Valid values:</p>
              * <ul>
              * <li>Normal: Normal scheduling.</li>
              * <li>Pause: Pause scheduling.</li>
@@ -486,7 +488,8 @@ public class ListCalendarsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars. Valid values:</p>
+             * <p>The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars.</p>
+             * <p>Valid values:</p>
              * <ul>
              * <li>Normal: Normal scheduling.</li>
              * <li>Pause: Pause scheduling.</li>
@@ -529,7 +532,7 @@ public class ListCalendarsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start date of the calendar validity period. Format: <code>yyyy-mm-dd</code>. This parameter is returned only for strongly constrained calendars.</p>
+             * <p>The start date of the calendar validity period. Format: <code>yyyy-MM-dd</code>. This parameter is returned only for strongly constrained calendars.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-08</p>
@@ -540,7 +543,8 @@ public class ListCalendarsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The calendar type. Valid values:</p>
+             * <p>The calendar type.</p>
+             * <p>Valid values:</p>
              * <ul>
              * <li>StrongConstraint: Strongly constrained calendar.</li>
              * <li>WeakConstraint: Weakly constrained calendar.</li>
@@ -671,7 +675,7 @@ public class ListCalendarsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of items per page.</p>
+             * <p>The number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -682,7 +686,7 @@ public class ListCalendarsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of items.</p>
+             * <p>The total number of scheduling calendars that meet the query conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

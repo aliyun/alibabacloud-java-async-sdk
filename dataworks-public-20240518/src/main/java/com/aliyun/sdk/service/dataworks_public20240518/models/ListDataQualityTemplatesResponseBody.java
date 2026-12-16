@@ -67,7 +67,7 @@ public class ListDataQualityTemplatesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The paging query result of data quality rule templates.</p>
+         * <p>The paginated results for data quality rule templates.</p>
          */
         public Builder pageInfo(PageInfo pageInfo) {
             this.pageInfo = pageInfo;
@@ -222,7 +222,7 @@ public class ListDataQualityTemplatesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the data quality rule template was created.</p>
+             * <p>The time when the rule template was created. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1729816478147</p>
@@ -233,7 +233,7 @@ public class ListDataQualityTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user who created the data quality rule template.</p>
+             * <p>The creator of the data quality rule template.</p>
              * 
              * <strong>example:</strong>
              * <p>7892346529452</p>
@@ -255,7 +255,7 @@ public class ListDataQualityTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the data quality rule template was last updated.</p>
+             * <p>The time when the rule template was last modified. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1729816478147</p>
@@ -299,16 +299,12 @@ public class ListDataQualityTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specific configuration of the data quality rule template. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality Spec configuration</a>.</p>
+             * <p>The specific configurations of the data quality rule template. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration guide</a>.</p>
              * 
              * <strong>example:</strong>
-             * <p>{
-             *     &quot;assertion&quot;: &quot;anomaly detection fro id_not_null_cnt&quot;,
-             *     &quot;id_not_null_cnt&quot;: {
-             *         &quot;query&quot;: &quot;SELECT COUNT(*) AS cnt FROM ${tableName} WHERE dt = \&quot;$[yyyymmdd-1]\&quot;;&quot;
-             *     },
-             *     &quot;identity&quot;: &quot;819cf1f8-29be-4f94-a9d0-c5c06c0c3d2a&quot;
-             * }</p>
+             * <p>name: Order table row count check
+             * catalog: Data quality/Completeness
+             * assertion: &quot;row_count &gt; 0&quot;</p>
              */
             public Builder spec(String spec) {
                 this.spec = spec;
@@ -401,7 +397,7 @@ public class ListDataQualityTemplatesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of rule templates.</p>
+             * <p>The rule templates.</p>
              */
             public Builder dataQualityTemplates(java.util.List<DataQualityTemplates> dataQualityTemplates) {
                 this.dataQualityTemplates = dataQualityTemplates;
@@ -420,7 +416,7 @@ public class ListDataQualityTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page size.</p>
+             * <p>The maximum number of entries returned per page.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -431,7 +427,7 @@ public class ListDataQualityTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries.</p>
+             * <p>The total number of data quality rule templates that meet the query conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

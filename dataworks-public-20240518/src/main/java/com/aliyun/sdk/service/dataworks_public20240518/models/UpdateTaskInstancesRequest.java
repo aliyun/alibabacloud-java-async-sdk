@@ -108,7 +108,7 @@ public class UpdateTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The list of task instances.</p>
+         * <p>The list of task instances to update. You can specify up to 50 items at a time. For each item, specify the instance ID and the attributes to update.</p>
          */
         public Builder taskInstances(java.util.List<TaskInstances> taskInstances) {
             String taskInstancesShrink = shrink(taskInstances, "TaskInstances", "json");
@@ -261,7 +261,7 @@ public class UpdateTaskInstancesRequest extends Request {
             } 
 
             /**
-             * <p>The associated data source information.</p>
+             * <p>The information about the associated data source.</p>
              */
             public Builder dataSource(DataSource dataSource) {
                 this.dataSource = dataSource;
@@ -269,7 +269,7 @@ public class UpdateTaskInstancesRequest extends Request {
             }
 
             /**
-             * <p>The node instance ID.</p>
+             * <p>The ID of the task instance to update. You can obtain the ID from the <code>PagingInfo.TaskInstances[].Id</code> field in the response to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a>.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

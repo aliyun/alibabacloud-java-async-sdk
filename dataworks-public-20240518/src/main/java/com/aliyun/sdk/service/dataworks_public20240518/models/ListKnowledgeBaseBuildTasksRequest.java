@@ -112,7 +112,7 @@ public class ListKnowledgeBaseBuildTasksRequest extends Request {
         }
 
         /**
-         * <p>The ID of the target knowledge base.</p>
+         * <p>The target knowledge base.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -137,7 +137,7 @@ public class ListKnowledgeBaseBuildTasksRequest extends Request {
         }
 
         /**
-         * <p>The pagination cursor.</p>
+         * <p>The pagination token.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwfQ</p>

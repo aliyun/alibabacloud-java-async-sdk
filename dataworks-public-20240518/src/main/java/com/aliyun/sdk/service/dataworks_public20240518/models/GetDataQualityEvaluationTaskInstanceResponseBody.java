@@ -275,8 +275,8 @@ public class GetDataQualityEvaluationTaskInstanceResponseBody extends TeaModel {
             /**
              * <p>The comparison operator. Valid values:</p>
              * <ul>
-             * <li>\&gt;</li>
-             * <li>\&gt;=</li>
+             * <li>&gt;</li>
+             * <li>&gt;=</li>
              * <li>&lt;</li>
              * <li>&lt;=</li>
              * <li>!=</li>
@@ -389,8 +389,8 @@ public class GetDataQualityEvaluationTaskInstanceResponseBody extends TeaModel {
             /**
              * <p>The comparison operator. Valid values:</p>
              * <ul>
-             * <li>\&gt;</li>
-             * <li>\&gt;=</li>
+             * <li>&gt;</li>
+             * <li>&gt;=</li>
              * <li>&lt;</li>
              * <li>&lt;=</li>
              * <li>!=</li>
@@ -503,8 +503,8 @@ public class GetDataQualityEvaluationTaskInstanceResponseBody extends TeaModel {
             /**
              * <p>The comparison operator. Valid values:</p>
              * <ul>
-             * <li>\&gt;</li>
-             * <li>\&gt;=</li>
+             * <li>&gt;</li>
+             * <li>&gt;=</li>
              * <li>&lt;</li>
              * <li>&lt;=</li>
              * <li>!=</li>

@@ -87,7 +87,7 @@ public class PromptAgentSessionRequest extends Request {
         } 
 
         /**
-         * <p>The ID passed by the requester, which is echoed back as is.</p>
+         * <p>The ID passed by the requester. This value is echoed back as is.</p>
          * 
          * <strong>example:</strong>
          * <p>1021418411</p>
@@ -133,12 +133,125 @@ public class PromptAgentSessionRequest extends Request {
      *
      * <p>PromptAgentSessionRequest</p>
      */
+    public static class InitialConfigOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Mode")
+        private String mode;
+
+        @com.aliyun.core.annotation.NameInMap("Model")
+        private String model;
+
+        @com.aliyun.core.annotation.NameInMap("ReasoningEffort")
+        private String reasoningEffort;
+
+        private InitialConfigOptions(Builder builder) {
+            this.mode = builder.mode;
+            this.model = builder.model;
+            this.reasoningEffort = builder.reasoningEffort;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static InitialConfigOptions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        /**
+         * @return model
+         */
+        public String getModel() {
+            return this.model;
+        }
+
+        /**
+         * @return reasoningEffort
+         */
+        public String getReasoningEffort() {
+            return this.reasoningEffort;
+        }
+
+        public static final class Builder {
+            private String mode; 
+            private String model; 
+            private String reasoningEffort; 
+
+            private Builder() {
+            } 
+
+            private Builder(InitialConfigOptions model) {
+                this.mode = model.mode;
+                this.model = model.model;
+                this.reasoningEffort = model.reasoningEffort;
+            } 
+
+            /**
+             * <p>Supports plan, default, auto-edit, auto, and yolo. The permission mode is not changed due to model downgrade.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>plan</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            /**
+             * <p>Specifies the model identifier to use for the current turn. If the model is offline, the runtime attempts to use the currently available default model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen4-max</p>
+             */
+            public Builder model(String model) {
+                this.model = model;
+                return this;
+            }
+
+            /**
+             * <p>Supports none, default, low, medium, high, xhigh, and max. If the selected model does not support the specified reasoning effort, the default value of the model is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>high</p>
+             */
+            public Builder reasoningEffort(String reasoningEffort) {
+                this.reasoningEffort = reasoningEffort;
+                return this;
+            }
+
+            public InitialConfigOptions build() {
+                return new InitialConfigOptions(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link PromptAgentSessionRequest} extends {@link TeaModel}
+     *
+     * <p>PromptAgentSessionRequest</p>
+     */
     public static class Meta extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Context")
         private Object context;
 
+        @com.aliyun.core.annotation.NameInMap("EnableFollowupSuggestions")
+        private Boolean enableFollowupSuggestions;
+
+        @com.aliyun.core.annotation.NameInMap("InitialConfigOptions")
+        private InitialConfigOptions initialConfigOptions;
+
         private Meta(Builder builder) {
             this.context = builder.context;
+            this.enableFollowupSuggestions = builder.enableFollowupSuggestions;
+            this.initialConfigOptions = builder.initialConfigOptions;
         }
 
         public static Builder builder() {
@@ -156,18 +269,36 @@ public class PromptAgentSessionRequest extends Request {
             return this.context;
         }
 
+        /**
+         * @return enableFollowupSuggestions
+         */
+        public Boolean getEnableFollowupSuggestions() {
+            return this.enableFollowupSuggestions;
+        }
+
+        /**
+         * @return initialConfigOptions
+         */
+        public InitialConfigOptions getInitialConfigOptions() {
+            return this.initialConfigOptions;
+        }
+
         public static final class Builder {
             private Object context; 
+            private Boolean enableFollowupSuggestions; 
+            private InitialConfigOptions initialConfigOptions; 
 
             private Builder() {
             } 
 
             private Builder(Meta model) {
                 this.context = model.context;
+                this.enableFollowupSuggestions = model.enableFollowupSuggestions;
+                this.initialConfigOptions = model.initialConfigOptions;
             } 
 
             /**
-             * <p>A map. In custom agent scenarios, you can use this value to replace specific placeholder parameters.</p>
+             * <p>The map type. In custom agent scenarios, some placeholder parameters can be replaced by using this value.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -177,6 +308,25 @@ public class PromptAgentSessionRequest extends Request {
              */
             public Builder context(Object context) {
                 this.context = context;
+                return this;
+            }
+
+            /**
+             * <p>Applies only to Data Agent runtimes that support turn-level configuration. A value of true requests up to three suggestions, false disables suggestions for the current turn, and omitting or passing null inherits the runtime settings. This value applies only to the current turn and is not saved as a session configuration. Subscribe to followup_suggestion through GetAgentSessionEvents, and display the suggestions for the current turn after receiving the successful final state of the Prompt. The absence of suggestions does not affect the completion of the response.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder enableFollowupSuggestions(Boolean enableFollowupSuggestions) {
+                this.enableFollowupSuggestions = enableFollowupSuggestions;
+                return this;
+            }
+
+            /**
+             * <p>Model, Mode, and ReasoningEffort can be specified independently to overwrite the session and agent default configurations by field. These values participate only in the configuration parse for the current turn and are not saved as default values for the session or agent.</p>
+             */
+            public Builder initialConfigOptions(InitialConfigOptions initialConfigOptions) {
+                this.initialConfigOptions = initialConfigOptions;
                 return this;
             }
 
@@ -227,7 +377,7 @@ public class PromptAgentSessionRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to hide the prompt from the user. For example, if a user asks a question in the chat dialog box, such as &quot;Sales amount in the last 7 days&quot;, and the calling system retrieves business domain knowledge through RAG before calling the API operation to supplement the agent context without displaying it to the user, set this parameter to true.</p>
+             * <p>Specifies whether to hide the prompt from the user. For example, if a user asks a question in the chat dialog box, such as &quot;Sales in the last 7 days&quot;, and the calling system retrieves some business domain knowledge through RAG before calling the API operation, this knowledge needs to be added to the agent context but not displayed to the user. In this case, you can set this value to true.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -391,7 +541,7 @@ public class PromptAgentSessionRequest extends Request {
              * <p>The file description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Valid when Type is set to resource_link. Example: Sales order details.csv</p>
+             * <p>Takes effect when Type is set to resource_link. Example value: Sales order details.csv</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -399,7 +549,7 @@ public class PromptAgentSessionRequest extends Request {
             }
 
             /**
-             * <p>The DataWorks extended prompt metadata.</p>
+             * <p>The prompt metadata extended by DataWorks.</p>
              */
             public Builder meta(PromptMeta meta) {
                 this.meta = meta;
@@ -410,7 +560,7 @@ public class PromptAgentSessionRequest extends Request {
              * <p>The MIME type of the file.</p>
              * 
              * <strong>example:</strong>
-             * <p>Valid when Type is set to resource_link. Example: text/csv</p>
+             * <p>Takes effect when Type is set to resource_link. Example value: text/csv</p>
              */
             public Builder mimeType(String mimeType) {
                 this.mimeType = mimeType;
@@ -421,7 +571,7 @@ public class PromptAgentSessionRequest extends Request {
              * <p>The file name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Valid when Type is set to resource_link. Example: xxx.csv</p>
+             * <p>Takes effect when Type is set to resource_link. Example value: xxx.csv</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -430,7 +580,7 @@ public class PromptAgentSessionRequest extends Request {
 
             /**
              * <p>The size of the file, in bytes.</p>
-             * <p>Valid only when Type is set to <code>resource_link</code>.</p>
+             * <p>Takes effect only when Type is set to <code>resource_link</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1231231</p>
@@ -441,10 +591,10 @@ public class PromptAgentSessionRequest extends Request {
             }
 
             /**
-             * <p><strong>Text content</strong></p>
+             * <p><strong>The text content.</strong></p>
              * 
              * <strong>example:</strong>
-             * <p>Valid when Type is set to text. Example: Sales amount in the last 7 days</p>
+             * <p>Takes effect when Type is set to text. Example value: Sales in the last 7 days</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -455,7 +605,7 @@ public class PromptAgentSessionRequest extends Request {
              * <p>The file title.</p>
              * 
              * <strong>example:</strong>
-             * <p>Valid when Type is set to resource_link. Example: Sales order details.csv</p>
+             * <p>Takes effect when Type is set to resource_link. Example value: Sales order details.csv</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -463,7 +613,7 @@ public class PromptAgentSessionRequest extends Request {
             }
 
             /**
-             * <p><strong>Content block type</strong></p>
+             * <p><strong>The content block type.</strong></p>
              * 
              * <strong>example:</strong>
              * <p>Currently supported values: text and resource_link</p>
@@ -477,7 +627,7 @@ public class PromptAgentSessionRequest extends Request {
              * <p>The URI of the file.</p>
              * 
              * <strong>example:</strong>
-             * <p>Valid when Type is set to resource_link. Example: oss://${bucket}/${ossKey}</p>
+             * <p>Takes effect when Type is set to resource_link. Example value: oss://${bucket}/${ossKey}</p>
              */
             public Builder uri(String uri) {
                 this.uri = uri;
@@ -559,7 +709,7 @@ public class PromptAgentSessionRequest extends Request {
             /**
              * <p>The extended metadata.</p>
              * <blockquote>
-             * <p>Notice: If the agent name bound to the specified session is dataworks_ai_assistant_agent (AI Assistant Service), you must provide the instance ID of the AI Assistant Service in the Context.agent.instanceId field of the extended metadata.</notice></p>
+             * <p>Notice: If the name of the agent bound to the specified session is dataworks_ai_assistant_agent (AI Assistant Service), you must provide the instance ID of the AI Assistant Service in the Context.agent.instanceId field of the extended metadata.</notice></p>
              * </blockquote>
              */
             public Builder meta(Meta meta) {

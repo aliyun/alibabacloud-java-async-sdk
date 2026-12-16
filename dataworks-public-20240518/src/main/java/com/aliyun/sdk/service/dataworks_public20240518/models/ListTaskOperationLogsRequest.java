@@ -139,7 +139,7 @@ public class ListTaskOperationLogsRequest extends Request {
         }
 
         /**
-         * <p>The operation date, accurate to the day. Default value: the current day. Only operation logs from the past 31 days can be queried. The value is a timestamp.</p>
+         * <p>The date for which you want to query operation logs. Specify a UNIX timestamp in milliseconds. The query is performed on a daily basis. By default, the operation logs generated on the current day are queried. You can query only operation logs from the past 31 days.</p>
          * 
          * <strong>example:</strong>
          * <p>1710239005403</p>
@@ -151,7 +151,7 @@ public class ListTaskOperationLogsRequest extends Request {
         }
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the scheduled task. You can obtain the ID from the <code>PagingInfo.Tasks[].Id</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks">ListTasks</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -164,7 +164,7 @@ public class ListTaskOperationLogsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from 1. Default value: 1.</p>
+         * <p>The page number. Pages start from page 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -190,8 +190,8 @@ public class ListTaskOperationLogsRequest extends Request {
         /**
          * <p>The project environment. Valid values:</p>
          * <ul>
-         * <li>Prod: production.</li>
-         * <li>Dev: development.</li>
+         * <li>Prod: production</li>
+         * <li>Dev: development</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -97,7 +97,7 @@ public class GetAgentRequest extends Request {
         }
 
         /**
-         * <p>If omitted, the current definition is retrieved. If a published version is specified, the corresponding snapshot and the fixed versions of official skills and suite artifacts are retrieved. If the current unpublished version is specified, the draft is returned without fixed artifact versions. This is not the POP system parameter Version.</p>
+         * <p>If omitted, the current definition is retrieved. If a published version is specified, the corresponding snapshot and the fixed versions of official skills and suite artifacts are retrieved. If an unpublished version is specified, the draft is returned without the fixed artifact versions. This parameter is not the POP system parameter Version.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -109,11 +109,11 @@ public class GetAgentRequest extends Request {
         }
 
         /**
-         * <p>The name of the skill to retrieve.</p>
+         * <p>The name of the agent to retrieve.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>my-skill</p>
+         * <p>my-agent</p>
          */
         public Builder name(String name) {
             this.putBodyParameter("Name", name);

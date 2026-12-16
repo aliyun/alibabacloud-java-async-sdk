@@ -151,7 +151,7 @@ public class ListKnowledgeBaseBuildTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token.</p>
+         * <p>The pagination cursor.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwfQ</p>
@@ -163,7 +163,7 @@ public class ListKnowledgeBaseBuildTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The task ID used to filter results.</p>
+         * <p>The task ID used to filter the results.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>

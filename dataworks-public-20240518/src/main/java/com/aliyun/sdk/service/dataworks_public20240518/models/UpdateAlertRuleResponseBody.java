@@ -67,7 +67,7 @@ public class UpdateAlertRuleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>D85FEE2B-6174-5817-AF9E-FDD02FEDA5BC</p>
@@ -78,7 +78,7 @@ public class UpdateAlertRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the alert rule is updated.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

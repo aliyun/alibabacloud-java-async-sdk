@@ -67,7 +67,7 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Alert rule configurations.</p>
+         * <p>The paging query results of the alert rules.</p>
          */
         public Builder pageInfo(PageInfo pageInfo) {
             this.pageInfo = pageInfo;
@@ -157,7 +157,7 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Additional configurations required for the alert recipients. When ReceiverType is DingdingUrl, you can set <code>{&quot;atAll&quot;:true}</code> to mention all members.</p>
+             * <p>The additional configuration required for the alert recipient. If ReceiverType is DingdingUrl, you can set this parameter to <code>{&quot;atAll&quot;:true}</code> to mention all members.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;atAll&quot;:true}</p>
@@ -168,24 +168,16 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of alert recipients.</p>
+             * <p>The type of the alert recipient. Valid values:</p>
              * <ul>
-             * <li><p>ShiftSchedule</p>
-             * </li>
-             * <li><p>WebhookUrl</p>
-             * </li>
-             * <li><p>FeishuUrl</p>
-             * </li>
-             * <li><p>TaskOwner</p>
-             * </li>
-             * <li><p>WeixinUrl</p>
-             * </li>
-             * <li><p>DingdingUrl</p>
-             * </li>
-             * <li><p>DataQualityScanOwner</p>
-             * </li>
-             * <li><p>AliUid</p>
-             * </li>
+             * <li>ShiftSchedule</li>
+             * <li>WebhookUrl</li>
+             * <li>FeishuUrl</li>
+             * <li>TaskOwner</li>
+             * <li>WeixinUrl</li>
+             * <li>DingdingUrl</li>
+             * <li>DataQualityScanOwner</li>
+             * <li>AliUid</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -197,7 +189,7 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of alert recipients.</p>
+             * <p>The value of the alert recipient.</p>
              */
             public Builder receiverValues(java.util.List<String> receiverValues) {
                 this.receiverValues = receiverValues;
@@ -264,7 +256,7 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>In Channels, you can set both Email and Sms at the same time. In other cases, only one channel can be set.</p>
+             * <p>The notification channels. You can combine email and SMS. Otherwise, specify only one channel.</p>
              */
             public Builder channels(java.util.List<String> channels) {
                 this.channels = channels;
@@ -339,7 +331,7 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of monitored target IDs</p>
+             * <p>The list of monitored target IDs.</p>
              */
             public Builder ids(java.util.List<Long> ids) {
                 this.ids = ids;
@@ -347,7 +339,7 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the monitored target. Only DataQualityScan is supported.</p>
+             * <p>The type of the monitored object. Only DataQualityScan is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>DataQualityScan</p>
@@ -456,10 +448,10 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alert conditions.</p>
+             * <p>The alert condition of the data quality alert rule.</p>
              * 
              * <strong>example:</strong>
-             * <p>results.any { r -&gt; r.status == \&quot;fail\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</p>
+             * <p>results.any { r -&gt; r.status == &quot;fail&quot; &amp;&amp; r.rule.severity == &quot;High&quot; }</p>
              */
             public Builder condition(String condition) {
                 this.condition = condition;
@@ -467,7 +459,7 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the data quality monitor alert rule.</p>
+             * <p>The ID of the data quality alert rule.</p>
              * 
              * <strong>example:</strong>
              * <p>26433</p>
@@ -478,7 +470,7 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Alert notification configurations.</p>
+             * <p>The alert notification configuration.</p>
              */
             public Builder notification(Notification notification) {
                 this.notification = notification;
@@ -486,7 +478,7 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The project ID.</p>
+             * <p>The ID of the DataWorks workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>59094</p>
@@ -497,7 +489,7 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monitored targets of the data quality alert rule.</p>
+             * <p>The monitored target of the data quality alert rule.</p>
              */
             public Builder target(Target target) {
                 this.target = target;
@@ -598,7 +590,7 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current page number.</p>
+             * <p>The page number.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -609,7 +601,7 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of records per page.</p>
+             * <p>The number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -620,7 +612,7 @@ public class ListDataQualityAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries that meet the conditions.</p>
+             * <p>The total number of data quality alert rules that meet the query conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>335</p>

@@ -106,7 +106,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business error code. You can use this code to determine the error type when a request fails.</p>
+         * <p>The business error code, which is used to determine the error type when the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter</p>
@@ -125,7 +125,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The secure error message returned when the request fails.</p>
+         * <p>The secure error message when the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The request parameters are invalid</p>
@@ -136,7 +136,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+         * <p>The unique identifier of the request, which can be used to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -213,7 +213,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Builder compute specifications. Valid values: 4 to 16. If this field is omitted during creation, the valid value is 4. The read operation returns the valid value.</p>
+             * <p>The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -224,7 +224,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DataWorks resource group ID used by the actual Builder nodes. The server verifies that this resource group is available in the workspace corresponding to the top-level ProjectId of the task.</p>
+             * <p>The DataWorks resource group ID used by the actual Builder nodes. The server validates that this resource group is available in the workspace corresponding to the top-level ProjectId of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-001</p>
@@ -320,7 +320,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The content language used for the current run.</p>
+             * <p>The content language used for the current execution.</p>
              * 
              * <strong>example:</strong>
              * <p>zh-CN</p>
@@ -331,7 +331,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specific model ID actually used and frozen for the current run. The value AUTO is not returned. This field can be empty for tasks that do not call models, such as pure synchronization tasks.</p>
+             * <p>The specific model ID actually used and frozen for the current execution. The value AUTO is not returned. This field can be empty for tasks that do not call models, such as pure synchronization tasks.</p>
              * 
              * <strong>example:</strong>
              * <p>model-001</p>
@@ -353,7 +353,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group and Builder compute units (CUs) actually used for the current run.</p>
+             * <p>The resource group and Builder CUs actually used for the current execution.</p>
              */
             public Builder runtimeResource(RuntimeResource runtimeResource) {
                 this.runtimeResource = runtimeResource;
@@ -420,7 +420,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The business error code. You can use this code to determine the error type when a request fails.</p>
+             * <p>The business error code, which is used to determine the error type when the request fails.</p>
              * 
              * <strong>example:</strong>
              * <p>InvalidParameter</p>
@@ -431,7 +431,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The secure error message returned when the request fails.</p>
+             * <p>The secure error message when the request fails.</p>
              * 
              * <strong>example:</strong>
              * <p>The request parameters are invalid</p>
@@ -501,7 +501,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The stable model ID in the semantic layer, which can be used as a KnowledgeObjectId.</p>
+             * <p>The stable model ID of the semantic layer, which can be used as a KnowledgeObjectId.</p>
              * 
              * <strong>example:</strong>
              * <p>01MODELULID</p>
@@ -512,7 +512,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The materialization version for the current run. The same version can be edited later and does not represent an immutable file snapshot.</p>
+             * <p>The materialization version for the current execution. The same version can be edited later and does not represent an immutable file snapshot.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -791,7 +791,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The knowledge object IDs required when building from document objects in the current knowledge base. The values must be non-empty and deduplicated. Each item is a KnowledgeObjectId with Type=DOCUMENT in the current knowledge base. Do not mix these IDs with the SourceIds used for external connector synchronization scopes.</p>
+             * <p>The knowledge object IDs required for builds from document objects in the current knowledge base. The values must be non-empty and deduplicated. Each item is a KnowledgeObjectId with Type=DOCUMENT in the current knowledge base. Do not mix these IDs with SourceIds for external connector synchronization scopes.</p>
              */
             public Builder knowledgeObjectIds(java.util.List<String> knowledgeObjectIds) {
                 this.knowledgeObjectIds = knowledgeObjectIds;
@@ -924,7 +924,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of external document sources selected for the current run. This field is not returned when it is not applicable.</p>
+             * <p>The number of external document sources selected for the current execution. This field is not returned when it is not applicable.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -935,7 +935,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The relative file paths within the knowledge base processed for the current page upload build. These paths are from the frozen upload list of the instance. OSS addresses or verification information is not returned, and the current task or file list is not re-read.</p>
+             * <p>The relative file paths within the knowledge base processed for the current page upload build. These paths are from the frozen upload list of the instance. OSS addresses or verification information are not returned, and the current task or file list is not re-read.</p>
              */
             public Builder filePaths(java.util.List<String> filePaths) {
                 this.filePaths = filePaths;
@@ -943,7 +943,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual Data Map entities resolved from the project, database, or schema scope for the current run. This field is not returned when it is not applicable.</p>
+             * <p>The actual Data Map entities resolved from the project, database, or schema scope for the current execution. This field is not returned when it is not applicable.</p>
              */
             public Builder resolvedEntities(java.util.List<ResolvedEntities> resolvedEntities) {
                 this.resolvedEntities = resolvedEntities;
@@ -1172,7 +1172,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The snapshot of the model, content language, and runtime resources for the current run. This snapshot does not change when the task is updated.</p>
+             * <p>The snapshot of the model, content language, and runtime resources for the current execution. This snapshot does not change when the task is updated.</p>
              */
             public Builder configSnapshot(ConfigSnapshot configSnapshot) {
                 this.configSnapshot = configSnapshot;
@@ -1180,7 +1180,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance was created.</p>
+             * <p>The time when the instance was created. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200400000</p>
@@ -1202,7 +1202,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error code and secure error message returned when the request fails.</p>
+             * <p>The error code and secure error message when the request fails.</p>
              */
             public Builder error(Error error) {
                 this.error = error;
@@ -1210,7 +1210,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the execution finished. This field is optional.</p>
+             * <p>The time when the execution ended. The value is a UNIX timestamp in milliseconds. This field is optional.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200060000</p>
@@ -1229,7 +1229,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The non-sensitive input snapshot after selection and parsing for the current run. This snapshot does not change when the task is updated.</p>
+             * <p>The non-sensitive input snapshot after selection and parsing for the current execution. This snapshot does not change when the task is updated.</p>
              */
             public Builder inputSnapshot(InputSnapshot inputSnapshot) {
                 this.inputSnapshot = inputSnapshot;
@@ -1248,7 +1248,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the execution started. This field is optional.</p>
+             * <p>The time when the execution started. The value is a UNIX timestamp in milliseconds. This field is optional.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200001000</p>
@@ -1281,7 +1281,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution ID.</p>
+             * <p>The ID of the current execution.</p>
              * 
              * <strong>example:</strong>
              * <p>20001</p>
@@ -1292,7 +1292,7 @@ public class GetKnowledgeBaseBuildTaskInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger type of the current run, such as manual, periodic, or a supported event.</p>
+             * <p>The trigger type of the current execution, which can be manual, periodic, or a supported event.</p>
              * 
              * <strong>example:</strong>
              * <p>MANUAL</p>

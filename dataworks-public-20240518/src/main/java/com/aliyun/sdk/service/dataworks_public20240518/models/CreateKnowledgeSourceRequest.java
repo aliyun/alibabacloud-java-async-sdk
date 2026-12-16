@@ -195,7 +195,7 @@ public class CreateKnowledgeSourceRequest extends Request {
         }
 
         /**
-         * <p>The data source configuration. This parameter is required when Type is set to DATA_SOURCE.</p>
+         * <p>The data source configuration. Required when Type is set to DATA_SOURCE.</p>
          */
         public Builder dataSource(DataSource dataSource) {
             String dataSourceShrink = shrink(dataSource, "DataSource", "json");
@@ -217,7 +217,7 @@ public class CreateKnowledgeSourceRequest extends Request {
         }
 
         /**
-         * <p>The document configuration. This parameter is required when Type is set to DOCUMENT.</p>
+         * <p>The document configuration. Required when Type is set to DOCUMENT.</p>
          */
         public Builder document(Document document) {
             String documentShrink = shrink(document, "Document", "json");
@@ -253,7 +253,7 @@ public class CreateKnowledgeSourceRequest extends Request {
         }
 
         /**
-         * <p>The project configuration. This parameter is required when Type is set to PROJECT.</p>
+         * <p>The project configuration. Required when Type is set to PROJECT.</p>
          */
         public Builder project(Project project) {
             String projectShrink = shrink(project, "Project", "json");
@@ -263,7 +263,7 @@ public class CreateKnowledgeSourceRequest extends Request {
         }
 
         /**
-         * <p>The type of the knowledge source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.</p>
+         * <p>The type of the source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -403,7 +403,7 @@ public class CreateKnowledgeSourceRequest extends Request {
             }
 
             /**
-             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</p>
+             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
              */
             public Builder sourceUrls(java.util.List<String> sourceUrls) {
                 this.sourceUrls = sourceUrls;
@@ -505,7 +505,7 @@ public class CreateKnowledgeSourceRequest extends Request {
             }
 
             /**
-             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</p>
+             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
              */
             public Builder sourceUrls(java.util.List<String> sourceUrls) {
                 this.sourceUrls = sourceUrls;
@@ -607,7 +607,7 @@ public class CreateKnowledgeSourceRequest extends Request {
             }
 
             /**
-             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</p>
+             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
              */
             public Builder sourceUrls(java.util.List<String> sourceUrls) {
                 this.sourceUrls = sourceUrls;
@@ -800,7 +800,7 @@ public class CreateKnowledgeSourceRequest extends Request {
             }
 
             /**
-             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</p>
+             * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
              */
             public Builder sourceUrls(java.util.List<String> sourceUrls) {
                 this.sourceUrls = sourceUrls;
@@ -984,7 +984,7 @@ public class CreateKnowledgeSourceRequest extends Request {
             } 
 
             /**
-             * <p>The type of the connector. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.</p>
+             * <p>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.</p>
              * 
              * <strong>example:</strong>
              * <p>WECOM</p>

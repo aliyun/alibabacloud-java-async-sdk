@@ -67,7 +67,7 @@ public class CreateProcessDefinitionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the flow definition.</p>
+         * <p>The ID of the process definition.</p>
          * 
          * <strong>example:</strong>
          * <p>1010543619</p>

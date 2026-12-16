@@ -113,7 +113,7 @@ public class TestDataSourceConnectivityRequest extends Request {
         }
 
         /**
-         * <p>The ID of the data source for which you want to test the network connectivity.</p>
+         * <p>The ID of the data source to be tested. Call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataSources">ListDataSources</a> and select the data source ID for the corresponding environment from PagingInfo.DataSources[].DataSource[].Id.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -126,7 +126,7 @@ public class TestDataSourceConnectivityRequest extends Request {
         }
 
         /**
-         * <p>The DataWorks workspace ID.</p>
+         * <p>The ID of the DataWorks workspace where the connectivity test is performed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,7 +139,7 @@ public class TestDataSourceConnectivityRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group on which the connectivity test is performed. Select a resource group available to the workspace specified by ProjectId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

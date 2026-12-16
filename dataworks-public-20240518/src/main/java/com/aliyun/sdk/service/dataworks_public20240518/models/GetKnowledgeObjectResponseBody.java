@@ -106,7 +106,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business error code. You can use this code to determine the error type when a request fails.</p>
+         * <p>The business error code, used to determine the error type when the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter</p>
@@ -125,7 +125,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned when the request fails.</p>
+         * <p>The secure error message returned when the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The request parameters are invalid</p>
@@ -136,7 +136,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+         * <p>The unique identifier of the request, which can be used to troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -213,7 +213,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.</p>
+             * <p>The content format. This field is required when Text exists. Valid values: MARKDOWN and TEXT.</p>
              * 
              * <strong>example:</strong>
              * <p>MARKDOWN</p>
@@ -224,7 +224,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.</p>
+             * <p>The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.</p>
              * 
              * <strong>example:</strong>
              * <p>Updated full text</p>
@@ -307,7 +307,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The data type of the field. This field is required for publicly accessible model fields and is not inferred by the server.</p>
+             * <p>The data type of the field. This field must be provided for publicly available model fields and is not guessed by the server.</p>
              * 
              * <strong>example:</strong>
              * <p>BIGINT</p>
@@ -321,7 +321,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
              * <p>The business description of the field. This field is optional.</p>
              * 
              * <strong>example:</strong>
-             * <p>Actual payment amount</p>
+             * <p>Actual paid amount</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -441,7 +441,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
              * <p>The business description of the dataset. This field is optional.</p>
              * 
              * <strong>example:</strong>
-             * <p>Actual payment amount</p>
+             * <p>Actual paid amount</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -449,7 +449,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DataWorks Data Map table entity ID. This field is returned when a reliable association exists. If the ID is omitted for an existing dataset of the same name, the existing ID is retained. Submitted values are processed according to the semantic layer rules for saving data.</p>
+             * <p>The entity ID of the DataWorks Data Map table. This field is returned when a reliable association exists. If an existing dataset with the same name is not passed, it is retained. Submitted values are processed according to the semantic layer saving rules.</p>
              * 
              * <strong>example:</strong>
              * <p>maxcompute-table:::project_name:schema_name:table_name</p>
@@ -460,7 +460,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The defined and publicly accessible fields of the dataset. An empty array is returned if no field definitions are provided.</p>
+             * <p>The defined and publicly available fields of the dataset. An empty array is returned if no field definitions are provided.</p>
              */
             public Builder fields(java.util.List<Fields> fields) {
                 this.fields = fields;
@@ -468,7 +468,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the dataset within the model. This name is used to locate relationships within the model.</p>
+             * <p>The name of the dataset within the model, used for relationship positioning within the model.</p>
              * 
              * <strong>example:</strong>
              * <p>orders</p>
@@ -479,7 +479,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The explicitly declared primary key field names. This field is optional. Each field must exist in the Fields array of the dataset.</p>
+             * <p>The explicitly declared primary key field name. This field is optional. Each item must exist in the Fields of this dataset.</p>
              */
             public Builder primaryKey(java.util.List<String> primaryKey) {
                 this.primaryKey = primaryKey;
@@ -614,7 +614,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The expressions of the metric in different SQL dialects. At least one item is required. Duplicate dialects are not allowed.</p>
+             * <p>The expressions of the same metric in different SQL dialects. At least one item is required. The same dialect cannot be repeated.</p>
              */
             public Builder dialects(java.util.List<Dialects> dialects) {
                 this.dialects = dialects;
@@ -720,7 +720,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the dataset to which the metric belongs. This name must match a dataset in the Datasets array of the model.</p>
+             * <p>The name of the associated SemanticDataset. This value must be locatable in the Datasets of this model.</p>
              * 
              * <strong>example:</strong>
              * <p>orders</p>
@@ -731,7 +731,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The definition of the metric. This field is optional.</p>
+             * <p>The description of the metric definition. This field is optional.</p>
              * 
              * <strong>example:</strong>
              * <p>Sales order analysis model</p>
@@ -761,7 +761,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The explicitly declared unit of the metric. This field is optional and is not returned if no reliable source is available.</p>
+             * <p>The explicitly declared unit of the metric. This field is optional and is not returned when no reliable source is available.</p>
              * 
              * <strong>example:</strong>
              * <p>CNY</p>
@@ -938,7 +938,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the source dataset.</p>
+             * <p>The name of the starting SemanticDataset.</p>
              * 
              * <strong>example:</strong>
              * <p>orders</p>
@@ -949,7 +949,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The equi-join key pairs for the fields at both ends. At least one pair is required. Composite joins are listed as individual pairs.</p>
+             * <p>The equi-join key pairs of fields at both ends. At least one item is required. Composite joins are listed item by item.</p>
              */
             public Builder joinKeys(java.util.List<JoinKeys> joinKeys) {
                 this.joinKeys = joinKeys;
@@ -968,7 +968,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the target dataset.</p>
+             * <p>The name of the ending SemanticDataset.</p>
              * 
              * <strong>example:</strong>
              * <p>customers</p>
@@ -1051,7 +1051,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The logical datasets included in the model. An empty array is returned if no public datasets are available.</p>
+             * <p>The logical datasets contained in the model. An empty array is returned if no public datasets are available.</p>
              */
             public Builder datasets(java.util.List<Datasets> datasets) {
                 this.datasets = datasets;
@@ -1059,7 +1059,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The executable metrics in the model. An empty array is returned if no metrics are available. Metrics with only candidate formulas are not included.</p>
+             * <p>The executable metrics in the model. An empty array is returned if no metrics exist. Metrics with only candidate formulas are not included.</p>
              */
             public Builder metrics(java.util.List<Metrics> metrics) {
                 this.metrics = metrics;
@@ -1067,7 +1067,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The defined relationships expressed by field pairs in the model. An empty array is returned if no relationships are defined. Relationships are not inferred from graph paths.</p>
+             * <p>The defined relationships in the model expressed by field pairs. An empty array is returned if no relationships exist. Relationships are not guessed from graph paths.</p>
              */
             public Builder relationships(java.util.List<Relationships> relationships) {
                 this.relationships = relationships;
@@ -1134,7 +1134,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The document content. This field is present only when the type is DOCUMENT.</p>
+             * <p>The document content. This field exists only when Type is set to DOCUMENT.</p>
              */
             public Builder document(Document document) {
                 this.document = document;
@@ -1142,7 +1142,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The semantic model content. This field is present only when the type is SEMANTIC_MODEL.</p>
+             * <p>The semantic model content. This field exists only when Type is set to SEMANTIC_MODEL.</p>
              */
             public Builder semanticModel(SemanticModel semanticModel) {
                 this.semanticModel = semanticModel;
@@ -1209,7 +1209,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The temporary HTTPS download URL of the shard. The validity period is specified by the ExpiresIn field.</p>
+             * <p>The temporary HTTPS download URL of this shard. The validity period is specified by the outer ExpiresIn field.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.invalid/current-model-yaml">https://example.invalid/current-model-yaml</a></p>
@@ -1290,7 +1290,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The source ID registered in the knowledge base. This field is present only when the type is KNOWLEDGE_SOURCE.</p>
+             * <p>The SourceId of the KnowledgeSource registered in this knowledge base. This field exists only when the type is KNOWLEDGE_SOURCE.</p>
              * 
              * <strong>example:</strong>
              * <p>src-001</p>
@@ -1301,7 +1301,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the source reference. The structure reserves KNOWLEDGE_SOURCE. Currently, the SourceReferences array is empty.</p>
+             * <p>The category of the source reference. The structure retains KNOWLEDGE_SOURCE. Currently, SourceReferences is an empty array.</p>
              * 
              * <strong>example:</strong>
              * <p>SEMANTIC_MODEL</p>
@@ -1553,7 +1553,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The current valid typed knowledge content. The structure returned is a document or semantic model based on the object type.</p>
+             * <p>The current valid typed knowledge content. Returns the document or semantic model structure based on the Type.</p>
              */
             public Builder content(Content content) {
                 this.content = content;
@@ -1561,7 +1561,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the object was first created. This field is not returned for existing objects whose creation time cannot be reliably determined.</p>
+             * <p>The time when the object was first created, in Unix milliseconds. This field is not returned for existing objects whose creation time cannot be reliably determined.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200800000</p>
@@ -1572,7 +1572,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The brief description of the object. This field is editable. Pass an empty string to clear the description.</p>
+             * <p>The brief description. This field is editable. Pass an empty string to clear the description.</p>
              * 
              * <strong>example:</strong>
              * <p>Sales order analysis model</p>
@@ -1583,7 +1583,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The complete shards returned for multi-file specification snapshots. Each item contains a FileName and a DownloadUrl. For single-file snapshots, use the DownloadUrl field.</p>
+             * <p>The complete shards returned for multi-file specification snapshots. Each item contains FileName and DownloadUrl. For single files, use DownloadUrl.</p>
              */
             public Builder downloadFiles(java.util.List<DownloadFiles> downloadFiles) {
                 this.downloadFiles = downloadFiles;
@@ -1591,7 +1591,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The temporary download URL of the uploaded original file for documents. For semantic models, this is the temporary download URL of the complete specification YAML for the current version.</p>
+             * <p>The temporary download URL. For DOCUMENT, it is the URL of the uploaded original file. For SEMANTIC_MODEL, it is the URL of the complete specification YAML for the current version.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.invalid/current-model-yaml">https://example.invalid/current-model-yaml</a></p>
@@ -1602,7 +1602,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the current caller has full content editing permissions. The value is true for OWNER and ADMIN and false for VIEWER. Authorization is checked again for write operations.</p>
+             * <p>Indicates whether the caller has full editing permissions for the content. The value is true for <code>OWNER</code> and <code>ADMIN</code>, and false for <code>VIEWER</code>. The service checks authorization again for write operations.</p>
              */
             public Builder editable(Boolean editable) {
                 this.editable = editable;
@@ -1610,7 +1610,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The validity period of the download URL, in seconds. The value is fixed at 300.</p>
+             * <p>The validity period of the download URL, fixed at 300 seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>300</p>
@@ -1621,7 +1621,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original file name of the uploaded document. This field is read-only. Renaming the object does not change this value. This field is not returned for external documents and semantic models.</p>
+             * <p>The original file name of the uploaded document. This field is read-only. Renaming the Name field does not change this value. This field is not returned for external documents and semantic models.</p>
              * 
              * <strong>example:</strong>
              * <p>policy.md</p>
@@ -1632,7 +1632,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the knowledge base.</p>
+             * <p>The knowledge base ID.</p>
              * 
              * <strong>example:</strong>
              * <p>12345678-1234-4234-8234-123456789abc</p>
@@ -1643,7 +1643,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the knowledge object. For semantic models, use the model ID from the semantic layer. For documents, use the stable ID from the local document table. Callers must treat the ID as opaque and must not use a retrieval ID in its place.</p>
+             * <p>The ID used to look up the knowledge object. For a semantic model, use the <code>modelId</code> from the semantic layer. For a document, use the stable ID generated from the local document table. Do not parse the ID or substitute an ID from a retrieval result.</p>
              * 
              * <strong>example:</strong>
              * <p>obj-001</p>
@@ -1654,7 +1654,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the object was last modified, in milliseconds. This value is used for conditional updates of the document body. This field does not indicate that the semantic model supports optimistic locking.</p>
+             * <p>The time when the object was modified, in milliseconds. This value is used for conditional updates of DOCUMENT text. This field does not indicate that optimistic locking updates are supported for semantic models.</p>
              * 
              * <strong>example:</strong>
              * <p>1790200800000</p>
@@ -1665,7 +1665,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user-facing name of the object. This field is editable. Renaming the object does not change the knowledge object ID.</p>
+             * <p>The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.</p>
              * 
              * <strong>example:</strong>
              * <p>Sales subject model</p>
@@ -1676,7 +1676,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the uploaded original file in bytes. This field is read-only and does not reflect the length of the edited text.</p>
+             * <p>The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited text.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>
@@ -1687,7 +1687,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The array of source references. An empty array is currently returned.</p>
+             * <p>The array of source references. Currently, an empty array is returned.</p>
              */
             public Builder sourceReferences(java.util.List<SourceReferences> sourceReferences) {
                 this.sourceReferences = sourceReferences;
@@ -1695,7 +1695,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The object type. Current valid values are SEMANTIC_MODEL and DOCUMENT. This field may be extended in the future.</p>
+             * <p>The object type. Current valid values are SEMANTIC_MODEL and DOCUMENT. This field is extensible.</p>
              * 
              * <strong>example:</strong>
              * <p>SEMANTIC_MODEL</p>
@@ -1706,7 +1706,7 @@ public class GetKnowledgeObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the semantic model read in this request. This version is used to specify the target version for subsequent saves and is not an optimistic lock.</p>
+             * <p>The version of the SEMANTIC_MODEL read in this request. This value is used to specify the version for subsequent saves and is not an optimistic lock.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

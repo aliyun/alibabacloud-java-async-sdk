@@ -83,7 +83,7 @@ public class GetCreateWorkflowInstancesResultRequest extends Request {
         }
 
         /**
-         * <p>The operation ID. This parameter is used to query the result of asynchronously creating a workflow instance. You can call the CreateWorkflowInstances operation to query the ID.</p>
+         * <p>The ID of the asynchronous creation operation. You can obtain this ID from the <code>OperationId</code> returned by <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateWorkflowInstances">CreateWorkflowInstances</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

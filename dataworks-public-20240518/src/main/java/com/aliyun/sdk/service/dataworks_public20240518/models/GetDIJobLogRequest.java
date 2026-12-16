@@ -153,7 +153,7 @@ public class GetDIJobLogRequest extends Request {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> This parameter is deprecated. Use the Id parameter instead.</p>
+         * <p><strong>[Deprecated]</strong> Use the Id field instead.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -165,7 +165,7 @@ public class GetDIJobLogRequest extends Request {
         }
 
         /**
-         * <p>The failover ID.</p>
+         * <p>The ID of the failover.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -177,7 +177,7 @@ public class GetDIJobLogRequest extends Request {
         }
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the data integration synchronization task for which you want to query runtime logs. This parameter is required. You can obtain the ID from the PagingInfo.DIJobs[].Id field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs">ListDIJobs</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -189,7 +189,7 @@ public class GetDIJobLogRequest extends Request {
         }
 
         /**
-         * <p>The instance ID.</p>
+         * <p>The ID of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>6153616438</p>
@@ -201,10 +201,10 @@ public class GetDIJobLogRequest extends Request {
         }
 
         /**
-         * <p>The node type. This parameter is applicable only to tasks that run on resource group 2.0. Valid values:</p>
+         * <p>The node type. This parameter is applicable only to tasks in Resource Group 2.0. Valid values:</p>
          * <ul>
-         * <li><strong>MASTER</strong>: retrieves the JobManager logs.</li>
-         * <li><strong>WORKER</strong>: retrieves the TaskManager logs.</li>
+         * <li><strong>MASTER</strong>: Retrieves JobManager logs.</li>
+         * <li><strong>WORKER</strong>: Retrieves TaskManager logs.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -43,6 +43,10 @@ public class UpdateSkillRequest extends Request {
     private String name;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("PublishImmediately")
+    private Boolean publishImmediately;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("SkillMdOverride")
     private String skillMdOverride;
 
@@ -62,6 +66,7 @@ public class UpdateSkillRequest extends Request {
         this.expectedVersion = builder.expectedVersion;
         this.extra = builder.extra;
         this.name = builder.name;
+        this.publishImmediately = builder.publishImmediately;
         this.skillMdOverride = builder.skillMdOverride;
         this.versionNote = builder.versionNote;
         this.visibilityScope = builder.visibilityScope;
@@ -123,6 +128,13 @@ public class UpdateSkillRequest extends Request {
     }
 
     /**
+     * @return publishImmediately
+     */
+    public Boolean getPublishImmediately() {
+        return this.publishImmediately;
+    }
+
+    /**
      * @return skillMdOverride
      */
     public String getSkillMdOverride() {
@@ -150,6 +162,7 @@ public class UpdateSkillRequest extends Request {
         private Integer expectedVersion; 
         private java.util.Map<String, ?> extra; 
         private String name; 
+        private Boolean publishImmediately; 
         private String skillMdOverride; 
         private String versionNote; 
         private VisibilityScope visibilityScope; 
@@ -166,6 +179,7 @@ public class UpdateSkillRequest extends Request {
             this.expectedVersion = request.expectedVersion;
             this.extra = request.extra;
             this.name = request.name;
+            this.publishImmediately = request.publishImmediately;
             this.skillMdOverride = request.skillMdOverride;
             this.versionNote = request.versionNote;
             this.visibilityScope = request.visibilityScope;
@@ -181,7 +195,7 @@ public class UpdateSkillRequest extends Request {
         }
 
         /**
-         * <p>The downloadable URL (HTTP/HTTPS) of the bundle.zip file. Mutually exclusive with SkillMdOverride. If provided, the bundle is replaced.</p>
+         * <p>The downloadable URL (HTTP or HTTPS) of bundle.zip. Mutually exclusive with SkillMdOverride. If specified, the bundle is replaced.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/skill.zip">https://example.com/skill.zip</a></p>
@@ -193,7 +207,7 @@ public class UpdateSkillRequest extends Request {
         }
 
         /**
-         * <p>The Skill description.</p>
+         * <p>The description of the skill.</p>
          * 
          * <strong>example:</strong>
          * <p>Data analytics skill</p>
@@ -217,10 +231,10 @@ public class UpdateSkillRequest extends Request {
         }
 
         /**
-         * <p>The extended metadata (key-value pairs).</p>
+         * <p>The extended metadata as key-value pairs.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;appId\&quot;:\&quot;APP_Q2SDWKIGFWNZTR68K1GQ\&quot;}</p>
+         * <p>{&quot;appId&quot;: &quot;APP_Q2SDWKIGFWNZTR68K1GQ&quot;}</p>
          */
         public Builder extra(java.util.Map<String, ?> extra) {
             String extraShrink = shrink(extra, "Extra", "json");
@@ -230,7 +244,7 @@ public class UpdateSkillRequest extends Request {
         }
 
         /**
-         * <p>The name of the Skill to update.</p>
+         * <p>The name of the skill to update.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -243,10 +257,22 @@ public class UpdateSkillRequest extends Request {
         }
 
         /**
-         * <p>The SKILL.md body content. Mutually exclusive with BundleUrl.</p>
+         * <p>Specifies whether to publish the current skill version immediately after saving. If this parameter is omitted, set to null, or set to false, only a draft is saved. If this parameter is set to true, the existing publish validation is reused to publish the exact saved version. If publishing fails, the saved draft is retained and the original error is returned. Call GetSkill to read back the data before you retry.</p>
          * 
          * <strong>example:</strong>
-         * <p>Putting an elephant in a refrigerator takes three steps: open the refrigerator door, put the elephant in, and close the refrigerator door</p>
+         * <p>false</p>
+         */
+        public Builder publishImmediately(Boolean publishImmediately) {
+            this.putBodyParameter("PublishImmediately", publishImmediately);
+            this.publishImmediately = publishImmediately;
+            return this;
+        }
+
+        /**
+         * <p>The body of SKILL.md. Mutually exclusive with BundleUrl.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Putting an elephant into a refrigerator involves three steps: open the refrigerator door, put the elephant in, and close the refrigerator door</p>
          */
         public Builder skillMdOverride(String skillMdOverride) {
             this.putBodyParameter("SkillMdOverride", skillMdOverride);
@@ -267,7 +293,7 @@ public class UpdateSkillRequest extends Request {
         }
 
         /**
-         * <p>The visibility scope. The corresponding field is used based on the visibility level.</p>
+         * <p>The visibility scope. The corresponding fields are used based on the visibility level.</p>
          */
         public Builder visibilityScope(VisibilityScope visibilityScope) {
             String visibilityScopeShrink = shrink(visibilityScope, "VisibilityScope", "json");
@@ -336,7 +362,7 @@ public class UpdateSkillRequest extends Request {
             } 
 
             /**
-             * <p>The IDs of the projects in which the Skill is visible.</p>
+             * <p>The list of visible project IDs.</p>
              */
             public Builder projectIds(java.util.List<String> projectIds) {
                 this.projectIds = projectIds;
@@ -344,7 +370,7 @@ public class UpdateSkillRequest extends Request {
             }
 
             /**
-             * <p>The IDs of the users to whom the Skill is visible.</p>
+             * <p>The list of visible user IDs.</p>
              */
             public Builder userIds(java.util.List<String> userIds) {
                 this.userIds = userIds;

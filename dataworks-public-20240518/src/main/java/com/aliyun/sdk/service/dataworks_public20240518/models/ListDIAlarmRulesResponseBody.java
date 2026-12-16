@@ -75,7 +75,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use the ID to query logs and troubleshoot issues.</p>
+         * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>74C2FECD-5B3A-554A-BCF5-351A36DE9815</p>
@@ -144,7 +144,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alert notification methods.</p>
+             * <p>The array of alert channel settings.</p>
              */
             public Builder channels(java.util.List<String> channels) {
                 this.channels = channels;
@@ -154,10 +154,8 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             /**
              * <p>The severity level. Valid values:</p>
              * <ul>
-             * <li><p>Warning</p>
-             * </li>
-             * <li><p>Critical</p>
-             * </li>
+             * <li>Warning</li>
+             * <li>Critical</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -228,7 +226,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The recipient type. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.</p>
+             * <p>The type of the recipient. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.</p>
              * 
              * <strong>example:</strong>
              * <p>DingToken</p>
@@ -239,12 +237,10 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recipient.</p>
+             * <p>The value of the recipient.</p>
              * <ul>
-             * <li><p>If the value of the ReceiverType parameter is AliyunUid, the value of this parameter is the Alibaba Cloud account ID of a user.</p>
-             * </li>
-             * <li><p>If the value of the ReceiverType parameter is DingToken, the value of this parameter is the token of a DingTalk chatbot.</p>
-             * </li>
+             * <li>If the recipient type is AliyunUid, the value is the specific Alibaba Cloud user ID.</li>
+             * <li>If the recipient type is DingToken, the value is the specific DingTalk token.</li>
              * </ul>
              */
             public Builder receiverValues(java.util.List<String> receiverValues) {
@@ -339,7 +335,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>This parameter is deprecated and replaced by the MuteInterval parameter.</p>
+             * <p><strong>[Deprecated]</strong> Use the MuteInterval field instead.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -350,7 +346,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration of the alert suppression interval. Unit: minutes.</p>
+             * <p>The alert mute interval, in minutes.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -361,7 +357,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alert notification methods.</p>
+             * <p>The array of alert notification channels.</p>
              */
             public Builder notificationChannels(java.util.List<NotificationChannels> notificationChannels) {
                 this.notificationChannels = notificationChannels;
@@ -369,7 +365,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The settings of alert notification recipients.</p>
+             * <p>The alert notification recipients.</p>
              */
             public Builder notificationReceivers(java.util.List<NotificationReceivers> notificationReceivers) {
                 this.notificationReceivers = notificationReceivers;
@@ -476,7 +472,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>This parameter is deprecated and replaced by the DdlTypes parameter.</p>
+             * <p><strong>[Deprecated]</strong> Use the DdlTypes field instead.</p>
              */
             public Builder ddlReportTags(java.util.List<String> ddlReportTags) {
                 this.ddlReportTags = ddlReportTags;
@@ -484,7 +480,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The types of DDL operations for which the alert rule takes effect. This parameter is returned only if the MetricType parameter is set to DdlReport.</p>
+             * <p>The list of DDL operations to take effect. This parameter is returned only when MetricType is set to DdlReport.</p>
              */
             public Builder ddlTypes(java.util.List<String> ddlTypes) {
                 this.ddlTypes = ddlTypes;
@@ -492,7 +488,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time interval for alert calculation. Unit: minutes.</p>
+             * <p>The time interval for alert calculation, in minutes.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -505,10 +501,8 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             /**
              * <p>The severity level. Valid values:</p>
              * <ul>
-             * <li><p>Warning</p>
-             * </li>
-             * <li><p>Critical</p>
-             * </li>
+             * <li>Warning</li>
+             * <li>Critical</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -522,12 +516,9 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             /**
              * <p>The alert threshold.</p>
              * <ul>
-             * <li><p>If the alert rule is for task status, no threshold is used.</p>
-             * </li>
-             * <li><p>If the alert rule is for failovers, the threshold is the number of failovers.</p>
-             * </li>
-             * <li><p>If the alert rule is for latency, the threshold is the latency duration, in seconds.</p>
-             * </li>
+             * <li>Task status alert: no threshold</li>
+             * <li>Failover count alert: the number of failovers</li>
+             * <li>Task delay alert: the delay duration, in seconds</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -690,7 +681,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>This parameter is deprecated. Use the Id parameter instead.</p>
+             * <p><strong>[Deprecated]</strong> Use the Id field instead.</p>
              * 
              * <strong>example:</strong>
              * <p>72402</p>
@@ -701,7 +692,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the synchronization task.</p>
+             * <p>The ID of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>32594</p>
@@ -715,7 +706,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
              * <p>The description of the alert rule.</p>
              * 
              * <strong>example:</strong>
-             * <p>rule descrition</p>
+             * <p>rule description</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -723,7 +714,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the alert rule is enabled. Valid values: True and False.</p>
+             * <p>Specifies whether the alert rule is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>True</p>
@@ -745,11 +736,11 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metric type in the alert rule. Valid values:</p>
+             * <p>The type of the alert metric. Valid values:</p>
              * <ul>
              * <li>Heartbeat: task status alert</li>
              * <li>FailoverCount: failover count alert</li>
-             * <li>Delay: task latency alert</li>
+             * <li>Delay: task delay alert</li>
              * <li>DdlReport: DDL notification</li>
              * <li>ResourceUtilization: resource group utilization</li>
              * </ul>
@@ -774,7 +765,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alert notification method and recipient settings.</p>
+             * <p>The alert notification channels and recipient settings.</p>
              */
             public Builder notificationSettings(NotificationSettings notificationSettings) {
                 this.notificationSettings = notificationSettings;
@@ -782,7 +773,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The conditions that are used to trigger the alert rule.</p>
+             * <p>The list of alert trigger conditions. Multiple trigger conditions are supported.</p>
              */
             public Builder triggerConditions(java.util.List<TriggerConditions> triggerConditions) {
                 this.triggerConditions = triggerConditions;
@@ -875,7 +866,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alert rules.</p>
+             * <p>The list of alert rules.</p>
              */
             public Builder DIJobAlarmRules(java.util.List<DIJobAlarmRules> DIJobAlarmRules) {
                 this.DIJobAlarmRules = DIJobAlarmRules;
@@ -883,7 +874,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number. Pages start from page 1.</p>
+             * <p>The page number. Pages start from 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -894,7 +885,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries per page.</p>
+             * <p>The number of entries returned per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -905,7 +896,7 @@ public class ListDIAlarmRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries that meet the conditions.</p>
+             * <p>The total number of entries that meet the specified conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>90</p>

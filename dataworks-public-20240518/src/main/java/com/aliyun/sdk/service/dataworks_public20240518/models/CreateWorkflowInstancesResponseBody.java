@@ -67,7 +67,7 @@ public class CreateWorkflowInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The operation ID. You can use this field to query the result of the creation operation by calling the GetCreateWorkflowInstancesResult operation.</p>
+         * <p>The ID of the asynchronous creation operation. Pass this ID as the <code>OperationId</code> parameter to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetCreateWorkflowInstancesResult">GetCreateWorkflowInstancesResult</a> to query the creation result.</p>
          * 
          * <strong>example:</strong>
          * <p>e15ad21c-b0e9-4792-8f55-b037xxxxxxxx</p>
@@ -78,7 +78,7 @@ public class CreateWorkflowInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
+         * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>22C97E95-F023-56B5-8852-B1A77A17XXXX</p>

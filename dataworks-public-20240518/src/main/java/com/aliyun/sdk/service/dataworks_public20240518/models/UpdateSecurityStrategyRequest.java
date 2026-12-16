@@ -154,7 +154,7 @@ public class UpdateSecurityStrategyRequest extends Request {
         }
 
         /**
-         * <p>A client token to ensure request idempotence.</p>
+         * <p>The idempotence parameter. Used to prevent duplicate operations caused by multiple calls.</p>
          * 
          * <strong>example:</strong>
          * <p>1AFAE64E-D1BE-432B-A9*****</p>
@@ -166,7 +166,7 @@ public class UpdateSecurityStrategyRequest extends Request {
         }
 
         /**
-         * <p>The policy content, which is constrained by the <code>SecurityStrategySchema</code>.</p>
+         * <p>The policy content. The content is constrained by SecurityStrategySchema.</p>
          * <p>This parameter is required.</p>
          */
         public Builder content(Content content) {
@@ -180,7 +180,7 @@ public class UpdateSecurityStrategyRequest extends Request {
          * <p><strong>The policy description.</strong></p>
          * 
          * <strong>example:</strong>
-         * <p>Controls the security behavior of query results in the Data Analysis module</p>
+         * <p>Controls the security behavior of query results in the DataAnalysis module</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("Description", description);
@@ -205,7 +205,7 @@ public class UpdateSecurityStrategyRequest extends Request {
          * <p><strong>The policy name.</strong></p>
          * 
          * <strong>example:</strong>
-         * <p>Default data analysis policy</p>
+         * <p>Default DataAnalysis policy</p>
          */
         public Builder name(String name) {
             this.putBodyParameter("Name", name);
@@ -214,7 +214,7 @@ public class UpdateSecurityStrategyRequest extends Request {
         }
 
         /**
-         * <p><strong>A list of associated workspace IDs.</strong></p>
+         * <p><strong>The list of associated workspace IDs.</strong></p>
          */
         public Builder workspaces(java.util.List<Long> workspaces) {
             String workspacesShrink = shrink(workspaces, "Workspaces", "json");
@@ -439,7 +439,7 @@ public class UpdateSecurityStrategyRequest extends Request {
             } 
 
             /**
-             * <p>The default value for the Basic edition.</p>
+             * <p>The default value for Basic Edition.</p>
              * 
              * <strong>example:</strong>
              * <p>10000</p>
@@ -450,7 +450,7 @@ public class UpdateSecurityStrategyRequest extends Request {
             }
 
             /**
-             * <p>The value range for the Basic edition, specified as <code>[min, max]</code>.</p>
+             * <p>The valid value interval [min, max] for Basic Edition.</p>
              */
             public Builder basicEditionIntervalValue(java.util.List<Integer> basicEditionIntervalValue) {
                 this.basicEditionIntervalValue = basicEditionIntervalValue;
@@ -458,7 +458,7 @@ public class UpdateSecurityStrategyRequest extends Request {
             }
 
             /**
-             * <p>The controller identifier. For valid values, see the list of controllers for each schema.</p>
+             * <p>The control item identifier. For valid values, see the control item list for each schema.</p>
              * 
              * <strong>example:</strong>
              * <p>viewCount</p>
@@ -469,7 +469,7 @@ public class UpdateSecurityStrategyRequest extends Request {
             }
 
             /**
-             * <p>The data type of the controller\&quot;s value. Valid values: <code>Boolean</code>, <code>Integer</code>, <code>Long</code>, and <code>String</code>.</p>
+             * <p>The controller value type (Boolean, Integer, Long, or String).</p>
              * 
              * <strong>example:</strong>
              * <p>Integer</p>
@@ -483,7 +483,7 @@ public class UpdateSecurityStrategyRequest extends Request {
              * <p>The display name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Query results - Maximum number of records per display</p>
+             * <p>Query results - Maximum number of records displayed per query</p>
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
@@ -502,7 +502,7 @@ public class UpdateSecurityStrategyRequest extends Request {
             }
 
             /**
-             * <p>Indicates whether the controller is enabled.</p>
+             * <p>Specifies whether to enable the control item.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -513,7 +513,7 @@ public class UpdateSecurityStrategyRequest extends Request {
             }
 
             /**
-             * <p>The default value for the Enterprise edition.</p>
+             * <p>The default value for Enterprise Edition.</p>
              * 
              * <strong>example:</strong>
              * <p>10000</p>
@@ -524,7 +524,7 @@ public class UpdateSecurityStrategyRequest extends Request {
             }
 
             /**
-             * <p>The value range for the Enterprise edition, specified as <code>[min, max]</code>.</p>
+             * <p>The valid value interval [min, max] for Enterprise Edition.</p>
              */
             public Builder enterpriseEditionIntervalValue(java.util.List<Integer> enterpriseEditionIntervalValue) {
                 this.enterpriseEditionIntervalValue = enterpriseEditionIntervalValue;
@@ -532,7 +532,7 @@ public class UpdateSecurityStrategyRequest extends Request {
             }
 
             /**
-             * <p>The default value for the Professional edition.</p>
+             * <p>The default value for Professional Edition.</p>
              * 
              * <strong>example:</strong>
              * <p>10000</p>
@@ -543,7 +543,7 @@ public class UpdateSecurityStrategyRequest extends Request {
             }
 
             /**
-             * <p>The value range for the Professional edition, specified as <code>[min, max]</code>.</p>
+             * <p>The valid value interval [min, max] for Professional Edition.</p>
              */
             public Builder professionalEditionIntervalValue(java.util.List<Integer> professionalEditionIntervalValue) {
                 this.professionalEditionIntervalValue = professionalEditionIntervalValue;
@@ -551,7 +551,7 @@ public class UpdateSecurityStrategyRequest extends Request {
             }
 
             /**
-             * <p>The default value for the Standard edition.</p>
+             * <p>The default value for Standard Edition.</p>
              * 
              * <strong>example:</strong>
              * <p>10000</p>
@@ -562,7 +562,7 @@ public class UpdateSecurityStrategyRequest extends Request {
             }
 
             /**
-             * <p>The value range for the Standard edition, specified as <code>[min, max]</code>.</p>
+             * <p>The valid value interval [min, max] for Standard Edition.</p>
              */
             public Builder standardEditionIntervalValue(java.util.List<Integer> standardEditionIntervalValue) {
                 this.standardEditionIntervalValue = standardEditionIntervalValue;
@@ -570,7 +570,7 @@ public class UpdateSecurityStrategyRequest extends Request {
             }
 
             /**
-             * <p>The user-configured value. The type of this value is determined by the <code>ControllerValueType</code> parameter.</p>
+             * <p>The user-configured value. The data type depends on ControllerValueType.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -628,8 +628,8 @@ public class UpdateSecurityStrategyRequest extends Request {
             } 
 
             /**
-             * <p>A list of controllers.</p>
-             * <p>Note: The valid controllers depend on the selected schema. For more information, see the controller definition and the list of controllers for each schema.</p>
+             * <p>The list of control items.</p>
+             * <p>Note: Valid control items depend on the selected schema. Refer to the controller definition and the control item list for each schema.</p>
              * <p>This parameter is required.</p>
              */
             public Builder controllers(java.util.List<Controllers> controllers) {

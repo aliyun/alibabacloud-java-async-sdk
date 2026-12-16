@@ -67,7 +67,7 @@ public class DeleteAgentSessionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The JSON-RPC response. It returns Result upon success and Error upon protocol errors.</p>
+         * <p>The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.</p>
          */
         public Builder jsonRpcResponse(JsonRpcResponse jsonRpcResponse) {
             this.jsonRpcResponse = jsonRpcResponse;
@@ -320,7 +320,7 @@ public class DeleteAgentSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JSON-RPC correlation identifier for the current request. It is passed by the caller and returned as-is.</p>
+             * <p>The JSON-RPC correlation identifier for the current request, which is passed by the caller and returned as-is.</p>
              * 
              * <strong>example:</strong>
              * <p>delete-rpc-001</p>
@@ -353,7 +353,7 @@ public class DeleteAgentSessionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The response time. It is a UNIX timestamp in milliseconds.</p>
+             * <p>The response time, which is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1789549200000</p>

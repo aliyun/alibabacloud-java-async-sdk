@@ -236,7 +236,7 @@ public class CreateDataQualityScanRequest extends Request {
         }
 
         /**
-         * <p>The compute engine used when the data quality monitor runs. This parameter is optional. If it is not specified, the data source connection specified in the Spec is used.</p>
+         * <p>The compute engine used when the data quality monitor runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.</p>
          */
         public Builder computeResource(ComputeResource computeResource) {
             String computeResourceShrink = shrink(computeResource, "ComputeResource", "json");
@@ -258,7 +258,7 @@ public class CreateDataQualityScanRequest extends Request {
         }
 
         /**
-         * <p>The configuration for hooks that run after the data quality monitor finishes.</p>
+         * <p>The hook configurations after the data quality monitor finishes running.</p>
          */
         public Builder hooks(java.util.List<Hooks> hooks) {
             String hooksShrink = shrink(hooks, "Hooks", "json");
@@ -292,7 +292,7 @@ public class CreateDataQualityScanRequest extends Request {
         }
 
         /**
-         * <p>The execution parameter definitions of the data quality monitor.</p>
+         * <p>The execution parameters for the data quality monitor.</p>
          */
         public Builder parameters(java.util.List<Parameters> parameters) {
             String parametersShrink = shrink(parameters, "Parameters", "json");
@@ -302,7 +302,7 @@ public class CreateDataQualityScanRequest extends Request {
         }
 
         /**
-         * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/overview">DataWorks console</a> and go to the Workspace Management page to obtain the workspace ID. This parameter specifies the DataWorks workspace for the API call.</p>
+         * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/overview">DataWorks console</a> and go to the Workspace Configuration page to obtain the workspace ID. This parameter is used to specify the DataWorks workspace for the API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>101</p>
@@ -324,7 +324,7 @@ public class CreateDataQualityScanRequest extends Request {
         }
 
         /**
-         * <p>The Spec code that defines the data quality monitor. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration guide</a>.</p>
+         * <p>The spec code for the data quality monitor. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -361,7 +361,7 @@ public class CreateDataQualityScanRequest extends Request {
         }
 
         /**
-         * <p>The trigger settings of the data quality monitor.</p>
+         * <p>The trigger settings for the data quality monitor.</p>
          */
         public Builder trigger(Trigger trigger) {
             String triggerShrink = shrink(trigger, "Trigger", "json");
@@ -443,7 +443,7 @@ public class CreateDataQualityScanRequest extends Request {
             } 
 
             /**
-             * <p>The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:</p>
+             * <p>The type of the engine. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:</p>
              * <ul>
              * <li>Hive: Hive SQL</li>
              * <li>Spark: Spark SQL</li>
@@ -459,7 +459,7 @@ public class CreateDataQualityScanRequest extends Request {
             }
 
             /**
-             * <p>The additional parameter settings when the Hive engine is used. Currently, only the queue can be set by using mapreduce.job.queuename.</p>
+             * <p>The advanced parameter settings for the Hive engine. Currently, you can only use mapreduce.job.queuename to specify a queue.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;mapreduce.job.queuename&quot;: &quot;dq_queue&quot;}</p>
@@ -470,7 +470,7 @@ public class CreateDataQualityScanRequest extends Request {
             }
 
             /**
-             * <p>The additional parameter settings when the Spark engine is used. Currently, only the queue can be set by using spark.yarn.queue.</p>
+             * <p>The advanced parameter settings for the Spark engine. Currently, you can only use spark.yarn.queue to specify a queue.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;spark.yarn.queue&quot;: &quot;dq_queue&quot;}</p>
@@ -579,7 +579,7 @@ public class CreateDataQualityScanRequest extends Request {
             }
 
             /**
-             * <p>The additional settings for the data quality monitor at runtime.</p>
+             * <p>The advanced settings for the data quality monitor at runtime.</p>
              */
             public Builder runtime(Runtime runtime) {
                 this.runtime = runtime;
@@ -646,11 +646,11 @@ public class CreateDataQualityScanRequest extends Request {
             } 
 
             /**
-             * <p>The condition that triggers the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:</p>
-             * <p>Specify multiple groups of rule severity levels and rule check statuses. For example, <code>results.any { r -&gt; r.status == \\&quot;Fail\\&quot; &amp;&amp; r.rule.severity == \\&quot;Normal\\&quot; || r.status == \\&quot;Error\\&quot; &amp;&amp; r.rule.severity == \\&quot;High\\&quot; || r.status == \\&quot;Warn\\&quot; &amp;&amp; r.rule.severity == \\&quot;High\\&quot; }</code> indicates that among the executed rules, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The enumerations of severity in the conditional expression are consistent with those in the spec, and the enumerations of status are consistent with those in DataQualityResult.</p>
+             * <p>The trigger condition for the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:</p>
+             * <p>Specify multiple groups of rule severity levels and rule check statuses. For example, <code>results.any { r -&gt; r.status == \&quot;Fail\&quot; &amp;&amp; r.rule.severity == \&quot;Normal\&quot; || r.status == \&quot;Error\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; || r.status == \&quot;Warn\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</code> indicates that the condition is met if any of the executed rules has a severity of Normal and a check result of Fail, a severity of High and a check result of Error, or a severity of High and a check result of Warn. The enumerations for severity in the conditional expression are the same as those in the spec, and the enumerations for status are the same as those in DataQualityResult.</p>
              * 
              * <strong>example:</strong>
-             * <p>results.any { r -&gt; r.status == \&quot;Fail\&quot; &amp;&amp; r.rule.severity == \&quot;Normal\&quot; || r.status == \&quot;Error\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; || r.status == \&quot;Warn\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</p>
+             * <p>results.any { r -&gt; r.status == &quot;Fail&quot; &amp;&amp; r.rule.severity == &quot;Normal&quot; || r.status == &quot;Error&quot; &amp;&amp; r.rule.severity == &quot;High&quot; || r.status == &quot;Warn&quot; &amp;&amp; r.rule.severity == &quot;High&quot; }</p>
              */
             public Builder condition(String condition) {
                 this.condition = condition;
@@ -660,7 +660,7 @@ public class CreateDataQualityScanRequest extends Request {
             /**
              * <p>The type of the hook. Valid values:</p>
              * <ul>
-             * <li>BlockTaskInstance: blocks task instance scheduling.</li>
+             * <li>BlockTaskInstance: Blocks the scheduling of task instances.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -825,7 +825,7 @@ public class CreateDataQualityScanRequest extends Request {
             } 
 
             /**
-             * <p>The compute unit (CU) consumption of the runtime configuration.</p>
+             * <p>The number of compute units (CUs) consumed by the runtime configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -847,7 +847,7 @@ public class CreateDataQualityScanRequest extends Request {
             }
 
             /**
-             * <p>The image ID of the runtime configuration.</p>
+             * <p>The ID of the image used in the runtime configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>i-xxxxxx</p>
@@ -925,10 +925,10 @@ public class CreateDataQualityScanRequest extends Request {
             }
 
             /**
-             * <p>The trigger method of the data quality monitor. Valid values:</p>
+             * <p>The trigger method for the data quality monitor. Valid values:</p>
              * <ul>
-             * <li>ByManual: manual trigger. This is the default value.</li>
-             * <li>BySchedule: scheduled task instance trigger.</li>
+             * <li>ByManual: Manual trigger. This is the default value.</li>
+             * <li>BySchedule: Triggered by a scheduled task instance.</li>
              * </ul>
              * 
              * <strong>example:</strong>

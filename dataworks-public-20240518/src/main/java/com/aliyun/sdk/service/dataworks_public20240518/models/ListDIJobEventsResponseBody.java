@@ -75,10 +75,10 @@ public class ListDIJobEventsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can locate logs and troubleshoot issues based on the ID.</p>
+         * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
-         * <p>645F6D68-9C29-5961-80B1-BDD4B794C22D</p>
+         * <p>645F6D68-9C29-5961-80B1-BDD4****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -298,7 +298,7 @@ public class ListDIJobEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alert notification method. Valid values: Phone, Mail, Sms, Ding, and Webhook.</p>
+             * <p>The notification method of the alert. Valid values: Phone, Mail, Sms, Ding, and Webhook.</p>
              * 
              * <strong>example:</strong>
              * <p>Phone</p>
@@ -309,7 +309,7 @@ public class ListDIJobEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the event was created.</p>
+             * <p>The creation time. The value is a 10-digit UNIX timestamp, such as <code>1663573162</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1663573162</p>
@@ -320,10 +320,10 @@ public class ListDIJobEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alert details.</p>
+             * <p>The details of the alert.</p>
              * 
              * <strong>example:</strong>
-             * <p>Data Integration synchronization task exception: Level: WARNING, DataWorks project name:** [Region: cn-shanghai], Task name:, Alert rule: business latency, aggregator:avg [] for 5 minutes, service maybe abnormal</p>
+             * <p>Data integration synchronization task exception: Level: WARNING, DataWorks workspace name:** [Region: cn-shanghai], Task name:<strong>, Alert rule: Business latency, aggregator:avg [</strong>] for 5 minutes, service maybe abnormal</p>
              */
             public Builder detail(String detail) {
                 this.detail = detail;
@@ -353,7 +353,7 @@ public class ListDIJobEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error logs for failovers.</p>
+             * <p>The error log of the failover.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-05-29 15:11:31,377 [main] INFO com.<em>.<strong>.di.core.metrics.:21 []  {</strong></em><em>} 
@@ -366,7 +366,7 @@ public class ListDIJobEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event ID.</p>
+             * <p>The unique ID of the event.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -377,7 +377,7 @@ public class ListDIJobEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The severity level of the alert. Valid values: Warning and Critical.</p>
+             * <p>The severity of the alert. Valid values: Warning and Critical.</p>
              * 
              * <strong>example:</strong>
              * <p>Warning</p>
@@ -410,7 +410,7 @@ public class ListDIJobEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sending status of an alert notification. Valid values: Success, Fail, and Silence.</p>
+             * <p>The sending status of the alert. Valid values: Success, Fail, and Silence.</p>
              * 
              * <strong>example:</strong>
              * <p>Success</p>
@@ -421,13 +421,13 @@ public class ListDIJobEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the alert event.</p>
+             * <p>The alert event type. Valid values:</p>
              * <ul>
-             * <li>Heartbeat: task heartbeat alert.</li>
-             * <li>Delay: task latency alert.</li>
-             * <li>FailoverCount: failover count alert.</li>
+             * <li>Heartbeat: Task heartbeat alert.</li>
+             * <li>Delay: Task latency alert.</li>
+             * <li>FailoverCount: Failover count alert.</li>
              * <li>DdlReport: DDL notification.</li>
-             * <li>ResourceUtilization: resource group utilization.</li>
+             * <li>ResourceUtilization: Resource group utilization.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -524,7 +524,7 @@ public class ListDIJobEventsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The events returned. The value of this parameter is an array.</p>
+             * <p>The array of events.</p>
              */
             public Builder DIJobEvent(java.util.List<DIJobEvent> DIJobEvent) {
                 this.DIJobEvent = DIJobEvent;
@@ -532,7 +532,7 @@ public class ListDIJobEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number.</p>
+             * <p>The page number of the returned data.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

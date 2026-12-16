@@ -157,7 +157,7 @@ public class GetSnapshotResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The node script content.</p>
+             * <p>The script content of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>SELECT 1</p>
@@ -364,7 +364,7 @@ public class GetSnapshotResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The structured snapshot content. This parameter is mutually exclusive with ContentUrl.</p>
+             * <p>The structured content of the snapshot. This parameter is mutually exclusive with ContentUrl.</p>
              */
             public Builder content(Content content) {
                 this.content = content;
@@ -372,7 +372,7 @@ public class GetSnapshotResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pre-signed OSS download URL. This parameter is mutually exclusive with Content.</p>
+             * <p>The pre-signed OSS URL for downloading the snapshot. This parameter is mutually exclusive with Content.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://oss.example.com/presigned">https://oss.example.com/presigned</a></p>
@@ -383,7 +383,7 @@ public class GetSnapshotResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp when the snapshot was generated, in milliseconds.</p>
+             * <p>The time when the snapshot was generated, represented as a millisecond timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1782370983000</p>
@@ -427,7 +427,7 @@ public class GetSnapshotResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique ID of the parent object.</p>
+             * <p>The unique ID of the object to which the snapshot belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>8467231038932407294</p>

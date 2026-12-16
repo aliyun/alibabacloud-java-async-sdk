@@ -23,6 +23,7 @@ public class DeleteDataQualityScanRequest extends Request {
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Description")
+    @Deprecated
     private String description;
 
     @com.aliyun.core.annotation.Body
@@ -108,7 +109,7 @@ public class DeleteDataQualityScanRequest extends Request {
         }
 
         /**
-         * <p>The ID of the data quality monitor.</p>
+         * <p>The ID of the data quality monitoring.</p>
          * 
          * <strong>example:</strong>
          * <p>123123</p>

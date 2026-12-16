@@ -87,7 +87,7 @@ public class LoadAgentSessionRequest extends Request {
         } 
 
         /**
-         * <p>The ID passed by the requester. The value is returned as is.</p>
+         * <p>The ID provided by the requester, which is echoed back as is.</p>
          * 
          * <strong>example:</strong>
          * <p>4as3dasf654a</p>
@@ -99,7 +99,7 @@ public class LoadAgentSessionRequest extends Request {
         }
 
         /**
-         * <p>The JSON-RPC version. The value is fixed to 2.0.</p>
+         * <p>The JSON-RPC version. The value is always <code>2.0</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>2.0</p>
@@ -180,7 +180,7 @@ public class LoadAgentSessionRequest extends Request {
             } 
 
             /**
-             * <p>Pulls the subsequent SSE output from the specified position in a resumable transfer scenario.</p>
+             * <p>The offset from which to retrieve subsequent SSE output when resuming an interrupted stream.</p>
              * 
              * <strong>example:</strong>
              * <p>10000</p>
@@ -191,7 +191,7 @@ public class LoadAgentSessionRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether this is a resumable transfer scenario. In scenarios where the SSE stream is unstable, such as network instability that causes the SSE connection to drop midway, you can use this flag to pull the SSE response data again from the breakpoint.</p>
+             * <p>Specifies whether to resume an interrupted SSE stream. For example, if an unstable network connection interrupts the stream, use this flag to retrieve the remaining data from the saved offset.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -261,7 +261,7 @@ public class LoadAgentSessionRequest extends Request {
             } 
 
             /**
-             * <p>The ACP extension parameters of DataWorks.</p>
+             * <p>The ACP extension parameters for DataWorks.</p>
              */
             public Builder meta(Meta meta) {
                 this.meta = meta;

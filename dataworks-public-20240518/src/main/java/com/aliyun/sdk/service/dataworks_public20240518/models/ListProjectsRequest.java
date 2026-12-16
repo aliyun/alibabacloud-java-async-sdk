@@ -208,11 +208,10 @@ public class ListProjectsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud resource group to which the workspaces belong. You can log on to the <a href="https://resourcemanager.console.aliyun.com/resource-groups">Resource Management console</a> and go to the Resource Group page to query the ID.</p>
-         * <p>This parameter is used to query the information about workspaces that belong to a specific resource group.</p>
+         * <p>The ID of the Alibaba Cloud resource group to which the workspace belongs. You can log on to the <a href="https://resourcemanager.console.aliyun.com/resource-groups">Resource Management console</a> and go to the Resource Groups page to obtain the ID. You can use this parameter to query the details of workspaces that belong to the specified resource group.</p>
          * 
          * <strong>example:</strong>
-         * <p>rg-acfmzbn7pti3zff</p>
+         * <p>rg-acfmzbn****</p>
          */
         public Builder aliyunResourceGroupId(String aliyunResourceGroupId) {
             this.putBodyParameter("AliyunResourceGroupId", aliyunResourceGroupId);
@@ -221,7 +220,7 @@ public class ListProjectsRequest extends Request {
         }
 
         /**
-         * <p>The list of tags. This parameter queries workspaces that have any of the specified tag key-value pairs.</p>
+         * <p>The list of tags. You can use this parameter to query the details of workspaces that have any of the specified tag key-value pairs.</p>
          */
         public Builder aliyunResourceTags(java.util.List<AliyunResourceTags> aliyunResourceTags) {
             String aliyunResourceTagsShrink = shrink(aliyunResourceTags, "AliyunResourceTags", "json");
@@ -231,13 +230,7 @@ public class ListProjectsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the development environment is enabled. Valid values:</p>
-         * <ul>
-         * <li><p>true: The development environment is enabled. In this case, the development environment is isolated from the production environment in a workspace.</p>
-         * </li>
-         * <li><p>false: The development environment is disabled. In this case, only the production environment is used in a workspace.</p>
-         * </li>
-         * </ul>
+         * <p>Specifies whether to query only standard mode workspaces. If you set this parameter to <code>true</code>, only workspaces with an independent development environment enabled are returned. If you set this parameter to <code>false</code> or leave it empty, workspaces in both modes are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -249,7 +242,12 @@ public class ListProjectsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the developer role is disabled. Valid values: false (enabled, default) and true (disabled). This parameter filters workspaces by whether the developer role is enabled or disabled.</p>
+         * <p>Specifies whether the development role is disabled. Valid values:</p>
+         * <ul>
+         * <li>false: The development role is enabled. This is the default value.</li>
+         * <li>true: The development role is disabled.</li>
+         * </ul>
+         * <p>You can use this parameter to query the details of workspaces based on whether the development role is enabled or disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -261,7 +259,7 @@ public class ListProjectsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the DataWorks workspaces.</p>
+         * <p>The IDs of the DataWorks workspaces. You can use this parameter to query the details of specific workspaces by their IDs.</p>
          */
         public Builder ids(java.util.List<Long> ids) {
             String idsShrink = shrink(ids, "Ids", "json");
@@ -271,7 +269,7 @@ public class ListProjectsRequest extends Request {
         }
 
         /**
-         * <p>The names of the DataWorks workspaces.</p>
+         * <p>The names of the DataWorks workspaces. You can use this parameter to query the details of specific workspaces by their names.</p>
          */
         public Builder names(java.util.List<String> names) {
             String namesShrink = shrink(names, "Names", "json");
@@ -281,7 +279,7 @@ public class ListProjectsRequest extends Request {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The page number of the requested data.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -305,13 +303,7 @@ public class ListProjectsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether scheduling of Platform for AI (PAI) tasks is enabled. Valid values:</p>
-         * <ul>
-         * <li><p>true: Scheduling of PAI tasks is enabled. In this case, you can create a PAI node in a DataWorks workspace and configure scheduling properties for the node to implement periodic scheduling of PAI tasks.</p>
-         * </li>
-         * <li><p>false: Scheduling of PAI tasks is disabled.</p>
-         * </li>
-         * </ul>
+         * <p>Specifies whether to query only workspaces with PAI node scheduling enabled. If you set this parameter to <code>true</code>, only workspaces with this feature enabled are returned. If you set this parameter to <code>false</code> or leave it empty, a conditional query is performed based on other conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -323,7 +315,19 @@ public class ListProjectsRequest extends Request {
         }
 
         /**
-         * <p>The status of the workspaces. Valid values: Available (running normally), Initializing (initializing), InitFailed (initialization failed), Forbidden (manually disabled), Deleting (being deleted), DeleteFailed (deletion failed), Frozen (frozen due to overdue payments), Updating (being updated), and UpdateFailed (update failed). This parameter filters workspaces by the specified status.</p>
+         * <p>The workspace status. Valid values:</p>
+         * <ul>
+         * <li>Available: The workspace runs normally.</li>
+         * <li>Initializing: The workspace is being initialized.</li>
+         * <li>InitFailed: The workspace fails to be initialized.</li>
+         * <li>Forbidden: The workspace is manually disabled.</li>
+         * <li>Deleting: The workspace is being deleted.</li>
+         * <li>DeleteFailed: The workspace fails to be deleted.</li>
+         * <li>Frozen: The workspace is frozen due to an overdue payment.</li>
+         * <li>Updating: The workspace is being updated.</li>
+         * <li>UpdateFailed: The workspace fails to be updated.</li>
+         * </ul>
+         * <p>You can use this parameter to query the details of workspaces that are in the specified status.</p>
          * 
          * <strong>example:</strong>
          * <p>Available</p>

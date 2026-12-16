@@ -67,7 +67,7 @@ public class UpdateServerIdeInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The personal development environment instance ID.</p>
+         * <p>The ID of the personal development environment instance.</p>
          * 
          * <strong>example:</strong>
          * <p>699573</p>

@@ -125,7 +125,7 @@ public class ListDownstreamTasksRequest extends Request {
         }
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the node whose downstream nodes you want to query. You can obtain the ID from the <code>PagingInfo.Tasks[].Id</code> field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks">ListTasks</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -138,7 +138,7 @@ public class ListDownstreamTasksRequest extends Request {
         }
 
         /**
-         * <p>The page number, starting from 1. Default value: 1.</p>
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -162,7 +162,7 @@ public class ListDownstreamTasksRequest extends Request {
         }
 
         /**
-         * <p>The project environment.</p>
+         * <p>The workspace environment where the node resides. A value of <code>Prod</code> indicates the production environment, and a value of <code>Dev</code> indicates the development environment. Default value: <code>Prod</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>Prod</p>

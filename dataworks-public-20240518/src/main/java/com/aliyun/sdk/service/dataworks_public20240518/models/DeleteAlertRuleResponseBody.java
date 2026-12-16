@@ -78,7 +78,7 @@ public class DeleteAlertRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation is successful.</p>
+         * <p>Indicates whether the alert rule was successfully deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

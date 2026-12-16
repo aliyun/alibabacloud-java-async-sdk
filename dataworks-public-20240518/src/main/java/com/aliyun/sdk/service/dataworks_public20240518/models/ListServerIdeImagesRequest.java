@@ -152,7 +152,7 @@ public class ListServerIdeImagesRequest extends Request {
         }
 
         /**
-         * <p>The image label filter condition. Separate multiple Key=Value conditions with commas.</p>
+         * <p>The filter condition for image labels. Separate multiple key=value conditions with commas.</p>
          * 
          * <strong>example:</strong>
          * <p>system.chipType=GPU,system.official=true</p>
@@ -164,7 +164,7 @@ public class ListServerIdeImagesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records to return in a single request.</p>
+         * <p>The maximum number of entries to return for a single request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -176,7 +176,7 @@ public class ListServerIdeImagesRequest extends Request {
         }
 
         /**
-         * <p>The image name filter condition. Supports fuzzy match.</p>
+         * <p>The filter condition for the image name. Fuzzy matching is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>tensorflow_2.9</p>
@@ -188,7 +188,7 @@ public class ListServerIdeImagesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token used to continue a query. You do not need to specify this parameter for the first request.</p>
+         * <p>The pagination token used to continue the query. This parameter is not required for the first call.</p>
          * 
          * <strong>example:</strong>
          * <p>CAESG****</p>
@@ -200,7 +200,7 @@ public class ListServerIdeImagesRequest extends Request {
         }
 
         /**
-         * <p>The page number. The value starts from 1.</p>
+         * <p>The page number. Pages start from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -212,7 +212,7 @@ public class ListServerIdeImagesRequest extends Request {
         }
 
         /**
-         * <p>The number of records per page.</p>
+         * <p>The number of entries to return on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

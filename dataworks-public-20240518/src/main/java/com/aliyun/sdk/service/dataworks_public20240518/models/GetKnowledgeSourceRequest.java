@@ -111,7 +111,7 @@ public class GetKnowledgeSourceRequest extends Request {
         }
 
         /**
-         * <p>The source ID.</p>
+         * <p>The ID of the source.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

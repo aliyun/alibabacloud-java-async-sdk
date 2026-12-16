@@ -242,9 +242,10 @@ public class CreateCalendarRequest extends Request {
 
         /**
          * <p>Specifies whether the calendar applies to all workspaces. Default value: false.</p>
+         * <p>Valid values:</p>
          * <ul>
-         * <li>true: all workspaces.</li>
-         * <li>false: the workspaces specified by ProjectIds.</li>
+         * <li>true: All workspaces.</li>
+         * <li>false: The workspaces specified by ProjectIds.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -261,7 +262,7 @@ public class CreateCalendarRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Weekday scheduling calendar</p>
+         * <p>Workday scheduling calendar</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("Description", description);
@@ -270,7 +271,7 @@ public class CreateCalendarRequest extends Request {
         }
 
         /**
-         * <p>The end date of the calendar validity period. Format: <code>yyyy-mm-dd</code>. This parameter is required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.</p>
+         * <p>The end date of the calendar validity period. Format: <code>yyyy-MM-dd</code>. Required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-09</p>
@@ -282,7 +283,7 @@ public class CreateCalendarRequest extends Request {
         }
 
         /**
-         * <p>The expiration reminder. This parameter is required when Type is set to StrongConstraint.</p>
+         * <p>The expiration reminder. Required when Type is set to StrongConstraint. Valid values:</p>
          * <ul>
          * <li>OneMonthBefore: one month in advance.</li>
          * <li>OneWeekBefore: one week in advance.</li>
@@ -299,7 +300,7 @@ public class CreateCalendarRequest extends Request {
         }
 
         /**
-         * <p>The default scheduling policy for dates that are not configured. This parameter is required when Type is set to WeakConstraint.</p>
+         * <p>The default scheduling policy for unspecified dates. Required when Type is set to WeakConstraint. Valid values:</p>
          * <ul>
          * <li>Normal: normal scheduling.</li>
          * <li>Pause: pause scheduling.</li>
@@ -329,7 +330,7 @@ public class CreateCalendarRequest extends Request {
         }
 
         /**
-         * <p>The scheduling policy after the calendar expires. This parameter is required when Type is set to StrongConstraint.</p>
+         * <p>The scheduling policy after the calendar expires. Required when Type is set to StrongConstraint. Valid values:</p>
          * <ul>
          * <li>Normal: normal scheduling.</li>
          * <li>Pause: pause scheduling.</li>
@@ -359,10 +360,10 @@ public class CreateCalendarRequest extends Request {
         }
 
         /**
-         * <p>The list of applicable workspace IDs.</p>
+         * <p>The IDs of the applicable workspaces.</p>
          * <ul>
-         * <li>If AllProjects is set to false or left empty: This parameter is required and cannot be empty.</li>
-         * <li>If AllProjects is set to true: Leave this parameter empty or pass an empty array.</li>
+         * <li>Required and cannot be empty when AllProjects is false or not specified.</li>
+         * <li>Leave this parameter empty or pass an empty array when AllProjects is true.</li>
          * </ul>
          */
         public Builder projectIds(java.util.List<Long> projectIds) {
@@ -384,7 +385,7 @@ public class CreateCalendarRequest extends Request {
         }
 
         /**
-         * <p>The start date of the calendar validity period. Format: <code>yyyy-mm-dd</code>. This parameter is required when Type is set to StrongConstraint.</p>
+         * <p>The start date of the calendar validity period. Format: <code>yyyy-MM-dd</code>. Required when Type is set to StrongConstraint.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-08</p>
@@ -396,7 +397,7 @@ public class CreateCalendarRequest extends Request {
         }
 
         /**
-         * <p>The type of the calendar.</p>
+         * <p>The calendar type. Valid values:</p>
          * <ul>
          * <li>StrongConstraint: strong constraint calendar.</li>
          * <li>WeakConstraint: weak constraint calendar.</li>
@@ -472,7 +473,7 @@ public class CreateCalendarRequest extends Request {
             } 
 
             /**
-             * <p>The list of normal scheduling dates.</p>
+             * <p>The list of normal scheduling dates. For a weak constraint calendar, you must specify at least one normal scheduling date.</p>
              */
             public Builder normalDates(java.util.List<String> normalDates) {
                 this.normalDates = normalDates;
@@ -480,7 +481,7 @@ public class CreateCalendarRequest extends Request {
             }
 
             /**
-             * <p>The list of non-scheduling dates. Tasks perform dry runs on these dates. This parameter is used only for strong constraint calendars.</p>
+             * <p>The list of non-scheduling dates. Tasks perform dry runs on these dates. Used only for strong constraint calendars.</p>
              */
             public Builder skipDates(java.util.List<String> skipDates) {
                 this.skipDates = skipDates;

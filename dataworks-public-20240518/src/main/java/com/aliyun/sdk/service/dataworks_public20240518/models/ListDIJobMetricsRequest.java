@@ -127,7 +127,7 @@ public class ListDIJobMetricsRequest extends Request {
         }
 
         /**
-         * <p>The instance ID.</p>
+         * <p>The ID of the synchronization task. You can obtain the ID from the DIJobs[].Id parameter returned by calling the ListDIJobs operation with the ProjectId parameter specified. This parameter is actually required. If you do not specify this parameter, the error code 406100 (Missing required parameter &quot;dIJobId&quot;) is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>11265</p>
@@ -139,7 +139,7 @@ public class ListDIJobMetricsRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query.</p>
+         * <p>The end time of the metric query. The value is a UNIX timestamp in seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -152,7 +152,7 @@ public class ListDIJobMetricsRequest extends Request {
         }
 
         /**
-         * <p>The metrics that you want to query.</p>
+         * <p>The list of metrics to query.</p>
          * <p>This parameter is required.</p>
          */
         public Builder metricName(java.util.List<String> metricName) {
@@ -163,7 +163,7 @@ public class ListDIJobMetricsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query.</p>
+         * <p>The start time of the metric query. The value is a UNIX timestamp in seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

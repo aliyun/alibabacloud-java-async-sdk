@@ -38,6 +38,10 @@ public class CreateAgentRequest extends Request {
     private java.util.List<ExpertSuites> expertSuites;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("InitialConfigOptions")
+    private InitialConfigOptions initialConfigOptions;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Metadata")
     private java.util.Map<String, ?> metadata;
 
@@ -81,6 +85,7 @@ public class CreateAgentRequest extends Request {
         this.description = builder.description;
         this.displayName = builder.displayName;
         this.expertSuites = builder.expertSuites;
+        this.initialConfigOptions = builder.initialConfigOptions;
         this.metadata = builder.metadata;
         this.model = builder.model;
         this.name = builder.name;
@@ -138,6 +143,13 @@ public class CreateAgentRequest extends Request {
      */
     public java.util.List<ExpertSuites> getExpertSuites() {
         return this.expertSuites;
+    }
+
+    /**
+     * @return initialConfigOptions
+     */
+    public InitialConfigOptions getInitialConfigOptions() {
+        return this.initialConfigOptions;
     }
 
     /**
@@ -209,6 +221,7 @@ public class CreateAgentRequest extends Request {
         private String description; 
         private String displayName; 
         private java.util.List<ExpertSuites> expertSuites; 
+        private InitialConfigOptions initialConfigOptions; 
         private java.util.Map<String, ?> metadata; 
         private java.util.Map<String, ?> model; 
         private String name; 
@@ -230,6 +243,7 @@ public class CreateAgentRequest extends Request {
             this.description = request.description;
             this.displayName = request.displayName;
             this.expertSuites = request.expertSuites;
+            this.initialConfigOptions = request.initialConfigOptions;
             this.metadata = request.metadata;
             this.model = request.model;
             this.name = request.name;
@@ -251,12 +265,7 @@ public class CreateAgentRequest extends Request {
         }
 
         /**
-         * <p>The list of sub-agents that can be called by this agent.</p>
-         * 
-         * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>The list of sub-agents that this agent can call.</p>
          */
         public Builder callableAgents(java.util.List<CallableAgents> callableAgents) {
             String callableAgentsShrink = shrink(callableAgents, "CallableAgents", "json");
@@ -290,7 +299,7 @@ public class CreateAgentRequest extends Request {
         }
 
         /**
-         * <p>The published expert suites bound to the agent. For personal or enterprise suites, use SuiteId, and optionally specify a fixed Version or VersionSelector. For official suites, you must explicitly specify Source=OFFICIAL and the SuiteId from the official catalog, and do not specify Version or VersionSelector. If not specified, an empty list is created, and all official suites are not loaded by default.</p>
+         * <p>The list of expert suite references.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;Source&quot;:&quot;OFFICIAL&quot;,&quot;SuiteId&quot;:&quot;dataworks-data-analysis-extension&quot;},{&quot;SuiteId&quot;:&quot;suite_example&quot;,&quot;Version&quot;:1}]</p>
@@ -299,6 +308,16 @@ public class CreateAgentRequest extends Request {
             String expertSuitesShrink = shrink(expertSuites, "ExpertSuites", "json");
             this.putBodyParameter("ExpertSuites", expertSuitesShrink);
             this.expertSuites = expertSuites;
+            return this;
+        }
+
+        /**
+         * <p>Saves the default model, execution mode, and reasoning effort for the agent. Each field is independently optional. When passed together with the legacy Model, the fields filled in this object override the corresponding legacy values.</p>
+         */
+        public Builder initialConfigOptions(InitialConfigOptions initialConfigOptions) {
+            String initialConfigOptionsShrink = shrink(initialConfigOptions, "InitialConfigOptions", "json");
+            this.putBodyParameter("InitialConfigOptions", initialConfigOptionsShrink);
+            this.initialConfigOptions = initialConfigOptions;
             return this;
         }
 
@@ -344,7 +363,12 @@ public class CreateAgentRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to publish the agent immediately after creation. A value of true publishes the created version. A value of false or omitting this parameter maintains the original behavior of creating a draft only. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Before retrying, query the agent first to avoid duplicate creation.</p>
+         * <p>Specifies whether to publish immediately after creation. Valid values:</p>
+         * <ul>
+         * <li>true: Saves the draft and then requests publication.</li>
+         * <li>false or omitted: Only saves the draft.
+         * Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back before retrying.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -356,12 +380,10 @@ public class CreateAgentRequest extends Request {
         }
 
         /**
-         * <p>The list of skills.</p>
+         * <p>The list of skill references. Official references only include Source=OFFICIAL and SkillId. Custom references use Name, and can explicitly specify an existing integer Version. Official references do not carry version selection fields.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>[{&quot;Source&quot;:&quot;OFFICIAL&quot;,&quot;SkillId&quot;:&quot;dataworks-semantic&quot;}]</p>
          */
         public Builder skills(java.util.List<Skills> skills) {
             String skillsShrink = shrink(skills, "Skills", "json");
@@ -383,12 +405,10 @@ public class CreateAgentRequest extends Request {
         }
 
         /**
-         * <p>The list of tools.</p>
+         * <p>The list of tool references. Uses the same tool type configuration as UpdateAgent. Each item must specify Kind and the corresponding configuration, and cannot only specify Name. The MCP service and tool names in the examples should be replaced with real values available to the current identity.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>[{&quot;Kind&quot;:&quot;MCP_TOOLSET&quot;,&quot;McpServerName&quot;:&quot;mcp-a&quot;,&quot;McpItems&quot;:[&quot;only-this-tool&quot;]}]</p>
          */
         public Builder tools(java.util.List<Tools> tools) {
             String toolsShrink = shrink(tools, "Tools", "json");
@@ -398,7 +418,7 @@ public class CreateAgentRequest extends Request {
         }
 
         /**
-         * <p>The visibility level. Valid values:<br>
+         * <p>The visibility level.<br>
          * <code>TENANT</code>: Visible within the account.<br>
          * <code>PROJECT</code>: Visible to specified projects.<br>
          * <code>USER</code>: Visible to specified users.</p>
@@ -413,7 +433,7 @@ public class CreateAgentRequest extends Request {
         }
 
         /**
-         * <p>The visibility scope. Specify the corresponding fields based on the Visibility value.</p>
+         * <p>The visibility scope. The corresponding fields are used based on Visibility.</p>
          */
         public Builder visibilityScope(VisibilityScope visibilityScope) {
             String visibilityScopeShrink = shrink(visibilityScope, "VisibilityScope", "json");
@@ -565,7 +585,7 @@ public class CreateAgentRequest extends Request {
             } 
 
             /**
-             * <p>OFFICIAL indicates an official catalog resource. DB indicates a personal or enterprise resource. If omitted, the original database resource query semantics are maintained. For official resources, the artifact version is fixed when the agent is published.</p>
+             * <p>The source of the expert suite.</p>
              * 
              * <strong>example:</strong>
              * <p>OFFICIAL</p>
@@ -576,7 +596,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>When passing expert suite references, each item must provide a SuiteId, which is validated by the server. When Source is OFFICIAL, this is the official catalog ID. Otherwise, this is the ID returned by expert suite management. The referenced resource must be visible to the caller.</p>
+             * <p>The ID of the expert suite.</p>
              * 
              * <strong>example:</strong>
              * <p>dataworks-data-analysis-extension</p>
@@ -587,7 +607,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>Used only for personal or enterprise suites. Specifies the fixed integer revision number of a published snapshot. This parameter is mutually exclusive with VersionSelector. Publishing a new version does not change the fixed reference. If both are omitted, the latest version is used for each new session. Do not specify this parameter when Source is OFFICIAL.</p>
+             * <p>The published version number of the custom expert suite.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -598,7 +618,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>Used only for personal or enterprise resources. This parameter is mutually exclusive with Version. Supports exact semantic versions, latest, and full npm/node-semver range syntax, such as 1.2.*, ^1.2.3, ~1.2.3, &gt;=1.0.0 &lt;2.0.0, and 1.x || 2.x. If both are omitted, the latest version is used, and the highest matching published version is selected for each new session. Existing fixed integer references remain unchanged. Do not specify this parameter when Source is OFFICIAL.</p>
+             * <p>The version selection expression.</p>
              * 
              * <strong>example:</strong>
              * <p>^1.2.3</p>
@@ -610,6 +630,111 @@ public class CreateAgentRequest extends Request {
 
             public ExpertSuites build() {
                 return new ExpertSuites(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateAgentRequest} extends {@link TeaModel}
+     *
+     * <p>CreateAgentRequest</p>
+     */
+    public static class InitialConfigOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Mode")
+        private String mode;
+
+        @com.aliyun.core.annotation.NameInMap("Model")
+        private String model;
+
+        @com.aliyun.core.annotation.NameInMap("ReasoningEffort")
+        private String reasoningEffort;
+
+        private InitialConfigOptions(Builder builder) {
+            this.mode = builder.mode;
+            this.model = builder.model;
+            this.reasoningEffort = builder.reasoningEffort;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static InitialConfigOptions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        /**
+         * @return model
+         */
+        public String getModel() {
+            return this.model;
+        }
+
+        /**
+         * @return reasoningEffort
+         */
+        public String getReasoningEffort() {
+            return this.reasoningEffort;
+        }
+
+        public static final class Builder {
+            private String mode; 
+            private String model; 
+            private String reasoningEffort; 
+
+            private Builder() {
+            } 
+
+            private Builder(InitialConfigOptions model) {
+                this.mode = model.mode;
+                this.model = model.model;
+                this.reasoningEffort = model.reasoningEffort;
+            } 
+
+            /**
+             * <p>The default execution mode. Valid values: plan, default, auto-edit, auto, and yolo.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>plan</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            /**
+             * <p>Saves the identifier of the default model used by the agent. The actual model selection is subject to the available models in the directory at execution time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen4-max</p>
+             */
+            public Builder model(String model) {
+                this.model = model;
+                return this;
+            }
+
+            /**
+             * <p>The default reasoning effort. Valid values: none, default, low, medium, high, xhigh, and max.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>high</p>
+             */
+            public Builder reasoningEffort(String reasoningEffort) {
+                this.reasoningEffort = reasoningEffort;
+                return this;
+            }
+
+            public InitialConfigOptions build() {
+                return new InitialConfigOptions(this);
             } 
 
         } 
@@ -718,7 +843,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>When Source is OFFICIAL, specify the official catalog ID. Do not specify Name, Version, or VersionSelector. Do not specify this field for personal or enterprise skills.</p>
+             * <p>The ID of the official skill.</p>
              * 
              * <strong>example:</strong>
              * <p>dataworks-semantic</p>
@@ -729,7 +854,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>OFFICIAL indicates an official catalog resource. DB indicates a personal or enterprise resource. If omitted, the original query-by-name semantics are maintained.</p>
+             * <p>The source of the skill.</p>
              * 
              * <strong>example:</strong>
              * <p>OFFICIAL</p>
@@ -740,7 +865,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>Used only for personal or enterprise skills. Specifies the fixed integer revision number of a published snapshot. This parameter is mutually exclusive with VersionSelector. Publishing a new version does not change the fixed reference. If both are omitted, the latest version is used for each new session. Do not specify this parameter when Source is OFFICIAL.</p>
+             * <p>The published version number of the custom skill.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -751,7 +876,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>Used only for personal or enterprise resources. This parameter is mutually exclusive with Version. Supports exact semantic versions, latest, and full npm/node-semver range syntax, such as 1.2.*, ^1.2.3, ~1.2.3, &gt;=1.0.0 &lt;2.0.0, and 1.x || 2.x. If both are omitted, the latest version is used, and the highest matching published version is selected for each new session. Existing fixed integer references remain unchanged. Do not specify this parameter when Source is OFFICIAL.</p>
+             * <p>The version selection expression.</p>
              * 
              * <strong>example:</strong>
              * <p>^1.2.3</p>
@@ -860,7 +985,7 @@ public class CreateAgentRequest extends Request {
             } 
 
             /**
-             * <p>Required when Kind is BUILTIN_TOOLSET. Specifies the name of the built-in toolset supported by the target server. Omit this parameter when Kind is MCP_TOOLSET.</p>
+             * <p>The name of the built-in toolset. Required when Kind is BUILTIN_TOOLSET. Use a name supported by the target server. Omit when Kind is MCP_TOOLSET.</p>
              * 
              * <strong>example:</strong>
              * <p>web_search</p>
@@ -871,7 +996,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>Required for valid tool references. BUILTIN_TOOLSET indicates a built-in toolset, and BuiltinName must be specified. MCP_TOOLSET indicates an MCP toolset, and McpServerName must be specified. The target server validates the parameter based on the tool type.</p>
+             * <p>The tool type. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For the former, BuiltinName must also be specified. For the latter, McpServerName must also be specified. The target server validates the reference based on the tool type.</p>
              * 
              * <strong>example:</strong>
              * <p>MCP_TOOLSET</p>
@@ -882,7 +1007,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>Optional when Kind is MCP_TOOLSET. If specified, only the listed tools are used. If omitted or left as an empty array, tools are not filtered by name. Each item must be the name of an actual tool in the target MCP service.</p>
+             * <p>The list of selected MCP tool names. If omitted or an empty array, no filtering by tool name is applied. Each item must be a tool name that actually exists in the target service.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;only-this-tool&quot;]</p>
@@ -893,7 +1018,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>Required when Kind is MCP_TOOLSET. Specifies the MCP service name that the current caller has permission to reference and that has an active published version.</p>
+             * <p>The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to reference and that has an available published version.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp-a</p>
@@ -904,10 +1029,10 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>The name of the MCP server.</p>
+             * <p>A reserved field for the legacy model. Specifying Name alone does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.</p>
              * 
              * <strong>example:</strong>
-             * <p>server-1</p>
+             * <p>search_tables</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -974,7 +1099,7 @@ public class CreateAgentRequest extends Request {
             } 
 
             /**
-             * <p>The list of visible project IDs. This parameter takes effect when Visibility is set to <code>PROJECT</code>.</p>
+             * <p>The list of visible project IDs. Takes effect when Visibility is <code>PROJECT</code>.</p>
              */
             public Builder projectIds(java.util.List<String> projectIds) {
                 this.projectIds = projectIds;
@@ -982,7 +1107,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>The list of visible user IDs. This parameter takes effect when Visibility is set to <code>USER</code>.</p>
+             * <p>The list of visible user IDs. Takes effect when Visibility is <code>USER</code>.</p>
              */
             public Builder userIds(java.util.List<String> userIds) {
                 this.userIds = userIds;

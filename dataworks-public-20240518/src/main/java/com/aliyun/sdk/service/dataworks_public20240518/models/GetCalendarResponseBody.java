@@ -152,7 +152,7 @@ public class GetCalendarResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of non-scheduling dates. Tasks perform dry runs on these dates.</p>
+             * <p>The list of non-scheduling dates. Nodes perform dry runs on these dates.</p>
              */
             public Builder skipDates(java.util.List<String> skipDates) {
                 this.skipDates = skipDates;
@@ -388,7 +388,7 @@ public class GetCalendarResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether the calendar applies to all workspaces.</p>
+             * <p>Indicates whether the calendar applies to all workspaces.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -410,7 +410,7 @@ public class GetCalendarResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end date of the calendar validity period, in the <code>yyyy-mm-dd</code> format. This parameter is returned only for strongly constrained calendars.</p>
+             * <p>The end date of the validity period of the calendar, in the <code>yyyy-MM-dd</code> format. This parameter is returned only for strongly constrained calendars.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-09</p>
@@ -529,7 +529,7 @@ public class GetCalendarResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start date of the calendar validity period, in the <code>yyyy-mm-dd</code> format. This parameter is returned only for strongly constrained calendars.</p>
+             * <p>The start date of the validity period of the calendar, in the <code>yyyy-MM-dd</code> format. This parameter is returned only for strongly constrained calendars.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-08</p>

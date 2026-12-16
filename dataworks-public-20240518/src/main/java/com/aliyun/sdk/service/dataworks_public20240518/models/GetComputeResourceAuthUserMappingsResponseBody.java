@@ -168,7 +168,7 @@ public class GetComputeResourceAuthUserMappingsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Alibaba Cloud user ID.</p>
+             * <p>The Alibaba Cloud UID.</p>
              * 
              * <strong>example:</strong>
              * <p>12747300953xxx62</p>

@@ -67,7 +67,7 @@ public class ListParameterVersionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The pagination information.</p>
+         * <p>The response data.</p>
          */
         public Builder pagingInfo(PagingInfo pagingInfo) {
             this.pagingInfo = pagingInfo;
@@ -144,12 +144,10 @@ public class ListParameterVersionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The environment type. Valid values:</p>
+             * <p>The project environment. Valid values:</p>
              * <ul>
-             * <li><p><code>Prod</code>: production environment</p>
-             * </li>
-             * <li><p><code>Dev</code>: development environment</p>
-             * </li>
+             * <li>Prod: production.</li>
+             * <li>Dev: development.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -374,7 +372,7 @@ public class ListParameterVersionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time.</p>
+             * <p>The time when the parameter was created. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1640000000000</p>
@@ -385,7 +383,7 @@ public class ListParameterVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the creator.</p>
+             * <p>The user who created the parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>123456789</p>
@@ -396,10 +394,10 @@ public class ListParameterVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parameter description.</p>
+             * <p>The description.</p>
              * 
              * <strong>example:</strong>
-             * <p>This is a test parameter.</p>
+             * <p>This is a test parameter</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -418,7 +416,7 @@ public class ListParameterVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The modification time.</p>
+             * <p>The time when the parameter settings of this version were updated. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1640000000000</p>
@@ -429,7 +427,7 @@ public class ListParameterVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the modifier.</p>
+             * <p>The user who updated the parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>123456789</p>
@@ -451,7 +449,7 @@ public class ListParameterVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the owner.</p>
+             * <p>The owner.</p>
              * 
              * <strong>example:</strong>
              * <p>123456789</p>
@@ -473,7 +471,7 @@ public class ListParameterVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The environment-specific configurations of the parameter value.</p>
+             * <p>The parameter value configurations.</p>
              */
             public Builder properties(java.util.List<Properties> properties) {
                 this.properties = properties;
@@ -481,7 +479,7 @@ public class ListParameterVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scope of the parameter.</p>
+             * <p>The parameter scope.</p>
              * 
              * <strong>example:</strong>
              * <p>Project</p>
@@ -492,14 +490,11 @@ public class ListParameterVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the parameter. Valid values:</p>
+             * <p>The parameter type. Valid values:</p>
              * <ul>
-             * <li><p><code>PlainConstant</code>: a plaintext constant.</p>
-             * </li>
-             * <li><p><code>SecretConstant</code>: a secret constant.</p>
-             * </li>
-             * <li><p><code>Variable</code>: a variable.</p>
-             * </li>
+             * <li>PlainConstant: plaintext constant.</li>
+             * <li>SecretConstant: ciphertext constant.</li>
+             * <li>Variable: variable.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -618,7 +613,7 @@ public class ListParameterVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries per page.</p>
+             * <p>The number of entries returned per page.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -629,7 +624,7 @@ public class ListParameterVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of parameter versions.</p>
+             * <p>The list of parameter versions. Each item contains the parameter settings of the version. You can obtain the target version number required for a rollback from the <code>Version</code> field.</p>
              */
             public Builder parameterVersion(java.util.List<ParameterVersion> parameterVersion) {
                 this.parameterVersion = parameterVersion;
@@ -637,7 +632,7 @@ public class ListParameterVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total count.</p>
+             * <p>The total number of versions for the parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

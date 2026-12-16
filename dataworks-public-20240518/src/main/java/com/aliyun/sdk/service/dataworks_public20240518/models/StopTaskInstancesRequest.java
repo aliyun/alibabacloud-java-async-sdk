@@ -108,7 +108,7 @@ public class StopTaskInstancesRequest extends Request {
         }
 
         /**
-         * <p>The list of task instance IDs.</p>
+         * <p>The IDs of the task instances to stop. You can specify up to 100 IDs per request. You can obtain the IDs from the <code>PagingInfo.TaskInstances[].Id</code> field in the response to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a>.</p>
          */
         public Builder ids(java.util.List<Long> ids) {
             String idsShrink = shrink(ids, "Ids", "json");

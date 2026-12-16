@@ -93,7 +93,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of entries used for this response.</p>
+         * <p>The maximum number of entries returned in the current response.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -123,7 +123,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>E7D55162-4489-1619-AAF5-3F97D5FCA948</p>
@@ -218,7 +218,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The temporary access key ID used for credential injection.</p>
+             * <p>The temporary AccessKey ID used for credential injection.</p>
              * 
              * <strong>example:</strong>
              * <p>STS.N*********7</p>
@@ -512,7 +512,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the credential configuration. Valid values:</p>
+             * <p>The credential configuration type. Valid values:</p>
              * <ul>
              * <li>Role: single role assumption</li>
              * <li>RoleChain: role chain assumption</li>
@@ -599,7 +599,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The environment variable key for the role.</p>
+             * <p>The key of the environment variable role.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -618,7 +618,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether credential injection is enabled.</p>
+             * <p>Specifies whether to enable credential injection.</p>
              */
             public Builder enable(Boolean enable) {
                 this.enable = enable;
@@ -737,7 +737,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The custom mount properties of the dataset. The content is passed as mount options.</p>
+             * <p>The custom mount attributes of the dataset. The content is passed as mount options.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;fs.oss.download.thread.concurrency&quot;:&quot;10&quot;}</p>
@@ -748,7 +748,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the dataset.</p>
+             * <p>The dataset identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>d-vsqjvs****rp5l206u</p>
@@ -770,7 +770,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the dataset is mounted in read-only mode.</p>
+             * <p>Specifies whether to mount the dataset in read-only mode.</p>
              */
             public Builder readOnly(Boolean readOnly) {
                 this.readOnly = readOnly;
@@ -789,7 +789,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version number of the dataset.</p>
+             * <p>The dataset version number.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -980,7 +980,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the port forwarding configuration is enabled.</p>
+             * <p>Specifies whether to enable the port forwarding configuration.</p>
              */
             public Builder enable(Boolean enable) {
                 this.enable = enable;
@@ -1021,7 +1021,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the NAT gateway.</p>
+             * <p>The NAT gateway ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ngw-bp1****</p>
@@ -1136,7 +1136,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp1****</p>
@@ -1147,7 +1147,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the vSwitch.</p>
+             * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp1****</p>
@@ -1158,7 +1158,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-bp1****</p>
@@ -1551,7 +1551,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the DataWorks workspace.</p>
+             * <p>The DataWorks workspace ID.</p>
              * 
              * <strong>example:</strong>
              * <p>10000</p>
@@ -1729,7 +1729,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries returned per page.</p>
+             * <p>The number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1740,7 +1740,7 @@ public class ListServerIdeInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries that meet the query conditions.</p>
+             * <p>The total number of entries that meet the conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>

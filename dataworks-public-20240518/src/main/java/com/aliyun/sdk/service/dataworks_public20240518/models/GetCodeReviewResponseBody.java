@@ -324,7 +324,7 @@ public class GetCodeReviewResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The creation time. The value is a millisecond timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1793145600000</p>
@@ -357,7 +357,7 @@ public class GetCodeReviewResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account ID of the final approver. This field is empty if no approval decision has been made.</p>
+             * <p>The account ID of the final reviewer. This field is empty if the review has not been approved.</p>
              * 
              * <strong>example:</strong>
              * <p>209000000000000001</p>
@@ -379,7 +379,7 @@ public class GetCodeReviewResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The modification time. The value is a millisecond timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1793145600000</p>
@@ -412,7 +412,7 @@ public class GetCodeReviewResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The object type of the root object.</p>
+             * <p>The root object type.</p>
              * 
              * <strong>example:</strong>
              * <p>WorkflowDefinition</p>
@@ -445,7 +445,7 @@ public class GetCodeReviewResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The approval time. This field is empty if no approval decision has been made.</p>
+             * <p>The review time. This field is empty if the review has not been approved. The value is a 13-digit UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1793145660000</p>
@@ -456,7 +456,7 @@ public class GetCodeReviewResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account IDs of the designated reviewers.</p>
+             * <p>The list of account IDs of the specified reviewers.</p>
              */
             public Builder reviewers(java.util.List<String> reviewers) {
                 this.reviewers = reviewers;

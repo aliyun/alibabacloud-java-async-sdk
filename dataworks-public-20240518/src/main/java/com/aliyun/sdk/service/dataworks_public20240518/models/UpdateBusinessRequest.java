@@ -153,8 +153,8 @@ public class UpdateBusinessRequest extends Request {
         }
 
         /**
-         * <p>The workflow ID.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to query the ID.</p>
+         * <p>The ID of the business flow.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to obtain the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -167,8 +167,8 @@ public class UpdateBusinessRequest extends Request {
         }
 
         /**
-         * <p>The name of the workflow.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to query the name.</p>
+         * <p>The name of the business flow.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to obtain the name.</p>
          * 
          * <strong>example:</strong>
          * <p>firstBusiness</p>
@@ -180,7 +180,7 @@ public class UpdateBusinessRequest extends Request {
         }
 
         /**
-         * <p>The description of the workflow.</p>
+         * <p>The description of the business flow.</p>
          * 
          * <strong>example:</strong>
          * <p>modified from first business</p>
@@ -192,8 +192,8 @@ public class UpdateBusinessRequest extends Request {
         }
 
         /**
-         * <p>The owner of the workflow.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to query the owner.</p>
+         * <p>The owner of the business flow.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to obtain the owner.</p>
          * 
          * <strong>example:</strong>
          * <p>34842****</p>
@@ -205,7 +205,7 @@ public class UpdateBusinessRequest extends Request {
         }
 
         /**
-         * <p>The DataWorks workspace ID. You can log on to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the Workspace page to obtain the workspace ID. You must configure either this parameter or the <code>ProjectIdentifier</code> parameter to determine the DataWorks workspace to which the operation is applied.</p>
+         * <p>The ID of the DataWorks workspace. You can <a href="https://dataworks.console.aliyun.com/workspace/list">log on to the DataWorks console</a> and go to the workspace configuration page to obtain the workspace ID. You must specify either this parameter or the <code>ProjectIdentifier</code> parameter to determine the DataWorks workspace for this API call.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>
@@ -217,7 +217,7 @@ public class UpdateBusinessRequest extends Request {
         }
 
         /**
-         * <p>The name of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the Workspace page to obtain the name. You must configure either this parameter or the <code>ProjectId</code> parameter to determine the DataWorks workspace to which the operation is applied.</p>
+         * <p>The name of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the workspace configuration page to obtain the workspace name. You must specify either this parameter or the <code>ProjectId</code> parameter to determine the DataWorks workspace for this API call.</p>
          * 
          * <strong>example:</strong>
          * <p>project_dw</p>
