@@ -67,7 +67,10 @@ public class GetSceneListResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>request ID</p>
+         * 
+         * <strong>example:</strong>
+         * <p>435CF567-58DC-5761-AFA8-650772602E2D</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -75,7 +78,7 @@ public class GetSceneListResponseBody extends TeaModel {
         }
 
         /**
-         * SceneList.
+         * <p>scenario List</p>
          */
         public Builder sceneList(java.util.List<SceneList> sceneList) {
             this.sceneList = sceneList;
@@ -141,7 +144,10 @@ public class GetSceneListResponseBody extends TeaModel {
             } 
 
             /**
-             * SceneId.
+             * <p>Scene ID</p>
+             * 
+             * <strong>example:</strong>
+             * <p>840960b85c3c48e0bd7260c1718295fd</p>
              */
             public Builder sceneId(String sceneId) {
                 this.sceneId = sceneId;
@@ -149,7 +155,10 @@ public class GetSceneListResponseBody extends TeaModel {
             }
 
             /**
-             * SceneName.
+             * <p>Scene Name</p>
+             * 
+             * <strong>example:</strong>
+             * <p>回家场景</p>
              */
             public Builder sceneName(String sceneName) {
                 this.sceneName = sceneName;

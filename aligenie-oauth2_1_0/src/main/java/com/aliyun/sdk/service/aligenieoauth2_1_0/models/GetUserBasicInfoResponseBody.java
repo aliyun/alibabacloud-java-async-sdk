@@ -106,7 +106,10 @@ public class GetUserBasicInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * AvatarUrl.
+         * <p>Profile picture URL</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://xxxxxx">https://xxxxxx</a></p>
          */
         public Builder avatarUrl(String avatarUrl) {
             this.avatarUrl = avatarUrl;
@@ -114,7 +117,10 @@ public class GetUserBasicInfoResponseBody extends TeaModel {
         }
 
         /**
-         * Nickname.
+         * <p>User nickname</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xxxxxx</p>
          */
         public Builder nickname(String nickname) {
             this.nickname = nickname;
@@ -122,7 +128,10 @@ public class GetUserBasicInfoResponseBody extends TeaModel {
         }
 
         /**
-         * OpenId.
+         * <p>User open ID</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3hPPBd9YuhfJQCzZ/07AAWdoO3K8zCb/KAqW96zPHXPiFkzjB/JfcWuuFHQQDaGZ4wVbNMV6wYuj075p/rhVLg==</p>
          */
         public Builder openId(String openId) {
             this.openId = openId;
@@ -130,7 +139,10 @@ public class GetUserBasicInfoResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>Request ID</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4070039E-5822-1F32-9295-1D2883E48BA5</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +150,7 @@ public class GetUserBasicInfoResponseBody extends TeaModel {
         }
 
         /**
-         * UnionIds.
+         * <p>List of user union IDs</p>
          */
         public Builder unionIds(java.util.List<UnionIds> unionIds) {
             this.unionIds = unionIds;
@@ -204,7 +216,7 @@ public class GetUserBasicInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * OrganizationId.
+             * <p>Organization ID</p>
              */
             public Builder organizationId(String organizationId) {
                 this.organizationId = organizationId;
@@ -212,7 +224,7 @@ public class GetUserBasicInfoResponseBody extends TeaModel {
             }
 
             /**
-             * UnionId.
+             * <p>union ID</p>
              */
             public Builder unionId(String unionId) {
                 this.unionId = unionId;

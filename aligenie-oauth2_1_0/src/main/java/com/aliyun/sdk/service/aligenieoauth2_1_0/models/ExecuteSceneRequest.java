@@ -59,7 +59,10 @@ public class ExecuteSceneRequest extends Request {
         } 
 
         /**
-         * SceneId.
+         * <p>Scenario ID</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a84a55aa410e460a9ac753570c76fecc</p>
          */
         public Builder sceneId(String sceneId) {
             this.putBodyParameter("SceneId", sceneId);

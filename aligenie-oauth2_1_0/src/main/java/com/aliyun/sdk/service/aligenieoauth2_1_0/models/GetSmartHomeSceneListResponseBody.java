@@ -67,7 +67,7 @@ public class GetSmartHomeSceneListResponseBody extends TeaModel {
         } 
 
         /**
-         * FamilySceneList.
+         * <p>Family-dimension scenario List</p>
          */
         public Builder familySceneList(java.util.List<FamilySceneList> familySceneList) {
             this.familySceneList = familySceneList;
@@ -75,7 +75,10 @@ public class GetSmartHomeSceneListResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>Request ID</p>
+         * 
+         * <strong>example:</strong>
+         * <p>435CF567-12DC-5761-AFA8-650774502E2D</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -141,7 +144,10 @@ public class GetSmartHomeSceneListResponseBody extends TeaModel {
             } 
 
             /**
-             * SceneId.
+             * <p>Scenario ID</p>
+             * 
+             * <strong>example:</strong>
+             * <p>6813AH5586qrw1P5ln/123==</p>
              */
             public Builder sceneId(String sceneId) {
                 this.sceneId = sceneId;
@@ -149,7 +155,10 @@ public class GetSmartHomeSceneListResponseBody extends TeaModel {
             }
 
             /**
-             * SceneName.
+             * <p>Scenario Name</p>
+             * 
+             * <strong>example:</strong>
+             * <p>温馨模式</p>
              */
             public Builder sceneName(String sceneName) {
                 this.sceneName = sceneName;
@@ -229,7 +238,10 @@ public class GetSmartHomeSceneListResponseBody extends TeaModel {
             } 
 
             /**
-             * familyId.
+             * <p>Family ID</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2iS1AH5eo8qrw1PYBL/Ulq==</p>
              */
             public Builder familyId(String familyId) {
                 this.familyId = familyId;
@@ -237,7 +249,10 @@ public class GetSmartHomeSceneListResponseBody extends TeaModel {
             }
 
             /**
-             * familyName.
+             * <p>Family Name</p>
+             * 
+             * <strong>example:</strong>
+             * <p>我的家</p>
              */
             public Builder familyName(String familyName) {
                 this.familyName = familyName;
@@ -245,7 +260,7 @@ public class GetSmartHomeSceneListResponseBody extends TeaModel {
             }
 
             /**
-             * sceneList.
+             * <p>Scenario List</p>
              */
             public Builder sceneList(java.util.List<SceneList> sceneList) {
                 this.sceneList = sceneList;

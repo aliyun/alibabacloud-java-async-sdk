@@ -101,7 +101,10 @@ public class OAuth2TokenEndpointRequest extends Request {
         } 
 
         /**
-         * Code.
+         * <p>Authorization code. It is required when exchanging an authorization code for an access token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rf3mi4JOU-xRIX2zEuRLHi-U9mPnvISeSphbwiBHJ5mEKZtG-xJsbBWrq8RmhQEPRYh0JOd3DaS_VZ90soD_YrsT4OBtgD06DmdIKL2_5KFfI6p_SjXX2-UMJuGfXDkB</p>
          */
         public Builder code(String code) {
             this.putBodyParameter("Code", code);
@@ -110,7 +113,10 @@ public class OAuth2TokenEndpointRequest extends Request {
         }
 
         /**
-         * GrantType.
+         * <p>Grant type, required.<br>authorization_code: Use an authorization code to obtain an access token.<br>refresh_token: Refresh an access token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>authorization_code</p>
          */
         public Builder grantType(String grantType) {
             this.putBodyParameter("GrantType", grantType);
@@ -119,7 +125,10 @@ public class OAuth2TokenEndpointRequest extends Request {
         }
 
         /**
-         * RedirectUri.
+         * <p>Redirection URI. This value must exactly match the parameter value you provided in the initial authorization request. Required when exchanging an authorization code for an access token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://xxx.xxx.com/xxx">https://xxx.xxx.com/xxx</a></p>
          */
         public Builder redirectUri(String redirectUri) {
             this.putBodyParameter("RedirectUri", redirectUri);
@@ -128,7 +137,10 @@ public class OAuth2TokenEndpointRequest extends Request {
         }
 
         /**
-         * RefreshToken.
+         * <p>Refresh token, required when refreshing an access token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zsEcmaUeb8-NZW4IIUDD7qdgBNflrj6fH8BXJYbW9iXihZTgvbcr1_utC9p5HJLn_lXVwhfivBTgUQZBCGvGl5lxqaxFhmFtt-OrBduFQKL9x8p2lpEMKlxuKHZZZJ3A</p>
          */
         public Builder refreshToken(String refreshToken) {
             this.putBodyParameter("RefreshToken", refreshToken);

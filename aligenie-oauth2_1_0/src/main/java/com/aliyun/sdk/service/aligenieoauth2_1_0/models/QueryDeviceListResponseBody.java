@@ -93,7 +93,7 @@ public class QueryDeviceListResponseBody extends TeaModel {
         } 
 
         /**
-         * DeviceList.
+         * <p>Device List</p>
          */
         public Builder deviceList(java.util.List<DeviceList> deviceList) {
             this.deviceList = deviceList;
@@ -101,7 +101,10 @@ public class QueryDeviceListResponseBody extends TeaModel {
         }
 
         /**
-         * EncodeKey.
+         * <p>Entity key</p>
+         * 
+         * <strong>example:</strong>
+         * <p>125****0946</p>
          */
         public Builder encodeKey(String encodeKey) {
             this.encodeKey = encodeKey;
@@ -109,7 +112,10 @@ public class QueryDeviceListResponseBody extends TeaModel {
         }
 
         /**
-         * EncodeType.
+         * <p>Entity Type</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PROJECT_ID</p>
          */
         public Builder encodeType(String encodeType) {
             this.encodeType = encodeType;
@@ -117,7 +123,10 @@ public class QueryDeviceListResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>Request ID</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0EC7*726E</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -183,7 +192,10 @@ public class QueryDeviceListResponseBody extends TeaModel {
             } 
 
             /**
-             * OrganizationId.
+             * <p>Organization ID</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456</p>
              */
             public Builder organizationId(String organizationId) {
                 this.organizationId = organizationId;
@@ -191,7 +203,10 @@ public class QueryDeviceListResponseBody extends TeaModel {
             }
 
             /**
-             * UnionId.
+             * <p>UnionId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cJwXrIut3zIgcKyCiS7aKMAiEiE</p>
              */
             public Builder unionId(String unionId) {
                 this.unionId = unionId;
@@ -224,6 +239,9 @@ public class QueryDeviceListResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("DeviceUnionIds")
         private java.util.List<DeviceUnionIds> deviceUnionIds;
 
+        @com.aliyun.core.annotation.NameInMap("Model")
+        private String model;
+
         @com.aliyun.core.annotation.NameInMap("Online")
         private String online;
 
@@ -232,6 +250,7 @@ public class QueryDeviceListResponseBody extends TeaModel {
             this.deviceName = builder.deviceName;
             this.deviceOpenId = builder.deviceOpenId;
             this.deviceUnionIds = builder.deviceUnionIds;
+            this.model = builder.model;
             this.online = builder.online;
         }
 
@@ -272,6 +291,13 @@ public class QueryDeviceListResponseBody extends TeaModel {
         }
 
         /**
+         * @return model
+         */
+        public String getModel() {
+            return this.model;
+        }
+
+        /**
          * @return online
          */
         public String getOnline() {
@@ -283,6 +309,7 @@ public class QueryDeviceListResponseBody extends TeaModel {
             private String deviceName; 
             private String deviceOpenId; 
             private java.util.List<DeviceUnionIds> deviceUnionIds; 
+            private String model; 
             private String online; 
 
             private Builder() {
@@ -293,11 +320,15 @@ public class QueryDeviceListResponseBody extends TeaModel {
                 this.deviceName = model.deviceName;
                 this.deviceOpenId = model.deviceOpenId;
                 this.deviceUnionIds = model.deviceUnionIds;
+                this.model = model.model;
                 this.online = model.online;
             } 
 
             /**
-             * DeviceIconUrl.
+             * <p>Device image URL</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://XXXXXX">https://XXXXXX</a></p>
              */
             public Builder deviceIconUrl(String deviceIconUrl) {
                 this.deviceIconUrl = deviceIconUrl;
@@ -305,7 +336,10 @@ public class QueryDeviceListResponseBody extends TeaModel {
             }
 
             /**
-             * DeviceName.
+             * <p>Device name</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CC10电池版</p>
              */
             public Builder deviceName(String deviceName) {
                 this.deviceName = deviceName;
@@ -313,7 +347,10 @@ public class QueryDeviceListResponseBody extends TeaModel {
             }
 
             /**
-             * DeviceOpenId.
+             * <p>UUID</p>
+             * 
+             * <strong>example:</strong>
+             * <p>jMR2********ojVJXk=</p>
              */
             public Builder deviceOpenId(String deviceOpenId) {
                 this.deviceOpenId = deviceOpenId;
@@ -321,7 +358,7 @@ public class QueryDeviceListResponseBody extends TeaModel {
             }
 
             /**
-             * DeviceUnionIds.
+             * <p>List of device UnionId information</p>
              */
             public Builder deviceUnionIds(java.util.List<DeviceUnionIds> deviceUnionIds) {
                 this.deviceUnionIds = deviceUnionIds;
@@ -329,7 +366,18 @@ public class QueryDeviceListResponseBody extends TeaModel {
             }
 
             /**
-             * Online.
+             * Model.
+             */
+            public Builder model(String model) {
+                this.model = model;
+                return this;
+            }
+
+            /**
+             * <p>Status: 1 for online, 0 for offline</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder online(String online) {
                 this.online = online;

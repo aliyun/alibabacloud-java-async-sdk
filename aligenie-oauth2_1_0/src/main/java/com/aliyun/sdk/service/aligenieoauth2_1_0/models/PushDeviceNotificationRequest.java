@@ -73,7 +73,7 @@ public class PushDeviceNotificationRequest extends Request {
         } 
 
         /**
-         * TenantInfo.
+         * <p>Identity information.</p>
          */
         public Builder tenantInfo(TenantInfo tenantInfo) {
             String tenantInfoShrink = shrink(tenantInfo, "TenantInfo", "json");
@@ -83,7 +83,7 @@ public class PushDeviceNotificationRequest extends Request {
         }
 
         /**
-         * body.
+         * <p>Input parameter object for message push.</p>
          */
         public Builder body(PushDeviceNotificationRequestBody body) {
             String bodyShrink = shrink(body, "body", "json");
@@ -139,7 +139,10 @@ public class PushDeviceNotificationRequest extends Request {
             } 
 
             /**
-             * SubjectId.
+             * <p>Cat Spirit application ID obtained after creating an application in [Developer Platform - Skill Applications].</p>
+             * 
+             * <strong>example:</strong>
+             * <p>12797******304102</p>
              */
             public Builder subjectId(String subjectId) {
                 this.subjectId = subjectId;
@@ -206,7 +209,10 @@ public class PushDeviceNotificationRequest extends Request {
             } 
 
             /**
-             * TargetIdentity.
+             * <p>The identity value corresponding to the push target type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2VpiDQ6aMjxz******Eo7r6e08oIVZ3fKrm5TyEfY=</p>
              */
             public Builder targetIdentity(String targetIdentity) {
                 this.targetIdentity = targetIdentity;
@@ -214,7 +220,10 @@ public class PushDeviceNotificationRequest extends Request {
             }
 
             /**
-             * TargetType.
+             * <p>The target type for push, used to obtain the corresponding device type.<br>DEVICE_UNION_ID: Device unionId<br>DEVICE_OPEN_ID: Device openId</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DEVICE_OPEN_ID</p>
              */
             public Builder targetType(String targetType) {
                 this.targetType = targetType;
@@ -350,6 +359,7 @@ public class PushDeviceNotificationRequest extends Request {
             } 
 
             /**
+             * <p>Entity key</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -361,6 +371,7 @@ public class PushDeviceNotificationRequest extends Request {
             }
 
             /**
+             * <p>Entity type</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -372,7 +383,10 @@ public class PushDeviceNotificationRequest extends Request {
             }
 
             /**
-             * IsDebug.
+             * <p>Debug flag</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder isDebug(Boolean isDebug) {
                 this.isDebug = isDebug;
@@ -380,6 +394,7 @@ public class PushDeviceNotificationRequest extends Request {
             }
 
             /**
+             * <p>Message template ID obtained when applying for a message template on the Tmall Genie application platform.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -391,7 +406,10 @@ public class PushDeviceNotificationRequest extends Request {
             }
 
             /**
-             * OrganizationId.
+             * <p>Organization identifier. This parameter is required only when the push type is XX_UNION_XX. If you obtain MAOJING device or user identifiers through multiple channels and need interoperability among them, you must request an organization from the platform. After approval, the platform will assign an organization identifier.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>29837******2938</p>
              */
             public Builder organizationId(String organizationId) {
                 this.organizationId = organizationId;
@@ -399,7 +417,7 @@ public class PushDeviceNotificationRequest extends Request {
             }
 
             /**
-             * PlaceHolder.
+             * <p>Placeholder information. For example, if the template is [Hello, {nick}!], this can be: {&quot;nick&quot;:&quot;Sweetie&quot;}.</p>
              */
             public Builder placeHolder(java.util.Map<String, String> placeHolder) {
                 this.placeHolder = placeHolder;
@@ -407,6 +425,7 @@ public class PushDeviceNotificationRequest extends Request {
             }
 
             /**
+             * <p>Target information for message push.</p>
              * <p>This parameter is required.</p>
              */
             public Builder sendTarget(SendTarget sendTarget) {

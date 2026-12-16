@@ -54,7 +54,10 @@ public class PushDeviceNotificationResponseBody extends TeaModel {
         } 
 
         /**
-         * requestId.
+         * <p>request ID</p>
+         * 
+         * <strong>example:</strong>
+         * <p>908FA068-529C-0C20-8DB5-63B0EF7CFF1F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

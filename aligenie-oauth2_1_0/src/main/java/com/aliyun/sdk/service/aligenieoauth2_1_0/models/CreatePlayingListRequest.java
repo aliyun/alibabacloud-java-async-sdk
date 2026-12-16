@@ -75,6 +75,7 @@ public class CreatePlayingListRequest extends Request {
         } 
 
         /**
+         * <p>Device identification information</p>
          * <p>This parameter is required.</p>
          */
         public Builder deviceInfo(DeviceInfo deviceInfo) {
@@ -85,6 +86,7 @@ public class CreatePlayingListRequest extends Request {
         }
 
         /**
+         * <p>Business parameters</p>
          * <p>This parameter is required.</p>
          */
         public Builder openCreatePlayingListRequest(OpenCreatePlayingListRequest openCreatePlayingListRequest) {
@@ -197,6 +199,7 @@ public class CreatePlayingListRequest extends Request {
             } 
 
             /**
+             * <p>The value corresponding to the encoding type. Enter the Project ID of the product&quot;s project here. You can view it in the Tmall Genie AI Platform console.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -208,6 +211,7 @@ public class CreatePlayingListRequest extends Request {
             }
 
             /**
+             * <p>Encoding type. Enter UC_CLIENT_ID here.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -219,6 +223,7 @@ public class CreatePlayingListRequest extends Request {
             }
 
             /**
+             * <p>Device ID. Enter the value of deviceOpenId or deviceUnionId.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -230,6 +235,7 @@ public class CreatePlayingListRequest extends Request {
             }
 
             /**
+             * <p>Type of device ID: OPEN_ID: The default device ID identity. UNION_ID: Device ID identity at the organization dimension. You must request an organization in advance on the Open Platform.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -241,7 +247,10 @@ public class CreatePlayingListRequest extends Request {
             }
 
             /**
-             * OrganizationId.
+             * <p>Organization ID. This parameter is required if IdType is UNION_ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder organizationId(String organizationId) {
                 this.organizationId = organizationId;
@@ -310,6 +319,8 @@ public class CreatePlayingListRequest extends Request {
             } 
 
             /**
+             * <p>Third-party ID.</p>
+             * <p>If the item is content, this is the content ID. If the item is an album, this is the album ID.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -321,6 +332,7 @@ public class CreatePlayingListRequest extends Request {
             }
 
             /**
+             * <p>Source</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -458,6 +470,8 @@ public class CreatePlayingListRequest extends Request {
             } 
 
             /**
+             * <p>List of playback content.</p>
+             * <p>If the content type is &quot;content&quot;, multiple items are supported. If the content type is &quot;album&quot;, only the first item takes effect.</p>
              * <p>This parameter is required.</p>
              */
             public Builder contentList(java.util.List<ContentList> contentList) {
@@ -466,6 +480,8 @@ public class CreatePlayingListRequest extends Request {
             }
 
             /**
+             * <p>Content type for playback.</p>
+             * <p>Values: &quot;content&quot; for content, &quot;album&quot; for album, &quot;collect&quot; for playlist.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -477,7 +493,10 @@ public class CreatePlayingListRequest extends Request {
             }
 
             /**
-             * ExtendInfo.
+             * <p>Extension information</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder extendInfo(java.util.Map<String, ?> extendInfo) {
                 this.extendInfo = extendInfo;
@@ -485,7 +504,11 @@ public class CreatePlayingListRequest extends Request {
             }
 
             /**
-             * Index.
+             * <p>Playback index</p>
+             * <p>Can be empty. Default value is 0, indicating playback starts from the beginning.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder index(Integer index) {
                 this.index = index;
@@ -493,7 +516,10 @@ public class CreatePlayingListRequest extends Request {
             }
 
             /**
-             * NeedAlbumContinued.
+             * <p>Indicates whether album playback should continue from the last position. For example, if the last session stopped at episode 5, playback resumes from episode 5. Default value is true.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder needAlbumContinued(Boolean needAlbumContinued) {
                 this.needAlbumContinued = needAlbumContinued;
@@ -501,7 +527,11 @@ public class CreatePlayingListRequest extends Request {
             }
 
             /**
-             * PlayFrom.
+             * <p>Source of playback, the UUID for configuring playback control capabilities.</p>
+             * <p>Can be empty. Default value is &quot;default&quot;.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>default</p>
              */
             public Builder playFrom(String playFrom) {
                 this.playFrom = playFrom;
@@ -509,7 +539,11 @@ public class CreatePlayingListRequest extends Request {
             }
 
             /**
-             * PlayMode.
+             * <p>Playback pattern</p>
+             * <p>List loop: Repeat; Shuffle: Shuffle; Single track loop: RepeatOne; Sequential playback: Normal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Normal</p>
              */
             public Builder playMode(String playMode) {
                 this.playMode = playMode;

@@ -54,7 +54,10 @@ public class ExecuteSmartHomeSceneResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>Request ID</p>
+         * 
+         * <strong>example:</strong>
+         * <p>435CF567-12DC-5761-AFA8-650774502E2D</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

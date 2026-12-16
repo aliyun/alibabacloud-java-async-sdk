@@ -67,7 +67,10 @@ public class GetUserPhoneResponseBody extends TeaModel {
         } 
 
         /**
-         * Phone.
+         * <p>Phone number attached to the Tmall Genie user</p>
+         * 
+         * <strong>example:</strong>
+         * <p>18612345678</p>
          */
         public Builder phone(String phone) {
             this.phone = phone;

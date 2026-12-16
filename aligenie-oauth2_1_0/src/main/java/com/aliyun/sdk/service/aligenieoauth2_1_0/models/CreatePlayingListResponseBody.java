@@ -54,7 +54,10 @@ public class CreatePlayingListResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>Request ID</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10002398812</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
