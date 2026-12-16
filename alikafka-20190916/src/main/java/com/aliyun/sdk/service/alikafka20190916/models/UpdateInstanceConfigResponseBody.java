@@ -93,7 +93,7 @@ public class UpdateInstanceConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. A value of 200 indicates that the call was successful.</p>
+         * <p>The status code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -115,7 +115,7 @@ public class UpdateInstanceConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>4B6D821D-7F67-4CAA-9E13-A5A997C35***</p>

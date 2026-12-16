@@ -106,7 +106,7 @@ public class UpgradePrePayOrderResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code. A value of 200 indicates success.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class UpgradePrePayOrderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
          * <p>operation success.</p>

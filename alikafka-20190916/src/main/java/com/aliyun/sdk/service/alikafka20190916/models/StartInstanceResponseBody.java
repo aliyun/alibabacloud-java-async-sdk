@@ -93,7 +93,7 @@ public class StartInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. A value of 200 indicates that the request was successful.</p>
+         * <p>The return code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -126,7 +126,7 @@ public class StartInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful.</p>
+         * <p>Indicates whether the request was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

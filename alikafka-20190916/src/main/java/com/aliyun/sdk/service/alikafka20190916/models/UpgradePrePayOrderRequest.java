@@ -215,7 +215,7 @@ public class UpgradePrePayOrderRequest extends Request {
         } 
 
         /**
-         * <p>The Confluent component configurations.</p>
+         * <p>The configurations of Confluent components.</p>
          */
         public Builder confluentConfig(ConfluentConfig confluentConfig) {
             String confluentConfigShrink = shrink(confluentConfig, "ConfluentConfig", "json");
@@ -227,13 +227,13 @@ public class UpgradePrePayOrderRequest extends Request {
         /**
          * <p>The disk capacity.</p>
          * <ul>
-         * <li><p>The disk capacity that you specify must be greater than or equal to the current disk capacity of the instance.</p>
+         * <li><p>The specified disk capacity must be greater than or equal to the current disk capacity of the instance.</p>
          * </li>
-         * <li><p>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+         * <li><p>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
          * </li>
          * </ul>
          * <blockquote>
-         * <p>If you upgrade a Confluent instance, you do not need to specify this parameter. This parameter is required for subscription instances.</p>
+         * <p>If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -246,17 +246,17 @@ public class UpgradePrePayOrderRequest extends Request {
         }
 
         /**
-         * <p>The public network traffic.</p>
+         * <p>The Internet traffic.</p>
          * <ul>
-         * <li><p>The public network traffic that you specify must be greater than or equal to the current public network traffic of the instance.</p>
+         * <li><p>The specified Internet traffic must be greater than or equal to the current Internet traffic of the instance.</p>
          * </li>
-         * <li><p>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+         * <li><p>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
          * </li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>If <strong>EipModel</strong> is set to <strong>true</strong>, the value of <strong>EipMax</strong> must be greater than 0.</li>
-         * <li>If <strong>EipModel</strong> is set to <strong>false</strong>, the value of <strong>EipMax</strong> must be <strong>0</strong>.</li>
+         * <li>If <strong>EipModel</strong> is set to <strong>true</strong>, <strong>EipMax</strong> must be greater than 0.</li>
+         * <li>If <strong>EipModel</strong> is set to <strong>false</strong>, <strong>EipMax</strong> must be set to <strong>0</strong>.</li>
          * </ul>
          * </blockquote>
          * 
@@ -270,15 +270,15 @@ public class UpgradePrePayOrderRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether public network access is required. Valid values:</p>
+         * <p>Specifies whether to enable Internet access. Valid values:</p>
          * <ul>
-         * <li><p>true: Public network access is required.</p>
+         * <li><p>true: Enable Internet access.</p>
          * </li>
-         * <li><p>false: Public network access is not required.</p>
+         * <li><p>false: Disable Internet access.</p>
          * </li>
          * </ul>
          * <blockquote>
-         * <p>If you upgrade a Confluent instance, you do not need to specify this parameter. This parameter is required for subscription instances.</p>
+         * <p>If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -306,11 +306,11 @@ public class UpgradePrePayOrderRequest extends Request {
         /**
          * <p>The peak traffic (not recommended).</p>
          * <ul>
-         * <li><p>The peak traffic that you specify must be greater than or equal to the current peak traffic of the instance.</p>
+         * <li><p>The specified peak traffic must be greater than or equal to the current peak traffic of the instance.</p>
          * </li>
-         * <li><p>You must specify one of peak traffic and traffic specification. If you specify both, the traffic specification takes precedence. Specify only the traffic specification.</p>
+         * <li><p>You must specify either the peak traffic or the traffic specification. If you specify both, the traffic specification takes precedence. We recommend that you specify only the traffic specification.</p>
          * </li>
-         * <li><p>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+         * <li><p>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
          * </li>
          * </ul>
          * 
@@ -326,15 +326,15 @@ public class UpgradePrePayOrderRequest extends Request {
         /**
          * <p>The traffic specification (recommended).</p>
          * <ul>
-         * <li><p>The traffic specification that you specify must be greater than or equal to the current traffic specification of the instance.</p>
+         * <li><p>The specified traffic specification must be greater than or equal to the current traffic specification of the instance.</p>
          * </li>
-         * <li><p>You must specify one of peak traffic and traffic specification. If you specify both, the traffic specification takes precedence. Specify only the traffic specification.</p>
+         * <li><p>You must specify either the peak traffic or the traffic specification. If you specify both, the traffic specification takes precedence. We recommend that you specify only the traffic specification.</p>
          * </li>
-         * <li><p>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+         * <li><p>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
          * </li>
          * </ul>
          * <blockquote>
-         * <p>If you upgrade a Confluent instance, you do not need to specify this parameter. This parameter is required for subscription instances.</p>
+         * <p>If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -347,11 +347,11 @@ public class UpgradePrePayOrderRequest extends Request {
         }
 
         /**
-         * <p>The billing type. Valid values:</p>
+         * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: subscription.</p>
+         * <li><p><strong>0</strong>: Subscription</p>
          * </li>
-         * <li><p><strong>4</strong>: Confluent series subscription.</p>
+         * <li><p><strong>4</strong>: Subscription for Confluent series</p>
          * </li>
          * </ul>
          * 
@@ -367,15 +367,15 @@ public class UpgradePrePayOrderRequest extends Request {
         /**
          * <p>The number of partitions (recommended).</p>
          * <ul>
-         * <li><p>You must specify one of the number of partitions and the topic specification. Specify only the number of partitions.</p>
+         * <li><p>You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.</p>
          * </li>
-         * <li><p>If you specify both the number of partitions and the topic specification, the system validates whether the number of partitions and the topic specification are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is made based on the number of partitions.</p>
+         * <li><p>If you specify both the number of partitions and the topic specification, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is based on the number of partitions.</p>
          * </li>
-         * <li><p>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+         * <li><p>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
          * </li>
          * </ul>
          * <blockquote>
-         * <p>If you upgrade a Confluent instance, you do not need to specify this parameter. This parameter is required for subscription instances.</p>
+         * <p>If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -401,24 +401,24 @@ public class UpgradePrePayOrderRequest extends Request {
         }
 
         /**
-         * <p>The specification type.</p>
+         * <p>The edition type.</p>
          * <p>Valid values for ApsaraMQ for Kafka instances:</p>
          * <ul>
-         * <li><p><strong>normal</strong>: Standard Edition (shared throughput)</p>
+         * <li><p><strong>normal</strong>: Standard Edition (High Write)</p>
          * </li>
-         * <li><p><strong>professional</strong>: Professional Edition (shared throughput)</p>
+         * <li><p><strong>professional</strong>: Professional Edition (High Write)</p>
          * </li>
-         * <li><p><strong>professionalForHighRead</strong>: Professional Edition (shared read)</p>
+         * <li><p><strong>professionalForHighRead</strong>: Professional Edition (High Read)</p>
          * </li>
          * </ul>
          * <p>Valid values for Confluent instances:</p>
          * <ul>
-         * <li><p><strong>professional</strong>: Professional Edition.</p>
+         * <li><p><strong>professional</strong>: Professional Edition</p>
          * </li>
-         * <li><p><strong>enterprise</strong>: Enterprise Edition.</p>
+         * <li><p><strong>enterprise</strong>: Enterprise Edition</p>
          * </li>
          * </ul>
-         * <p>Downgrading an instance from Professional Edition to Standard Edition is not supported. For more information about the specification types, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+         * <p>You cannot downgrade an instance from Professional Edition to Standard Edition. For more information about the preceding edition types, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>professional</p>
@@ -432,13 +432,13 @@ public class UpgradePrePayOrderRequest extends Request {
         /**
          * <p>The number of topics (not recommended).</p>
          * <ul>
-         * <li><p>You must specify one of the number of partitions and the topic specification. Specify only the number of partitions.</p>
+         * <li><p>You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.</p>
          * </li>
-         * <li><p>If you specify both the number of partitions and the topic specification, the system validates whether the number of partitions and the topic specification are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is made based on the number of partitions.</p>
+         * <li><p>If you specify both the number of partitions and the topic specification, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is based on the number of partitions.</p>
          * </li>
-         * <li><p>The default value varies based on the traffic specification. Additional fees are charged if the value exceeds the default value.</p>
+         * <li><p>The default value varies based on the traffic specification. If the number of topics exceeds the default value, you are charged extra fees.</p>
          * </li>
-         * <li><p>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+         * <li><p>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
          * </li>
          * </ul>
          * 
@@ -550,7 +550,10 @@ public class UpgradePrePayOrderRequest extends Request {
             } 
 
             /**
-             * Cu.
+             * <p>The number of CPU cores for the ksqlDB component.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder cu(Integer cu) {
                 this.cu = cu;
@@ -558,7 +561,10 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * InternalId.
+             * <p>The internal ID of the ksqlDB component.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder internalId(String internalId) {
                 this.internalId = internalId;
@@ -566,7 +572,10 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * Replica.
+             * <p>The number of replicas for the ksqlDB component.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder replica(Integer replica) {
                 this.replica = replica;
@@ -574,7 +583,10 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * Storage.
+             * <p>The disk capacity of the ksqlDB component. Unit: GB.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
              */
             public Builder storage(Integer storage) {
                 this.storage = storage;
@@ -582,7 +594,10 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * Type.
+             * <p>The type of the ksqlDB component.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>byTopic</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -949,7 +964,7 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * <p>The number of CPU cores for the ControlCenter component.</p>
+             * <p>The number of CPU cores for the Control Center component.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -960,7 +975,7 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * <p>The number of replicas for the ControlCenter component.</p>
+             * <p>The number of replicas for the Control Center component.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -971,7 +986,7 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * <p>The disk capacity of the ControlCenter component. Unit: GB.</p>
+             * <p>The disk capacity of the Control Center component. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>300</p>
@@ -982,7 +997,7 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * <p>The number of CPU cores for the Kafka Broker.</p>
+             * <p>The number of CPU cores for Kafka brokers.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -993,7 +1008,7 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * <p>The number of replicas for the Kafka Broker.</p>
+             * <p>The number of replicas for Kafka brokers.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1004,7 +1019,7 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * <p>The number of CPU cores for the KafkaRestProxy component.</p>
+             * <p>The number of CPU cores for the Kafka REST Proxy component.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -1015,7 +1030,7 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * <p>The number of replicas for the KafkaRestProxy component.</p>
+             * <p>The number of replicas for the Kafka REST Proxy component.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1026,7 +1041,7 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * <p>The disk capacity of the Kafka Broker. Unit: GB.</p>
+             * <p>The disk capacity of Kafka brokers. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>800</p>
@@ -1037,7 +1052,10 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * KraftControllerCU.
+             * <p>The target number of CPU cores for each KRaft controller node in an existing KRaft mode instance. The value cannot be less than the current configuration and can be up to 20. When you change the specifications, you must retain the current metadata component mode of the instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder kraftControllerCU(Integer kraftControllerCU) {
                 this.kraftControllerCU = kraftControllerCU;
@@ -1045,7 +1063,10 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * KraftControllerReplica.
+             * <p>The number of replicas for the KRaft controller component.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder kraftControllerReplica(Integer kraftControllerReplica) {
                 this.kraftControllerReplica = kraftControllerReplica;
@@ -1053,7 +1074,10 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * KraftControllerStorage.
+             * <p>The disk capacity of the KRaft controller component. Unit: GB.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder kraftControllerStorage(Integer kraftControllerStorage) {
                 this.kraftControllerStorage = kraftControllerStorage;
@@ -1061,7 +1085,7 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * <p>The number of CPU cores for the KsqlDB component.</p>
+             * <p>The number of CPU cores for the ksqlDB component.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -1072,7 +1096,10 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * KsqlList.
+             * <p>The resource configuration list for the ksqlDB component.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[{&quot;Cu&quot;:2,&quot;InternalId&quot;:&quot;0&quot;,&quot;Replica&quot;:2,&quot;Storage&quot;:20,&quot;Type&quot;:&quot;byTopic&quot;}]</p>
              */
             public Builder ksqlList(java.util.List<KsqlList> ksqlList) {
                 this.ksqlList = ksqlList;
@@ -1080,7 +1107,7 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * <p>The number of replicas for the KsqlDB component.</p>
+             * <p>The number of replicas for the ksqlDB component.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1091,7 +1118,7 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * <p>The disk capacity of the KsqlDB component. Unit: GB.</p>
+             * <p>The disk capacity of the ksqlDB component. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1102,7 +1129,7 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * <p>The number of CPU cores for the SchemaRegistry component.</p>
+             * <p>The number of CPU cores for the Schema Registry component.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1113,7 +1140,7 @@ public class UpgradePrePayOrderRequest extends Request {
             }
 
             /**
-             * <p>The number of replicas for the SchemaRegistry component.</p>
+             * <p>The number of replicas for the Schema Registry component.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>

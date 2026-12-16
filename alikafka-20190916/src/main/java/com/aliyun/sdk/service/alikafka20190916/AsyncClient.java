@@ -372,7 +372,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>The request frequency is limited to 2 queries per second (QPS) for each user.</p>
+     * <p>The rate limit per user is 2 QPS.</p>
      * </blockquote>
      * 
      * @param request the request parameters of StartInstance  StartInstanceRequest
@@ -423,8 +423,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2><strong>Permission information</strong></h2>
-     * <p>RAM users must obtain authorization before they can call the <strong>UpdateInstanceConfig</strong> operation. For more information, see <a href="https://help.aliyun.com/document_detail/185815.html">RAM access policies</a>.</p>
+     * <h2><strong>Authorization</strong></h2>
+     * <p>Resource Access Management (RAM) users must be authorized before they can invoke the <strong>UpdateInstanceConfig</strong> operation. For more information about authorization, see <a href="https://help.aliyun.com/document_detail/185815.html">RAM access policy</a>.</p>
      * <table>
      * <thead>
      * <tr>
@@ -488,7 +488,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing method and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
      * 
      * @param request the request parameters of UpgradePrePayOrder  UpgradePrePayOrderRequest
      * @return UpgradePrePayOrderResponse
