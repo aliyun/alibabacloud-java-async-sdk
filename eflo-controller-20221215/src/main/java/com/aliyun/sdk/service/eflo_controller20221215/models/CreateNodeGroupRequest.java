@@ -161,6 +161,111 @@ public class CreateNodeGroupRequest extends Request {
      *
      * <p>CreateNodeGroupRequest</p>
      */
+    public static class NetworkInterface extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("NetworkInterfaceTrafficMode")
+        private String networkInterfaceTrafficMode;
+
+        @com.aliyun.core.annotation.NameInMap("NetworkInterfaceType")
+        private String networkInterfaceType;
+
+        @com.aliyun.core.annotation.NameInMap("QueuePairNumber")
+        private Integer queuePairNumber;
+
+        private NetworkInterface(Builder builder) {
+            this.networkInterfaceTrafficMode = builder.networkInterfaceTrafficMode;
+            this.networkInterfaceType = builder.networkInterfaceType;
+            this.queuePairNumber = builder.queuePairNumber;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static NetworkInterface create() {
+            return builder().build();
+        }
+
+        /**
+         * @return networkInterfaceTrafficMode
+         */
+        public String getNetworkInterfaceTrafficMode() {
+            return this.networkInterfaceTrafficMode;
+        }
+
+        /**
+         * @return networkInterfaceType
+         */
+        public String getNetworkInterfaceType() {
+            return this.networkInterfaceType;
+        }
+
+        /**
+         * @return queuePairNumber
+         */
+        public Integer getQueuePairNumber() {
+            return this.queuePairNumber;
+        }
+
+        public static final class Builder {
+            private String networkInterfaceTrafficMode; 
+            private String networkInterfaceType; 
+            private Integer queuePairNumber; 
+
+            private Builder() {
+            } 
+
+            private Builder(NetworkInterface model) {
+                this.networkInterfaceTrafficMode = model.networkInterfaceTrafficMode;
+                this.networkInterfaceType = model.networkInterfaceType;
+                this.queuePairNumber = model.queuePairNumber;
+            } 
+
+            /**
+             * <p>The traffic mode of the network interface. Valid values: Standard: uses the TCP traffic mode (default). HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA traffic mode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Standard</p>
+             */
+            public Builder networkInterfaceTrafficMode(String networkInterfaceTrafficMode) {
+                this.networkInterfaceTrafficMode = networkInterfaceTrafficMode;
+                return this;
+            }
+
+            /**
+             * <p>The type of elastic network interfaces (ENIs). Valid value: Primary: primary network interface controller (NIC).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Primary</p>
+             */
+            public Builder networkInterfaceType(String networkInterfaceType) {
+                this.networkInterfaceType = networkInterfaceType;
+                return this;
+            }
+
+            /**
+             * <p>The number of queue pairs for the RDMA network interface. If you want to attach multiple RDMA network interfaces to the instance, we recommend that you manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the number of network interfaces you plan to use. Make sure that the total number of queue pairs for all network interfaces does not exceed the maximum value allowed for the instance type. Call the DescribeNodeType operation to view the upper limit of the instance type. Note: This parameter takes effect only when NetworkInterfaceTrafficMode is set to HighPerformance. If you do not specify this parameter, the primary network interface uses the maximum number of queue pairs allowed for the instance type, which is 120.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>80</p>
+             */
+            public Builder queuePairNumber(Integer queuePairNumber) {
+                this.queuePairNumber = queuePairNumber;
+                return this;
+            }
+
+            public NetworkInterface build() {
+                return new NetworkInterface(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateNodeGroupRequest} extends {@link TeaModel}
+     *
+     * <p>CreateNodeGroupRequest</p>
+     */
     public static class SystemDisk extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Category")
         private String category;
@@ -247,9 +352,9 @@ public class CreateNodeGroupRequest extends Request {
             } 
 
             /**
-             * <p>The cloud disk type. Valid values:</p>
+             * <p>The category of the cloud disk. Valid values:</p>
              * <ul>
-             * <li>cloud_essd: ESSD.</li>
+             * <li>cloud_essd: ESSD cloud disk (not standard SSD).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -271,7 +376,7 @@ public class CreateNodeGroupRequest extends Request {
              * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk uses the key of the account that receives the shared image.</p>
              * </blockquote>
              * <blockquote>
-             * <p>System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.</p>
+             * <p>System cloud disk encryption during instance creation is not supported in China (Hong Kong) Zone D and Singapore Zone A.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -283,12 +388,12 @@ public class CreateNodeGroupRequest extends Request {
             }
 
             /**
-             * <p>The KMS key ID corresponding to the system cloud disk.</p>
-             * <p>If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+             * <p>The KMS key ID for the system cloud disk.</p>
+             * <p>If the Encrypted Settings is true but KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
              * <ul>
              * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
              * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
-             * <li>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
+             * <li>If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.</li>
              * <li>In other cases, the service key is used by default.</li>
              * </ul>
              * 
@@ -301,10 +406,10 @@ public class CreateNodeGroupRequest extends Request {
             }
 
             /**
-             * <p>The performance level of the ESSD when used as the system cloud disk. Valid values:</p>
+             * <p>The performance level Settings of the ESSD cloud disk used as the system cloud disk. Note that this applies to ESSD rather than standard SSD. Valid values:</p>
              * <ul>
-             * <li>PL0: Up to 10,000 random read/write IOPS per disk.</li>
-             * <li>PL1: Up to 50,000 random read/write IOPS per disk.</li>
+             * <li>PL0: A single disk can deliver up to 10,000 random read/write IOPS.</li>
+             * <li>PL1: A single disk can deliver up to 50,000 random read/write IOPS.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -316,7 +421,7 @@ public class CreateNodeGroupRequest extends Request {
             }
 
             /**
-             * <p>The size of the system cloud disk. Unit: GB.</p>
+             * <p>The size of the cloud disk. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -361,6 +466,9 @@ public class CreateNodeGroupRequest extends Request {
         @com.aliyun.core.annotation.Validation(required = true)
         private String machineType;
 
+        @com.aliyun.core.annotation.NameInMap("NetworkInterface")
+        private java.util.List<NetworkInterface> networkInterface;
+
         @com.aliyun.core.annotation.NameInMap("NodeGroupDescription")
         private String nodeGroupDescription;
 
@@ -388,6 +496,7 @@ public class CreateNodeGroupRequest extends Request {
             this.keyPairName = builder.keyPairName;
             this.loginPassword = builder.loginPassword;
             this.machineType = builder.machineType;
+            this.networkInterface = builder.networkInterface;
             this.nodeGroupDescription = builder.nodeGroupDescription;
             this.nodeGroupName = builder.nodeGroupName;
             this.ramRoleName = builder.ramRoleName;
@@ -447,6 +556,13 @@ public class CreateNodeGroupRequest extends Request {
         }
 
         /**
+         * @return networkInterface
+         */
+        public java.util.List<NetworkInterface> getNetworkInterface() {
+            return this.networkInterface;
+        }
+
+        /**
          * @return nodeGroupDescription
          */
         public String getNodeGroupDescription() {
@@ -495,6 +611,7 @@ public class CreateNodeGroupRequest extends Request {
             private String keyPairName; 
             private String loginPassword; 
             private String machineType; 
+            private java.util.List<NetworkInterface> networkInterface; 
             private String nodeGroupDescription; 
             private String nodeGroupName; 
             private String ramRoleName; 
@@ -512,6 +629,7 @@ public class CreateNodeGroupRequest extends Request {
                 this.keyPairName = model.keyPairName;
                 this.loginPassword = model.loginPassword;
                 this.machineType = model.machineType;
+                this.networkInterface = model.networkInterface;
                 this.nodeGroupDescription = model.nodeGroupDescription;
                 this.nodeGroupName = model.nodeGroupName;
                 this.ramRoleName = model.ramRoleName;
@@ -590,6 +708,14 @@ public class CreateNodeGroupRequest extends Request {
             }
 
             /**
+             * <p>The parameters related to the network interface.</p>
+             */
+            public Builder networkInterface(java.util.List<NetworkInterface> networkInterface) {
+                this.networkInterface = networkInterface;
+                return this;
+            }
+
+            /**
              * <p>The description of the node group.</p>
              * 
              * <strong>example:</strong>
@@ -613,7 +739,7 @@ public class CreateNodeGroupRequest extends Request {
             }
 
             /**
-             * <p>The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service. Note: You cannot clear an existing role.</p>
+             * <p>The name of the RAM role for the node. You can call the ListRoles API operation of Resource Access Management (RAM) to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun Intelligent Computing. Note: You cannot clear an existing role.</p>
              * 
              * <strong>example:</strong>
              * <p>xianwen-test-ram-role</p>
@@ -624,7 +750,7 @@ public class CreateNodeGroupRequest extends Request {
             }
 
             /**
-             * <p>The system cloud disk configuration of the node.</p>
+             * <p>The configuration details of the system cloud disk for the node.</p>
              */
             public Builder systemDisk(SystemDisk systemDisk) {
                 this.systemDisk = systemDisk;
@@ -643,7 +769,7 @@ public class CreateNodeGroupRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable vGPU splitting.</p>
+             * <p>Specifies whether to enable GPU virtualization splitting.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>

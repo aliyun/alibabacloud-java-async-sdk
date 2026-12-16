@@ -83,7 +83,7 @@ public class DescribeNodeGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the node group.</p>
+         * <p>The node group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -236,7 +236,7 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The description of the cluster.</p>
+         * <p>The cluster description.</p>
          * 
          * <strong>example:</strong>
          * <p>Standard cluster test</p>
@@ -248,7 +248,7 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The name of the cluster.</p>
+         * <p>The cluster name.</p>
          * 
          * <strong>example:</strong>
          * <p>Standard_Cluster</p>
@@ -260,7 +260,7 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The type of the cluster.</p>
+         * <p>The cluster type.</p>
          * 
          * <strong>example:</strong>
          * <p>Lite</p>
@@ -272,7 +272,7 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The components (software instances).</p>
+         * <p>The components, which are software instances.</p>
          */
         public Builder components(java.util.List<Components> components) {
             String componentsShrink = shrink(components, "Components", "json");
@@ -623,7 +623,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The source cluster subnet for IP addresses.</p>
+             * <p>The cluster subnet from which IP addresses are allocated.</p>
              * 
              * <strong>example:</strong>
              * <p>172.16.0.0/24</p>
@@ -782,7 +782,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The source cluster subnet for IP addresses.</p>
+             * <p>The cluster subnet from which IP addresses are allocated.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.1.0/24</p>
@@ -941,7 +941,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The source cluster subnet for IP addresses.</p>
+             * <p>The cluster subnet from which IP addresses are allocated.</p>
              * 
              * <strong>example:</strong>
              * <p>10.0.0.0/24</p>
@@ -1488,7 +1488,7 @@ public class CreateClusterRequest extends Request {
             } 
 
             /**
-             * <p>The virtual private cloud (VPC) ID.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpd-vfuz6ejv</p>
@@ -1704,7 +1704,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The virtual private cloud (VPC) ID.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-0jl36lqzmc06qogy0t5ll</p>
@@ -1873,7 +1873,7 @@ public class CreateClusterRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable the burst (performance burst) feature.</p>
+             * <p>Specifies whether to enable I/O performance burst.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1884,7 +1884,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The cloud disk category. Valid values:</p>
+             * <p>The cloud disk type. Valid values:</p>
              * <ul>
              * <li>cloud_essd: ESSD.</li>
              * </ul>
@@ -1912,11 +1912,11 @@ public class CreateClusterRequest extends Request {
              * <p>The device name of the data cloud disk. This parameter is used only in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use a full image for scaling:</p>
              * <ul>
              * <li>Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user. The content is consistent with the data cloud disks in the source image.</li>
-             * <li>If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user&quot;s data cloud disk parameters.</li>
-             * <li>If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user&quot;s data cloud disk parameters.</li>
-             * <li>If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the user-specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.</li>
-             * <li>If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the Size of the user-specified data cloud disk is smaller than the Size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: &quot;Data disk Size can not be less than the image data disk snapshot size for Device &quot;/dev/xvdb&quot;&quot;.</li>
-             * <li>The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Paralleled File System (CPFS) is enabled.</li>
+             * <li>If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.</li>
+             * <li>If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.</li>
+             * <li>If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.</li>
+             * <li>If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the size of the user-specified data cloud disk is smaller than the size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device &quot;/dev/xvdb&quot;.</li>
+             * <li>The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Parallel File Storage (CPFS) is enabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1930,12 +1930,12 @@ public class CreateClusterRequest extends Request {
             /**
              * <p>Specifies whether to encrypt the data cloud disk. Valid values:</p>
              * <ul>
-             * <li>true: Encrypts the data cloud disk.</li>
-             * <li>false: Does not encrypt the data cloud disk.</li>
+             * <li>true: The data cloud disk is encrypted.</li>
+             * <li>false: The data cloud disk is not encrypted.</li>
              * </ul>
              * <p>Default value: false.</p>
              * <blockquote>
-             * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.</p>
+             * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice></p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1947,10 +1947,10 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The KMS key ID of the data cloud disk.</p>
-             * <p>If the Encrypted parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+             * <p>The KMS key ID corresponding to the data cloud disk.</p>
+             * <p>If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
              * <ul>
-             * <li>If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
+             * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.</li>
              * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
              * <li>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
              * <li>In other cases, the service key is used by default.</li>
@@ -1965,12 +1965,12 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The performance level of the ESSD used as the data cloud disk. Valid values:</p>
+             * <p>The performance level settings of the ESSD used as the data cloud disk. Valid values:</p>
              * <ul>
-             * <li>PL0: A single disk delivers up to 10,000 random read/write IOPS.</li>
-             * <li>PL1: A single disk delivers up to 50,000 random read/write IOPS.</li>
-             * <li>PL2: A single disk delivers up to 100,000 random read/write IOPS.</li>
-             * <li>PL3: A single disk delivers up to 1,000,000 random read/write IOPS.</li>
+             * <li>PL0: The ESSD delivers up to 10,000 random read/write IOPS.</li>
+             * <li>PL1: The ESSD delivers up to 50,000 random read/write IOPS.</li>
+             * <li>PL2: The ESSD delivers up to 100,000 random read/write IOPS.</li>
+             * <li>PL3: The ESSD delivers up to 1,000,000 random read/write IOPS.</li>
              * </ul>
              * <p>Default value: PL1.</p>
              * 
@@ -1983,7 +1983,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The read/write IOPS of the provisioned performance for a single ESSD AutoPL cloud disk.</p>
+             * <p>The read and write IOPS of the provisioned performance for the ESSD AutoPL cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>10000</p>
@@ -1994,7 +1994,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The disk size. Unit: GiB.</p>
+             * <p>The size of the cloud disk. Unit: GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>180</p>
@@ -2157,7 +2157,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The vSwitch ID in the VPC.</p>
+             * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp1xn9iq3s3p8218c4qu4</p>
@@ -2168,7 +2168,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The virtual private cloud (VPC) ID.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-uf689skpx56nk7yfw0jhy</p>
@@ -2180,6 +2180,111 @@ public class CreateClusterRequest extends Request {
 
             public HyperNodes build() {
                 return new HyperNodes(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateClusterRequest} extends {@link TeaModel}
+     *
+     * <p>CreateClusterRequest</p>
+     */
+    public static class NetworkInterface extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("NetworkInterfaceTrafficMode")
+        private String networkInterfaceTrafficMode;
+
+        @com.aliyun.core.annotation.NameInMap("NetworkInterfaceType")
+        private String networkInterfaceType;
+
+        @com.aliyun.core.annotation.NameInMap("QueuePairNumber")
+        private Integer queuePairNumber;
+
+        private NetworkInterface(Builder builder) {
+            this.networkInterfaceTrafficMode = builder.networkInterfaceTrafficMode;
+            this.networkInterfaceType = builder.networkInterfaceType;
+            this.queuePairNumber = builder.queuePairNumber;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static NetworkInterface create() {
+            return builder().build();
+        }
+
+        /**
+         * @return networkInterfaceTrafficMode
+         */
+        public String getNetworkInterfaceTrafficMode() {
+            return this.networkInterfaceTrafficMode;
+        }
+
+        /**
+         * @return networkInterfaceType
+         */
+        public String getNetworkInterfaceType() {
+            return this.networkInterfaceType;
+        }
+
+        /**
+         * @return queuePairNumber
+         */
+        public Integer getQueuePairNumber() {
+            return this.queuePairNumber;
+        }
+
+        public static final class Builder {
+            private String networkInterfaceTrafficMode; 
+            private String networkInterfaceType; 
+            private Integer queuePairNumber; 
+
+            private Builder() {
+            } 
+
+            private Builder(NetworkInterface model) {
+                this.networkInterfaceTrafficMode = model.networkInterfaceTrafficMode;
+                this.networkInterfaceType = model.networkInterfaceType;
+                this.queuePairNumber = model.queuePairNumber;
+            } 
+
+            /**
+             * <p>The traffic mode of the network interface. Valid values: Standard: uses the TCP traffic mode (default). HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA traffic mode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Standard</p>
+             */
+            public Builder networkInterfaceTrafficMode(String networkInterfaceTrafficMode) {
+                this.networkInterfaceTrafficMode = networkInterfaceTrafficMode;
+                return this;
+            }
+
+            /**
+             * <p>The type of elastic network interfaces (ENIs). Valid values: Primary: primary network interface controller (NIC).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Primary</p>
+             */
+            public Builder networkInterfaceType(String networkInterfaceType) {
+                this.networkInterfaceType = networkInterfaceType;
+                return this;
+            }
+
+            /**
+             * <p>The number of queue pairs for the RDMA network interface at the node level. To attach multiple RDMA network interfaces to an instance, manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the number of network interfaces you plan to use. Ensure that the total number of queue pairs across all network interfaces does not exceed the maximum value allowed for the instance type. Call the DescribeNodeType operation to view the upper limit for the instance type. Note: This parameter takes effect only when NetworkInterfaceTrafficMode is set to HighPerformance. If you do not specify this parameter, the primary network interface uses the maximum number of queue pairs allowed for the instance type, which is 120.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>120</p>
+             */
+            public Builder queuePairNumber(Integer queuePairNumber) {
+                this.queuePairNumber = queuePairNumber;
+                return this;
+            }
+
+            public NetworkInterface build() {
+                return new NetworkInterface(this);
             } 
 
         } 
@@ -2329,7 +2434,7 @@ public class CreateClusterRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable the burst (performance burst) feature.</p>
+             * <p>Specifies whether to enable I/O performance burst.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -2340,7 +2445,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The disk category.</p>
+             * <p>The cloud disk type.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_essd</p>
@@ -2365,11 +2470,11 @@ public class CreateClusterRequest extends Request {
              * <p>The device name of the data cloud disk. This parameter is used only in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use a full image for scaling:</p>
              * <ul>
              * <li>Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user. The content is consistent with the data cloud disks in the source image.</li>
-             * <li>If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user&quot;s data cloud disk parameters.</li>
-             * <li>If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user&quot;s data cloud disk parameters.</li>
-             * <li>If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the user-specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.</li>
-             * <li>If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the Size of the user-specified data cloud disk is smaller than the Size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: &quot;Data disk Size can not be less than the image data disk snapshot size for Device &quot;/dev/xvdb&quot;&quot;.</li>
-             * <li>The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Paralleled File System (CPFS) is enabled.</li>
+             * <li>If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.</li>
+             * <li>If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.</li>
+             * <li>If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.</li>
+             * <li>If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the size of the user-specified data cloud disk is smaller than the size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device &quot;/dev/xvdb&quot;.</li>
+             * <li>The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Parallel File Storage (CPFS) is enabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2383,12 +2488,12 @@ public class CreateClusterRequest extends Request {
             /**
              * <p>Specifies whether to encrypt the data cloud disk. Valid values:</p>
              * <ul>
-             * <li>true: Encrypts the data cloud disk.</li>
-             * <li>false: Does not encrypt the data cloud disk.</li>
+             * <li>true: The data cloud disk is encrypted.</li>
+             * <li>false: The data cloud disk is not encrypted.</li>
              * </ul>
              * <p>Default value: false.</p>
              * <blockquote>
-             * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.</p>
+             * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice></p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2400,10 +2505,10 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The KMS key ID of the data cloud disk.</p>
-             * <p>If the Encrypted parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+             * <p>The KMS key ID corresponding to the data cloud disk.</p>
+             * <p>If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
              * <ul>
-             * <li>If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
+             * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.</li>
              * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
              * <li>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
              * <li>In other cases, the service key is used by default.</li>
@@ -2440,7 +2545,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The disk size.</p>
+             * <p>The size of the cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -2614,7 +2719,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The virtual private cloud (VPC) ID.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-0jlasms92fdxqd3wlf8ny</p>
@@ -2723,7 +2828,7 @@ public class CreateClusterRequest extends Request {
             } 
 
             /**
-             * <p>The cloud disk category. Valid values:</p>
+             * <p>The cloud disk type. Valid values:</p>
              * <ul>
              * <li>cloud_essd: ESSD.</li>
              * </ul>
@@ -2739,12 +2844,12 @@ public class CreateClusterRequest extends Request {
             /**
              * <p>Specifies whether to encrypt the system cloud disk. Valid values:</p>
              * <ul>
-             * <li>true: Encrypts the system cloud disk.</li>
-             * <li>false: Does not encrypt the system cloud disk.</li>
+             * <li>true: The system cloud disk is encrypted.</li>
+             * <li>false: The system cloud disk is not encrypted.</li>
              * </ul>
              * <p>Default value: false.</p>
              * <blockquote>
-             * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.</p>
+             * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice></p>
              * </blockquote>
              * <blockquote>
              * <p>System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.</p>
@@ -2759,10 +2864,10 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The KMS key ID of the system cloud disk.</p>
-             * <p>If the Encrypted parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+             * <p>The KMS key ID corresponding to the system cloud disk.</p>
+             * <p>If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
              * <ul>
-             * <li>If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
+             * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.</li>
              * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
              * <li>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
              * <li>In other cases, the service key is used by default.</li>
@@ -2777,10 +2882,10 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The performance level of the ESSD used as the system cloud disk. Valid values:</p>
+             * <p>The performance level settings of the ESSD used as the system cloud disk. Valid values:</p>
              * <ul>
-             * <li>PL0: A single disk delivers up to 10,000 random read/write IOPS.</li>
-             * <li>PL1: A single disk delivers up to 50,000 random read/write IOPS.</li>
+             * <li>PL0: The ESSD delivers up to 10,000 random read/write IOPS.</li>
+             * <li>PL1: The ESSD delivers up to 50,000 random read/write IOPS.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2792,7 +2897,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The size of the system cloud disk. Unit: GB.</p>
+             * <p>The size of the cloud disk. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>9999</p>
@@ -2834,6 +2939,9 @@ public class CreateClusterRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("MachineType")
         private String machineType;
 
+        @com.aliyun.core.annotation.NameInMap("NetworkInterface")
+        private java.util.List<NetworkInterface> networkInterface;
+
         @com.aliyun.core.annotation.NameInMap("NodeGroupDescription")
         private String nodeGroupDescription;
 
@@ -2866,6 +2974,7 @@ public class CreateClusterRequest extends Request {
             this.keyPairName = builder.keyPairName;
             this.loginPassword = builder.loginPassword;
             this.machineType = builder.machineType;
+            this.networkInterface = builder.networkInterface;
             this.nodeGroupDescription = builder.nodeGroupDescription;
             this.nodeGroupName = builder.nodeGroupName;
             this.nodes = builder.nodes;
@@ -2924,6 +3033,13 @@ public class CreateClusterRequest extends Request {
          */
         public String getMachineType() {
             return this.machineType;
+        }
+
+        /**
+         * @return networkInterface
+         */
+        public java.util.List<NetworkInterface> getNetworkInterface() {
+            return this.networkInterface;
         }
 
         /**
@@ -2989,6 +3105,7 @@ public class CreateClusterRequest extends Request {
             private String keyPairName; 
             private String loginPassword; 
             private String machineType; 
+            private java.util.List<NetworkInterface> networkInterface; 
             private String nodeGroupDescription; 
             private String nodeGroupName; 
             private java.util.List<Nodes> nodes; 
@@ -3008,6 +3125,7 @@ public class CreateClusterRequest extends Request {
                 this.keyPairName = model.keyPairName;
                 this.loginPassword = model.loginPassword;
                 this.machineType = model.machineType;
+                this.networkInterface = model.networkInterface;
                 this.nodeGroupDescription = model.nodeGroupDescription;
                 this.nodeGroupName = model.nodeGroupName;
                 this.nodes = model.nodes;
@@ -3082,6 +3200,14 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
+             * <p>The network interface parameters.</p>
+             */
+            public Builder networkInterface(java.util.List<NetworkInterface> networkInterface) {
+                this.networkInterface = networkInterface;
+                return this;
+            }
+
+            /**
              * <p>The description of the node group.</p>
              * 
              * <strong>example:</strong>
@@ -3112,7 +3238,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The name of the Resource Access Management (RAM) role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun Intelligent Computing.
+             * <p>The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the role must be Lingjun AI Computing Service.
              * Note: You cannot clear an existing role.</p>
              * 
              * <strong>example:</strong>
@@ -3132,7 +3258,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>The custom executable shell script. The script must be Base64-encoded. The maximum size of the raw data is 16 KB.</p>
+             * <p>The custom executable shell script. The script must be encoded in Base64. The maximum size of the raw data is 16 KB.</p>
              * 
              * <strong>example:</strong>
              * <p>ZWNobyBoZWxsbyBlY3Mh</p>
@@ -3143,7 +3269,7 @@ public class CreateClusterRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable GPU virtualization splitting.</p>
+             * <p>Specifies whether to enable GPU virtualization and splitting.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
