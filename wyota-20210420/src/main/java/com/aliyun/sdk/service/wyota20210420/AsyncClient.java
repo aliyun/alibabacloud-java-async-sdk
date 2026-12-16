@@ -234,6 +234,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListVersionDistributionResponse> listVersionDistribution(ListVersionDistributionRequest request);
 
     /**
+     * @param request the request parameters of ModifyP2pDesktopEgressMode  ModifyP2pDesktopEgressModeRequest
+     * @return ModifyP2pDesktopEgressModeResponse
+     */
+    CompletableFuture<ModifyP2pDesktopEgressModeResponse> modifyP2pDesktopEgressMode(ModifyP2pDesktopEgressModeRequest request);
+
+    /**
      * @param request the request parameters of ModifySdnName  ModifySdnNameRequest
      * @return ModifySdnNameResponse
      */

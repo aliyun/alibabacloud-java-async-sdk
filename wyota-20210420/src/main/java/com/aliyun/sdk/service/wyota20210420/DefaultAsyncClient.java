@@ -650,6 +650,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ModifyP2pDesktopEgressMode  ModifyP2pDesktopEgressModeRequest
+     * @return ModifyP2pDesktopEgressModeResponse
+     */
+    @Override
+    public CompletableFuture<ModifyP2pDesktopEgressModeResponse> modifyP2pDesktopEgressMode(ModifyP2pDesktopEgressModeRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ModifyP2pDesktopEgressMode").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ModifyP2pDesktopEgressModeResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ModifyP2pDesktopEgressModeResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ModifySdnName  ModifySdnNameRequest
      * @return ModifySdnNameResponse
      */
