@@ -107,6 +107,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<AddInstallCodeResponse> addInstallCode(AddInstallCodeRequest request);
 
     /**
+     * @param request the request parameters of AddOrUpdateAutoFixConfig  AddOrUpdateAutoFixConfigRequest
+     * @return AddOrUpdateAutoFixConfigResponse
+     */
+    CompletableFuture<AddOrUpdateAutoFixConfigResponse> addOrUpdateAutoFixConfig(AddOrUpdateAutoFixConfigRequest request);
+
+    /**
      * <b>description</b> :
      * <p>When you call this operation, the service connects to and verifies the target image repository. Make sure that the image repository address is accessible and that the username and password are valid.</p>
      * 
@@ -463,6 +469,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateFileDetectResponse> createFileDetect(CreateFileDetectRequest request);
 
     /**
+     * @param request the request parameters of CreateFileDetectCustomRule  CreateFileDetectCustomRuleRequest
+     * @return CreateFileDetectCustomRuleResponse
+     */
+    CompletableFuture<CreateFileDetectCustomRuleResponse> createFileDetectCustomRule(CreateFileDetectCustomRuleRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Retrieves file upload parameters. If the value of FileExist in the response parameters is true, the file to be checked already exists in the cloud and does not need to be uploaded. You can directly push the file for checking. If the value of FileExist is false, you must use the parameters returned by this operation to upload the file to the specified storage location by using form upload.
      * The form upload service is provided by Object Storage Service (OSS). For more information, see <a href="https://help.aliyun.com/document_detail/84788.html">Form upload</a>.
@@ -744,10 +756,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateUnknownThreatDetectStrategyResponse> createUnknownThreatDetectStrategy(CreateUnknownThreatDetectStrategyRequest request);
 
     /**
+     * @param request the request parameters of CreateUserClaw  CreateUserClawRequest
+     * @return CreateUserClawResponse
+     */
+    CompletableFuture<CreateUserClawResponse> createUserClaw(CreateUserClawRequest request);
+
+    /**
      * @param request the request parameters of CreateUserSetting  CreateUserSettingRequest
      * @return CreateUserSettingResponse
      */
     CompletableFuture<CreateUserSettingResponse> createUserSetting(CreateUserSettingRequest request);
+
+    /**
+     * @param request the request parameters of CreateUserTicket  CreateUserTicketRequest
+     * @return CreateUserTicketResponse
+     */
+    CompletableFuture<CreateUserTicketResponse> createUserTicket(CreateUserTicketRequest request);
 
     /**
      * @param request the request parameters of CreateVirusScanOnceTask  CreateVirusScanOnceTaskRequest
@@ -1120,6 +1144,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteUnknownThreatDetectStrategyResponse> deleteUnknownThreatDetectStrategy(DeleteUnknownThreatDetectStrategyRequest request);
 
     /**
+     * @param request the request parameters of DeleteUserClaw  DeleteUserClawRequest
+     * @return DeleteUserClawResponse
+     */
+    CompletableFuture<DeleteUserClawResponse> deleteUserClaw(DeleteUserClawRequest request);
+
+    /**
      * @param request the request parameters of DeleteVpcHoneyPot  DeleteVpcHoneyPotRequest
      * @return DeleteVpcHoneyPotResponse
      */
@@ -1181,6 +1211,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeAgentlessSensitiveFileByKeyResponse
      */
     CompletableFuture<DescribeAgentlessSensitiveFileByKeyResponse> describeAgentlessSensitiveFileByKey(DescribeAgentlessSensitiveFileByKeyRequest request);
+
+    /**
+     * @param request the request parameters of DescribeAiBomSummary  DescribeAiBomSummaryRequest
+     * @return DescribeAiBomSummaryResponse
+     */
+    CompletableFuture<DescribeAiBomSummaryResponse> describeAiBomSummary(DescribeAiBomSummaryRequest request);
 
     /**
      * @param request the request parameters of DescribeAlarmEventDetail  DescribeAlarmEventDetailRequest
@@ -1247,6 +1283,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeAssetDetailByUuidsResponse> describeAssetDetailByUuids(DescribeAssetDetailByUuidsRequest request);
 
     /**
+     * @param request the request parameters of DescribeAssetList  DescribeAssetListRequest
+     * @return DescribeAssetListResponse
+     */
+    CompletableFuture<DescribeAssetListResponse> describeAssetList(DescribeAssetListRequest request);
+
+    /**
      * @param request the request parameters of DescribeAssetSummary  DescribeAssetSummaryRequest
      * @return DescribeAssetSummaryResponse
      */
@@ -1272,6 +1314,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeAttackAnalysisDataResponse> describeAttackAnalysisData(DescribeAttackAnalysisDataRequest request);
 
     /**
+     * @param request the request parameters of DescribeAttestor  DescribeAttestorRequest
+     * @return DescribeAttestorResponse
+     */
+    CompletableFuture<DescribeAttestorResponse> describeAttestor(DescribeAttestorRequest request);
+
+    /**
      * @param request the request parameters of DescribeAttestors  DescribeAttestorsRequest
      * @return DescribeAttestorsResponse
      */
@@ -1282,6 +1330,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeAutoDelConfigResponse
      */
     CompletableFuture<DescribeAutoDelConfigResponse> describeAutoDelConfig(DescribeAutoDelConfigRequest request);
+
+    /**
+     * @param request the request parameters of DescribeAutoFixConfig  DescribeAutoFixConfigRequest
+     * @return DescribeAutoFixConfigResponse
+     */
+    CompletableFuture<DescribeAutoFixConfigResponse> describeAutoFixConfig(DescribeAutoFixConfigRequest request);
+
+    /**
+     * @param request the request parameters of DescribeAutoFixVulList  DescribeAutoFixVulListRequest
+     * @return DescribeAutoFixVulListResponse
+     */
+    CompletableFuture<DescribeAutoFixVulListResponse> describeAutoFixVulList(DescribeAutoFixVulListRequest request);
 
     /**
      * @param request the request parameters of DescribeBackUpExportInfo  DescribeBackUpExportInfoRequest
@@ -1339,6 +1399,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeBinarySecurityPoliciesResponse
      */
     CompletableFuture<DescribeBinarySecurityPoliciesResponse> describeBinarySecurityPolicies(DescribeBinarySecurityPoliciesRequest request);
+
+    /**
+     * @param request the request parameters of DescribeBinarySecurityPolicy  DescribeBinarySecurityPolicyRequest
+     * @return DescribeBinarySecurityPolicyResponse
+     */
+    CompletableFuture<DescribeBinarySecurityPolicyResponse> describeBinarySecurityPolicy(DescribeBinarySecurityPolicyRequest request);
 
     /**
      * @param request the request parameters of DescribeBruteForceRecords  DescribeBruteForceRecordsRequest
@@ -2096,6 +2162,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeImageLatestScanTaskResponse> describeImageLatestScanTask(DescribeImageLatestScanTaskRequest request);
 
     /**
+     * @param request the request parameters of DescribeImageList  DescribeImageListRequest
+     * @return DescribeImageListResponse
+     */
+    CompletableFuture<DescribeImageListResponse> describeImageList(DescribeImageListRequest request);
+
+    /**
      * @param request the request parameters of DescribeImageListByBuildRisk  DescribeImageListByBuildRiskRequest
      * @return DescribeImageListByBuildRiskResponse
      */
@@ -2290,6 +2362,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeModuleConfigResponse> describeModuleConfig(DescribeModuleConfigRequest request);
 
     /**
+     * @param request the request parameters of DescribeMonitorAccountInfo  DescribeMonitorAccountInfoRequest
+     * @return DescribeMonitorAccountInfoResponse
+     */
+    CompletableFuture<DescribeMonitorAccountInfoResponse> describeMonitorAccountInfo(DescribeMonitorAccountInfoRequest request);
+
+    /**
      * <b>description</b> :
      * <p>The caller must be a Resource Directory management account or a delegated administrator account of Security Center. Before calling this operation, verify the role of the current account in the resource directory. Member accounts must be assigned the corresponding delegated administrator identity by the management account before performing management operations.</p>
      * 
@@ -2333,6 +2411,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeOnceTaskLeafRecordPageResponse
      */
     CompletableFuture<DescribeOnceTaskLeafRecordPageResponse> describeOnceTaskLeafRecordPage(DescribeOnceTaskLeafRecordPageRequest request);
+
+    /**
+     * @param request the request parameters of DescribeOperateInfo  DescribeOperateInfoRequest
+     * @return DescribeOperateInfoResponse
+     */
+    CompletableFuture<DescribeOperateInfoResponse> describeOperateInfo(DescribeOperateInfoRequest request);
 
     /**
      * @param request the request parameters of DescribePluginSummary  DescribePluginSummaryRequest
@@ -2452,6 +2536,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeQuaraFileDownloadInfoResponse> describeQuaraFileDownloadInfo(DescribeQuaraFileDownloadInfoRequest request);
 
     /**
+     * @param request the request parameters of DescribeRdGlobalConfig  DescribeRdGlobalConfigRequest
+     * @return DescribeRdGlobalConfigResponse
+     */
+    CompletableFuture<DescribeRdGlobalConfigResponse> describeRdGlobalConfig(DescribeRdGlobalConfigRequest request);
+
+    /**
      * @param request the request parameters of DescribeReportExport  DescribeReportExportRequest
      * @return DescribeReportExportResponse
      */
@@ -2537,6 +2627,21 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeRisksResponse
      */
     CompletableFuture<DescribeRisksResponse> describeRisks(DescribeRisksRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>The ID of the request.</p>
+     * 
+     * @param request the request parameters of DescribeSasAssetStatisticsColumn  DescribeSasAssetStatisticsColumnRequest
+     * @return DescribeSasAssetStatisticsColumnResponse
+     */
+    CompletableFuture<DescribeSasAssetStatisticsColumnResponse> describeSasAssetStatisticsColumn(DescribeSasAssetStatisticsColumnRequest request);
+
+    /**
+     * @param request the request parameters of DescribeSasLeftCondition  DescribeSasLeftConditionRequest
+     * @return DescribeSasLeftConditionResponse
+     */
+    CompletableFuture<DescribeSasLeftConditionResponse> describeSasLeftCondition(DescribeSasLeftConditionRequest request);
 
     /**
      * @param request the request parameters of DescribeSasPmAgentList  DescribeSasPmAgentListRequest
@@ -2947,6 +3052,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeVpcListResponse> describeVpcList(DescribeVpcListRequest request);
 
     /**
+     * @param request the request parameters of DescribeVulAiAssessmentResults  DescribeVulAiAssessmentResultsRequest
+     * @return DescribeVulAiAssessmentResultsResponse
+     */
+    CompletableFuture<DescribeVulAiAssessmentResultsResponse> describeVulAiAssessmentResults(DescribeVulAiAssessmentResultsRequest request);
+
+    /**
      * @param request the request parameters of DescribeVulCheckTaskStatusDetail  DescribeVulCheckTaskStatusDetailRequest
      * @return DescribeVulCheckTaskStatusDetailResponse
      */
@@ -3050,6 +3161,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeWebLockConfigListResponse
      */
     CompletableFuture<DescribeWebLockConfigListResponse> describeWebLockConfigList(DescribeWebLockConfigListRequest request);
+
+    /**
+     * @param request the request parameters of DescribeWebLockEvents  DescribeWebLockEventsRequest
+     * @return DescribeWebLockEventsResponse
+     */
+    CompletableFuture<DescribeWebLockEventsResponse> describeWebLockEvents(DescribeWebLockEventsRequest request);
 
     /**
      * @param request the request parameters of DescribeWebLockExclusiveFileType  DescribeWebLockExclusiveFileTypeRequest
@@ -3232,10 +3349,33 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<EnableServiceAccessResourceDirectoryResponse> enableServiceAccessResourceDirectory(EnableServiceAccessResourceDirectoryRequest request);
 
     /**
+     * @param request the request parameters of ExecBackupClientTask  ExecBackupClientTaskRequest
+     * @return ExecBackupClientTaskResponse
+     */
+    CompletableFuture<ExecBackupClientTaskResponse> execBackupClientTask(ExecBackupClientTaskRequest request);
+
+    /**
      * @param request the request parameters of ExecStrategy  ExecStrategyRequest
      * @return ExecStrategyResponse
      */
     CompletableFuture<ExecStrategyResponse> execStrategy(ExecStrategyRequest request);
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li><code>ReportId</code> is a required parameter used to specify the task ID of the CSPM AI report to be exported.</li>
+     * <li><code>ExportType</code> is an optional parameter. The default value is <code>PDF</code>. The current version only supports exporting to PDF format.</li>
+     * <li><code>Force</code> is an optional Boolean parameter. The default value is <code>false</code>. If set to <code>true</code>, the report is forcibly regenerated even if it has been successfully exported before.</li>
+     * <li><code>IdempotentKey</code> is an optional parameter used to ensure the idempotence of the request and prevent duplicate submissions of the same request from causing the same operation to be executed multiple times.</li>
+     * <li>When the report is being exported, the <code>DownloadUrl</code> in the response is <code>null</code> until the export is complete and the download link is provided.</li>
+     * <li>When an existing export record is successfully reused, the previous download link and its validity period are directly returned.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of ExportCspmAiReport  ExportCspmAiReportRequest
+     * @return ExportCspmAiReportResponse
+     */
+    CompletableFuture<ExportCspmAiReportResponse> exportCspmAiReport(ExportCspmAiReportRequest request);
 
     /**
      * @param request the request parameters of ExportCustomizeReport  ExportCustomizeReportRequest
@@ -3326,6 +3466,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GenerateOnceTaskResponse
      */
     CompletableFuture<GenerateOnceTaskResponse> generateOnceTask(GenerateOnceTaskRequest request);
+
+    /**
+     * @param request the request parameters of GenerateRdGlobalOnceTask  GenerateRdGlobalOnceTaskRequest
+     * @return GenerateRdGlobalOnceTaskResponse
+     */
+    CompletableFuture<GenerateRdGlobalOnceTaskResponse> generateRdGlobalOnceTask(GenerateRdGlobalOnceTaskRequest request);
+
+    /**
+     * @param request the request parameters of GenerateUploadFileInfo  GenerateUploadFileInfoRequest
+     * @return GenerateUploadFileInfoResponse
+     */
+    CompletableFuture<GenerateUploadFileInfoResponse> generateUploadFileInfo(GenerateUploadFileInfoRequest request);
 
     /**
      * @param request the request parameters of GetAccountLabel  GetAccountLabelRequest
@@ -3443,6 +3595,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetAttackPathWhitelistResponse
      */
     CompletableFuture<GetAttackPathWhitelistResponse> getAttackPathWhitelist(GetAttackPathWhitelistRequest request);
+
+    /**
+     * @param request the request parameters of GetAttackSurfaceStatistics  GetAttackSurfaceStatisticsRequest
+     * @return GetAttackSurfaceStatisticsResponse
+     */
+    CompletableFuture<GetAttackSurfaceStatisticsResponse> getAttackSurfaceStatistics(GetAttackSurfaceStatisticsRequest request);
 
     /**
      * @param request the request parameters of GetAttackTypeList  GetAttackTypeListRequest
@@ -3637,6 +3795,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetContainerDefenseRuleDetailResponse> getContainerDefenseRuleDetail(GetContainerDefenseRuleDetailRequest request);
 
     /**
+     * <b>description</b> :
+     * <h2>Request description.</h2>
+     * 
+     * @param request the request parameters of GetCspmAiReportExportInfo  GetCspmAiReportExportInfoRequest
+     * @return GetCspmAiReportExportInfoResponse
+     */
+    CompletableFuture<GetCspmAiReportExportInfoResponse> getCspmAiReportExportInfo(GetCspmAiReportExportInfoRequest request);
+
+    /**
      * @param request the request parameters of GetCurrentVersionPublish  GetCurrentVersionPublishRequest
      * @return GetCurrentVersionPublishResponse
      */
@@ -3665,6 +3832,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetDockerhubImageRiskStatisticResponse
      */
     CompletableFuture<GetDockerhubImageRiskStatisticResponse> getDockerhubImageRiskStatistic(GetDockerhubImageRiskStatisticRequest request);
+
+    /**
+     * @param request the request parameters of GetFeedbackInfo  GetFeedbackInfoRequest
+     * @return GetFeedbackInfoResponse
+     */
+    CompletableFuture<GetFeedbackInfoResponse> getFeedbackInfo(GetFeedbackInfoRequest request);
+
+    /**
+     * @param request the request parameters of GetFeedbackSummary  GetFeedbackSummaryRequest
+     * @return GetFeedbackSummaryResponse
+     */
+    CompletableFuture<GetFeedbackSummaryResponse> getFeedbackSummary(GetFeedbackSummaryRequest request);
 
     /**
      * @param request the request parameters of GetFileDetectApiInvokeInfo  GetFileDetectApiInvokeInfoRequest
@@ -3985,6 +4164,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetPublishCronResponse> getPublishCron(GetPublishCronRequest request);
 
     /**
+     * @param request the request parameters of GetRdGlobalOnceTaskResultInfo  GetRdGlobalOnceTaskResultInfoRequest
+     * @return GetRdGlobalOnceTaskResultInfoResponse
+     */
+    CompletableFuture<GetRdGlobalOnceTaskResultInfoResponse> getRdGlobalOnceTaskResultInfo(GetRdGlobalOnceTaskResultInfoRequest request);
+
+    /**
      * <b>description</b> :
      * <p>You must call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.</p>
      * 
@@ -4102,6 +4287,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetValidDeductInstancesResponse> getValidDeductInstances(GetValidDeductInstancesRequest request);
 
     /**
+     * @param request the request parameters of GetVendorModulesPermission  GetVendorModulesPermissionRequest
+     * @return GetVendorModulesPermissionResponse
+     */
+    CompletableFuture<GetVendorModulesPermissionResponse> getVendorModulesPermission(GetVendorModulesPermissionRequest request);
+
+    /**
      * @param request the request parameters of GetVirusScanConfig  GetVirusScanConfigRequest
      * @return GetVirusScanConfigResponse
      */
@@ -4191,6 +4382,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return IgnoreIdcProbeScanResultResponse
      */
     CompletableFuture<IgnoreIdcProbeScanResultResponse> ignoreIdcProbeScanResult(IgnoreIdcProbeScanResultRequest request);
+
+    /**
+     * @param request the request parameters of InitSasModuleRule  InitSasModuleRuleRequest
+     * @return InitSasModuleRuleResponse
+     */
+    CompletableFuture<InitSasModuleRuleResponse> initSasModuleRule(InitSasModuleRuleRequest request);
+
+    /**
+     * @param request the request parameters of InitSasPostPaidAsync  InitSasPostPaidAsyncRequest
+     * @return InitSasPostPaidAsyncResponse
+     */
+    CompletableFuture<InitSasPostPaidAsyncResponse> initSasPostPaidAsync(InitSasPostPaidAsyncRequest request);
 
     /**
      * @param request the request parameters of InstallAegisForLingjun  InstallAegisForLingjunRequest
@@ -4304,6 +4507,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListAgentlessTaskResponse> listAgentlessTask(ListAgentlessTaskRequest request);
 
     /**
+     * @param request the request parameters of ListAiBom  ListAiBomRequest
+     * @return ListAiBomResponse
+     */
+    CompletableFuture<ListAiBomResponse> listAiBom(ListAiBomRequest request);
+
+    /**
      * @param request the request parameters of ListAssetCleanConfig  ListAssetCleanConfigRequest
      * @return ListAssetCleanConfigResponse
      */
@@ -4334,6 +4543,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListAssetSelectionTargetResponse> listAssetSelectionTarget(ListAssetSelectionTargetRequest request);
 
     /**
+     * @param request the request parameters of ListAssetSelectionTargetSupportStatus  ListAssetSelectionTargetSupportStatusRequest
+     * @return ListAssetSelectionTargetSupportStatusResponse
+     */
+    CompletableFuture<ListAssetSelectionTargetSupportStatusResponse> listAssetSelectionTargetSupportStatus(ListAssetSelectionTargetSupportStatusRequest request);
+
+    /**
      * @param request the request parameters of ListAttackEventInfo  ListAttackEventInfoRequest
      * @return ListAttackEventInfoResponse
      */
@@ -4350,6 +4565,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListAttackPathWhitelistResponse
      */
     CompletableFuture<ListAttackPathWhitelistResponse> listAttackPathWhitelist(ListAttackPathWhitelistRequest request);
+
+    /**
+     * @param request the request parameters of ListAttackSurfacePathEvent  ListAttackSurfacePathEventRequest
+     * @return ListAttackSurfacePathEventResponse
+     */
+    CompletableFuture<ListAttackSurfacePathEventResponse> listAttackSurfacePathEvent(ListAttackSurfacePathEventRequest request);
 
     /**
      * @param request the request parameters of ListAutoTagRules  ListAutoTagRulesRequest
@@ -4455,6 +4676,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListCheckTypesResponse
      */
     CompletableFuture<ListCheckTypesResponse> listCheckTypes(ListCheckTypesRequest request);
+
+    /**
+     * @param request the request parameters of ListChokePointNode  ListChokePointNodeRequest
+     * @return ListChokePointNodeResponse
+     */
+    CompletableFuture<ListChokePointNodeResponse> listChokePointNode(ListChokePointNodeRequest request);
 
     /**
      * @param request the request parameters of ListClientAlertMode  ListClientAlertModeRequest
@@ -4565,10 +4792,31 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListCriteriaStrategyResponse> listCriteriaStrategy(ListCriteriaStrategyRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>The paginated inventory of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain their historical category semantics. For domain name details, applications, endpoints, URLs, APIs, and certificates, use the GetDiscoveryAsset operation for pagination. This operation does not support Category values from 20 to 24.</p>
+     * 
+     * @param request the request parameters of ListDiscoveryAssets  ListDiscoveryAssetsRequest
+     * @return ListDiscoveryAssetsResponse
+     */
+    CompletableFuture<ListDiscoveryAssetsResponse> listDiscoveryAssets(ListDiscoveryAssetsRequest request);
+
+    /**
      * @param request the request parameters of ListDockerhubImage  ListDockerhubImageRequest
      * @return ListDockerhubImageResponse
      */
     CompletableFuture<ListDockerhubImageResponse> listDockerhubImage(ListDockerhubImageRequest request);
+
+    /**
+     * @param request the request parameters of ListFeedback  ListFeedbackRequest
+     * @return ListFeedbackResponse
+     */
+    CompletableFuture<ListFeedbackResponse> listFeedback(ListFeedbackRequest request);
+
+    /**
+     * @param request the request parameters of ListFileDetectCustomEventName  ListFileDetectCustomEventNameRequest
+     * @return ListFileDetectCustomEventNameResponse
+     */
+    CompletableFuture<ListFileDetectCustomEventNameResponse> listFileDetectCustomEventName(ListFileDetectCustomEventNameRequest request);
 
     /**
      * @param request the request parameters of ListFileProtectBindMachine  ListFileProtectBindMachineRequest
@@ -4850,6 +5098,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListPluginForUuidResponse> listPluginForUuid(ListPluginForUuidRequest request);
 
     /**
+     * @param request the request parameters of ListPluginSupportKernelStatus  ListPluginSupportKernelStatusRequest
+     * @return ListPluginSupportKernelStatusResponse
+     */
+    CompletableFuture<ListPluginSupportKernelStatusResponse> listPluginSupportKernelStatus(ListPluginSupportKernelStatusRequest request);
+
+    /**
      * @param request the request parameters of ListPodRisk  ListPodRiskRequest
      * @return ListPodRiskResponse
      */
@@ -4888,6 +5142,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListRdDefaultSyncListResponse
      */
     CompletableFuture<ListRdDefaultSyncListResponse> listRdDefaultSyncList(ListRdDefaultSyncListRequest request);
+
+    /**
+     * @param request the request parameters of ListRiskAttackSurfaceAssets  ListRiskAttackSurfaceAssetsRequest
+     * @return ListRiskAttackSurfaceAssetsResponse
+     */
+    CompletableFuture<ListRiskAttackSurfaceAssetsResponse> listRiskAttackSurfaceAssets(ListRiskAttackSurfaceAssetsRequest request);
 
     /**
      * @param request the request parameters of ListRuleTargetAll  ListRuleTargetAllRequest
@@ -4984,6 +5244,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListUnknownThreatDetectStrategyResponse
      */
     CompletableFuture<ListUnknownThreatDetectStrategyResponse> listUnknownThreatDetectStrategy(ListUnknownThreatDetectStrategyRequest request);
+
+    /**
+     * @param request the request parameters of ListUserClawInstance  ListUserClawInstanceRequest
+     * @return ListUserClawInstanceResponse
+     */
+    CompletableFuture<ListUserClawInstanceResponse> listUserClawInstance(ListUserClawInstanceRequest request);
 
     /**
      * @param request the request parameters of ListUserVpc  ListUserVpcRequest
@@ -5313,6 +5579,18 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ModifyLoginSwitchConfigResponse> modifyLoginSwitchConfig(ModifyLoginSwitchConfigRequest request);
 
     /**
+     * @param request the request parameters of ModifyModuleConfig  ModifyModuleConfigRequest
+     * @return ModifyModuleConfigResponse
+     */
+    CompletableFuture<ModifyModuleConfigResponse> modifyModuleConfig(ModifyModuleConfigRequest request);
+
+    /**
+     * @param request the request parameters of ModifyMonitorAccountsMode  ModifyMonitorAccountsModeRequest
+     * @return ModifyMonitorAccountsModeResponse
+     */
+    CompletableFuture<ModifyMonitorAccountsModeResponse> modifyMonitorAccountsMode(ModifyMonitorAccountsModeRequest request);
+
+    /**
      * @param request the request parameters of ModifyNoticeConfig  ModifyNoticeConfigRequest
      * @return ModifyNoticeConfigResponse
      */
@@ -5363,6 +5641,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ModifyPushAllTaskResponse
      */
     CompletableFuture<ModifyPushAllTaskResponse> modifyPushAllTask(ModifyPushAllTaskRequest request);
+
+    /**
+     * @param request the request parameters of ModifyRdGlobalConfig  ModifyRdGlobalConfigRequest
+     * @return ModifyRdGlobalConfigResponse
+     */
+    CompletableFuture<ModifyRdGlobalConfigResponse> modifyRdGlobalConfig(ModifyRdGlobalConfigRequest request);
 
     /**
      * @param request the request parameters of ModifyRefreshProcessInfo  ModifyRefreshProcessInfoRequest
@@ -5557,6 +5841,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return OpenSensitiveFileScanResponse
      */
     CompletableFuture<OpenSensitiveFileScanResponse> openSensitiveFileScan(OpenSensitiveFileScanRequest request);
+
+    /**
+     * @param request the request parameters of OpenTrialPackage  OpenTrialPackageRequest
+     * @return OpenTrialPackageResponse
+     */
+    CompletableFuture<OpenTrialPackageResponse> openTrialPackage(OpenTrialPackageRequest request);
 
     /**
      * @param request the request parameters of OperateAgentClientInstall  OperateAgentClientInstallRequest
@@ -5999,6 +6289,23 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SubmitCheckResponse> submitCheck(SubmitCheckRequest request);
 
     /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>The Mode parameter specifies the report generation mode. Valid values: HISTORY_DATA and SCAN_AND_REPORT.</li>
+     * <li>If Mode is set to HISTORY_DATA, you must specify the Vendors and TimeRangeType parameters. If TimeRangeType is set to CUSTOM, you must also specify the StartTime and EndTime parameters.</li>
+     * <li>If you select the SCAN_AND_REPORT mode, you must specify the scope of assets to scan by using the AssetScope and AssetIds parameters.</li>
+     * <li>checkScope is a JSON string that defines the types and specific ID lists of check items.</li>
+     * <li>You can use IdempotentKey to ensure the idempotence of the request.</li>
+     * <li>After the task is submitted, the system returns the unique identifier ReportId and the current status Status of the report task.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of SubmitCspmAiReport  SubmitCspmAiReportRequest
+     * @return SubmitCspmAiReportResponse
+     */
+    CompletableFuture<SubmitCspmAiReportResponse> submitCspmAiReport(SubmitCspmAiReportRequest request);
+
+    /**
      * @param request the request parameters of SubmitOperationTask  SubmitOperationTaskRequest
      * @return SubmitOperationTaskResponse
      */
@@ -6048,6 +6355,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UnbindAegisResponse> unbindAegis(UnbindAegisRequest request);
 
     /**
+     * @param request the request parameters of UninstallAegis  UninstallAegisRequest
+     * @return UninstallAegisResponse
+     */
+    CompletableFuture<UninstallAegisResponse> uninstallAegis(UninstallAegisRequest request);
+
+    /**
      * @param request the request parameters of UninstallBackupClient  UninstallBackupClientRequest
      * @return UninstallBackupClientResponse
      */
@@ -6058,6 +6371,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UninstallUniBackupAgentResponse
      */
     CompletableFuture<UninstallUniBackupAgentResponse> uninstallUniBackupAgent(UninstallUniBackupAgentRequest request);
+
+    /**
+     * @param request the request parameters of UpdateAccountLabel  UpdateAccountLabelRequest
+     * @return UpdateAccountLabelResponse
+     */
+    CompletableFuture<UpdateAccountLabelResponse> updateAccountLabel(UpdateAccountLabelRequest request);
 
     /**
      * @param request the request parameters of UpdateAlarmEvent  UpdateAlarmEventRequest
@@ -6078,10 +6397,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateAttackPathWhitelistResponse> updateAttackPathWhitelist(UpdateAttackPathWhitelistRequest request);
 
     /**
+     * @param request the request parameters of UpdateAutoFixConfigStatus  UpdateAutoFixConfigStatusRequest
+     * @return UpdateAutoFixConfigStatusResponse
+     */
+    CompletableFuture<UpdateAutoFixConfigStatusResponse> updateAutoFixConfigStatus(UpdateAutoFixConfigStatusRequest request);
+
+    /**
      * @param request the request parameters of UpdateBaselineCheckWhiteRecord  UpdateBaselineCheckWhiteRecordRequest
      * @return UpdateBaselineCheckWhiteRecordResponse
      */
     CompletableFuture<UpdateBaselineCheckWhiteRecordResponse> updateBaselineCheckWhiteRecord(UpdateBaselineCheckWhiteRecordRequest request);
+
+    /**
+     * @param request the request parameters of UpdateCaasmAssetStatus  UpdateCaasmAssetStatusRequest
+     * @return UpdateCaasmAssetStatusResponse
+     */
+    CompletableFuture<UpdateCaasmAssetStatusResponse> updateCaasmAssetStatus(UpdateCaasmAssetStatusRequest request);
 
     /**
      * @param request the request parameters of UpdateCheckItem  UpdateCheckItemRequest
@@ -6316,6 +6647,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateUnknownThreatDetectStrategyResponse
      */
     CompletableFuture<UpdateUnknownThreatDetectStrategyResponse> updateUnknownThreatDetectStrategy(UpdateUnknownThreatDetectStrategyRequest request);
+
+    /**
+     * @param request the request parameters of UpdateUserClaw  UpdateUserClawRequest
+     * @return UpdateUserClawResponse
+     */
+    CompletableFuture<UpdateUserClawResponse> updateUserClaw(UpdateUserClawRequest request);
 
     /**
      * @param request the request parameters of UpdateWhiteList  UpdateWhiteListRequest

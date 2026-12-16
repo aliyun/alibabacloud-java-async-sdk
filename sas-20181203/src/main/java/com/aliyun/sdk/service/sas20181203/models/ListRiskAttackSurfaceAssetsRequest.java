@@ -1,0 +1,253 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.sdk.service.sas20181203.models;
+
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
+import darabonba.core.RequestModel;
+import darabonba.core.TeaModel;
+import com.aliyun.sdk.gateway.pop.models.*;
+
+/**
+ * 
+ * {@link ListRiskAttackSurfaceAssetsRequest} extends {@link RequestModel}
+ *
+ * <p>ListRiskAttackSurfaceAssetsRequest</p>
+ */
+public class ListRiskAttackSurfaceAssetsRequest extends Request {
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Criteria")
+    private String criteria;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CurrentPage")
+    private Integer currentPage;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("EndTime")
+    private Long endTime;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Order")
+    private String order;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("OrderBy")
+    private String orderBy;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PageSize")
+    @com.aliyun.core.annotation.Validation(maximum = 200)
+    private Integer pageSize;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("StartTime")
+    private Long startTime;
+
+    private ListRiskAttackSurfaceAssetsRequest(Builder builder) {
+        super(builder);
+        this.criteria = builder.criteria;
+        this.currentPage = builder.currentPage;
+        this.endTime = builder.endTime;
+        this.order = builder.order;
+        this.orderBy = builder.orderBy;
+        this.pageSize = builder.pageSize;
+        this.startTime = builder.startTime;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static ListRiskAttackSurfaceAssetsRequest create() {
+        return builder().build();
+    }
+
+@Override
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
+    /**
+     * @return criteria
+     */
+    public String getCriteria() {
+        return this.criteria;
+    }
+
+    /**
+     * @return currentPage
+     */
+    public Integer getCurrentPage() {
+        return this.currentPage;
+    }
+
+    /**
+     * @return endTime
+     */
+    public Long getEndTime() {
+        return this.endTime;
+    }
+
+    /**
+     * @return order
+     */
+    public String getOrder() {
+        return this.order;
+    }
+
+    /**
+     * @return orderBy
+     */
+    public String getOrderBy() {
+        return this.orderBy;
+    }
+
+    /**
+     * @return pageSize
+     */
+    public Integer getPageSize() {
+        return this.pageSize;
+    }
+
+    /**
+     * @return startTime
+     */
+    public Long getStartTime() {
+        return this.startTime;
+    }
+
+    public static final class Builder extends Request.Builder<ListRiskAttackSurfaceAssetsRequest, Builder> {
+        private String criteria; 
+        private Integer currentPage; 
+        private Long endTime; 
+        private String order; 
+        private String orderBy; 
+        private Integer pageSize; 
+        private Long startTime; 
+
+        private Builder() {
+            super();
+        } 
+
+        private Builder(ListRiskAttackSurfaceAssetsRequest request) {
+            super(request);
+            this.criteria = request.criteria;
+            this.currentPage = request.currentPage;
+            this.endTime = request.endTime;
+            this.order = request.order;
+            this.orderBy = request.orderBy;
+            this.pageSize = request.pageSize;
+            this.startTime = request.startTime;
+        } 
+
+        /**
+         * <p>The advanced filter conditions. The value is a JSON string in the following format: {&quot;combinator&quot;:&quot;AND or OR&quot;,&quot;rules&quot;:[{&quot;name&quot;:&quot;Filter key&quot;,&quot;value&quot;:&quot;Filter value&quot;}]}. The rules array can be nested. Supported filter keys:</p>
+         * <ul>
+         * <li><strong>publicIpConnection</strong>: Public IP address connection.</li>
+         * <li><strong>vendor</strong>: Vendor code.</li>
+         * <li><strong>instanceName</strong>: Instance name (fuzzy match).</li>
+         * <li><strong>instanceId</strong>: Instance ID (fuzzy match).</li>
+         * <li><strong>AssetTypeKey</strong>: Asset type key, in the format of vendor_@_assetType.</li>
+         * <li><strong>regionId</strong>: Region ID.</li>
+         * <li><strong>Tags</strong>: Risk tag names. Separate multiple tags with commas (,).</li>
+         * <li><strong>id</strong>: Risky asset record ID.</li>
+         * <li><strong>vertexPkey</strong>: Graph vertex primary key.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;combinator&quot;:&quot;AND&quot;,&quot;rules&quot;:[{&quot;name&quot;:&quot;vendor&quot;,&quot;value&quot;:&quot;0&quot;}]}</p>
+         */
+        public Builder criteria(String criteria) {
+            this.putQueryParameter("Criteria", criteria);
+            this.criteria = criteria;
+            return this;
+        }
+
+        /**
+         * <p>The page number of the page to return. Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        public Builder currentPage(Integer currentPage) {
+            this.putQueryParameter("CurrentPage", currentPage);
+            this.currentPage = currentPage;
+            return this;
+        }
+
+        /**
+         * <p>Reserved. The server in the current version does not use this parameter. Specifying this parameter does not take effect and is not used for filtering.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        public Builder endTime(Long endTime) {
+            this.putQueryParameter("EndTime", endTime);
+            this.endTime = endTime;
+            return this;
+        }
+
+        /**
+         * <p>The sort order. This parameter is used together with OrderBy. Valid values:</p>
+         * <ul>
+         * <li><strong>ASC</strong>: Ascending order.</li>
+         * <li><strong>DESC</strong>: Descending order.
+         * The value is case-insensitive. If OrderBy or Order is empty or invalid, the default sort order is used, which sorts assets by asset score in descending order and then by record ID in ascending order.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>DESC</p>
+         */
+        public Builder order(String order) {
+            this.putQueryParameter("Order", order);
+            this.order = order;
+            return this;
+        }
+
+        /**
+         * <p>The field by which to sort. Only PathCnt (sort by the number of reachable attack paths) is supported. Other values fall back to the default sort order, which sorts assets by asset score in descending order and then by record ID in ascending order.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PathCnt</p>
+         */
+        public Builder orderBy(String orderBy) {
+            this.putQueryParameter("OrderBy", orderBy);
+            this.orderBy = orderBy;
+            return this;
+        }
+
+        /**
+         * <p>The maximum number of entries to return on each page during a paged query. Default value: <strong>10</strong>. Maximum value: 200.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
+         */
+        public Builder pageSize(Integer pageSize) {
+            this.putQueryParameter("PageSize", pageSize);
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * <p>Reserved. The server in the current version does not use this parameter. Specifying this parameter does not take effect and is not used for filtering.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        public Builder startTime(Long startTime) {
+            this.putQueryParameter("StartTime", startTime);
+            this.startTime = startTime;
+            return this;
+        }
+
+        @Override
+        public ListRiskAttackSurfaceAssetsRequest build() {
+            return new ListRiskAttackSurfaceAssetsRequest(this);
+        } 
+
+    } 
+
+}
