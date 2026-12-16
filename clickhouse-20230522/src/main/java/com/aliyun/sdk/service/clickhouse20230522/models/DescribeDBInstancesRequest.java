@@ -263,9 +263,6 @@ public class DescribeDBInstancesRequest extends Request {
 
         /**
          * <p>The tag information.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>DescribeDBInstances</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.putQueryParameter("Tags", tags);

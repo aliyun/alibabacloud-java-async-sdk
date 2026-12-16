@@ -213,6 +213,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateLangfuseInstance  CreateLangfuseInstanceRequest
+     * @return CreateLangfuseInstanceResponse
+     */
+    @Override
+    public CompletableFuture<CreateLangfuseInstanceResponse> createLangfuseInstance(CreateLangfuseInstanceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateLangfuseInstance").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateLangfuseInstanceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateLangfuseInstanceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of CreateLangfuseOrg  CreateLangfuseOrgRequest
      * @return CreateLangfuseOrgResponse
      */
@@ -699,6 +717,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of DescribeLangfuseInstanceAttribute  DescribeLangfuseInstanceAttributeRequest
+     * @return DescribeLangfuseInstanceAttributeResponse
+     */
+    @Override
+    public CompletableFuture<DescribeLangfuseInstanceAttributeResponse> describeLangfuseInstanceAttribute(DescribeLangfuseInstanceAttributeRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeLangfuseInstanceAttribute").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeLangfuseInstanceAttributeResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeLangfuseInstanceAttributeResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of DescribeLangfuseOrgMemberships  DescribeLangfuseOrgMembershipsRequest
      * @return DescribeLangfuseOrgMembershipsResponse
      */
@@ -765,6 +801,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<DescribeLangfuseProjectsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DescribeLangfuseSSOSettings  DescribeLangfuseSSOSettingsRequest
+     * @return DescribeLangfuseSSOSettingsResponse
+     */
+    @Override
+    public CompletableFuture<DescribeLangfuseSSOSettingsResponse> describeLangfuseSSOSettings(DescribeLangfuseSSOSettingsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeLangfuseSSOSettings").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeLangfuseSSOSettingsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeLangfuseSSOSettingsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1159,6 +1213,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ModifyDBInstanceConnectionStringResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ModifyLangfuseLoginSettings  ModifyLangfuseLoginSettingsRequest
+     * @return ModifyLangfuseLoginSettingsResponse
+     */
+    @Override
+    public CompletableFuture<ModifyLangfuseLoginSettingsResponse> modifyLangfuseLoginSettings(ModifyLangfuseLoginSettingsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ModifyLangfuseLoginSettings").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ModifyLangfuseLoginSettingsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ModifyLangfuseLoginSettingsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

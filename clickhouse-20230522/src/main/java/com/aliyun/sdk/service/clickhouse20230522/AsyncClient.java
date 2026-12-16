@@ -62,6 +62,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateEndpointResponse> createEndpoint(CreateEndpointRequest request);
 
     /**
+     * @param request the request parameters of CreateLangfuseInstance  CreateLangfuseInstanceRequest
+     * @return CreateLangfuseInstanceResponse
+     */
+    CompletableFuture<CreateLangfuseInstanceResponse> createLangfuseInstance(CreateLangfuseInstanceRequest request);
+
+    /**
      * @param request the request parameters of CreateLangfuseOrg  CreateLangfuseOrgRequest
      * @return CreateLangfuseOrgResponse
      */
@@ -224,6 +230,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeLangfuseEndpointsResponse> describeLangfuseEndpoints(DescribeLangfuseEndpointsRequest request);
 
     /**
+     * @param request the request parameters of DescribeLangfuseInstanceAttribute  DescribeLangfuseInstanceAttributeRequest
+     * @return DescribeLangfuseInstanceAttributeResponse
+     */
+    CompletableFuture<DescribeLangfuseInstanceAttributeResponse> describeLangfuseInstanceAttribute(DescribeLangfuseInstanceAttributeRequest request);
+
+    /**
      * @param request the request parameters of DescribeLangfuseOrgMemberships  DescribeLangfuseOrgMembershipsRequest
      * @return DescribeLangfuseOrgMembershipsResponse
      */
@@ -246,6 +258,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeLangfuseProjectsResponse
      */
     CompletableFuture<DescribeLangfuseProjectsResponse> describeLangfuseProjects(DescribeLangfuseProjectsRequest request);
+
+    /**
+     * @param request the request parameters of DescribeLangfuseSSOSettings  DescribeLangfuseSSOSettingsRequest
+     * @return DescribeLangfuseSSOSettingsResponse
+     */
+    CompletableFuture<DescribeLangfuseSSOSettingsResponse> describeLangfuseSSOSettings(DescribeLangfuseSSOSettingsRequest request);
 
     /**
      * @param request the request parameters of DescribeLangfuseSecurityIPList  DescribeLangfuseSecurityIPListRequest
@@ -388,6 +406,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ModifyDBInstanceConnectionStringResponse
      */
     CompletableFuture<ModifyDBInstanceConnectionStringResponse> modifyDBInstanceConnectionString(ModifyDBInstanceConnectionStringRequest request);
+
+    /**
+     * @param request the request parameters of ModifyLangfuseLoginSettings  ModifyLangfuseLoginSettingsRequest
+     * @return ModifyLangfuseLoginSettingsResponse
+     */
+    CompletableFuture<ModifyLangfuseLoginSettingsResponse> modifyLangfuseLoginSettings(ModifyLangfuseLoginSettingsRequest request);
 
     /**
      * @param request the request parameters of ModifyLangfuseOrgMembership  ModifyLangfuseOrgMembershipRequest

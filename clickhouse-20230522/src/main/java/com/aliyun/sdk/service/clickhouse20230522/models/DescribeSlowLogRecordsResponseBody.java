@@ -275,7 +275,7 @@ public class DescribeSlowLogRecordsResponseBody extends TeaModel {
              * <p>The query ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>\&quot;ae915a3ad30e77e67a7215d05b658cc6\&quot;</p>
+             * <p>&quot;ae915a3ad30e77e67a7215d05b658cc6&quot;</p>
              */
             public Builder initialQueryId(String initialQueryId) {
                 this.initialQueryId = initialQueryId;
