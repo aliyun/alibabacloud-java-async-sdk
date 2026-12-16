@@ -1616,10 +1616,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Pass the target instance and <code>Key</code>. The API executes the corresponding read-only SHOW query based on the <code>Key</code>. When a database or table needs to be specified, pass the original name, and the API constructs the query. When calling with a RAM identity, the <code>polardbx:QueryShow</code> permission on the target instance is required.
-     * For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, <code>Full</code> support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API may return <code>UnsupportedCapability</code>.
-     * Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query result exceeds 5,000 rows or a single page result exceeds 60 KiB, <code>MetaQueryResultExceeded</code> is returned. If a single page is too large, reduce <code>PageSize</code>.
-     * The following table lists the SQL statements executed by default. <code>{db}</code> and <code>{table}</code> are taken from <code>DatabaseName</code> and <code>TableName</code> respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When <code>Full=true</code> is passed, the API uses <code>SHOW FULL</code>, and the target kernel determines whether it is supported. <code>?</code> represents the bound variable name.</p>
+     * <p>Specify the target instance and <code>Key</code>. The API operation executes the corresponding read-only SHOW query based on the <code>Key</code>. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the <code>polardbx:QueryShow</code> permission on the target instance.
+     * For Enterprise Edition, compute nodes are queried. For Standard Edition, the primary storage node is queried. Available query types, <code>Full</code> parameter support, and returned columns vary based on the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return <code>UnsupportedCapability</code>.
+     * Each pagination request triggers a new query. Real-time data such as sessions, locks, and transactions may change between calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, <code>MetaQueryResultExceeded</code> is returned. If a single page is too large, reduce <code>PageSize</code>.
+     * The following table lists the default SQL statements executed. <code>{db}</code> and <code>{table}</code> are derived from <code>DatabaseName</code> and <code>TableName</code>, respectively. Queries that require a database name but do not specify it in the SQL statement are executed in the specified database. If <code>Full=true</code> is specified, the API operation uses <code>SHOW FULL</code>, and support is determined by the target kernel. <code>?</code> represents the bound variable name.</p>
      * <table>
      * <thead>
      * <tr>
@@ -1673,7 +1673,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * </tr>
      * <tr>
      * <td><code>TABLE_INFO</code></td>
-     * <td>Detailed table information</td>
+     * <td>Detailed information of the table</td>
      * <td>Database name, table name</td>
      * <td><code>SHOW TABLE INFO `{db}`.`{table}`</code></td>
      * </tr>
@@ -1734,8 +1734,8 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <tr>
      * <td><code>VARIABLES</code></td>
      * <td>Global variables</td>
-     * <td>Variable name can be passed</td>
-     * <td><code>SHOW GLOBAL VARIABLES</code>. When <code>VariableName</code> is passed, <code>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</code> is executed.</td>
+     * <td>Variable name</td>
+     * <td><code>SHOW GLOBAL VARIABLES</code>. If <code>VariableName</code> is specified, <code>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</code> is executed.</td>
      * </tr>
      * <tr>
      * <td><code>STATS</code></td>

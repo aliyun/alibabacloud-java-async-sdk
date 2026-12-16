@@ -145,7 +145,7 @@ public class QueryShowResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The diagnostic details returned when the request is denied by permission verification.</p>
+         * <p>The diagnostic details returned when the request is denied by the permission check.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -153,7 +153,7 @@ public class QueryShowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The results of the current page. Each object in the array represents a row, and the field names use the column names returned by the kernel. The columns vary with the query type and kernel version. SQL NULL is represented as the string <code>&quot;null&quot;</code>. An empty array is returned when the result is empty.</p>
+         * <p>The results on the current page. Each object in the array represents a row, and the field names are the column names returned by the kernel. The columns vary based on the query type and Milvus version. SQL NULL values are represented as the character string <code>&quot;null&quot;</code>. If no results are found, an empty array is returned.</p>
          */
         public Builder data(java.util.List<java.util.Map<String, ?>> data) {
             this.data = data;
@@ -161,7 +161,7 @@ public class QueryShowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the call result. It can be an empty string when the call is successful.</p>
+         * <p>The message returned for the call. This parameter can be an empty string if the call is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Unable to connect to the instance</p>
@@ -172,7 +172,7 @@ public class QueryShowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number returned in this call.</p>
+         * <p>The page number returned in the current response.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -183,7 +183,7 @@ public class QueryShowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of rows per page for this request.</p>
+         * <p>The maximum number of rows per page for the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -194,7 +194,7 @@ public class QueryShowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID, used to troubleshoot this call.</p>
+         * <p>The request ID, which is used to troubleshoot the call.</p>
          * 
          * <strong>example:</strong>
          * <p>1090E608-D26F-5A08-BAE3-80D350E9FE20</p>
@@ -216,7 +216,7 @@ public class QueryShowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of rows for this query.</p>
+         * <p>The total number of rows returned for the current query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -324,7 +324,7 @@ public class QueryShowResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The operation checked in this authentication.</p>
+             * <p>The operation checked during authentication.</p>
              * 
              * <strong>example:</strong>
              * <p>polardbx:QueryShow</p>
@@ -335,7 +335,7 @@ public class QueryShowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identity type that initiated the call.</p>
+             * <p>The type of the identity that initiated the call.</p>
              * 
              * <strong>example:</strong>
              * <p>SubUser</p>
@@ -346,7 +346,7 @@ public class QueryShowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encoded information used for RAM permission diagnostics.</p>
+             * <p>The encoded message used for RAM permission diagnostics.</p>
              * 
              * <strong>example:</strong>
              * <p>AQIBIAAAAMDAbkn...jHF4TLvjT8hp17I0RFKObkV4=</p>
@@ -357,7 +357,7 @@ public class QueryShowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The permission denial type.</p>
+             * <p>The type of the permission denial.</p>
              * 
              * <strong>example:</strong>
              * <p>ImplicitDeny</p>
@@ -368,7 +368,7 @@ public class QueryShowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The policy type that caused the denial.</p>
+             * <p>The type of the policy that caused the denial.</p>
              * 
              * <strong>example:</strong>
              * <p>AccountLevelIdentityBasedPolicy</p>
