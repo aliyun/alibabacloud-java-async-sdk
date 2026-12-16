@@ -194,7 +194,7 @@ public class SaveAppProductAtomicRequest extends Request {
         }
 
         /**
-         * <p>The business ID of the target site. Use a site that the current account has permissions to manage and where the standard CMS is initialized.</p>
+         * <p>The business ID of the target site. Use a site that the current account has permissions to manage and that has the standard CMS initialized.</p>
          * 
          * <strong>example:</strong>
          * <p>WS20261215090000000001</p>
@@ -206,7 +206,7 @@ public class SaveAppProductAtomicRequest extends Request {
         }
 
         /**
-         * <p>The list of category UUIDs to associate with the product.</p>
+         * <p>The list of product category UUIDs to associate.</p>
          */
         public Builder categoryIds(java.util.List<String> categoryIds) {
             String categoryIdsShrink = shrink(categoryIds, "CategoryIds", "json");
@@ -216,7 +216,7 @@ public class SaveAppProductAtomicRequest extends Request {
         }
 
         /**
-         * <p>The idempotency token used to identify the same creation request. Keep the token and request content unchanged during retries.</p>
+         * <p>The idempotency token used to identify a specific creation request. Keep the token and request content unchanged during retries.</p>
          * 
          * <strong>example:</strong>
          * <p>catalog-001-create-01</p>
@@ -240,7 +240,7 @@ public class SaveAppProductAtomicRequest extends Request {
         }
 
         /**
-         * <p>The synchronization identifier of the product in the external system, used for subsequent lookups by business key.</p>
+         * <p>The synchronization identifier of the product in an external system. This identifier is used for subsequent lookups by business key.</p>
          * 
          * <strong>example:</strong>
          * <p>catalog-001</p>
@@ -252,7 +252,7 @@ public class SaveAppProductAtomicRequest extends Request {
         }
 
         /**
-         * <p>The writable fields of the product primary record. When creating a product, provide at least the title and slug.</p>
+         * <p>The writable fields of the product main record. Provide at least the title and slug when creating a product.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;title&quot;:&quot;Recycled paper bag&quot;,&quot;slug&quot;:&quot;paper-bag&quot;,&quot;status&quot;:&quot;draft&quot;}</p>
@@ -287,7 +287,7 @@ public class SaveAppProductAtomicRequest extends Request {
         }
 
         /**
-         * <p>The synchronization mode for child items. Use patch_children for partial updates and replace_children for full replacements. Provide all child items when performing a full replacement.</p>
+         * <p>The child synchronization mode. Set to patch_children for partial updates or replace_children for full replacement. Provide all child items when performing a full replacement.</p>
          * 
          * <strong>example:</strong>
          * <p>patch_children</p>

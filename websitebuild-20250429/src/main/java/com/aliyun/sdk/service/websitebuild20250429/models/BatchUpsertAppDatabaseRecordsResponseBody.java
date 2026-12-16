@@ -117,7 +117,7 @@ public class BatchUpsertAppDatabaseRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The result of batch creating or updating site content records.</p>
+         * <p>The results of batch creating or updating site content records.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -136,7 +136,7 @@ public class BatchUpsertAppDatabaseRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+         * <p>The unique identifier of the request, which can be used for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>2BF206B1-8ACB-48D1-9578-3BEF56881FC9</p>
@@ -266,7 +266,7 @@ public class BatchUpsertAppDatabaseRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The processing result of each record. You can locate the input record by its original index and determine whether the operation was successful based on the status.</p>
+             * <p>The processing results of individual records. Locate the input record by the original sequence number and determine whether it was successful based on the status.</p>
              */
             public Builder results(java.util.List<java.util.Map<String, ?>> results) {
                 this.results = results;
@@ -274,7 +274,7 @@ public class BatchUpsertAppDatabaseRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of records skipped based on the processing policy.</p>
+             * <p>The number of records skipped according to the processing strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

@@ -117,7 +117,7 @@ public class AggregateAppDatabaseRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The statistics result of the site content records.</p>
+         * <p>The aggregation results of the site content records.</p>
          */
         public Builder data(Data data) {
             this.data = data;

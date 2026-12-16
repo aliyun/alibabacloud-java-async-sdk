@@ -117,7 +117,7 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The result of the paging query for site content records.</p>
+         * <p>The paging query results of site content records.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -128,7 +128,7 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
          * <p>The error message returned when the request fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>No permission to access the target site</p>
+         * <p>You are not authorized to access the target site</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -147,7 +147,7 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. For batch operations, you must also check the processing result of each record.</p>
+         * <p>Indicates whether the request was successful. For batch operations, also check the processing result of each record.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -268,7 +268,7 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether there is a next page.</p>
+             * <p>Indicates whether a next page exists.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -279,7 +279,7 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of records on the current page. An empty list is returned if no records match.</p>
+             * <p>The list of records on the current page. An empty list is returned if no records match the conditions.</p>
              */
             public Builder items(java.util.List<java.util.Map<String, ?>> items) {
                 this.items = items;
@@ -287,7 +287,7 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cursor returned when there is a next page. It includes UpdatedAt and Id. Pass the entire object to the Cursor parameter in the next request.</p>
+             * <p>The cursor returned when a next page exists. It includes UpdatedAt and Id. Pass the entire object to the Cursor parameter in the next request.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;UpdatedAt&quot;:&quot;2026-12-15T08:30:20.123456Z&quot;,&quot;Id&quot;:&quot;c45ac3e8-e885-4b8f-91c9-b5b9a3103c21&quot;}</p>
@@ -298,7 +298,7 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current page number. This parameter is returned only for standard pagination.</p>
+             * <p>The current page number. This parameter is returned only for offset pagination.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -309,7 +309,7 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of records per page used for this query.</p>
+             * <p>The number of records per page used in the current query.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -320,7 +320,7 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of records that meet the conditions. This parameter may not be returned if the total count is not requested.</p>
+             * <p>The total number of records that match the conditions. This parameter may not be returned if the total count is not requested.</p>
              * 
              * <strong>example:</strong>
              * <p>45</p>
