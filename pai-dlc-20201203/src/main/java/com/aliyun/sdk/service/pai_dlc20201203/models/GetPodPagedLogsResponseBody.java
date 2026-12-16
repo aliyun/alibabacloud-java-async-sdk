@@ -221,7 +221,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The container information that may be associated with the node.</p>
+         * <p>The information about the containers that may be involved in the node.</p>
          */
         public Builder containerInfo(ContainerInfo containerInfo) {
             this.containerInfo = containerInfo;
@@ -262,7 +262,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of DLC job logs returned in this query.</p>
+         * <p>The list of DLC job logs returned in the current query.</p>
          */
         public Builder logs(java.util.List<LogInfo> logs) {
             this.logs = logs;
@@ -281,7 +281,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the pod that generates the logs to be queried.</p>
+         * <p>The ID of the task node to which the queried logs belong.</p>
          * 
          * <strong>example:</strong>
          * <p>dlcxxxxxx-master-0</p>

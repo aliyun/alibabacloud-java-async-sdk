@@ -155,7 +155,7 @@ public class GetPodContextLogsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the node to which the log to be queried belongs.</p>
+         * <p>The ID of the task node to which the log to be queried belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>dlcxxxxxx-master-0</p>
@@ -167,7 +167,7 @@ public class GetPodContextLogsRequest extends Request {
         }
 
         /**
-         * <p>The number of log entries to retrieve before the specified log entry. Default value: 25. The value must be in the range of [0, 100).</p>
+         * <p>The number of preceding log entries to retrieve. Default value: 25. The value must be in the range of [0, 100).</p>
          * 
          * <strong>example:</strong>
          * <p>25</p>
@@ -179,7 +179,7 @@ public class GetPodContextLogsRequest extends Request {
         }
 
         /**
-         * <p>The number of log entries to retrieve after the specified log entry. Default value: 100. The value must be in the range of [0, 100).</p>
+         * <p>The number of subsequent log entries to retrieve. Default value: 100. The value must be in the range of [0, 100).</p>
          * 
          * <strong>example:</strong>
          * <p>25</p>
@@ -191,7 +191,7 @@ public class GetPodContextLogsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the log.</p>
+         * <p>The ID of the log entry.</p>
          * 
          * <strong>example:</strong>
          * <p>4|xxxxxx|x|x%xxxxxx-x</p>
@@ -203,7 +203,7 @@ public class GetPodContextLogsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific threshold are truncated in the response. If this parameter is set to true, no log entries are truncated, but the logs may be returned early.</p>
+         * <p>The parameter used to determine whether to truncate logs. If IgnoreTruncate is set to false, single log entries longer than a certain threshold in the returned logs are truncated. If IgnoreTruncate is set to true, none of the returned logs are truncated, but the logs may be returned early.</p>
          */
         public Builder ignoreTruncate(Boolean ignoreTruncate) {
             this.putQueryParameter("IgnoreTruncate", ignoreTruncate);

@@ -72,6 +72,9 @@ public class JobSpec extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("RestartPolicy")
     private String restartPolicy;
 
+    @com.aliyun.core.annotation.NameInMap("RestartScope")
+    private String restartScope;
+
     @com.aliyun.core.annotation.NameInMap("ServiceSpec")
     private ServiceSpec serviceSpec;
 
@@ -113,6 +116,7 @@ public class JobSpec extends TeaModel {
         this.quotaId = builder.quotaId;
         this.resourceConfig = builder.resourceConfig;
         this.restartPolicy = builder.restartPolicy;
+        this.restartScope = builder.restartScope;
         this.serviceSpec = builder.serviceSpec;
         this.spotSpec = builder.spotSpec;
         this.startupDependencies = builder.startupDependencies;
@@ -261,6 +265,13 @@ public class JobSpec extends TeaModel {
     }
 
     /**
+     * @return restartScope
+     */
+    public String getRestartScope() {
+        return this.restartScope;
+    }
+
+    /**
      * @return serviceSpec
      */
     public ServiceSpec getServiceSpec() {
@@ -328,6 +339,7 @@ public class JobSpec extends TeaModel {
         private String quotaId; 
         private ResourceConfig resourceConfig; 
         private String restartPolicy; 
+        private String restartScope; 
         private ServiceSpec serviceSpec; 
         private SpotSpec spotSpec; 
         private java.util.List<StartupDependency> startupDependencies; 
@@ -358,6 +370,7 @@ public class JobSpec extends TeaModel {
             this.quotaId = model.quotaId;
             this.resourceConfig = model.resourceConfig;
             this.restartPolicy = model.restartPolicy;
+            this.restartScope = model.restartScope;
             this.serviceSpec = model.serviceSpec;
             this.spotSpec = model.spotSpec;
             this.startupDependencies = model.startupDependencies;
@@ -368,7 +381,7 @@ public class JobSpec extends TeaModel {
         } 
 
         /**
-         * <p>The specified node scheduling configuration.</p>
+         * <p>The designated node scheduling configuration.</p>
          */
         public Builder assignNodeSpec(AssignNodeSpec assignNodeSpec) {
             this.assignNodeSpec = assignNodeSpec;
@@ -376,7 +389,7 @@ public class JobSpec extends TeaModel {
         }
 
         /**
-         * <p>The auto scaling configuration.</p>
+         * <p>The automatic scaling configuration.</p>
          */
         public Builder autoScalingSpec(AutoScalingSpec autoScalingSpec) {
             this.autoScalingSpec = autoScalingSpec;
@@ -403,7 +416,7 @@ public class JobSpec extends TeaModel {
         }
 
         /**
-         * <p>The hardware specifications of the worker. For a detailed list of specifications, see <a href="https://help.aliyun.com/document_detail/171758.html">PAI-DLC billing overview</a>.&gt;Notice: Prices vary by specification.</p>
+         * <p>The hardware specifications of the worker. For a detailed list of specifications, refer to <a href="https://help.aliyun.com/document_detail/171758.html">PAI-DLC billing</a>.&gt;Notice: Prices vary by specification.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.c6.large</p>
@@ -414,7 +427,7 @@ public class JobSpec extends TeaModel {
         }
 
         /**
-         * <p>The list of candidate instance types for this role to participate in elastic spot bidding.</p>
+         * <p>The list of candidate instance specifications for elastic spot bidding for this role.</p>
          */
         public Builder elasticSpotSpecs(java.util.List<ElasticSpotSpec> elasticSpotSpecs) {
             this.elasticSpotSpecs = elasticSpotSpecs;
@@ -438,7 +451,7 @@ public class JobSpec extends TeaModel {
         }
 
         /**
-         * <p>The runtime image URL for this type of worker. You can call <a href="https://help.aliyun.com/document_detail/449118.html">ListImages</a> to obtain images provided by the PAI platform. You can also specify a public third-party image.</p>
+         * <p>The runtime image URL for this type of worker. You can call <a href="https://help.aliyun.com/document_detail/449118.html">ListImages</a> to obtain images provided by the PAI platform. You can also specify a third-party public image.</p>
          * 
          * <strong>example:</strong>
          * <p>registry-vpc.cn-hangzhou.aliyuncs.com/cloud-dsw/tensorflow:1.12PAI-gpu-py36-cu101-ubuntu18.04</p>
@@ -457,7 +470,7 @@ public class JobSpec extends TeaModel {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> This field is misspelled and deprecated.</p>
+         * <p><strong>[Deprecated]</strong> This field is deprecated due to a spelling error.</p>
          */
         public Builder isCheif(Boolean isCheif) {
             this.isCheif = isCheif;
@@ -465,7 +478,7 @@ public class JobSpec extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether this role is the chief role. Only one chief role is allowed.</p>
+         * <p>Specifies whether this role is the Chief role. Only one Chief role is allowed.</p>
          */
         public Builder isChief(Boolean isChief) {
             this.isChief = isChief;
@@ -533,6 +546,23 @@ public class JobSpec extends TeaModel {
         }
 
         /**
+         * <p>Applies only to asynchronous CustomJobs. Valid values:</p>
+         * <ul>
+         * <li>Pod: Rebuilds only the failed pod.</li>
+         * <li>Role: Rebuilds all pods of the failed role.</li>
+         * <li>Job: Rebuilds the entire job.
+         * If you do not specify this parameter, the job-level recovery behavior is used.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Role</p>
+         */
+        public Builder restartScope(String restartScope) {
+            this.restartScope = restartScope;
+            return this;
+        }
+
+        /**
          * <p>The service configuration.</p>
          */
         public Builder serviceSpec(ServiceSpec serviceSpec) {
@@ -565,7 +595,7 @@ public class JobSpec extends TeaModel {
         }
 
         /**
-         * <p>The type is closely related to the job type. Different job types support different worker types.</p>
+         * <p>The type. The type is closely related to the job type. Different job types support different worker types.</p>
          * <ul>
          * <li><p><strong>TFJob</strong>: Supports Chief, PS, Worker, Evaluator, and GraphLearn.</p>
          * </li>
@@ -580,7 +610,7 @@ public class JobSpec extends TeaModel {
          * <li><p><strong>RayJob</strong>: Supports Head, Worker, and Worker[-xxx].</p>
          * </li>
          * </ul>
-         * <p>The Master role in PyTorchJob, XGBoostJob, OneFlowJob, and ElasticBatch is optional. If not specified, the system automatically assigns the first worker node as the master.</p>
+         * <p>The Master role in PyTorchJob, XGBoostJob, OneFlowJob, and ElasticBatch is optional. If it is not specified, the system automatically assigns the first Worker node as the Master.</p>
          * 
          * <strong>example:</strong>
          * <p>Worker</p>

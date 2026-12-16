@@ -57,6 +57,7 @@ public class PodItem extends TeaModel {
     private String type;
 
     @com.aliyun.core.annotation.NameInMap("supportedProfilingTypes")
+    @Deprecated
     private String supportedProfilingTypes;
 
     private PodItem(Builder builder) {
@@ -234,7 +235,7 @@ public class PodItem extends TeaModel {
         }
 
         /**
-         * <p>The time when the pod was completed (UTC).</p>
+         * <p>The time when the pod finished (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-12T15:36:05Z</p>
@@ -308,7 +309,7 @@ public class PodItem extends TeaModel {
         }
 
         /**
-         * <p>The IP addresses of the pod. For Lingjun AI Computing Service: user VPC net0, management VPC net, and pod-to-pod communication ethx. For general-purpose computing: user VPC eth1 with dedicated gateway default route, management VPC eth0 with public gateway default route, and pod-to-pod communication net eRDMA.</p>
+         * <p>The IP addresses for Lingjun AI Computing: user VPC net0, management and control VPC net, and inter-pod communication ethx. And for general-purpose computing: user VPC eth1 with dedicated gateway default route, management and control VPC eth0 with public gateway default route, and inter-pod communication net eRDMA.</p>
          */
         public Builder podIps(java.util.List<PodNetworkInterface> podIps) {
             this.podIps = podIps;
@@ -327,7 +328,7 @@ public class PodItem extends TeaModel {
         }
 
         /**
-         * <p>The status of the pod.</p>
+         * <p>The pod status.</p>
          * 
          * <strong>example:</strong>
          * <p>Stopped</p>
@@ -349,7 +350,7 @@ public class PodItem extends TeaModel {
         }
 
         /**
-         * <p>The type of the pod.</p>
+         * <p>The pod type.</p>
          * 
          * <strong>example:</strong>
          * <p>Worker</p>
@@ -360,7 +361,7 @@ public class PodItem extends TeaModel {
         }
 
         /**
-         * <p>The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.</p>
+         * <p>The supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.</p>
          * 
          * <strong>example:</strong>
          * <p>sysom</p>

@@ -414,7 +414,7 @@ public class CreateTensorboardRequest extends Request {
         }
 
         /**
-         * <p>The maximum running duration in minutes.</p>
+         * <p>The maximum running duration. Unit: minutes.</p>
          * 
          * <strong>example:</strong>
          * <p>240</p>
@@ -426,7 +426,7 @@ public class CreateTensorboardRequest extends Request {
         }
 
         /**
-         * <p>The memory size in GB.</p>
+         * <p>The memory size. Unit: GB.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -438,7 +438,7 @@ public class CreateTensorboardRequest extends Request {
         }
 
         /**
-         * <p>The extended fields of custom dataset in JSON format. Currently, the MountPath field is supported to specify the custom mount path for custom dataset.</p>
+         * <p>The extended fields of custom dataset in JSON format. MountPath is supported to specify a custom mount path for custom dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;mountpath&quot;:&quot;/root/data/&quot;}</p>
@@ -450,7 +450,7 @@ public class CreateTensorboardRequest extends Request {
         }
 
         /**
-         * <p>The priority of the job. Valid values: 1 to 9. Default value: 1.</p>
+         * <p>The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.</p>
          * <ul>
          * <li>1: the lowest priority.</li>
          * <li>9: the highest priority.</li>
@@ -504,7 +504,7 @@ public class CreateTensorboardRequest extends Request {
         }
 
         /**
-         * <p>The Summary directory.</p>
+         * <p>The summary directory.</p>
          * 
          * <strong>example:</strong>
          * <p>/root/data/</p>
@@ -516,7 +516,7 @@ public class CreateTensorboardRequest extends Request {
         }
 
         /**
-         * <p>The relative path of the Summary directory.</p>
+         * <p>The relative path of the summary directory.</p>
          * 
          * <strong>example:</strong>
          * <p>/summary/</p>

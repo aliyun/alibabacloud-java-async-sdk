@@ -132,7 +132,10 @@ public class LogInfo extends TeaModel {
         } 
 
         /**
-         * Content.
+         * <p>The text content of the log.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Network is under initialization...</p>
          */
         public Builder content(String content) {
             this.content = content;
@@ -140,7 +143,10 @@ public class LogInfo extends TeaModel {
         }
 
         /**
-         * Id.
+         * <p>The ID of the log, which is used to retrieve the related context.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4|xxxxxx|x|x%xxxxxx-x</p>
          */
         public Builder id(String id) {
             this.id = id;
@@ -148,7 +154,7 @@ public class LogInfo extends TeaModel {
         }
 
         /**
-         * IsTruncated.
+         * <p>Indicates whether the log is truncated. A value of true indicates that the log is truncated. A value of false indicates that the log is not truncated.</p>
          */
         public Builder isTruncated(Boolean isTruncated) {
             this.isTruncated = isTruncated;
@@ -156,7 +162,10 @@ public class LogInfo extends TeaModel {
         }
 
         /**
-         * PodId.
+         * <p>The ID of the pod to which the log belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dlcxxxxx-master-0</p>
          */
         public Builder podId(String podId) {
             this.podId = podId;
@@ -164,7 +173,10 @@ public class LogInfo extends TeaModel {
         }
 
         /**
-         * PodUid.
+         * <p>The UID of the pod to which the log belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>94a7cc7c-xxxx-xxxxx-xxxx-xxxxxx</p>
          */
         public Builder podUid(String podUid) {
             this.podUid = podUid;
@@ -172,7 +184,10 @@ public class LogInfo extends TeaModel {
         }
 
         /**
-         * Source.
+         * <p>The source of the log.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>stderr</p>
          */
         public Builder source(String source) {
             this.source = source;
@@ -180,7 +195,10 @@ public class LogInfo extends TeaModel {
         }
 
         /**
-         * Time.
+         * <p>The timestamp of the log in UTC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2023-11-21T02:59:42Z</p>
          */
         public Builder time(String time) {
             this.time = time;
