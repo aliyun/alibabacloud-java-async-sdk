@@ -158,7 +158,7 @@ public class CreateSM2CertRequest extends Request {
         } 
 
         /**
-         * <p>The certificate name.</p>
+         * <p>The name of the certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>test-sm2</p>
@@ -170,7 +170,7 @@ public class CreateSM2CertRequest extends Request {
         }
 
         /**
-         * <p>The content of the ShangMi certificate.</p>
+         * <p>The content of the SM encryption certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN CERTIFICATE-----</p>
@@ -184,7 +184,7 @@ public class CreateSM2CertRequest extends Request {
         }
 
         /**
-         * <p>The content of the private key for the ShangMi certificate.</p>
+         * <p>The private key content of the SM encryption certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN PRIVATE KEY-----</p>
@@ -244,7 +244,7 @@ public class CreateSM2CertRequest extends Request {
         }
 
         /**
-         * <p>The content of the signing certificate for the ShangMi certificate.</p>
+         * <p>The content of the SM signing certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN CERTIFICATE-----</p>
@@ -258,7 +258,7 @@ public class CreateSM2CertRequest extends Request {
         }
 
         /**
-         * <p>The content of the private key for the signing certificate of the ShangMi certificate.</p>
+         * <p>The private key content of the SM signing certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN PRIVATE KEY-----</p>

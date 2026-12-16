@@ -122,7 +122,7 @@ public class DescribeMemberAccountsRequest extends Request {
          * </li>
          * <li><p><strong>disabled</strong>: The member account is not managed.</p>
          * </li>
-         * <li><p><strong>disabling</strong>: The member account is being removed.</p>
+         * <li><p><strong>disabling</strong>: The member account is being deleted.</p>
          * </li>
          * </ul>
          * 
@@ -152,7 +152,7 @@ public class DescribeMemberAccountsRequest extends Request {
         }
 
         /**
-         * <p>The region where the WAF instance is deployed. Valid values:</p>
+         * <p>The region where the WAF instance resides. Valid values:</p>
          * <ul>
          * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland.</p>
          * </li>
@@ -182,7 +182,7 @@ public class DescribeMemberAccountsRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.</p>
+         * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0.XX.XX</p>

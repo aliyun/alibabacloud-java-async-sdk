@@ -67,7 +67,7 @@ public class DescribeResourceLogDeliveryStatusResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The log forwarding configurations for the protected objects.</p>
+         * <p>The list of log delivery configurations for protected objects.</p>
          */
         public Builder logConfigs(java.util.List<LogConfigs> logConfigs) {
             this.logConfigs = logConfigs;
@@ -75,7 +75,7 @@ public class DescribeResourceLogDeliveryStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>D7861F61-5B61-46CE-A47C-6B19****5EB0</p>
@@ -170,7 +170,7 @@ public class DescribeResourceLogDeliveryStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the log forwarding configuration.</p>
+             * <p>The name of the log delivery configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>export-kafka</p>
@@ -181,10 +181,10 @@ public class DescribeResourceLogDeliveryStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The log forwarding type for the protected object. Valid values:</p>
+             * <p>The log delivery type of the protected object. Valid values:</p>
              * <ul>
-             * <li><strong>syslog</strong>: syslog service.</li>
-             * <li><strong>kafka</strong>: Kafka service.</li>
+             * <li><strong>syslog</strong>: delivers logs to a syslog service.</li>
+             * <li><strong>kafka</strong>: delivers logs to a Kafka service.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -209,9 +209,9 @@ public class DescribeResourceLogDeliveryStatusResponseBody extends TeaModel {
             /**
              * <p>The log delivery status of the protected object. Valid values:</p>
              * <ul>
-             * <li><p><strong>true</strong>: Enabled.</p>
+             * <li><p><strong>true</strong>: enabled.</p>
              * </li>
-             * <li><p><strong>false</strong>: shutdown.</p>
+             * <li><p><strong>false</strong>: disabled.</p>
              * </li>
              * </ul>
              * 

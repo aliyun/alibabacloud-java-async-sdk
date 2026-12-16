@@ -20,7 +20,11 @@ public class ModifyUserWafLogStatusResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("LogStoreName")
     private String logStoreName;
 
+    @com.aliyun.core.annotation.NameInMap("Project")
+    private String project;
+
     @com.aliyun.core.annotation.NameInMap("ProjectName")
+    @Deprecated
     private Boolean projectName;
 
     @com.aliyun.core.annotation.NameInMap("RequestId")
@@ -28,6 +32,7 @@ public class ModifyUserWafLogStatusResponseBody extends TeaModel {
 
     private ModifyUserWafLogStatusResponseBody(Builder builder) {
         this.logStoreName = builder.logStoreName;
+        this.project = builder.project;
         this.projectName = builder.projectName;
         this.requestId = builder.requestId;
     }
@@ -52,6 +57,13 @@ public class ModifyUserWafLogStatusResponseBody extends TeaModel {
     }
 
     /**
+     * @return project
+     */
+    public String getProject() {
+        return this.project;
+    }
+
+    /**
      * @return projectName
      */
     public Boolean getProjectName() {
@@ -67,6 +79,7 @@ public class ModifyUserWafLogStatusResponseBody extends TeaModel {
 
     public static final class Builder {
         private String logStoreName; 
+        private String project; 
         private Boolean projectName; 
         private String requestId; 
 
@@ -75,12 +88,13 @@ public class ModifyUserWafLogStatusResponseBody extends TeaModel {
 
         private Builder(ModifyUserWafLogStatusResponseBody model) {
             this.logStoreName = model.logStoreName;
+            this.project = model.project;
             this.projectName = model.projectName;
             this.requestId = model.requestId;
         } 
 
         /**
-         * <p>The name of the Logstore in Simple Log Service (SLS).</p>
+         * <p>The name of the Logstore in Simple Log Service.</p>
          * 
          * <strong>example:</strong>
          * <p>wafng-logstore</p>
@@ -91,7 +105,15 @@ public class ModifyUserWafLogStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the Simple Log Service project is created.</p>
+         * Project.
+         */
+        public Builder project(String project) {
+            this.project = project;
+            return this;
+        }
+
+        /**
+         * <p><strong>[Deprecated]</strong> This field is deprecated.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -102,7 +124,7 @@ public class ModifyUserWafLogStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>D7861F61-5B61-<strong><strong>-A47C-6B19160</strong></strong>*</p>

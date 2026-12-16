@@ -119,7 +119,7 @@ public class CreateMemberAccountsRequest extends Request {
         /**
          * <p>Instance ID of the WAF instance.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query instance ID of your current WAF instance.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to view instance ID of your WAF instance.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -133,7 +133,7 @@ public class CreateMemberAccountsRequest extends Request {
         }
 
         /**
-         * <p>The list of WAF member account IDs to manage. You can add up to 10 member accounts at a time.</p>
+         * <p>The IDs of the WAF member accounts to be managed. You can add up to 10 member accounts at a time.</p>
          * <p>This parameter is required.</p>
          */
         public Builder memberAccountIds(java.util.List<String> memberAccountIds) {
@@ -143,7 +143,7 @@ public class CreateMemberAccountsRequest extends Request {
         }
 
         /**
-         * <p>The region where the WAF instance is deployed. Valid values:</p>
+         * <p>The region where the WAF instance resides. Valid values:</p>
          * <ul>
          * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland.</p>
          * </li>
@@ -173,7 +173,7 @@ public class CreateMemberAccountsRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.</p>
+         * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.</p>
          * 
          * <strong>example:</strong>
          * <p>1.1.X.X</p>
