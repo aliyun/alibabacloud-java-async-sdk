@@ -106,7 +106,10 @@ public class AggregateAppDatabaseRecordsResponseBody extends TeaModel {
         } 
 
         /**
-         * Code.
+         * <p>The error code returned when the request fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SITE_ACCESS_DENIED</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -114,7 +117,7 @@ public class AggregateAppDatabaseRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The statistics result of the site content records.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -122,7 +125,10 @@ public class AggregateAppDatabaseRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The error message returned when the request fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>You do not have permissions to access the target site</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -130,7 +136,10 @@ public class AggregateAppDatabaseRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2BF206B1-8ACB-48D1-9578-3BEF56881FC9</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class AggregateAppDatabaseRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful. For batch operations, also check the processing result of each record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -217,7 +229,7 @@ public class AggregateAppDatabaseRecordsResponseBody extends TeaModel {
             } 
 
             /**
-             * Rows.
+             * <p>The grouping and aggregation results. Each row contains the grouping fields and the metrics named by the Alias parameter.</p>
              */
             public Builder rows(java.util.List<java.util.Map<String, ?>> rows) {
                 this.rows = rows;
@@ -225,7 +237,7 @@ public class AggregateAppDatabaseRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * Specs.
+             * <p>The list of available values summarized by product specification name.</p>
              */
             public Builder specs(java.util.List<java.util.Map<String, ?>> specs) {
                 this.specs = specs;
@@ -233,7 +245,7 @@ public class AggregateAppDatabaseRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * Values.
+             * <p>The list of distinct values for the specified field.</p>
              */
             public Builder values(java.util.List<?> values) {
                 this.values = values;

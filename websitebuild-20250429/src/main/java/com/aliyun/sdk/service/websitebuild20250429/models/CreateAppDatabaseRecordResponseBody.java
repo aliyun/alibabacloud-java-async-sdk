@@ -106,7 +106,10 @@ public class CreateAppDatabaseRecordResponseBody extends TeaModel {
         } 
 
         /**
-         * Code.
+         * <p>The error code returned when the request fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SITE_ACCESS_DENIED</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -114,7 +117,7 @@ public class CreateAppDatabaseRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The result of creating the site content record.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -122,7 +125,10 @@ public class CreateAppDatabaseRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The error message returned when the request fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>No permission to access the target site</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -130,7 +136,10 @@ public class CreateAppDatabaseRecordResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2BF206B1-8ACB-48D1-9578-3BEF56881FC9</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class CreateAppDatabaseRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful. For batch operations, also check the processing result of each record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -204,7 +216,10 @@ public class CreateAppDatabaseRecordResponseBody extends TeaModel {
             } 
 
             /**
-             * Created.
+             * <p>Indicates whether a new record was created.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder created(Boolean created) {
                 this.created = created;
@@ -212,7 +227,10 @@ public class CreateAppDatabaseRecordResponseBody extends TeaModel {
             }
 
             /**
-             * Record.
+             * <p>The record returned by this operation. The fields depend on the target table.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;id&quot;:&quot;c45ac3e8-e885-4b8f-91c9-b5b9a3103c21&quot;,&quot;title&quot;:&quot;Recycled paper bag&quot;,&quot;slug&quot;:&quot;paper-bag&quot;,&quot;status&quot;:&quot;draft&quot;,&quot;revision&quot;:3}</p>
              */
             public Builder record(java.util.Map<String, ?> record) {
                 this.record = record;

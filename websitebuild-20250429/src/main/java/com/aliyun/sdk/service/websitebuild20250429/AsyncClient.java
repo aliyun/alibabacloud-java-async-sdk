@@ -236,7 +236,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Generates and distributes channel drafts.</p>
+     * <p>Generates channel drafts for distribution.</p>
      * 
      * @param request the request parameters of CreateDistribution  CreateDistributionRequest
      * @return CreateDistributionResponse
@@ -428,6 +428,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ExportRbacConfigResponse
      */
     CompletableFuture<ExportRbacConfigResponse> exportRbacConfig(ExportRbacConfigRequest request);
+
+    /**
+     * @param request the request parameters of GenerateAppInstanceShareUrlForPartner  GenerateAppInstanceShareUrlForPartnerRequest
+     * @return GenerateAppInstanceShareUrlForPartnerResponse
+     */
+    CompletableFuture<GenerateAppInstanceShareUrlForPartnerResponse> generateAppInstanceShareUrlForPartner(GenerateAppInstanceShareUrlForPartnerRequest request);
 
     /**
      * <b>description</b> :
@@ -729,7 +735,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</p>
+     * <p>This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</p>
      * 
      * @param request the request parameters of GetImageGenerationTaskForPartner  GetImageGenerationTaskForPartnerRequest
      * @return GetImageGenerationTaskForPartnerResponse
@@ -1388,7 +1394,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Retries a publish operation.</p>
+     * <p>Retries publishing.</p>
      * 
      * @param request the request parameters of RetryChannelPublish  RetryChannelPublishRequest
      * @return RetryChannelPublishResponse
@@ -1514,7 +1520,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</p>
+     * <p>This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.</p>
      * 
      * @param request the request parameters of SubmitImageGenerationTaskForPartner  SubmitImageGenerationTaskForPartnerRequest
      * @return SubmitImageGenerationTaskForPartnerResponse

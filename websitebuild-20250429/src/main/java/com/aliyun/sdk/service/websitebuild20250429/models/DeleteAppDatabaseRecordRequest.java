@@ -138,7 +138,10 @@ public class DeleteAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * BizId.
+         * <p>The business ID of the target site. Use a site that the current account has permissions to manage and that has standard CMS initialized.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WS20261215090000000001</p>
          */
         public Builder bizId(String bizId) {
             this.putQueryParameter("BizId", bizId);
@@ -147,7 +150,10 @@ public class DeleteAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * CheckReferences.
+         * <p>Specifies whether to check reference relationships. This check is mandatory when deleting categories or single pages, and false is not allowed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder checkReferences(Boolean checkReferences) {
             this.putQueryParameter("CheckReferences", checkReferences);
@@ -156,7 +162,10 @@ public class DeleteAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * ExpectedRevision.
+         * <p>Required when modifying a record with a version number. Use the revision returned when reading the record. If a version conflict occurs, re-read the record first.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder expectedRevision(Long expectedRevision) {
             this.putQueryParameter("ExpectedRevision", expectedRevision);
@@ -165,7 +174,10 @@ public class DeleteAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * Id.
+         * <p>The UUID of the target record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c45ac3e8-e885-4b8f-91c9-b5b9a3103c21</p>
          */
         public Builder id(String id) {
             this.putQueryParameter("Id", id);
@@ -174,7 +186,10 @@ public class DeleteAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * Table.
+         * <p>The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents products.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>products</p>
          */
         public Builder table(String table) {
             this.putQueryParameter("Table", table);

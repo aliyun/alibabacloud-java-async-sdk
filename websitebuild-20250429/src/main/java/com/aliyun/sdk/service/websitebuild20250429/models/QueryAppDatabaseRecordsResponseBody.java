@@ -106,7 +106,10 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
         } 
 
         /**
-         * Code.
+         * <p>The error code returned when the request fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SITE_ACCESS_DENIED</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -114,7 +117,7 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The result of the paging query for site content records.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -122,7 +125,10 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The error message returned when the request fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>No permission to access the target site</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -130,7 +136,10 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2BF206B1-8ACB-48D1-9578-3BEF56881FC9</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful. For batch operations, you must also check the processing result of each record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -256,7 +268,10 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
             } 
 
             /**
-             * HasMore.
+             * <p>Indicates whether there is a next page.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder hasMore(Boolean hasMore) {
                 this.hasMore = hasMore;
@@ -264,7 +279,7 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * Items.
+             * <p>The list of records on the current page. An empty list is returned if no records match.</p>
              */
             public Builder items(java.util.List<java.util.Map<String, ?>> items) {
                 this.items = items;
@@ -272,7 +287,10 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * NextCursor.
+             * <p>The cursor returned when there is a next page. It includes UpdatedAt and Id. Pass the entire object to the Cursor parameter in the next request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;UpdatedAt&quot;:&quot;2026-12-15T08:30:20.123456Z&quot;,&quot;Id&quot;:&quot;c45ac3e8-e885-4b8f-91c9-b5b9a3103c21&quot;}</p>
              */
             public Builder nextCursor(java.util.Map<String, String> nextCursor) {
                 this.nextCursor = nextCursor;
@@ -280,7 +298,10 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * Page.
+             * <p>The current page number. This parameter is returned only for standard pagination.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder page(Integer page) {
                 this.page = page;
@@ -288,7 +309,10 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * PageSize.
+             * <p>The number of records per page used for this query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
              */
             public Builder pageSize(Integer pageSize) {
                 this.pageSize = pageSize;
@@ -296,7 +320,10 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * Total.
+             * <p>The total number of records that meet the conditions. This parameter may not be returned if the total count is not requested.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>45</p>
              */
             public Builder total(Long total) {
                 this.total = total;

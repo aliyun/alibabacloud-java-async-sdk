@@ -153,10 +153,10 @@ public class SaveChannelDraftRequest extends Request {
         }
 
         /**
-         * <p>The content of the channel (outside China only).</p>
+         * <p>The channel content (outside China only).</p>
          * 
          * <strong>example:</strong>
-         * <p>Introduces the main features and usage of the website</p>
+         * <p>Describes the main features and usage of the website</p>
          */
         public Builder adaptedContent(String adaptedContent) {
             this.putQueryParameter("AdaptedContent", adaptedContent);
@@ -165,7 +165,7 @@ public class SaveChannelDraftRequest extends Request {
         }
 
         /**
-         * <p>The title of the channel.</p>
+         * <p>The channel title.</p>
          * 
          * <strong>example:</strong>
          * <p>Website features and user guide</p>
@@ -177,7 +177,7 @@ public class SaveChannelDraftRequest extends Request {
         }
 
         /**
-         * <p>The display name of the publishing account. If this parameter is left empty, the original value is not overwritten. Maximum length: 256 characters.</p>
+         * <p>The display name of the publishing account. An empty value does not overwrite the original value. Maximum length: 256 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>Sample publishing account</p>
@@ -189,7 +189,7 @@ public class SaveChannelDraftRequest extends Request {
         }
 
         /**
-         * <p>The collection of cover images for the channel. This parameter overwrites all existing cover images.</p>
+         * <p>The collection of channel cover images (full overwrite).</p>
          */
         public Builder coverImages(java.util.List<CoverImages> coverImages) {
             String coverImagesShrink = shrink(coverImages, "CoverImages", "json");
@@ -298,7 +298,7 @@ public class SaveChannelDraftRequest extends Request {
             } 
 
             /**
-             * <p>The URL of the image.</p>
+             * <p>The image URL.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -310,10 +310,10 @@ public class SaveChannelDraftRequest extends Request {
             }
 
             /**
-             * <p>The ID of the file in the material center. This parameter is optional.</p>
+             * <p>The file ID in the material center (optional).</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx</p>
+             * <p>material-file-demo-001</p>
              */
             public Builder materialFileId(String materialFileId) {
                 this.materialFileId = materialFileId;
@@ -321,7 +321,7 @@ public class SaveChannelDraftRequest extends Request {
             }
 
             /**
-             * <p>The sort order.</p>
+             * <p>The ordinal number.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

@@ -31,11 +31,16 @@ public class CreateDistributionRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private java.util.List<String> channels;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("WebsiteId")
+    private String websiteId;
+
     private CreateDistributionRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
         this.articleId = builder.articleId;
         this.channels = builder.channels;
+        this.websiteId = builder.websiteId;
     }
 
     public static Builder builder() {
@@ -72,10 +77,18 @@ public class CreateDistributionRequest extends Request {
         return this.channels;
     }
 
+    /**
+     * @return websiteId
+     */
+    public String getWebsiteId() {
+        return this.websiteId;
+    }
+
     public static final class Builder extends Request.Builder<CreateDistributionRequest, Builder> {
         private String regionId; 
         private String articleId; 
         private java.util.List<String> channels; 
+        private String websiteId; 
 
         private Builder() {
             super();
@@ -86,6 +99,7 @@ public class CreateDistributionRequest extends Request {
             this.regionId = request.regionId;
             this.articleId = request.articleId;
             this.channels = request.channels;
+            this.websiteId = request.websiteId;
         } 
 
         /**
@@ -118,6 +132,18 @@ public class CreateDistributionRequest extends Request {
             String channelsShrink = shrink(channels, "Channels", "json");
             this.putQueryParameter("Channels", channelsShrink);
             this.channels = channels;
+            return this;
+        }
+
+        /**
+         * <p>The target website ID for the current official website distribution. This does not change the ownership of the main draft, session, or plan.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WS123456</p>
+         */
+        public Builder websiteId(String websiteId) {
+            this.putQueryParameter("WebsiteId", websiteId);
+            this.websiteId = websiteId;
             return this;
         }
 

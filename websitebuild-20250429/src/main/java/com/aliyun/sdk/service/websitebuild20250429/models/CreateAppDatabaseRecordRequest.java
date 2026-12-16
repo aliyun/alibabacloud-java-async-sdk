@@ -124,7 +124,10 @@ public class CreateAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * BizId.
+         * <p>The business ID of the target site. Use a site that is managed by the current account and initialized with the standard CMS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WS20261215090000000001</p>
          */
         public Builder bizId(String bizId) {
             this.putQueryParameter("BizId", bizId);
@@ -133,7 +136,10 @@ public class CreateAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * ClientToken.
+         * <p>The idempotency token used to identify a specific creation request. Keep the token and request content unchanged when you retry the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>catalog-001-create-01</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -142,7 +148,10 @@ public class CreateAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * Record.
+         * <p>The record to be created. The keys are writable column names, and the values must match the data types of the columns. To add a product, you must provide the title and slug.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;title&quot;:&quot;Recycled paper bag&quot;,&quot;slug&quot;:&quot;paper-bag&quot;,&quot;status&quot;:&quot;draft&quot;}</p>
          */
         public Builder record(java.util.Map<String, ?> record) {
             String recordShrink = shrink(record, "Record", "json");
@@ -152,7 +161,10 @@ public class CreateAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * Table.
+         * <p>The name of the site content table. Use lowercase table names. The valid values depend on the operation. For example, products represents product data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>products</p>
          */
         public Builder table(String table) {
             this.putQueryParameter("Table", table);

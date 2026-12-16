@@ -250,7 +250,10 @@ public class QueryAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * BizId.
+         * <p>The business ID of the target site. Use a site that the current account has permissions to manage and that has initialized the standard CMS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WS20261215090000000001</p>
          */
         public Builder bizId(String bizId) {
             this.putQueryParameter("BizId", bizId);
@@ -259,7 +262,10 @@ public class QueryAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * Cursor.
+         * <p>The starting point for cursor-based pagination. Do not pass this parameter for the first query. For subsequent queries, pass the NextCursor value from the previous page as is, retaining six decimal places for the UTC time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;UpdatedAt&quot;:&quot;2026-12-15T08:30:20.123456Z&quot;,&quot;Id&quot;:&quot;c45ac3e8-e885-4b8f-91c9-b5b9a3103c21&quot;}</p>
          */
         public Builder cursor(java.util.Map<String, ?> cursor) {
             String cursorShrink = shrink(cursor, "Cursor", "json");
@@ -269,7 +275,7 @@ public class QueryAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * Filters.
+         * <p>The list of filter conditions. Each condition specifies a field (Field), an operator (Op), and a comparison value (Value).</p>
          */
         public Builder filters(java.util.List<java.util.Map<String, ?>> filters) {
             String filtersShrink = shrink(filters, "Filters", "json");
@@ -279,7 +285,7 @@ public class QueryAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * Include.
+         * <p>The associated data to return simultaneously. For products, you can expand product_skus and product_category_links.</p>
          */
         public Builder include(java.util.List<String> include) {
             String includeShrink = shrink(include, "Include", "json");
@@ -289,7 +295,10 @@ public class QueryAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * IncludeDeleted.
+         * <p>Specifies whether to include soft-deleted primary records. Default value: false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder includeDeleted(Boolean includeDeleted) {
             this.putQueryParameter("IncludeDeleted", includeDeleted);
@@ -298,7 +307,10 @@ public class QueryAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * IncludeDeletedChildren.
+         * <p>Specifies whether to include soft-deleted child records when expanding associated data. Default value: false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder includeDeletedChildren(Boolean includeDeletedChildren) {
             this.putQueryParameter("IncludeDeletedChildren", includeDeletedChildren);
@@ -307,7 +319,10 @@ public class QueryAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * NeedTotal.
+         * <p>Specifies whether to count the total number of records that meet the conditions. Standard pagination counts the total by default, while cursor-based pagination does not.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder needTotal(Boolean needTotal) {
             this.putQueryParameter("NeedTotal", needTotal);
@@ -316,7 +331,7 @@ public class QueryAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * OrderBy.
+         * <p>The sorting rules for standard paging. The Direction parameter can be set to asc or desc. Cursor-based paging is fixed in ascending order by update time and primary key.</p>
          */
         public Builder orderBy(java.util.List<java.util.Map<String, ?>> orderBy) {
             String orderByShrink = shrink(orderBy, "OrderBy", "json");
@@ -326,7 +341,10 @@ public class QueryAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * Page.
+         * <p>The page number for standard pagination. Pages start from 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder page(Integer page) {
             this.putQueryParameter("Page", page);
@@ -335,7 +353,10 @@ public class QueryAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of records per page. Default value: 20. Standard pagination supports up to 200 records per page, and cursor-based pagination supports up to 500 records per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -344,7 +365,10 @@ public class QueryAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * PaginationMode.
+         * <p>The pagination mode. offset queries by page number, and cursor queries by cursor. Default value: offset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>offset</p>
          */
         public Builder paginationMode(String paginationMode) {
             this.putQueryParameter("PaginationMode", paginationMode);
@@ -353,7 +377,7 @@ public class QueryAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * Select.
+         * <p>The list of field names to return. When synchronizing records with versions, we recommend including id, revision, and updated_at.</p>
          */
         public Builder select(java.util.List<String> select) {
             String selectShrink = shrink(select, "Select", "json");
@@ -363,7 +387,10 @@ public class QueryAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * Table.
+         * <p>The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents commodities.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>products</p>
          */
         public Builder table(String table) {
             this.putQueryParameter("Table", table);

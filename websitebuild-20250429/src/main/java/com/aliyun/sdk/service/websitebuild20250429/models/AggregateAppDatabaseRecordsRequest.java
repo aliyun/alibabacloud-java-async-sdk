@@ -194,7 +194,10 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * BizId.
+         * <p>The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS has been initialized.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WS20261215090000000001</p>
          */
         public Builder bizId(String bizId) {
             this.putQueryParameter("BizId", bizId);
@@ -203,7 +206,10 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * DistinctField.
+         * <p>The name of the field used to query distinct values. This parameter applies only to the distinct_values mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>status</p>
          */
         public Builder distinctField(String distinctField) {
             this.putQueryParameter("DistinctField", distinctField);
@@ -212,7 +218,7 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * Filters.
+         * <p>The list of filter conditions. Each condition specifies the Field, Op, and Value parameters.</p>
          */
         public Builder filters(java.util.List<java.util.Map<String, ?>> filters) {
             String filtersShrink = shrink(filters, "Filters", "json");
@@ -222,7 +228,7 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * GroupBy.
+         * <p>The list of grouping fields. You can specify up to two fields. This parameter is used only in group_agg mode.</p>
          */
         public Builder groupBy(java.util.List<String> groupBy) {
             String groupByShrink = shrink(groupBy, "GroupBy", "json");
@@ -232,7 +238,10 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * IncludeDeleted.
+         * <p>Specifies whether to include soft-deleted primary records. Default value: false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder includeDeleted(Boolean includeDeleted) {
             this.putQueryParameter("IncludeDeleted", includeDeleted);
@@ -241,7 +250,10 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * Limit.
+         * <p>The maximum number of rows to return in the statistics result. The maximum value is 2000.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder limit(Integer limit) {
             this.putQueryParameter("Limit", limit);
@@ -250,7 +262,7 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * Metrics.
+         * <p>The list of aggregation metrics. The Op parameter supports count, min, and max. The Field parameter specifies the field to be aggregated, and the Alias parameter specifies the name of the result column.</p>
          */
         public Builder metrics(java.util.List<java.util.Map<String, ?>> metrics) {
             String metricsShrink = shrink(metrics, "Metrics", "json");
@@ -260,7 +272,10 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * Mode.
+         * <p>The statistics mode. group_agg performs grouping and aggregation by field, distinct_values is used to deduplicate values, and jsonb_specs_summary summarizes product specifications.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>group_agg</p>
          */
         public Builder mode(String mode) {
             this.putQueryParameter("Mode", mode);
@@ -269,7 +284,10 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * Table.
+         * <p>The name of the site content table in lowercase. The available options depend on the operation. For example, products represents items.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>products</p>
          */
         public Builder table(String table) {
             this.putQueryParameter("Table", table);

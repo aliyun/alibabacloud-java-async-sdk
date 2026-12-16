@@ -106,7 +106,10 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
         } 
 
         /**
-         * Code.
+         * <p>The error code returned when the request fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SITE_ACCESS_DENIED</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -114,7 +117,7 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The result of soft deleting the site content record.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -122,7 +125,10 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The error message returned when the request fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>No permission to access the target site</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -130,7 +136,10 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request, which can be used for troubleshooting.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2BF206B1-8ACB-48D1-9578-3BEF56881FC9</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful. For batch operations, you should also check the processing result of each record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -243,7 +255,10 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
             } 
 
             /**
-             * AlreadyDeleted.
+             * <p>Indicates whether the record was already soft deleted before the request. Repeated deletions do not update the version or deletion time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder alreadyDeleted(Boolean alreadyDeleted) {
                 this.alreadyDeleted = alreadyDeleted;
@@ -251,7 +266,10 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
             }
 
             /**
-             * Deleted.
+             * <p>Indicates whether a soft delete was performed in this request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder deleted(Boolean deleted) {
                 this.deleted = deleted;
@@ -259,7 +277,10 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
             }
 
             /**
-             * DeletedAt.
+             * <p>The time when the record was first soft deleted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-12-15T08:30:20Z</p>
              */
             public Builder deletedAt(String deletedAt) {
                 this.deletedAt = deletedAt;
@@ -267,7 +288,10 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
             }
 
             /**
-             * Id.
+             * <p>The UUID of the processed record.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>c45ac3e8-e885-4b8f-91c9-b5b9a3103c21</p>
              */
             public Builder id(String id) {
                 this.id = id;
@@ -275,7 +299,10 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
             }
 
             /**
-             * Revision.
+             * <p>The record version number after the operation is completed, which can be used for the next version check.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder revision(Long revision) {
                 this.revision = revision;
