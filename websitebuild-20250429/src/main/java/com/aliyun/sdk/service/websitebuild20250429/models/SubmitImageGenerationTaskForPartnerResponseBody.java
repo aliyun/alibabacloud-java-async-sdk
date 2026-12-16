@@ -223,7 +223,10 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The detailed cause of access denial. This parameter is returned only in scenarios such as RAM authentication failures.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -231,7 +234,7 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * AllowRetry.
+         * <p>Indicates whether the caller is allowed to retry the current request.</p>
          */
         public Builder allowRetry(Boolean allowRetry) {
             this.allowRetry = allowRetry;
@@ -239,7 +242,10 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * AppName.
+         * <p>The name of the application that generated the error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>msea-app-builder</p>
          */
         public Builder appName(String appName) {
             this.appName = appName;
@@ -247,7 +253,10 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * DynamicCode.
+         * <p>The dynamic error code returned by the platform to supplement the specific error.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ERROR-oo1</p>
          */
         public Builder dynamicCode(String dynamicCode) {
             this.dynamicCode = dynamicCode;
@@ -255,7 +264,10 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * DynamicMessage.
+         * <p>The dynamic error message used to replace parameter placeholders in the error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SYSTEM_ERROR</p>
          */
         public Builder dynamicMessage(String dynamicMessage) {
             this.dynamicMessage = dynamicMessage;
@@ -263,7 +275,7 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorArgs.
+         * <p>The list of error parameters returned to describe the parameters involved in the error.</p>
          */
         public Builder errorArgs(java.util.List<?> errorArgs) {
             this.errorArgs = errorArgs;
@@ -271,7 +283,10 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code returned when the request fails. This parameter is empty when the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PartnerImage.InvalidRequest</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -279,7 +294,10 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message returned when the request fails. This parameter is empty when the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Invalid image generation parameters. Metering requires a specified site and a maximum of 10 images per batch</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -287,7 +305,7 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * Module.
+         * <p>The business response data, which includes the ID, status, and total number of accepted images of the accepted task.</p>
          */
         public Builder module(Module module) {
             this.module = module;
@@ -295,7 +313,10 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request, which is used to locate and troubleshoot call issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6C6B99AC-39EC-5350-874C-204128C905E6</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -303,7 +324,10 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * RootErrorCode.
+         * <p>The root cause error code used to troubleshoot downstream or internal service exceptions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SYSTEM.ERROR</p>
          */
         public Builder rootErrorCode(String rootErrorCode) {
             this.rootErrorCode = rootErrorCode;
@@ -311,7 +335,10 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * RootErrorMsg.
+         * <p>The root cause error message used to troubleshoot downstream or internal service exceptions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>System exception</p>
          */
         public Builder rootErrorMsg(String rootErrorMsg) {
             this.rootErrorMsg = rootErrorMsg;
@@ -319,7 +346,7 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the submission request is successful. A success only indicates that the task is persistently accepted, not that the image generation is complete.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -327,7 +354,7 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * Synchro.
+         * <p>The synchronous processing identifier compatible with the legacy result structure. It does not indicate that the image generation task is synchronously completed.</p>
          */
         public Builder synchro(Boolean synchro) {
             this.synchro = synchro;
@@ -406,7 +433,10 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
             } 
 
             /**
-             * Status.
+             * <p>The status is PENDING for initial acceptance. Idempotent replay returns the current execution status of the original task. For images and partial failures, refer to the snapshot from the query API.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PENDING</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -414,7 +444,10 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * TaskId.
+             * <p>The UUID of the persisted task. Idempotent replay uses the original ID for querying.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>95495b96-6b2c-4ab6-a0a9-0f318d8c7dd7</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -422,7 +455,10 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The original total number of accepted images, ranging from 1 to 10. This number does not decrease due to generation failures.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder totalCount(Integer totalCount) {
                 this.totalCount = totalCount;

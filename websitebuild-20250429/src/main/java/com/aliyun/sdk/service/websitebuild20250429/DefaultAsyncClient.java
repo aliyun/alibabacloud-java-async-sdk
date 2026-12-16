@@ -65,6 +65,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of AggregateAppDatabaseRecords  AggregateAppDatabaseRecordsRequest
+     * @return AggregateAppDatabaseRecordsResponse
+     */
+    @Override
+    public CompletableFuture<AggregateAppDatabaseRecordsResponse> aggregateAppDatabaseRecords(AggregateAppDatabaseRecordsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("AggregateAppDatabaseRecords").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AggregateAppDatabaseRecordsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<AggregateAppDatabaseRecordsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <p>Queries the information about the Supabase instance associated with a resource.</p>
      * 
@@ -140,6 +158,42 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<BatchCheckResourceMeasureResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of BatchUpdateAppDatabaseRecords  BatchUpdateAppDatabaseRecordsRequest
+     * @return BatchUpdateAppDatabaseRecordsResponse
+     */
+    @Override
+    public CompletableFuture<BatchUpdateAppDatabaseRecordsResponse> batchUpdateAppDatabaseRecords(BatchUpdateAppDatabaseRecordsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("BatchUpdateAppDatabaseRecords").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(BatchUpdateAppDatabaseRecordsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<BatchUpdateAppDatabaseRecordsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of BatchUpsertAppDatabaseRecords  BatchUpsertAppDatabaseRecordsRequest
+     * @return BatchUpsertAppDatabaseRecordsResponse
+     */
+    @Override
+    public CompletableFuture<BatchUpsertAppDatabaseRecordsResponse> batchUpsertAppDatabaseRecords(BatchUpsertAppDatabaseRecordsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("BatchUpsertAppDatabaseRecords").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(BatchUpsertAppDatabaseRecordsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<BatchUpsertAppDatabaseRecordsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -378,6 +432,24 @@ public final class DefaultAsyncClient implements AsyncClient {
         ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withHttpResponseHandler(new SSEHttpResponseHandler(iterator));
         this.handler.execute(params);
         return new ResponseIterable<>(iterator);
+    }
+
+    /**
+     * @param request the request parameters of CreateAppDatabaseRecord  CreateAppDatabaseRecordRequest
+     * @return CreateAppDatabaseRecordResponse
+     */
+    @Override
+    public CompletableFuture<CreateAppDatabaseRecordResponse> createAppDatabaseRecord(CreateAppDatabaseRecordRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateAppDatabaseRecord").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateAppDatabaseRecordResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateAppDatabaseRecordResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
     }
 
     /**
@@ -651,6 +723,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<CreateRbacRoleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DeleteAppDatabaseRecord  DeleteAppDatabaseRecordRequest
+     * @return DeleteAppDatabaseRecordResponse
+     */
+    @Override
+    public CompletableFuture<DeleteAppDatabaseRecordResponse> deleteAppDatabaseRecord(DeleteAppDatabaseRecordRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DeleteAppDatabaseRecord").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteAppDatabaseRecordResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteAppDatabaseRecordResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1108,6 +1198,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetAppConversationLockStatusResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAppDatabaseRecord  GetAppDatabaseRecordRequest
+     * @return GetAppDatabaseRecordResponse
+     */
+    @Override
+    public CompletableFuture<GetAppDatabaseRecordResponse> getAppDatabaseRecord(GetAppDatabaseRecordRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetAppDatabaseRecord").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAppDatabaseRecordResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAppDatabaseRecordResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1697,7 +1805,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。</p>
+     * <p>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</p>
      * 
      * @param request the request parameters of GetImageGenerationTaskForPartner  GetImageGenerationTaskForPartnerRequest
      * @return GetImageGenerationTaskForPartnerResponse
@@ -2821,6 +2929,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of QueryAppDatabaseRecords  QueryAppDatabaseRecordsRequest
+     * @return QueryAppDatabaseRecordsResponse
+     */
+    @Override
+    public CompletableFuture<QueryAppDatabaseRecordsResponse> queryAppDatabaseRecords(QueryAppDatabaseRecordsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("QueryAppDatabaseRecords").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(QueryAppDatabaseRecordsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<QueryAppDatabaseRecordsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <p>Queries the Supabase instance information corresponding to the resource.</p>
      * 
@@ -3455,6 +3581,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of SaveAppProductAtomic  SaveAppProductAtomicRequest
+     * @return SaveAppProductAtomicResponse
+     */
+    @Override
+    public CompletableFuture<SaveAppProductAtomicResponse> saveAppProductAtomic(SaveAppProductAtomicRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SaveAppProductAtomic").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SaveAppProductAtomicResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SaveAppProductAtomicResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <p>Retrieves the configuration information of the code generation plug-in.</p>
      * 
@@ -3618,7 +3762,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。</p>
+     * <p>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</p>
      * 
      * @param request the request parameters of SubmitImageGenerationTaskForPartner  SubmitImageGenerationTaskForPartnerRequest
      * @return SubmitImageGenerationTaskForPartnerResponse
@@ -3794,6 +3938,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpdateAppCodeResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateAppDatabaseRecord  UpdateAppDatabaseRecordRequest
+     * @return UpdateAppDatabaseRecordResponse
+     */
+    @Override
+    public CompletableFuture<UpdateAppDatabaseRecordResponse> updateAppDatabaseRecord(UpdateAppDatabaseRecordRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UpdateAppDatabaseRecord").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateAppDatabaseRecordResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateAppDatabaseRecordResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

@@ -29,6 +29,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<AddAppLoginMethodResponse> addAppLoginMethod(AddAppLoginMethodRequest request);
 
     /**
+     * @param request the request parameters of AggregateAppDatabaseRecords  AggregateAppDatabaseRecordsRequest
+     * @return AggregateAppDatabaseRecordsResponse
+     */
+    CompletableFuture<AggregateAppDatabaseRecordsResponse> aggregateAppDatabaseRecords(AggregateAppDatabaseRecordsRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Queries the information about the Supabase instance associated with a resource.</p>
      * 
@@ -60,6 +66,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return BatchCheckResourceMeasureResponse
      */
     CompletableFuture<BatchCheckResourceMeasureResponse> batchCheckResourceMeasure(BatchCheckResourceMeasureRequest request);
+
+    /**
+     * @param request the request parameters of BatchUpdateAppDatabaseRecords  BatchUpdateAppDatabaseRecordsRequest
+     * @return BatchUpdateAppDatabaseRecordsResponse
+     */
+    CompletableFuture<BatchUpdateAppDatabaseRecordsResponse> batchUpdateAppDatabaseRecords(BatchUpdateAppDatabaseRecordsRequest request);
+
+    /**
+     * @param request the request parameters of BatchUpsertAppDatabaseRecords  BatchUpsertAppDatabaseRecordsRequest
+     * @return BatchUpsertAppDatabaseRecordsResponse
+     */
+    CompletableFuture<BatchUpsertAppDatabaseRecordsResponse> batchUpsertAppDatabaseRecords(BatchUpsertAppDatabaseRecordsRequest request);
 
     /**
      * @param request the request parameters of BindAppDomain  BindAppDomainRequest
@@ -155,6 +173,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateAppChatResponse> createAppChat(CreateAppChatRequest request);
 
     ResponseIterable<String> createAppChatWithResponseIterable(CreateAppChatRequest request);
+
+    /**
+     * @param request the request parameters of CreateAppDatabaseRecord  CreateAppDatabaseRecordRequest
+     * @return CreateAppDatabaseRecordResponse
+     */
+    CompletableFuture<CreateAppDatabaseRecordResponse> createAppDatabaseRecord(CreateAppDatabaseRecordRequest request);
 
     /**
      * @param request the request parameters of CreateAppInstance  CreateAppInstanceRequest
@@ -263,6 +287,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateRbacRoleResponse
      */
     CompletableFuture<CreateRbacRoleResponse> createRbacRole(CreateRbacRoleRequest request);
+
+    /**
+     * @param request the request parameters of DeleteAppDatabaseRecord  DeleteAppDatabaseRecordRequest
+     * @return DeleteAppDatabaseRecordResponse
+     */
+    CompletableFuture<DeleteAppDatabaseRecordResponse> deleteAppDatabaseRecord(DeleteAppDatabaseRecordRequest request);
 
     /**
      * @param request the request parameters of DeleteAppDomainCertificate  DeleteAppDomainCertificateRequest
@@ -444,6 +474,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetAppConversationLockStatusResponse
      */
     CompletableFuture<GetAppConversationLockStatusResponse> getAppConversationLockStatus(GetAppConversationLockStatusRequest request);
+
+    /**
+     * @param request the request parameters of GetAppDatabaseRecord  GetAppDatabaseRecordRequest
+     * @return GetAppDatabaseRecordResponse
+     */
+    CompletableFuture<GetAppDatabaseRecordResponse> getAppDatabaseRecord(GetAppDatabaseRecordRequest request);
 
     /**
      * <b>description</b> :
@@ -693,7 +729,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。</p>
+     * <p>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</p>
      * 
      * @param request the request parameters of GetImageGenerationTaskForPartner  GetImageGenerationTaskForPartnerRequest
      * @return GetImageGenerationTaskForPartnerResponse
@@ -1145,6 +1181,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<PushResourceMeasureResponse> pushResourceMeasure(PushResourceMeasureRequest request);
 
     /**
+     * @param request the request parameters of QueryAppDatabaseRecords  QueryAppDatabaseRecordsRequest
+     * @return QueryAppDatabaseRecordsResponse
+     */
+    CompletableFuture<QueryAppDatabaseRecordsResponse> queryAppDatabaseRecords(QueryAppDatabaseRecordsRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Queries the Supabase instance information corresponding to the resource.</p>
      * 
@@ -1399,6 +1441,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<RollbackAppPluginVersionResponse> rollbackAppPluginVersion(RollbackAppPluginVersionRequest request);
 
     /**
+     * @param request the request parameters of SaveAppProductAtomic  SaveAppProductAtomicRequest
+     * @return SaveAppProductAtomicResponse
+     */
+    CompletableFuture<SaveAppProductAtomicResponse> saveAppProductAtomic(SaveAppProductAtomicRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Retrieves the configuration information of the code generation plug-in.</p>
      * 
@@ -1466,7 +1514,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。</p>
+     * <p>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</p>
      * 
      * @param request the request parameters of SubmitImageGenerationTaskForPartner  SubmitImageGenerationTaskForPartnerRequest
      * @return SubmitImageGenerationTaskForPartnerResponse
@@ -1538,6 +1586,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateAppCodeResponse
      */
     CompletableFuture<UpdateAppCodeResponse> updateAppCode(UpdateAppCodeRequest request);
+
+    /**
+     * @param request the request parameters of UpdateAppDatabaseRecord  UpdateAppDatabaseRecordRequest
+     * @return UpdateAppDatabaseRecordResponse
+     */
+    CompletableFuture<UpdateAppDatabaseRecordResponse> updateAppDatabaseRecord(UpdateAppDatabaseRecordRequest request);
 
     /**
      * <b>description</b> :

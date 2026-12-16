@@ -83,6 +83,7 @@ public class GetImageGenerationTaskForPartnerRequest extends Request {
         }
 
         /**
+         * <p>Required. The task UUID returned by the submit operation. Only tasks created by the current trusted Alibaba Cloud account can be queried. Tasks from other accounts are treated as non-existent. The original site or metering parameters cannot be overridden.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

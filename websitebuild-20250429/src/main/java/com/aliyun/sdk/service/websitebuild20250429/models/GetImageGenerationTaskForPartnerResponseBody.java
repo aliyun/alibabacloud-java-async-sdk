@@ -223,7 +223,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The detailed cause of access denial. This field is returned only in scenarios such as RAM authentication failures.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -231,7 +234,7 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * AllowRetry.
+         * <p>Specifies whether the caller is allowed to retry the current request.</p>
          */
         public Builder allowRetry(Boolean allowRetry) {
             this.allowRetry = allowRetry;
@@ -239,7 +242,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * AppName.
+         * <p>The name of the application that generated the error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>msea-app-builder</p>
          */
         public Builder appName(String appName) {
             this.appName = appName;
@@ -247,7 +253,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * DynamicCode.
+         * <p>The dynamic error code returned by the platform, which is used to supplement the specific error.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ERROR-oo1</p>
          */
         public Builder dynamicCode(String dynamicCode) {
             this.dynamicCode = dynamicCode;
@@ -255,7 +264,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * DynamicMessage.
+         * <p>The dynamic error message, which is used to replace parameter placeholders in the error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SYSTEM_ERROR</p>
          */
         public Builder dynamicMessage(String dynamicMessage) {
             this.dynamicMessage = dynamicMessage;
@@ -263,7 +275,7 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorArgs.
+         * <p>The list of error parameters returned, which is used to describe the parameters involved in the error.</p>
          */
         public Builder errorArgs(java.util.List<?> errorArgs) {
             this.errorArgs = errorArgs;
@@ -271,7 +283,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code returned when the request fails. This field is empty when the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PartnerImage.TaskNotFound</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -279,7 +294,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message returned when the request fails. This field is empty when the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>The image generation task does not exist</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -287,7 +305,7 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * Module.
+         * <p>The business response data, which includes the task ID, execution status, quantity statistics, and successful image results.</p>
          */
         public Builder module(Module module) {
             this.module = module;
@@ -295,7 +313,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request, which is used to locate and troubleshoot call issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6C6B99AC-39EC-5350-874C-204128C905E6</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -303,7 +324,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * RootErrorCode.
+         * <p>The root cause error code, which is used to troubleshoot downstream or internal service exceptions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SYSTEM.ERROR</p>
          */
         public Builder rootErrorCode(String rootErrorCode) {
             this.rootErrorCode = rootErrorCode;
@@ -311,7 +335,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * RootErrorMsg.
+         * <p>The root cause error message, which is used to troubleshoot downstream or internal service exceptions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>System exception</p>
          */
         public Builder rootErrorMsg(String rootErrorMsg) {
             this.rootErrorMsg = rootErrorMsg;
@@ -319,7 +346,7 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the query request is successful. A success only indicates that the query operation is successful. The status and result of the task itself are subject to the Module field.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -327,7 +354,7 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
         }
 
         /**
-         * Synchro.
+         * <p>The synchronization processing identifier compatible with the existing result structure. It does not indicate that the image generation task synchronization is complete.</p>
          */
         public Builder synchro(Boolean synchro) {
             this.synchro = synchro;
@@ -393,7 +420,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
             } 
 
             /**
-             * ImageUrl.
+             * <p>The image result URL. For non-site scenarios, it is the partner shared image library CDN URL. For site scenarios, the original image link of the model is returned by default, which may have an expiration time. The caller should download and save it promptly, and the query does not refresh the link. After the server-side Diamond material switch is enabled, it is the site material center URL.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://image.example.com/partner/95495b96-6b2c-4ab6-a0a9-0f318d8c7dd7.png">https://image.example.com/partner/95495b96-6b2c-4ab6-a0a9-0f318d8c7dd7.png</a></p>
              */
             public Builder imageUrl(String imageUrl) {
                 this.imageUrl = imageUrl;
@@ -401,7 +431,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * Index.
+             * <p>The original input index starting from 0. The index is not renumbered after failed items are filtered out.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder index(Integer index) {
                 this.index = index;
@@ -546,7 +579,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
             } 
 
             /**
-             * FailedCount.
+             * <p>The number of explicitly failed items, including items that failed to save after generation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder failedCount(Integer failedCount) {
                 this.failedCount = failedCount;
@@ -554,7 +590,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * GeneratedCount.
+             * <p>The number of images explicitly generated successfully by the model. This value may be greater than SuccessCount. When metering is required, a failed save after successful generation may still consume inspiration points. This field does not indicate that the deduction is completed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder generatedCount(Integer generatedCount) {
                 this.generatedCount = generatedCount;
@@ -562,7 +601,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * PendingCount.
+             * <p>The number of unfinished items. The value is 0 in the final state.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder pendingCount(Integer pendingCount) {
                 this.pendingCount = pendingCount;
@@ -570,7 +612,7 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * Results.
+             * <p>The list containing only successful images in ascending order of the original Index. It is an empty list when there are no successful items. For sites, the original image URL of the model is returned by default, and only successfully saved items are returned after the material switch is enabled. No placeholders are used for failed items.</p>
              */
             public Builder results(java.util.List<Results> results) {
                 this.results = results;
@@ -578,7 +620,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The task status. Valid values: PENDING: not started, RUNNING: executing, SUCCEEDED: all completed according to the result policy, PARTIALLY_SUCCEEDED: all finished but partially failed, FAILED: all finished with no successful items. Failed tasks can still be queried successfully.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PARTIALLY_SUCCEEDED</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -586,7 +631,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * SuccessCount.
+             * <p>The number of images generated and completed according to the result policy. This value is consistent with the length of the Results list. For sites, the original image is returned by default, and successful saving is required only when the material switch is enabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder successCount(Integer successCount) {
                 this.successCount = successCount;
@@ -594,7 +642,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * TaskId.
+             * <p>The UUID of the accepted task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>95495b96-6b2c-4ab6-a0a9-0f318d8c7dd7</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -602,7 +653,10 @@ public class GetImageGenerationTaskForPartnerResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of accepted images. The value ranges from 1 to 10 and equals the sum of the number of successful, failed, and pending images.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder totalCount(Integer totalCount) {
                 this.totalCount = totalCount;
