@@ -107,7 +107,7 @@ public class AddGatewayQuotaRuleResponseBody extends TeaModel {
          * <p>The response data.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;key&quot;: &quot;value&quot;}</p>
+         * <p>{&quot;ruleId&quot;:&quot;qr-xxxxx&quot;,&quot;dryRun&quot;:false,&quot;accepted&quot;:true}</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -274,7 +274,7 @@ public class AddGatewayQuotaRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The period type of the existing conflicting rule on the consumption subject. This is a legacy field. Use periodType in the actual response instead. This field is not guaranteed to be returned. A value of day, week, or month indicates that the period of the existing conflicting rule is day, week, or month.</p>
+             * <p>The period type of the existing conflicting rule on the consumption subject. This is a legacy field. Use periodType in the actual response instead. This field is not guaranteed to be returned. A value of day, week, or month indicates that the period of the existing conflicting rule on the consumption subject is day, week, or month, respectively.</p>
              * 
              * <strong>example:</strong>
              * <p>week</p>
@@ -285,7 +285,7 @@ public class AddGatewayQuotaRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the existing conflicting rule on the consumption subject. A value of calendar indicates that the existing conflicting rule uses a natural period. A value of epoch indicates that the existing conflicting rule uses a custom period.</p>
+             * <p>The type of the existing conflicting rule on the consumption subject. A value of calendar indicates that the existing conflicting rule on the consumption subject is a natural period. A value of epoch indicates that the existing conflicting rule is a custom period.</p>
              * 
              * <strong>example:</strong>
              * <p>calendar</p>
@@ -318,7 +318,7 @@ public class AddGatewayQuotaRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The period type of the existing conflicting rule. Valid values: day, week, and month.</p>
+             * <p>The period type of the existing conflicting rule. Valid values: day, week, and month, which represent day, week, and month respectively.</p>
              * 
              * <strong>example:</strong>
              * <p>day</p>
@@ -351,7 +351,7 @@ public class AddGatewayQuotaRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the conflicting subject. Valid values: consumer, consumer_group.</p>
+             * <p>The type of the conflicting subject. Valid values: consumer and consumer_group.</p>
              * 
              * <strong>example:</strong>
              * <p>consumer</p>
@@ -549,7 +549,7 @@ public class AddGatewayQuotaRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the semantics of the write request are accepted by the system. When dryRun is set to true, a value of true indicates only that the dry run is accepted, not that the data is saved. If a formal write request returns false, it indicates that the data is not saved due to conflicts. In this case, check conflictPreview. A value of false typically occurs in retryable scenarios such as unconfirmed conflict overwrites.</p>
+             * <p>Indicates whether the semantics of this write request can be accepted by the system. A value of false typically occurs in retryable scenarios, such as when a conflict is not confirmed for overwriting. When dryRun=true, a value of true only indicates that the dry run is accepted, not that the data is saved. When a formal write returns false, it indicates that the data is not saved due to a conflict, and you should check the conflictPreview.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

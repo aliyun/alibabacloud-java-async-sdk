@@ -104,7 +104,7 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of API operations.</p>
+         * <p>The API list.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -218,7 +218,7 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of API operations.</p>
+             * <p>The API list.</p>
              */
             public Builder items(java.util.List<HttpApiOperationInfo> items) {
                 this.items = items;
@@ -237,7 +237,7 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries per page.</p>
+             * <p>The page size.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -248,7 +248,7 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries.</p>
+             * <p>The total count.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

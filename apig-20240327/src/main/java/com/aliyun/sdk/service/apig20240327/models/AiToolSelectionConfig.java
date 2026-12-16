@@ -93,7 +93,7 @@ public class AiToolSelectionConfig extends TeaModel {
         } 
 
         /**
-         * <p>The enable condition configuration that controls when the overall feature is triggered.</p>
+         * <p>The enable conditions configuration that controls when the overall feature is triggered.</p>
          */
         public Builder enableConditions(EnableConditions enableConditions) {
             this.enableConditions = enableConditions;
@@ -117,7 +117,7 @@ public class AiToolSelectionConfig extends TeaModel {
         }
 
         /**
-         * <p>The tool reranking configuration that uses a model to sort and filter candidate tools.</p>
+         * <p>The tool reranking configuration that uses a model to rank and filter candidate tools.</p>
          */
         public Builder toolReranking(ToolReranking toolReranking) {
             this.toolReranking = toolReranking;
@@ -251,7 +251,7 @@ public class AiToolSelectionConfig extends TeaModel {
             }
 
             /**
-             * <p>The number of retained messages or characters.</p>
+             * <p>The number of messages or characters to retain.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -494,7 +494,7 @@ public class AiToolSelectionConfig extends TeaModel {
             } 
 
             /**
-             * <p>The conversation turn threshold. Rewriting is triggered when the number of conversation turns exceeds this value.</p>
+             * <p>The number of conversation turns after which query rewriting is triggered.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -659,7 +659,7 @@ public class AiToolSelectionConfig extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of output tokens for the rewriting result.</p>
+             * <p>The maximum number of output tokens for rewriting.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>

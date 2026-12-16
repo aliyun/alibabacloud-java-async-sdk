@@ -75,7 +75,7 @@ public class DeleteLogicalModelRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the logical model, which starts with vm-.</p>
+         * <p>The logical model ID, which starts with vm-.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

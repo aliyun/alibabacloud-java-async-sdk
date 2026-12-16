@@ -232,7 +232,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The cloud product configuration.</p>
+         * <p>The cloud service configuration.</p>
          */
         public Builder cloudProductConfig(CloudProductConfig cloudProductConfig) {
             this.cloudProductConfig = cloudProductConfig;
@@ -240,7 +240,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The publish timestamp.</p>
+         * <p>The release timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1718807057927</p>
@@ -259,7 +259,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The DNS domain name configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio and by content scenarios.</p>
+         * <p>The DNS domain name configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.</p>
          */
         public Builder dnsConfigs(java.util.List<DnsConfigs> dnsConfigs) {
             this.dnsConfigs = dnsConfigs;
@@ -270,7 +270,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
          * <p>The environment context.</p>
          * 
          * <strong>example:</strong>
-         * <p>env-xxx</p>
+         * <p>{&quot;environmentId&quot;:&quot;env-xxx&quot;,&quot;name&quot;:&quot;test&quot;,&quot;alias&quot;:&quot;Test&quot;,&quot;gatewayInfo&quot;:{&quot;gatewayId&quot;:&quot;gw-xxx&quot;,&quot;name&quot;:&quot;Instance 1&quot;}}</p>
          */
         public Builder environmentInfo(EnvironmentInfo environmentInfo) {
             this.environmentInfo = environmentInfo;
@@ -289,7 +289,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The API operation list.</p>
+         * <p>The API operations.</p>
          */
         public Builder operations(java.util.List<HttpApiOperationInfo> operations) {
             this.operations = operations;
@@ -308,7 +308,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The existing service configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio, by content, and by tag scenarios.</p>
+         * <p>The existing service configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based, content-based, and tag-based scenarios.</p>
          */
         public Builder serviceConfigs(java.util.List<ServiceConfigs> serviceConfigs) {
             this.serviceConfigs = serviceConfigs;
@@ -319,7 +319,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
          * <p>The list of default domain names for the environment.</p>
          * 
          * <strong>example:</strong>
-         * <p>env-xxx.com</p>
+         * <p>[{&quot;domainId&quot;:&quot;d-xxx&quot;,&quot;name&quot;:&quot;<a href="http://www.example.com%22,%22protocol%22:%22HTTP%22%7D%5D">www.example.com&quot;,&quot;protocol&quot;:&quot;HTTP&quot;}]</a></p>
          */
         public Builder subDomains(java.util.List<HttpApiDomainInfo> subDomains) {
             this.subDomains = subDomains;
@@ -327,7 +327,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The fixed address configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio and by content scenarios.</p>
+         * <p>The fixed address configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.</p>
          */
         public Builder vipConfigs(java.util.List<VipConfigs> vipConfigs) {
             this.vipConfigs = vipConfigs;
@@ -510,7 +510,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The terms of service.</p>
+             * <p>The protocol.</p>
              * 
              * <strong>example:</strong>
              * <p>HTTP</p>
@@ -941,7 +941,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             } 
 
             /**
-             * <p>The cloud product type.</p>
+             * <p>The cloud service type.</p>
              * 
              * <strong>example:</strong>
              * <p>FC</p>
@@ -952,7 +952,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The container service configuration.</p>
+             * <p>The container service configurations.</p>
              */
             public Builder containerServiceConfigs(java.util.List<ContainerServiceConfigs> containerServiceConfigs) {
                 this.containerServiceConfigs = containerServiceConfigs;
@@ -960,7 +960,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The FC configuration.</p>
+             * <p>The Function Compute configurations.</p>
              */
             public Builder functionConfigs(java.util.List<FunctionConfigs> functionConfigs) {
                 this.functionConfigs = functionConfigs;
@@ -968,7 +968,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The MSE Nacos configuration.</p>
+             * <p>The MSE Nacos configurations.</p>
              */
             public Builder mseNacosConfigs(java.util.List<MseNacosConfigs> mseNacosConfigs) {
                 this.mseNacosConfigs = mseNacosConfigs;
@@ -1056,7 +1056,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The match condition. This parameter takes effect only in the by content scenario.</p>
+             * <p>The match condition. This parameter takes effect only in the content-based scenario.</p>
              */
             public Builder match(HttpApiBackendMatchConditions match) {
                 this.match = match;
@@ -1064,7 +1064,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The weight. Valid values: 1 to 100. This parameter takes effect only in the by ratio scenario.</p>
+             * <p>The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1536,7 +1536,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The match condition. This parameter takes effect only in the by content scenario.</p>
+             * <p>The match condition. This parameter takes effect only in the content-based scenario.</p>
              */
             public Builder match(HttpApiBackendMatchConditions match) {
                 this.match = match;
@@ -1544,7 +1544,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The weight. Valid values: 1 to 100. This parameter takes effect only in the by ratio scenario.</p>
+             * <p>The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>

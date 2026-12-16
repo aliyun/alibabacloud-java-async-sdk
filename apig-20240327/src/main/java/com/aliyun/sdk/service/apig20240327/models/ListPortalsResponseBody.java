@@ -160,7 +160,7 @@ public class ListPortalsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token for the next page.</p>
+         * <p>The cursor token for the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>next-token-xxxxxxxx</p>
@@ -338,7 +338,7 @@ public class ListPortalsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The portal domain name configuration list. The list element is named domainConfig.</p>
+             * <p>The list of portal domain name configurations. The list element is named domainConfig.</p>
              */
             public Builder portalDomainConfig(java.util.List<HiMarketPortalDomainConfig> portalDomainConfig) {
                 this.portalDomainConfig = portalDomainConfig;
@@ -357,7 +357,7 @@ public class ListPortalsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The portal settings, including whether to enable username and password authentication, whether to automatically approve developer registrations, and whether to automatically approve subscription requests.</p>
+             * <p>The portal configuration, which includes whether username and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.</p>
              */
             public Builder portalSettingConfig(HiMarketPortalSettingConfig portalSettingConfig) {
                 this.portalSettingConfig = portalSettingConfig;
@@ -461,7 +461,7 @@ public class ListPortalsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The portal list. The list element is named portalConfig, and each element contains the information of a HiMarket developer portal.</p>
+             * <p>The portal list. The list element is named portalConfig, and each element represents a HiMarket developer portal.</p>
              */
             public Builder content(java.util.List<Content> content) {
                 this.content = content;
@@ -480,7 +480,7 @@ public class ListPortalsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page size.</p>
+             * <p>The number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

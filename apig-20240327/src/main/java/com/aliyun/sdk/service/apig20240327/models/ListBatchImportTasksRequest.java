@@ -157,7 +157,7 @@ public class ListBatchImportTasksRequest extends Request {
         } 
 
         /**
-         * <p>The end time of the creation time range in RFC 3339 format.</p>
+         * <p>The end time for creation. The time is in RFC 3339 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-05-26T11:00:00Z</p>
@@ -169,7 +169,7 @@ public class ListBatchImportTasksRequest extends Request {
         }
 
         /**
-         * <p>The gateway instance ID. If specified, only tasks under this gateway are returned.</p>
+         * <p>The gateway instance ID. If you specify this parameter, only tasks under this gateway are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-xxx</p>
@@ -181,7 +181,7 @@ public class ListBatchImportTasksRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of tasks to return in a single request.</p>
+         * <p>The maximum number of tasks to return in a single query.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -217,7 +217,7 @@ public class ListBatchImportTasksRequest extends Request {
         }
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -229,7 +229,7 @@ public class ListBatchImportTasksRequest extends Request {
         }
 
         /**
-         * <p>The start time of the creation time range in RFC 3339 format.</p>
+         * <p>The start time for creation. The time is in RFC 3339 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-05-26T10:00:00Z</p>
@@ -241,7 +241,7 @@ public class ListBatchImportTasksRequest extends Request {
         }
 
         /**
-         * <p>The list of task statuses. Separate multiple statuses with commas (,).</p>
+         * <p>The list of task statuses. Separate multiple statuses with commas.</p>
          * 
          * <strong>example:</strong>
          * <p>Pending,Running</p>

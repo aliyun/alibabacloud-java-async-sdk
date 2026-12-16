@@ -131,7 +131,7 @@ public class RevokeConsumerModelCardGrantsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the model cards for which entitlements are revoked in this API. Revoking non-existent entitlements is a valid no-op.</p>
+         * <p>The set of model card IDs to be revoked within this API. Revoking non-existent permissions is a valid no-op.</p>
          */
         public Builder modelCardIds(java.util.List<String> modelCardIds) {
             this.putBodyParameter("modelCardIds", modelCardIds);
@@ -140,7 +140,7 @@ public class RevokeConsumerModelCardGrantsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the actual model groups for which entitlements are revoked in this API. If you revoke only group entitlements, modelCardIds can be empty, and the group or principal is not required to exist. At least one of the two target types must be specified. This operation does not delete consumers, keys, or quotas.</p>
+         * <p>The actual model group IDs to be revoked within this API. When revoking only group permissions, modelCardIds can be empty, and the group or principal is not required to still exist. At least one of the two target types must be non-empty. This operation does not delete consumers, keys, or quotas.</p>
          */
         public Builder modelGroupIds(java.util.List<String> modelGroupIds) {
             this.putBodyParameter("modelGroupIds", modelGroupIds);
@@ -149,7 +149,7 @@ public class RevokeConsumerModelCardGrantsRequest extends Request {
         }
 
         /**
-         * <p>The immutable ID of the principal for which entitlements are revoked. This is not the name.</p>
+         * <p>The immutable ID of the principal to be revoked, not the name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -162,11 +162,7 @@ public class RevokeConsumerModelCardGrantsRequest extends Request {
         }
 
         /**
-         * <p>The type of the principal for which entitlements are revoked. Valid values:</p>
-         * <ul>
-         * <li>Consumer</li>
-         * <li>ConsumerGroup</li>
-         * </ul>
+         * <p>The type of the principal to be revoked. Valid values: Consumer and ConsumerGroup.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

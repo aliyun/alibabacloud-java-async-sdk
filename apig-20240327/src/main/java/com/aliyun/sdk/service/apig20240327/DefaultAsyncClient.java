@@ -47,7 +47,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <p> Recommended call logic:</p>
      * <ul>
      * <li><ol>
-     * <li>First, perform a dry run to check for rule conflicts.</li>
+     * <li>Perform a dry run to check for rule conflicts.</li>
      * </ol>
      * </li>
      * <li><ul>
@@ -59,15 +59,15 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </ul>
      * </li>
      * <li><ol start="2">
-     * <li>After confirmation, formally submit the request.</li>
+     * <li>Formally submit the request after confirmation.</li>
      * </ol>
      * </li>
      * <li><ul>
-     * <li>No conflicts: Set dryRun=false and overwrite=false.</li>
+     * <li>If no conflicts exist: Set dryRun=false and overwrite=false.</li>
      * </ul>
      * </li>
      * <li><ul>
-     * <li>Conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.</li>
+     * <li>If conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.</li>
      * </ul>
      * </li>
      * </ul>
@@ -163,6 +163,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Built-in routes cannot be deleted. Non-built-in routes can be deleted only when they are unpublished (<code>NotDeployed</code>), failed to publish (<code>DeployFailed</code>), or failed to go offline (<code>UndeployFailed</code>). Published routes must be taken offline first. If a route is being published or taken offline, you must wait until the operation completes. If clearing the route configuration fails, the route is retained. The failure of a single deletion does not affect other routes in the same batch, and deleted routes are not rolled back.</p>
+     * 
      * @param request the request parameters of BatchDeleteHttpApiRoutes  BatchDeleteHttpApiRoutesRequest
      * @return BatchDeleteHttpApiRoutesResponse
      */
@@ -182,7 +185,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Batch requests are processed individually after passing route ownership validation. If some routes fail to be published, other successfully published routes remain valid.</p>
+     * <p>Batch requests are processed individually after passing route ownership validation. If the publishing of some routes fails, other successfully published routes remain valid.</p>
      * 
      * @param request the request parameters of BatchDeployHttpApiRoutes  BatchDeployHttpApiRoutesRequest
      * @return BatchDeployHttpApiRoutesResponse
@@ -256,6 +259,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Routes that are already in the unpublished state (<code>NotDeployed</code>) are skipped. The undeployment can partially succeed, and the failure of a single route does not affect other routes in the same batch. Asynchronous calls return the acceptance results. For routes that return <code>Pending</code>, you can call <code>GetHttpApiRoute</code> to check the subsequent deployment status. To obtain the final results in the current response, set <code>async=false</code>.</p>
+     * 
      * @param request the request parameters of BatchUndeployHttpApiRoutes  BatchUndeployHttpApiRoutesRequest
      * @return BatchUndeployHttpApiRoutesResponse
      */
@@ -286,6 +292,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<BatchUpdateHttpApiOperationResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\n\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.</p>
+     * 
+     * @param request the request parameters of ChangeGatewaySpec  ChangeGatewaySpecRequest
+     * @return ChangeGatewaySpecResponse
+     */
+    @Override
+    public CompletableFuture<ChangeGatewaySpecResponse> changeGatewaySpec(ChangeGatewaySpecRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ChangeGatewaySpec").setMethod(HttpMethod.POST).setPathRegex("/v1/gateways/{gatewayId}/spec-orders").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ChangeGatewaySpecResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ChangeGatewaySpecResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -477,12 +504,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: Before you create a consumer authorization rule, prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+     * <p>Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
      * Gateway instance (CreateGateway → gatewayId, gw- prefix)
-     * Environment (A default environment is created with the gateway. You can also call CreateEnvironment → environmentId, env- prefix, and associate it with the gatewayId from Step 1.)
+     * Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
      * HTTP API (CreateHttpApi → httpApiId, api- prefix)
-     * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, belonging to the API in Step 3; then call DeployHttpApi to publish it to the environment in Step 2. Unpublished routes cannot be authorized.)
-     * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Choose one of consumerId and consumerGroupId.)</p>
+     * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+     * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)</p>
      * 
      * @param request the request parameters of CreateConsumerAuthorizationRules  CreateConsumerAuthorizationRulesRequest
      * @return CreateConsumerAuthorizationRulesResponse
@@ -1157,7 +1184,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @deprecated OpenAPI DeleteConsumerAuthorizationRule is deprecated  * @param request  the request parameters of DeleteConsumerAuthorizationRule  DeleteConsumerAuthorizationRuleRequest
+     * @deprecated OpenAPI DeleteConsumerAuthorizationRule is deprecated  * @description **[Deprecated]** This operation is deprecated. The route for this operation is not deployed at the APIG gateway layer. Calls to this operation return a gateway-level 404 error with an empty response body. To delete a consumer authorization rule, use RemoveConsumerAuthorizationRule instead. This alternative operation is reachable and returns a structured JSON response.
+     * 
+     * @param request the request parameters of DeleteConsumerAuthorizationRule  DeleteConsumerAuthorizationRuleRequest
      * @return DeleteConsumerAuthorizationRuleResponse
      */
     @Deprecated
@@ -1658,7 +1687,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway by using belongGatewayId. (3) A route is created and associated with an environment by using environmentId. (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is insufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.</p>
+     * <p>Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway (belongGatewayId). (3) A route is created and associated with an environment (environmentId). (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is not sufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.</p>
      * 
      * @param request the request parameters of DeployHttpApi  DeployHttpApiRequest
      * @return DeployHttpApiResponse
@@ -1735,6 +1764,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The detection is performed by domain name. If a conflict occurs, you can identify the conflicting parties by using the resource IDs, route information, and matching rules in the result. This call only performs a dry run. During actual publishing, the system performs another check based on the gateway configuration at that time.</p>
+     * 
      * @param request the request parameters of DetectHttpApiConflicts  DetectHttpApiConflictsRequest
      * @return DetectHttpApiConflictsResponse
      */
@@ -1765,6 +1797,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ExportHttpApiResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.</p>
+     * 
+     * @param request the request parameters of ForceDeleteSource  ForceDeleteSourceRequest
+     * @return ForceDeleteSourceResponse
+     */
+    @Override
+    public CompletableFuture<ForceDeleteSourceResponse> forceDeleteSource(ForceDeleteSourceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ForceDeleteSource").setMethod(HttpMethod.POST).setPathRegex("/v1/sources/{sourceId}/force-delete").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ForceDeleteSourceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ForceDeleteSourceResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -2127,7 +2180,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the dynamic forwarding ExtProc gRPC service and port currently bound to a specified gateway. If no service is bound, bound=false is returned.</p>
+     * <p>Queries the dynamic forwarding ExtProc gRPC service and port currently bound to the specified gateway. Returns bound=false if no service is bound.</p>
      * 
      * @param request the request parameters of GetGatewayDfpExtProcService  GetGatewayDfpExtProcServiceRequest
      * @return GetGatewayDfpExtProcServiceResponse
@@ -2263,7 +2316,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. It only supports the total number of instances and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</p>
+     * <p>Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</p>
      * 
      * @param request the request parameters of GetGatewayWebsocketUsage  GetGatewayWebsocketUsageRequest
      * @return GetGatewayWebsocketUsageResponse
@@ -2467,7 +2520,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>During deletion, check deleteStatus for Deleting or DeleteFailed, and review deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission issues, or storage errors do not indicate that the deletion is complete.</p>
+     * <p>During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.</p>
      * 
      * @param request the request parameters of GetModelApi  GetModelApiRequest
      * @return GetModelApiResponse
@@ -2499,6 +2552,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetModelGroupResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetModelRequestRateLimit  GetModelRequestRateLimitRequest
+     * @return GetModelRequestRateLimitResponse
+     */
+    @Override
+    public CompletableFuture<GetModelRequestRateLimitResponse> getModelRequestRateLimit(GetModelRequestRateLimitRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetModelRequestRateLimit").setMethod(HttpMethod.GET).setPathRegex("/v1/gateways/{gatewayId}/model-rpm/{modelId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetModelRequestRateLimitResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetModelRequestRateLimitResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3397,7 +3468,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the historical events delivered by the dedicated Professional AI gateway of the current user to Simple Log Service (SLS). Standard user log delivery and the corresponding indexes must be enabled. The query time range is a left-closed and right-open interval. The time span cannot exceed 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.</p>
+     * <p>Retrieves historical events delivered by the current user\&quot;s dedicated Professional AI gateway to the user\&quot;s Simple Log Service (SLS). Standard user log delivery and corresponding indexes must be enabled. The query time range is a left-closed and right-open interval that spans no more than 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.</p>
      * 
      * @param request the request parameters of ListGatewayWebsocketEvents  ListGatewayWebsocketEventsRequest
      * @return ListGatewayWebsocketEventsResponse
@@ -5140,6 +5211,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpdateModelGroupResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateModelRequestRateLimit  UpdateModelRequestRateLimitRequest
+     * @return UpdateModelRequestRateLimitResponse
+     */
+    @Override
+    public CompletableFuture<UpdateModelRequestRateLimitResponse> updateModelRequestRateLimit(UpdateModelRequestRateLimitRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateModelRequestRateLimit").setMethod(HttpMethod.PUT).setPathRegex("/v1/gateways/{gatewayId}/model-rpm/{modelId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateModelRequestRateLimitResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateModelRequestRateLimitResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

@@ -75,7 +75,7 @@ public class DeleteModelGroupRequest extends Request {
         } 
 
         /**
-         * <p>The model group ID. Use the modelGroupId returned by CreateModelGroup.</p>
+         * <p>The ID of the model group. Use the modelGroupId returned by CreateModelGroup.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class DeleteModelGroupRequest extends Request {
         }
 
         /**
-         * <p>The expected version. Only this version is deleted. API saved-state references prevent deletion, and authorization references are cleared.</p>
+         * <p>Deletes only this version. API saved-state references prevent deletion, and authorization references are cleared.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

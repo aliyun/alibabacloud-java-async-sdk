@@ -199,7 +199,7 @@ public class AiNetworkSearchConfig extends TeaModel {
         }
 
         /**
-         * <p>The format template for reference content. Must contain at least one %s placeholder.</p>
+         * <p>The format template for reference content. The template must contain at least one %s placeholder.</p>
          * 
          * <strong>example:</strong>
          * <p>Reference source:\n%s</p>
@@ -342,7 +342,7 @@ public class AiNetworkSearchConfig extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether to enable search term rewriting.</p>
+             * <p>Specifies whether to enable search query rewriting.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -353,7 +353,7 @@ public class AiNetworkSearchConfig extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of search terms after rewriting.</p>
+             * <p>The maximum number of search queries after rewriting.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -375,7 +375,7 @@ public class AiNetworkSearchConfig extends TeaModel {
             }
 
             /**
-             * <p>The rewriting service ID.</p>
+             * <p>The ID of the rewriting service.</p>
              * 
              * <strong>example:</strong>
              * <p>svc-xxx</p>

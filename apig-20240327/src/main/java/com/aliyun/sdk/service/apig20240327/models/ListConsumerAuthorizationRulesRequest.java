@@ -113,7 +113,7 @@ public class ListConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The fuzzy search parameter for API names.</p>
+         * <p>The fuzzy search parameter for the API name.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3</p>
@@ -137,7 +137,7 @@ public class ListConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The page size. Default value: 10.</p>
+         * <p>The number of entries per page. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

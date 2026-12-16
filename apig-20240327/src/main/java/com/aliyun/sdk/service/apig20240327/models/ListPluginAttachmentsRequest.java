@@ -171,7 +171,7 @@ public class ListPluginAttachmentsRequest extends Request {
         } 
 
         /**
-         * <p>The mount resource ID.</p>
+         * <p>The ID of the mount resource.</p>
          * 
          * <strong>example:</strong>
          * <p>hr-cv2h58em1hkg7c6vt43g</p>
@@ -183,7 +183,7 @@ public class ListPluginAttachmentsRequest extends Request {
         }
 
         /**
-         * <p>The plugin mount point type. This parameter is not currently enabled.</p>
+         * <p>The type of the plugin mount point. This parameter is not enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>GatewayRoute</p>
@@ -267,7 +267,7 @@ public class ListPluginAttachmentsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return the parent resource mounts. <notice>If this parameter is set to true, it must be used together with a single value of attachResourceTypes. Valid values: GatewayRoute and Operation.</notice></p>
+         * <p>Specifies whether to return parent resource mounts. <notice>If this parameter is set to true, it must be used together with a single value for attachResourceTypes. Valid values: GatewayRoute and Operation.</notice></p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

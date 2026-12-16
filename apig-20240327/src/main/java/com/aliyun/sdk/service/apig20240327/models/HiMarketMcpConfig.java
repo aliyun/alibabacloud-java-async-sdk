@@ -93,7 +93,7 @@ public class HiMarketMcpConfig extends TeaModel {
         } 
 
         /**
-         * <p>The MCP server configuration.</p>
+         * <p>The MCP Server configuration.</p>
          */
         public Builder mcpServerConfig(McpServerConfig mcpServerConfig) {
             this.mcpServerConfig = mcpServerConfig;
@@ -101,7 +101,7 @@ public class HiMarketMcpConfig extends TeaModel {
         }
 
         /**
-         * <p>The MCP server name.</p>
+         * <p>The MCP Server name.</p>
          * 
          * <strong>example:</strong>
          * <p>my-mcp-server</p>

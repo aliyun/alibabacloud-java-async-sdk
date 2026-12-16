@@ -55,6 +55,7 @@ public class ListHttpApisRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("withAuthPolicyInEnvironmentId")
+    @Deprecated
     private String withAuthPolicyInEnvironmentId;
 
     @com.aliyun.core.annotation.Query
@@ -71,6 +72,7 @@ public class ListHttpApisRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("withEnvironmentInfoById")
+    @Deprecated
     private String withEnvironmentInfoById;
 
     @com.aliyun.core.annotation.Query
@@ -307,7 +309,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The search keyword. Supports fuzzy match for API names and exact match for API IDs.</p>
+         * <p>The search keyword. Fuzzy search by API name or exact search by API ID is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>test-</p>
@@ -319,7 +321,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The API name for exact search.</p>
+         * <p>The name for exact search.</p>
          * 
          * <strong>example:</strong>
          * <p>login</p>
@@ -367,7 +369,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The type of the HTTP API. Multiple types can be specified and separated by commas (,). Valid values:</p>
+         * <p>The types of the HTTP APIs. Multiple types can be specified and separated by commas (,). Valid values:</p>
          * <ul>
          * <li>Http</li>
          * <li>Rest</li>
@@ -385,7 +387,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return the information of APIs published to the specified environment.</p>
+         * <p>Specifies whether to return the API information published to the specified environment.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -397,7 +399,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The environment ID. The response includes consumer authentication policy information for each API in the specified environment.</p>
+         * <p>The consumer authentication policy information for the specified environment ID included in each API entry in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>env-xxx</p>
@@ -409,7 +411,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include the authentication policy list.</p>
+         * <p>Specifies whether the permission authentication policy is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -421,7 +423,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The consumer ID. The response includes the list of authorization rules for the specified consumer in the API information.</p>
+         * <p>The list of authorization rules for the specified consumer ID included in each API entry in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>cs-xxx</p>
@@ -433,7 +435,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include the environment context.</p>
+         * <p>The environment context.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -457,7 +459,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include Ingress information.</p>
+         * <p>Specifies whether to include the Ingress information.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -469,7 +471,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The plugin ID. The response includes plugin release information based on the specified plugin ID.</p>
+         * <p>The ID of the plugin. The plugin release information is retrieved based on this plugin ID.</p>
          * 
          * <strong>example:</strong>
          * <p>pl-ct9qn3um1hktue8dqol0</p>
@@ -481,7 +483,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include policy information.</p>
+         * <p>Specifies whether to include the policy information.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

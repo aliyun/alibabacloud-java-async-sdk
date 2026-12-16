@@ -39,7 +39,12 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("environmentId")
+    @Deprecated
     private String environmentId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("gatewayId")
+    private String gatewayId;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("groupByApi")
@@ -81,6 +86,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         this.consumerId = builder.consumerId;
         this.consumerNameLike = builder.consumerNameLike;
         this.environmentId = builder.environmentId;
+        this.gatewayId = builder.gatewayId;
         this.groupByApi = builder.groupByApi;
         this.pageNumber = builder.pageNumber;
         this.pageSize = builder.pageSize;
@@ -147,6 +153,13 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
     }
 
     /**
+     * @return gatewayId
+     */
+    public String getGatewayId() {
+        return this.gatewayId;
+    }
+
+    /**
      * @return groupByApi
      */
     public Boolean getGroupByApi() {
@@ -209,6 +222,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         private String consumerId; 
         private String consumerNameLike; 
         private String environmentId; 
+        private String gatewayId; 
         private Boolean groupByApi; 
         private Integer pageNumber; 
         private Integer pageSize; 
@@ -230,6 +244,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
             this.consumerId = request.consumerId;
             this.consumerNameLike = request.consumerNameLike;
             this.environmentId = request.environmentId;
+            this.gatewayId = request.gatewayId;
             this.groupByApi = request.groupByApi;
             this.pageNumber = request.pageNumber;
             this.pageSize = request.pageSize;
@@ -253,7 +268,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The consumer group ID. If specified, the authorization rules of this consumer group are queried. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.</p>
+         * <p>The consumer group ID. If you specify this parameter, the authorization rules of the consumer group are queried. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.</p>
          * 
          * <strong>example:</strong>
          * <p>csg-8c13d2b4f8a1</p>
@@ -313,7 +328,19 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to group by API.</p>
+         * <p>The gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-xxxxxxxx</p>
+         */
+        public Builder gatewayId(String gatewayId) {
+            this.putQueryParameter("gatewayId", gatewayId);
+            this.gatewayId = gatewayId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to group the results by API.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

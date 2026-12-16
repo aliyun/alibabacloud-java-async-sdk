@@ -87,7 +87,10 @@ public class BatchDeleteHttpApiRoutesRequest extends Request {
         } 
 
         /**
-         * httpApiId.
+         * <p>The ID of the HTTP API to which the routes belong. You can query the ID by calling ListHttpApis.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>api-cqoub6tlhtgv****</p>
          */
         public Builder httpApiId(String httpApiId) {
             this.putPathParameter("httpApiId", httpApiId);
@@ -96,7 +99,10 @@ public class BatchDeleteHttpApiRoutesRequest extends Request {
         }
 
         /**
-         * deleteAll.
+         * <p>Specifies whether to delete all routes under the HTTP API. Default value: false. If this parameter is set to false, routes are selected based on routeIds. If this parameter is set to true, all routes are processed even if routeIds is specified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder deleteAll(Boolean deleteAll) {
             this.putBodyParameter("deleteAll", deleteAll);
@@ -105,7 +111,10 @@ public class BatchDeleteHttpApiRoutesRequest extends Request {
         }
 
         /**
-         * routeIds.
+         * <p>The list of IDs of the routes to be deleted. You can query the IDs by calling ListHttpApiRoutes. If deleteAll is set to false or not specified, you must specify at least one route ID that belongs to the HTTP API. Duplicate IDs are processed only once.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;hr-cr82undlhtgr01****&quot;,&quot;hr-cr82undlhtgr02****&quot;]</p>
          */
         public Builder routeIds(java.util.List<String> routeIds) {
             this.putBodyParameter("routeIds", routeIds);

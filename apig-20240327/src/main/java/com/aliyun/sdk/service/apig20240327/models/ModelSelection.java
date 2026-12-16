@@ -117,7 +117,7 @@ public class ModelSelection extends TeaModel {
         }
 
         /**
-         * <p>The collection of explicitly selected built-in endpoint (route) names. This parameter is required and cannot be empty.</p>
+         * <p>The explicitly selected collection of built-in endpoint (route) names. This field is required and cannot be empty.</p>
          */
         public Builder endpoints(java.util.List<String> endpoints) {
             this.endpoints = endpoints;
@@ -133,7 +133,7 @@ public class ModelSelection extends TeaModel {
         }
 
         /**
-         * <p>The selected model group IDs within the instance. Group identity is retained, the union of current members and single-selected models is calculated, and empty groups can be saved as drafts.</p>
+         * <p>The selected model group IDs within the instance. Group identity is retained, the union of current members and single-select models is applied, and drafts can be saved for empty groups.</p>
          */
         public Builder modelGroupIds(java.util.List<String> modelGroupIds) {
             this.modelGroupIds = modelGroupIds;
@@ -220,7 +220,7 @@ public class ModelSelection extends TeaModel {
             } 
 
             /**
-             * <p>The endpoint name to which the chain belongs. It must be one of the currently selected endpoints.</p>
+             * <p>The endpoint name to which the chain belongs. It must be one of the endpoints selected in this request.</p>
              * 
              * <strong>example:</strong>
              * <p>create-chat-completion</p>

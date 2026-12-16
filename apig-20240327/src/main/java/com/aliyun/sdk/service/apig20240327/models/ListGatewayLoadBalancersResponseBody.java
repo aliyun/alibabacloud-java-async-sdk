@@ -283,7 +283,7 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The EIP allocation ID corresponding to the public IP address.</p>
+             * <p>The allocation ID of the elastic IP address (EIP), which corresponds to the public IP address.</p>
              * 
              * <strong>example:</strong>
              * <p>eip-bp1xxxx</p>
@@ -653,7 +653,7 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The listener protocol. No backend enum verification is performed. The actual value is retrieved from the SLB or NLB POP API. Common values include tcp, udp, http, https, and tls.</p>
+             * <p>The listener protocol. No backend enum validation is performed. The actual value is returned by the SLB or NLB POP API. Common values include tcp, udp, http, https, and tls.</p>
              * 
              * <strong>example:</strong>
              * <p>https</p>
@@ -744,7 +744,7 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the virtual server group. For CLB, this is the VServerGroupId. For NLB, this is the ServerGroupId.</p>
+             * <p>The ID of the virtual server group. For Classic Load Balancer (CLB), this is the VServerGroupId. For Network Load Balancer (NLB), this is the ServerGroupId.</p>
              * 
              * <strong>example:</strong>
              * <p>rsp-xxxx</p>
@@ -784,6 +784,9 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("editEnable")
         private Boolean editEnable;
+
+        @com.aliyun.core.annotation.NameInMap("enablePvlConnectionInfo")
+        private Boolean enablePvlConnectionInfo;
 
         @com.aliyun.core.annotation.NameInMap("gatewayId")
         private String gatewayId;
@@ -836,6 +839,7 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
         private Items(Builder builder) {
             this.defaultGatewayIngress = builder.defaultGatewayIngress;
             this.editEnable = builder.editEnable;
+            this.enablePvlConnectionInfo = builder.enablePvlConnectionInfo;
             this.gatewayId = builder.gatewayId;
             this.loadBalancerAddress = builder.loadBalancerAddress;
             this.loadBalancerAddressIpVersion = builder.loadBalancerAddressIpVersion;
@@ -874,6 +878,13 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
          */
         public Boolean getEditEnable() {
             return this.editEnable;
+        }
+
+        /**
+         * @return enablePvlConnectionInfo
+         */
+        public Boolean getEnablePvlConnectionInfo() {
+            return this.enablePvlConnectionInfo;
         }
 
         /**
@@ -991,6 +1002,7 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
         public static final class Builder {
             private Boolean defaultGatewayIngress; 
             private Boolean editEnable; 
+            private Boolean enablePvlConnectionInfo; 
             private String gatewayId; 
             private String loadBalancerAddress; 
             private String loadBalancerAddressIpVersion; 
@@ -1014,6 +1026,7 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
             private Builder(Items model) {
                 this.defaultGatewayIngress = model.defaultGatewayIngress;
                 this.editEnable = model.editEnable;
+                this.enablePvlConnectionInfo = model.enablePvlConnectionInfo;
                 this.gatewayId = model.gatewayId;
                 this.loadBalancerAddress = model.loadBalancerAddress;
                 this.loadBalancerAddressIpVersion = model.loadBalancerAddressIpVersion;
@@ -1033,7 +1046,7 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the load balancer is the default ingress of the gateway.</p>
+             * <p>Indicates whether the load balancer is the default ingress for the gateway.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1044,13 +1057,21 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the load balancer can be edited. This parameter serves as an edit switch for load balancers during migration.</p>
+             * <p>Indicates whether the load balancer can be edited. This serves as the edit switch for load balancers during migration.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
              */
             public Builder editEnable(Boolean editEnable) {
                 this.editEnable = editEnable;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether PrivateLink (PVL) connection information pass-through is enabled. This is returned only for configured custom NLB ingresses.</p>
+             */
+            public Builder enablePvlConnectionInfo(Boolean enablePvlConnectionInfo) {
+                this.enablePvlConnectionInfo = enablePvlConnectionInfo;
                 return this;
             }
 
@@ -1143,7 +1164,7 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The load balancer specification.</p>
+             * <p>The load balancer specifications.</p>
              * 
              * <strong>example:</strong>
              * <p>slb.s2.small</p>
@@ -1154,7 +1175,7 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The association status.</p>
+             * <p>The relationship status.</p>
              * 
              * <strong>example:</strong>
              * <p>Ready</p>
@@ -1192,7 +1213,7 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The gateway service weight, which ranges from 0 to 100 and is used in migration and traffic switching scenarios.</p>
+             * <p>The gateway service weight. The value ranges from 0 to 100 and is used in migration and traffic switching scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1238,8 +1259,12 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("items")
         private java.util.List<Items> items;
 
+        @com.aliyun.core.annotation.NameInMap("pvlConnectionInfoSupported")
+        private Boolean pvlConnectionInfoSupported;
+
         private Data(Builder builder) {
             this.items = builder.items;
+            this.pvlConnectionInfoSupported = builder.pvlConnectionInfoSupported;
         }
 
         public static Builder builder() {
@@ -1257,14 +1282,23 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
             return this.items;
         }
 
+        /**
+         * @return pvlConnectionInfoSupported
+         */
+        public Boolean getPvlConnectionInfoSupported() {
+            return this.pvlConnectionInfoSupported;
+        }
+
         public static final class Builder {
             private java.util.List<Items> items; 
+            private Boolean pvlConnectionInfoSupported; 
 
             private Builder() {
             } 
 
             private Builder(Data model) {
                 this.items = model.items;
+                this.pvlConnectionInfoSupported = model.pvlConnectionInfoSupported;
             } 
 
             /**
@@ -1272,6 +1306,14 @@ public class ListGatewayLoadBalancersResponseBody extends TeaModel {
              */
             public Builder items(java.util.List<Items> items) {
                 this.items = items;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether PrivateLink (PVL) connection information pass-through is supported for configured custom NLB ingresses.</p>
+             */
+            public Builder pvlConnectionInfoSupported(Boolean pvlConnectionInfoSupported) {
+                this.pvlConnectionInfoSupported = pvlConnectionInfoSupported;
                 return this;
             }
 

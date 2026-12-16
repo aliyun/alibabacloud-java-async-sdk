@@ -67,7 +67,7 @@ public class ModelApiApiInfoDeployCntMapValue extends TeaModel {
         } 
 
         /**
-         * <p>The number of deployed APIs.</p>
+         * <p>The number of published operations.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -78,7 +78,7 @@ public class ModelApiApiInfoDeployCntMapValue extends TeaModel {
         }
 
         /**
-         * <p>The total number of APIs.</p>
+         * <p>The total number of operations.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

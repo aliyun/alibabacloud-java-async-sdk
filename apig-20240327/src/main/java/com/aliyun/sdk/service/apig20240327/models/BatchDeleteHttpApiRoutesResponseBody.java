@@ -93,7 +93,10 @@ public class BatchDeleteHttpApiRoutesResponseBody extends TeaModel {
         } 
 
         /**
-         * code.
+         * <p>The request status code. A value of Ok indicates that the request is successful. For the processing result of each route, see data.results.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Ok</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -101,7 +104,10 @@ public class BatchDeleteHttpApiRoutesResponseBody extends TeaModel {
         }
 
         /**
-         * data.
+         * <p>The deletion results and quantity statistics for the current batch of routes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;results&quot;:{&quot;hr-cr82undlhtgr01****&quot;:{&quot;routeId&quot;:&quot;hr-cr82undlhtgr01****&quot;,&quot;status&quot;:&quot;Succeeded&quot;},&quot;hr-cr82undlhtgr02****&quot;:{&quot;routeId&quot;:&quot;hr-cr82undlhtgr02****&quot;,&quot;status&quot;:&quot;Failed&quot;,&quot;errorMessage&quot;:&quot;ErrorType: Conflict, ErrorCode: DeleteRouteRequireUndeployed, Message: the route orders is in status Deployed, please undeploy it before deleting., Params: [orders Deployed]&quot;}},&quot;successCount&quot;:1,&quot;failedCount&quot;:1}</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -109,7 +115,10 @@ public class BatchDeleteHttpApiRoutesResponseBody extends TeaModel {
         }
 
         /**
-         * message.
+         * <p>The error message returned when the request fails. For the cause of failure of a single route, see the errorMessage field in the corresponding result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>the route one or more requested routes is not found.</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -117,7 +126,10 @@ public class BatchDeleteHttpApiRoutesResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The unique identifier of the request, which can be used to troubleshoot call issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3A164B87-7D8E-4C42-A818-110000000001</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -196,7 +208,10 @@ public class BatchDeleteHttpApiRoutesResponseBody extends TeaModel {
             } 
 
             /**
-             * failedCount.
+             * <p>The number of routes that fail to be deleted. This value is returned after the synchronous deletion is complete.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder failedCount(Integer failedCount) {
                 this.failedCount = failedCount;
@@ -204,7 +219,10 @@ public class BatchDeleteHttpApiRoutesResponseBody extends TeaModel {
             }
 
             /**
-             * results.
+             * <p>The deletion results returned by route ID. Each key corresponds to a target route.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;hr-cr82undlhtgr01****&quot;:{&quot;routeId&quot;:&quot;hr-cr82undlhtgr01****&quot;,&quot;status&quot;:&quot;Succeeded&quot;},&quot;hr-cr82undlhtgr02****&quot;:{&quot;routeId&quot;:&quot;hr-cr82undlhtgr02****&quot;,&quot;status&quot;:&quot;Failed&quot;,&quot;errorMessage&quot;:&quot;ErrorType: Conflict, ErrorCode: DeleteRouteRequireUndeployed, Message: the route orders is in status Deployed, please undeploy it before deleting., Params: [orders Deployed]&quot;}}</p>
              */
             public Builder results(java.util.Map<String, DataResultsValue> results) {
                 this.results = results;
@@ -212,7 +230,10 @@ public class BatchDeleteHttpApiRoutesResponseBody extends TeaModel {
             }
 
             /**
-             * successCount.
+             * <p>The number of routes that are successfully deleted. This value is returned after the synchronous deletion is complete.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder successCount(Integer successCount) {
                 this.successCount = successCount;

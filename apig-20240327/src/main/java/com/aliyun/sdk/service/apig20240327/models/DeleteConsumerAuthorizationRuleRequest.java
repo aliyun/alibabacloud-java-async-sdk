@@ -73,7 +73,7 @@ public class DeleteConsumerAuthorizationRuleRequest extends Request {
         } 
 
         /**
-         * <p>Filters the list of API operations by a specific consumer authorization rule ID. The list of API operations in the response includes only authorized API operations.</p>
+         * <p>The ID of the consumer authorization rule to delete.</p>
          * 
          * <strong>example:</strong>
          * <p>cas-xxx</p>
@@ -85,7 +85,7 @@ public class DeleteConsumerAuthorizationRuleRequest extends Request {
         }
 
         /**
-         * <p>The consumer ID.</p>
+         * <p>The ID of the consumer.</p>
          * 
          * <strong>example:</strong>
          * <p>cs-cukm3imm1hkh1e2m4rqg</p>

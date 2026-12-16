@@ -17,6 +17,9 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>HttpApiDeployConfig</p>
  */
 public class HttpApiDeployConfig extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("aiAutoRouterSubtype")
+    private String aiAutoRouterSubtype;
+
     @com.aliyun.core.annotation.NameInMap("autoDeploy")
     private Boolean autoDeploy;
 
@@ -45,6 +48,7 @@ public class HttpApiDeployConfig extends TeaModel {
     private java.util.List<EnvDomainInfos> envDomainInfos;
 
     @com.aliyun.core.annotation.NameInMap("environmentId")
+    @Deprecated
     private String environmentId;
 
     @com.aliyun.core.annotation.NameInMap("gatewayId")
@@ -77,7 +81,11 @@ public class HttpApiDeployConfig extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("systemModelTiers")
     private java.util.List<String> systemModelTiers;
 
+    @com.aliyun.core.annotation.NameInMap("taskScenarioRouting")
+    private TaskScenarioRouting taskScenarioRouting;
+
     private HttpApiDeployConfig(Builder builder) {
+        this.aiAutoRouterSubtype = builder.aiAutoRouterSubtype;
         this.autoDeploy = builder.autoDeploy;
         this.backendScene = builder.backendScene;
         this.builtinRouteNames = builder.builtinRouteNames;
@@ -98,6 +106,7 @@ public class HttpApiDeployConfig extends TeaModel {
         this.serviceConfigs = builder.serviceConfigs;
         this.subDomains = builder.subDomains;
         this.systemModelTiers = builder.systemModelTiers;
+        this.taskScenarioRouting = builder.taskScenarioRouting;
     }
 
     public static Builder builder() {
@@ -110,6 +119,13 @@ public class HttpApiDeployConfig extends TeaModel {
 
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return aiAutoRouterSubtype
+     */
+    public String getAiAutoRouterSubtype() {
+        return this.aiAutoRouterSubtype;
     }
 
     /**
@@ -252,7 +268,15 @@ public class HttpApiDeployConfig extends TeaModel {
         return this.systemModelTiers;
     }
 
+    /**
+     * @return taskScenarioRouting
+     */
+    public TaskScenarioRouting getTaskScenarioRouting() {
+        return this.taskScenarioRouting;
+    }
+
     public static final class Builder {
+        private String aiAutoRouterSubtype; 
         private Boolean autoDeploy; 
         private String backendScene; 
         private java.util.List<String> builtinRouteNames; 
@@ -273,11 +297,13 @@ public class HttpApiDeployConfig extends TeaModel {
         private java.util.List<ServiceConfigs> serviceConfigs; 
         private java.util.List<SubDomains> subDomains; 
         private java.util.List<String> systemModelTiers; 
+        private TaskScenarioRouting taskScenarioRouting; 
 
         private Builder() {
         } 
 
         private Builder(HttpApiDeployConfig model) {
+            this.aiAutoRouterSubtype = model.aiAutoRouterSubtype;
             this.autoDeploy = model.autoDeploy;
             this.backendScene = model.backendScene;
             this.builtinRouteNames = model.builtinRouteNames;
@@ -298,10 +324,22 @@ public class HttpApiDeployConfig extends TeaModel {
             this.serviceConfigs = model.serviceConfigs;
             this.subDomains = model.subDomains;
             this.systemModelTiers = model.systemModelTiers;
+            this.taskScenarioRouting = model.taskScenarioRouting;
         } 
 
         /**
-         * <p>Specifies whether to enable automatic deployment.</p>
+         * <p>The intelligent routing subtype. TaskDifficulty routes by task difficulty, and TaskScenario routes by task scenario. If this field is omitted during creation, task difficulty is used. If omitted during an update to an existing API, the saved value is retained.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TaskScenario</p>
+         */
+        public Builder aiAutoRouterSubtype(String aiAutoRouterSubtype) {
+            this.aiAutoRouterSubtype = aiAutoRouterSubtype;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to automatically deploy.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -312,7 +350,7 @@ public class HttpApiDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>The publishing scenario.</p>
+         * <p>The publish scenario.</p>
          * 
          * <strong>example:</strong>
          * <p>SingleService</p>
@@ -331,7 +369,7 @@ public class HttpApiDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>The list of custom domain name IDs.</p>
+         * <p>The list of custom domain IDs.</p>
          */
         public Builder customDomainIds(java.util.List<String> customDomainIds) {
             this.customDomainIds = customDomainIds;
@@ -339,7 +377,7 @@ public class HttpApiDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>The list of custom domain name details.</p>
+         * <p>The list of custom domain information.</p>
          */
         public Builder customDomainInfos(java.util.List<CustomDomainInfos> customDomainInfos) {
             this.customDomainInfos = customDomainInfos;
@@ -355,7 +393,7 @@ public class HttpApiDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to enable gateway system models. This takes effect only when the publishing scenario is AiAutoRouter. The default value is false. This field is used for compatibility with legacy clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.</p>
+         * <p>Specifies whether to enable gateway system models. This takes effect only when the publish scenario is AiAutoRouter. Default value: false. This field is used for backward compatibility with older clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -366,7 +404,7 @@ public class HttpApiDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>The list of environment domain name IDs. If not specified, all environment domain names are bound. An empty array indicates that no environment domain names are bound.</p>
+         * <p>The list of environment domain IDs. If not provided, all environment domains are bound. An empty array indicates that no environment domains are bound.</p>
          */
         public Builder envDomainIds(java.util.List<String> envDomainIds) {
             this.envDomainIds = envDomainIds;
@@ -439,7 +477,7 @@ public class HttpApiDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>The current online routing mode for REST APIs. ordinary indicates per-operation routing, and compressed indicates single-prefix routing for the API. This field is not returned for non-REST APIs.</p>
+         * <p>The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates a single prefix route for the API. This field is not returned for non-REST APIs.</p>
          * 
          * <strong>example:</strong>
          * <p>ordinary</p>
@@ -474,13 +512,21 @@ public class HttpApiDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>The set of explicitly enabled gateway system model capability tiers. This takes effect only when the publishing scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicit empty array indicates that no system models are enabled.</p>
+         * <p>The explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;economy&quot;,&quot;standard&quot;,&quot;premium&quot;]</p>
          */
         public Builder systemModelTiers(java.util.List<String> systemModelTiers) {
             this.systemModelTiers = systemModelTiers;
+            return this;
+        }
+
+        /**
+         * <p>The task scenario routing configuration. Includes up to 10 customer categories and one required fallback model.</p>
+         */
+        public Builder taskScenarioRouting(TaskScenarioRouting taskScenarioRouting) {
+            this.taskScenarioRouting = taskScenarioRouting;
             return this;
         }
 
@@ -556,7 +602,7 @@ public class HttpApiDeployConfig extends TeaModel {
             } 
 
             /**
-             * <p>The domain name ID.</p>
+             * <p>The domain ID.</p>
              * 
              * <strong>example:</strong>
              * <p>d-cshee6dlhtgk******</p>
@@ -718,7 +764,7 @@ public class HttpApiDeployConfig extends TeaModel {
             } 
 
             /**
-             * <p>The domain name ID.</p>
+             * <p>The domain ID.</p>
              * 
              * <strong>example:</strong>
              * <p>d-env-xxx</p>
@@ -1071,7 +1117,7 @@ public class HttpApiDeployConfig extends TeaModel {
             } 
 
             /**
-             * <p>The capability tier for intelligent routing candidates. Fill in only when the publishing scenario is AiAutoRouter. Valid values: economy, standard, and premium.</p>
+             * <p>The capability tier for intelligent routing candidates. Specify only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.</p>
              * 
              * <strong>example:</strong>
              * <p>standard</p>
@@ -1304,7 +1350,7 @@ public class HttpApiDeployConfig extends TeaModel {
             } 
 
             /**
-             * <p>The domain name ID.</p>
+             * <p>The domain ID.</p>
              * 
              * <strong>example:</strong>
              * <p>d-csmn42um******</p>

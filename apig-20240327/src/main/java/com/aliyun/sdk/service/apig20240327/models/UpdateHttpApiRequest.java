@@ -302,7 +302,7 @@ public class UpdateHttpApiRequest extends Request {
         }
 
         /**
-         * <p>The authentication configuration.</p>
+         * <p>The permission authentication configuration.</p>
          */
         public Builder authConfig(AuthConfig authConfig) {
             this.putBodyParameter("authConfig", authConfig);
@@ -335,7 +335,7 @@ public class UpdateHttpApiRequest extends Request {
          * <p>The description of the API.</p>
          * 
          * <strong>example:</strong>
-         * <p>Updated API description</p>
+         * <p>Update API description</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);
@@ -344,7 +344,7 @@ public class UpdateHttpApiRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable authentication.</p>
+         * <p>Specifies whether to enable permission authentication.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -356,7 +356,7 @@ public class UpdateHttpApiRequest extends Request {
         }
 
         /**
-         * <p>The first byte timeout period, in seconds.</p>
+         * <p>The time-to-first-byte timeout, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -377,7 +377,7 @@ public class UpdateHttpApiRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to modify only the configuration. A value of true indicates that only the configuration is modified without triggering a redeployment.</p>
+         * <p>Specifies whether to only modify the configuration. A value of true indicates that only the configuration is modified without triggering a redeployment.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -410,7 +410,7 @@ public class UpdateHttpApiRequest extends Request {
         }
 
         /**
-         * <p>The versioning configuration of the API.</p>
+         * <p>The API versioning configuration.</p>
          */
         public Builder versionConfig(HttpApiVersionConfig versionConfig) {
             this.putBodyParameter("versionConfig", versionConfig);
@@ -419,7 +419,7 @@ public class UpdateHttpApiRequest extends Request {
         }
 
         /**
-         * <p>The idempotency token. If the same HTTP API is repeatedly called with the same client token and request parameters, the first successful result is returned.</p>
+         * <p>The idempotent request token. If you call the same HTTP API with the same clientToken and request parameters, the system returns the result of the first successful call.</p>
          * 
          * <strong>example:</strong>
          * <p>update-http-api-client-token-001</p>
@@ -431,7 +431,7 @@ public class UpdateHttpApiRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform a dry run. A value of true indicates that all synchronization checks identical to a real update are executed without updating any configurations or causing side effects. If omitted or set to false, the behavior remains consistent with the current version.</p>
+         * <p>Specifies whether to perform a dry run. If you set this parameter to true, the system performs all synchronous checks consistent with a real update but does not update any configurations or produce side effects. If this parameter is left empty or set to false, the behavior is consistent with the existing version.</p>
          */
         public Builder dryRun(Boolean dryRun) {
             this.putQueryParameter("dryRun", dryRun);
@@ -454,7 +454,11 @@ public class UpdateHttpApiRequest extends Request {
      */
     public static class IngressConfig extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("environmentId")
+        @Deprecated
         private String environmentId;
+
+        @com.aliyun.core.annotation.NameInMap("gatewayId")
+        private String gatewayId;
 
         @com.aliyun.core.annotation.NameInMap("ingressClass")
         private String ingressClass;
@@ -470,6 +474,7 @@ public class UpdateHttpApiRequest extends Request {
 
         private IngressConfig(Builder builder) {
             this.environmentId = builder.environmentId;
+            this.gatewayId = builder.gatewayId;
             this.ingressClass = builder.ingressClass;
             this.overrideIngressIp = builder.overrideIngressIp;
             this.sourceId = builder.sourceId;
@@ -489,6 +494,13 @@ public class UpdateHttpApiRequest extends Request {
          */
         public String getEnvironmentId() {
             return this.environmentId;
+        }
+
+        /**
+         * @return gatewayId
+         */
+        public String getGatewayId() {
+            return this.gatewayId;
         }
 
         /**
@@ -521,6 +533,7 @@ public class UpdateHttpApiRequest extends Request {
 
         public static final class Builder {
             private String environmentId; 
+            private String gatewayId; 
             private String ingressClass; 
             private Boolean overrideIngressIp; 
             private String sourceId; 
@@ -531,6 +544,7 @@ public class UpdateHttpApiRequest extends Request {
 
             private Builder(IngressConfig model) {
                 this.environmentId = model.environmentId;
+                this.gatewayId = model.gatewayId;
                 this.ingressClass = model.ingressClass;
                 this.overrideIngressIp = model.overrideIngressIp;
                 this.sourceId = model.sourceId;
@@ -549,7 +563,18 @@ public class UpdateHttpApiRequest extends Request {
             }
 
             /**
-             * <p>The Ingress class to listen to.</p>
+             * <p>The gateway instance ID. You must provide at least one of this parameter and environmentId. If you provide only this parameter, the server parses the unique default environment of the gateway.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>gw-xx</p>
+             */
+            public Builder gatewayId(String gatewayId) {
+                this.gatewayId = gatewayId;
+                return this;
+            }
+
+            /**
+             * <p>The Ingress class to listen on.</p>
              * 
              * <strong>example:</strong>
              * <p>mse</p>
@@ -560,7 +585,7 @@ public class UpdateHttpApiRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to update the address in the Ingress status.</p>
+             * <p>Specifies whether to update the IP address in the Ingress status.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>

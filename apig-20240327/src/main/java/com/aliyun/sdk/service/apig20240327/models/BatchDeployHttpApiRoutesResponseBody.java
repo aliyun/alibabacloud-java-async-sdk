@@ -93,7 +93,7 @@ public class BatchDeployHttpApiRoutesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code of the API call. For the acceptance or publish result of each route, see data.results.</p>
+         * <p>The response code of this API call. For the acceptance or publishing results of each route, see data.results.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -104,7 +104,7 @@ public class BatchDeployHttpApiRoutesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The route-level results of the batch publish. A synchronous publish also returns the number of successful and failed routes. An asynchronous publish returns only the route-level acceptance results.</p>
+         * <p>The per-route results of batch publishing. Synchronous publishing also returns the number of successes and failures, while asynchronous publishing only returns the per-route acceptance results.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -112,7 +112,7 @@ public class BatchDeployHttpApiRoutesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message of the API call. If a route fails or is rejected, see the errorMessage of the corresponding route for the cause.</p>
+         * <p>The response message of this API call. If a route fails or is rejected, see the errorMessage of the corresponding route for the cause.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -123,7 +123,7 @@ public class BatchDeployHttpApiRoutesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID of the API call. You can invoke this ID to locate the active request.</p>
+         * <p>The request ID of this API call, which can be used to locate this request.</p>
          * 
          * <strong>example:</strong>
          * <p>F7B8A1C2-1234-5678-90AB-CDEF12345678</p>
@@ -205,7 +205,7 @@ public class BatchDeployHttpApiRoutesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of routes that fail to be published in the batch. This parameter is returned only for a synchronous publish and can be 0.</p>
+             * <p>The number of routes that failed to be published in this batch. This parameter is returned only for synchronous publishing and can be 0.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -216,7 +216,7 @@ public class BatchDeployHttpApiRoutesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A map of results with route IDs as keys. If other routes in the same batch fail, the successfully published routes remain valid.</p>
+             * <p>The result map with route IDs as keys. If other routes in the same batch fail, the routes that have been successfully published remain valid.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;hr-example001&quot;:{&quot;routeId&quot;:&quot;hr-example001&quot;,&quot;status&quot;:&quot;Succeeded&quot;},&quot;hr-example002&quot;:{&quot;routeId&quot;:&quot;hr-example002&quot;,&quot;status&quot;:&quot;Succeeded&quot;}}</p>
@@ -227,7 +227,7 @@ public class BatchDeployHttpApiRoutesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of routes that are successfully published in the batch. This parameter is returned only for a synchronous publish and can be 0.</p>
+             * <p>The number of routes successfully published in this batch. This parameter is returned only for synchronous publishing and can be 0.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>

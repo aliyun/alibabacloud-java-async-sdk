@@ -192,7 +192,7 @@ public class UpdateLogicalModelRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the logical model. Use the vm- identifier returned by the API operation.</p>
+         * <p>The logical model ID. Use the vm- identifier returned by the API operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -205,7 +205,7 @@ public class UpdateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The call strategy. This parameter is required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic invocation name. Do not submit this parameter for Mapping and Weighted. The server performs conditional validation.</p>
+         * <p>The call strategy. This parameter is required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.</p>
          * 
          * <strong>example:</strong>
          * <p>balanced</p>
@@ -217,7 +217,7 @@ public class UpdateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The ordered fallback targets. A maximum of 5 targets are supported. The targets are deduplicated by the actual card ID. This can be an empty array.</p>
+         * <p>The ordered fallback targets. A maximum of 5 targets are allowed. They are deduplicated by the actual card ID and can be an empty array.</p>
          * <p>This parameter is required.</p>
          */
         public Builder fallbackTargets(java.util.List<FallbackTargets> fallbackTargets) {
@@ -227,7 +227,7 @@ public class UpdateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The client logical invocation name. It must be encoded in UTF-8 and can be up to 256 bytes in length. It cannot contain spaces or slashes, and cannot start with auto.</p>
+         * <p>The client logical call name. It must be encoded in UTF-8 and can be up to 256 bytes in length. It cannot contain spaces or slashes, and cannot start with auto.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -240,7 +240,7 @@ public class UpdateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The response model. If set to Actual, the public name of the actual model is returned. If set to Logical, the entry name is returned, including Server-Sent Events (SSE).</p>
+         * <p>The response model. Valid values: Actual and Logical. Actual returns the public name of the actual model. Logical returns the entry name, including Server-Sent Events (SSE).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -266,7 +266,7 @@ public class UpdateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The slots. This parameter is submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.</p>
+         * <p>The slots. This parameter is submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping or Weighted.</p>
          */
         public Builder slots(Slots slots) {
             this.putBodyParameter("slots", slots);
@@ -285,7 +285,7 @@ public class UpdateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The confirmation token returned by the configuration update dry run. Pass this token as is when you submit the update.</p>
+         * <p>The confirmation token returned by the configuration update dry run. Pass this token as-is when you submit the update.</p>
          * 
          * <strong>example:</strong>
          * <p>6b8e7d61b3a94c7285cf0d9ee1a72c836b8e7d61b3a94c7285cf0d9ee1a72c83</p>
@@ -357,7 +357,7 @@ public class UpdateLogicalModelRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the actual source card in the same instance.</p>
+             * <p>The actual source card ID within the same instance.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -416,7 +416,7 @@ public class UpdateLogicalModelRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+             * <p>The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -475,7 +475,7 @@ public class UpdateLogicalModelRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+             * <p>The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -534,7 +534,7 @@ public class UpdateLogicalModelRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+             * <p>The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -621,7 +621,7 @@ public class UpdateLogicalModelRequest extends Request {
             } 
 
             /**
-             * <p>The complex slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The complex slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder complex(java.util.List<Complex> complex) {
@@ -630,7 +630,7 @@ public class UpdateLogicalModelRequest extends Request {
             }
 
             /**
-             * <p>The simple slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The simple slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder simple(java.util.List<Simple> simple) {
@@ -639,7 +639,7 @@ public class UpdateLogicalModelRequest extends Request {
             }
 
             /**
-             * <p>The standard slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The standard slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder standard(java.util.List<Standard> standard) {
@@ -709,7 +709,7 @@ public class UpdateLogicalModelRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the actual source model card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+             * <p>The actual source model card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -721,7 +721,7 @@ public class UpdateLogicalModelRequest extends Request {
             }
 
             /**
-             * <p>The weight. Valid values: integers from 0 to 10000. The original value is preserved. For Mapping, 0 is allowed.</p>
+             * <p>The weight. It must be an integer from 0 to 10000 and is saved as the original value. For Mapping, 0 is allowed.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

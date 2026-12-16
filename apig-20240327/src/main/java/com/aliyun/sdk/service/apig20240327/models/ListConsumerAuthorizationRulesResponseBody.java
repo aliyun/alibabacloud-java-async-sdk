@@ -395,7 +395,7 @@ public class ListConsumerAuthorizationRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration mode. Valid values: LongTerm and ShortTerm.</p>
+             * <p>The expiration mode. Valid values: LongTerm, ShortTerm.</p>
              * 
              * <strong>example:</strong>
              * <p>ShortTerm</p>
@@ -573,7 +573,7 @@ public class ListConsumerAuthorizationRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page size.</p>
+             * <p>The number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

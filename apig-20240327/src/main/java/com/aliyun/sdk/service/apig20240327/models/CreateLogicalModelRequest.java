@@ -177,7 +177,7 @@ public class CreateLogicalModelRequest extends Request {
         } 
 
         /**
-         * <p>The call strategy. This parameter is required for new write requests of the Auto policy. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for the Mapping and Weighted policies. The server performs conditional validation.</p>
+         * <p>The call strategy. This parameter is required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.</p>
          * 
          * <strong>example:</strong>
          * <p>balanced</p>
@@ -189,7 +189,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The ordered fallback targets. You can specify up to 5 fallback targets. They are deduplicated by the actual card ID and can be an empty array.</p>
+         * <p>The ordered fallback targets. You can specify up to 5 targets. The targets are deduplicated by actual card ID. This parameter can be an empty array.</p>
          * <p>This parameter is required.</p>
          */
         public Builder fallbackTargets(java.util.List<FallbackTargets> fallbackTargets) {
@@ -199,7 +199,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The AI gateway to which the logical model belongs.</p>
+         * <p>The associated AI gateway.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -212,7 +212,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The client logical call name. The name can be up to 256 bytes in UTF-8 encoding, and cannot contain spaces or slashes or start with auto.</p>
+         * <p>The client logical call name. It can be up to 256 bytes in UTF-8 encoding, must not contain spaces or slashes, and must not start with auto.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -225,7 +225,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The response model. If you set this parameter to Actual, the public name of the actual model is returned. If you set this parameter to Logical, the entry name is returned, including Server-Sent Events (SSE).</p>
+         * <p>The response model. If you set this parameter to Actual, the public name of the actual model is returned. If you set this parameter to Logical, the entry name is returned. Server-Sent Events (SSE) are included.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -238,7 +238,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If you set this parameter to Auto, the targets parameter must be an empty array and the slots parameter is required.</p>
+         * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If you set this parameter to Auto, targets must be an empty array and slots is required.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -251,7 +251,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The slots. This parameter is submitted only for the Auto policy. Each of the simple, standard, and complex slots must contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for the Mapping and Weighted policies.</p>
+         * <p>The slots. This parameter is submitted only for Auto. You can specify 1 to 3 source cards for each of the simple, standard, and complex slots. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.</p>
          */
         public Builder slots(Slots slots) {
             this.putBodyParameter("slots", slots);
@@ -260,7 +260,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this parameter must be an empty array.</p>
+         * <p>The primary targets. For Mapping, exactly one target is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, this must be an empty array.</p>
          * <p>This parameter is required.</p>
          */
         public Builder targets(java.util.List<Targets> targets) {
@@ -270,7 +270,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The client token that is generated by the caller to ensure the idempotence of the request. It is used to identify the same creation or retry operation.</p>
+         * <p>The client token that is generated by the caller to ensure idempotence. It is used to identify the same creation or retry operation.</p>
          * 
          * <strong>example:</strong>
          * <p>b1907ca4-952c-4c5f-8d1f-0aa6ae339c96</p>
@@ -593,7 +593,7 @@ public class CreateLogicalModelRequest extends Request {
             } 
 
             /**
-             * <p>The complex slot. It must contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The complex slot. You can specify 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder complex(java.util.List<Complex> complex) {
@@ -602,7 +602,7 @@ public class CreateLogicalModelRequest extends Request {
             }
 
             /**
-             * <p>The simple slot. It must contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The simple slot. You can specify 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder simple(java.util.List<Simple> simple) {
@@ -611,7 +611,7 @@ public class CreateLogicalModelRequest extends Request {
             }
 
             /**
-             * <p>The standard slot. It must contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The standard slot. You can specify 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder standard(java.util.List<Standard> standard) {
@@ -693,7 +693,7 @@ public class CreateLogicalModelRequest extends Request {
             }
 
             /**
-             * <p>The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.</p>
+             * <p>The weight. Valid values: integers from 0 to 10000. The original value is saved. For Mapping, 0 is allowed.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

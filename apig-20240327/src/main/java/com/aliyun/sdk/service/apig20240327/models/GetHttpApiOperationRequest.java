@@ -88,7 +88,7 @@ public class GetHttpApiOperationRequest extends Request {
         }
 
         /**
-         * <p>The API operation ID.</p>
+         * <p>The ID of the API operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

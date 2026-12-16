@@ -119,7 +119,7 @@ public class HiMarketProductPublicationDetail extends TeaModel {
         } 
 
         /**
-         * <p>Portal ID</p>
+         * <p>The portal ID.</p>
          * 
          * <strong>example:</strong>
          * <p>portal-xxx</p>
@@ -174,7 +174,7 @@ public class HiMarketProductPublicationDetail extends TeaModel {
         }
 
         /**
-         * <p>The product publication ID.</p>
+         * <p>The product publish ID.</p>
          * 
          * <strong>example:</strong>
          * <p>pub-xxx</p>

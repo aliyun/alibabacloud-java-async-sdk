@@ -229,7 +229,7 @@ public class UpdateGatewayLoadBalancerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The protocol. When an NLB is bound, HTTP and HTTPS are fixed and returned as placeholders. For CLB, the value is deserialized from the persisted vServerGroupMetaInfo.</p>
+             * <p>The protocol. When an NLB is bound, HTTP and HTTPS are fixed and returned as placeholders. For a CLB, the value is deserialized from the stored vServerGroupMetaInfo.</p>
              * 
              * <strong>example:</strong>
              * <p>http</p>
@@ -251,7 +251,7 @@ public class UpdateGatewayLoadBalancerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The group name. When an NLB is bound, an empty string is returned as a placeholder.</p>
+             * <p>The name of the group. When an NLB is bound, an empty string is returned as a placeholder.</p>
              * 
              * <strong>example:</strong>
              * <p>80-tcp</p>
@@ -277,6 +277,9 @@ public class UpdateGatewayLoadBalancerResponseBody extends TeaModel {
     public static class Data extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("editEnable")
         private Boolean editEnable;
+
+        @com.aliyun.core.annotation.NameInMap("enablePvlConnectionInfo")
+        private Boolean enablePvlConnectionInfo;
 
         @com.aliyun.core.annotation.NameInMap("loadBalancerAddress")
         private String loadBalancerAddress;
@@ -307,6 +310,7 @@ public class UpdateGatewayLoadBalancerResponseBody extends TeaModel {
 
         private Data(Builder builder) {
             this.editEnable = builder.editEnable;
+            this.enablePvlConnectionInfo = builder.enablePvlConnectionInfo;
             this.loadBalancerAddress = builder.loadBalancerAddress;
             this.loadBalancerId = builder.loadBalancerId;
             this.loadBalancerName = builder.loadBalancerName;
@@ -331,6 +335,13 @@ public class UpdateGatewayLoadBalancerResponseBody extends TeaModel {
          */
         public Boolean getEditEnable() {
             return this.editEnable;
+        }
+
+        /**
+         * @return enablePvlConnectionInfo
+         */
+        public Boolean getEnablePvlConnectionInfo() {
+            return this.enablePvlConnectionInfo;
         }
 
         /**
@@ -398,6 +409,7 @@ public class UpdateGatewayLoadBalancerResponseBody extends TeaModel {
 
         public static final class Builder {
             private Boolean editEnable; 
+            private Boolean enablePvlConnectionInfo; 
             private String loadBalancerAddress; 
             private String loadBalancerId; 
             private String loadBalancerName; 
@@ -413,6 +425,7 @@ public class UpdateGatewayLoadBalancerResponseBody extends TeaModel {
 
             private Builder(Data model) {
                 this.editEnable = model.editEnable;
+                this.enablePvlConnectionInfo = model.enablePvlConnectionInfo;
                 this.loadBalancerAddress = model.loadBalancerAddress;
                 this.loadBalancerId = model.loadBalancerId;
                 this.loadBalancerName = model.loadBalancerName;
@@ -425,7 +438,7 @@ public class UpdateGatewayLoadBalancerResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether the load balancer being migrated can be edited.</p>
+             * <p>Indicates whether the load balancer can be edited. This parameter serves as the edit switch for a load balancer that is being migrated.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -436,7 +449,15 @@ public class UpdateGatewayLoadBalancerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The load balancer address.</p>
+             * <p>The PVL connection information pass-through settings configured in this request.</p>
+             */
+            public Builder enablePvlConnectionInfo(Boolean enablePvlConnectionInfo) {
+                this.enablePvlConnectionInfo = enablePvlConnectionInfo;
+                return this;
+            }
+
+            /**
+             * <p>The address of the load balancer.</p>
              * 
              * <strong>example:</strong>
              * <p>47.x.x.x</p>
@@ -447,7 +468,7 @@ public class UpdateGatewayLoadBalancerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The load balancer instance ID.</p>
+             * <p>The ID of the load balancer instance.</p>
              * 
              * <strong>example:</strong>
              * <p>lb-bp1xxxx</p>
@@ -458,7 +479,7 @@ public class UpdateGatewayLoadBalancerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The load balancer name.</p>
+             * <p>The name of the load balancer.</p>
              * 
              * <strong>example:</strong>
              * <p>my-clb</p>
@@ -469,7 +490,7 @@ public class UpdateGatewayLoadBalancerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The load balancer type.</p>
+             * <p>The type of the load balancer.</p>
              * 
              * <strong>example:</strong>
              * <p>CLB</p>
@@ -499,7 +520,7 @@ public class UpdateGatewayLoadBalancerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The gateway service weight in traffic switching scenarios during migration. Valid values: 0 to 100.</p>
+             * <p>The gateway service weight. Valid values: 0 to 100. This parameter is used in migration and traffic switching scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>

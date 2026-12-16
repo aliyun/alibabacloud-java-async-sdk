@@ -82,7 +82,11 @@ public class CreateConsumerAuthorizationRulesRequest extends Request {
      */
     public static class ResourceIdentifier extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("environmentId")
+        @Deprecated
         private String environmentId;
+
+        @com.aliyun.core.annotation.NameInMap("gatewayId")
+        private String gatewayId;
 
         @com.aliyun.core.annotation.NameInMap("parentResourceId")
         private String parentResourceId;
@@ -95,6 +99,7 @@ public class CreateConsumerAuthorizationRulesRequest extends Request {
 
         private ResourceIdentifier(Builder builder) {
             this.environmentId = builder.environmentId;
+            this.gatewayId = builder.gatewayId;
             this.parentResourceId = builder.parentResourceId;
             this.resourceId = builder.resourceId;
             this.resources = builder.resources;
@@ -113,6 +118,13 @@ public class CreateConsumerAuthorizationRulesRequest extends Request {
          */
         public String getEnvironmentId() {
             return this.environmentId;
+        }
+
+        /**
+         * @return gatewayId
+         */
+        public String getGatewayId() {
+            return this.gatewayId;
         }
 
         /**
@@ -138,6 +150,7 @@ public class CreateConsumerAuthorizationRulesRequest extends Request {
 
         public static final class Builder {
             private String environmentId; 
+            private String gatewayId; 
             private String parentResourceId; 
             private String resourceId; 
             private java.util.List<String> resources; 
@@ -147,6 +160,7 @@ public class CreateConsumerAuthorizationRulesRequest extends Request {
 
             private Builder(ResourceIdentifier model) {
                 this.environmentId = model.environmentId;
+                this.gatewayId = model.gatewayId;
                 this.parentResourceId = model.parentResourceId;
                 this.resourceId = model.resourceId;
                 this.resources = model.resources;
@@ -160,6 +174,17 @@ public class CreateConsumerAuthorizationRulesRequest extends Request {
              */
             public Builder environmentId(String environmentId) {
                 this.environmentId = environmentId;
+                return this;
+            }
+
+            /**
+             * <p>The gateway ID. When provided, the server validates ownership and resolves the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>gw-xxxxxxxx</p>
+             */
+            public Builder gatewayId(String gatewayId) {
+                this.gatewayId = gatewayId;
                 return this;
             }
 
@@ -340,7 +365,7 @@ public class CreateConsumerAuthorizationRulesRequest extends Request {
             }
 
             /**
-             * <p>The expiration mode. Only LongTerm is supported.</p>
+             * <p>The expiration mode. Currently, only LongTerm is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>LongTerm</p>
@@ -373,7 +398,7 @@ public class CreateConsumerAuthorizationRulesRequest extends Request {
             }
 
             /**
-             * <p>The resource identifier, which is provided to non-standard code sources as a unique identifier for namespace reuse.</p>
+             * <p>The resource identifier, which is provided to non-standard code sources as a unique identifier for space reuse.</p>
              */
             public Builder resourceIdentifier(ResourceIdentifier resourceIdentifier) {
                 this.resourceIdentifier = resourceIdentifier;

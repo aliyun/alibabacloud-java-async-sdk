@@ -123,7 +123,7 @@ public class CreateAndAttachPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>585657D2-1C20-5B8A-AF17-D727C6490BE4</p>
@@ -192,7 +192,7 @@ public class CreateAndAttachPolicyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The mount relationship information.</p>
+             * <p>The attachment information.</p>
              */
             public Builder attachment(Attachment attachment) {
                 this.attachment = attachment;

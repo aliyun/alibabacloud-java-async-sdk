@@ -59,7 +59,7 @@ public class GetPortalRequest extends Request {
         } 
 
         /**
-         * <p>The portal ID. Specifies the portal to query. You can obtain this ID from the portalId parameter in the response of the CreatePortal operation or from a list item in the response of the ListPortals operation. This ID is used in the /himarket/v1/portals/{portalId} path to locate the portal, which is the same path used by the GetPortal, UpdatePortal, and DeletePortal operations.</p>
+         * <p>The ID of the portal to query. You can obtain this ID from the portalId parameter in the CreatePortal response or the portalId parameter of an item in the ListPortals response. This ID shares the same /himarket/v1/portals/{portalId} path with GetPortal, UpdatePortal, and DeletePortal to locate the portal.</p>
          * 
          * <strong>example:</strong>
          * <p>portal-xxxxxxxx</p>

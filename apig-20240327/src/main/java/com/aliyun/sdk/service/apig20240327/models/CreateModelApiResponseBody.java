@@ -93,7 +93,7 @@ public class CreateModelApiResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response status code. The system returns Ok for a successful request and a specific business error code for a failed request.</p>
+         * <p>The response status code. Ok is returned for a successful request, and a specific business error code is returned for a failed request.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>

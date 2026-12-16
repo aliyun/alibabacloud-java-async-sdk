@@ -138,7 +138,7 @@ public class ListBatchImportTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of records returned in the current response.</p>
+         * <p>The maximum number of records returned in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -160,7 +160,7 @@ public class ListBatchImportTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The starting token for the next query. This parameter is empty when no more results are available.</p>
+         * <p>The starting token for the next query. This parameter is empty if no more results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>token-xxx</p>
@@ -171,7 +171,7 @@ public class ListBatchImportTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>CE534E1D-FCE4-5930-B784-E055EC1AEE6F</p>
@@ -318,7 +318,7 @@ public class ListBatchImportTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the task was created.</p>
+             * <p>The time when the task was created. The time is in UTC and follows the RFC 3339 standard.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-05-26T10:00:00Z</p>
@@ -340,7 +340,7 @@ public class ListBatchImportTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the gateway instance associated with the task.</p>
+             * <p>The gateway instance ID associated with the task.</p>
              * 
              * <strong>example:</strong>
              * <p>gw-xxx</p>
@@ -510,7 +510,7 @@ public class ListBatchImportTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page size.</p>
+             * <p>The number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

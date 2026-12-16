@@ -115,7 +115,7 @@ public class CreateServiceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the gateway.</p>
+         * <p>The gateway ID.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-cq7l5s5lhtg***</p>
@@ -127,7 +127,7 @@ public class CreateServiceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-xxx</p>
@@ -148,16 +148,16 @@ public class CreateServiceRequest extends Request {
         }
 
         /**
-         * <p>The source of the service. Valid values:</p>
+         * <p>The service source. Valid values:</p>
          * <ul>
-         * <li>MSE_NACOS: Services in MSE Nacos.</li>
-         * <li>K8S: Services in Kubernetes clusters of Container Service.</li>
-         * <li>VIP: Fixed-address services.</li>
-         * <li>DNS: DNS domain name services.</li>
-         * <li>FC3: Services in Function Compute.</li>
-         * <li>SAE_K8S_SERVICE: SAE Kubernetes services.</li>
-         * <li>AI: AI services.</li>
-         * <li>AGENT: Agent services.</li>
+         * <li>MSE_NACOS: Services in MSE Nacos</li>
+         * <li>K8S: Services in a Container Service for Kubernetes cluster</li>
+         * <li>VIP: Fixed address services</li>
+         * <li>DNS: DNS domain name services</li>
+         * <li>FC3: Services in Function Compute</li>
+         * <li>SAE_K8S_SERVICE: SAE Kubernetes services</li>
+         * <li>AI: AI services</li>
+         * <li>AGENT: Agent services</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -170,7 +170,7 @@ public class CreateServiceRequest extends Request {
         }
 
         /**
-         * <p>The client token.</p>
+         * <p>The client token. You can generate a globally unique value (a UUID is recommended) with a maximum length of 64 characters to ensure idempotency. If the first request succeeds, repeated requests with the same ClientToken and identical parameters within approximately 24 hours directly return the serviceIds created in the first request without creating services again. If a repeated request has the same ClientToken but different parameters, the IdempotentParameterMismatch error is returned. If the first request is still being processed, the IdempotentProcessing error is returned. If this parameter is not specified, idempotency control is disabled, and the behavior is consistent with the existing version.</p>
          * 
          * <strong>example:</strong>
          * <p>create-service-client-token-001</p>
@@ -282,6 +282,9 @@ public class CreateServiceRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("sourceId")
         private String sourceId;
 
+        @com.aliyun.core.annotation.NameInMap("useSocks5Proxy")
+        private Boolean useSocks5Proxy;
+
         @com.aliyun.core.annotation.NameInMap("validationOptions")
         private ValidationOptions validationOptions;
 
@@ -297,6 +300,7 @@ public class CreateServiceRequest extends Request {
             this.namespace = builder.namespace;
             this.qualifier = builder.qualifier;
             this.sourceId = builder.sourceId;
+            this.useSocks5Proxy = builder.useSocks5Proxy;
             this.validationOptions = builder.validationOptions;
         }
 
@@ -386,6 +390,13 @@ public class CreateServiceRequest extends Request {
         }
 
         /**
+         * @return useSocks5Proxy
+         */
+        public Boolean getUseSocks5Proxy() {
+            return this.useSocks5Proxy;
+        }
+
+        /**
          * @return validationOptions
          */
         public ValidationOptions getValidationOptions() {
@@ -404,6 +415,7 @@ public class CreateServiceRequest extends Request {
             private String namespace; 
             private String qualifier; 
             private String sourceId; 
+            private Boolean useSocks5Proxy; 
             private ValidationOptions validationOptions; 
 
             private Builder() {
@@ -421,6 +433,7 @@ public class CreateServiceRequest extends Request {
                 this.namespace = model.namespace;
                 this.qualifier = model.qualifier;
                 this.sourceId = model.sourceId;
+                this.useSocks5Proxy = model.useSocks5Proxy;
                 this.validationOptions = model.validationOptions;
             } 
 
@@ -433,7 +446,7 @@ public class CreateServiceRequest extends Request {
             }
 
             /**
-             * <p>The agent service configuration. This parameter is required when the source type is AGENT.</p>
+             * <p>The Agent service configuration. This parameter is required when sourceType is set to AGENT.</p>
              */
             public Builder agentServiceConfig(AgentServiceConfig agentServiceConfig) {
                 this.agentServiceConfig = agentServiceConfig;
@@ -441,7 +454,7 @@ public class CreateServiceRequest extends Request {
             }
 
             /**
-             * <p>The AI service configuration. This parameter is required when the source type is AI.</p>
+             * <p>The AI service configuration. This parameter is required when sourceType is set to AI.</p>
              */
             public Builder aiServiceConfig(AiServiceConfig aiServiceConfig) {
                 this.aiServiceConfig = aiServiceConfig;
@@ -468,7 +481,7 @@ public class CreateServiceRequest extends Request {
             }
 
             /**
-             * <p>The name of the service group. This parameter is required when the source type is MSE_NACOS.</p>
+             * <p>The service group name. This parameter is required when sourceType is set to MSE_NACOS.</p>
              * 
              * <strong>example:</strong>
              * <p>DEFAULT_GROUP</p>
@@ -479,7 +492,7 @@ public class CreateServiceRequest extends Request {
             }
 
             /**
-             * <p>The ID of the model provider. This parameter is applicable only to AI services.</p>
+             * <p>The model provider ID. This parameter is applicable only to AI services.</p>
              * 
              * <strong>example:</strong>
              * <p>mp-xxx****</p>
@@ -490,7 +503,7 @@ public class CreateServiceRequest extends Request {
             }
 
             /**
-             * <p>The name of the service. This parameter is required when the source type is FC3.</p>
+             * <p>The service name. This parameter is required for FC3.</p>
              * 
              * <strong>example:</strong>
              * <p>user-service</p>
@@ -501,12 +514,12 @@ public class CreateServiceRequest extends Request {
             }
 
             /**
-             * <p>The namespace of the service:</p>
+             * <p>The namespace of the service.</p>
              * <ul>
-             * <li>If the source type is K8S, this parameter specifies the namespace where the Kubernetes service resides.</li>
-             * <li>If the source type is MSE_NACOS, this parameter specifies the namespace in Nacos.</li>
+             * <li>If sourceType is set to K8S, this parameter specifies the namespace where the Kubernetes service resides.</li>
+             * <li>If sourceType is set to MSE_NACOS, this parameter specifies the namespace in Nacos.
+             * This parameter is required when sourceType is set to K8S or MSE_NACOS.</li>
              * </ul>
-             * <p>This parameter is required when the source type is K8S or MSE_NACOS.</p>
              * 
              * <strong>example:</strong>
              * <p>PUBLIC</p>
@@ -528,13 +541,21 @@ public class CreateServiceRequest extends Request {
             }
 
             /**
-             * <p>The ID of the service source. This parameter is required in scenarios with multiple Nacos instances.</p>
+             * <p>The service source ID. This parameter is required in scenarios with multiple Nacos instances.</p>
              * 
              * <strong>example:</strong>
              * <p>nacos-instance-001</p>
              */
             public Builder sourceId(String sourceId) {
                 this.sourceId = sourceId;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to access backend services through a VPC. If not specified, the default value is determined by the service type.</p>
+             */
+            public Builder useSocks5Proxy(Boolean useSocks5Proxy) {
+                this.useSocks5Proxy = useSocks5Proxy;
                 return this;
             }
 

@@ -93,7 +93,10 @@ public class DataResultsValue extends TeaModel {
         } 
 
         /**
-         * routeId.
+         * <p>The route ID corresponding to this result, which is consistent with the key in results.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hr-cr82undlhtgr01****</p>
          */
         public Builder routeId(String routeId) {
             this.routeId = routeId;
@@ -101,7 +104,10 @@ public class DataResultsValue extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The final deletion result of the route. A value of Succeeded indicates that the route is successfully deleted. A value of Failed indicates that the route fails to be deleted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Succeeded</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -109,7 +115,10 @@ public class DataResultsValue extends TeaModel {
         }
 
         /**
-         * errorMessage.
+         * <p>The cause of the deletion failure for the route. This field is returned only when status is Failed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ErrorType: Conflict, ErrorCode: DeleteRouteRequireUndeployed, Message: the route orders is in status Deployed, please undeploy it before deleting., Params: [orders Deployed]</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -117,7 +126,10 @@ public class DataResultsValue extends TeaModel {
         }
 
         /**
-         * skipReason.
+         * <p>The reason why the route is skipped. This parameter is returned only when status is Skipped.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>route is NotDeployed based on the deploy status read in this batch, no undeploy action is required</p>
          */
         public Builder skipReason(String skipReason) {
             this.skipReason = skipReason;

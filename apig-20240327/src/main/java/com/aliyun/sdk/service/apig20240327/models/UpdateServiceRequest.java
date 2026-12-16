@@ -77,6 +77,10 @@ public class UpdateServiceRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("protocol")
     private String protocol;
 
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("useSocks5Proxy")
+    private Boolean useSocks5Proxy;
+
     private UpdateServiceRequest(Builder builder) {
         super(builder);
         this.serviceId = builder.serviceId;
@@ -94,6 +98,7 @@ public class UpdateServiceRequest extends Request {
         this.outlierDetectionConfig = builder.outlierDetectionConfig;
         this.ports = builder.ports;
         this.protocol = builder.protocol;
+        this.useSocks5Proxy = builder.useSocks5Proxy;
     }
 
     public static Builder builder() {
@@ -214,6 +219,13 @@ public class UpdateServiceRequest extends Request {
         return this.protocol;
     }
 
+    /**
+     * @return useSocks5Proxy
+     */
+    public Boolean getUseSocks5Proxy() {
+        return this.useSocks5Proxy;
+    }
+
     public static final class Builder extends Request.Builder<UpdateServiceRequest, Builder> {
         private String serviceId; 
         private java.util.List<String> addresses; 
@@ -230,6 +242,7 @@ public class UpdateServiceRequest extends Request {
         private OutlierDetectionConfig outlierDetectionConfig; 
         private java.util.List<Ports> ports; 
         private String protocol; 
+        private Boolean useSocks5Proxy; 
 
         private Builder() {
             super();
@@ -252,6 +265,7 @@ public class UpdateServiceRequest extends Request {
             this.outlierDetectionConfig = request.outlierDetectionConfig;
             this.ports = request.ports;
             this.protocol = request.protocol;
+            this.useSocks5Proxy = request.useSocks5Proxy;
         } 
 
         /**
@@ -294,7 +308,7 @@ public class UpdateServiceRequest extends Request {
         }
 
         /**
-         * <p>Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision, maintain the order of the remaining keys, and retain at least one key.</p>
+         * <p>Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision. The order of the remaining keys is preserved, and at least one key must be retained.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -339,7 +353,7 @@ public class UpdateServiceRequest extends Request {
         }
 
         /**
-         * <p>The expected configuration revision for conditional updates of the AI service. If this parameter is not specified, the call is compatible with legacy versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.</p>
+         * <p>The conditional update version for the AI service. If not specified, the call is compatible with earlier versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>7e4f52a9b0c34d16a268e913f5c2087b</p>
@@ -410,6 +424,15 @@ public class UpdateServiceRequest extends Request {
         public Builder protocol(String protocol) {
             this.putBodyParameter("protocol", protocol);
             this.protocol = protocol;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to access backend services through a VPC. If omitted, the original setting is retained.</p>
+         */
+        public Builder useSocks5Proxy(Boolean useSocks5Proxy) {
+            this.putBodyParameter("useSocks5Proxy", useSocks5Proxy);
+            this.useSocks5Proxy = useSocks5Proxy;
             return this;
         }
 
@@ -575,7 +598,7 @@ public class UpdateServiceRequest extends Request {
             }
 
             /**
-             * <p>The list of normal HTTP status codes returned in responses. This parameter is required when the protocol is HTTP.</p>
+             * <p>The list of normal HTTP status codes returned by requests. This parameter is required when the protocol is HTTP.</p>
              */
             public Builder expectedStatuses(java.util.List<String> expectedStatuses) {
                 this.expectedStatuses = expectedStatuses;
@@ -627,7 +650,7 @@ public class UpdateServiceRequest extends Request {
             }
 
             /**
-             * <p>The protocol used for health checks.</p>
+             * <p>The protocol for health checks.</p>
              * 
              * <strong>example:</strong>
              * <p>HTTP</p>
@@ -758,7 +781,7 @@ public class UpdateServiceRequest extends Request {
             } 
 
             /**
-             * <p>The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where the initial value of k is 1. The isolation time increases with each ejection by incrementing k by 1, and gradually decreases when consecutive health checks succeed by decrementing k by 1.</p>
+             * <p>The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where k starts at 1. The isolation time increases with each ejection (k increases by 1) and gradually decreases if consecutive health checks are normal (k decreases by 1).</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -793,7 +816,7 @@ public class UpdateServiceRequest extends Request {
             }
 
             /**
-             * <p>The failure percentage threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.</p>
+             * <p>The failure rate threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>

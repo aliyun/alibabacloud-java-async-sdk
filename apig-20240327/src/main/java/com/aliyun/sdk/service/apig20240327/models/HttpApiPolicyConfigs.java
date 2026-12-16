@@ -198,7 +198,7 @@ public class HttpApiPolicyConfigs extends TeaModel {
         } 
 
         /**
-         * <p>The optional configuration object used exclusively for the AiBasicGuardrail policy, at the same level as the enable field of the policy item. The display field indicates read-only display eligibility. The responseEnabled field controls Detection and Response, and the responseMode field only processes asynchronous requests. If an update omits response fields or the configuration object, the previously saved values are retained. If no saved values exist, Detection and Response is enabled by default without declaring a response pattern. To simply enable or disable protection, modify the outer enable field while retaining other required API parameters. You do not need to resubmit this object.</p>
+         * <p>The optional configuration object used exclusively for the AiBasicGuardrail policy, which is at the same level as the enable parameter of the policy item. The display field is a read-only display qualification. The responseEnabled field controls Detection and Response, and the responseMode field only processes async. If an update omits response fields or the configuration object, the saved values are retained. If no saved values exist, Detection and Response is enabled by default and no response pattern is declared. To only enable or disable protection, modify the outer enable parameter and retain other required API parameters. You do not need to resubmit this object.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;responseEnabled&quot;:true}</p>
@@ -265,7 +265,7 @@ public class HttpApiPolicyConfigs extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether it is enabled.</p>
+         * <p>Specifies whether the policy is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -276,7 +276,7 @@ public class HttpApiPolicyConfigs extends TeaModel {
         }
 
         /**
-         * <p>The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for the ModelAPI AiTokenRateLimit. This reference must be removed before persistence in the write path and must not be used as a bind or unbind instruction.</p>
+         * <p>The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for ModelAPI AiTokenRateLimit. This reference must be stripped before persistence in the write path and is not used as a bind or unbind instruction.</p>
          */
         public Builder policyReference(HttpApiPolicyReference policyReference) {
             this.policyReference = policyReference;

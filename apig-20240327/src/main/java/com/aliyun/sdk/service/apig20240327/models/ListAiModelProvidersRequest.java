@@ -23,6 +23,10 @@ public class ListAiModelProvidersRequest extends Request {
     private String gatewayId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("includeTaskScenarioModels")
+    private Boolean includeTaskScenarioModels;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("pageNumber")
     private Integer pageNumber;
 
@@ -37,6 +41,7 @@ public class ListAiModelProvidersRequest extends Request {
     private ListAiModelProvidersRequest(Builder builder) {
         super(builder);
         this.gatewayId = builder.gatewayId;
+        this.includeTaskScenarioModels = builder.includeTaskScenarioModels;
         this.pageNumber = builder.pageNumber;
         this.pageSize = builder.pageSize;
         this.provider = builder.provider;
@@ -63,6 +68,13 @@ public class ListAiModelProvidersRequest extends Request {
     }
 
     /**
+     * @return includeTaskScenarioModels
+     */
+    public Boolean getIncludeTaskScenarioModels() {
+        return this.includeTaskScenarioModels;
+    }
+
+    /**
      * @return pageNumber
      */
     public Integer getPageNumber() {
@@ -85,6 +97,7 @@ public class ListAiModelProvidersRequest extends Request {
 
     public static final class Builder extends Request.Builder<ListAiModelProvidersRequest, Builder> {
         private String gatewayId; 
+        private Boolean includeTaskScenarioModels; 
         private Integer pageNumber; 
         private Integer pageSize; 
         private String provider; 
@@ -96,13 +109,14 @@ public class ListAiModelProvidersRequest extends Request {
         private Builder(ListAiModelProvidersRequest request) {
             super(request);
             this.gatewayId = request.gatewayId;
+            this.includeTaskScenarioModels = request.includeTaskScenarioModels;
             this.pageNumber = request.pageNumber;
             this.pageSize = request.pageSize;
             this.provider = request.provider;
         } 
 
         /**
-         * <p>The ID of the AI target instance. The specified instance must exist, belong to the current account, and be an AI target instance.</p>
+         * <p>The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -111,6 +125,15 @@ public class ListAiModelProvidersRequest extends Request {
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("gatewayId", gatewayId);
             this.gatewayId = gatewayId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to return the system model aliases available to the current customer and their supported protocol paths.</p>
+         */
+        public Builder includeTaskScenarioModels(Boolean includeTaskScenarioModels) {
+            this.putQueryParameter("includeTaskScenarioModels", includeTaskScenarioModels);
+            this.includeTaskScenarioModels = includeTaskScenarioModels;
             return this;
         }
 

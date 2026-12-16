@@ -104,7 +104,7 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The saved limits, version, and rule IDs for the current model.</p>
+         * <p>The saved limits, version, and rule IDs of the current model.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;gatewayId&quot;:&quot;gw-example01&quot;,&quot;modelId&quot;:&quot;msc-example01&quot;,&quot;revision&quot;:1,&quot;appliedRevision&quot;:1,&quot;globalTpm&quot;:1800,&quot;consumers&quot;:[{&quot;consumerId&quot;:&quot;cs-example01&quot;,&quot;tpm&quot;:300}],&quot;globalRuleId&quot;:&quot;model-tpm/gw-example01/msc-example01/global&quot;,&quot;consumerRuleIds&quot;:{&quot;cs-example01&quot;:&quot;model-tpm/gw-example01/msc-example01/consumer/cs-example01&quot;}}</p>
@@ -115,7 +115,7 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cause of the error. This parameter is omitted if the request is successful.</p>
+         * <p>The cause of the error. This parameter can be omitted if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>The specified gateway does not exist.</p>
@@ -142,6 +142,87 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link UpdateModelTokenRateLimitResponseBody} extends {@link TeaModel}
+     *
+     * <p>UpdateModelTokenRateLimitResponseBody</p>
+     */
+    public static class ConsumerGroups extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("consumerGroupId")
+        private String consumerGroupId;
+
+        @com.aliyun.core.annotation.NameInMap("tpm")
+        private Long tpm;
+
+        private ConsumerGroups(Builder builder) {
+            this.consumerGroupId = builder.consumerGroupId;
+            this.tpm = builder.tpm;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ConsumerGroups create() {
+            return builder().build();
+        }
+
+        /**
+         * @return consumerGroupId
+         */
+        public String getConsumerGroupId() {
+            return this.consumerGroupId;
+        }
+
+        /**
+         * @return tpm
+         */
+        public Long getTpm() {
+            return this.tpm;
+        }
+
+        public static final class Builder {
+            private String consumerGroupId; 
+            private Long tpm; 
+
+            private Builder() {
+            } 
+
+            private Builder(ConsumerGroups model) {
+                this.consumerGroupId = model.consumerGroupId;
+                this.tpm = model.tpm;
+            } 
+
+            /**
+             * <p>The ID of the API consumer group. This parameter is required when submitting rules for this group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>csg-example01</p>
+             */
+            public Builder consumerGroupId(String consumerGroupId) {
+                this.consumerGroupId = consumerGroupId;
+                return this;
+            }
+
+            /**
+             * <p>The tokens per minute (TPM) limit for each member of the group using this model. This parameter is required when submitting rules for this group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>300</p>
+             */
+            public Builder tpm(Long tpm) {
+                this.tpm = tpm;
+                return this;
+            }
+
+            public ConsumerGroups build() {
+                return new ConsumerGroups(this);
+            } 
+
+        } 
+
+    }
     /**
      * 
      * {@link UpdateModelTokenRateLimitResponseBody} extends {@link TeaModel}
@@ -197,7 +278,7 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the consumer.</p>
+             * <p>The ID of the API consumer.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -209,7 +290,7 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tokens per minute (TPM) limit for the consumer using this model.</p>
+             * <p>The tokens per minute (TPM) limit for the API consumer using this model.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -237,6 +318,12 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("appliedRevision")
         private Long appliedRevision;
 
+        @com.aliyun.core.annotation.NameInMap("consumerGroupRuleIds")
+        private java.util.Map<String, String> consumerGroupRuleIds;
+
+        @com.aliyun.core.annotation.NameInMap("consumerGroups")
+        private java.util.List<ConsumerGroups> consumerGroups;
+
         @com.aliyun.core.annotation.NameInMap("consumerRuleIds")
         private java.util.Map<String, String> consumerRuleIds;
 
@@ -260,6 +347,8 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
 
         private Data(Builder builder) {
             this.appliedRevision = builder.appliedRevision;
+            this.consumerGroupRuleIds = builder.consumerGroupRuleIds;
+            this.consumerGroups = builder.consumerGroups;
             this.consumerRuleIds = builder.consumerRuleIds;
             this.consumers = builder.consumers;
             this.gatewayId = builder.gatewayId;
@@ -282,6 +371,20 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
          */
         public Long getAppliedRevision() {
             return this.appliedRevision;
+        }
+
+        /**
+         * @return consumerGroupRuleIds
+         */
+        public java.util.Map<String, String> getConsumerGroupRuleIds() {
+            return this.consumerGroupRuleIds;
+        }
+
+        /**
+         * @return consumerGroups
+         */
+        public java.util.List<ConsumerGroups> getConsumerGroups() {
+            return this.consumerGroups;
         }
 
         /**
@@ -335,6 +438,8 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
 
         public static final class Builder {
             private Long appliedRevision; 
+            private java.util.Map<String, String> consumerGroupRuleIds; 
+            private java.util.List<ConsumerGroups> consumerGroups; 
             private java.util.Map<String, String> consumerRuleIds; 
             private java.util.List<Consumers> consumers; 
             private String gatewayId; 
@@ -348,6 +453,8 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
 
             private Builder(Data model) {
                 this.appliedRevision = model.appliedRevision;
+                this.consumerGroupRuleIds = model.consumerGroupRuleIds;
+                this.consumerGroups = model.consumerGroups;
                 this.consumerRuleIds = model.consumerRuleIds;
                 this.consumers = model.consumers;
                 this.gatewayId = model.gatewayId;
@@ -358,7 +465,7 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configuration version that was last successfully delivered to the control plane.</p>
+             * <p>The configuration version most recently delivered to the control plane.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -369,7 +476,29 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mapping of consumer IDs to model throttling rule IDs.</p>
+             * <p>The mapping of API consumer group IDs to model throttling rule IDs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;csg-example01&quot;:&quot;model-tpm/gw-example01/msc-example01/consumer-group/csg-example01&quot;}</p>
+             */
+            public Builder consumerGroupRuleIds(java.util.Map<String, String> consumerGroupRuleIds) {
+                this.consumerGroupRuleIds = consumerGroupRuleIds;
+                return this;
+            }
+
+            /**
+             * <p>The list of per-member limits for API consumer groups. Members of the same group are counted independently.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[{&quot;consumerGroupId&quot;:&quot;csg-example01&quot;,&quot;tpm&quot;:300}]</p>
+             */
+            public Builder consumerGroups(java.util.List<ConsumerGroups> consumerGroups) {
+                this.consumerGroups = consumerGroups;
+                return this;
+            }
+
+            /**
+             * <p>The mapping of API consumer IDs to model throttling rule IDs.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;cs-example01&quot;:&quot;model-tpm/gw-example01/msc-example01/consumer/cs-example01&quot;}</p>
@@ -380,7 +509,7 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of configured consumer limits for the model.</p>
+             * <p>The list of configured API consumer limits for this model.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;consumerId&quot;:&quot;cs-example01&quot;,&quot;tpm&quot;:300}]</p>
@@ -402,7 +531,7 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rule ID for the global model limit, which can be matched with the rule hits in the gateway throttling logs. This parameter is returned only when the global limit is configured.</p>
+             * <p>The rule ID of the global model limit, which can be matched with the rule hits in the gateway throttling logs. This parameter is returned only when the global limit is configured.</p>
              * 
              * <strong>example:</strong>
              * <p>model-tpm/gw-example01/msc-example01/global</p>
@@ -413,7 +542,7 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The global tokens per minute (TPM) limit shared by all consumers for the model within the instance.</p>
+             * <p>The global tokens per minute (TPM) limit shared by all API consumers for this model within the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1800</p>
@@ -424,7 +553,7 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual model card ID that starts with msc- or the logical model ID that starts with vm-.</p>
+             * <p>The actual model card ID (starting with msc-) or the logical model ID (starting with vm-).</p>
              * 
              * <strong>example:</strong>
              * <p>msc-example01</p>
@@ -435,7 +564,7 @@ public class UpdateModelTokenRateLimitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved version of the model throttling configuration. Pass this value as expectedRevision for subsequent modifications.</p>
+             * <p>The saved version of the model throttling configuration. Pass this value as expectedRevision in subsequent modifications.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

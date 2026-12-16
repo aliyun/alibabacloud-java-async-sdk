@@ -179,7 +179,7 @@ public class ListSourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the container service cluster.</p>
+             * <p>The ID of the Container Service cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>c09212180612a42adbed6a940d01d***</p>
@@ -317,6 +317,9 @@ public class ListSourcesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("createTimestamp")
         private Long createTimestamp;
 
+        @com.aliyun.core.annotation.NameInMap("forceDeleteSupported")
+        private Boolean forceDeleteSupported;
+
         @com.aliyun.core.annotation.NameInMap("k8sSourceInfo")
         private K8sSourceInfo k8sSourceInfo;
 
@@ -339,6 +342,7 @@ public class ListSourcesResponseBody extends TeaModel {
             this.associationReason = builder.associationReason;
             this.associationStatus = builder.associationStatus;
             this.createTimestamp = builder.createTimestamp;
+            this.forceDeleteSupported = builder.forceDeleteSupported;
             this.k8sSourceInfo = builder.k8sSourceInfo;
             this.nacosSourceInfo = builder.nacosSourceInfo;
             this.name = builder.name;
@@ -374,6 +378,13 @@ public class ListSourcesResponseBody extends TeaModel {
          */
         public Long getCreateTimestamp() {
             return this.createTimestamp;
+        }
+
+        /**
+         * @return forceDeleteSupported
+         */
+        public Boolean getForceDeleteSupported() {
+            return this.forceDeleteSupported;
         }
 
         /**
@@ -422,6 +433,7 @@ public class ListSourcesResponseBody extends TeaModel {
             private String associationReason; 
             private String associationStatus; 
             private Long createTimestamp; 
+            private Boolean forceDeleteSupported; 
             private K8sSourceInfo k8sSourceInfo; 
             private NacosSourceInfo nacosSourceInfo; 
             private String name; 
@@ -436,6 +448,7 @@ public class ListSourcesResponseBody extends TeaModel {
                 this.associationReason = model.associationReason;
                 this.associationStatus = model.associationStatus;
                 this.createTimestamp = model.createTimestamp;
+                this.forceDeleteSupported = model.forceDeleteSupported;
                 this.k8sSourceInfo = model.k8sSourceInfo;
                 this.nacosSourceInfo = model.nacosSourceInfo;
                 this.name = model.name;
@@ -478,7 +491,15 @@ public class ListSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The container service source information.</p>
+             * <p>Specifies whether a force delete preview is supported for the ACK source.</p>
+             */
+            public Builder forceDeleteSupported(Boolean forceDeleteSupported) {
+                this.forceDeleteSupported = forceDeleteSupported;
+                return this;
+            }
+
+            /**
+             * <p>The Container Service source information.</p>
              */
             public Builder k8sSourceInfo(K8sSourceInfo k8sSourceInfo) {
                 this.k8sSourceInfo = k8sSourceInfo;
@@ -494,7 +515,7 @@ public class ListSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source name. If the source type is container service, the name is the name of the container service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.</p>
+             * <p>The name of the source. If the source type is Container Service, the name is the name of the Container Service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.</p>
              * 
              * <strong>example:</strong>
              * <p>itemcenter-dev-cluster</p>

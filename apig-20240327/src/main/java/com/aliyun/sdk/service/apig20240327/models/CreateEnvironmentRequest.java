@@ -131,7 +131,7 @@ public class CreateEnvironmentRequest extends Request {
         }
 
         /**
-         * <p>The description of the environment. You can specify information such as the purpose of the environment and the owner.</p>
+         * <p>The description of the environment. You can specify information such as the purpose and owner of the environment.</p>
          * 
          * <strong>example:</strong>
          * <p>This is the test environment for the xx project of xxx</p>

@@ -28,6 +28,10 @@ public class GetConsumerAccessOverviewRequest extends Request {
     private String gatewayId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("includeModelRpm")
+    private Boolean includeModelRpm;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("includeModelTpm")
     private Boolean includeModelTpm;
 
@@ -35,6 +39,7 @@ public class GetConsumerAccessOverviewRequest extends Request {
         super(builder);
         this.consumerId = builder.consumerId;
         this.gatewayId = builder.gatewayId;
+        this.includeModelRpm = builder.includeModelRpm;
         this.includeModelTpm = builder.includeModelTpm;
     }
 
@@ -66,6 +71,13 @@ public class GetConsumerAccessOverviewRequest extends Request {
     }
 
     /**
+     * @return includeModelRpm
+     */
+    public Boolean getIncludeModelRpm() {
+        return this.includeModelRpm;
+    }
+
+    /**
      * @return includeModelTpm
      */
     public Boolean getIncludeModelTpm() {
@@ -75,6 +87,7 @@ public class GetConsumerAccessOverviewRequest extends Request {
     public static final class Builder extends Request.Builder<GetConsumerAccessOverviewRequest, Builder> {
         private String consumerId; 
         private String gatewayId; 
+        private Boolean includeModelRpm; 
         private Boolean includeModelTpm; 
 
         private Builder() {
@@ -85,11 +98,12 @@ public class GetConsumerAccessOverviewRequest extends Request {
             super(request);
             this.consumerId = request.consumerId;
             this.gatewayId = request.gatewayId;
+            this.includeModelRpm = request.includeModelRpm;
             this.includeModelTpm = request.includeModelTpm;
         } 
 
         /**
-         * <p>The consumer ID, which is the identifier returned by the consumer creation or query API operation.</p>
+         * <p>The ID of the consumer. This is the identifier returned by the API operation for creating or querying consumers.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +129,19 @@ public class GetConsumerAccessOverviewRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to also query the model TPM limits. Default value: false. If set to true, modelTpmLimits is returned for dedicated instances.</p>
+         * <p>Specifies whether to also query the model RPM limits. Default value: false. When set to true, modelRpmLimits is returned for dedicated instances.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder includeModelRpm(Boolean includeModelRpm) {
+            this.putQueryParameter("includeModelRpm", includeModelRpm);
+            this.includeModelRpm = includeModelRpm;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to also query the model TPM limits. Default value: false. When set to true, modelTpmLimits is returned for dedicated instances.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

@@ -83,6 +83,9 @@ public class ModelApiApiInfo extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("publishedEndpoints")
     private java.util.List<PublishedEndpoints> publishedEndpoints;
 
+    @com.aliyun.core.annotation.NameInMap("publishedExecution")
+    private PublishedExecution publishedExecution;
+
     @com.aliyun.core.annotation.NameInMap("resourceGroupId")
     private String resourceGroupId;
 
@@ -118,6 +121,7 @@ public class ModelApiApiInfo extends TeaModel {
         this.policyConfigs = builder.policyConfigs;
         this.protocols = builder.protocols;
         this.publishedEndpoints = builder.publishedEndpoints;
+        this.publishedExecution = builder.publishedExecution;
         this.resourceGroupId = builder.resourceGroupId;
         this.status = builder.status;
         this.type = builder.type;
@@ -291,6 +295,13 @@ public class ModelApiApiInfo extends TeaModel {
     }
 
     /**
+     * @return publishedExecution
+     */
+    public PublishedExecution getPublishedExecution() {
+        return this.publishedExecution;
+    }
+
+    /**
      * @return resourceGroupId
      */
     public String getResourceGroupId() {
@@ -341,6 +352,7 @@ public class ModelApiApiInfo extends TeaModel {
         private java.util.List<ModelApiPolicyConfig> policyConfigs; 
         private java.util.List<String> protocols; 
         private java.util.List<PublishedEndpoints> publishedEndpoints; 
+        private PublishedExecution publishedExecution; 
         private String resourceGroupId; 
         private String status; 
         private String type; 
@@ -372,6 +384,7 @@ public class ModelApiApiInfo extends TeaModel {
             this.policyConfigs = model.policyConfigs;
             this.protocols = model.protocols;
             this.publishedEndpoints = model.publishedEndpoints;
+            this.publishedExecution = model.publishedExecution;
             this.resourceGroupId = model.resourceGroupId;
             this.status = model.status;
             this.type = model.type;
@@ -398,7 +411,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The read-only correlation identifier for creation requests. It is returned only when the association with the same instance is unique within approximately 24 hours after the first persistence following normal authentication. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.</p>
+         * <p>The read-only association identifier for creation requests. It is returned only within approximately 24 hours after the first persistence upon successful authentication and when the association with the same instance is unique. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.</p>
          * 
          * <strong>example:</strong>
          * <p>b1907ca4-952c-4c5f-8d1f-0aa6ae339c96</p>
@@ -409,7 +422,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The deletion status of the new version model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical undeployment. The absence of this field does not indicate that the deletion is complete.</p>
+         * <p>The deletion status of the new model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.</p>
          * 
          * <strong>example:</strong>
          * <p>Deleting</p>
@@ -420,7 +433,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The publish status of the API operation.</p>
+         * <p>The publication status of the API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;example-scope&quot;:{&quot;deployedCnt&quot;:1,&quot;cnt&quot;:1}}</p>
@@ -431,7 +444,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The reason for the deployment or deletion failure. This field is read-only.</p>
+         * <p>The reason for the publishing or deletion failure. This field is read-only.</p>
          * 
          * <strong>example:</strong>
          * <p>The model configuration is unavailable</p>
@@ -461,7 +474,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The read-only domain name details and the default domain name flag.</p>
+         * <p>The read-only details and default domain flag of the domain.</p>
          */
         public Builder domainInfos(java.util.List<ModelApiDomainInfo> domainInfos) {
             this.domainInfos = domainInfos;
@@ -529,7 +542,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The model API public selection information.</p>
+         * <p>The public selection information of the model API.</p>
          */
         public Builder modelApiInfo(ModelApiInfo modelApiInfo) {
             this.modelApiInfo = modelApiInfo;
@@ -537,7 +550,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The read-only runtime diagnostic information for model cards, derived from the original markers of the deployment configuration. It is used only for the readability and diagnostics of abnormal drafts.</p>
+         * <p>The read-only runtime diagnostics of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.</p>
          */
         public Builder modelCardRuntimeDiagnostics(java.util.List<ModelCardRuntimeDiagnostics> modelCardRuntimeDiagnostics) {
             this.modelCardRuntimeDiagnostics = modelCardRuntimeDiagnostics;
@@ -567,7 +580,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The inline configurations for AI request logs and AI security protection.</p>
+         * <p>The inline configuration for AI request logs and AI security protection.</p>
          */
         public Builder policyConfigs(java.util.List<ModelApiPolicyConfig> policyConfigs) {
             this.policyConfigs = policyConfigs;
@@ -583,10 +596,18 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The collection of successfully published per-path executable models. This field is read-only. It is empty when a snapshot is missing, which does not represent consumer permission.</p>
+         * <p>The read-only collection of successfully published per-path executable models. This collection is empty when a snapshot is missing and does not represent consumer permissions.</p>
          */
         public Builder publishedEndpoints(java.util.List<PublishedEndpoints> publishedEndpoints) {
             this.publishedEndpoints = publishedEndpoints;
+            return this;
+        }
+
+        /**
+         * <p>The execution rules of the most recent successful publish. This field is read-only. No fallback order is inferred when historical evidence is missing.</p>
+         */
+        public Builder publishedExecution(PublishedExecution publishedExecution) {
+            this.publishedExecution = publishedExecution;
             return this;
         }
 
@@ -602,7 +623,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The publishing status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when a deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.</p>
+         * <p>The publish status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when the deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.</p>
          * 
          * <strong>example:</strong>
          * <p>Deployed</p>
@@ -864,7 +885,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The ingress class.</p>
+             * <p>The listened ingress class.</p>
              * 
              * <strong>example:</strong>
              * <p>apig</p>
@@ -975,7 +996,7 @@ public class ModelApiApiInfo extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the expanded collection of the current configuration is fully read. A fully empty group returns true and an empty array. Missing, invalid groups, or read failures return false. This does not reflect the online publishing or consumer permission status.</p>
+             * <p>Specifies whether the expanded collection of the currently configured group is completely read. A complete empty group is true with an empty array. Missing, illegal groups, or read failures result in false. This does not represent the online publication or consumer permission status.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -986,7 +1007,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The identities of the models selected for public exposure in the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. If complete is false, this is an empty array and must not be interpreted as zero models.</p>
+             * <p>The publicly selected model identities for the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. It is an empty array when complete=false, which cannot be interpreted as zero models.</p>
              */
             public Builder modelCardIds(java.util.List<String> modelCardIds) {
                 this.modelCardIds = modelCardIds;
@@ -1092,7 +1113,7 @@ public class ModelApiApiInfo extends TeaModel {
             } 
 
             /**
-             * <p>The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publishing or activation.</p>
+             * <p>The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1103,7 +1124,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The model exposure mode. Only SELECTED is supported in Phase 1.</p>
+             * <p>The model exposure mode. Only SELECTED is supported in the first phase.</p>
              * 
              * <strong>example:</strong>
              * <p>SELECTED</p>
@@ -1122,7 +1143,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The read-only collection of publicly exposed models for the current configuration. It retains the modelSelection edit source, but the successful online collection is still subject to publishedEndpoints.</p>
+             * <p>The read-only collection of public models for the current configuration. It retains the modelSelection edit source, and the online successful collection is still subject to publishedEndpoints.</p>
              */
             public Builder resolvedModelSelection(ResolvedModelSelection resolvedModelSelection) {
                 this.resolvedModelSelection = resolvedModelSelection;
@@ -1130,7 +1151,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The routing mode. Only Direct is supported in Phase 1.</p>
+             * <p>The routing mode. Only Direct is supported in the first phase.</p>
              * 
              * <strong>example:</strong>
              * <p>Direct</p>
@@ -1248,7 +1269,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the marker of the deployment configuration is invalid.</p>
+             * <p>Specifies whether the marker of the deployment configuration is an invalid configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1259,7 +1280,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The list of reasons for invalidity.</p>
+             * <p>The list of invalidity reasons.</p>
              */
             public Builder reasons(java.util.List<String> reasons) {
                 this.reasons = reasons;
@@ -1337,7 +1358,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The collection of executable ModelCard IDs successfully published for this path.</p>
+             * <p>The collection of successfully published executable ModelCard IDs for the path.</p>
              */
             public Builder modelCardIds(java.util.List<String> modelCardIds) {
                 this.modelCardIds = modelCardIds;
@@ -1346,6 +1367,669 @@ public class ModelApiApiInfo extends TeaModel {
 
             public PublishedEndpoints build() {
                 return new PublishedEndpoints(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ModelApiApiInfo} extends {@link TeaModel}
+     *
+     * <p>ModelApiApiInfo</p>
+     */
+    public static class Fallbacks extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("name")
+        private String name;
+
+        @com.aliyun.core.annotation.NameInMap("source")
+        private String source;
+
+        private Fallbacks(Builder builder) {
+            this.name = builder.name;
+            this.source = builder.source;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Fallbacks create() {
+            return builder().build();
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        /**
+         * @return source
+         */
+        public String getSource() {
+            return this.source;
+        }
+
+        public static final class Builder {
+            private String name; 
+            private String source; 
+
+            private Builder() {
+            } 
+
+            private Builder(Fallbacks model) {
+                this.name = model.name;
+                this.source = model.source;
+            } 
+
+            /**
+             * <p>The display name of the target.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen-plus</p>
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The source. Valid values: Explicit, Logical, and Platform.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Explicit</p>
+             */
+            public Builder source(String source) {
+                this.source = source;
+                return this;
+            }
+
+            public Fallbacks build() {
+                return new Fallbacks(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ModelApiApiInfo} extends {@link TeaModel}
+     *
+     * <p>ModelApiApiInfo</p>
+     */
+    public static class PrimaryTargets extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("name")
+        private String name;
+
+        @com.aliyun.core.annotation.NameInMap("slot")
+        private String slot;
+
+        @com.aliyun.core.annotation.NameInMap("weight")
+        private Integer weight;
+
+        private PrimaryTargets(Builder builder) {
+            this.name = builder.name;
+            this.slot = builder.slot;
+            this.weight = builder.weight;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static PrimaryTargets create() {
+            return builder().build();
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        /**
+         * @return slot
+         */
+        public String getSlot() {
+            return this.slot;
+        }
+
+        /**
+         * @return weight
+         */
+        public Integer getWeight() {
+            return this.weight;
+        }
+
+        public static final class Builder {
+            private String name; 
+            private String slot; 
+            private Integer weight; 
+
+            private Builder() {
+            } 
+
+            private Builder(PrimaryTargets model) {
+                this.name = model.name;
+                this.slot = model.slot;
+                this.weight = model.weight;
+            } 
+
+            /**
+             * <p>The display name of the target.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen-plus</p>
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The Auto slot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>standard</p>
+             */
+            public Builder slot(String slot) {
+                this.slot = slot;
+                return this;
+            }
+
+            /**
+             * <p>The weight of the positive-weight target.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>80</p>
+             */
+            public Builder weight(Integer weight) {
+                this.weight = weight;
+                return this;
+            }
+
+            public PrimaryTargets build() {
+                return new PrimaryTargets(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ModelApiApiInfo} extends {@link TeaModel}
+     *
+     * <p>ModelApiApiInfo</p>
+     */
+    public static class Reasons extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("code")
+        private String code;
+
+        @com.aliyun.core.annotation.NameInMap("name")
+        private String name;
+
+        private Reasons(Builder builder) {
+            this.code = builder.code;
+            this.name = builder.name;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Reasons create() {
+            return builder().build();
+        }
+
+        /**
+         * @return code
+         */
+        public String getCode() {
+            return this.code;
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        public static final class Builder {
+            private String code; 
+            private String name; 
+
+            private Builder() {
+            } 
+
+            private Builder(Reasons model) {
+                this.code = model.code;
+                this.name = model.name;
+            } 
+
+            /**
+             * <p>The reason. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, and PolicyUnsupported.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>BackupFiltered</p>
+             */
+            public Builder code(String code) {
+                this.code = code;
+                return this;
+            }
+
+            /**
+             * <p>The display name of the filtered fallback.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen-plus</p>
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            public Reasons build() {
+                return new Reasons(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ModelApiApiInfo} extends {@link TeaModel}
+     *
+     * <p>ModelApiApiInfo</p>
+     */
+    public static class Entries extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("directSupply")
+        private String directSupply;
+
+        @com.aliyun.core.annotation.NameInMap("directSupplyModel")
+        private String directSupplyModel;
+
+        @com.aliyun.core.annotation.NameInMap("fallbacks")
+        private java.util.List<Fallbacks> fallbacks;
+
+        @com.aliyun.core.annotation.NameInMap("modelCardId")
+        private String modelCardId;
+
+        @com.aliyun.core.annotation.NameInMap("name")
+        private String name;
+
+        @com.aliyun.core.annotation.NameInMap("policy")
+        private String policy;
+
+        @com.aliyun.core.annotation.NameInMap("primaryTargets")
+        private java.util.List<PrimaryTargets> primaryTargets;
+
+        @com.aliyun.core.annotation.NameInMap("reasons")
+        private java.util.List<Reasons> reasons;
+
+        private Entries(Builder builder) {
+            this.directSupply = builder.directSupply;
+            this.directSupplyModel = builder.directSupplyModel;
+            this.fallbacks = builder.fallbacks;
+            this.modelCardId = builder.modelCardId;
+            this.name = builder.name;
+            this.policy = builder.policy;
+            this.primaryTargets = builder.primaryTargets;
+            this.reasons = builder.reasons;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Entries create() {
+            return builder().build();
+        }
+
+        /**
+         * @return directSupply
+         */
+        public String getDirectSupply() {
+            return this.directSupply;
+        }
+
+        /**
+         * @return directSupplyModel
+         */
+        public String getDirectSupplyModel() {
+            return this.directSupplyModel;
+        }
+
+        /**
+         * @return fallbacks
+         */
+        public java.util.List<Fallbacks> getFallbacks() {
+            return this.fallbacks;
+        }
+
+        /**
+         * @return modelCardId
+         */
+        public String getModelCardId() {
+            return this.modelCardId;
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        /**
+         * @return policy
+         */
+        public String getPolicy() {
+            return this.policy;
+        }
+
+        /**
+         * @return primaryTargets
+         */
+        public java.util.List<PrimaryTargets> getPrimaryTargets() {
+            return this.primaryTargets;
+        }
+
+        /**
+         * @return reasons
+         */
+        public java.util.List<Reasons> getReasons() {
+            return this.reasons;
+        }
+
+        public static final class Builder {
+            private String directSupply; 
+            private String directSupplyModel; 
+            private java.util.List<Fallbacks> fallbacks; 
+            private String modelCardId; 
+            private String name; 
+            private String policy; 
+            private java.util.List<PrimaryTargets> primaryTargets; 
+            private java.util.List<Reasons> reasons; 
+
+            private Builder() {
+            } 
+
+            private Builder(Entries model) {
+                this.directSupply = model.directSupply;
+                this.directSupplyModel = model.directSupplyModel;
+                this.fallbacks = model.fallbacks;
+                this.modelCardId = model.modelCardId;
+                this.name = model.name;
+                this.policy = model.policy;
+                this.primaryTargets = model.primaryTargets;
+                this.reasons = model.reasons;
+            } 
+
+            /**
+             * <p>The platform tail status. Valid values: Disabled, Unsupported, Appended, and Deduplicated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Appended</p>
+             */
+            public Builder directSupply(String directSupply) {
+                this.directSupply = directSupply;
+                return this;
+            }
+
+            /**
+             * <p>The public platform tier selected during the last successful publication.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>aigw/pro</p>
+             */
+            public Builder directSupplyModel(String directSupplyModel) {
+                this.directSupplyModel = directSupplyModel;
+                return this;
+            }
+
+            /**
+             * <p>The fallback targets arranged in the order of attempts, where the platform tail is deduplicated based on existing execution rules.</p>
+             */
+            public Builder fallbacks(java.util.List<Fallbacks> fallbacks) {
+                this.fallbacks = fallbacks;
+                return this;
+            }
+
+            /**
+             * <p>The selected entry model ID. You cannot infer consumer permissions based on this ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>msc-d00000000000000000000</p>
+             */
+            public Builder modelCardId(String modelCardId) {
+                this.modelCardId = modelCardId;
+                return this;
+            }
+
+            /**
+             * <p>The display name of the entry model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>my-model</p>
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The entry policy. Valid values: Direct, Mapping, Weighted, and Auto.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Direct</p>
+             */
+            public Builder policy(String policy) {
+                this.policy = policy;
+                return this;
+            }
+
+            /**
+             * <p>The primary targets or policy candidates, which do not represent the actual hit result of a specific request.</p>
+             */
+            public Builder primaryTargets(java.util.List<PrimaryTargets> primaryTargets) {
+                this.primaryTargets = primaryTargets;
+                return this;
+            }
+
+            /**
+             * <p>The reasons for being inactive or unconfigured.</p>
+             */
+            public Builder reasons(java.util.List<Reasons> reasons) {
+                this.reasons = reasons;
+                return this;
+            }
+
+            public Entries build() {
+                return new Entries(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ModelApiApiInfo} extends {@link TeaModel}
+     *
+     * <p>ModelApiApiInfo</p>
+     */
+    public static class Endpoints extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("deliveryMode")
+        private String deliveryMode;
+
+        @com.aliyun.core.annotation.NameInMap("endpoint")
+        private String endpoint;
+
+        @com.aliyun.core.annotation.NameInMap("entries")
+        private java.util.List<Entries> entries;
+
+        private Endpoints(Builder builder) {
+            this.deliveryMode = builder.deliveryMode;
+            this.endpoint = builder.endpoint;
+            this.entries = builder.entries;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Endpoints create() {
+            return builder().build();
+        }
+
+        /**
+         * @return deliveryMode
+         */
+        public String getDeliveryMode() {
+            return this.deliveryMode;
+        }
+
+        /**
+         * @return endpoint
+         */
+        public String getEndpoint() {
+            return this.endpoint;
+        }
+
+        /**
+         * @return entries
+         */
+        public java.util.List<Entries> getEntries() {
+            return this.entries;
+        }
+
+        public static final class Builder {
+            private String deliveryMode; 
+            private String endpoint; 
+            private java.util.List<Entries> entries; 
+
+            private Builder() {
+            } 
+
+            private Builder(Endpoints model) {
+                this.deliveryMode = model.deliveryMode;
+                this.endpoint = model.endpoint;
+                this.entries = model.entries;
+            } 
+
+            /**
+             * <p>The endpoint type. Valid values: standard and passthrough.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>standard</p>
+             */
+            public Builder deliveryMode(String deliveryMode) {
+                this.deliveryMode = deliveryMode;
+                return this;
+            }
+
+            /**
+             * <p>The built-in endpoint name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>create-chat-completion</p>
+             */
+            public Builder endpoint(String endpoint) {
+                this.endpoint = endpoint;
+                return this;
+            }
+
+            /**
+             * <p>The entry models and exclusions under the endpoint.</p>
+             */
+            public Builder entries(java.util.List<Entries> entries) {
+                this.entries = entries;
+                return this;
+            }
+
+            public Endpoints build() {
+                return new Endpoints(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ModelApiApiInfo} extends {@link TeaModel}
+     *
+     * <p>ModelApiApiInfo</p>
+     */
+    public static class PublishedExecution extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("endpoints")
+        private java.util.List<Endpoints> endpoints;
+
+        @com.aliyun.core.annotation.NameInMap("state")
+        private String state;
+
+        private PublishedExecution(Builder builder) {
+            this.endpoints = builder.endpoints;
+            this.state = builder.state;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static PublishedExecution create() {
+            return builder().build();
+        }
+
+        /**
+         * @return endpoints
+         */
+        public java.util.List<Endpoints> getEndpoints() {
+            return this.endpoints;
+        }
+
+        /**
+         * @return state
+         */
+        public String getState() {
+            return this.state;
+        }
+
+        public static final class Builder {
+            private java.util.List<Endpoints> endpoints; 
+            private String state; 
+
+            private Builder() {
+            } 
+
+            private Builder(PublishedExecution model) {
+                this.endpoints = model.endpoints;
+                this.state = model.state;
+            } 
+
+            /**
+             * <p>The published endpoints.</p>
+             */
+            public Builder endpoints(java.util.List<Endpoints> endpoints) {
+                this.endpoints = endpoints;
+                return this;
+            }
+
+            /**
+             * <p>The availability status of the most recent successful publish result. Valid values: Available, NeverPublished, Offline, and Unknown.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Available</p>
+             */
+            public Builder state(String state) {
+                this.state = state;
+                return this;
+            }
+
+            public PublishedExecution build() {
+                return new PublishedExecution(this);
             } 
 
         } 

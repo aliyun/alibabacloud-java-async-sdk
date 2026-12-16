@@ -86,6 +86,9 @@ public class Service extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("runtimeDetailStatus")
     private String runtimeDetailStatus;
 
+    @com.aliyun.core.annotation.NameInMap("serviceFQDN")
+    private String serviceFQDN;
+
     @com.aliyun.core.annotation.NameInMap("serviceId")
     private String serviceId;
 
@@ -100,6 +103,9 @@ public class Service extends TeaModel {
 
     @com.aliyun.core.annotation.NameInMap("updateTimestamp")
     private Long updateTimestamp;
+
+    @com.aliyun.core.annotation.NameInMap("useSocks5Proxy")
+    private Boolean useSocks5Proxy;
 
     @com.aliyun.core.annotation.NameInMap("versions")
     private java.util.List<Versions> versions;
@@ -128,11 +134,13 @@ public class Service extends TeaModel {
         this.resourceGroupId = builder.resourceGroupId;
         this.runtimeDetailErrorCode = builder.runtimeDetailErrorCode;
         this.runtimeDetailStatus = builder.runtimeDetailStatus;
+        this.serviceFQDN = builder.serviceFQDN;
         this.serviceId = builder.serviceId;
         this.serviceMetaData = builder.serviceMetaData;
         this.sourceType = builder.sourceType;
         this.unhealthyEndpoints = builder.unhealthyEndpoints;
         this.updateTimestamp = builder.updateTimestamp;
+        this.useSocks5Proxy = builder.useSocks5Proxy;
         this.versions = builder.versions;
     }
 
@@ -310,6 +318,13 @@ public class Service extends TeaModel {
     }
 
     /**
+     * @return serviceFQDN
+     */
+    public String getServiceFQDN() {
+        return this.serviceFQDN;
+    }
+
+    /**
      * @return serviceId
      */
     public String getServiceId() {
@@ -345,6 +360,13 @@ public class Service extends TeaModel {
     }
 
     /**
+     * @return useSocks5Proxy
+     */
+    public Boolean getUseSocks5Proxy() {
+        return this.useSocks5Proxy;
+    }
+
+    /**
      * @return versions
      */
     public java.util.List<Versions> getVersions() {
@@ -375,11 +397,13 @@ public class Service extends TeaModel {
         private String resourceGroupId; 
         private String runtimeDetailErrorCode; 
         private String runtimeDetailStatus; 
+        private String serviceFQDN; 
         private String serviceId; 
         private ServiceMetaData serviceMetaData; 
         private String sourceType; 
         private java.util.List<String> unhealthyEndpoints; 
         private Long updateTimestamp; 
+        private Boolean useSocks5Proxy; 
         private java.util.List<Versions> versions; 
 
         private Builder() {
@@ -409,16 +433,18 @@ public class Service extends TeaModel {
             this.resourceGroupId = model.resourceGroupId;
             this.runtimeDetailErrorCode = model.runtimeDetailErrorCode;
             this.runtimeDetailStatus = model.runtimeDetailStatus;
+            this.serviceFQDN = model.serviceFQDN;
             this.serviceId = model.serviceId;
             this.serviceMetaData = model.serviceMetaData;
             this.sourceType = model.sourceType;
             this.unhealthyEndpoints = model.unhealthyEndpoints;
             this.updateTimestamp = model.updateTimestamp;
+            this.useSocks5Proxy = model.useSocks5Proxy;
             this.versions = model.versions;
         } 
 
         /**
-         * <p>The address information, such as IP addresses or domain names.</p>
+         * <p>The address information, such as an IP address or domain name list.</p>
          */
         public Builder addresses(java.util.List<String> addresses) {
             this.addresses = addresses;
@@ -461,7 +487,7 @@ public class Service extends TeaModel {
         }
 
         /**
-         * <p>The execution method of CloudFlow.</p>
+         * <p>The CloudFlow execution method.</p>
          * 
          * <strong>example:</strong>
          * <p>StartExecution</p>
@@ -483,7 +509,7 @@ public class Service extends TeaModel {
         }
 
         /**
-         * <p>The name of the service group.</p>
+         * <p>The service group name.</p>
          * 
          * <strong>example:</strong>
          * <p>publich</p>
@@ -502,7 +528,7 @@ public class Service extends TeaModel {
         }
 
         /**
-         * <p>The monitoring check status.</p>
+         * <p>The health check status. Valid values: Healthy and Unhealthy.</p>
          * 
          * <strong>example:</strong>
          * <p>Healthy</p>
@@ -532,7 +558,7 @@ public class Service extends TeaModel {
         }
 
         /**
-         * <p>The resource ID of the model provider.</p>
+         * <p>The model provider resource ID.</p>
          * 
          * <strong>example:</strong>
          * <p>mp-xxxx</p>
@@ -543,7 +569,7 @@ public class Service extends TeaModel {
         }
 
         /**
-         * <p>The name of the service.</p>
+         * <p>The service name.</p>
          * 
          * <strong>example:</strong>
          * <p>user-service</p>
@@ -565,7 +591,7 @@ public class Service extends TeaModel {
         }
 
         /**
-         * <p>The outlier detection configuration.</p>
+         * <p>The outlier instance ejection configuration.</p>
          */
         public Builder outlierDetection(OutlierDetection outlierDetection) {
             this.outlierDetection = outlierDetection;
@@ -589,7 +615,7 @@ public class Service extends TeaModel {
         }
 
         /**
-         * <p>The service protocol.</p>
+         * <p>The Terms of Service.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP</p>
@@ -600,7 +626,7 @@ public class Service extends TeaModel {
         }
 
         /**
-         * <p>The qualifier of the function.</p>
+         * <p>The function qualifier.</p>
          * 
          * <strong>example:</strong>
          * <p>LATEST</p>
@@ -611,7 +637,7 @@ public class Service extends TeaModel {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-xxx</p>
@@ -644,7 +670,18 @@ public class Service extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the service.</p>
+         * <p>The fully qualified domain name (FQDN) of the service.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>order-service.default.svc.cluster.local</p>
+         */
+        public Builder serviceFQDN(String serviceFQDN) {
+            this.serviceFQDN = serviceFQDN;
+            return this;
+        }
+
+        /**
+         * <p>The unique service ID.</p>
          * 
          * <strong>example:</strong>
          * <p>svc-cr6pk4tlhtgm***</p>
@@ -655,7 +692,7 @@ public class Service extends TeaModel {
         }
 
         /**
-         * <p>The ExtProc reference status in the service list. This field is not returned if the relationship read fails.</p>
+         * <p>The ExtProc reference status in the service list. This parameter is not returned if the relationship read fails.</p>
          */
         public Builder serviceMetaData(ServiceMetaData serviceMetaData) {
             this.serviceMetaData = serviceMetaData;
@@ -663,7 +700,7 @@ public class Service extends TeaModel {
         }
 
         /**
-         * <p>The source type of the service.</p>
+         * <p>The service source type.</p>
          * 
          * <strong>example:</strong>
          * <p>MSE_NACOS</p>
@@ -689,6 +726,14 @@ public class Service extends TeaModel {
          */
         public Builder updateTimestamp(Long updateTimestamp) {
             this.updateTimestamp = updateTimestamp;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to access backend services through a VPC. If this parameter is not returned, the historical egress rules are used.</p>
+         */
+        public Builder useSocks5Proxy(Boolean useSocks5Proxy) {
+            this.useSocks5Proxy = useSocks5Proxy;
             return this;
         }
 
@@ -820,7 +865,7 @@ public class Service extends TeaModel {
             }
 
             /**
-             * <p>The minimum number of hosts. Valid values: 0 or greater.</p>
+             * <p>The minimum number of hosts. The value must be greater than or equal to 0.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -925,7 +970,7 @@ public class Service extends TeaModel {
             } 
 
             /**
-             * <p>The name of the port.</p>
+             * <p>The port name.</p>
              * 
              * <strong>example:</strong>
              * <p>user-service</p>
@@ -947,7 +992,7 @@ public class Service extends TeaModel {
             }
 
             /**
-             * <p>The protocol.</p>
+             * <p>The protocol. Valid values: TCP and UDP.</p>
              * 
              * <strong>example:</strong>
              * <p>TCP</p>
@@ -1017,7 +1062,7 @@ public class Service extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether the current service is referenced by an explicit DFP ExtProc binding of the gateway.</p>
+             * <p>Specifies whether the current service is referenced by the explicit DFP ExtProc binding of the gateway.</p>
              */
             public Builder dfpReferenced(Boolean dfpReferenced) {
                 this.dfpReferenced = dfpReferenced;
@@ -1025,7 +1070,7 @@ public class Service extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the current service is referenced by an ExtProc configuration of the same user and gateway.</p>
+             * <p>Specifies whether the current service is referenced by the ExtProc configuration of the same user and gateway.</p>
              */
             public Builder extProc(Boolean extProc) {
                 this.extProc = extProc;

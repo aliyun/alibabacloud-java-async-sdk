@@ -192,7 +192,7 @@ public class ListPluginsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the plug-in is enabled.</p>
+             * <p>Indicates whether the plugin is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -203,7 +203,7 @@ public class ListPluginsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plug-in mounting ID.</p>
+             * <p>The plugin attachment ID.</p>
              * 
              * <strong>example:</strong>
              * <p>pa-ct2irn6m1hkreaen0t40</p>
@@ -465,7 +465,7 @@ public class ListPluginsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plug-in name.</p>
+             * <p>The plugin name.</p>
              * 
              * <strong>example:</strong>
              * <p>key-rate-limit</p>
@@ -476,7 +476,7 @@ public class ListPluginsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plug-in type ID.</p>
+             * <p>The plugin type ID.</p>
              * 
              * <strong>example:</strong>
              * <p>pls-cqebrgh46ppatmpri</p>
@@ -487,7 +487,7 @@ public class ListPluginsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plug-in source.</p>
+             * <p>The plugin source.</p>
              * 
              * <strong>example:</strong>
              * <p>HigressOfficial</p>
@@ -605,7 +605,7 @@ public class ListPluginsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The plug-in mounting information.</p>
+             * <p>The plugin attachment information.</p>
              */
             public Builder attachmentInfo(AttachmentInfo attachmentInfo) {
                 this.attachmentInfo = attachmentInfo;
@@ -621,7 +621,7 @@ public class ListPluginsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plug-in type information.</p>
+             * <p>The plugin type information.</p>
              */
             public Builder pluginClassInfo(PluginClassInfo pluginClassInfo) {
                 this.pluginClassInfo = pluginClassInfo;
@@ -629,7 +629,7 @@ public class ListPluginsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plug-in ID.</p>
+             * <p>The plugin ID.</p>
              * 
              * <strong>example:</strong>
              * <p>pl-cvu6r4um1hko3b3ti0a0</p>
@@ -725,7 +725,7 @@ public class ListPluginsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of plug-ins.</p>
+             * <p>The plugin list.</p>
              */
             public Builder items(java.util.List<Items> items) {
                 this.items = items;
@@ -744,7 +744,7 @@ public class ListPluginsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries per page.</p>
+             * <p>The page size.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

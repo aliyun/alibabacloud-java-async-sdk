@@ -75,7 +75,7 @@ public class DeleteAiModelSourceModelRequest extends Request {
         } 
 
         /**
-         * <p>The model identifier. For regular models, use the source model card ID. For logical model entries, use the vm- identifier.</p>
+         * <p>The model identifier. For common models, use the source model card ID. For logical model entries, use the vm- identifier.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

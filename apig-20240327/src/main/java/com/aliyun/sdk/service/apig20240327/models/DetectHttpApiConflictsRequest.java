@@ -87,7 +87,10 @@ public class DetectHttpApiConflictsRequest extends Request {
         } 
 
         /**
-         * httpApiId.
+         * <p>The ID of the HTTP, WebSocket, or REST API to be checked.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>api-cr68g1dlhtgm31f***</p>
          */
         public Builder httpApiId(String httpApiId) {
             this.putPathParameter("httpApiId", httpApiId);
@@ -96,7 +99,10 @@ public class DetectHttpApiConflictsRequest extends Request {
         }
 
         /**
-         * restApiConfig.
+         * <p>The conflict detection configuration before a REST API is published. When checking the current version, you can use gatewayId to specify the target gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;gatewayId&quot;:&quot;gw-cr68g1dlhtgm31f***&quot;}</p>
          */
         public Builder restApiConfig(RestApiConfig restApiConfig) {
             this.putBodyParameter("restApiConfig", restApiConfig);
@@ -105,7 +111,10 @@ public class DetectHttpApiConflictsRequest extends Request {
         }
 
         /**
-         * routeId.
+         * <p>The ID of the route to be checked. Specify this parameter when checking an HTTP or WebSocket route. The route must belong to the API specified by the httpApiId path parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hr-cr82undlhtgrlejg***</p>
          */
         public Builder routeId(String routeId) {
             this.putBodyParameter("routeId", routeId);
@@ -225,7 +234,7 @@ public class DetectHttpApiConflictsRequest extends Request {
             } 
 
             /**
-             * match.
+             * <p>The matching condition used to select the backend when traffic is distributed based on request content. For example, <code>{&quot;default&quot;:true}</code> indicates that this backend is used when no other conditions are met.</p>
              */
             public Builder match(HttpApiBackendMatchConditions match) {
                 this.match = match;
@@ -233,7 +242,10 @@ public class DetectHttpApiConflictsRequest extends Request {
             }
 
             /**
-             * port.
+             * <p>The port number of the backend service. Omit this parameter when the service uses a dynamic port.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>8080</p>
              */
             public Builder port(Integer port) {
                 this.port = port;
@@ -241,7 +253,10 @@ public class DetectHttpApiConflictsRequest extends Request {
             }
 
             /**
-             * protocol.
+             * <p>The protocol used to access the backend service. Valid values: HTTP and HTTPS.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HTTP</p>
              */
             public Builder protocol(String protocol) {
                 this.protocol = protocol;
@@ -249,7 +264,10 @@ public class DetectHttpApiConflictsRequest extends Request {
             }
 
             /**
-             * serviceId.
+             * <p>The ID of the backend service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>svc-cr6pk4tlhtgm58e***</p>
              */
             public Builder serviceId(String serviceId) {
                 this.serviceId = serviceId;
@@ -257,7 +275,10 @@ public class DetectHttpApiConflictsRequest extends Request {
             }
 
             /**
-             * version.
+             * <p>The version identifier of the backend service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>v1</p>
              */
             public Builder version(String version) {
                 this.version = version;
@@ -265,7 +286,10 @@ public class DetectHttpApiConflictsRequest extends Request {
             }
 
             /**
-             * weight.
+             * <p>The weight of the service when traffic is distributed by ratio. Valid values: 1 to 100.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>49</p>
              */
             public Builder weight(Integer weight) {
                 this.weight = weight;
@@ -371,7 +395,10 @@ public class DetectHttpApiConflictsRequest extends Request {
             } 
 
             /**
-             * backendScene.
+             * <p>The backend service scenario. For example, SingleService indicates a single service. Route conflict dry runs are performed based on route matching rules. You do not need to pass the backend service scenario.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SingleService</p>
              */
             public Builder backendScene(String backendScene) {
                 this.backendScene = backendScene;
@@ -379,7 +406,10 @@ public class DetectHttpApiConflictsRequest extends Request {
             }
 
             /**
-             * customDomainIds.
+             * <p>The list of custom domain name IDs. When using gatewayId for a dry run, you can omit this field. The server reads the domain name configuration saved for the API in the target environment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;d-cr62ts5lhtglnum***&quot;]</p>
              */
             public Builder customDomainIds(java.util.List<String> customDomainIds) {
                 this.customDomainIds = customDomainIds;
@@ -387,7 +417,10 @@ public class DetectHttpApiConflictsRequest extends Request {
             }
 
             /**
-             * environmentId.
+             * <p>The environment ID. When checking the current version, use gatewayId to locate the default environment of the gateway. Specifying only this environmentId cannot locate the detection target.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>env-cquqsollhtg***</p>
              */
             public Builder environmentId(String environmentId) {
                 this.environmentId = environmentId;
@@ -395,7 +428,10 @@ public class DetectHttpApiConflictsRequest extends Request {
             }
 
             /**
-             * gatewayId.
+             * <p>The ID of the target gateway instance. If only the gateway ID is provided, the server uses the only valid default environment of the gateway. If the default environment cannot be found or multiple default environments exist, the request fails.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>gw-cr68g1dlhtgm31f***</p>
              */
             public Builder gatewayId(String gatewayId) {
                 this.gatewayId = gatewayId;
@@ -403,7 +439,10 @@ public class DetectHttpApiConflictsRequest extends Request {
             }
 
             /**
-             * serviceConfigs.
+             * <p>The list of backend service configurations. You do not need to specify this list for a conflict dry run, and the backend services of the API are not modified through this list.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[{&quot;serviceId&quot;:&quot;svc-cr6pk4tlhtgm58e***&quot;,&quot;protocol&quot;:&quot;HTTP&quot;,&quot;port&quot;:8080,&quot;match&quot;:{&quot;default&quot;:true}}]</p>
              */
             public Builder serviceConfigs(java.util.List<ServiceConfigs> serviceConfigs) {
                 this.serviceConfigs = serviceConfigs;

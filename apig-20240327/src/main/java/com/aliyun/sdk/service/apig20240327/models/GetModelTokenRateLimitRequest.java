@@ -75,7 +75,7 @@ public class GetModelTokenRateLimitRequest extends Request {
         } 
 
         /**
-         * <p>The instance ID of the dedicated AI gateway.</p>
+         * <p>The ID of the dedicated AI gateway instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class GetModelTokenRateLimitRequest extends Request {
         }
 
         /**
-         * <p>The physical model card ID that starts with msc- or the logical model ID that starts with vm-.</p>
+         * <p>The actual model card ID (starting with msc-) or the logical model ID (starting with vm-).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
