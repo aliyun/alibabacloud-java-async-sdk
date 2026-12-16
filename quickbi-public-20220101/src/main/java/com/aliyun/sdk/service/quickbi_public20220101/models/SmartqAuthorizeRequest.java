@@ -133,7 +133,7 @@ public class SmartqAuthorizeRequest extends Request {
         /**
          * <p>An array of dataset IDs. Separate multiple IDs with commas.</p>
          * <blockquote>
-         * <p>Notice: This parameter is converted to the corresponding Q\&amp;A resource ID for authorization. If a \<code>cubeId\\</code> does not correspond to an existing Q\&amp;A resource, an error is reported that the Q\&amp;A resource does not exist. Ensure that the \<code>cubeId\\</code> is correct.</p>
+         * <p>Notice: This parameter is converted to the corresponding Q&amp;A resource ID for authorization. If a `cubeId` does not correspond to an existing Q&amp;A resource, an error is reported that the Q&amp;A resource does not exist. Ensure that the `cubeId` is correct.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -171,7 +171,7 @@ public class SmartqAuthorizeRequest extends Request {
         }
 
         /**
-         * <p>An array of Q\&amp;A resource IDs. Separate multiple IDs with commas.</p>
+         * <p>An array of Q&amp;A resource IDs. Separate multiple IDs with commas.</p>
          * 
          * <strong>example:</strong>
          * <p>wasdasd<em><strong><strong><strong>1235235sd,ASDAS</strong></strong></strong></em>**ASDAW123</p>
@@ -204,7 +204,7 @@ public class SmartqAuthorizeRequest extends Request {
         /**
          * <p>An array of user IDs. Separate multiple IDs with commas.</p>
          * <blockquote>
-         * <p>Notice: The number of user IDs × (the number of Q\&amp;A resources + the number of analysis subjects) in a single request cannot exceed 100.</p>
+         * <p>Notice: The number of user IDs × (the number of Q&amp;A resources + the number of analysis subjects) in a single request cannot exceed 100.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

@@ -309,7 +309,7 @@ public class QueryWorksBloodRelationshipResponseBody extends TeaModel {
              * <p>The expression of the calculated field.</p>
              * 
              * <strong>example:</strong>
-             * <p>BI_DATEADD([Time], 100, \&quot;day\&quot;)</p>
+             * <p>BI_DATEADD([Time], 100, &quot;day&quot;)</p>
              */
             public Builder expression(String expression) {
                 this.expression = expression;

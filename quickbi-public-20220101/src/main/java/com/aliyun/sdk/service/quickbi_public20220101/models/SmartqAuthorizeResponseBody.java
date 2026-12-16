@@ -211,7 +211,7 @@ public class SmartqAuthorizeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Q\&amp;A resource ID.</p>
+             * <p>The Q&amp;A resource ID.</p>
              * 
              * <strong>example:</strong>
              * <p>617277C****************ABA47E31</p>

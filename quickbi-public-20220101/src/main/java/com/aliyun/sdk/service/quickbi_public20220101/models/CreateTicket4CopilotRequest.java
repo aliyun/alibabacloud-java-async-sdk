@@ -132,7 +132,7 @@ public class CreateTicket4CopilotRequest extends Request {
         /**
          * <p>The name of the user account.</p>
          * <blockquote>
-         * <p>Notice: Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\&quot;s identity.</p>
+         * <p>Notice: Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller&quot;s identity.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -217,7 +217,7 @@ public class CreateTicket4CopilotRequest extends Request {
          * <li><p>Maximum: 99,999.</p>
          * </li>
          * </ul>
-         * <p>Each access decrements the ticket\&quot;s usage count by one.</p>
+         * <p>Each access decrements the ticket&quot;s usage count by one.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -233,7 +233,7 @@ public class CreateTicket4CopilotRequest extends Request {
          * <blockquote>
          * <p>Notice: </p>
          * </blockquote>
-         * <p>Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\&quot;s identity.</p>
+         * <p>Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller&quot;s identity.</p>
          * 
          * <strong>example:</strong>
          * <p>9c-asdawf-casxcasd-asdasd</p>

@@ -209,7 +209,7 @@ public class QuerySmartqPermissionByCubeIdResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the current user has permissions for Smart Q\&amp;A.</p>
+             * <p>Indicates whether the current user has permissions for Smart Q&amp;A.</p>
              */
             public Builder hasPerssion(Boolean hasPerssion) {
                 this.hasPerssion = hasPerssion;

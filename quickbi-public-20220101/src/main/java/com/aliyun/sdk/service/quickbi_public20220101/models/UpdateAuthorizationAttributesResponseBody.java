@@ -91,10 +91,10 @@ public class UpdateAuthorizationAttributesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The execution result of the operation. Valid values:</p>
+         * <p>The execution result of the API operation. Valid values:</p>
          * <ul>
-         * <li>true: Successful.</li>
-         * <li>false: Failed.</li>
+         * <li>true: The execution succeeded.</li>
+         * <li>false: The execution failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -106,7 +106,7 @@ public class UpdateAuthorizationAttributesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

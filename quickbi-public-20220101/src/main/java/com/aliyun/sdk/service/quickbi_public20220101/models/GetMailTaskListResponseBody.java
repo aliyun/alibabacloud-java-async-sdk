@@ -80,7 +80,7 @@ public class GetMailTaskListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0c52************8e1952a3</p>
@@ -91,7 +91,7 @@ public class GetMailTaskListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The paging information for the tracking tasks.</p>
+         * <p>The pagination information of the subscription tasks.</p>
          */
         public Builder result(Result result) {
             this.result = result;
@@ -99,12 +99,10 @@ public class GetMailTaskListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Specifies whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The request was successful.</p>
-         * </li>
-         * <li><p>false: The request failed.</p>
-         * </li>
+         * <li>true: The request succeeded.</li>
+         * <li>false: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -235,7 +233,7 @@ public class GetMailTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mail ID of the tracking task.</p>
+             * <p>The mail ID of the subscription task.</p>
              * 
              * <strong>example:</strong>
              * <p>2342526</p>
@@ -246,12 +244,10 @@ public class GetMailTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the task is paused.</p>
+             * <p>Specifies whether the task is paused. Valid values:</p>
              * <ul>
-             * <li><p>true: The task is paused.</p>
-             * </li>
-             * <li><p>false: The task is not paused.</p>
-             * </li>
+             * <li>true: The task is paused.</li>
+             * <li>false: The task is not paused.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -263,7 +259,7 @@ public class GetMailTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the tracking task.</p>
+             * <p>The name of the subscription task.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -398,7 +394,7 @@ public class GetMailTaskListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>An array of tracking task models.</p>
+             * <p>The array of subscription task information models.</p>
              */
             public Builder data(java.util.List<Data> data) {
                 this.data = data;
@@ -406,10 +402,10 @@ public class GetMailTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The next page number. A value of null or 0 indicates that there is no next page.</p>
+             * <p>The next page number. A value of NULL or 0 indicates that there is no next page.</p>
              * 
              * <strong>example:</strong>
-             * <p>0</p>
+             * <p>1</p>
              */
             public Builder next(Integer next) {
                 this.next = next;
@@ -428,7 +424,7 @@ public class GetMailTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries per page that was set for the request.</p>
+             * <p>The number of entries per page specified in the request.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -439,10 +435,10 @@ public class GetMailTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The previous page number. A value of null or 0 indicates that there is no previous page.</p>
+             * <p>The previous page number. A value of NULL or 0 indicates that there is no previous page.</p>
              * 
              * <strong>example:</strong>
-             * <p>0</p>
+             * <p>1</p>
              */
             public Builder pre(Integer pre) {
                 this.pre = pre;

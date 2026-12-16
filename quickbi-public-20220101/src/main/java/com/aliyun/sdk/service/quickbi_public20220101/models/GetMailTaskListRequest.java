@@ -101,12 +101,10 @@ public class GetMailTaskListRequest extends Request {
         } 
 
         /**
-         * <p>The page number.</p>
+         * <p>The current page number.</p>
          * <ul>
-         * <li><p>Starts from: 1</p>
-         * </li>
-         * <li><p>Default value: 1</p>
-         * </li>
+         * <li>Starting value: 1</li>
+         * <li>Default value: 1</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -119,7 +117,7 @@ public class GetMailTaskListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The number of entries per page.</p>
          * <ul>
          * <li>Default value: 25</li>
          * </ul>
@@ -134,7 +132,7 @@ public class GetMailTaskListRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the tracking task is paused.</p>
+         * <p>Specifies whether the subscription task is paused.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -146,7 +144,7 @@ public class GetMailTaskListRequest extends Request {
         }
 
         /**
-         * <p>The nickname of the user who owns the tracking task. If this parameter is not specified, all tasks are returned.</p>
+         * <p>The nickname of the subscription owner. If this parameter is not specified, all subscription tasks are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

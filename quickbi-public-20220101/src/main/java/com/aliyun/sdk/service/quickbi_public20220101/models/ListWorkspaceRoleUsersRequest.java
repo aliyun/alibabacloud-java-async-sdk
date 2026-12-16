@@ -116,7 +116,7 @@ public class ListWorkspaceRoleUsersRequest extends Request {
         } 
 
         /**
-         * <p>Keyword for the user\&quot;s nickname.</p>
+         * <p>Keyword for the user&quot;s nickname.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

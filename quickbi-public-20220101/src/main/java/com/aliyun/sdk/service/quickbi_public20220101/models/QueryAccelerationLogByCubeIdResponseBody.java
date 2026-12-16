@@ -91,10 +91,10 @@ public class QueryAccelerationLogByCubeIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The execution result of the operation. Valid values:</p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li>true: The execution succeeded.</li>
-         * <li>false: The execution failed.</li>
+         * <li>true: The operation is successful.</li>
+         * <li>false: The operation fails.</li>
          * </ul>
          */
         public Builder result(Result result) {
@@ -105,8 +105,8 @@ public class QueryAccelerationLogByCubeIdResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li>true: The request succeeded.</li>
-         * <li>false: The request failed.</li>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -228,7 +228,7 @@ public class QueryAccelerationLogByCubeIdResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The duration. Unit: seconds.</p>
+             * <p>The duration, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -265,7 +265,7 @@ public class QueryAccelerationLogByCubeIdResponseBody extends TeaModel {
              * <ul>
              * <li>0: pending</li>
              * <li>1: running</li>
-             * <li>2: succeeded</li>
+             * <li>2: completed</li>
              * <li>3: failed</li>
              * <li>4: canceled</li>
              * <li>5: warning</li>
@@ -280,7 +280,7 @@ public class QueryAccelerationLogByCubeIdResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task start time. Format: yyyy/MM/dd HH:mm:ss. Time zone: UTC+8.</p>
+             * <p>The start time of the task. Format: yyyy/MM/dd HH:mm:ss. Time zone: UTC+8.</p>
              * 
              * <strong>example:</strong>
              * <p>2025/09/10 13:59:19</p>
@@ -434,10 +434,10 @@ public class QueryAccelerationLogByCubeIdResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The next page. A value of NULL or 0 indicates that no next page exists.</p>
+             * <p>The next page. A value of NULL or 0 indicates that there is no next page.</p>
              * 
              * <strong>example:</strong>
-             * <p>null</p>
+             * <p>1</p>
              */
             public Builder next(Integer next) {
                 this.next = next;
@@ -467,10 +467,10 @@ public class QueryAccelerationLogByCubeIdResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The previous page. A value of NULL or 0 indicates that no previous page exists.</p>
+             * <p>The previous page. A value of NULL or 0 indicates that there is no previous page.</p>
              * 
              * <strong>example:</strong>
-             * <p>null</p>
+             * <p>1</p>
              */
             public Builder pre(Integer pre) {
                 this.pre = pre;

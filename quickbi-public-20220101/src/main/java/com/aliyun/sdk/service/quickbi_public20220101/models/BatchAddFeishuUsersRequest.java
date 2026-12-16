@@ -118,7 +118,7 @@ public class BatchAddFeishuUsersRequest extends Request {
          * <p>The information about the users to be added.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;ad<strong><strong>fd&quot;: &quot;test&quot;, &quot;82</strong></strong>5a&quot;: &quot;t\&quot;t&quot;}&quot;</p>
+         * <p>{&quot;ad<strong><strong>fd&quot;: &quot;test&quot;, &quot;82</strong></strong>5a&quot;: &quot;t&quot;t&quot;}&quot;</p>
          */
         public Builder feishuUsers(String feishuUsers) {
             this.putQueryParameter("FeishuUsers", feishuUsers);

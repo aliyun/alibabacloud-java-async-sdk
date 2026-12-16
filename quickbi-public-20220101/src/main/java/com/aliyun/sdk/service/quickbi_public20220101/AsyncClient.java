@@ -572,12 +572,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <h3>Before you begin</h3>
-     * <p>You must first create an API in the Data Service of Quick BI. For more information, see <a href="https://help.aliyun.com/document_detail/144980.html">Data Service</a>.</p>
+     * <p>You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see <a href="https://help.aliyun.com/document_detail/144980.html">Data Service</a>.</p>
      * <h3>Limits</h3>
      * <ul>
      * <li>The Data Service feature is available only to Professional Edition users.</li>
-     * <li>For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.</li>
-     * <li>If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.</li>
+     * <li>For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.</li>
+     * <li>If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.</li>
      * </ul>
      * 
      * @param request the request parameters of QueryData  QueryDataRequest
@@ -735,6 +735,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<QueryUserByMobileAccountResponse> queryUserByMobileAccount(QueryUserByMobileAccountRequest request);
 
     /**
+     * @param request the request parameters of QueryUserCreditUsage  QueryUserCreditUsageRequest
+     * @return QueryUserCreditUsageResponse
+     */
+    CompletableFuture<QueryUserCreditUsageResponse> queryUserCreditUsage(QueryUserCreditUsageRequest request);
+
+    /**
      * @param request the request parameters of QueryUserGroupListByParentId  QueryUserGroupListByParentIdRequest
      * @return QueryUserGroupListByParentIdResponse
      */
@@ -862,6 +868,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return SetDataLevelPermissionWhiteListResponse
      */
     CompletableFuture<SetDataLevelPermissionWhiteListResponse> setDataLevelPermissionWhiteList(SetDataLevelPermissionWhiteListRequest request);
+
+    /**
+     * @param request the request parameters of SetUserCreditLimit  SetUserCreditLimitRequest
+     * @return SetUserCreditLimitResponse
+     */
+    CompletableFuture<SetUserCreditLimitResponse> setUserCreditLimit(SetUserCreditLimitRequest request);
 
     /**
      * @param request the request parameters of SmartqAuthTransfer  SmartqAuthTransferRequest

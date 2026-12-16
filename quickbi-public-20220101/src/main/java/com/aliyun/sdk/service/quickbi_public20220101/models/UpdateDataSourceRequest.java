@@ -110,7 +110,7 @@ public class UpdateDataSourceRequest extends Request {
          *     &quot;dsType&quot;: &quot;mysql&quot;,
          *     &quot;username&quot;: &quot;root&quot;,
          *     &quot;config&quot;:  {
-         *         &quot;initialSql&quot;: &quot;Set timezone = \&quot;-10\&quot;&quot;
+         *         &quot;initialSql&quot;: &quot;Set timezone = &quot;-10&quot;&quot;
          *     }
          * }</p>
          */
