@@ -1,3 +1,6 @@
+2026-12-16 Version: 3.0.20
+- Generated java-async 2026-08-04 for AgentCore.
+
 2026-12-15 Version: 3.0.19
 - Generated java-async 2026-08-04 for AgentCore.
 

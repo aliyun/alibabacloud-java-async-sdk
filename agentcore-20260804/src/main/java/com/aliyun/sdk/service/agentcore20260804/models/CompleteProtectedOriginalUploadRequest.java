@@ -105,7 +105,7 @@ public class CompleteProtectedOriginalUploadRequest extends Request {
         } 
 
         /**
-         * <p>由 Magic 从可信网关调用身份解析 tenantId 并校验工作空间归属；知识库在该租户及工作空间内创建或访问，不能仅凭 knowledgeBaseId 跨租户查询。</p>
+         * <p>The ID of the workspace. Magic resolves the tenant ID from the trusted gateway to verify workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. You cannot perform cross-tenant queries by using only the knowledge base ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class CompleteProtectedOriginalUploadRequest extends Request {
         }
 
         /**
-         * <p>资产所属知识库。</p>
+         * <p>The ID of the knowledge base to which the asset belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class CompleteProtectedOriginalUploadRequest extends Request {
         }
 
         /**
-         * <p>绑定在当前知识库的原件资产 ID。上传重试复用同一个 ID。</p>
+         * <p>The ID of the original document asset bound to the current knowledge base. Reuse the same ID for upload retries.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class CompleteProtectedOriginalUploadRequest extends Request {
         }
 
         /**
-         * <p>使用上传分片时相同的资产 ID、文件大小和校验值。</p>
+         * <p>The original document information. You must use the same asset ID, file size, and checksum as those used when uploading the chunks.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(CompleteProtectedOriginalUploadRequestBody body) {
@@ -230,7 +230,7 @@ public class CompleteProtectedOriginalUploadRequest extends Request {
             } 
 
             /**
-             * <p>原件名称及受支持的扩展名。</p>
+             * <p>The name and supported extension of the original document.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -242,7 +242,7 @@ public class CompleteProtectedOriginalUploadRequest extends Request {
             }
 
             /**
-             * <p>完整文件原始字节的 SHA-256，64 位小写十六进制。</p>
+             * <p>The SHA-256 hash of the raw bytes of the complete file, represented as a 64-character lowercase hexadecimal string.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -254,7 +254,7 @@ public class CompleteProtectedOriginalUploadRequest extends Request {
             }
 
             /**
-             * <p>解码后的总字节数，范围为 1 至 52428800。</p>
+             * <p>The total number of bytes after decoding. Valid values: 1 to 52428800.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

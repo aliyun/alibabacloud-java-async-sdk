@@ -119,7 +119,7 @@ public class DownloadProtectedOriginalResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>请求成功时返回 SUCCESS，失败时返回对应的错误码。</p>
+         * <p>The business status code. SUCCESS is returned if the request succeeds, and the corresponding error code is returned if the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -130,7 +130,7 @@ public class DownloadProtectedOriginalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次鉴权后解封的字节。原件响应不应被缓存。</p>
+         * <p>The bytes unsealed after the current authentication. The original file response must not be cached.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -138,7 +138,7 @@ public class DownloadProtectedOriginalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次请求返回的 HTTP 状态码。</p>
+         * <p>The HTTP status code returned for the request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class DownloadProtectedOriginalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>请求的处理结果。请求失败时，可结合 code 查看原因。</p>
+         * <p>The processing result of the request. If the request fails, you can check the cause by using the code.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -160,7 +160,7 @@ public class DownloadProtectedOriginalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次请求的唯一标识。排查问题时，请提供此 ID。</p>
+         * <p>The unique identifier of the request. Provide this ID when you troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>A4B61D85-7B55-4CE2-A1AC-117D60F34026</p>
@@ -171,7 +171,7 @@ public class DownloadProtectedOriginalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>请求成功时返回 true，失败时返回 false。</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -253,7 +253,7 @@ public class DownloadProtectedOriginalResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>本次读取的资产 ID。</p>
+             * <p>The ID of the asset read in the current request.</p>
              * 
              * <strong>example:</strong>
              * <p>asset-001</p>
@@ -264,7 +264,7 @@ public class DownloadProtectedOriginalResponseBody extends TeaModel {
             }
 
             /**
-             * <p>原件原始字节的标准 Base64 编码。</p>
+             * <p>The standard Base64 encoding of the raw bytes of the original file.</p>
              * 
              * <strong>example:</strong>
              * <p>dGVzdA==</p>
@@ -275,7 +275,7 @@ public class DownloadProtectedOriginalResponseBody extends TeaModel {
             }
 
             /**
-             * <p>供调用方保存时使用。</p>
+             * <p>The file name to be used by the caller when saving the file.</p>
              * 
              * <strong>example:</strong>
              * <p>guide.txt</p>

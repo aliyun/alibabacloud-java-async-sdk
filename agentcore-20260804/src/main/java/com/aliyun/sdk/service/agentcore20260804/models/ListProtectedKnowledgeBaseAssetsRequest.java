@@ -104,7 +104,7 @@ public class ListProtectedKnowledgeBaseAssetsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AgentCore workspace. Magic resolves the tenant ID and verifies workspace ownership through an identity call from the trusted gateway. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed by using only the knowledgeBaseId.</p>
+         * <p>The AgentCore workspace ID. Magic resolves the tenant ID by calling the identity resolution service from the trusted gateway and verifies workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries based solely on the knowledgeBaseId are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -117,7 +117,7 @@ public class ListProtectedKnowledgeBaseAssetsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the knowledge base for which to list assets.</p>
+         * <p>The ID of the knowledge base whose assets you want to list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class ListProtectedKnowledgeBaseAssetsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results to return per page. Maximum value: 100. Default value: 20. Only undeleted protected assets are included in the response.</p>
+         * <p>The maximum number of entries to return on a single page. Maximum value: 100. Default value: 20. Only undeleted protected assets are included in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

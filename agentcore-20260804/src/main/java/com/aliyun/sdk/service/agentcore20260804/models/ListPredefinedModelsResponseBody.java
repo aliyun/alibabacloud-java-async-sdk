@@ -119,7 +119,7 @@ public class ListPredefinedModelsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business status code. The value is SUCCESS if the request succeeds.</p>
+         * <p>The business status code. A value of SUCCESS indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -138,7 +138,7 @@ public class ListPredefinedModelsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. The value is 200 if the request succeeds.</p>
+         * <p>The HTTP status code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class ListPredefinedModelsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request processing result message.</p>
+         * <p>The message about the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -331,7 +331,7 @@ public class ListPredefinedModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the model is able to invoke multiple tools in a single response through tool calling.</p>
+             * <p>Indicates whether the model is able to invoke multiple tool calling in a single response.</p>
              */
             public Builder multiToolCall(Boolean multiToolCall) {
                 this.multiToolCall = multiToolCall;
@@ -347,7 +347,7 @@ public class ListPredefinedModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the model is able to invoke tools through streaming tool calling.</p>
+             * <p>Indicates whether the model supports streaming tool calling.</p>
              */
             public Builder streamToolCall(Boolean streamToolCall) {
                 this.streamToolCall = streamToolCall;
@@ -477,7 +477,7 @@ public class ListPredefinedModelsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The model capability configuration.</p>
+             * <p>The model capability configurations.</p>
              */
             public Builder capabilities(Capabilities capabilities) {
                 this.capabilities = capabilities;
@@ -496,7 +496,7 @@ public class ListPredefinedModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of output tokens supported by the model per generation.</p>
+             * <p>The maximum number of output tokens supported by the model in a single generation.</p>
              * 
              * <strong>example:</strong>
              * <p>131072</p>
@@ -518,7 +518,7 @@ public class ListPredefinedModelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The release date of the model, in the YYYY-MM-DD format.</p>
+             * <p>The release date of the model. Format: YYYY-MM-DD.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-02-01</p>

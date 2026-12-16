@@ -105,7 +105,7 @@ public class DownloadProtectedOriginalPartRequest extends Request {
         } 
 
         /**
-         * <p>The workspace ID. Magic resolves the tenant ID and verifies workspace ownership through a trusted gateway. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries are not supported by using only the knowledge base ID.</p>
+         * <p>Magic resolves the tenant ID and verifies workspace ownership through an identity call from the trusted gateway. The knowledge base must be created or accessed within this tenant and workspace. Cross-tenant queries are not supported based solely on knowledgeBaseId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class DownloadProtectedOriginalPartRequest extends Request {
         }
 
         /**
-         * <p>The sequence number of the part. Valid values: 1 to 13.</p>
+         * <p>The part number, starting from 1. A maximum of 13 parts are supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -125,7 +125,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result code of the request. The value is SUCCESS when the request is successful.</p>
+         * <p>The result code of the request. The value is SUCCESS if the request is successful.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -137,7 +137,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The latest submitted configuration and status of the custom code or image agent. A successful response indicates that the request is accepted, but the configuration may not have taken effect yet.</p>
+         * <p>The latest submitted configuration and status of the custom code or image agent. A successful response indicates that the request is accepted, but the configuration may not have taken effect.</p>
          * <p>This parameter is required.</p>
          */
         public Builder data(Data data) {
@@ -146,7 +146,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code of the request. The value is 200 when the request is successful.</p>
+         * <p>The HTTP status code of the request. The value is 200 if the request is successful.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -158,7 +158,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the processing result for the request. The value is success when the request is successful.</p>
+         * <p>The message that describes the processing result of the request. The value is success if the request is successful.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -170,7 +170,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request, used to locate and troubleshoot issues.</p>
+         * <p>The unique identifier of the request.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -182,7 +182,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was processed successfully. A value of true indicates that the request was processed successfully. However, a successful creation, update, or deletion does not mean that the backend operation is complete.</p>
+         * <p>Specifies whether the request was processed successfully. A value of true indicates that the request was processed successfully. However, a successful creation, update, or deletion does not mean that the background operation is complete.</p>
          * <p>This parameter is required.</p>
          */
         public Builder success(Boolean success) {
@@ -275,7 +275,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.</p>
+             * <p>The absolute mount path in the container, such as <code>/data/train</code>. Mount targets cannot be duplicated or form parent-child overrides, and must avoid platform-reserved directories.</p>
              * 
              * <strong>example:</strong>
              * <p>/mnt/agenticfs/data</p>
@@ -308,7 +308,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain name of the AgenticFS access point used for mounting.</p>
+             * <p>The AgenticFS access point domain name used for mounting.</p>
              * 
              * <strong>example:</strong>
              * <p>ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com</p>
@@ -406,7 +406,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code runtime environment identifier of the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the catalog does not automatically change the existing configuration.</p>
+             * <p>The code runtime environment identifier of the current saved configuration. The runtime image uses the saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -418,7 +418,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The oss:// address of the platform-hosted code package referenced by the current saved configuration, excluding the signature parameters of the source HTTPS link. You can use this to reuse an existing code package. To download the content, call GetAgentCodePackageDownloadUrl.</p>
+             * <p>The fixed oss:// URL of the code package referenced by the current saved configuration, excluding the signature parameters of the source HTTPS link. You can use this to reuse existing code packages. To download the content, call GetAgentCodePackageDownloadUrl.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -629,7 +629,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify the address in the format of registry/namespace/repo:tag or registry/namespace/repo@sha256:&lt;64-character lowercase hexadecimal&gt;, omitting the protocol prefix. Both address formats support direct pull and caching.</p>
+             * <p>The original image address for cross-account ACR. This parameter is required when the source is explicitly submitted. Specify registry/namespace/repo:tag or registry/namespace/repo@sha256:&lt;64-character lowercase hexadecimal&gt;, and omit the protocol prefix. Both address formats support direct pulling and caching.</p>
              * 
              * <strong>example:</strong>
              * <p>registry.example.cn-hangzhou.cr.aliyuncs.com/team/agent:v1</p>
@@ -651,7 +651,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance name in the current workspace mapping. This is empty if the mapping is missing.</p>
+             * <p>The instance name in the current workspace mapping. It is empty when the mapping is missing.</p>
              * 
              * <strong>example:</strong>
              * <p>Production image instance</p>
@@ -673,7 +673,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ARN of the pull role in the current workspace mapping. A new value is returned after the role is changed. This is empty if the mapping is missing.</p>
+             * <p>The ARN of the pull role in the current workspace mapping. A new value is returned after the role is changed. It is empty when the mapping is missing.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:ram::1234567890123456:role/acr-pull</p>
@@ -695,7 +695,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The digest of the latest saved agent version. For a tag source, the digest resolved at submission is returned. For a digest source, the digest specified at submission is returned. The actual existence of the image is subject to the actual pull or cache task result. This is empty if the digest is missing for historical versions.</p>
+             * <p>The digest of the latest saved agent version. For tag sources, the digest resolved at submission is returned. For digest sources, the digest specified at submission is returned. The existence of the image is subject to the actual pull or cache task result. It is empty when historical versions lack a digest.</p>
              * 
              * <strong>example:</strong>
              * <p>sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
@@ -717,7 +717,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source type of the image. acr indicates an ACR image, and custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</p>
+             * <p>The image source type. A value of acr indicates an ACR image, and custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -802,7 +802,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The code package deployment configuration, which is mutually exclusive with container. The code package must be in ZIP or TAR.GZ format. You must package the dependencies. The platform does not install dependencies or perform online builds.</p>
+             * <p>The code package deployment configuration, which is mutually exclusive with container. The code package must be in ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or perform online builds.</p>
              */
             public Builder code(Code code) {
                 this.code = code;
@@ -818,7 +818,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The TCP port that the agent service listens on.</p>
+             * <p>The TCP port on which the agent service listens.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -928,7 +928,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The CRC64 value of the code package object.</p>
+             * <p>The CRC64 checksum of the code package object.</p>
              * 
              * <strong>example:</strong>
              * <p>456</p>
@@ -950,7 +950,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original code package file name.</p>
+             * <p>The original file name of the code package.</p>
              * 
              * <strong>example:</strong>
              * <p>main.zip</p>
@@ -1068,7 +1068,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The vSwitch ID. This parameter is required when type=vpc and must belong to the selected VPC.</p>
+             * <p>The vSwitch ID. This parameter is required when type is set to vpc and must belong to the selected VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-example</p>
@@ -1079,7 +1079,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the pull network. This parameter is required when submitting pullNetwork and verified by the backend. The default value for new creations is public network, which is independent of the agent runtime network.</p>
+             * <p>The pull network type. This parameter is required when pullNetwork is submitted and is validated by the backend. A default public network is created, which is independent of the agent runtime network.</p>
              * 
              * <strong>example:</strong>
              * <p>public</p>
@@ -1090,7 +1090,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID. This parameter is required when type=vpc and must belong to the selected VPC.</p>
+             * <p>The vSwitch ID. This parameter is required when type is set to vpc and must belong to the selected VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-example</p>
@@ -1101,7 +1101,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC ID. This parameter is required when type=vpc. The associated account and region are verified by the backend.</p>
+             * <p>The VPC ID. This parameter is required when type is set to vpc. The associated account and region are validated by the backend.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-example</p>
@@ -1275,7 +1275,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The digest of the current active image. The value of the active version is used when the latest submission has not taken effect or has failed. This parameter is empty when no active version exists or the historical digest is unknown.</p>
+             * <p>The digest of the current active image. If the latest submission has not taken effect or has failed, the value of the active version is used. This parameter is empty if no active version exists or the historical digest is unknown.</p>
              * 
              * <strong>example:</strong>
              * <p>sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
@@ -1467,7 +1467,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The vSwitch ID. This parameter is required when type=vpc and must belong to the selected VPC.</p>
+             * <p>The vSwitch ID. This parameter is required when type is set to vpc and must belong to the selected VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-example</p>
@@ -1478,7 +1478,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the pull network. This parameter is required when submitting pullNetwork and verified by the backend. The default value for new creations is public network, which is independent of the agent runtime network.</p>
+             * <p>The pull network type. This parameter is required when pullNetwork is submitted and is validated by the backend. A default public network is created, which is independent of the agent runtime network.</p>
              * 
              * <strong>example:</strong>
              * <p>public</p>
@@ -1489,7 +1489,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID. This parameter is required when type=vpc and must belong to the selected VPC.</p>
+             * <p>The vSwitch ID. This parameter is required when type is set to vpc and must belong to the selected VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-example</p>
@@ -1500,7 +1500,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC ID. This parameter is required when type=vpc. The associated account and region are verified by the backend.</p>
+             * <p>The VPC ID. This parameter is required when type is set to vpc. The associated account and region are validated by the backend.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-example</p>
@@ -1596,7 +1596,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The latest saved source address, which may still be in preparation.</p>
+             * <p>The latest saved source address. The image may still be in preparation.</p>
              * 
              * <strong>example:</strong>
              * <p>registry.example.com/team/agent:v1</p>
@@ -1626,7 +1626,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The verified source username.</p>
+             * <p>The verified username for the source.</p>
              * 
              * <strong>example:</strong>
              * <p>reader</p>
@@ -1943,7 +1943,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of consecutive health check failures required to mark the agent as unhealthy.</p>
+             * <p>The number of consecutive health check failures after which the agent is considered unhealthy.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -2029,7 +2029,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the cache associated with this request.</p>
+             * <p>The ID of the associated cache.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2124,7 +2124,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The image preparation phase for the current task. Configuration acceptance does not mean deployment success.</p>
+             * <p>The current image preparation phase. Configuration acceptance does not mean that the deployment is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>QUEUED</p>
@@ -2135,7 +2135,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task ID submitted from the console for the current submission, which is not the RM operationId.</p>
+             * <p>The task ID submitted from the console. This is not the RM operationId.</p>
              * 
              * <strong>example:</strong>
              * <p>agent-example:1</p>
@@ -2221,7 +2221,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The reason code for the waiting or execution failure of the latest configuration, used to determine subsequent processing steps.</p>
+             * <p>The reason code for the waiting or execution failure of the latest configuration, which is used to determine the subsequent processing method.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2233,11 +2233,11 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the reason why the latest configuration is waiting or failed to execute. Combine this with code and retryable to determine what to do next.</p>
+             * <p>The description of the reason why the latest configuration is waiting or fails to execute. Refer to code and retryable to determine what to do next.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>The agent execution failed. Check the configuration and resubmit</p>
+             * <p>Agent execution failed. Check the configuration and resubmit</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -2245,7 +2245,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the system automatically retries. If the value is true, you can query again later. If the value is false, check and fix the configuration based on the reason, and then resubmit.</p>
+             * <p>Specifies whether automatic retry is enabled. If the value is true, you can query again later. If the value is false, check and fix the configuration based on the reason, and then resubmit.</p>
              * <p>This parameter is required.</p>
              */
             public Builder retryable(Boolean retryable) {
@@ -2722,7 +2722,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.</p>
+             * <p>The absolute mount path in the container, such as <code>/data/train</code>. Mount targets cannot be duplicated or form parent-child overrides, and must avoid platform-reserved directories.</p>
              * 
              * <strong>example:</strong>
              * <p>/mnt/oss/train</p>
@@ -2908,7 +2908,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The request header configuration for the current protocol. The key is the header name and the value is a string.</p>
+             * <p>The request header configuration for the current protocol. The key is the name and the value is a string.</p>
              */
             public Builder headers(java.util.Map<String, String> headers) {
                 this.headers = headers;
@@ -2924,12 +2924,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The invocation protocol type. Valid values:</p>
-             * <ul>
-             * <li>agui: AG-UI protocol.</li>
-             * <li>openai-chat-completion: OpenAI Chat Completions compatible protocol.</li>
-             * <li>custom: custom protocol.</li>
-             * </ul>
+             * <p>The invocation protocol type. Valid values: agui: The AG-UI protocol. openai-chat-completion: The OpenAI Chat Completions compatible protocol. custom: A custom protocol.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2988,7 +2983,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The compute specification. INTERACTIVE indicates 1 vCPU and 2 GiB of memory. STANDARD indicates 2 vCPUs and 4 GiB of memory. HEAVY indicates 4 vCPUs and 8 GiB of memory.</p>
+             * <p>The compute specification. INTERACTIVE: 1 vCPU and 2 GiB of memory. STANDARD: 2 vCPUs and 4 GiB of memory. HEAVY: 4 vCPUs and 8 GiB of memory.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -3099,7 +3094,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether elastic scaling is enabled in the current configuration.</p>
+             * <p>Specifies whether auto scaling is enabled in the current configuration.</p>
              * <p>This parameter is required.</p>
              */
             public Builder enabled(Boolean enabled) {
@@ -3212,7 +3207,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the HTTP request header used by the session policy. This applies to ISOLATED_HEADER_FIELD.</p>
+             * <p>The name of the HTTP request header used by the session policy, applicable to ISOLATED_HEADER_FIELD.</p>
              * 
              * <strong>example:</strong>
              * <p>X-Session-Id</p>
@@ -3223,13 +3218,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session policy type. Valid values:</p>
-             * <ul>
-             * <li>AFFINITY: Session affinity.</li>
-             * <li>ISOLATED_HEADER_FIELD: Uses the request header specified by headerName to associate sessions.</li>
-             * <li>ISOLATED_COOKIE: Not recommended.
-             * The compatible value DISABLED in the request is returned as AFFINITY.</li>
-             * </ul>
+             * <p>The type of the session policy. Valid values: AFFINITY: Session affinity. ISOLATED_HEADER_FIELD: Associates sessions by using the request header specified by headerName. ISOLATED_COOKIE is not recommended. The compatible value DISABLED in the request is returned as AFFINITY.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -3315,7 +3304,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The compute resource configuration of the agent runtime instances.</p>
+             * <p>The compute resource configuration for the agent runtime instance.</p>
              * <p>This parameter is required.</p>
              */
             public Builder compute(Compute compute) {
@@ -3871,7 +3860,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. This represents the latest submitted NAS mounts.</p>
+             * <p>The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. This represents the latest submitted NAS mounts.</p>
              */
             public Builder agenticFsMounts(java.util.List<AgenticFsMounts> agenticFsMounts) {
                 this.agenticFsMounts = agenticFsMounts;
@@ -3879,7 +3868,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The latest submitted deployment artifact configuration, which includes the service listening port and the ACR container image. Check latestVersionStatus to determine whether the configuration has taken effect.</p>
+             * <p>The latest submitted deployment artifact configuration, which includes the service listening port and the ACR container image. To check whether it has taken effect, refer to latestVersionStatus.</p>
              */
             public Builder artifact(Artifact artifact) {
                 this.artifact = artifact;
@@ -3895,7 +3884,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation mode of the agent. For custom code or image agents, the value is CUSTOM.</p>
+             * <p>The creation mode of the agent. The value is CUSTOM for custom code or image agents.</p>
              * 
              * <strong>example:</strong>
              * <p>CUSTOM</p>
@@ -3906,7 +3895,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the agent was created. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone, and can include fractional seconds.</p>
+             * <p>The time when the agent was created. The time is in ISO 8601 format. The trailing Z indicates the UTC time zone. Fractional seconds may be included.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-10T06:00:00Z</p>
@@ -3917,7 +3906,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The image source snapshot of the current active configuration version. This parameter is null before the first configuration takes effect and does not indicate the health status.</p>
+             * <p>The image source snapshot of the current active configuration version. This parameter is null before the initial configuration takes effect and does not represent the health status.</p>
              */
             public Builder currentImage(CurrentImage currentImage) {
                 this.currentImage = currentImage;
@@ -3944,7 +3933,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the agent.</p>
+             * <p>The description of the agent&quot;s purpose.</p>
              * 
              * <strong>example:</strong>
              * <p>Custom agent that provides conversation services</p>
@@ -3967,7 +3956,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The environment variable configuration of the agent process.</p>
+             * <p>The environment variable configuration for the agent process.</p>
              */
             public Builder environment(Environment environment) {
                 this.environment = environment;
@@ -3995,7 +3984,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The summary of the cache preparation acceptance.</p>
+             * <p>The cache preparation acceptance summary.</p>
              */
             public Builder imageCachePreparation(ImageCachePreparation imageCachePreparation) {
                 this.imageCachePreparation = imageCachePreparation;
@@ -4003,7 +3992,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current associated image preparation task. The phase indicates acceptance. Query the preparation API for real-time progress. A normal save does not create an image preparation task.</p>
+             * <p>The currently associated image preparation task. The phase indicates acceptance. To query real-time progress, call the preparation API. A normal save operation does not create an image preparation task.</p>
              */
             public Builder imagePreparation(ImagePreparation imagePreparation) {
                 this.imagePreparation = imagePreparation;
@@ -4031,7 +4020,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution status corresponding to latestVersionStatus. Valid values: pending (waiting for execution), processing (executing), waiting_retry (waiting for retry), succeeded (execution succeeded), failed (execution failed), and superseded (superseded by a subsequent version).</p>
+             * <p>The execution status corresponding to latestSpecVersion. Valid values: pending (waiting for execution), processing (executing), waiting_retry (waiting for retry), succeeded (execution succeeded), failed (execution failed), and superseded (superseded by a subsequent version).</p>
              * 
              * <strong>example:</strong>
              * <p>succeeded</p>
@@ -4105,7 +4094,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ARN of the RAM role used by the agent to access cloud resources.</p>
+             * <p>The ARN of the RAM role used by the agent to access user cloud resources.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:ram::1234567890123456:role/agentcore-runtime-role</p>
@@ -4116,7 +4105,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The latest committed runtime configuration, including compute specifications, session policy, and elastic policy.</p>
+             * <p>The latest submitted runtime configuration, including compute specifications, session policy, and elastic policy.</p>
              */
             public Builder runtime(Runtime runtime) {
                 this.runtime = runtime;
@@ -4144,7 +4133,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the agent was last updated. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone, and can include fractional seconds.</p>
+             * <p>The time when the agent was last updated. The time is in ISO 8601 format. The trailing Z indicates the UTC time zone. Fractional seconds may be included.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-10T06:05:00Z</p>
@@ -4155,7 +4144,7 @@ public class CreateCustomAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the image cache is enabled.</p>
+             * <p>The image cache switch.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

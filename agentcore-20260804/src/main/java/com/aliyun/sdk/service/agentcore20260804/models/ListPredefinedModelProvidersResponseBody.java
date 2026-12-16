@@ -119,7 +119,7 @@ public class ListPredefinedModelProvidersResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business status code. The value is SUCCESS if the request is successful.</p>
+         * <p>The business status code. The value is SUCCESS for a successful request.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -138,7 +138,7 @@ public class ListPredefinedModelProvidersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. The value is 200 if the request is successful.</p>
+         * <p>The HTTP status code. The value is 200 for a successful request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class ListPredefinedModelProvidersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request processing result message.</p>
+         * <p>The request result message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -263,7 +263,7 @@ public class ListPredefinedModelProvidersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The default model service endpoint of the provider.</p>
+             * <p>The default model service endpoint for the provider.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://dashscope.aliyuncs.com/compatible-mode/v1">https://dashscope.aliyuncs.com/compatible-mode/v1</a></p>
@@ -274,7 +274,7 @@ public class ListPredefinedModelProvidersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default model invocation protocol of the provider.</p>
+             * <p>The default model invocation protocol for the provider.</p>
              * 
              * <strong>example:</strong>
              * <p>OpenAI/v1</p>
@@ -296,7 +296,7 @@ public class ListPredefinedModelProvidersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model provider type.</p>
+             * <p>The type of the model provider.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen</p>

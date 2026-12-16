@@ -105,7 +105,7 @@ public class UploadProtectedOriginalRequest extends Request {
         } 
 
         /**
-         * <p>由 Magic 从可信网关调用身份解析 tenantId 并校验工作空间归属；知识库在该租户及工作空间内创建或访问，不能仅凭 knowledgeBaseId 跨租户查询。</p>
+         * <p>Magic resolves the tenant ID from the trusted gateway and verifies workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed by using only knowledgeBaseId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class UploadProtectedOriginalRequest extends Request {
         }
 
         /**
-         * <p>资产所属知识库。</p>
+         * <p>The knowledge base to which the asset belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class UploadProtectedOriginalRequest extends Request {
         }
 
         /**
-         * <p>绑定在当前知识库的原件资产 ID。上传重试复用同一个 ID。</p>
+         * <p>The ID of the original document asset bound to the current knowledge base. The same ID is reused for upload retries.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class UploadProtectedOriginalRequest extends Request {
         }
 
         /**
-         * <p>传输使用 Base64，解码后的原始文件为 1 字节至 50 MiB。</p>
+         * <p>The content is transmitted in Base64 encoding. The decoded original file size ranges from 1 byte to 8 MiB.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(UploadProtectedOriginalRequestBody body) {
@@ -216,7 +216,7 @@ public class UploadProtectedOriginalRequest extends Request {
             } 
 
             /**
-             * <p>文件原始字节的标准 Base64 编码。</p>
+             * <p>The standard Base64 encoding of the original bytes of the file.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -228,7 +228,7 @@ public class UploadProtectedOriginalRequest extends Request {
             }
 
             /**
-             * <p>原件名称及受支持的扩展名。</p>
+             * <p>The name and supported extension of the original document.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

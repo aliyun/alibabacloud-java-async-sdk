@@ -188,7 +188,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of records per page for this query.</p>
+         * <p>The maximum number of records per page that takes effect in the current query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -210,7 +210,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cursor for the next page. This parameter is empty if no next page exists.</p>
+         * <p>The cursor for the next page. Empty if there is no next page.</p>
          * 
          * <strong>example:</strong>
          * <p>djE6YWdlbnRjb3JlLnNlcnZpY2UtZW5kcG9pbnQubGlzdDoyMA</p>
@@ -240,7 +240,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of service endpoints that match the query conditions.</p>
+         * <p>The total number of service endpoints that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>42</p>
@@ -335,7 +335,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The type of the access URL. Valid values: INTERNET and VPC.</p>
+             * <p>The access URL type. Valid values: INTERNET and VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>INTERNET</p>
@@ -346,7 +346,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the access URL. Valid values: CREATING, READY, and DEGRADED.</p>
+             * <p>The access URL status. Valid values: CREATING, READY, and DEGRADED.</p>
              * 
              * <strong>example:</strong>
              * <p>READY</p>
@@ -357,7 +357,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason for the access URL status. Returns the specific cause when the status is abnormal.</p>
+             * <p>The reason for the access URL status. Returns the specific reason when the status is abnormal.</p>
              * 
              * <strong>example:</strong>
              * <p>ServiceEndpoint.Provider.Unavailable: no provider for the target type</p>
@@ -425,7 +425,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The authentication method. NONE indicates that no authentication is required. API_KEY indicates that authentication is performed by passing an API key in the x-api-key request header.</p>
+             * <p>The authentication method. NONE indicates that no authentication is required. API_KEY indicates that authentication is performed by passing an API key through the x-api-key request header.</p>
              * 
              * <strong>example:</strong>
              * <p>API_KEY</p>
@@ -558,7 +558,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required only for each trigger point of the monthly cycle. The values must be non-empty, deduplicated, and range from 1 to 31. Each row is selected independently. If a date does not exist in a specific month, the trigger does not occur and is not postponed to the end of the month. This parameter must be omitted for other cycles.</p>
+             * <p>Required only for each trigger point of the monthly cycle. The values must be non-empty and unique. Valid values: integers from 1 to 31. Each row is selected independently. Triggers do not occur on days that do not exist in a specific month, and they are not postponed to the end of the month. This parameter must be omitted for other cycles.</p>
              */
             public Builder monthDays(java.util.List<Integer> monthDays) {
                 this.monthDays = monthDays;
@@ -577,7 +577,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required only for each trigger point of weekly. It must be non-empty and deduplicated. Valid values are integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. It must be omitted for other cycles.</p>
+             * <p>Required only for each trigger point of the weekly cycle. The values must be non-empty and unique. Valid values: integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. This parameter must be omitted for other cycles.</p>
              */
             public Builder weekdays(java.util.List<Integer> weekdays) {
                 this.weekdays = weekdays;
@@ -744,7 +744,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required. 5 indicates normal priority, and 10 indicates high priority. New policies default to normal priority. It must be explicitly provided during submission, and no default value is set by the API. When dynamicPolicy.enabled is finally true, the validity periods of high-priority policies must not overlap, except for end-to-end connections or long-term high-priority policies overlapping with other high-priority policies. Overlapping drafts can be saved when disabled, and the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. The priority must be explicitly provided.</p>
+             * <p>Required. 5 indicates normal priority, and 10 indicates high priority. New policies default to normal priority. It must be explicitly provided during submission, and no default value is set by the API. When the final dynamicPolicy.enabled is true, the validity periods of high-priority policies must not overlap, except for end-to-end connections. Long-term high-priority policies can overlap with other high-priority policies. Overlapping drafts can be saved when disabled, and the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. The priority must be explicitly provided.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -766,7 +766,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required only when validity is set to range. The format is YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset. The seconds are fixed at 00. The interval includes the start time. When you edit the policy, the existing past start time is retained. The update or retry is not rejected even if the start time is earlier than the current time.</p>
+             * <p>Required only when validity is set to range. The format is YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset. The seconds are fixed at 00. The interval includes the start time. When you edit the policy, the existing past start time is retained. Updates or retries are not rejected because the start time is earlier than the current time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-01T00:00:00</p>
@@ -796,7 +796,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required. Valid values: forever and range. forever indicates long-term validity. range indicates short-term validity. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidate is available, the baseline value is restored, and the saved configurations are not automatically deleted.</p>
+             * <p>Required. Valid values: forever for long-term validity, and range for short-term validity. After expiration, the policy and its trigger results are excluded from the current calculation, and the remaining policies are recalculated. If no candidate is available, the base value is restored. Saved configurations are not automatically deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>range</p>
@@ -866,7 +866,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Required when creating. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic limits. Re-enabling it triggers immediate calculation. When finally enabled, policies must not be empty.</p>
+             * <p>Required when creating. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Enabling it again triggers immediate calculation. When finally enabled, policies must not be empty.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -877,7 +877,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required when creating. If omitted during an update, the original list is retained. If provided, the entire list is replaced and not merged by ID. To clear the list, you must also ensure that the final enabled value is false. Each item must be complete. Required conditions and cross-field constraints are validated by the server. The display order does not determine the priority.</p>
+             * <p>Required when creating. If omitted during an update, the original list is retained. If provided, it replaces the entire list and is not merged by ID. To clear the list, you must also ensure that the final enabled value is false. Each item must be complete. Conditional requirements and cross-field constraints are validated by the server. The display order does not indicate priority.</p>
              */
             public Builder policies(java.util.List<Policies> policies) {
                 this.policies = policies;
@@ -907,14 +907,22 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("maxSandboxCount")
         private Integer maxSandboxCount;
 
+        @com.aliyun.core.annotation.NameInMap("minIdleSessions")
+        private Integer minIdleSessions;
+
         @com.aliyun.core.annotation.NameInMap("minSandboxCount")
         private Integer minSandboxCount;
+
+        @com.aliyun.core.annotation.NameInMap("scalingMode")
+        private String scalingMode;
 
         private ElasticityPolicy(Builder builder) {
             this.dynamicPolicy = builder.dynamicPolicy;
             this.enabled = builder.enabled;
             this.maxSandboxCount = builder.maxSandboxCount;
+            this.minIdleSessions = builder.minIdleSessions;
             this.minSandboxCount = builder.minSandboxCount;
+            this.scalingMode = builder.scalingMode;
         }
 
         public static Builder builder() {
@@ -947,17 +955,33 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
         }
 
         /**
+         * @return minIdleSessions
+         */
+        public Integer getMinIdleSessions() {
+            return this.minIdleSessions;
+        }
+
+        /**
          * @return minSandboxCount
          */
         public Integer getMinSandboxCount() {
             return this.minSandboxCount;
         }
 
+        /**
+         * @return scalingMode
+         */
+        public String getScalingMode() {
+            return this.scalingMode;
+        }
+
         public static final class Builder {
             private DynamicPolicy dynamicPolicy; 
             private Boolean enabled; 
             private Integer maxSandboxCount; 
+            private Integer minIdleSessions; 
             private Integer minSandboxCount; 
+            private String scalingMode; 
 
             private Builder() {
             } 
@@ -966,7 +990,9 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
                 this.dynamicPolicy = model.dynamicPolicy;
                 this.enabled = model.enabled;
                 this.maxSandboxCount = model.maxSandboxCount;
+                this.minIdleSessions = model.minIdleSessions;
                 this.minSandboxCount = model.minSandboxCount;
+                this.scalingMode = model.scalingMode;
             } 
 
             /**
@@ -1000,13 +1026,35 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved or backfilled basic minimum number of instances. It must be a non-negative integer and not greater than maxSandboxCount. Historical values can exceed 100 and are not truncated when read. However, newly written complete configurations must still meet the 0 to 100 range.</p>
+             * <p>The saved target value. Historical defaults are backfilled with 0. The original value is retained when switching to scheduled scaling.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder minIdleSessions(Integer minIdleSessions) {
+                this.minIdleSessions = minIdleSessions;
+                return this;
+            }
+
+            /**
+             * <p>The saved or backfilled basic minimum number of instances. It must be non-negative and not greater than maxSandboxCount. Historical values can exceed 100 and are not truncated when read. Newly written complete configurations must still meet the 0 to 100 range.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
              */
             public Builder minSandboxCount(Integer minSandboxCount) {
                 this.minSandboxCount = minSandboxCount;
+                return this;
+            }
+
+            /**
+             * <p>SESSION_WATERLINE supplements capacity based on the number of idle sessions. SCHEDULED schedules scaling based on timed rules. Legacy requests are inferred based on the dynamicPolicy toggle and non-empty rules.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SESSION_WATERLINE</p>
+             */
+            public Builder scalingMode(String scalingMode) {
+                this.scalingMode = scalingMode;
                 return this;
             }
 
@@ -1109,7 +1157,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the target agent. Returned when the target type is AGENT_VERSION.</p>
+             * <p>The target agent ID. Returned when the target type is AGENT_VERSION.</p>
              * 
              * <strong>example:</strong>
              * <p>agent-123456</p>
@@ -1120,7 +1168,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version number of the target agent. Returned when the target type is AGENT_VERSION.</p>
+             * <p>The target agent version number. Returned when the target type is AGENT_VERSION.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>
@@ -1131,7 +1179,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the collaboration component. Returned when the target type is TEAM_COLLABORATION.</p>
+             * <p>The collaboration component type. Returned when the target type is TEAM_COLLABORATION.</p>
              * 
              * <strong>example:</strong>
              * <p>ELEMENT_WEB</p>
@@ -1432,7 +1480,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Read-only. This is a shared response field. The list operation does not query the resource manager row by row and returns null. For details, call GetServiceEndpoint to query sandboxPhaseCounts.RUNNING based on the endpoint runtimeKey. Do not replace this value with the baseline upper and lower limits, target quantity, or READY status.</p>
+             * <p>Read-only. This is a shared response field. The list operation does not query the resource manager row by row and returns null. For details, call GetServiceEndpoint to query sandboxPhaseCounts.RUNNING based on the endpoint runtimeKey. This value is not replaced by the base upper and lower limits, target count, or READY status.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1451,7 +1499,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Includes the enabled status, basic minSandboxCount and maxSandboxCount, and dynamicPolicy. This does not represent the currently effective limits or the actual number of instances. If the basic configuration lacks dynamicPolicy before the feature is released, it is supplemented with enabled=false and policies=[]. This field is null if the endpoint configuration is not saved, and the list does not backfill the version source. Historical basic capacity can exceed 100. Retrieve the details again when you open the edit page.</p>
+             * <p>Includes the enabled status, basic minSandboxCount and maxSandboxCount, and dynamicPolicy. This does not represent the currently effective limits or the actual number of instances. If the basic configuration lacks dynamicPolicy before the feature is released, it is supplemented with enabled=false and policies=[]. This field is null if the endpoint configuration is not saved, and the list does not backfill the version source. Historical basic capacity can exceed 100. Retrieve the details again when opening the edit page.</p>
              */
             public Builder elasticityPolicy(ElasticityPolicy elasticityPolicy) {
                 this.elasticityPolicy = elasticityPolicy;
@@ -1459,7 +1507,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the service endpoint. DEFAULT indicates a default endpoint created and maintained by the platform. NAMED indicates a named endpoint explicitly created by a user.</p>
+             * <p>The service endpoint type. DEFAULT indicates a default endpoint created and maintained by the platform, and NAMED indicates a named endpoint explicitly created by the user.</p>
              * 
              * <strong>example:</strong>
              * <p>NAMED</p>
@@ -1470,7 +1518,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the service endpoint. The name must be unique within the workspace and 1 to 128 characters in length.</p>
+             * <p>The service endpoint name. It must be unique within the workspace and 1 to 128 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>my-agent-endpoint</p>
@@ -1489,7 +1537,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region where the service endpoint resides.</p>
+             * <p>The region ID of the service endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -1500,7 +1548,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the service endpoint.</p>
+             * <p>The service endpoint ID.</p>
              * 
              * <strong>example:</strong>
              * <p>se-123456</p>
@@ -1511,7 +1559,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the service endpoint. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.</p>
+             * <p>The service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.</p>
              * 
              * <strong>example:</strong>
              * <p>READY</p>
@@ -1522,7 +1570,7 @@ public class ListServiceEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason for the service endpoint status. Returns the specific cause when the status is abnormal.</p>
+             * <p>The reason for the service endpoint status. Returns the specific reason when the status is abnormal.</p>
              * 
              * <strong>example:</strong>
              * <p>ServiceEndpoint.Provider.Unavailable: no provider for the target type</p>

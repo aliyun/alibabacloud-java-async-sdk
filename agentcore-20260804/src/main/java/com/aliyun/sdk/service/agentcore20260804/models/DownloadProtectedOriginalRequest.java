@@ -90,7 +90,7 @@ public class DownloadProtectedOriginalRequest extends Request {
         } 
 
         /**
-         * <p>由 Magic 从可信网关调用身份解析 tenantId 并校验工作空间归属；知识库在该租户及工作空间内创建或访问，不能仅凭 knowledgeBaseId 跨租户查询。</p>
+         * <p>The workspace ID. Magic resolves the tenant ID and verifies workspace ownership through an identity resolution call from the trusted gateway. The knowledge base is created or accessed within this tenant and workspace. Cross-tenant queries are not supported by using only the knowledge base ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class DownloadProtectedOriginalRequest extends Request {
         }
 
         /**
-         * <p>资产所属知识库。</p>
+         * <p>The ID of the knowledge base to which the asset belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class DownloadProtectedOriginalRequest extends Request {
         }
 
         /**
-         * <p>绑定在当前知识库的原件资产 ID。上传重试复用同一个 ID。</p>
+         * <p>The ID of the original file asset bound to the current knowledge base. The same ID is reused for upload retries.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

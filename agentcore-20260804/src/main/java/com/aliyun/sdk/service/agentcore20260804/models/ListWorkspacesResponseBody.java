@@ -180,7 +180,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of workspaces.</p>
+         * <p>The workspace list.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -188,7 +188,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of records per page used in this request.</p>
+         * <p>The maximum number of records per page used in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -221,7 +221,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>request-123456</p>
@@ -243,7 +243,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of workspaces that meet the query conditions.</p>
+         * <p>The total number of workspaces that match the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>42</p>
@@ -266,8 +266,14 @@ public class ListWorkspacesResponseBody extends TeaModel {
      * <p>ListWorkspacesResponseBody</p>
      */
     public static class Vpc extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("egressSecurityGroupId")
+        private String egressSecurityGroupId;
+
         @com.aliyun.core.annotation.NameInMap("enabled")
         private Boolean enabled;
+
+        @com.aliyun.core.annotation.NameInMap("ingressSecurityGroupId")
+        private String ingressSecurityGroupId;
 
         @com.aliyun.core.annotation.NameInMap("vSwitchIds")
         private java.util.List<String> vSwitchIds;
@@ -276,7 +282,9 @@ public class ListWorkspacesResponseBody extends TeaModel {
         private String vpcId;
 
         private Vpc(Builder builder) {
+            this.egressSecurityGroupId = builder.egressSecurityGroupId;
             this.enabled = builder.enabled;
+            this.ingressSecurityGroupId = builder.ingressSecurityGroupId;
             this.vSwitchIds = builder.vSwitchIds;
             this.vpcId = builder.vpcId;
         }
@@ -290,10 +298,24 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
 
         /**
+         * @return egressSecurityGroupId
+         */
+        public String getEgressSecurityGroupId() {
+            return this.egressSecurityGroupId;
+        }
+
+        /**
          * @return enabled
          */
         public Boolean getEnabled() {
             return this.enabled;
+        }
+
+        /**
+         * @return ingressSecurityGroupId
+         */
+        public String getIngressSecurityGroupId() {
+            return this.ingressSecurityGroupId;
         }
 
         /**
@@ -311,7 +333,9 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String egressSecurityGroupId; 
             private Boolean enabled; 
+            private String ingressSecurityGroupId; 
             private java.util.List<String> vSwitchIds; 
             private String vpcId; 
 
@@ -319,10 +343,23 @@ public class ListWorkspacesResponseBody extends TeaModel {
             } 
 
             private Builder(Vpc model) {
+                this.egressSecurityGroupId = model.egressSecurityGroupId;
                 this.enabled = model.enabled;
+                this.ingressSecurityGroupId = model.ingressSecurityGroupId;
                 this.vSwitchIds = model.vSwitchIds;
                 this.vpcId = model.vpcId;
             } 
+
+            /**
+             * <p>The ID of the VPC egress security group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sg-bp1234567890</p>
+             */
+            public Builder egressSecurityGroupId(String egressSecurityGroupId) {
+                this.egressSecurityGroupId = egressSecurityGroupId;
+                return this;
+            }
 
             /**
              * <p>Indicates whether the VPC network is enabled.</p>
@@ -332,6 +369,17 @@ public class ListWorkspacesResponseBody extends TeaModel {
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the VPC ingress security group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sg-bp1234567890</p>
+             */
+            public Builder ingressSecurityGroupId(String ingressSecurityGroupId) {
+                this.ingressSecurityGroupId = ingressSecurityGroupId;
                 return this;
             }
 
@@ -440,7 +488,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configuration value of the private ingress switch.</p>
+             * <p>The configuration value of the private network ingress switch.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -451,7 +499,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The returned value is the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the change failed in the current round. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
+             * <p>Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egresses, or the public network egress of the user VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -462,7 +510,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The returned value is the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. If disabled, the public ingress of all agent endpoints in the workspace is closed. If re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.</p>
+             * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public network ingress for all agent endpoints in the workspace is disabled. After it is re-enabled, the original public network ingress is restored. INNER_DIRECT and user VPC ingresses are not affected. Collaboration and Element Web ingresses are not controlled by this parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -473,7 +521,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC network configuration of the user.</p>
+             * <p>The network configuration of the user VPC.</p>
              */
             public Builder vpc(Vpc vpc) {
                 this.vpc = vpc;
@@ -618,7 +666,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time. The time follows the RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+             * <p>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-08-06T03:56:56Z</p>
@@ -629,7 +677,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the workspace.</p>
+             * <p>The workspace name.</p>
              * 
              * <strong>example:</strong>
              * <p>production-agents</p>
@@ -648,7 +696,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region where the workspace resides.</p>
+             * <p>The ID of the region where the workspace is located.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -670,7 +718,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the workspace. Valid values: Initializing, Initialized, Deleting, and Deleted.</p>
+             * <p>The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>Initialized</p>
@@ -692,7 +740,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workspace.</p>
+             * <p>The workspace ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ws-123456</p>

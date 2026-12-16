@@ -129,7 +129,7 @@ public class UpdateCustomAgentRequest extends Request {
         }
 
         /**
-         * <p>The update configuration for the custom code or image agent. Specify at least one top-level field. Omitted top-level fields retain their original values. When submitting <code>artifact</code>, specify <code>port</code> and the required fields for the corresponding artifact source. When submitting <code>runtime</code>, specify <code>compute</code> and <code>sessionPolicy</code>, and include the complete <code>hpa</code> object if you want to retain it. <code>environment.variables</code> and other arrays are replaced in their entirety.</p>
+         * <p>The update configuration for the custom code or image agent. You must provide at least one top-level field. Omitted top-level fields retain their original values. When submitting <code>artifact</code>, specify <code>port</code> and the required fields for the corresponding artifact source. When submitting <code>runtime</code>, specify <code>compute</code> and <code>sessionPolicy</code>, and include the complete <code>hpa</code> that you want to retain. <code>environment.variables</code> and other arrays are replaced as complete lists.</p>
          */
         public Builder body(UpdateCustomAgentRequestBody body) {
             String bodyShrink = shrink(body, "body", "json");
@@ -139,7 +139,7 @@ public class UpdateCustomAgentRequest extends Request {
         }
 
         /**
-         * <p>The idempotency token passed as a query parameter. This field is required when explicitly submitting customImage or when container.type is set to custom. It is optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token with different parameters will be rejected.</p>
+         * <p>The idempotency token passed as a query parameter. This parameter is required when explicitly submitting customImage or container.type=custom, and is optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token for different parameters will be rejected.</p>
          * 
          * <strong>example:</strong>
          * <p>custom-agent-request-20261010-001</p>
@@ -236,7 +236,7 @@ public class UpdateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The absolute mount path in the container, such as <code>/data/train</code>. Mount targets must not be duplicated or form parent-child directory overrides, and must avoid platform-reserved directories.</p>
+             * <p>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child directory overwrites, and must avoid platform reserved directories.</p>
              * 
              * <strong>example:</strong>
              * <p>/mnt/agenticfs/data</p>
@@ -247,7 +247,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The existing non-empty relative directory under the access point. This field is required for each mount item. Root directories, absolute paths, and parent directory traversals are not allowed.</p>
+             * <p>The existing non-empty relative directory under the access point. This parameter is required for each mount item. Root directories, absolute paths, or parent directory traversals are not allowed.</p>
              * 
              * <strong>example:</strong>
              * <p>workspace/data</p>
@@ -258,7 +258,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the mount is read-only. <code>true</code> indicates read-only, and <code>false</code> indicates read and write. If omitted, the default value is <code>false</code>.</p>
+             * <p>Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write. If omitted, the default value is false.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -269,7 +269,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The domain name of the access point. This field is required for each mount item. Use the <code>DomainName</code> from the NAS ListAccessPoints response. It must not contain a protocol, port, or path.</p>
+             * <p>The domain name of the access point. This parameter is required for each mount item. It is the DomainName in the response of the NAS ListAccessPoints operation and does not include a protocol, port, or path.</p>
              * 
              * <strong>example:</strong>
              * <p>ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com</p>
@@ -352,7 +352,7 @@ public class UpdateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escape characters are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.</p>
+             * <p>The startup command of the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escape characters are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use scripts within the package.</p>
              * 
              * <strong>example:</strong>
              * <p>python main.py</p>
@@ -374,7 +374,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The source URI of the code package. OSS URIs (oss://) and HTTPS object URLs of standard OSS public domain names, including OSS signed URLs, are supported. External sites, custom domain names, and additional authentication request headers are not supported. For local uploads, use the sourceUri returned by GetAgentCodePackageUploadUrl. The URI is re-verified and transferred during creation or update. After the package is saved, the platform returns a fixed oss:// URI. You can reuse this fixed URI for regular updates.</p>
+             * <p>The source URI of the code package. OSS URIs (oss://) and HTTPS object URLs of standard OSS public domain names, including OSS signed URLs, are supported. External sites, custom domain names, and additional authentication request headers are not supported. After a local upload, use the sourceUri returned by GetAgentCodePackageUploadUrl. The URI is re-verified and transferred during creation or update. After the URI is saved, a fixed oss:// URI of the platform is returned. You can reuse this fixed URI for regular updates.</p>
              * 
              * <strong>example:</strong>
              * <p>oss://my-agent-bucket/packages/main.zip</p>
@@ -522,7 +522,7 @@ public class UpdateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The account to which the ACR image belongs. By default, this parameter is processed as current. For cross-account access, set this parameter to other.</p>
+             * <p>The account to which the ACR image belongs. By default, this parameter is processed as current. For cross-account access, use other.</p>
              * 
              * <strong>example:</strong>
              * <p>other</p>
@@ -533,7 +533,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The optional executable program and startup parameters. If specified, this parameter must be a non-empty string. If you submit the container configuration without specifying entrypoint, the default startup method of the image is used. Quotes and escape characters are supported. Variables, pipes, and logical operations are not automatically expanded.</p>
+             * <p>The optional executable program and startup parameters. If specified, this parameter must be a non-empty string. If you submit the container object but do not specify entrypoint, the default startup method of the image is used. Quotes and escape characters are supported. Variables, pipes, and logical operations are not automatically expanded.</p>
              * 
              * <strong>example:</strong>
              * <p>python app.py</p>
@@ -588,7 +588,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The ACR image tag. This parameter is required when you submit the ACR container configuration and must be a non-empty string, such as v1.0.1. When you update the tag, you must also specify artifact.port and the type, instanceId, namespace, and repo parameters in the container configuration.</p>
+             * <p>The ACR image tag. This parameter is required when you submit the ACR container configuration and must be a non-empty string, such as v1.0.1. When you update the tag, specify artifact.port and the type, instanceId, namespace, and repo parameters in the container configuration at the same time.</p>
              * 
              * <strong>example:</strong>
              * <p>v1.0.0</p>
@@ -602,7 +602,7 @@ public class UpdateCustomAgentRequest extends Request {
              * <p>The type of the image source. Valid values:</p>
              * <ul>
              * <li>acr: ACR image.</li>
-             * <li>custom: custom image source.
+             * <li>custom: Custom image source.
              * For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</li>
              * </ul>
              * 
@@ -687,7 +687,7 @@ public class UpdateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The code package deployment configuration. This parameter is mutually exclusive with container. You must specify sourceUri, languageRuntime, and entrypoint, and set artifact.port. ZIP and TAR.GZ formats are supported. Dependencies must be included in the package by the caller.</p>
+             * <p>The code package deployment configuration. This parameter is mutually exclusive with container. You must specify sourceUri, languageRuntime, and entrypoint at the same time, and fill in artifact.port. ZIP and TAR.GZ formats are supported. Dependencies must be provided by the caller within the package.</p>
              */
             public Builder code(Code code) {
                 this.code = code;
@@ -695,7 +695,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The container image deployment configuration. This parameter is mutually exclusive with code. For an ACR source, set type to acr and specify instanceId, namespace, repo, and tag. For a custom source, set type to custom and submit the complete customImage.</p>
+             * <p>The container image deployment configuration. This parameter is mutually exclusive with code. For an ACR source, specify type=acr, instanceId, namespace, repo, and tag. For a custom source, specify type=custom and submit the complete customImage.</p>
              */
             public Builder container(Container container) {
                 this.container = container;
@@ -799,7 +799,7 @@ public class UpdateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>Required when <code>type=vpc</code>. It must belong to the selected VPC.</p>
+             * <p>The vSwitch ID. This parameter is required when type is set to vpc. It must belong to the selected VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-example</p>
@@ -810,7 +810,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>Required when submitting <code>pullNetwork</code>. Validated by the backend. The default value for new creations is public network, which is independent of the agent runtime network.</p>
+             * <p>The type of the pull network. This parameter is required and verified by the backend when submitting <code>pullNetwork</code>. The default value for new creations is public network, which is independent of the agent runtime network.</p>
              * 
              * <strong>example:</strong>
              * <p>public</p>
@@ -821,7 +821,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>Required when <code>type=vpc</code>. It must belong to the selected VPC.</p>
+             * <p>The vSwitch ID. This parameter is required when type is set to vpc. It must belong to the selected VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-example</p>
@@ -832,7 +832,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>Required when <code>type=vpc</code>. The associated account and region are validated by the backend.</p>
+             * <p>The VPC ID. This parameter is required when type is set to vpc. The associated account and region are verified by the backend.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-example</p>
@@ -941,7 +941,7 @@ public class UpdateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>Required when submitting <code>customImage</code>. Validated by the backend. The format is <code>registry[:port]/repository:tag</code> or <code>registry[:port]/repository@sha256:digest</code>. Multi-level paths are supported. It must not contain a protocol or user information.</p>
+             * <p>The image address. This parameter is required and verified by the backend when submitting <code>customImage</code>. It must be a complete registry[:port]/repository:tag or registry[:port]/repository@sha256:digest format. Multi-level paths are supported. It does not include a protocol or user information.</p>
              * 
              * <strong>example:</strong>
              * <p>registry.example.com/team/agent:v1</p>
@@ -952,7 +952,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The password or token for the current repository.</p>
+             * <p>The password or token for the repository.</p>
              * 
              * <strong>example:</strong>
              * <p>example-registry-token</p>
@@ -963,7 +963,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>Required when submitting <code>customImage</code>. Validated by the backend. The complete dedicated pull network configuration. For public network pulling, only pass <code>type=public</code>.</p>
+             * <p>The independent pull network configuration. This parameter is required and verified by the backend when submitting <code>customImage</code>. For public networks, only pass type=public.</p>
              */
             public Builder pullNetwork(PullNetwork pullNetwork) {
                 this.pullNetwork = pullNetwork;
@@ -982,7 +982,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The username for the current repository.</p>
+             * <p>The username for the repository.</p>
              * 
              * <strong>example:</strong>
              * <p>reader</p>
@@ -1054,7 +1054,7 @@ public class UpdateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The name of the environment variable. This parameter cannot be empty and must be unique within the current environment variable list.</p>
+             * <p>The name of the environment variable. This parameter cannot be empty and must be unique in the current environment variable list.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1066,7 +1066,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The value of the environment variable. This parameter must be a string, and empty strings are allowed.</p>
+             * <p>The value of the environment variable. The value must be a string, and empty strings are allowed.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1124,7 +1124,7 @@ public class UpdateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The complete list of user environment variables. A non-empty list replaces the original list entirely, and an empty array clears the list. The name of each item must be non-empty and unique within the list. The value must be a string, and empty strings are allowed.</p>
+             * <p>The complete list of user environment variables. A non-empty list replaces the original list entirely, and an empty array clears the list. The name of each item must be non-empty and unique in the list. The value must be a string, and empty strings are allowed.</p>
              */
             public Builder variables(java.util.List<Variables> variables) {
                 this.variables = variables;
@@ -1244,7 +1244,7 @@ public class UpdateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>This parameter does not take effect. Omit this field.</p>
+             * <p>This parameter does not take effect. Omit this parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1277,7 +1277,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The port accessed for health checks. This field is required when configuring a health check. Valid values: 1 to 65535.</p>
+             * <p>The port accessed for health checks. This parameter is required when health checks are configured. Valid values: 1 to 65535.</p>
              * 
              * <strong>example:</strong>
              * <p>8080</p>
@@ -1288,7 +1288,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The timeout for a single health check, in seconds. It must be a positive integer and less than intervalSeconds. If omitted, the default value is 2.</p>
+             * <p>The timeout period for a single health check, in seconds. It must be a positive integer and less than intervalSeconds. If omitted, the default value is 2.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -1299,7 +1299,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The number of consecutive health check failures required to mark the instance as unhealthy. It must be a positive integer. If omitted, the default value is 3.</p>
+             * <p>The number of consecutive health check failures required to mark the target as unhealthy. It must be a positive integer. If omitted, the default value is 3.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1369,7 +1369,7 @@ public class UpdateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The name of the Simple Log Service Logstore that receives the agent logs.</p>
+             * <p>The name of the Simple Log Service Logstore that receives agent logs.</p>
              * 
              * <strong>example:</strong>
              * <p>agent-runtime</p>
@@ -1380,7 +1380,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The name of the Simple Log Service project that receives the agent logs.</p>
+             * <p>The name of the Simple Log Service project that receives agent logs.</p>
              * 
              * <strong>example:</strong>
              * <p>my-agent-logs</p>
@@ -1437,7 +1437,7 @@ public class UpdateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The Simple Log Service log delivery destination. When you update this object, you must specify both project and logstore, and neither can be empty.</p>
+             * <p>The Simple Log Service log delivery destination. When you update this object, project and logstore must be provided at the same time and cannot be empty.</p>
              */
             public Builder sls(Sls sls) {
                 this.sls = sls;
@@ -1767,7 +1767,7 @@ public class UpdateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The name of the OSS bucket. This field is required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.</p>
+             * <p>The name of the OSS bucket. This parameter is required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.</p>
              * 
              * <strong>example:</strong>
              * <p>my-agent-data</p>
@@ -1778,7 +1778,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The absolute mount path in the container, such as <code>/data/train</code>. Mount targets must not be duplicated or form parent-child directory overrides, and must avoid platform-reserved directories.</p>
+             * <p>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child directory overwrites, and must avoid platform reserved directories.</p>
              * 
              * <strong>example:</strong>
              * <p>/mnt/oss/train</p>
@@ -1789,7 +1789,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The non-empty relative object directory prefix in the bucket. This field is required for each mount item.</p>
+             * <p>The non-empty relative object directory prefix in the bucket. This parameter is required for each mount item.</p>
              * 
              * <strong>example:</strong>
              * <p>datasets/train</p>
@@ -1800,7 +1800,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the mount is read-only. <code>true</code> indicates read-only, and <code>false</code> indicates read and write. If omitted, the default value is <code>false</code>.</p>
+             * <p>Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write. If omitted, the default value is false.</p>
              */
             public Builder readOnly(Boolean readOnly) {
                 this.readOnly = readOnly;
@@ -1868,7 +1868,7 @@ public class UpdateCustomAgentRequest extends Request {
             } 
 
             /**
-             * <p>The purpose description of the current API path.</p>
+             * <p>The usage description of the current API path.</p>
              * 
              * <strong>example:</strong>
              * <p>AG-UI conversation API</p>
@@ -1982,9 +1982,9 @@ public class UpdateCustomAgentRequest extends Request {
             /**
              * <p>The invocation protocol type. Valid values:</p>
              * <ul>
-             * <li>agui: AG-UI protocol.</li>
-             * <li>openai-chat-completion: OpenAI Chat Completions compatible protocol.</li>
-             * <li>custom: Custom protocol.</li>
+             * <li>agui: AG-UI protocol</li>
+             * <li>openai-chat-completion: OpenAI Chat Completions compatible protocol</li>
+             * <li>custom: custom protocol</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -2169,7 +2169,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of concurrent sessions allowed per instance. Valid values: 1 to 20. Default value: 20.</p>
+             * <p>The maximum number of concurrent sessions allowed for a single instance. Valid values: 1 to 20. Default value: 20.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -2180,7 +2180,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of instances. Valid values: 0 to 100. Default value: 10. This value cannot be less than minSandboxCount.</p>
+             * <p>The upper limit of the number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -2191,7 +2191,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The minimum number of instances. Valid values: 0 to 100. Default value: 1. This value cannot be greater than maxSandboxCount.</p>
+             * <p>The lower limit of the number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2202,7 +2202,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The maximum idle time for a session, in seconds. Valid values: 60 to 86400. Default value: 600.</p>
+             * <p>The maximum idle time of a session, in seconds. Valid values: 60 to 86400. Default value: 600.</p>
              * 
              * <strong>example:</strong>
              * <p>600</p>
@@ -2286,10 +2286,10 @@ public class UpdateCustomAgentRequest extends Request {
             /**
              * <p>The session policy type. Valid values:</p>
              * <ul>
-             * <li>AFFINITY: session affinity.</li>
-             * <li>ISOLATED_HEADER_FIELD: associates sessions by using the request header specified by headerName.</li>
-             * <li>ISOLATED_COOKIE: not recommended.</li>
-             * <li>DISABLED: a compatibility option. The response returns AFFINITY.</li>
+             * <li>AFFINITY: Session affinity.</li>
+             * <li>ISOLATED_HEADER_FIELD: Associates sessions by using the request header specified by headerName.</li>
+             * <li>ISOLATED_COOKIE: Not recommended.</li>
+             * <li>DISABLED: A compatibility option. The response returns AFFINITY.</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -2393,7 +2393,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The session policy configuration, which is used to set the session affinity method for requests.</p>
+             * <p>The session policy configuration, which is used to set the session association method for requests.</p>
              * <p>This parameter is required.</p>
              */
             public Builder sessionPolicy(SessionPolicy sessionPolicy) {
@@ -2691,7 +2691,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list and <code>ossMounts</code> can contain a maximum of 10 items in total. If omitted or set to <code>[]</code> during creation, no mounts are configured. During an update, if omitted, the original value is retained. If set to <code>[]</code>, the list is cleared. <code>null</code> is not accepted.</p>
+             * <p>The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list and <code>ossMounts</code> can contain a maximum of 10 items in total. If omitted or set to <code>[]</code> during creation, it indicates no mounts. If omitted during an update, the original value is retained. If set to <code>[]</code>, the list is cleared. <code>null</code> is not accepted.</p>
              */
             public Builder agenticFsMounts(java.util.List<AgenticFsMounts> agenticFsMounts) {
                 this.agenticFsMounts = agenticFsMounts;
@@ -2707,7 +2707,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>If omitted, the original source is retained. Submit the complete object to actively update the custom image. You do not need to submit this object if only the port and startup command change.</p>
+             * <p>If omitted, the original source is retained. A complete submission indicates that the custom image is actively updated. You do not need to submit this parameter if only the port and startup command are changed.</p>
              */
             public Builder customImage(CustomImage customImage) {
                 this.customImage = customImage;
@@ -2715,10 +2715,10 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The description of the agent purpose. The maximum length is 1024 characters after leading and trailing spaces are removed. If omitted, the original value is retained. Set to <code>null</code> to clear the description.</p>
+             * <p>The description of the agent purpose. The maximum length is 1024 characters after leading and trailing spaces are removed. If omitted, the original value is retained. Pass null to clear the description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Custom agent for providing conversation services</p>
+             * <p>Custom agent that provides conversation services</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -2726,7 +2726,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The user environment variable configuration for the agent process. If the entire environment object is omitted, the original values are retained. If variables is provided, the entire list is replaced, and any variables to be retained must be submitted together. Setting variables to an empty array, setting environment to null, or providing environment while omitting variables clears the user-configured environment variables.</p>
+             * <p>The user environment variable configuration for the agent process. If the entire environment object is omitted, the original values are retained. If variables is provided, the entire list is replaced, and the variables to be retained must be submitted together. Setting variables to an empty array [], setting environment to null, or providing environment but omitting variables clears the user-configured environment variables.</p>
              */
             public Builder environment(Environment environment) {
                 this.environment = environment;
@@ -2734,7 +2734,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The optional HTTP health check configuration. If this object is provided, the port field is required, and other unspecified fields use default values. Omitting this field during creation means no health check is configured. During an update, omitting this top-level field retains the original configuration, and passing null removes the health check.</p>
+             * <p>The optional HTTP health check configuration. When this object is provided, port is required, and unspecified items use default values. Omitting this field during creation means no configuration is applied. During an update, omitting this top-level field retains the original configuration, and passing null removes the health check.</p>
              */
             public Builder healthCheck(HealthCheck healthCheck) {
                 this.healthCheck = healthCheck;
@@ -2742,7 +2742,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The agent log delivery configuration. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify whether the logs are delivered properly.</p>
+             * <p>The agent log delivery configuration. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify whether logs are delivered normally.</p>
              */
             public Builder logging(Logging logging) {
                 this.logging = logging;
@@ -2750,7 +2750,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The name of the custom code or image agent. The length is 1 to 128 characters after leading and trailing spaces are removed. The name must be unique within the same workspace. If omitted, the original value is retained. It cannot be <code>null</code> or an empty string.</p>
+             * <p>The name of the custom code or image agent. The length is 1 to 128 characters after leading and trailing spaces are removed. The name must be unique within the same workspace. If omitted, the original value is retained. It cannot be null or a blank name.</p>
              * 
              * <strong>example:</strong>
              * <p>my-custom-agent</p>
@@ -2761,7 +2761,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The network access configuration of the agent. When this object is provided, omitted access items are treated as allowed. The actual accessible range is still restricted by the workspace network configuration. To retain the original restrictions during an update, specify both accessInternet and accessVpc.</p>
+             * <p>The network access configuration of the agent. When this object is provided, omitted access items are treated as allowed. The actual accessible range is still limited by the network configuration of the workspace. To retain the original restrictions during an update, specify both accessInternet and accessVpc.</p>
              */
             public Builder network(Network network) {
                 this.network = network;
@@ -2777,7 +2777,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. During an update, this list is replaced entirely. Pass an empty array to clear the mounts.</p>
+             * <p>The list of OSS directory mounts. The total number of items combined with agenticFsMounts cannot exceed 10. During an update, this list is replaced entirely. Pass an empty array [] to clear the mounts.</p>
              */
             public Builder ossMounts(java.util.List<OssMounts> ossMounts) {
                 this.ossMounts = ossMounts;
@@ -2804,7 +2804,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>The runtime configuration. If the entire object is omitted, the original configuration is retained. If this object is provided, you must specify both compute and sessionPolicy. Omitted fields in hpa use default values.</p>
+             * <p>The runtime configuration. If the entire object is omitted, the original configuration is retained. If this object is provided, specify compute and sessionPolicy at the same time. Omitted fields in hpa use default values.</p>
              */
             public Builder runtime(Runtime runtime) {
                 this.runtime = runtime;
@@ -2812,7 +2812,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>If omitted during an update, the original value is retained. Explicitly set to <code>true</code> or <code>false</code>. The system does not automatically default to <code>false</code>. New contracts reject <code>null</code> and invalid types. Existing compatibility endpoints are handled according to migration agreements.</p>
+             * <p>Specifies whether to use the image cache. If not passed during an update, the original value is retained. Explicit true or false settings do not automatically default to false. The new contract rejects null and invalid types. Existing compatible endpoints are processed according to migration agreements.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -2823,7 +2823,7 @@ public class UpdateCustomAgentRequest extends Request {
             }
 
             /**
-             * <p>省略时保留原值。true 表示挂载当前工作空间配置的平台或私有 OSS，false 表示关闭挂载并保留已存文件。配置随相应版本部署生效。</p>
+             * <p>Specifies whether to mount workspace storage. If omitted, the original value is retained. A value of true indicates that the platform or private OSS configured for the current workspace is mounted. A value of false indicates that mounting is disabled and existing files are retained. The configuration takes effect when the corresponding version is deployed.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

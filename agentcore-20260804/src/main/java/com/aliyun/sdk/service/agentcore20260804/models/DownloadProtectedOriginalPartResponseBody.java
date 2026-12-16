@@ -119,7 +119,7 @@ public class DownloadProtectedOriginalPartResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Returns SUCCESS if the request succeeds, or the corresponding error code if the request fails.</p>
+         * <p>Returns SUCCESS if the request is successful, or the corresponding error code if the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -130,7 +130,7 @@ public class DownloadProtectedOriginalPartResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The bytes unsealed after the current authentication. Do not cache responses for original files.</p>
+         * <p>The bytes unsealed after the current authentication. Responses containing the original file must not be cached.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -149,7 +149,7 @@ public class DownloadProtectedOriginalPartResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The processing result of the request. If the request fails, you can check the cause based on the code.</p>
+         * <p>The result of the request. If the request fails, refer to the code for the cause.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -160,7 +160,7 @@ public class DownloadProtectedOriginalPartResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. Provide this ID when you troubleshoot issues.</p>
+         * <p>The unique identifier of the request. Provide this ID when troubleshooting issues.</p>
          * 
          * <strong>example:</strong>
          * <p>A4B61D85-7B55-4CE2-A1AC-117D60F34026</p>
@@ -340,7 +340,7 @@ public class DownloadProtectedOriginalPartResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file name used by the caller when saving the file.</p>
+             * <p>The name used to save the original file.</p>
              * 
              * <strong>example:</strong>
              * <p>guide.txt</p>
@@ -373,7 +373,7 @@ public class DownloadProtectedOriginalPartResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of parts calculated based on 4 MiB per part. The last part can be smaller.</p>
+             * <p>Calculated based on a part size of 4 MiB. The last part can be smaller.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -384,7 +384,7 @@ public class DownloadProtectedOriginalPartResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sequence number of the part. Valid values: 1 to 13.</p>
+             * <p>The part number, starting from 1. A maximum of 13 parts are supported.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

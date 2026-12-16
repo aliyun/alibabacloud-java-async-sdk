@@ -111,7 +111,7 @@ public class CreateManagedAgentRequest extends Request {
         }
 
         /**
-         * <p>The reserved query parameter. The backend does not currently provide idempotency guarantees such as deduplication or result recovery based on this token.</p>
+         * <p>The reserved query parameter. The backend currently does not provide idempotency guarantees for deduplication or restoring original acceptance results based on this identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>client-token-1</p>
@@ -208,7 +208,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.</p>
+             * <p>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.</p>
              * 
              * <strong>example:</strong>
              * <p>/mnt/agenticfs/data</p>
@@ -219,7 +219,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The existing non-empty relative directory under the access point. This parameter is required and validated by the backend for each mount item. The root directory, absolute paths, and parent directory segments are not allowed.</p>
+             * <p>The existing non-empty relative directory under the access point. This parameter is required for each mount item and validated by the backend. Root directories, absolute paths, and parent directory segments are not allowed.</p>
              * 
              * <strong>example:</strong>
              * <p>workspace/data</p>
@@ -230,7 +230,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent the read-only policy of a RAM role.</p>
+             * <p>Specifies whether the mount is read-only. If omitted, the default value is false. This does not represent a RAM role read-only policy.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -241,7 +241,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The access point domain name. This parameter is required and validated by the backend for each mount item. The value cannot contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.</p>
+             * <p>The domain name of the access point. This parameter is required for each mount item and validated by the backend. It must not include the protocol, port, or path. Use the DomainName value from the NAS ListAccessPoints response.</p>
              * 
              * <strong>example:</strong>
              * <p>ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com</p>
@@ -311,7 +311,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the context resource in the current workspace.</p>
+             * <p>The context resource ID in the current workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>kb-example</p>
@@ -423,6 +423,631 @@ public class CreateManagedAgentRequest extends Request {
      *
      * <p>CreateManagedAgentRequest</p>
      */
+    public static class TimePoints extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("maxInstances")
+        @com.aliyun.core.annotation.Validation(maximum = 100, minimum = 1)
+        private Integer maxInstances;
+
+        @com.aliyun.core.annotation.NameInMap("minInstances")
+        @com.aliyun.core.annotation.Validation(maximum = 100)
+        private Integer minInstances;
+
+        @com.aliyun.core.annotation.NameInMap("monthDays")
+        private java.util.List<Integer> monthDays;
+
+        @com.aliyun.core.annotation.NameInMap("time")
+        private String time;
+
+        @com.aliyun.core.annotation.NameInMap("weekdays")
+        private java.util.List<Integer> weekdays;
+
+        private TimePoints(Builder builder) {
+            this.maxInstances = builder.maxInstances;
+            this.minInstances = builder.minInstances;
+            this.monthDays = builder.monthDays;
+            this.time = builder.time;
+            this.weekdays = builder.weekdays;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static TimePoints create() {
+            return builder().build();
+        }
+
+        /**
+         * @return maxInstances
+         */
+        public Integer getMaxInstances() {
+            return this.maxInstances;
+        }
+
+        /**
+         * @return minInstances
+         */
+        public Integer getMinInstances() {
+            return this.minInstances;
+        }
+
+        /**
+         * @return monthDays
+         */
+        public java.util.List<Integer> getMonthDays() {
+            return this.monthDays;
+        }
+
+        /**
+         * @return time
+         */
+        public String getTime() {
+            return this.time;
+        }
+
+        /**
+         * @return weekdays
+         */
+        public java.util.List<Integer> getWeekdays() {
+            return this.weekdays;
+        }
+
+        public static final class Builder {
+            private Integer maxInstances; 
+            private Integer minInstances; 
+            private java.util.List<Integer> monthDays; 
+            private String time; 
+            private java.util.List<Integer> weekdays; 
+
+            private Builder() {
+            } 
+
+            private Builder(TimePoints model) {
+                this.maxInstances = model.maxInstances;
+                this.minInstances = model.minInstances;
+                this.monthDays = model.monthDays;
+                this.time = model.time;
+                this.weekdays = model.weekdays;
+            } 
+
+            /**
+             * <p>The target maximum number of instances.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
+             */
+            public Builder maxInstances(Integer maxInstances) {
+                this.maxInstances = maxInstances;
+                return this;
+            }
+
+            /**
+             * <p>The target minimum number of instances.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder minInstances(Integer minInstances) {
+                this.minInstances = minInstances;
+                return this;
+            }
+
+            /**
+             * <p>The day of month list.</p>
+             */
+            public Builder monthDays(java.util.List<Integer> monthDays) {
+                this.monthDays = monthDays;
+                return this;
+            }
+
+            /**
+             * <p>The trigger time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>09:00:00</p>
+             */
+            public Builder time(String time) {
+                this.time = time;
+                return this;
+            }
+
+            /**
+             * <p>The weekday list.</p>
+             */
+            public Builder weekdays(java.util.List<Integer> weekdays) {
+                this.weekdays = weekdays;
+                return this;
+            }
+
+            public TimePoints build() {
+                return new TimePoints(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateManagedAgentRequest} extends {@link TeaModel}
+     *
+     * <p>CreateManagedAgentRequest</p>
+     */
+    public static class Policies extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("endTime")
+        private String endTime;
+
+        @com.aliyun.core.annotation.NameInMap("id")
+        private String id;
+
+        @com.aliyun.core.annotation.NameInMap("priority")
+        private Integer priority;
+
+        @com.aliyun.core.annotation.NameInMap("repeat")
+        private String repeat;
+
+        @com.aliyun.core.annotation.NameInMap("startTime")
+        private String startTime;
+
+        @com.aliyun.core.annotation.NameInMap("timePoints")
+        private java.util.List<TimePoints> timePoints;
+
+        @com.aliyun.core.annotation.NameInMap("timeZone")
+        private String timeZone;
+
+        @com.aliyun.core.annotation.NameInMap("validity")
+        private String validity;
+
+        private Policies(Builder builder) {
+            this.endTime = builder.endTime;
+            this.id = builder.id;
+            this.priority = builder.priority;
+            this.repeat = builder.repeat;
+            this.startTime = builder.startTime;
+            this.timePoints = builder.timePoints;
+            this.timeZone = builder.timeZone;
+            this.validity = builder.validity;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Policies create() {
+            return builder().build();
+        }
+
+        /**
+         * @return endTime
+         */
+        public String getEndTime() {
+            return this.endTime;
+        }
+
+        /**
+         * @return id
+         */
+        public String getId() {
+            return this.id;
+        }
+
+        /**
+         * @return priority
+         */
+        public Integer getPriority() {
+            return this.priority;
+        }
+
+        /**
+         * @return repeat
+         */
+        public String getRepeat() {
+            return this.repeat;
+        }
+
+        /**
+         * @return startTime
+         */
+        public String getStartTime() {
+            return this.startTime;
+        }
+
+        /**
+         * @return timePoints
+         */
+        public java.util.List<TimePoints> getTimePoints() {
+            return this.timePoints;
+        }
+
+        /**
+         * @return timeZone
+         */
+        public String getTimeZone() {
+            return this.timeZone;
+        }
+
+        /**
+         * @return validity
+         */
+        public String getValidity() {
+            return this.validity;
+        }
+
+        public static final class Builder {
+            private String endTime; 
+            private String id; 
+            private Integer priority; 
+            private String repeat; 
+            private String startTime; 
+            private java.util.List<TimePoints> timePoints; 
+            private String timeZone; 
+            private String validity; 
+
+            private Builder() {
+            } 
+
+            private Builder(Policies model) {
+                this.endTime = model.endTime;
+                this.id = model.id;
+                this.priority = model.priority;
+                this.repeat = model.repeat;
+                this.startTime = model.startTime;
+                this.timePoints = model.timePoints;
+                this.timeZone = model.timeZone;
+                this.validity = model.validity;
+            } 
+
+            /**
+             * <p>The validity end time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-12-01T00:00:00</p>
+             */
+            public Builder endTime(String endTime) {
+                this.endTime = endTime;
+                return this;
+            }
+
+            /**
+             * <p>The policy identifier.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>policy-weekday</p>
+             */
+            public Builder id(String id) {
+                this.id = id;
+                return this;
+            }
+
+            /**
+             * <p>The policy priority.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
+             */
+            public Builder priority(Integer priority) {
+                this.priority = priority;
+                return this;
+            }
+
+            /**
+             * <p>The repeat cycle.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>weekly</p>
+             */
+            public Builder repeat(String repeat) {
+                this.repeat = repeat;
+                return this;
+            }
+
+            /**
+             * <p>The validity start time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-11-01T00:00:00</p>
+             */
+            public Builder startTime(String startTime) {
+                this.startTime = startTime;
+                return this;
+            }
+
+            /**
+             * <p>The cycle trigger time points.</p>
+             */
+            public Builder timePoints(java.util.List<TimePoints> timePoints) {
+                this.timePoints = timePoints;
+                return this;
+            }
+
+            /**
+             * <p>The policy time zone.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Asia/Shanghai</p>
+             */
+            public Builder timeZone(String timeZone) {
+                this.timeZone = timeZone;
+                return this;
+            }
+
+            /**
+             * <p>The policy validity period type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>range</p>
+             */
+            public Builder validity(String validity) {
+                this.validity = validity;
+                return this;
+            }
+
+            public Policies build() {
+                return new Policies(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateManagedAgentRequest} extends {@link TeaModel}
+     *
+     * <p>CreateManagedAgentRequest</p>
+     */
+    public static class DynamicPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("enabled")
+        private Boolean enabled;
+
+        @com.aliyun.core.annotation.NameInMap("policies")
+        private java.util.List<Policies> policies;
+
+        private DynamicPolicy(Builder builder) {
+            this.enabled = builder.enabled;
+            this.policies = builder.policies;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static DynamicPolicy create() {
+            return builder().build();
+        }
+
+        /**
+         * @return enabled
+         */
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        /**
+         * @return policies
+         */
+        public java.util.List<Policies> getPolicies() {
+            return this.policies;
+        }
+
+        public static final class Builder {
+            private Boolean enabled; 
+            private java.util.List<Policies> policies; 
+
+            private Builder() {
+            } 
+
+            private Builder(DynamicPolicy model) {
+                this.enabled = model.enabled;
+                this.policies = model.policies;
+            } 
+
+            /**
+             * <p>Specifies whether to enable the dynamic policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder enabled(Boolean enabled) {
+                this.enabled = enabled;
+                return this;
+            }
+
+            /**
+             * <p>The complete dynamic policy list.</p>
+             */
+            public Builder policies(java.util.List<Policies> policies) {
+                this.policies = policies;
+                return this;
+            }
+
+            public DynamicPolicy build() {
+                return new DynamicPolicy(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateManagedAgentRequest} extends {@link TeaModel}
+     *
+     * <p>CreateManagedAgentRequest</p>
+     */
+    public static class DefaultEndpointElasticityPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("dynamicPolicy")
+        private DynamicPolicy dynamicPolicy;
+
+        @com.aliyun.core.annotation.NameInMap("enabled")
+        private Boolean enabled;
+
+        @com.aliyun.core.annotation.NameInMap("maxSandboxCount")
+        @com.aliyun.core.annotation.Validation(maximum = 100)
+        private Integer maxSandboxCount;
+
+        @com.aliyun.core.annotation.NameInMap("minIdleSessions")
+        private Integer minIdleSessions;
+
+        @com.aliyun.core.annotation.NameInMap("minSandboxCount")
+        @com.aliyun.core.annotation.Validation(maximum = 100)
+        private Integer minSandboxCount;
+
+        @com.aliyun.core.annotation.NameInMap("scalingMode")
+        private String scalingMode;
+
+        private DefaultEndpointElasticityPolicy(Builder builder) {
+            this.dynamicPolicy = builder.dynamicPolicy;
+            this.enabled = builder.enabled;
+            this.maxSandboxCount = builder.maxSandboxCount;
+            this.minIdleSessions = builder.minIdleSessions;
+            this.minSandboxCount = builder.minSandboxCount;
+            this.scalingMode = builder.scalingMode;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static DefaultEndpointElasticityPolicy create() {
+            return builder().build();
+        }
+
+        /**
+         * @return dynamicPolicy
+         */
+        public DynamicPolicy getDynamicPolicy() {
+            return this.dynamicPolicy;
+        }
+
+        /**
+         * @return enabled
+         */
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        /**
+         * @return maxSandboxCount
+         */
+        public Integer getMaxSandboxCount() {
+            return this.maxSandboxCount;
+        }
+
+        /**
+         * @return minIdleSessions
+         */
+        public Integer getMinIdleSessions() {
+            return this.minIdleSessions;
+        }
+
+        /**
+         * @return minSandboxCount
+         */
+        public Integer getMinSandboxCount() {
+            return this.minSandboxCount;
+        }
+
+        /**
+         * @return scalingMode
+         */
+        public String getScalingMode() {
+            return this.scalingMode;
+        }
+
+        public static final class Builder {
+            private DynamicPolicy dynamicPolicy; 
+            private Boolean enabled; 
+            private Integer maxSandboxCount; 
+            private Integer minIdleSessions; 
+            private Integer minSandboxCount; 
+            private String scalingMode; 
+
+            private Builder() {
+            } 
+
+            private Builder(DefaultEndpointElasticityPolicy model) {
+                this.dynamicPolicy = model.dynamicPolicy;
+                this.enabled = model.enabled;
+                this.maxSandboxCount = model.maxSandboxCount;
+                this.minIdleSessions = model.minIdleSessions;
+                this.minSandboxCount = model.minSandboxCount;
+                this.scalingMode = model.scalingMode;
+            } 
+
+            /**
+             * <p>The dynamic policy configuration.</p>
+             */
+            public Builder dynamicPolicy(DynamicPolicy dynamicPolicy) {
+                this.dynamicPolicy = dynamicPolicy;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to enable the automatic elasticity mode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder enabled(Boolean enabled) {
+                this.enabled = enabled;
+                return this;
+            }
+
+            /**
+             * <p>The reserved maximum number of base instances.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
+             */
+            public Builder maxSandboxCount(Integer maxSandboxCount) {
+                this.maxSandboxCount = maxSandboxCount;
+                return this;
+            }
+
+            /**
+             * <p>The minimum number of idle sessions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder minIdleSessions(Integer minIdleSessions) {
+                this.minIdleSessions = minIdleSessions;
+                return this;
+            }
+
+            /**
+             * <p>The reserved minimum number of base instances.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder minSandboxCount(Integer minSandboxCount) {
+                this.minSandboxCount = minSandboxCount;
+                return this;
+            }
+
+            /**
+             * <p>The endpoint elasticity type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SESSION_WATERLINE</p>
+             */
+            public Builder scalingMode(String scalingMode) {
+                this.scalingMode = scalingMode;
+                return this;
+            }
+
+            public DefaultEndpointElasticityPolicy build() {
+                return new DefaultEndpointElasticityPolicy(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateManagedAgentRequest} extends {@link TeaModel}
+     *
+     * <p>CreateManagedAgentRequest</p>
+     */
     public static class CredentialReferences extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("credentialId")
         @com.aliyun.core.annotation.Validation(required = true)
@@ -458,7 +1083,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the credential.</p>
+             * <p>The credential ID.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -689,7 +1314,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The account key record ID in the qodercli connector. You can query the ID by calling the ListConnectors operation. This parameter does not represent the original key. This parameter can be omitted if only one record exists, but must be specified if multiple records exist. Do not specify this parameter for qwenpaw.</p>
+             * <p>The ID of the account key record in the qodercli connector. You can query this ID by calling the ListConnectors operation. This is not the original key. If there is only one record, this parameter can be omitted. If there are multiple records, this parameter is required. Do not specify this parameter for qwenpaw.</p>
              * 
              * <strong>example:</strong>
              * <p>key-example</p>
@@ -778,7 +1403,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The runtime framework type. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.</p>
+             * <p>The type of the runtime framework. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.</p>
              * 
              * <strong>example:</strong>
              * <p>qodercli</p>
@@ -835,7 +1460,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, the value is unspecified, which is not equivalent to false.</p>
+             * <p>Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -892,7 +1517,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The optional agent question configuration. An empty object or null is allowed. The default value of enabled is not automatically populated.</p>
+             * <p>The optional agent question configuration. An empty object or null is allowed. The default value of <code>enabled</code> is not automatically populated.</p>
              */
             public Builder askUser(AskUser askUser) {
                 this.askUser = askUser;
@@ -985,7 +1610,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable the token quota. If this parameter is not specified, the default value is true. A value of false indicates that the quota is disabled and existing quota rules are deleted.</p>
+             * <p>Specifies whether to enable the token quota. If not specified, the default value is true. If set to false, the quota is disabled and existing quota rules are deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -996,7 +1621,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The quota limit type. This parameter is required and validated by the backend when the quota is enabled. Fixed value: token.</p>
+             * <p>The type of the quota limit. This parameter is required and validated by the backend when the quota is enabled. Valid value: token.</p>
              * 
              * <strong>example:</strong>
              * <p>token</p>
@@ -1115,7 +1740,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>For qwenpaw, set this parameter to the workspace model connection ID. For qodercli, set this parameter to the available model identifier returned by the ListConnectorModels operation.</p>
+             * <p>For qwenpaw, use the workspace model connection ID. For qodercli, use the available model identifier returned by ListConnectorModels.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1127,7 +1752,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>For qwenpaw, set this parameter to the name of the upstream model created under the model connection. This parameter is required. For qodercli, this parameter can be omitted.</p>
+             * <p>For qwenpaw, use the name of the upstream model created under the model connection. This parameter is required for qwenpaw. For qodercli, this parameter can be omitted.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen-max</p>
@@ -1138,7 +1763,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The model token quota configuration. If this parameter is not passed, no quota is configured.</p>
+             * <p>The model token quota configuration. If this parameter is not provided, no quota is configured.</p>
              */
             public Builder quota(Quota quota) {
                 this.quota = quota;
@@ -1203,7 +1828,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to allow access to the Internet.</p>
+             * <p>Specifies whether to allow Internet access.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1260,7 +1885,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to allow access to the VPC.</p>
+             * <p>Specifies whether to allow VPC access.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1442,7 +2067,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.</p>
+             * <p>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.</p>
              * 
              * <strong>example:</strong>
              * <p>/mnt/oss/datasets</p>
@@ -1464,7 +2089,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the mount is read-only. Default value: false.</p>
+             * <p>Specifies whether to mount the directory as read-only. Default value: false.</p>
              */
             public Builder readOnly(Boolean readOnly) {
                 this.readOnly = readOnly;
@@ -1624,7 +2249,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The compute specifications.</p>
+             * <p>The compute specification.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1859,7 +2484,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The type of the session policy.</p>
+             * <p>The session policy type.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1954,7 +2579,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The elastic scaling and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa object or omit the entire runtime object.</p>
+             * <p>The elasticity and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa or omit the entire runtime.</p>
              */
             public Builder hpa(Hpa hpa) {
                 this.hpa = hpa;
@@ -2030,7 +2655,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The type of the version selector.</p>
+             * <p>The type of the version selector. Valid values: LABEL (select by tag) and VERSION (select by specific version).</p>
              * 
              * <strong>example:</strong>
              * <p>LABEL</p>
@@ -2041,7 +2666,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.</p>
+             * <p>The value of the selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.</p>
              * 
              * <strong>example:</strong>
              * <p>latest</p>
@@ -2150,7 +2775,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The source type of the skill.</p>
+             * <p>The source type of the skill. Valid values: REFERENCE (references the AI Registry) and STATIC (statically provided with the package).</p>
              * 
              * <strong>example:</strong>
              * <p>REFERENCE</p>
@@ -2161,7 +2786,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The skill version field for backward compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this field in combination with sourceType.</p>
+             * <p>The skill version field for compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this parameter in combination with sourceType.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>
@@ -2427,7 +3052,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The name of the template in the AI Registry.</p>
+             * <p>The name of the template in the AI registry.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2439,7 +3064,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The version of the template in the AI Registry.</p>
+             * <p>The version of the template in the AI registry.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>
@@ -2496,7 +3121,7 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             /**
-             * <p>The AI Registry template configuration.</p>
+             * <p>The AI registry template configuration.</p>
              */
             public Builder aiRegistry(AiRegistry aiRegistry) {
                 this.aiRegistry = aiRegistry;
@@ -2614,6 +3239,9 @@ public class CreateManagedAgentRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("contextConfiguration")
         private ContextConfiguration contextConfiguration;
 
+        @com.aliyun.core.annotation.NameInMap("defaultEndpointElasticityPolicy")
+        private DefaultEndpointElasticityPolicy defaultEndpointElasticityPolicy;
+
         @com.aliyun.core.annotation.NameInMap("description")
         private String description;
 
@@ -2667,6 +3295,7 @@ public class CreateManagedAgentRequest extends Request {
             this.accessScope = builder.accessScope;
             this.agenticFsMounts = builder.agenticFsMounts;
             this.contextConfiguration = builder.contextConfiguration;
+            this.defaultEndpointElasticityPolicy = builder.defaultEndpointElasticityPolicy;
             this.description = builder.description;
             this.environment = builder.environment;
             this.harness = builder.harness;
@@ -2718,6 +3347,13 @@ public class CreateManagedAgentRequest extends Request {
          */
         public ContextConfiguration getContextConfiguration() {
             return this.contextConfiguration;
+        }
+
+        /**
+         * @return defaultEndpointElasticityPolicy
+         */
+        public DefaultEndpointElasticityPolicy getDefaultEndpointElasticityPolicy() {
+            return this.defaultEndpointElasticityPolicy;
         }
 
         /**
@@ -2830,6 +3466,7 @@ public class CreateManagedAgentRequest extends Request {
             private String accessScope; 
             private java.util.List<AgenticFsMounts> agenticFsMounts; 
             private ContextConfiguration contextConfiguration; 
+            private DefaultEndpointElasticityPolicy defaultEndpointElasticityPolicy; 
             private String description; 
             private Environment environment; 
             private Harness harness; 
@@ -2854,6 +3491,7 @@ public class CreateManagedAgentRequest extends Request {
                 this.accessScope = model.accessScope;
                 this.agenticFsMounts = model.agenticFsMounts;
                 this.contextConfiguration = model.contextConfiguration;
+                this.defaultEndpointElasticityPolicy = model.defaultEndpointElasticityPolicy;
                 this.description = model.description;
                 this.environment = model.environment;
                 this.harness = model.harness;
@@ -2894,7 +3532,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in an access point to the agent runtime instance. This is the list of AgenticFS directory mounts. The total number of AgenticFS mounts and ossMounts cannot exceed 10. If this parameter is omitted or set to [] during creation, no mounts are configured. If this parameter is omitted during an update, the existing mounts are retained. If this parameter is set to [], the mounts are cleared. Null is not accepted.</p>
+             * <p>The NAS storage mount configuration. Currently supports the AgenticFS type, which is used to mount file directories from access points to agent runtime instances. This is a list of AgenticFS directory mounts. The total number of AgenticFS and OSS mounts cannot exceed 10. If omitted or set to [] during creation, no mounts are configured. If omitted during an update, the existing mounts are retained. If set to [] during an update, the mounts are cleared. Null is not accepted.</p>
              */
             public Builder agenticFsMounts(java.util.List<AgenticFsMounts> agenticFsMounts) {
                 this.agenticFsMounts = agenticFsMounts;
@@ -2906,6 +3544,14 @@ public class CreateManagedAgentRequest extends Request {
              */
             public Builder contextConfiguration(ContextConfiguration contextConfiguration) {
                 this.contextConfiguration = contextConfiguration;
+                return this;
+            }
+
+            /**
+             * <p>The initial elastic policy of the default endpoint.</p>
+             */
+            public Builder defaultEndpointElasticityPolicy(DefaultEndpointElasticityPolicy defaultEndpointElasticityPolicy) {
+                this.defaultEndpointElasticityPolicy = defaultEndpointElasticityPolicy;
                 return this;
             }
 
@@ -2929,7 +3575,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The runtime framework object. If this parameter is omitted, qwenpaw is used by default. Valid values: qwenpaw and qodercli. The type cannot be changed after creation.</p>
+             * <p>The runtime framework object. If omitted, the default value is qwenpaw. Supported values are qwenpaw and qodercli. The type cannot be changed after creation.</p>
              */
             public Builder harness(Harness harness) {
                 this.harness = harness;
@@ -2937,7 +3583,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The optional human-in-the-loop (HITL) configuration. You can set hitl.askUser.enabled to specify whether to allow the agent to ask questions. Valid values: true and false. If hitl is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.</p>
+             * <p>The optional human-in-the-loop (HITL) configuration. You can set <code>hitl.askUser.enabled</code> to specify whether to allow the agent to ask questions. Valid values: true and false. If <code>hitl</code> is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.</p>
              */
             public Builder hitl(Hitl hitl) {
                 this.hitl = hitl;
@@ -2985,7 +3631,7 @@ public class CreateManagedAgentRequest extends Request {
             }
 
             /**
-             * <p>The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. Updates replace the entire list. Pass an empty array [] to clear the list.</p>
+             * <p>The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. During an update, this list is replaced entirely. Pass an empty array [] to clear the list.</p>
              */
             public Builder ossMounts(java.util.List<OssMounts> ossMounts) {
                 this.ossMounts = ossMounts;

@@ -102,7 +102,7 @@ public class UpdateWorkspaceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the workspace.</p>
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class UpdateWorkspaceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the workspace resides.</p>
+         * <p>The region ID of the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -137,7 +137,7 @@ public class UpdateWorkspaceRequest extends Request {
         }
 
         /**
-         * <p>The client token used to ensure idempotence.</p>
+         * <p>The client idempotency token.</p>
          * 
          * <strong>example:</strong>
          * <p>workspace-update-20260805-001</p>
@@ -162,8 +162,14 @@ public class UpdateWorkspaceRequest extends Request {
      * <p>UpdateWorkspaceRequest</p>
      */
     public static class Vpc extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("egressSecurityGroupId")
+        private String egressSecurityGroupId;
+
         @com.aliyun.core.annotation.NameInMap("enabled")
         private Boolean enabled;
+
+        @com.aliyun.core.annotation.NameInMap("ingressSecurityGroupId")
+        private String ingressSecurityGroupId;
 
         @com.aliyun.core.annotation.NameInMap("vSwitchIds")
         private java.util.List<String> vSwitchIds;
@@ -172,7 +178,9 @@ public class UpdateWorkspaceRequest extends Request {
         private String vpcId;
 
         private Vpc(Builder builder) {
+            this.egressSecurityGroupId = builder.egressSecurityGroupId;
             this.enabled = builder.enabled;
+            this.ingressSecurityGroupId = builder.ingressSecurityGroupId;
             this.vSwitchIds = builder.vSwitchIds;
             this.vpcId = builder.vpcId;
         }
@@ -186,10 +194,24 @@ public class UpdateWorkspaceRequest extends Request {
         }
 
         /**
+         * @return egressSecurityGroupId
+         */
+        public String getEgressSecurityGroupId() {
+            return this.egressSecurityGroupId;
+        }
+
+        /**
          * @return enabled
          */
         public Boolean getEnabled() {
             return this.enabled;
+        }
+
+        /**
+         * @return ingressSecurityGroupId
+         */
+        public String getIngressSecurityGroupId() {
+            return this.ingressSecurityGroupId;
         }
 
         /**
@@ -207,7 +229,9 @@ public class UpdateWorkspaceRequest extends Request {
         }
 
         public static final class Builder {
+            private String egressSecurityGroupId; 
             private Boolean enabled; 
+            private String ingressSecurityGroupId; 
             private java.util.List<String> vSwitchIds; 
             private String vpcId; 
 
@@ -215,10 +239,23 @@ public class UpdateWorkspaceRequest extends Request {
             } 
 
             private Builder(Vpc model) {
+                this.egressSecurityGroupId = model.egressSecurityGroupId;
                 this.enabled = model.enabled;
+                this.ingressSecurityGroupId = model.ingressSecurityGroupId;
                 this.vSwitchIds = model.vSwitchIds;
                 this.vpcId = model.vpcId;
             } 
+
+            /**
+             * <p>The updated egress security group ID. If not specified, the current egress security group is retained. If a target security group ID is specified, the egress security group is changed to the specified one. The system verifies that the security group exists and matches the tenant, region, and current VPC of the workspace. Otherwise, InvalidParameter is returned. This parameter only processes egress security group changes for the current VPC. There is no restore-to-default operation for the egress direction.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sg-bp1234567890</p>
+             */
+            public Builder egressSecurityGroupId(String egressSecurityGroupId) {
+                this.egressSecurityGroupId = egressSecurityGroupId;
+                return this;
+            }
 
             /**
              * <p>Specifies whether to enable VPC networking.</p>
@@ -228,6 +265,17 @@ public class UpdateWorkspaceRequest extends Request {
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
+                return this;
+            }
+
+            /**
+             * <p>The updated ingress security group ID. If not specified, the current ingress security group is retained. If a target security group ID is specified, the ingress security group is changed to the specified one. The system verifies that the security group exists and matches the tenant, region, and current VPC of the workspace. Otherwise, InvalidParameter is returned. This parameter only processes ingress security group changes for the current VPC.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sg-bp1234567890</p>
+             */
+            public Builder ingressSecurityGroupId(String ingressSecurityGroupId) {
+                this.ingressSecurityGroupId = ingressSecurityGroupId;
                 return this;
             }
 
@@ -336,7 +384,7 @@ public class UpdateWorkspaceRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable private ingress access. A VPC must be bound when this feature is enabled. If this parameter is not specified, the original value is retained.</p>
+             * <p>Specifies whether to enable private network ingress. A VPC must be bound when this feature is enabled. If not specified, the original value is retained.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -347,7 +395,7 @@ public class UpdateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to allow public egress access from the platform. If this parameter is not specified, the original value is retained. Disabling this feature asynchronously cascades to disable the public network switch for agents. Re-enabling this feature does not automatically restore the agent switch. This parameter only controls the use of the platform public egress endpoint for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress endpoints, or the public egress endpoint of the user VPC.</p>
+             * <p>If not specified, the original value is retained. Disabling this feature asynchronously cascades to disable the public network switch for agents. Re-enabling it does not automatically restore the agent switch. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -358,7 +406,7 @@ public class UpdateWorkspaceRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to allow public ingress access. If this parameter is not specified, the original value is retained. This parameter can be modified together with PublicEgressEnabled in the same request and takes effect asynchronously through a unified task. After this feature is disabled, the public ingress endpoints of all agent endpoints in the workspace are closed. After this feature is re-enabled, the original public ingress endpoints are restored. INNER_DIRECT and user VPC ingress endpoints are not affected. Collaboration and Element Web ingress endpoints are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled. The network configuration is validated based on the merged result of the existing configuration and the current request. If the existing VPC configuration remains enabled, you can submit only publicIngressEnabled=false without resubmitting the VPC configuration.</p>
+             * <p>If not specified, the original value is retained. This parameter can be modified together with PublicEgressEnabled in the same request and takes effect asynchronously through a unified task. When disabled, the public network ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public network ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. When set to false, the workspace VPC must be enabled. Validation is performed based on the merged network configuration of the existing configuration and the current request. If the existing VPC configuration remains enabled, you can submit only publicIngressEnabled=false without resubmitting the VPC configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

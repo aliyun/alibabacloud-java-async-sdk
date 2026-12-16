@@ -105,7 +105,7 @@ public class UploadProtectedOriginalPartRequest extends Request {
         } 
 
         /**
-         * <p>由 Magic 从可信网关调用身份解析 tenantId 并校验工作空间归属；知识库在该租户及工作空间内创建或访问，不能仅凭 knowledgeBaseId 跨租户查询。</p>
+         * <p>Magic resolves the tenant ID and verifies workspace ownership by calling the identity service from a trusted gateway. The knowledge base is created or accessed within this tenant and workspace. You cannot perform cross-tenant queries by using only the knowledge base ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class UploadProtectedOriginalPartRequest extends Request {
         }
 
         /**
-         * <p>资产所属知识库。</p>
+         * <p>The ID of the knowledge base to which the asset belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class UploadProtectedOriginalPartRequest extends Request {
         }
 
         /**
-         * <p>绑定在当前知识库的原件资产 ID。上传重试复用同一个 ID。</p>
+         * <p>The ID of the original file asset bound to the current knowledge base. The same ID is reused for upload retries.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class UploadProtectedOriginalPartRequest extends Request {
         }
 
         /**
-         * <p>每片 4 MiB，末片可小于 4 MiB。同一资产 ID 和文件校验值可以乱序上传和重试。</p>
+         * <p>Each part is 4 MiB in size, except for the last part, which can be smaller than 4 MiB. Parts with the same asset ID and file checksum can be uploaded out of order and retried.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(UploadProtectedOriginalPartRequestBody body) {
@@ -258,7 +258,7 @@ public class UploadProtectedOriginalPartRequest extends Request {
             } 
 
             /**
-             * <p>当前分片原始字节的标准 Base64 编码。</p>
+             * <p>The standard Base64-encoded string of the raw bytes of the current part.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -270,7 +270,7 @@ public class UploadProtectedOriginalPartRequest extends Request {
             }
 
             /**
-             * <p>完整文件原始字节的 SHA-256，64 位小写十六进制。</p>
+             * <p>The SHA-256 hash of the raw bytes of the complete file, represented as a 64-character lowercase hexadecimal string.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -282,7 +282,7 @@ public class UploadProtectedOriginalPartRequest extends Request {
             }
 
             /**
-             * <p>解码后的总字节数，范围为 1 至 52428800。</p>
+             * <p>The total number of bytes after decoding. Valid values: 1 to 52428800.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -294,7 +294,7 @@ public class UploadProtectedOriginalPartRequest extends Request {
             }
 
             /**
-             * <p>从 1 开始，最多 13 片。</p>
+             * <p>The sequence number of the part, starting from 1. A maximum of 13 parts are supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -306,7 +306,7 @@ public class UploadProtectedOriginalPartRequest extends Request {
             }
 
             /**
-             * <p>本片原始字节的 SHA-256，64 位小写十六进制。</p>
+             * <p>The SHA-256 hash of the raw bytes of the current part, represented as a 64-character lowercase hexadecimal string.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

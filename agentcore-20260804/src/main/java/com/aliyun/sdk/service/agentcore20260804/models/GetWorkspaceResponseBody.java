@@ -194,8 +194,14 @@ public class GetWorkspaceResponseBody extends TeaModel {
      * <p>GetWorkspaceResponseBody</p>
      */
     public static class Vpc extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("egressSecurityGroupId")
+        private String egressSecurityGroupId;
+
         @com.aliyun.core.annotation.NameInMap("enabled")
         private Boolean enabled;
+
+        @com.aliyun.core.annotation.NameInMap("ingressSecurityGroupId")
+        private String ingressSecurityGroupId;
 
         @com.aliyun.core.annotation.NameInMap("vSwitchIds")
         private java.util.List<String> vSwitchIds;
@@ -204,7 +210,9 @@ public class GetWorkspaceResponseBody extends TeaModel {
         private String vpcId;
 
         private Vpc(Builder builder) {
+            this.egressSecurityGroupId = builder.egressSecurityGroupId;
             this.enabled = builder.enabled;
+            this.ingressSecurityGroupId = builder.ingressSecurityGroupId;
             this.vSwitchIds = builder.vSwitchIds;
             this.vpcId = builder.vpcId;
         }
@@ -218,10 +226,24 @@ public class GetWorkspaceResponseBody extends TeaModel {
         }
 
         /**
+         * @return egressSecurityGroupId
+         */
+        public String getEgressSecurityGroupId() {
+            return this.egressSecurityGroupId;
+        }
+
+        /**
          * @return enabled
          */
         public Boolean getEnabled() {
             return this.enabled;
+        }
+
+        /**
+         * @return ingressSecurityGroupId
+         */
+        public String getIngressSecurityGroupId() {
+            return this.ingressSecurityGroupId;
         }
 
         /**
@@ -239,7 +261,9 @@ public class GetWorkspaceResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String egressSecurityGroupId; 
             private Boolean enabled; 
+            private String ingressSecurityGroupId; 
             private java.util.List<String> vSwitchIds; 
             private String vpcId; 
 
@@ -247,10 +271,23 @@ public class GetWorkspaceResponseBody extends TeaModel {
             } 
 
             private Builder(Vpc model) {
+                this.egressSecurityGroupId = model.egressSecurityGroupId;
                 this.enabled = model.enabled;
+                this.ingressSecurityGroupId = model.ingressSecurityGroupId;
                 this.vSwitchIds = model.vSwitchIds;
                 this.vpcId = model.vpcId;
             } 
+
+            /**
+             * <p>The ID of the VPC egress security group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sg-bp1234567890</p>
+             */
+            public Builder egressSecurityGroupId(String egressSecurityGroupId) {
+                this.egressSecurityGroupId = egressSecurityGroupId;
+                return this;
+            }
 
             /**
              * <p>Specifies whether the VPC network is enabled.</p>
@@ -260,6 +297,17 @@ public class GetWorkspaceResponseBody extends TeaModel {
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the VPC ingress security group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sg-bp1234567890</p>
+             */
+            public Builder ingressSecurityGroupId(String ingressSecurityGroupId) {
+                this.ingressSecurityGroupId = ingressSecurityGroupId;
                 return this;
             }
 
@@ -381,7 +429,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The private ingress access switch for the workspace. A value of true indicates that it is enabled, and false indicates that it is disabled. This switch is independent of the enabled field in the user VPC network configuration.</p>
+             * <p>The private ingress access switch for the workspace. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This switch is independent of the enabled field in the user VPC network configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -392,7 +440,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
+             * <p>Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the change failed in the current round. This parameter only controls the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -414,7 +462,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.</p>
+             * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When this feature is disabled, the public endpoints of all agent endpoints in the workspace are disabled. When this feature is re-enabled, the original public endpoints are restored. INNER_DIRECT and user VPC endpoints are not affected. Collaboration and Element Web endpoints are not controlled by this feature.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -674,7 +722,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the workspace.</p>
+             * <p>The ID of the region where the workspace is located.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -729,7 +777,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tenant ID.</p>
+             * <p>The ID of the tenant to which the workspace belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>tenant-123456</p>
