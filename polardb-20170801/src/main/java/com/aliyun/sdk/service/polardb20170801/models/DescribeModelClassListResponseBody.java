@@ -294,7 +294,7 @@ public class DescribeModelClassListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default model capacity for the specification.</p>
+             * <p>The default model capacity of the specification.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -324,7 +324,7 @@ public class DescribeModelClassListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hourly price converted by dividing the discounted monthly subscription price by 720, in CNY. If price inquiry is unavailable, an empty string is returned.</p>
+             * <p>The hourly price converted by dividing the discounted monthly subscription price by 720, in CNY. This parameter is an empty string if the price inquiry is unavailable.</p>
              * 
              * <strong>example:</strong>
              * <p>28.75</p>
@@ -346,7 +346,7 @@ public class DescribeModelClassListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The discounted monthly subscription price of the specification for the customer, in CNY. If price inquiry is unavailable, an empty string is returned.</p>
+             * <p>The discounted monthly subscription price of the specification for the customer, in CNY. This parameter is an empty string if the price inquiry is unavailable.</p>
              * 
              * <strong>example:</strong>
              * <p>20700.00</p>
@@ -357,7 +357,7 @@ public class DescribeModelClassListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original monthly subscription price of the specification, in CNY. If price inquiry is unavailable, an empty string is returned.</p>
+             * <p>The original monthly subscription price of the specification, in CNY. This parameter is an empty string if the price inquiry is unavailable.</p>
              * 
              * <strong>example:</strong>
              * <p>20700.00</p>
