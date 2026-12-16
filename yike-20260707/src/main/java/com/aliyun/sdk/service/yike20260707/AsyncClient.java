@@ -76,9 +76,9 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.</li>
-     * <li>The <code>FileExt</code> parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.</li>
-     * <li>The <code>FileType</code> parameter is optional. The default value is <code>Media</code>. This parameter affects the path segment in the returned <code>ObjectKey</code>.</li>
+     * <li>This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.</li>
+     * <li>The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.</li>
+     * <li>The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateOssUpload  CreateOssUploadRequest
@@ -266,6 +266,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetVideoDetextJobResponse> getVideoDetextJob(GetVideoDetextJobRequest request);
 
     /**
+     * @param request the request parameters of GetVideoEnhanceJob  GetVideoEnhanceJobRequest
+     * @return GetVideoEnhanceJobResponse
+     */
+    CompletableFuture<GetVideoEnhanceJobResponse> getVideoEnhanceJob(GetVideoEnhanceJobRequest request);
+
+    /**
      * @param request the request parameters of GetVideoGenerationJob  GetVideoGenerationJobRequest
      * @return GetVideoGenerationJobResponse
      */
@@ -304,7 +310,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API operation queries media content understanding jobs.</p>
+     * <p>This API queries media content understanding jobs.</p>
      * 
      * @param request the request parameters of ImportMedia  ImportMediaRequest
      * @return ImportMediaResponse
@@ -432,6 +438,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return SubmitVideoDetextJobResponse
      */
     CompletableFuture<SubmitVideoDetextJobResponse> submitVideoDetextJob(SubmitVideoDetextJobRequest request);
+
+    /**
+     * @param request the request parameters of SubmitVideoEnhanceJob  SubmitVideoEnhanceJobRequest
+     * @return SubmitVideoEnhanceJobResponse
+     */
+    CompletableFuture<SubmitVideoEnhanceJobResponse> submitVideoEnhanceJob(SubmitVideoEnhanceJobRequest request);
 
     /**
      * @param request the request parameters of SubmitVideoGenerationJob  SubmitVideoGenerationJobRequest

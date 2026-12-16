@@ -168,9 +168,9 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.</li>
-     * <li>The <code>FileExt</code> parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.</li>
-     * <li>The <code>FileType</code> parameter is optional. The default value is <code>Media</code>. This parameter affects the path segment in the returned <code>ObjectKey</code>.</li>
+     * <li>This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.</li>
+     * <li>The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.</li>
+     * <li>The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateOssUpload  CreateOssUploadRequest
@@ -622,6 +622,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetVideoEnhanceJob  GetVideoEnhanceJobRequest
+     * @return GetVideoEnhanceJobResponse
+     */
+    @Override
+    public CompletableFuture<GetVideoEnhanceJobResponse> getVideoEnhanceJob(GetVideoEnhanceJobRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetVideoEnhanceJob").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetVideoEnhanceJobResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetVideoEnhanceJobResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetVideoGenerationJob  GetVideoGenerationJobRequest
      * @return GetVideoGenerationJobResponse
      */
@@ -720,7 +738,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API operation queries media content understanding jobs.</p>
+     * <p>This API queries media content understanding jobs.</p>
      * 
      * @param request the request parameters of ImportMedia  ImportMediaRequest
      * @return ImportMediaResponse
@@ -1036,6 +1054,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<SubmitVideoDetextJobResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of SubmitVideoEnhanceJob  SubmitVideoEnhanceJobRequest
+     * @return SubmitVideoEnhanceJobResponse
+     */
+    @Override
+    public CompletableFuture<SubmitVideoEnhanceJobResponse> submitVideoEnhanceJob(SubmitVideoEnhanceJobRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SubmitVideoEnhanceJob").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SubmitVideoEnhanceJobResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SubmitVideoEnhanceJobResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

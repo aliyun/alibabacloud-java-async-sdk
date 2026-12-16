@@ -96,7 +96,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong>63E8B7C7-4812-46AD-0FA56029AC86</strong></strong></p>
@@ -373,7 +373,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The bitrate of the file.</p>
+             * <p>The bitrate.</p>
              * 
              * <strong>example:</strong>
              * <p>48236800</p>
@@ -387,9 +387,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The channel layout.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>stereo</p>
              */
             public Builder channelLayout(String channelLayout) {
                 this.channelLayout = channelLayout;
@@ -397,10 +395,10 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of audio channels.</p>
+             * <p>The number of channels.</p>
              * 
              * <strong>example:</strong>
-             * <p><a href="https://oapi.dingtalk.com/robot/send?access_token=fe58c6512a1c59524c199577c833abee23f9a16bc549815ca157c46d28fe6ffa">https://oapi.dingtalk.com/robot/send?access_token=fe58c6512a1c59524c199577c833abee23f9a16bc549815ca157c46d28fe6ffa</a></p>
+             * <p>2</p>
              */
             public Builder channels(String channels) {
                 this.channels = channels;
@@ -411,7 +409,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The long name of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>AAC (Advanced Audio Coding)</p>
              */
             public Builder codecLongName(String codecLongName) {
                 this.codecLongName = codecLongName;
@@ -433,7 +431,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The tag of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>0x6134706d</p>
              */
             public Builder codecTag(String codecTag) {
                 this.codecTag = codecTag;
@@ -444,7 +442,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The tag string of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>mp4a</p>
              */
             public Builder codecTagString(String codecTagString) {
                 this.codecTagString = codecTagString;
@@ -455,7 +453,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The time base of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>1/48000</p>
              */
             public Builder codecTimeBase(String codecTimeBase) {
                 this.codecTimeBase = codecTimeBase;
@@ -463,7 +461,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration of the file.</p>
+             * <p>The duration.</p>
              * 
              * <strong>example:</strong>
              * <p>15</p>
@@ -521,7 +519,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The profile of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;ApiKey&quot;:&quot;c0358c6e51c1013b446fdeb21a3a5d1c&quot;,&quot;AppId&quot;:&quot;5b347bfb&quot;,&quot;ApiSecret&quot;:&quot;a9872e2342952e248727798f642936b6&quot;}</p>
+             * <p>High</p>
              */
             public Builder profile(String profile) {
                 this.profile = profile;
@@ -529,10 +527,10 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sample format of the audio stream.</p>
+             * <p>The sample format.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>fltp</p>
              */
             public Builder sampleFmt(String sampleFmt) {
                 this.sampleFmt = sampleFmt;
@@ -540,7 +538,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sample rate of the audio stream.</p>
+             * <p>The sample rate.</p>
              * 
              * <strong>example:</strong>
              * <p>0.01</p>
@@ -565,9 +563,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The timebase.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>1/48000</p>
              */
             public Builder timebase(String timebase) {
                 this.timebase = timebase;
@@ -751,7 +747,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The bitrate of the file.</p>
+             * <p>The bitrate.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -762,7 +758,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration of the file.</p>
+             * <p>The duration.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -784,7 +780,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the file in bytes.</p>
+             * <p>The size of the file, in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>191</p>
@@ -828,7 +824,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The container format of the file.</p>
+             * <p>The container format.</p>
              * 
              * <strong>example:</strong>
              * <p>jpg</p>
@@ -839,7 +835,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The height of the video.</p>
+             * <p>The height.</p>
              * 
              * <strong>example:</strong>
              * <p>416</p>
@@ -861,7 +857,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width of the video.</p>
+             * <p>The width.</p>
              * 
              * <strong>example:</strong>
              * <p>640</p>
@@ -1038,7 +1034,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The long name of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>MOV text</p>
              */
             public Builder codecLongName(String codecLongName) {
                 this.codecLongName = codecLongName;
@@ -1060,7 +1056,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The tag of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>0x67337874</p>
              */
             public Builder codecTag(String codecTag) {
                 this.codecTag = codecTag;
@@ -1071,7 +1067,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The tag string of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>tx3g</p>
              */
             public Builder codecTagString(String codecTagString) {
                 this.codecTagString = codecTagString;
@@ -1082,7 +1078,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The time base of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>0/1</p>
              */
             public Builder codecTimeBase(String codecTimeBase) {
                 this.codecTimeBase = codecTimeBase;
@@ -1090,7 +1086,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration of the file.</p>
+             * <p>The duration.</p>
              * 
              * <strong>example:</strong>
              * <p>6</p>
@@ -1137,7 +1133,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The timebase.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>1/1000000</p>
              */
             public Builder timebase(String timebase) {
                 this.timebase = timebase;
@@ -1493,7 +1489,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The average frame rate.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>10.0</p>
              */
             public Builder avgFPS(String avgFPS) {
                 this.avgFPS = avgFPS;
@@ -1501,7 +1497,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The bitrate of the file.</p>
+             * <p>The bitrate.</p>
              * 
              * <strong>example:</strong>
              * <p>23736607</p>
@@ -1515,7 +1511,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The long name of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</p>
              */
             public Builder codecLongName(String codecLongName) {
                 this.codecLongName = codecLongName;
@@ -1537,7 +1533,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The tag of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>0x31637661</p>
              */
             public Builder codecTag(String codecTag) {
                 this.codecTag = codecTag;
@@ -1548,7 +1544,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The tag string of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>avc1</p>
              */
             public Builder codecTagString(String codecTagString) {
                 this.codecTagString = codecTagString;
@@ -1559,7 +1555,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The time base of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>1/20</p>
              */
             public Builder codecTimeBase(String codecTimeBase) {
                 this.codecTimeBase = codecTimeBase;
@@ -1570,7 +1566,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The display aspect ratio.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>1:1</p>
              */
             public Builder dar(String dar) {
                 this.dar = dar;
@@ -1578,7 +1574,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration of the file.</p>
+             * <p>The duration.</p>
              * 
              * <strong>example:</strong>
              * <p>6</p>
@@ -1592,7 +1588,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The video frame rate.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>10.0</p>
              */
             public Builder fps(String fps) {
                 this.fps = fps;
@@ -1603,7 +1599,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>Indicates whether the video stream contains B-frames.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>2</p>
              */
             public Builder hasBFrames(String hasBFrames) {
                 this.hasBFrames = hasBFrames;
@@ -1611,7 +1607,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The height of the video.</p>
+             * <p>The height.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1622,7 +1618,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video stream index.</p>
+             * <p>The index of the video stream.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1658,7 +1654,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The total number of frames.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>5184</p>
              */
             public Builder nbFrames(String nbFrames) {
                 this.nbFrames = nbFrames;
@@ -1669,7 +1665,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The total number of frames.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>10</p>
              */
             public Builder numFrames(String numFrames) {
                 this.numFrames = numFrames;
@@ -1680,7 +1676,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The pixel format.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>yuv420p</p>
              */
             public Builder pixFmt(String pixFmt) {
                 this.pixFmt = pixFmt;
@@ -1691,7 +1687,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The profile of the codec.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;ApiKey&quot;:&quot;c0358c6e51c1013b446fdeb21a3a5d1c&quot;,&quot;AppId&quot;:&quot;5b347bfb&quot;,&quot;ApiSecret&quot;:&quot;a9872e2342952e248727798f642936b6&quot;}</p>
+             * <p>High</p>
              */
             public Builder profile(String profile) {
                 this.profile = profile;
@@ -1702,7 +1698,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The rotation.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>270</p>
              */
             public Builder rotate(String rotate) {
                 this.rotate = rotate;
@@ -1713,7 +1709,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The sample aspect ratio.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>1:1</p>
              */
             public Builder sar(String sar) {
                 this.sar = sar;
@@ -1735,7 +1731,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
              * <p>The timebase.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>1/10240</p>
              */
             public Builder timebase(String timebase) {
                 this.timebase = timebase;
@@ -1743,7 +1739,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width of the video.</p>
+             * <p>The width.</p>
              * 
              * <strong>example:</strong>
              * <p>720</p>
@@ -1847,7 +1843,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The basic file information, including the duration and size.</p>
+             * <p>The basic information about the file, including the duration and size.</p>
              */
             public Builder fileBasicInfo(FileBasicInfo fileBasicInfo) {
                 this.fileBasicInfo = fileBasicInfo;
@@ -2112,7 +2108,10 @@ public class BatchGetMediasResponseBody extends TeaModel {
             } 
 
             /**
-             * CategoryId.
+             * <p>The ID of the category.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>814</p>
              */
             public Builder categoryId(Long categoryId) {
                 this.categoryId = categoryId;
@@ -2120,7 +2119,10 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * CategoryName.
+             * <p>The name of the category.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>scenery</p>
              */
             public Builder categoryName(String categoryName) {
                 this.categoryName = categoryName;
@@ -2150,7 +2152,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the media asset.</p>
+             * <p>The description.</p>
              * 
              * <strong>example:</strong>
              * <p>sample_description</p>
@@ -2172,7 +2174,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>MediaId</p>
+             * <p>The ID of the media asset.</p>
              * 
              * <strong>example:</strong>
              * <p><em><strong><strong>64623a94eca8516569c8f</strong></strong></em></p>
@@ -2183,7 +2185,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags of the media asset.</p>
+             * <p>The tags.</p>
              * 
              * <strong>example:</strong>
              * <p>tag1，tag2</p>
@@ -2205,7 +2207,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the media asset was last modified.</p>
+             * <p>The time when the media asset was modified.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-01-08T16:52:04Z</p>
@@ -2216,7 +2218,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The snapshots of the media asset.</p>
+             * <p>The snapshots.</p>
              * 
              * <strong>example:</strong>
              * <p>[]</p>
@@ -2227,7 +2229,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the media asset.</p>
+             * <p>The source.</p>
              * 
              * <strong>example:</strong>
              * <p>oss</p>
@@ -2238,7 +2240,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sprite images of the media asset.</p>
+             * <p>The sprite images.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;bucket&quot;:&quot;example-bucket&quot;,&quot;count&quot;:&quot;32&quot;,&quot;iceJobId&quot;:&quot;<strong><strong><strong>83ec44d58b2069def2e</strong></strong></strong>&quot;,&quot;location&quot;:&quot;oss-cn-shanghai&quot;,&quot;snapshotRegular&quot;:&quot;example/example-{Count}.jpg&quot;,&quot;spriteRegular&quot;:&quot;example/example-{TileCount}.jpg&quot;,&quot;templateId&quot;:&quot;<strong><strong><strong>e438b14ff39293eaec25</strong></strong></strong>&quot;,&quot;tileCount&quot;:&quot;1&quot;}]</p>
@@ -2260,7 +2262,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The title of the media asset.</p>
+             * <p>The title.</p>
              * 
              * <strong>example:</strong>
              * <p>title</p>
@@ -2491,7 +2493,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>FileInfos</p>
+             * <p>The list of file information.</p>
              */
             public Builder fileInfoList(java.util.List<FileInfoList> fileInfoList) {
                 this.fileInfoList = fileInfoList;
@@ -2499,7 +2501,7 @@ public class BatchGetMediasResponseBody extends TeaModel {
             }
 
             /**
-             * <p>BasicInfo</p>
+             * <p>The basic information about the media asset.</p>
              */
             public Builder mediaBasicInfo(MediaBasicInfo mediaBasicInfo) {
                 this.mediaBasicInfo = mediaBasicInfo;

@@ -231,7 +231,10 @@ public class UpdateMediaRequest extends Request {
         }
 
         /**
-         * BizConfig.
+         * <p>The business configuration, as a JSON string.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;UrlType&quot;:&quot;raw&quot;}</p>
          */
         public Builder bizConfig(String bizConfig) {
             this.putQueryParameter("BizConfig", bizConfig);
@@ -252,7 +255,7 @@ public class UpdateMediaRequest extends Request {
         }
 
         /**
-         * <p>The URL of the cover image. This parameter is valid only for video media assets.</p>
+         * <p>The cover image. Valid only for video media assets.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://bullet-time-20240910.oss-cn-shanghai.aliyuncs.com/ice-generated/a97255309a7c71f093d3e7f6d75a6302/snapshots/normal/2a4030b1950443048f3e3f81489d57eb-00001.jpg">https://bullet-time-20240910.oss-cn-shanghai.aliyuncs.com/ice-generated/a97255309a7c71f093d3e7f6d75a6302/snapshots/normal/2a4030b1950443048f3e3f81489d57eb-00001.jpg</a></p>
@@ -300,7 +303,7 @@ public class UpdateMediaRequest extends Request {
         }
 
         /**
-         * <p>The ID of the media asset.</p>
+         * <p>The media asset ID.</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong>20b48fb04483915d4f2cd8ac</strong></strong></p>
@@ -315,7 +318,7 @@ public class UpdateMediaRequest extends Request {
          * <p>The tags. Separate multiple tags with commas.</p>
          * 
          * <strong>example:</strong>
-         * <p>CapCut Animation</p>
+         * <p>CapCut animation</p>
          */
         public Builder mediaTags(String mediaTags) {
             this.putQueryParameter("MediaTags", mediaTags);
@@ -336,7 +339,7 @@ public class UpdateMediaRequest extends Request {
         }
 
         /**
-         * <p>The user data. Maximum size: 1,024 bytes.</p>
+         * <p>The user data. Maximum size: 1024 bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
