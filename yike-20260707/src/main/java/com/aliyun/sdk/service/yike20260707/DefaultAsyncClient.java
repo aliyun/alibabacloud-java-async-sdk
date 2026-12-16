@@ -543,6 +543,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetStoryboard  GetStoryboardRequest
+     * @return GetStoryboardResponse
+     */
+    @Override
+    public CompletableFuture<GetStoryboardResponse> getStoryboard(GetStoryboardRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetStoryboard").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetStoryboardResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetStoryboardResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetStoryboardTaskStatus  GetStoryboardTaskStatusRequest
      * @return GetStoryboardTaskStatusResponse
      */
@@ -981,6 +999,42 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of SubmitStoryboardCompose  SubmitStoryboardComposeRequest
+     * @return SubmitStoryboardComposeResponse
+     */
+    @Override
+    public CompletableFuture<SubmitStoryboardComposeResponse> submitStoryboardCompose(SubmitStoryboardComposeRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SubmitStoryboardCompose").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SubmitStoryboardComposeResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SubmitStoryboardComposeResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of SubmitStoryboardMaterialGenerate  SubmitStoryboardMaterialGenerateRequest
+     * @return SubmitStoryboardMaterialGenerateResponse
+     */
+    @Override
+    public CompletableFuture<SubmitStoryboardMaterialGenerateResponse> submitStoryboardMaterialGenerate(SubmitStoryboardMaterialGenerateRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SubmitStoryboardMaterialGenerate").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SubmitStoryboardMaterialGenerateResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SubmitStoryboardMaterialGenerateResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of SubmitStoryboardScriptGenerate  SubmitStoryboardScriptGenerateRequest
      * @return SubmitStoryboardScriptGenerateResponse
      */
@@ -993,6 +1047,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<SubmitStoryboardScriptGenerateResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of SubmitStoryboardShotGenerate  SubmitStoryboardShotGenerateRequest
+     * @return SubmitStoryboardShotGenerateResponse
+     */
+    @Override
+    public CompletableFuture<SubmitStoryboardShotGenerateResponse> submitStoryboardShotGenerate(SubmitStoryboardShotGenerateRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SubmitStoryboardShotGenerate").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SubmitStoryboardShotGenerateResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SubmitStoryboardShotGenerateResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1218,6 +1290,42 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpdateProjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateStoryboardMaterial  UpdateStoryboardMaterialRequest
+     * @return UpdateStoryboardMaterialResponse
+     */
+    @Override
+    public CompletableFuture<UpdateStoryboardMaterialResponse> updateStoryboardMaterial(UpdateStoryboardMaterialRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UpdateStoryboardMaterial").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateStoryboardMaterialResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateStoryboardMaterialResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateStoryboardShot  UpdateStoryboardShotRequest
+     * @return UpdateStoryboardShotResponse
+     */
+    @Override
+    public CompletableFuture<UpdateStoryboardShotResponse> updateStoryboardShot(UpdateStoryboardShotRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UpdateStoryboardShot").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateStoryboardShotResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateStoryboardShotResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

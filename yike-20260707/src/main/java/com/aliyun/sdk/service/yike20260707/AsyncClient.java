@@ -235,6 +235,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetProjectResponse> getProject(GetProjectRequest request);
 
     /**
+     * @param request the request parameters of GetStoryboard  GetStoryboardRequest
+     * @return GetStoryboardResponse
+     */
+    CompletableFuture<GetStoryboardResponse> getStoryboard(GetStoryboardRequest request);
+
+    /**
      * @param request the request parameters of GetStoryboardTaskStatus  GetStoryboardTaskStatusRequest
      * @return GetStoryboardTaskStatusResponse
      */
@@ -409,10 +415,28 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SubmitMediaComprehensionJobResponse> submitMediaComprehensionJob(SubmitMediaComprehensionJobRequest request);
 
     /**
+     * @param request the request parameters of SubmitStoryboardCompose  SubmitStoryboardComposeRequest
+     * @return SubmitStoryboardComposeResponse
+     */
+    CompletableFuture<SubmitStoryboardComposeResponse> submitStoryboardCompose(SubmitStoryboardComposeRequest request);
+
+    /**
+     * @param request the request parameters of SubmitStoryboardMaterialGenerate  SubmitStoryboardMaterialGenerateRequest
+     * @return SubmitStoryboardMaterialGenerateResponse
+     */
+    CompletableFuture<SubmitStoryboardMaterialGenerateResponse> submitStoryboardMaterialGenerate(SubmitStoryboardMaterialGenerateRequest request);
+
+    /**
      * @param request the request parameters of SubmitStoryboardScriptGenerate  SubmitStoryboardScriptGenerateRequest
      * @return SubmitStoryboardScriptGenerateResponse
      */
     CompletableFuture<SubmitStoryboardScriptGenerateResponse> submitStoryboardScriptGenerate(SubmitStoryboardScriptGenerateRequest request);
+
+    /**
+     * @param request the request parameters of SubmitStoryboardShotGenerate  SubmitStoryboardShotGenerateRequest
+     * @return SubmitStoryboardShotGenerateResponse
+     */
+    CompletableFuture<SubmitStoryboardShotGenerateResponse> submitStoryboardShotGenerate(SubmitStoryboardShotGenerateRequest request);
 
     /**
      * <b>description</b> :
@@ -506,5 +530,17 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateProjectResponse
      */
     CompletableFuture<UpdateProjectResponse> updateProject(UpdateProjectRequest request);
+
+    /**
+     * @param request the request parameters of UpdateStoryboardMaterial  UpdateStoryboardMaterialRequest
+     * @return UpdateStoryboardMaterialResponse
+     */
+    CompletableFuture<UpdateStoryboardMaterialResponse> updateStoryboardMaterial(UpdateStoryboardMaterialRequest request);
+
+    /**
+     * @param request the request parameters of UpdateStoryboardShot  UpdateStoryboardShotRequest
+     * @return UpdateStoryboardShotResponse
+     */
+    CompletableFuture<UpdateStoryboardShotResponse> updateStoryboardShot(UpdateStoryboardShotRequest request);
 
 }
