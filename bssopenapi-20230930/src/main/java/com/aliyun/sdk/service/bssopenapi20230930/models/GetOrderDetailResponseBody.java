@@ -818,6 +818,9 @@ public class GetOrderDetailResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Currency")
         private String currency;
 
+        @com.aliyun.core.annotation.NameInMap("ExchangeRate")
+        private String exchangeRate;
+
         @com.aliyun.core.annotation.NameInMap("ExtendInfos")
         private java.util.Map<String, String> extendInfos;
 
@@ -875,6 +878,15 @@ public class GetOrderDetailResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("RelatedOrderId")
         private String relatedOrderId;
 
+        @com.aliyun.core.annotation.NameInMap("SettleCurrency")
+        private String settleCurrency;
+
+        @com.aliyun.core.annotation.NameInMap("SettleTaxFee")
+        private String settleTaxFee;
+
+        @com.aliyun.core.annotation.NameInMap("SettleTotalPayFee")
+        private String settleTotalPayFee;
+
         @com.aliyun.core.annotation.NameInMap("SubOrderId")
         private String subOrderId;
 
@@ -897,6 +909,7 @@ public class GetOrderDetailResponseBody extends TeaModel {
             this.config = builder.config;
             this.createTime = builder.createTime;
             this.currency = builder.currency;
+            this.exchangeRate = builder.exchangeRate;
             this.extendInfos = builder.extendInfos;
             this.instanceIds = builder.instanceIds;
             this.operator = builder.operator;
@@ -916,6 +929,9 @@ public class GetOrderDetailResponseBody extends TeaModel {
             this.quantity = builder.quantity;
             this.region = builder.region;
             this.relatedOrderId = builder.relatedOrderId;
+            this.settleCurrency = builder.settleCurrency;
+            this.settleTaxFee = builder.settleTaxFee;
+            this.settleTotalPayFee = builder.settleTotalPayFee;
             this.subOrderId = builder.subOrderId;
             this.subscriptionType = builder.subscriptionType;
             this.tax = builder.tax;
@@ -971,6 +987,13 @@ public class GetOrderDetailResponseBody extends TeaModel {
          */
         public String getCurrency() {
             return this.currency;
+        }
+
+        /**
+         * @return exchangeRate
+         */
+        public String getExchangeRate() {
+            return this.exchangeRate;
         }
 
         /**
@@ -1107,6 +1130,27 @@ public class GetOrderDetailResponseBody extends TeaModel {
         }
 
         /**
+         * @return settleCurrency
+         */
+        public String getSettleCurrency() {
+            return this.settleCurrency;
+        }
+
+        /**
+         * @return settleTaxFee
+         */
+        public String getSettleTaxFee() {
+            return this.settleTaxFee;
+        }
+
+        /**
+         * @return settleTotalPayFee
+         */
+        public String getSettleTotalPayFee() {
+            return this.settleTotalPayFee;
+        }
+
+        /**
          * @return subOrderId
          */
         public String getSubOrderId() {
@@ -1148,6 +1192,7 @@ public class GetOrderDetailResponseBody extends TeaModel {
             private String config; 
             private String createTime; 
             private String currency; 
+            private String exchangeRate; 
             private java.util.Map<String, String> extendInfos; 
             private String instanceIds; 
             private String operator; 
@@ -1167,6 +1212,9 @@ public class GetOrderDetailResponseBody extends TeaModel {
             private String quantity; 
             private String region; 
             private String relatedOrderId; 
+            private String settleCurrency; 
+            private String settleTaxFee; 
+            private String settleTotalPayFee; 
             private String subOrderId; 
             private String subscriptionType; 
             private String tax; 
@@ -1183,6 +1231,7 @@ public class GetOrderDetailResponseBody extends TeaModel {
                 this.config = model.config;
                 this.createTime = model.createTime;
                 this.currency = model.currency;
+                this.exchangeRate = model.exchangeRate;
                 this.extendInfos = model.extendInfos;
                 this.instanceIds = model.instanceIds;
                 this.operator = model.operator;
@@ -1202,6 +1251,9 @@ public class GetOrderDetailResponseBody extends TeaModel {
                 this.quantity = model.quantity;
                 this.region = model.region;
                 this.relatedOrderId = model.relatedOrderId;
+                this.settleCurrency = model.settleCurrency;
+                this.settleTaxFee = model.settleTaxFee;
+                this.settleTotalPayFee = model.settleTotalPayFee;
                 this.subOrderId = model.subOrderId;
                 this.subscriptionType = model.subscriptionType;
                 this.tax = model.tax;
@@ -1254,6 +1306,14 @@ public class GetOrderDetailResponseBody extends TeaModel {
              */
             public Builder currency(String currency) {
                 this.currency = currency;
+                return this;
+            }
+
+            /**
+             * ExchangeRate.
+             */
+            public Builder exchangeRate(String exchangeRate) {
+                this.exchangeRate = exchangeRate;
                 return this;
             }
 
@@ -1406,6 +1466,30 @@ public class GetOrderDetailResponseBody extends TeaModel {
              */
             public Builder relatedOrderId(String relatedOrderId) {
                 this.relatedOrderId = relatedOrderId;
+                return this;
+            }
+
+            /**
+             * SettleCurrency.
+             */
+            public Builder settleCurrency(String settleCurrency) {
+                this.settleCurrency = settleCurrency;
+                return this;
+            }
+
+            /**
+             * SettleTaxFee.
+             */
+            public Builder settleTaxFee(String settleTaxFee) {
+                this.settleTaxFee = settleTaxFee;
+                return this;
+            }
+
+            /**
+             * SettleTotalPayFee.
+             */
+            public Builder settleTotalPayFee(String settleTotalPayFee) {
+                this.settleTotalPayFee = settleTotalPayFee;
                 return this;
             }
 

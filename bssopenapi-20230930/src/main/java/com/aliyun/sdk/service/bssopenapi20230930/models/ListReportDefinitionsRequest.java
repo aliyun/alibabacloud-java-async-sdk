@@ -59,7 +59,7 @@ public class ListReportDefinitionsRequest extends Request {
         } 
 
         /**
-         * <p>The primary marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.</p>
+         * <p>The ID of the primary sales site. If this parameter is left empty, the ID of the sales site to which the current user belongs is used by default.</p>
          * 
          * <strong>example:</strong>
          * <p>2684201000001</p>
