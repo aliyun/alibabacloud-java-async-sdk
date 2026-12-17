@@ -159,6 +159,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CountAlertHistoriesByFields  CountAlertHistoriesByFieldsRequest
+     * @return CountAlertHistoriesByFieldsResponse
+     */
+    @Override
+    public CompletableFuture<CountAlertHistoriesByFieldsResponse> countAlertHistoriesByFields(CountAlertHistoriesByFieldsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CountAlertHistoriesByFields").setMethod(HttpMethod.GET).setPathRegex("/alertHistories/countByFields").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CountAlertHistoriesByFieldsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CountAlertHistoriesByFieldsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
      * <p>Creates a site monitoring task.</p>
      * 
@@ -919,7 +937,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>请先通过 ListIntegrationPolicies 查询已存在的接入策略，取得 <code>policyId</code>；再使用 ListAddonReleases 查询该策略下的组件接入记录，取得 <code>addonReleaseName</code>，最后调用本接口删除对应记录。尚无接入策略时，可先使用 CreateIntegrationPolicy 创建。</p>
+     * <p>First, call ListIntegrationPolicies to query existing integration policies and obtain the <code>policyId</code>. Then, call ListAddonReleases to query the component integration records under the policy and obtain the <code>addonReleaseName</code>. Finally, call this operation to delete the corresponding record. If no integration policy exists, call CreateIntegrationPolicy to create one first.</p>
      * 
      * @param request the request parameters of DeleteAddonRelease  DeleteAddonReleaseRequest
      * @return DeleteAddonReleaseResponse
@@ -1778,6 +1796,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<DeleteWorkspaceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DescribeMetricDataForAlertPreview  DescribeMetricDataForAlertPreviewRequest
+     * @return DescribeMetricDataForAlertPreviewResponse
+     */
+    @Override
+    public CompletableFuture<DescribeMetricDataForAlertPreviewResponse> describeMetricDataForAlertPreview(DescribeMetricDataForAlertPreviewRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("DescribeMetricDataForAlertPreview").setMethod(HttpMethod.GET).setPathRegex("/metric/preview/list").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeMetricDataForAlertPreviewResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeMetricDataForAlertPreviewResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -2910,6 +2946,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetServiceDictionary  GetServiceDictionaryRequest
+     * @return GetServiceDictionaryResponse
+     */
+    @Override
+    public CompletableFuture<GetServiceDictionaryResponse> getServiceDictionary(GetServiceDictionaryRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetServiceDictionary").setMethod(HttpMethod.POST).setPathRegex("/workspace/{workspace}/service-dictionary/{type}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetServiceDictionaryResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetServiceDictionaryResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetServiceObservability  GetServiceObservabilityRequest
      * @return GetServiceObservabilityResponse
      */
@@ -3207,6 +3261,42 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ListAlertMetricGroups  ListAlertMetricGroupsRequest
+     * @return ListAlertMetricGroupsResponse
+     */
+    @Override
+    public CompletableFuture<ListAlertMetricGroupsResponse> listAlertMetricGroups(ListAlertMetricGroupsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAlertMetricGroups").setMethod(HttpMethod.GET).setPathRegex("/alertMetricGroups").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAlertMetricGroupsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAlertMetricGroupsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListAlertMetrics  ListAlertMetricsRequest
+     * @return ListAlertMetricsResponse
+     */
+    @Override
+    public CompletableFuture<ListAlertMetricsResponse> listAlertMetrics(ListAlertMetricsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListAlertMetrics").setMethod(HttpMethod.GET).setPathRegex("/alertMetrics").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAlertMetricsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAlertMetricsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListAlertNotifyTemplates  ListAlertNotifyTemplatesRequest
      * @return ListAlertNotifyTemplatesResponse
      */
@@ -3258,6 +3348,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListAlertWebhooksResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListArtifacts  ListArtifactsRequest
+     * @return ListArtifactsResponse
+     */
+    @Override
+    public CompletableFuture<ListArtifactsResponse> listArtifacts(ListArtifactsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListArtifacts").setMethod(HttpMethod.GET).setPathRegex("/digitalEmployee/{name}/artifacts").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListArtifactsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListArtifactsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3982,6 +4090,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListServicesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListSubscriptionAndNotifyStrategies  ListSubscriptionAndNotifyStrategiesRequest
+     * @return ListSubscriptionAndNotifyStrategiesResponse
+     */
+    @Override
+    public CompletableFuture<ListSubscriptionAndNotifyStrategiesResponse> listSubscriptionAndNotifyStrategies(ListSubscriptionAndNotifyStrategiesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListSubscriptionAndNotifyStrategies").setMethod(HttpMethod.GET).setPathRegex("/api/eventbase/strategy/subscription-and-notify/listV2").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListSubscriptionAndNotifyStrategiesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListSubscriptionAndNotifyStrategiesResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -5037,6 +5163,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpdateTransformerResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateTransformerSortId  UpdateTransformerSortIdRequest
+     * @return UpdateTransformerSortIdResponse
+     */
+    @Override
+    public CompletableFuture<UpdateTransformerSortIdResponse> updateTransformerSortId(UpdateTransformerSortIdRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateTransformerSortId").setMethod(HttpMethod.PUT).setPathRegex("/transformers/{transformerId}/updateSortId").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateTransformerSortIdResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateTransformerSortIdResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

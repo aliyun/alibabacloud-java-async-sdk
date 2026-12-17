@@ -22,6 +22,10 @@ public class CreateIntegrationPolicyRequest extends Request {
     private String apiVersion;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("dryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("entityGroup")
     private EntityGroup entityGroup;
 
@@ -49,6 +53,7 @@ public class CreateIntegrationPolicyRequest extends Request {
     private CreateIntegrationPolicyRequest(Builder builder) {
         super(builder);
         this.apiVersion = builder.apiVersion;
+        this.dryRun = builder.dryRun;
         this.entityGroup = builder.entityGroup;
         this.policyName = builder.policyName;
         this.policyType = builder.policyType;
@@ -75,6 +80,13 @@ public class CreateIntegrationPolicyRequest extends Request {
      */
     public String getApiVersion() {
         return this.apiVersion;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -121,6 +133,7 @@ public class CreateIntegrationPolicyRequest extends Request {
 
     public static final class Builder extends Request.Builder<CreateIntegrationPolicyRequest, Builder> {
         private String apiVersion; 
+        private Boolean dryRun; 
         private EntityGroup entityGroup; 
         private String policyName; 
         private String policyType; 
@@ -135,6 +148,7 @@ public class CreateIntegrationPolicyRequest extends Request {
         private Builder(CreateIntegrationPolicyRequest request) {
             super(request);
             this.apiVersion = request.apiVersion;
+            this.dryRun = request.dryRun;
             this.entityGroup = request.entityGroup;
             this.policyName = request.policyName;
             this.policyType = request.policyType;
@@ -144,7 +158,7 @@ public class CreateIntegrationPolicyRequest extends Request {
         } 
 
         /**
-         * <p>The policy creation version. Valid values: v1 and v2. If you do not specify this parameter or leave it empty, v2 is used. If you specify v1, a v1-compatible environment is created for ECS and Cloud.</p>
+         * <p>The policy creation version. Valid values: v1 and v2. If this parameter is not specified or is left empty, v2 is used. If v1 is specified, a v1-compatible environment is created for ECS and Cloud.</p>
          * 
          * <strong>example:</strong>
          * <p>v2</p>
@@ -152,6 +166,18 @@ public class CreateIntegrationPolicyRequest extends Request {
         public Builder apiVersion(String apiVersion) {
             this.putBodyParameter("apiVersion", apiVersion);
             this.apiVersion = apiVersion;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to perform only pre-checks. Default value: false. If this parameter is set to true, parameter, permission, and resource read checks are retained, but no policy or dependent resources are created, no data is written to the business database, and no asynchronous tasks are submitted. If this parameter is not specified or is set to false, the normal process is executed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putBodyParameter("dryRun", dryRun);
+            this.dryRun = dryRun;
             return this;
         }
 
@@ -177,7 +203,7 @@ public class CreateIntegrationPolicyRequest extends Request {
         }
 
         /**
-         * <p>The policy type, such as CS, ECS, or Cloud.</p>
+         * <p>The policy type. Valid values: CS, ECS, and Cloud.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -211,7 +237,7 @@ public class CreateIntegrationPolicyRequest extends Request {
         }
 
         /**
-         * <p>The workspace. If you do not specify this parameter, a default workspace is created or used.</p>
+         * <p>The workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>prometheus</p>
@@ -380,7 +406,7 @@ public class CreateIntegrationPolicyRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to disable unique policy binding. If this feature is enabled, you can create multiple policies for a single container cluster.</p>
+             * <p>Specifies whether to disable the unique binding of the policy. If this parameter is set to true, you can create multiple policies for a single container cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -483,7 +509,7 @@ public class CreateIntegrationPolicyRequest extends Request {
             } 
 
             /**
-             * <p>The tag key.</p>
+             * <p>The key of the tag.</p>
              * 
              * <strong>example:</strong>
              * <p>use</p>
@@ -494,7 +520,7 @@ public class CreateIntegrationPolicyRequest extends Request {
             }
 
             /**
-             * <p>The tag value.</p>
+             * <p>The value of the tag.</p>
              * 
              * <strong>example:</strong>
              * <p>database</p>

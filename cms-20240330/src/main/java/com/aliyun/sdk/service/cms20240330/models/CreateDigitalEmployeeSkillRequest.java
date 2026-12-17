@@ -182,7 +182,7 @@ public class CreateDigitalEmployeeSkillRequest extends Request {
         }
 
         /**
-         * <p>The skill description.</p>
+         * <p>The description of the skill.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -228,7 +228,7 @@ public class CreateDigitalEmployeeSkillRequest extends Request {
         }
 
         /**
-         * <p>The remark.</p>
+         * <p>The remarks.</p>
          * 
          * <strong>example:</strong>
          * <p>remark</p>
@@ -240,7 +240,7 @@ public class CreateDigitalEmployeeSkillRequest extends Request {
         }
 
         /**
-         * <p>The skill name.</p>
+         * <p>The name of the skill.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

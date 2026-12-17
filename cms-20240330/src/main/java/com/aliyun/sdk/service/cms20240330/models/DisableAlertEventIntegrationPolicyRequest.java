@@ -97,7 +97,7 @@ public class DisableAlertEventIntegrationPolicyRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the integration to be paused.</p>
+         * <p>The UUID of the integration to pause.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

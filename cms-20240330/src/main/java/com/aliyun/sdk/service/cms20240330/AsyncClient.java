@@ -44,6 +44,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ChangeResourceGroupResponse> changeResourceGroup(ChangeResourceGroupRequest request);
 
     /**
+     * @param request the request parameters of CountAlertHistoriesByFields  CountAlertHistoriesByFieldsRequest
+     * @return CountAlertHistoriesByFieldsResponse
+     */
+    CompletableFuture<CountAlertHistoriesByFieldsResponse> countAlertHistoriesByFields(CountAlertHistoriesByFieldsRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Creates a site monitoring task.</p>
      * 
@@ -327,7 +333,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>请先通过 ListIntegrationPolicies 查询已存在的接入策略，取得 <code>policyId</code>；再使用 ListAddonReleases 查询该策略下的组件接入记录，取得 <code>addonReleaseName</code>，最后调用本接口删除对应记录。尚无接入策略时，可先使用 CreateIntegrationPolicy 创建。</p>
+     * <p>First, call ListIntegrationPolicies to query existing integration policies and obtain the <code>policyId</code>. Then, call ListAddonReleases to query the component integration records under the policy and obtain the <code>addonReleaseName</code>. Finally, call this operation to delete the corresponding record. If no integration policy exists, call CreateIntegrationPolicy to create one first.</p>
      * 
      * @param request the request parameters of DeleteAddonRelease  DeleteAddonReleaseRequest
      * @return DeleteAddonReleaseResponse
@@ -650,6 +656,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteWorkspaceResponse
      */
     CompletableFuture<DeleteWorkspaceResponse> deleteWorkspace(DeleteWorkspaceRequest request);
+
+    /**
+     * @param request the request parameters of DescribeMetricDataForAlertPreview  DescribeMetricDataForAlertPreviewRequest
+     * @return DescribeMetricDataForAlertPreviewResponse
+     */
+    CompletableFuture<DescribeMetricDataForAlertPreviewResponse> describeMetricDataForAlertPreview(DescribeMetricDataForAlertPreviewRequest request);
 
     /**
      * <b>description</b> :
@@ -1094,6 +1106,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetServiceResponse> getService(GetServiceRequest request);
 
     /**
+     * @param request the request parameters of GetServiceDictionary  GetServiceDictionaryRequest
+     * @return GetServiceDictionaryResponse
+     */
+    CompletableFuture<GetServiceDictionaryResponse> getServiceDictionary(GetServiceDictionaryRequest request);
+
+    /**
      * @param request the request parameters of GetServiceObservability  GetServiceObservabilityRequest
      * @return GetServiceObservabilityResponse
      */
@@ -1211,6 +1229,18 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListAlertHistoriesResponse> listAlertHistories(ListAlertHistoriesRequest request);
 
     /**
+     * @param request the request parameters of ListAlertMetricGroups  ListAlertMetricGroupsRequest
+     * @return ListAlertMetricGroupsResponse
+     */
+    CompletableFuture<ListAlertMetricGroupsResponse> listAlertMetricGroups(ListAlertMetricGroupsRequest request);
+
+    /**
+     * @param request the request parameters of ListAlertMetrics  ListAlertMetricsRequest
+     * @return ListAlertMetricsResponse
+     */
+    CompletableFuture<ListAlertMetricsResponse> listAlertMetrics(ListAlertMetricsRequest request);
+
+    /**
      * @param request the request parameters of ListAlertNotifyTemplates  ListAlertNotifyTemplatesRequest
      * @return ListAlertNotifyTemplatesResponse
      */
@@ -1230,6 +1260,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListAlertWebhooksResponse
      */
     CompletableFuture<ListAlertWebhooksResponse> listAlertWebhooks(ListAlertWebhooksRequest request);
+
+    /**
+     * @param request the request parameters of ListArtifacts  ListArtifactsRequest
+     * @return ListArtifactsResponse
+     */
+    CompletableFuture<ListArtifactsResponse> listArtifacts(ListArtifactsRequest request);
 
     /**
      * @param request the request parameters of ListBizTraces  ListBizTracesRequest
@@ -1522,6 +1558,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListServicesResponse
      */
     CompletableFuture<ListServicesResponse> listServices(ListServicesRequest request);
+
+    /**
+     * @param request the request parameters of ListSubscriptionAndNotifyStrategies  ListSubscriptionAndNotifyStrategiesRequest
+     * @return ListSubscriptionAndNotifyStrategiesResponse
+     */
+    CompletableFuture<ListSubscriptionAndNotifyStrategiesResponse> listSubscriptionAndNotifyStrategies(ListSubscriptionAndNotifyStrategiesRequest request);
 
     /**
      * @param request the request parameters of ListSubscriptions  ListSubscriptionsRequest
@@ -1917,6 +1959,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateTransformerResponse
      */
     CompletableFuture<UpdateTransformerResponse> updateTransformer(UpdateTransformerRequest request);
+
+    /**
+     * @param request the request parameters of UpdateTransformerSortId  UpdateTransformerSortIdRequest
+     * @return UpdateTransformerSortIdResponse
+     */
+    CompletableFuture<UpdateTransformerSortIdResponse> updateTransformerSortId(UpdateTransformerSortIdRequest request);
 
     /**
      * <b>description</b> :

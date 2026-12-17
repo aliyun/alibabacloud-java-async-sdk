@@ -97,7 +97,166 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
      *
      * <p>GetIntegrationPolicyResponseBody</p>
      */
+    public static class ApiServerAccess extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("aclType")
+        private String aclType;
+
+        @com.aliyun.core.annotation.NameInMap("controlPlaneAccessible")
+        private Boolean controlPlaneAccessible;
+
+        @com.aliyun.core.annotation.NameInMap("dataPlaneAccessible")
+        private Boolean dataPlaneAccessible;
+
+        @com.aliyun.core.annotation.NameInMap("entries")
+        private java.util.List<String> entries;
+
+        @com.aliyun.core.annotation.NameInMap("loadBalancerId")
+        private String loadBalancerId;
+
+        private ApiServerAccess(Builder builder) {
+            this.aclType = builder.aclType;
+            this.controlPlaneAccessible = builder.controlPlaneAccessible;
+            this.dataPlaneAccessible = builder.dataPlaneAccessible;
+            this.entries = builder.entries;
+            this.loadBalancerId = builder.loadBalancerId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ApiServerAccess create() {
+            return builder().build();
+        }
+
+        /**
+         * @return aclType
+         */
+        public String getAclType() {
+            return this.aclType;
+        }
+
+        /**
+         * @return controlPlaneAccessible
+         */
+        public Boolean getControlPlaneAccessible() {
+            return this.controlPlaneAccessible;
+        }
+
+        /**
+         * @return dataPlaneAccessible
+         */
+        public Boolean getDataPlaneAccessible() {
+            return this.dataPlaneAccessible;
+        }
+
+        /**
+         * @return entries
+         */
+        public java.util.List<String> getEntries() {
+            return this.entries;
+        }
+
+        /**
+         * @return loadBalancerId
+         */
+        public String getLoadBalancerId() {
+            return this.loadBalancerId;
+        }
+
+        public static final class Builder {
+            private String aclType; 
+            private Boolean controlPlaneAccessible; 
+            private Boolean dataPlaneAccessible; 
+            private java.util.List<String> entries; 
+            private String loadBalancerId; 
+
+            private Builder() {
+            } 
+
+            private Builder(ApiServerAccess model) {
+                this.aclType = model.aclType;
+                this.controlPlaneAccessible = model.controlPlaneAccessible;
+                this.dataPlaneAccessible = model.dataPlaneAccessible;
+                this.entries = model.entries;
+                this.loadBalancerId = model.loadBalancerId;
+            } 
+
+            /**
+             * <p>The access control type of the Classic Load Balancer (CLB) listener. Valid values:</p>
+             * <ul>
+             * <li>off: Disabled.</li>
+             * <li>white: Whitelist.</li>
+             * <li>black: Blacklist.
+             * This field is omitted for Network Load Balancer (NLB) instances.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>white</p>
+             */
+            public Builder aclType(String aclType) {
+                this.aclType = aclType;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether the control plane can access the internal API server. If this field is not returned, the accessibility cannot be determined in the current query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder controlPlaneAccessible(Boolean controlPlaneAccessible) {
+                this.controlPlaneAccessible = controlPlaneAccessible;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether the data plane can access the internal API server. If this field is not returned, the accessibility cannot be determined in the current query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder dataPlaneAccessible(Boolean dataPlaneAccessible) {
+                this.dataPlaneAccessible = dataPlaneAccessible;
+                return this;
+            }
+
+            /**
+             * <p>The access control entries for the internal API server port listener. Bare IP addresses are normalized to /32 or /128. This field is omitted for Network Load Balancer (NLB) instances.</p>
+             */
+            public Builder entries(java.util.List<String> entries) {
+                this.entries = entries;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the internal load balancer instance for the control plane. Both Classic Load Balancer (CLB) instances with the lb- prefix and Network Load Balancer (NLB) instances with the nlb- prefix are supported.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>lb-bp1example123456789</p>
+             */
+            public Builder loadBalancerId(String loadBalancerId) {
+                this.loadBalancerId = loadBalancerId;
+                return this;
+            }
+
+            public ApiServerAccess build() {
+                return new ApiServerAccess(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetIntegrationPolicyResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetIntegrationPolicyResponseBody</p>
+     */
     public static class BindResource extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("apiServerAccess")
+        private ApiServerAccess apiServerAccess;
+
         @com.aliyun.core.annotation.NameInMap("clusterId")
         private String clusterId;
 
@@ -114,6 +273,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
         private String vpcId;
 
         private BindResource(Builder builder) {
+            this.apiServerAccess = builder.apiServerAccess;
             this.clusterId = builder.clusterId;
             this.clusterType = builder.clusterType;
             this.entityUserId = builder.entityUserId;
@@ -127,6 +287,13 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
 
         public static BindResource create() {
             return builder().build();
+        }
+
+        /**
+         * @return apiServerAccess
+         */
+        public ApiServerAccess getApiServerAccess() {
+            return this.apiServerAccess;
         }
 
         /**
@@ -165,6 +332,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private ApiServerAccess apiServerAccess; 
             private String clusterId; 
             private String clusterType; 
             private String entityUserId; 
@@ -175,12 +343,21 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
             } 
 
             private Builder(BindResource model) {
+                this.apiServerAccess = model.apiServerAccess;
                 this.clusterId = model.clusterId;
                 this.clusterType = model.clusterType;
                 this.entityUserId = model.entityUserId;
                 this.vpcCidr = model.vpcCidr;
                 this.vpcId = model.vpcId;
             } 
+
+            /**
+             * <p>The internal API server connectivity of the cluster attached to the access policy. This field is returned only when you query a single Container Service (CS) policy and obtain the internal load balancer information.</p>
+             */
+            public Builder apiServerAccess(ApiServerAccess apiServerAccess) {
+                this.apiServerAccess = apiServerAccess;
+                return this;
+            }
 
             /**
              * <p>The cluster ID.</p>
@@ -205,7 +382,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UID of the actual owner of the bound resource in cross-account scenarios.</p>
+             * <p>The actual owner UID of the bound resource in cross-account scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>12xxxx</p>
@@ -310,7 +487,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The operation performed.</p>
+             * <p>The operation to perform.</p>
              * 
              * <strong>example:</strong>
              * <p>add</p>
@@ -423,7 +600,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The field content.</p>
+             * <p>The field values.</p>
              */
             public Builder fieldValues(java.util.List<String> fieldValues) {
                 this.fieldValues = fieldValues;
@@ -431,7 +608,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation performed.</p>
+             * <p>The operation to perform.</p>
              * 
              * <strong>example:</strong>
              * <p>add</p>
@@ -512,7 +689,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key of the IP address field.</p>
+             * <p>The key of the IP field.</p>
              * 
              * <strong>example:</strong>
              * <p>test-key</p>
@@ -595,7 +772,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The operation performed.</p>
+             * <p>The operation to perform.</p>
              * 
              * <strong>example:</strong>
              * <p>add</p>
@@ -697,7 +874,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The operation performed.</p>
+             * <p>The operation to perform.</p>
              * 
              * <strong>example:</strong>
              * <p>add</p>
@@ -893,7 +1070,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of property rules.</p>
+             * <p>The list of field rules.</p>
              */
             public Builder fieldRules(java.util.List<FieldRules> fieldRules) {
                 this.fieldRules = fieldRules;
@@ -909,7 +1086,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address matching rule.</p>
+             * <p>The IP match rule.</p>
              */
             public Builder ipMatchRule(IpMatchRule ipMatchRule) {
                 this.ipMatchRule = ipMatchRule;
@@ -1130,7 +1307,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The query condition.</p>
+             * <p>Used for queries.</p>
              * 
              * <strong>example:</strong>
              * <p>status: 200 AND totalTime &gt; 0.5</p>
@@ -1570,7 +1747,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The bound resource information.</p>
+             * <p>The information about the bound resources.</p>
              */
             public Builder bindResource(BindResource bindResource) {
                 this.bindResource = bindResource;
@@ -1578,7 +1755,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The installation status of umodel in the container environment.</p>
+             * <p>The umodel installation status in the container environment.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

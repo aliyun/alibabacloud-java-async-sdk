@@ -105,7 +105,7 @@ public class CreateNotifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The name of the workspace.</p>
+         * <p>The workspace name.</p>
          * 
          * <strong>example:</strong>
          * <p>workspace-test</p>

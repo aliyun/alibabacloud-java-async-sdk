@@ -97,7 +97,7 @@ public class EnableAlertEventIntegrationPolicyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the integration.</p>
+         * <p>The integration ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

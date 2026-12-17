@@ -67,7 +67,7 @@ public class ResolveIncidentResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The single alert template object.</p>
+         * <p>The alert template object.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>

@@ -93,7 +93,7 @@ public class ListWorkspaceAddonReleasesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The pagination token for the next page. An empty value indicates that there are no more pages. The example shows the format only. Do not construct it manually.</p>
+         * <p>The pagination token for the next page. An empty value indicates that no more pages are available. The example shows only the format. Do not construct the value.</p>
          * 
          * <strong>example:</strong>
          * <p>MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDowLjE2NS4w</p>
@@ -104,7 +104,7 @@ public class ListWorkspaceAddonReleasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The add-on releases on the current page. Use the nextToken value in the response to query the next page.</p>
+         * <p>The add-on releases on the current page. To query the next page, use the nextToken value in the response.</p>
          */
         public Builder releases(java.util.List<Releases> releases) {
             this.releases = releases;
@@ -192,7 +192,7 @@ public class ListWorkspaceAddonReleasesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Alibaba Cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.</p>
+             * <p>The cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.</p>
              * 
              * <strong>example:</strong>
              * <p>acs.ecs.instance</p>
@@ -203,7 +203,7 @@ public class ListWorkspaceAddonReleasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SPL used to query this entity type. Filter conditions are retained in this statement.</p>
+             * <p>The Search Processing Language (SPL) query for this entity type. Filter conditions are retained in this statement.</p>
              * 
              * <strong>example:</strong>
              * <p>.entity with(type=&quot;acs.ecs.instance&quot;)</p>
@@ -716,7 +716,7 @@ public class ListWorkspaceAddonReleasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The internal network endpoint of the storage instance.</p>
+             * <p>The internal network access endpoint of the storage instance.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://cn-hangzhou-intranet.arms.aliyuncs.com">https://cn-hangzhou-intranet.arms.aliyuncs.com</a></p>
@@ -738,7 +738,7 @@ public class ListWorkspaceAddonReleasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The project to which data is actually written.</p>
+             * <p>The actual project to which data is written.</p>
              * 
              * <strong>example:</strong>
              * <p>cms-project</p>
@@ -1135,7 +1135,7 @@ public class ListWorkspaceAddonReleasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The statements used to query the workspace EntityStore and obtain the connected entities. Only queries that match the entity type bound to the add-on in the current environment are retained. This field is empty if no type is bound or the group does not contain this type.</p>
+             * <p>The statements used to query the workspace EntityStore and retrieve connected entities. Only queries that match the entity type bound to the add-on in the current environment are retained. This field is empty if no type is bound or the group does not contain this type.</p>
              */
             public Builder entityQueries(java.util.List<EntityQueries> entityQueries) {
                 this.entityQueries = entityQueries;
@@ -1198,7 +1198,7 @@ public class ListWorkspaceAddonReleasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The installation result. A value of Ready indicates that the release is ready. A value of NotReady indicates that the release is not ready.</p>
+             * <p>The installation result. Ready indicates that the release is ready. NotReady indicates that the release is not ready.</p>
              * 
              * <strong>example:</strong>
              * <p>Ready</p>

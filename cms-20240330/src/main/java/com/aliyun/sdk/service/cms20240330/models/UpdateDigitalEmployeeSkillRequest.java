@@ -243,7 +243,7 @@ public class UpdateDigitalEmployeeSkillRequest extends Request {
         }
 
         /**
-         * <p>The remarks.</p>
+         * <p>The remark.</p>
          * 
          * <strong>example:</strong>
          * <p>remark</p>

@@ -91,7 +91,7 @@ public class CreateIntegrationPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The policy.</p>
+         * <p>The uploaded policy.</p>
          */
         public Builder policy(Policy policy) {
             this.policy = policy;
@@ -277,7 +277,7 @@ public class CreateIntegrationPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID.</p>
+             * <p>The region.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-heyuan</p>

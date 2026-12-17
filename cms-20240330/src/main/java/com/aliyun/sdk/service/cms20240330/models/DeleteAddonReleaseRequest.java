@@ -27,6 +27,10 @@ public class DeleteAddonReleaseRequest extends Request {
     private String addonName;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("dryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("force")
     @Deprecated
     private Boolean force;
@@ -39,6 +43,7 @@ public class DeleteAddonReleaseRequest extends Request {
         super(builder);
         this.policyId = builder.policyId;
         this.addonName = builder.addonName;
+        this.dryRun = builder.dryRun;
         this.force = builder.force;
         this.releaseName = builder.releaseName;
     }
@@ -71,6 +76,13 @@ public class DeleteAddonReleaseRequest extends Request {
     }
 
     /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
+    }
+
+    /**
      * @return force
      */
     public Boolean getForce() {
@@ -87,6 +99,7 @@ public class DeleteAddonReleaseRequest extends Request {
     public static final class Builder extends Request.Builder<DeleteAddonReleaseRequest, Builder> {
         private String policyId; 
         private String addonName; 
+        private Boolean dryRun; 
         private Boolean force; 
         private String releaseName; 
 
@@ -98,12 +111,13 @@ public class DeleteAddonReleaseRequest extends Request {
             super(request);
             this.policyId = request.policyId;
             this.addonName = request.addonName;
+            this.dryRun = request.dryRun;
             this.force = request.force;
             this.releaseName = request.releaseName;
         } 
 
         /**
-         * <p>The environment ID.</p>
+         * <p>The integration policy ID. You can obtain this ID by calling ListIntegrationPolicies to query existing policies.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +130,7 @@ public class DeleteAddonReleaseRequest extends Request {
         }
 
         /**
-         * <p>The addon name. If AddonName is specified, the ReleaseName parameter is ignored and all AddonRelease instances that belong to the same addon are uninstalled in a batch.</p>
+         * <p>The Addon name. When AddonName is specified, the ReleaseName parameter is ignored, and all AddonReleases belonging to the same Addon are uninstalled in bulk.</p>
          * 
          * <strong>example:</strong>
          * <p>cs-gpu</p>
@@ -124,6 +138,18 @@ public class DeleteAddonReleaseRequest extends Request {
         public Builder addonName(String addonName) {
             this.putQueryParameter("addonName", addonName);
             this.addonName = addonName;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to perform only pre-checks. Default value: false. If set to true, parameter, permission, and resource read checks are performed, but the Release or associated resources are not deleted, no data is written to the business database, and no uninstallation task is delivered. Deletion is not executed even if force is set to true. If this parameter is not specified or is set to false, the normal process is executed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("dryRun", dryRun);
+            this.dryRun = dryRun;
             return this;
         }
 

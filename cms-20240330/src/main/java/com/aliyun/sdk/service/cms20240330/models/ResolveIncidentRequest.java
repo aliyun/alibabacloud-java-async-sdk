@@ -181,7 +181,7 @@ public class ResolveIncidentRequest extends Request {
          * <p>The name of the operator.</p>
          * 
          * <strong>example:</strong>
-         * <p>Zhang San</p>
+         * <p>John Doe</p>
          */
         public Builder operatorName(String operatorName) {
             this.putBodyParameter("operatorName", operatorName);
@@ -202,10 +202,10 @@ public class ResolveIncidentRequest extends Request {
         }
 
         /**
-         * <p>The description of the Solutions.</p>
+         * <p>The Solutions description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Normal operation restored after restarting the service</p>
+         * <p>Recovered to normal after restarting the service</p>
          */
         public Builder solution(String solution) {
             this.putBodyParameter("solution", solution);

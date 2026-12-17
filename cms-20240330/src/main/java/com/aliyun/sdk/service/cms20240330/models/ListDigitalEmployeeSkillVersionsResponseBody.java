@@ -256,7 +256,7 @@ public class ListDigitalEmployeeSkillVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether it is enabled.</p>
+             * <p>Indicates whether the skill version is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
