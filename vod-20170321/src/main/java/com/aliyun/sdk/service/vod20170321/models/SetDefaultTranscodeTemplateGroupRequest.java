@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class SetDefaultTranscodeTemplateGroupRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AppId")
+    private String appId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TranscodeTemplateGroupId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String transcodeTemplateGroupId;
 
     private SetDefaultTranscodeTemplateGroupRequest(Builder builder) {
         super(builder);
+        this.appId = builder.appId;
         this.transcodeTemplateGroupId = builder.transcodeTemplateGroupId;
     }
 
@@ -41,6 +46,13 @@ public class SetDefaultTranscodeTemplateGroupRequest extends Request {
     }
 
     /**
+     * @return appId
+     */
+    public String getAppId() {
+        return this.appId;
+    }
+
+    /**
      * @return transcodeTemplateGroupId
      */
     public String getTranscodeTemplateGroupId() {
@@ -48,6 +60,7 @@ public class SetDefaultTranscodeTemplateGroupRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<SetDefaultTranscodeTemplateGroupRequest, Builder> {
+        private String appId; 
         private String transcodeTemplateGroupId; 
 
         private Builder() {
@@ -56,11 +69,24 @@ public class SetDefaultTranscodeTemplateGroupRequest extends Request {
 
         private Builder(SetDefaultTranscodeTemplateGroupRequest request) {
             super(request);
+            this.appId = request.appId;
             this.transcodeTemplateGroupId = request.transcodeTemplateGroupId;
         } 
 
         /**
-         * <p>The transcoding template group ID.</p>
+         * <p>The application ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>app-*</p>
+         */
+        public Builder appId(String appId) {
+            this.putQueryParameter("AppId", appId);
+            this.appId = appId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the transcoding template group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

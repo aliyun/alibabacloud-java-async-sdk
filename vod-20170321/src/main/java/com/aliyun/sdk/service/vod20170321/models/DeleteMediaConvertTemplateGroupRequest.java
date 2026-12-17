@@ -88,7 +88,10 @@ public class DeleteMediaConvertTemplateGroupRequest extends Request {
         } 
 
         /**
-         * ForceDelGroup.
+         * <p>Specifies whether to delete the entire transcoding template group. Valid values: <strong>true</strong>: deletes the entire transcoding template group. This is the default value. <strong>false</strong>: deletes only the transcoding templates specified in <strong>TranscodeTemplateIdList</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder forceDelGroup(String forceDelGroup) {
             this.putQueryParameter("ForceDelGroup", forceDelGroup);
@@ -97,6 +100,7 @@ public class DeleteMediaConvertTemplateGroupRequest extends Request {
         }
 
         /**
+         * <p>The ID of the transcoding template group. Only letters, digits, underscores (_), and hyphens (-) are supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -109,7 +113,10 @@ public class DeleteMediaConvertTemplateGroupRequest extends Request {
         }
 
         /**
-         * TranscodeTemplateIdList.
+         * <p>The list of IDs of the transcoding templates to be deleted. Separate multiple IDs with commas (,). A maximum of 20 IDs are supported. This parameter is required when <strong>ForceDelGroup</strong> is set to <strong>false</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>e0d1a64b2e5f3c8a9b0c1d2e3f4051****,4c71a339fe52b4fa6f4527****</p>
          */
         public Builder transcodeTemplateIdList(String transcodeTemplateIdList) {
             this.putQueryParameter("TranscodeTemplateIdList", transcodeTemplateIdList);

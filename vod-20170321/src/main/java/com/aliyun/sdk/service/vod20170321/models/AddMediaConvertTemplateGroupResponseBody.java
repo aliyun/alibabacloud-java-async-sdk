@@ -67,7 +67,10 @@ public class AddMediaConvertTemplateGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>25818875-5F78-4AF6-D7393642CA58****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -75,7 +78,10 @@ public class AddMediaConvertTemplateGroupResponseBody extends TeaModel {
         }
 
         /**
-         * TranscodeTemplateGroupId.
+         * <p>The ID of the transcoding template group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>34e908aa4024af7821c31f93a2a****</p>
          */
         public Builder transcodeTemplateGroupId(String transcodeTemplateGroupId) {
             this.transcodeTemplateGroupId = transcodeTemplateGroupId;

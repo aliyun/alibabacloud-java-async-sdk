@@ -314,7 +314,7 @@ public class ListManifestEditTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the template. Valid values: <strong>1</strong>: enabled. <strong>0</strong>: disabled.</p>
+             * <p>The status of the template. Valid values: <strong>1</strong> (enabled) and <strong>0</strong> (disabled).</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

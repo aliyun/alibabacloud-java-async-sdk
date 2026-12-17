@@ -75,7 +75,7 @@ public class GetEditingProjectMaterialsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>746FFA07-8BBB-46B1-3E94E3B2915E****</p>

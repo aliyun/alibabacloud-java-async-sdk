@@ -60,7 +60,7 @@ public class GetMediaConvertTemplateGroupRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the transcoding template group. Only MC transcoding template groups created by calling AddMediaConvertTemplateGroup can be queried.</p>
+         * <p>The ID of the transcoding template group. You can only query MC transcoding template groups created by calling AddMediaConvertTemplateGroup.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

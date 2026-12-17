@@ -74,7 +74,11 @@ public class AddManifestEditTemplateRequest extends Request {
         } 
 
         /**
-         * <p>The name of the template. Spaces are supported.</p>
+         * <p>The name of the track template group.</p>
+         * <ul>
+         * <li>Required.</li>
+         * <li>The name must be 1 to 128 characters in length and can contain Chinese characters, letters, digits, underscores (_), number signs (#), hyphens (-), and spaces.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,10 +91,7 @@ public class AddManifestEditTemplateRequest extends Request {
         }
 
         /**
-         * <p>The video encoding configuration, such as <code>{&quot;Codec&quot;:&quot;H.264&quot;,&quot;Bitrate&quot;:&quot;5000000&quot;}</code>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;Codec&quot;:&quot;H.264&quot;,&quot;Bitrate&quot;:&quot;5000000&quot;}</p>
+         * Templates.
          */
         public Builder templates(String templates) {
             this.putQueryParameter("Templates", templates);

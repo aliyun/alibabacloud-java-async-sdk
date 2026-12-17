@@ -67,7 +67,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The moderation result.</p>
+         * <p>The content moderation result.</p>
          */
         public Builder mediaAuditResult(MediaAuditResult mediaAuditResult) {
             this.mediaAuditResult = mediaAuditResult;
@@ -172,16 +172,16 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The category of the moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal content.</li>
-             * <li><strong>spam</strong>: Spam.</li>
-             * <li><strong>ad</strong>: Ads.</li>
-             * <li><strong>politics</strong>: Political content.</li>
-             * <li><strong>terrorism</strong>: Terrorist content.</li>
-             * <li><strong>abuse</strong>: Abuse.</li>
-             * <li><strong>porn</strong>: Pornographic content.</li>
-             * <li><strong>flood</strong>: Flooding.</li>
-             * <li><strong>contraband</strong>: Contraband.</li>
-             * <li><strong>meaningless</strong>: Meaningless content.</li>
+             * <li><strong>normal</strong>: normal.</li>
+             * <li><strong>spam</strong>: spam.</li>
+             * <li><strong>ad</strong>: ads.</li>
+             * <li><strong>politics</strong>: political content.</li>
+             * <li><strong>terrorism</strong>: terrorism.</li>
+             * <li><strong>abuse</strong>: abuse.</li>
+             * <li><strong>porn</strong>: pornography.</li>
+             * <li><strong>flood</strong>: flooding.</li>
+             * <li><strong>contraband</strong>: contraband.</li>
+             * <li><strong>meaningless</strong>: meaningless.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -193,7 +193,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation scenario. Fixed value: <strong>antispam</strong>.</p>
+             * <p>The moderation scene. Fixed value: <strong>antispam</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>antispam</p>
@@ -204,7 +204,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The confidence score for the matched label in the audio. Valid values: <code>[0, 100]</code>. The score indicates the probability that the audio belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The score of the audio that hits the label. Valid values: <code>[0, 100]</code>. The score indicates the probability that the audio belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>99.91</p>
@@ -215,11 +215,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values:</p>
+             * <p>The suggestion for the content moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>block</strong>: The content is blocked.</li>
-             * <li><strong>review</strong>: The content requires manual review.</li>
-             * <li><strong>pass</strong>: The content passes the moderation.</li>
+             * <li><strong>block</strong>: violation.</li>
+             * <li><strong>review</strong>: suspected.</li>
+             * <li><strong>pass</strong>: passed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -317,56 +317,56 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
 
             /**
              * <p>The category of the moderation result.</p>
-             * <p>When the scene is <strong>porn</strong>, valid values are:</p>
+             * <p>If the scene is <strong>porn</strong>, valid values:</p>
              * <ul>
-             * <li><strong>porn</strong>: Pornographic content.</li>
-             * <li><strong>sexy</strong>: Sexy content.</li>
-             * <li><strong>normal</strong>: Normal content.</li>
+             * <li><strong>porn</strong>: pornography.</li>
+             * <li><strong>sexy</strong>: sexy.</li>
+             * <li><strong>normal</strong>: normal.</li>
              * </ul>
-             * <p>When the scene is <strong>terrorism</strong>, valid values are:</p>
+             * <p>If the scene is <strong>terrorism</strong>, valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal content.</li>
-             * <li><strong>bloody</strong>: Bloody content.</li>
-             * <li><strong>explosion</strong>: Explosions and smoke.</li>
-             * <li><strong>outfit</strong>: Special outfits.</li>
-             * <li><strong>logo</strong>: Special logos.</li>
-             * <li><strong>weapon</strong>: Weapons.</li>
-             * <li><strong>politics</strong>: Political content.</li>
-             * <li><strong>violence</strong>: Violence.</li>
-             * <li><strong>crowd</strong>: Crowds.</li>
-             * <li><strong>parade</strong>: Parades.</li>
-             * <li><strong>carcrash</strong>: Car crashes.</li>
-             * <li><strong>flag</strong>: Flags.</li>
-             * <li><strong>location</strong>: Landmarks.</li>
-             * <li><strong>others</strong>: Others.</li>
+             * <li><strong>normal</strong>: normal.</li>
+             * <li><strong>bloody</strong>: bloody.</li>
+             * <li><strong>explosion</strong>: explosion and smoke.</li>
+             * <li><strong>outfit</strong>: special outfits.</li>
+             * <li><strong>logo</strong>: special logos.</li>
+             * <li><strong>weapon</strong>: weapons.</li>
+             * <li><strong>politics</strong>: political content.</li>
+             * <li><strong>violence</strong>: fighting.</li>
+             * <li><strong>crowd</strong>: gatherings.</li>
+             * <li><strong>parade</strong>: parades.</li>
+             * <li><strong>carcrash</strong>: car crashes.</li>
+             * <li><strong>flag</strong>: flags.</li>
+             * <li><strong>location</strong>: landmarks.</li>
+             * <li><strong>others</strong>: others.</li>
              * </ul>
-             * <p>When the scene is <strong>ad</strong>, valid values are:</p>
+             * <p>If the scene is <strong>ad</strong>, valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal content.</li>
-             * <li><strong>ad</strong>: Other ads.</li>
-             * <li><strong>politics</strong>: Text containing political content.</li>
-             * <li><strong>porn</strong>: Text containing pornographic content.</li>
-             * <li><strong>abuse</strong>: Text containing abusive content.</li>
-             * <li><strong>terrorism</strong>: Text containing terrorist content.</li>
-             * <li><strong>contraband</strong>: Text containing contraband content.</li>
-             * <li><strong>spam</strong>: Text containing other spam content.</li>
-             * <li><strong>npx</strong>: Intrusive ads.</li>
+             * <li><strong>normal</strong>: normal.</li>
+             * <li><strong>ad</strong>: other ads.</li>
+             * <li><strong>politics</strong>: text containing political content.</li>
+             * <li><strong>porn</strong>: text containing pornographic content.</li>
+             * <li><strong>abuse</strong>: text containing abusive content.</li>
+             * <li><strong>terrorism</strong>: text containing terrorism content.</li>
+             * <li><strong>contraband</strong>: text containing contraband content.</li>
+             * <li><strong>spam</strong>: text containing other spam content.</li>
+             * <li><strong>npx</strong>: intrusive ads.</li>
              * <li><strong>qrcode</strong>: QR codes.</li>
-             * <li><strong>programCode</strong>: Mini program codes.</li>
+             * <li><strong>programCode</strong>: mini program codes.</li>
              * </ul>
-             * <p>When the scene is <strong>live</strong>, valid values are:</p>
+             * <p>If the scene is <strong>live</strong>, valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal content.</li>
-             * <li><strong>meaningless</strong>: No content in the image, such as a black or white screen.</li>
+             * <li><strong>normal</strong>: normal.</li>
+             * <li><strong>meaningless</strong>: no content in the image, such as a black or white screen.</li>
              * <li><strong>PIP</strong>: Picture-in-Picture (PiP).</li>
-             * <li><strong>smoking</strong>: Smoking.</li>
-             * <li><strong>drivelive</strong>: Live streaming in a car.</li>
+             * <li><strong>smoking</strong>: smoking.</li>
+             * <li><strong>drivelive</strong>: live streaming in a vehicle.</li>
              * </ul>
-             * <p>When the scene is <strong>logo</strong>, valid values are:</p>
+             * <p>If the scene is <strong>logo</strong>, valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal content.</li>
-             * <li><strong>TV</strong>: Regulated logos.</li>
-             * <li><strong>trademark</strong>: Trademarks.</li>
+             * <li><strong>normal</strong>: normal.</li>
+             * <li><strong>TV</strong>: regulated logos.</li>
+             * <li><strong>trademark</strong>: trademarks.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -378,13 +378,13 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation scenario. Valid values:</p>
+             * <p>The moderation scene. Valid values:</p>
              * <ul>
-             * <li><strong>porn</strong>: Pornography detection.</li>
-             * <li><strong>terrorism</strong>: Terrorist and political content detection.</li>
-             * <li><strong>ad</strong>: Image and text violation detection.</li>
-             * <li><strong>live</strong>: Inappropriate scene detection.</li>
-             * <li><strong>logo</strong>: Image logo detection.</li>
+             * <li><strong>porn</strong>: pornography detection.</li>
+             * <li><strong>terrorism</strong>: terrorism and political content detection.</li>
+             * <li><strong>ad</strong>: image and text violation detection.</li>
+             * <li><strong>live</strong>: undesirable scene detection.</li>
+             * <li><strong>logo</strong>: image logo detection.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -396,7 +396,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The confidence score for the matched label in the image. Valid values: <code>[0, 100]</code>. The score indicates the probability that the image belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The score of the image that hits the label. Valid values: <code>[0, 100]</code>. The score indicates the probability that the image belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100.00000</p>
@@ -407,11 +407,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values:</p>
+             * <p>The suggestion for the content moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>block</strong>: The content is blocked.</li>
-             * <li><strong>review</strong>: The content requires manual review.</li>
-             * <li><strong>pass</strong>: The content passes the moderation.</li>
+             * <li><strong>block</strong>: violation.</li>
+             * <li><strong>review</strong>: suspected.</li>
+             * <li><strong>pass</strong>: passed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -523,12 +523,12 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The category of the image moderation result. Multiple values are separated by commas (,). Valid values:</p>
              * <ul>
-             * <li><strong>porn</strong>: Pornographic content.</li>
-             * <li><strong>terrorism</strong>: Terrorist and political content.</li>
-             * <li><strong>ad</strong>: Image and text violations.</li>
-             * <li><strong>live</strong>: Inappropriate scenes.</li>
-             * <li><strong>logo</strong>: Image logos.</li>
-             * <li><strong>normal</strong>: Normal content.</li>
+             * <li><strong>porn</strong>: pornographic content.</li>
+             * <li><strong>terrorism</strong>: terrorism and political content.</li>
+             * <li><strong>ad</strong>: image and text violations.</li>
+             * <li><strong>live</strong>: undesirable scenes.</li>
+             * <li><strong>logo</strong>: image logos.</li>
+             * <li><strong>normal</strong>: normal.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -548,11 +548,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values:</p>
+             * <p>The suggestion for the content moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>block</strong>: The content is blocked.</li>
-             * <li><strong>review</strong>: The content requires manual review.</li>
-             * <li><strong>pass</strong>: The content passes the moderation.</li>
+             * <li><strong>block</strong>: violation.</li>
+             * <li><strong>review</strong>: suspected.</li>
+             * <li><strong>pass</strong>: passed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -710,13 +710,13 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The category of the moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>spam</strong>: Spam.</li>
-             * <li><strong>ad</strong>: Ads.</li>
-             * <li><strong>abuse</strong>: Abuse.</li>
-             * <li><strong>flood</strong>: Flooding.</li>
-             * <li><strong>contraband</strong>: Contraband.</li>
-             * <li><strong>meaningless</strong>: Meaningless content.</li>
-             * <li><strong>normal</strong>: Normal content.</li>
+             * <li><strong>spam</strong>: spam.</li>
+             * <li><strong>ad</strong>: ads.</li>
+             * <li><strong>abuse</strong>: abuse.</li>
+             * <li><strong>flood</strong>: flooding.</li>
+             * <li><strong>contraband</strong>: contraband.</li>
+             * <li><strong>meaningless</strong>: meaningless.</li>
+             * <li><strong>normal</strong>: normal.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -728,7 +728,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation scenario. Fixed value: <strong>antispam</strong>.</p>
+             * <p>The moderation scene. Fixed value: <strong>antispam</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>antispam</p>
@@ -739,7 +739,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The confidence score for the matched label in the text snapshot. Valid values: <code>[0, 100]</code>. The score indicates the probability that the text belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The score of the text snapshot that hits the label. Valid values: <code>[0, 100]</code>. The score indicates the probability that the text belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100.00000</p>
@@ -750,11 +750,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values:</p>
+             * <p>The suggestion for the content moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>block</strong>: The content is blocked.</li>
-             * <li><strong>review</strong>: The content requires manual review.</li>
-             * <li><strong>pass</strong>: The content passes the moderation.</li>
+             * <li><strong>block</strong>: violation.</li>
+             * <li><strong>review</strong>: suspected.</li>
+             * <li><strong>pass</strong>: passed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -849,17 +849,17 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The category of the ad moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal content.</li>
-             * <li><strong>ad</strong>: Other ads.</li>
-             * <li><strong>politics</strong>: Text containing political content.</li>
-             * <li><strong>porn</strong>: Text containing pornographic content.</li>
-             * <li><strong>abuse</strong>: Text containing abusive content.</li>
-             * <li><strong>terrorism</strong>: Text containing terrorist content.</li>
-             * <li><strong>contraband</strong>: Text containing contraband content.</li>
-             * <li><strong>spam</strong>: Text containing other spam content.</li>
-             * <li><strong>npx</strong>: Intrusive ads.</li>
+             * <li><strong>normal</strong>: normal.</li>
+             * <li><strong>ad</strong>: other ads.</li>
+             * <li><strong>politics</strong>: text containing political content.</li>
+             * <li><strong>porn</strong>: text containing pornographic content.</li>
+             * <li><strong>abuse</strong>: text containing abusive content.</li>
+             * <li><strong>terrorism</strong>: text containing terrorism content.</li>
+             * <li><strong>contraband</strong>: text containing contraband content.</li>
+             * <li><strong>spam</strong>: text containing other spam content.</li>
+             * <li><strong>npx</strong>: intrusive ads.</li>
              * <li><strong>qrcode</strong>: QR codes.</li>
-             * <li><strong>programCode</strong>: Mini program codes.</li>
+             * <li><strong>programCode</strong>: mini program codes.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -958,17 +958,17 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The category of the ad moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal content.</li>
-             * <li><strong>ad</strong>: Other ads.</li>
-             * <li><strong>politics</strong>: Text containing political content.</li>
-             * <li><strong>porn</strong>: Text containing pornographic content.</li>
-             * <li><strong>abuse</strong>: Text containing abusive content.</li>
-             * <li><strong>terrorism</strong>: Text containing terrorist content.</li>
-             * <li><strong>contraband</strong>: Text containing contraband content.</li>
-             * <li><strong>spam</strong>: Text containing other spam content.</li>
-             * <li><strong>npx</strong>: Intrusive ads.</li>
+             * <li><strong>normal</strong>: normal.</li>
+             * <li><strong>ad</strong>: other ads.</li>
+             * <li><strong>politics</strong>: text containing political content.</li>
+             * <li><strong>porn</strong>: text containing pornographic content.</li>
+             * <li><strong>abuse</strong>: text containing abusive content.</li>
+             * <li><strong>terrorism</strong>: text containing terrorism content.</li>
+             * <li><strong>contraband</strong>: text containing contraband content.</li>
+             * <li><strong>spam</strong>: text containing other spam content.</li>
+             * <li><strong>npx</strong>: intrusive ads.</li>
              * <li><strong>qrcode</strong>: QR codes.</li>
-             * <li><strong>programCode</strong>: Mini program codes.</li>
+             * <li><strong>programCode</strong>: mini program codes.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -980,7 +980,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The confidence score for the matched label in the video snapshot. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The score of the video snapshot that hits the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1124,7 +1124,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The average confidence score for the matched label in the video snapshots. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The average score of the video snapshots that hit the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1135,7 +1135,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of video snapshots for each category in the moderation result.</p>
+             * <p>The categories of the moderation results and the number of video snapshots for each category.</p>
              */
             public Builder counterList(java.util.List<CounterList> counterList) {
                 this.counterList = counterList;
@@ -1145,17 +1145,17 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The category of the ad moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal content.</li>
-             * <li><strong>ad</strong>: Other ads.</li>
-             * <li><strong>politics</strong>: Text containing political content.</li>
-             * <li><strong>porn</strong>: Text containing pornographic content.</li>
-             * <li><strong>abuse</strong>: Text containing abusive content.</li>
-             * <li><strong>terrorism</strong>: Text containing terrorist content.</li>
-             * <li><strong>contraband</strong>: Text containing contraband content.</li>
-             * <li><strong>spam</strong>: Text containing other spam content.</li>
-             * <li><strong>npx</strong>: Intrusive ads.</li>
+             * <li><strong>normal</strong>: normal.</li>
+             * <li><strong>ad</strong>: other ads.</li>
+             * <li><strong>politics</strong>: text containing political content.</li>
+             * <li><strong>porn</strong>: text containing pornographic content.</li>
+             * <li><strong>abuse</strong>: text containing abusive content.</li>
+             * <li><strong>terrorism</strong>: text containing terrorism content.</li>
+             * <li><strong>contraband</strong>: text containing contraband content.</li>
+             * <li><strong>spam</strong>: text containing other spam content.</li>
+             * <li><strong>npx</strong>: intrusive ads.</li>
              * <li><strong>qrcode</strong>: QR codes.</li>
-             * <li><strong>programCode</strong>: Mini program codes.</li>
+             * <li><strong>programCode</strong>: mini program codes.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1167,7 +1167,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum confidence score for the matched label in the video snapshots. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The highest score of the video snapshots that hit the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1178,11 +1178,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values:</p>
+             * <p>The suggestion for the content moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>block</strong>: The content is blocked.</li>
-             * <li><strong>review</strong>: The content requires manual review.</li>
-             * <li><strong>pass</strong>: The content passes the moderation.</li>
+             * <li><strong>block</strong>: violation.</li>
+             * <li><strong>review</strong>: suspected.</li>
+             * <li><strong>pass</strong>: passed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1194,7 +1194,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the video snapshots with the highest scores for the matched label.</p>
+             * <p>The information about the video snapshots with the highest scores for the hit label.</p>
              */
             public Builder topList(java.util.List<TopList> topList) {
                 this.topList = topList;
@@ -1261,7 +1261,10 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of video snapshots for the corresponding label.</p>
+             * <p>The number of video frames for the corresponding label.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder count(Integer count) {
                 this.count = count;
@@ -1270,6 +1273,9 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
 
             /**
              * <p>The moderation result label.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>porn</p>
              */
             public Builder label(String label) {
                 this.label = label;
@@ -1363,6 +1369,9 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
 
             /**
              * <p>The moderation result category.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>porn</p>
              */
             public Builder label(String label) {
                 this.label = label;
@@ -1370,7 +1379,10 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The confidence score of the video snapshot that matches the label.</p>
+             * <p>The confidence score of the video snapshot for the matched label.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>99.5</p>
              */
             public Builder score(String score) {
                 this.score = score;
@@ -1378,7 +1390,10 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp of the video snapshot in the video.</p>
+             * <p>The position of the video snapshot in the video.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-01-02T03:04:05Z</p>
              */
             public Builder timestamp(String timestamp) {
                 this.timestamp = timestamp;
@@ -1387,6 +1402,9 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
 
             /**
              * <p>The URL of the video snapshot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/audit/snapshot-00001.jpg">https://example.com/audit/snapshot-00001.jpg</a></p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -1505,7 +1523,10 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The average confidence score of the matched frames. This parameter is not returned if no frames are matched.</p>
+             * <p>The average confidence score of the matched frames. This field is left empty if no frames are matched.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>99.5</p>
              */
             public Builder averageScore(String averageScore) {
                 this.averageScore = averageScore;
@@ -1532,7 +1553,10 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum confidence score of the matched frames. This parameter is not returned if no frames are matched.</p>
+             * <p>The maximum confidence score of the matched frames. This field is left empty if no frames are matched.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder maxScore(String maxScore) {
                 this.maxScore = maxScore;
@@ -1540,7 +1564,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The image moderation conclusion, which is mapped from frameResult.riskLevel: high is mapped to block, medium or low is mapped to review, and none is mapped to pass.</p>
+             * <p>The frame moderation conclusion, which is mapped from frameResult.riskLevel: high maps to block, medium or low maps to review, and none maps to pass.</p>
              * 
              * <strong>example:</strong>
              * <p>pass</p>
@@ -1631,11 +1655,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The category of the moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal content.</li>
-             * <li><strong>meaningless</strong>: No content in the image, such as a black or white screen.</li>
+             * <li><strong>normal</strong>: normal.</li>
+             * <li><strong>meaningless</strong>: no content in the image, such as a black or white screen.</li>
              * <li><strong>PIP</strong>: Picture-in-Picture (PiP).</li>
-             * <li><strong>smoking</strong>: Smoking.</li>
-             * <li><strong>drivelive</strong>: Live streaming in a car.</li>
+             * <li><strong>smoking</strong>: smoking.</li>
+             * <li><strong>drivelive</strong>: live streaming in a vehicle.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1734,11 +1758,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The category of the moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal content.</li>
-             * <li><strong>meaningless</strong>: No content in the image, such as a black or white screen.</li>
+             * <li><strong>normal</strong>: normal.</li>
+             * <li><strong>meaningless</strong>: no content in the image, such as a black or white screen.</li>
              * <li><strong>PIP</strong>: Picture-in-Picture (PiP).</li>
-             * <li><strong>smoking</strong>: Smoking.</li>
-             * <li><strong>drivelive</strong>: Live streaming in a car.</li>
+             * <li><strong>smoking</strong>: smoking.</li>
+             * <li><strong>drivelive</strong>: live streaming in a vehicle.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1750,7 +1774,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The confidence score for the matched label in the video snapshot. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The score of the video snapshot that hits the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1894,7 +1918,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The average confidence score for the matched label in the video snapshots. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The average score of the video snapshots that hit the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1905,7 +1929,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of video snapshots for each inappropriate content category in the moderation result.</p>
+             * <p>The categories of the undesirable moderation results and the number of video snapshots for each category.</p>
              */
             public Builder counterList(java.util.List<LiveResultCounterList> counterList) {
                 this.counterList = counterList;
@@ -1915,11 +1939,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The category of the moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal content.</li>
-             * <li><strong>meaningless</strong>: No content in the image, such as a black or white screen.</li>
+             * <li><strong>normal</strong>: normal.</li>
+             * <li><strong>meaningless</strong>: no content in the image, such as a black or white screen.</li>
              * <li><strong>PIP</strong>: Picture-in-Picture (PiP).</li>
-             * <li><strong>smoking</strong>: Smoking.</li>
-             * <li><strong>drivelive</strong>: Live streaming in a car.</li>
+             * <li><strong>smoking</strong>: smoking.</li>
+             * <li><strong>drivelive</strong>: live streaming in a vehicle.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1931,7 +1955,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum confidence score for the matched label in the video snapshots. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The highest score of the video snapshots that hit the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1942,11 +1966,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values:</p>
+             * <p>The suggestion for the content moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>block</strong>: The content is blocked.</li>
-             * <li><strong>review</strong>: The content requires manual review.</li>
-             * <li><strong>pass</strong>: The content passes the moderation.</li>
+             * <li><strong>block</strong>: violation.</li>
+             * <li><strong>review</strong>: suspected.</li>
+             * <li><strong>pass</strong>: passed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1958,7 +1982,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the video snapshots with the highest scores for the matched label.</p>
+             * <p>The information about the video snapshots with the highest scores for the hit label.</p>
              */
             public Builder topList(java.util.List<LiveResultTopList> topList) {
                 this.topList = topList;
@@ -2038,9 +2062,9 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The category of the logo moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal content.</li>
-             * <li><strong>TV</strong>: Regulated logos.</li>
-             * <li><strong>trademark</strong>: Trademarks.</li>
+             * <li><strong>normal</strong>: normal.</li>
+             * <li><strong>TV</strong>: regulated logos.</li>
+             * <li><strong>trademark</strong>: trademarks.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2139,9 +2163,9 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The category of the logo moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal content.</li>
-             * <li><strong>TV</strong>: Regulated logos.</li>
-             * <li><strong>trademark</strong>: Trademarks.</li>
+             * <li><strong>normal</strong>: normal.</li>
+             * <li><strong>TV</strong>: regulated logos.</li>
+             * <li><strong>trademark</strong>: trademarks.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2153,7 +2177,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The confidence score for the matched label in the video snapshot. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The score of the video snapshot that hits the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -2297,7 +2321,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The average confidence score for the matched label in the video snapshots. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The average score of the video snapshots that hit the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -2308,7 +2332,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of video snapshots for each category in the moderation result.</p>
+             * <p>The categories of the moderation results and the number of video snapshots for each category.</p>
              */
             public Builder counterList(java.util.List<LogoResultCounterList> counterList) {
                 this.counterList = counterList;
@@ -2318,9 +2342,9 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The category of the logo moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: Normal content.</li>
-             * <li><strong>TV</strong>: Regulated logos.</li>
-             * <li><strong>trademark</strong>: Trademarks.</li>
+             * <li><strong>normal</strong>: normal.</li>
+             * <li><strong>TV</strong>: regulated logos.</li>
+             * <li><strong>trademark</strong>: trademarks.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2332,7 +2356,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum confidence score for the matched label in the video snapshots. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The highest score of the video snapshots that hit the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -2343,11 +2367,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values:</p>
+             * <p>The suggestion for the content moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>block</strong>: The content is blocked.</li>
-             * <li><strong>review</strong>: The content requires manual review.</li>
-             * <li><strong>pass</strong>: The content passes the moderation.</li>
+             * <li><strong>block</strong>: violation.</li>
+             * <li><strong>review</strong>: suspected.</li>
+             * <li><strong>pass</strong>: passed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2359,7 +2383,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the video snapshots with the highest scores for the matched label.</p>
+             * <p>The information about the video snapshots with the highest scores for the hit label.</p>
              */
             public Builder topList(java.util.List<LogoResultTopList> topList) {
                 this.topList = topList;
@@ -2437,11 +2461,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pornography moderation result. Valid values:</p>
+             * <p>The pornography detection result. Valid values:</p>
              * <ul>
-             * <li><strong>porn</strong>: Pornographic content.</li>
-             * <li><strong>sexy</strong>: Sexy content.</li>
-             * <li><strong>normal</strong>: Normal content.</li>
+             * <li><strong>porn</strong>: pornography.</li>
+             * <li><strong>sexy</strong>: sexy.</li>
+             * <li><strong>normal</strong>: normal.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2538,11 +2562,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The pornography moderation result. Valid values:</p>
+             * <p>The pornography detection result. Valid values:</p>
              * <ul>
-             * <li><strong>porn</strong>: Pornographic content.</li>
-             * <li><strong>sexy</strong>: Sexy content.</li>
-             * <li><strong>normal</strong>: Normal content.</li>
+             * <li><strong>porn</strong>: pornography.</li>
+             * <li><strong>sexy</strong>: sexy.</li>
+             * <li><strong>normal</strong>: normal.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2554,7 +2578,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The confidence score for the matched label in the video snapshot. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The score of the video snapshot that hits the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100.0000</p>
@@ -2698,7 +2722,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The average confidence score for the matched label in the video snapshots. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The average score of the video snapshots that hit the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -2709,7 +2733,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of video snapshots for each category in the moderation result.</p>
+             * <p>The categories of the moderation results and the number of video snapshots for each category.</p>
              */
             public Builder counterList(java.util.List<PornResultCounterList> counterList) {
                 this.counterList = counterList;
@@ -2717,11 +2741,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pornography moderation result. Valid values:</p>
+             * <p>The pornography detection result. Valid values:</p>
              * <ul>
-             * <li><strong>porn</strong>: Pornographic content.</li>
-             * <li><strong>sexy</strong>: Sexy content.</li>
-             * <li><strong>normal</strong>: Normal content.</li>
+             * <li><strong>porn</strong>: pornography.</li>
+             * <li><strong>sexy</strong>: sexy.</li>
+             * <li><strong>normal</strong>: normal.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2733,7 +2757,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum confidence score for the matched label in the video snapshots. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The highest score of the video snapshots that hit the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -2744,11 +2768,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pornography moderation suggestion. Valid values:</p>
+             * <p>The suggestion for the pornography detection result. Valid values:</p>
              * <ul>
-             * <li><strong>block</strong>: The content is blocked.</li>
-             * <li><strong>review</strong>: The content requires manual review.</li>
-             * <li><strong>pass</strong>: The content passes the moderation.</li>
+             * <li><strong>block</strong>: violation.</li>
+             * <li><strong>review</strong>: suspected.</li>
+             * <li><strong>pass</strong>: passed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2760,7 +2784,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the video snapshots with the highest scores for the matched label.</p>
+             * <p>The information about the video snapshots with the highest scores for the hit label.</p>
              */
             public Builder topList(java.util.List<PornResultTopList> topList) {
                 this.topList = topList;
@@ -2840,20 +2864,20 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The moderation label for terrorism and political content. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: The content is normal.</li>
-             * <li><strong>bloody</strong>: The content contains bloody scenes.</li>
-             * <li><strong>explosion</strong>: The content contains explosions and smoke.</li>
-             * <li><strong>outfit</strong>: The content contains special outfits.</li>
-             * <li><strong>logo</strong>: The content contains special logos.</li>
-             * <li><strong>weapon</strong>: The content contains weapons.</li>
-             * <li><strong>politics</strong>: The content contains political elements.</li>
-             * <li><strong>violence</strong>: The content contains violence.</li>
-             * <li><strong>crowd</strong>: The content contains crowd gatherings.</li>
-             * <li><strong>parade</strong>: The content contains parades.</li>
-             * <li><strong>carcrash</strong>: The content contains car crash scenes.</li>
-             * <li><strong>flag</strong>: The content contains flags.</li>
-             * <li><strong>location</strong>: The content contains landmarks.</li>
-             * <li><strong>others</strong>: The content contains other elements.</li>
+             * <li><strong>normal</strong>: normal</li>
+             * <li><strong>bloody</strong>: bloody scenes</li>
+             * <li><strong>explosion</strong>: explosions or smoke</li>
+             * <li><strong>outfit</strong>: special outfits</li>
+             * <li><strong>logo</strong>: special logos</li>
+             * <li><strong>weapon</strong>: weapons</li>
+             * <li><strong>politics</strong>: political content</li>
+             * <li><strong>violence</strong>: fighting or violence</li>
+             * <li><strong>crowd</strong>: crowd gathering</li>
+             * <li><strong>parade</strong>: parades</li>
+             * <li><strong>carcrash</strong>: car crash scenes</li>
+             * <li><strong>flag</strong>: flags</li>
+             * <li><strong>location</strong>: landmarks</li>
+             * <li><strong>others</strong>: other content</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2952,20 +2976,20 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The moderation label for terrorism and political content. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: The content is normal.</li>
-             * <li><strong>bloody</strong>: The content contains bloody scenes.</li>
-             * <li><strong>explosion</strong>: The content contains explosions and smoke.</li>
-             * <li><strong>outfit</strong>: The content contains special outfits.</li>
-             * <li><strong>logo</strong>: The content contains special logos.</li>
-             * <li><strong>weapon</strong>: The content contains weapons.</li>
-             * <li><strong>politics</strong>: The content contains political elements.</li>
-             * <li><strong>violence</strong>: The content contains violence.</li>
-             * <li><strong>crowd</strong>: The content contains crowd gatherings.</li>
-             * <li><strong>parade</strong>: The content contains parades.</li>
-             * <li><strong>carcrash</strong>: The content contains car crash scenes.</li>
-             * <li><strong>flag</strong>: The content contains flags.</li>
-             * <li><strong>location</strong>: The content contains landmarks.</li>
-             * <li><strong>others</strong>: The content contains other elements.</li>
+             * <li><strong>normal</strong>: normal</li>
+             * <li><strong>bloody</strong>: bloody scenes</li>
+             * <li><strong>explosion</strong>: explosions or smoke</li>
+             * <li><strong>outfit</strong>: special outfits</li>
+             * <li><strong>logo</strong>: special logos</li>
+             * <li><strong>weapon</strong>: weapons</li>
+             * <li><strong>politics</strong>: political content</li>
+             * <li><strong>violence</strong>: fighting or violence</li>
+             * <li><strong>crowd</strong>: crowd gathering</li>
+             * <li><strong>parade</strong>: parades</li>
+             * <li><strong>carcrash</strong>: car crash scenes</li>
+             * <li><strong>flag</strong>: flags</li>
+             * <li><strong>location</strong>: landmarks</li>
+             * <li><strong>others</strong>: other content</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2977,7 +3001,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The confidence score for the matched label in the video snapshot. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The score of the video snapshot that hits the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100.000</p>
@@ -3121,7 +3145,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The average confidence score for the matched label in the video snapshots. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The average score of the video snapshots that hit the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -3142,20 +3166,20 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The moderation label for terrorism and political content. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: The content is normal.</li>
-             * <li><strong>bloody</strong>: The content contains bloody scenes.</li>
-             * <li><strong>explosion</strong>: The content contains explosions and smoke.</li>
-             * <li><strong>outfit</strong>: The content contains special outfits.</li>
-             * <li><strong>logo</strong>: The content contains special logos.</li>
-             * <li><strong>weapon</strong>: The content contains weapons.</li>
-             * <li><strong>politics</strong>: The content contains political elements.</li>
-             * <li><strong>violence</strong>: The content contains violence.</li>
-             * <li><strong>crowd</strong>: The content contains crowd gatherings.</li>
-             * <li><strong>parade</strong>: The content contains parades.</li>
-             * <li><strong>carcrash</strong>: The content contains car crash scenes.</li>
-             * <li><strong>flag</strong>: The content contains flags.</li>
-             * <li><strong>location</strong>: The content contains landmarks.</li>
-             * <li><strong>others</strong>: The content contains other elements.</li>
+             * <li><strong>normal</strong>: normal</li>
+             * <li><strong>bloody</strong>: bloody scenes</li>
+             * <li><strong>explosion</strong>: explosions or smoke</li>
+             * <li><strong>outfit</strong>: special outfits</li>
+             * <li><strong>logo</strong>: special logos</li>
+             * <li><strong>weapon</strong>: weapons</li>
+             * <li><strong>politics</strong>: political content</li>
+             * <li><strong>violence</strong>: fighting or violence</li>
+             * <li><strong>crowd</strong>: crowd gathering</li>
+             * <li><strong>parade</strong>: parades</li>
+             * <li><strong>carcrash</strong>: car crash scenes</li>
+             * <li><strong>flag</strong>: flags</li>
+             * <li><strong>location</strong>: landmarks</li>
+             * <li><strong>others</strong>: other content</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3167,7 +3191,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum confidence score for the matched label in the video snapshots. Valid values: <code>[0, 100]</code>. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.</p>
+             * <p>The highest score of the video snapshots that hit the label. Valid values: <code>[0, 100]</code>. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -3182,7 +3206,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
              * <ul>
              * <li><strong>block</strong>: The content is blocked.</li>
              * <li><strong>review</strong>: The content requires manual review.</li>
-             * <li><strong>pass</strong>: The content passes the moderation.</li>
+             * <li><strong>pass</strong>: The content passes the review.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3194,7 +3218,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the video snapshots with the highest scores for the matched label.</p>
+             * <p>The information about the video snapshots with the highest scores for the hit label.</p>
              */
             public Builder topList(java.util.List<TerrorismResultTopList> topList) {
                 this.topList = topList;
@@ -3347,7 +3371,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The GreenEnhanced moderation result.</p>
+             * <p>The moderation result for the GreenEnhanced route.</p>
              */
             public Builder greenEnhancedResult(GreenEnhancedResult greenEnhancedResult) {
                 this.greenEnhancedResult = greenEnhancedResult;
@@ -3357,12 +3381,12 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The category of the moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>porn</strong>: Pornographic content.</li>
-             * <li><strong>terrorism</strong>: Terrorist and political content.</li>
-             * <li><strong>ad</strong>: Image and text violations.</li>
-             * <li><strong>live</strong>: Inappropriate scenes.</li>
-             * <li><strong>logo</strong>: Image logos.</li>
-             * <li><strong>normal</strong>: Normal content.</li>
+             * <li><strong>porn</strong>: pornographic content.</li>
+             * <li><strong>terrorism</strong>: terrorism and political content.</li>
+             * <li><strong>ad</strong>: image and text violations.</li>
+             * <li><strong>live</strong>: undesirable scenes.</li>
+             * <li><strong>logo</strong>: image logos.</li>
+             * <li><strong>normal</strong>: normal.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3374,7 +3398,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The inappropriate content moderation result.</p>
+             * <p>The undesirable content moderation result.</p>
              */
             public Builder liveResult(LiveResult liveResult) {
                 this.liveResult = liveResult;
@@ -3390,7 +3414,7 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pornography moderation result.</p>
+             * <p>The pornography detection result.</p>
              */
             public Builder pornResult(PornResult pornResult) {
                 this.pornResult = pornResult;
@@ -3398,11 +3422,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values:</p>
+             * <p>The suggestion for the content moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>block</strong>: The content is blocked.</li>
-             * <li><strong>review</strong>: The content requires manual review.</li>
-             * <li><strong>pass</strong>: The content passes the moderation.</li>
+             * <li><strong>block</strong>: violation.</li>
+             * <li><strong>review</strong>: suspected.</li>
+             * <li><strong>pass</strong>: passed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3548,9 +3572,9 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             /**
              * <p>The moderated content that contains violations. Multiple values are separated by commas (,). Valid values:</p>
              * <ul>
-             * <li><strong>video</strong>: Video.</li>
-             * <li><strong>image-cover</strong>: Thumbnail.</li>
-             * <li><strong>text-title</strong>: Title.</li>
+             * <li><strong>video</strong>: video.</li>
+             * <li><strong>image-cover</strong>: thumbnail.</li>
+             * <li><strong>text-title</strong>: title.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3578,15 +3602,15 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The category of the moderation result. Multiple values are separated by commas (,). Valid values:</p>
+             * <p>The category of the content moderation result. Multiple values are separated by commas (,). Valid values:</p>
              * <ul>
-             * <li><strong>porn</strong>: Pornographic content.</li>
-             * <li><strong>terrorism</strong>: Terrorist and political content.</li>
-             * <li><strong>ad</strong>: Image and text violations.</li>
-             * <li><strong>live</strong>: Inappropriate scenes.</li>
-             * <li><strong>logo</strong>: Image logos.</li>
-             * <li><strong>audio</strong>: Audio anti-spam.</li>
-             * <li><strong>normal</strong>: Normal content.</li>
+             * <li><strong>porn</strong>: pornographic content.</li>
+             * <li><strong>terrorism</strong>: terrorism and political content.</li>
+             * <li><strong>ad</strong>: image and text violations.</li>
+             * <li><strong>live</strong>: undesirable scenes.</li>
+             * <li><strong>logo</strong>: image logos.</li>
+             * <li><strong>audio</strong>: audio anti-spam.</li>
+             * <li><strong>normal</strong>: normal.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -3598,11 +3622,11 @@ public class GetMediaAuditResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values:</p>
+             * <p>The suggestion for the content moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>block</strong>: The content is blocked.</li>
-             * <li><strong>review</strong>: The content requires manual review.</li>
-             * <li><strong>pass</strong>: The content passes the moderation.</li>
+             * <li><strong>block</strong>: violation.</li>
+             * <li><strong>review</strong>: suspected.</li>
+             * <li><strong>pass</strong>: passed.</li>
              * </ul>
              * 
              * <strong>example:</strong>

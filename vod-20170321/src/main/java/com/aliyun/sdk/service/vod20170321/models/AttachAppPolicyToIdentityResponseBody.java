@@ -80,7 +80,7 @@ public class AttachAppPolicyToIdentityResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The Policy Name of the failed policy.</p>
+         * <p>The failed policy names.</p>
          */
         public Builder failedPolicyNames(java.util.List<String> failedPolicyNames) {
             this.failedPolicyNames = failedPolicyNames;

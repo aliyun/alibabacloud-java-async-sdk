@@ -119,7 +119,7 @@ public class GetJobDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the AI task. This field has a value only when TaskType is AI.</p>
+         * <p>The detailed information about the AI task. This field has a value only when TaskType is set to AI.</p>
          */
         public Builder AIJobDetail(AIJobDetail AIJobDetail) {
             this.AIJobDetail = AIJobDetail;
@@ -138,7 +138,7 @@ public class GetJobDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the request.</p>
+         * <p>The unique identifier of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6708D849-F109-1A6C-AC91-************</p>
@@ -149,7 +149,7 @@ public class GetJobDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the snapshot task. This field has a value only when JobType is Snapshot.</p>
+         * <p>The detailed information about the snapshot task. This field has a value only when JobType is set to Snapshot.</p>
          */
         public Builder snapshotJobDetail(SnapshotJobDetail snapshotJobDetail) {
             this.snapshotJobDetail = snapshotJobDetail;
@@ -157,7 +157,7 @@ public class GetJobDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the transcoding task. This field has a value only when JobType is Transcode.</p>
+         * <p>The detailed information about the transcoding task. This field has a value only when JobType is set to Transcode.</p>
          */
         public Builder transcodeJobDetail(TranscodeJobDetail transcodeJobDetail) {
             this.transcodeJobDetail = transcodeJobDetail;
@@ -165,7 +165,7 @@ public class GetJobDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the workflow task. This field has a value only when TaskType is Workflow.</p>
+         * <p>The detailed information about the workflow task. This field has a value only when TaskType is set to Workflow.</p>
          */
         public Builder workflowTaskDetail(WorkflowTaskDetail workflowTaskDetail) {
             this.workflowTaskDetail = workflowTaskDetail;
@@ -344,7 +344,7 @@ public class GetJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job ID.</p>
+             * <p>The task ID.</p>
              * 
              * <strong>example:</strong>
              * <p>5c9dff751ba**********59d50a967f5</p>
@@ -409,8 +409,8 @@ public class GetJobDetailResponseBody extends TeaModel {
             /**
              * <p>The trigger method. Valid values:</p>
              * <ul>
-             * <li>Auto: Automatically triggered by a workflow.</li>
-             * <li>Manual: Manually submitted.</li>
+             * <li>Auto: The task is automatically triggered by a workflow.</li>
+             * <li>Manual: The task is manually submitted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -605,7 +605,7 @@ public class GetJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job ID.</p>
+             * <p>The task ID.</p>
              * 
              * <strong>example:</strong>
              * <p>63df12s0**********4hdq249t82kr91</p>
@@ -656,8 +656,8 @@ public class GetJobDetailResponseBody extends TeaModel {
             /**
              * <p>The trigger method. Valid values:</p>
              * <ul>
-             * <li>Auto: Automatically triggered by a workflow.</li>
-             * <li>Manual: Manually submitted.</li>
+             * <li>Auto: The task is automatically triggered by a workflow.</li>
+             * <li>Manual: The task is manually submitted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -861,7 +861,7 @@ public class GetJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job ID.</p>
+             * <p>The task ID.</p>
              * 
              * <strong>example:</strong>
              * <p>2dc1634e**********3f1d22d1a0174e</p>
@@ -876,9 +876,9 @@ public class GetJobDetailResponseBody extends TeaModel {
              * <ul>
              * <li>Submitted: The task is submitted.</li>
              * <li>Transcoding: The task is being transcoded.</li>
-             * <li>TranscodeSuccess: Transcoding succeeded.</li>
-             * <li>TranscodeFail: Transcoding failed.</li>
-             * <li>TranscodeCancelled: Transcoding is canceled.</li>
+             * <li>TranscodeSuccess: The task is transcoded.</li>
+             * <li>TranscodeFail: The task failed to be transcoded.</li>
+             * <li>TranscodeCancelled: The transcoding task is canceled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1107,7 +1107,10 @@ public class GetJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The workflow type. By default, this field is not populated.</p>
+             * <p>The workflow type. This field is not populated by default.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Transcode</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -1315,7 +1318,7 @@ public class GetJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job ID.</p>
+             * <p>The task ID.</p>
              * 
              * <strong>example:</strong>
              * <p>46ecc024******92c8e26237e51</p>

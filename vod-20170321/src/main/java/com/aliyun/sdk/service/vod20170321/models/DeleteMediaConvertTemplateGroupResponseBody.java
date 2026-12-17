@@ -67,7 +67,7 @@ public class DeleteMediaConvertTemplateGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * NonExistTranscodeTemplateIds.
+         * <p>The list of transcoding template IDs in the request that do not belong to the transcoding template group. This parameter is returned only when templates are deleted one by one (ForceDelGroup=false) and invalid template IDs exist.</p>
          */
         public Builder nonExistTranscodeTemplateIds(java.util.List<String> nonExistTranscodeTemplateIds) {
             this.nonExistTranscodeTemplateIds = nonExistTranscodeTemplateIds;
@@ -75,7 +75,10 @@ public class DeleteMediaConvertTemplateGroupResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>Id of the request</p>
+         * 
+         * <strong>example:</strong>
+         * <p>25818875-5F78-4AF6-D7393642CA58****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

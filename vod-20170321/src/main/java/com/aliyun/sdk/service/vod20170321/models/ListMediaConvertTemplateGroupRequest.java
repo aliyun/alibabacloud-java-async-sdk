@@ -73,7 +73,7 @@ public class ListMediaConvertTemplateGroupRequest extends Request {
         } 
 
         /**
-         * <p>The maximum number of entries to return per page. Default value: <strong>30</strong>. Valid values: <strong>1</strong> to <strong>200</strong>.</p>
+         * <p>The maximum number of entries to return on each page. Default value: <strong>30</strong>. Valid values: <strong>1</strong> to <strong>200</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -85,7 +85,7 @@ public class ListMediaConvertTemplateGroupRequest extends Request {
         }
 
         /**
-         * <p>The pagination cursor. You do not need to specify this parameter for the first call. The value is a string in the format of page_N, where N is the page number. You can pass the NextToken value returned in the previous response to obtain the next page. If the response does not return NextToken, all data has been read.</p>
+         * <p>The pagination cursor. You do not need to specify this parameter for the first call. The value is a string in the format of page_N, where N is the page number. You can specify the NextToken value returned in the previous response to obtain the next page. If no NextToken is returned in the response, all data has been read.</p>
          * 
          * <strong>example:</strong>
          * <p>page_2</p>

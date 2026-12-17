@@ -101,7 +101,10 @@ public class DescribeVodDomainCertificateInfoRequest extends Request {
         }
 
         /**
-         * HeraApiAutoVersion.
+         * <p>The internal version control parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>15682584300</p>
          */
         public Builder heraApiAutoVersion(String heraApiAutoVersion) {
             this.putQueryParameter("HeraApiAutoVersion", heraApiAutoVersion);

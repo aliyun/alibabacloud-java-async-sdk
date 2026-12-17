@@ -287,7 +287,7 @@ public class GetMediaConvertTemplateGroupResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The transcoding parameters for the audio stream. The value is a JSON string that includes Codec, Bitrate, Samplerate, and Channels. The default value of Codec is AAC.</p>
+             * <p>The transcoding parameters for the audio stream. The value is a JSON string that includes parameters such as Codec (default value: AAC), Bitrate, Samplerate, and Channels.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Codec&quot;:&quot;AAC&quot;,&quot;Bitrate&quot;:&quot;128&quot;,&quot;Samplerate&quot;:&quot;44100&quot;}</p>
@@ -298,7 +298,7 @@ public class GetMediaConvertTemplateGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The container format configuration. The value is a JSON string that includes Format. Valid values for Format: mp4, m3u8, and mpd.</p>
+             * <p>The container format configuration. The value is a JSON string that contains the Format parameter. Valid values of Format: mp4, m3u8, and mpd.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Format&quot;:&quot;m3u8&quot;}</p>
@@ -320,7 +320,7 @@ public class GetMediaConvertTemplateGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encryption configuration. The value is a JSON string that includes EncryptType and EncryptConfig.</p>
+             * <p>The encryption configuration. The value is a JSON string that includes parameters such as EncryptType and EncryptConfig.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;EncryptType&quot;:&quot;Private&quot;}</p>
@@ -331,7 +331,7 @@ public class GetMediaConvertTemplateGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The muxing parameters. The value is a JSON string. When you generate an m3u8 file, you can set Segment.Duration to specify the segment duration.</p>
+             * <p>The muxing parameters. The value is a JSON string. When you generate an M3U8 file, you can set the segment duration by using the Segment.Duration parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Segment&quot;:{&quot;Duration&quot;:&quot;10&quot;}}</p>
@@ -342,7 +342,7 @@ public class GetMediaConvertTemplateGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The packaging configuration. The value is a JSON string that includes PackageType. This parameter is used for video and subtitle packaging templates.</p>
+             * <p>The packaging configuration. The value is a JSON string that is used for video and subtitle packaging templates and includes parameters such as PackageType.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;PackageType&quot;:&quot;HLSPackage&quot;}</p>
@@ -353,7 +353,7 @@ public class GetMediaConvertTemplateGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of subtitle configurations. The value is a JSON string array.</p>
+             * <p>The list of subtitle configurations. The value is an array of JSON strings.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;Language&quot;:&quot;eng&quot;}]</p>
@@ -375,7 +375,7 @@ public class GetMediaConvertTemplateGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The general transcoding configuration. The value is a JSON string that includes TransMode and other parameters.</p>
+             * <p>The general transcoding configuration. The value is a JSON string that includes parameters such as TransMode.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;TransMode&quot;:&quot;ONE&quot;}</p>
@@ -397,7 +397,7 @@ public class GetMediaConvertTemplateGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The templatetype. Valid values: <strong>Normal</strong>: normal transcoding template. <strong>VideoPackage</strong>: video packaging template. <strong>SubtitlePackage</strong>: subtitle packaging template.</p>
+             * <p>The template type. Valid values: <strong>Normal</strong>: regular transcoding template. <strong>VideoPackage</strong>: video packaging template. <strong>SubtitlePackage</strong>: subtitle packaging template.</p>
              * 
              * <strong>example:</strong>
              * <p>Normal</p>
@@ -408,7 +408,7 @@ public class GetMediaConvertTemplateGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The transcoding parameters for the video stream. The value is a JSON string that includes Codec, Bitrate, Width, Height, and Fps. The default value of Codec is H.264.</p>
+             * <p>The transcoding parameters for the video stream. The value is a JSON string that includes parameters such as Codec (default value: H.264), Bitrate, Width, Height, and Fps.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Codec&quot;:&quot;H.264&quot;,&quot;Bitrate&quot;:&quot;2000&quot;,&quot;Width&quot;:&quot;1280&quot;,&quot;Height&quot;:&quot;720&quot;}</p>
@@ -564,7 +564,7 @@ public class GetMediaConvertTemplateGroupResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The application ID. Default value: <strong>app-1000000</strong>. For more information, see <a href="https://help.aliyun.com/document_detail/113600.html">Multiple applications</a>.</p>
+             * <p>The application ID. Default value: <strong>app-1000000</strong>. For more information, see <a href="https://help.aliyun.com/document_detail/113600.html">Multi-application</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>app-****</p>
@@ -575,7 +575,7 @@ public class GetMediaConvertTemplateGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+             * <p>The creation time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-04-10T08:00:00Z</p>
@@ -597,7 +597,7 @@ public class GetMediaConvertTemplateGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The modification time. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+             * <p>The modification time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-04-10T08:00:00Z</p>
@@ -619,7 +619,11 @@ public class GetMediaConvertTemplateGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the template group, which is determined by the purpose of the first template in the group. Valid values: <strong>Normal</strong>: normal transcoding template group. <strong>VideoPackage</strong>: video packaging template group.</p>
+             * <p>The type of the template group, which is determined by the purpose of the first template in the group. Valid values:</p>
+             * <ul>
+             * <li><strong>Normal</strong>: regular transcoding template group</li>
+             * <li><strong>VideoPackage</strong>: video packaging template group</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>Normal</p>

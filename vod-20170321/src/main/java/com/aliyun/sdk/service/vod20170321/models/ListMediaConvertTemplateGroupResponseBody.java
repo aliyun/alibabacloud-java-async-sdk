@@ -336,7 +336,11 @@ public class ListMediaConvertTemplateGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the template group. Valid values: <strong>Normal</strong>: normal transcoding template group; <strong>VideoPackage</strong>: video packaging template group.</p>
+             * <p>The type of the template group. Valid values:</p>
+             * <ul>
+             * <li><strong>Normal</strong>: normal transcoding template group</li>
+             * <li><strong>VideoPackage</strong>: video packaging template group</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>Normal</p>
