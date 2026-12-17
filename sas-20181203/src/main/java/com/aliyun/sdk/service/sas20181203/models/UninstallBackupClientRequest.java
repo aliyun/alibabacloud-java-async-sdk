@@ -124,9 +124,6 @@ public class UninstallBackupClientRequest extends Request {
          * <blockquote>
          * <p>UuidList and UUID cannot both be empty.</p>
          * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;D0D6E6E4-CB8C-4897-B852-46AEFDA0****&quot;, &quot;3bb30859-b3b5-4f28-868f-b0892c98****&quot;]</p>
          */
         public Builder uuidList(java.util.List<String> uuidList) {
             this.putQueryParameter("UuidList", uuidList);

@@ -144,17 +144,17 @@ public class ListRiskAttackSurfaceAssetsRequest extends Request {
         } 
 
         /**
-         * <p>The advanced filter conditions. The value is a JSON string in the following format: {&quot;combinator&quot;:&quot;AND or OR&quot;,&quot;rules&quot;:[{&quot;name&quot;:&quot;Filter key&quot;,&quot;value&quot;:&quot;Filter value&quot;}]}. The rules array can be nested. Supported filter keys:</p>
+         * <p>The advanced filter conditions in JSON string format. The structure is {&quot;combinator&quot;:&quot;AND or OR&quot;,&quot;rules&quot;:[{&quot;name&quot;:&quot;filter key&quot;,&quot;value&quot;:&quot;filter value&quot;}]}. Rules can be nested. Supported filter keys:</p>
          * <ul>
-         * <li><strong>publicIpConnection</strong>: Public IP address connection.</li>
-         * <li><strong>vendor</strong>: Vendor code.</li>
-         * <li><strong>instanceName</strong>: Instance name (fuzzy match).</li>
-         * <li><strong>instanceId</strong>: Instance ID (fuzzy match).</li>
-         * <li><strong>AssetTypeKey</strong>: Asset type key, in the format of vendor_@_assetType.</li>
-         * <li><strong>regionId</strong>: Region ID.</li>
-         * <li><strong>Tags</strong>: Risk tag names. Separate multiple tags with commas (,).</li>
-         * <li><strong>id</strong>: Risky asset record ID.</li>
-         * <li><strong>vertexPkey</strong>: Graph vertex primary key.</li>
+         * <li><strong>publicIpConnection</strong>: The public IP address connection.</li>
+         * <li><strong>vendor</strong>: The vendor code.</li>
+         * <li><strong>instanceName</strong>: The instance name. Fuzzy match is supported.</li>
+         * <li><strong>instanceId</strong>: The instance ID. Fuzzy match is supported.</li>
+         * <li><strong>AssetTypeKey</strong>: The asset type key in the format of vendor_@_assetType.</li>
+         * <li><strong>regionId</strong>: The region ID.</li>
+         * <li><strong>Tags</strong>: The risk tag names. Separate multiple tags with commas (,).</li>
+         * <li><strong>id</strong>: The ID of the risky asset record.</li>
+         * <li><strong>vertexPkey</strong>: The primary key of the graph vertex.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -167,7 +167,7 @@ public class ListRiskAttackSurfaceAssetsRequest extends Request {
         }
 
         /**
-         * <p>The page number of the page to return. Default value: 1.</p>
+         * <p>The number of the page to return. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -179,7 +179,7 @@ public class ListRiskAttackSurfaceAssetsRequest extends Request {
         }
 
         /**
-         * <p>Reserved. The server in the current version does not use this parameter. Specifying this parameter does not take effect and is not used for filtering.</p>
+         * <p>The reserved parameter. The server does not use this parameter in the current version. Specifying this parameter does not take effect or affect the filtering results.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -195,7 +195,7 @@ public class ListRiskAttackSurfaceAssetsRequest extends Request {
          * <ul>
          * <li><strong>ASC</strong>: Ascending order.</li>
          * <li><strong>DESC</strong>: Descending order.
-         * The value is case-insensitive. If OrderBy or Order is empty or invalid, the default sort order is used, which sorts assets by asset score in descending order and then by record ID in ascending order.</li>
+         * Values are case-insensitive. If OrderBy or Order is empty or invalid, the default sort order applies. The default sort order sorts results by asset score in descending order and then by record ID in ascending order.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -208,7 +208,7 @@ public class ListRiskAttackSurfaceAssetsRequest extends Request {
         }
 
         /**
-         * <p>The field by which to sort. Only PathCnt (sort by the number of reachable attack paths) is supported. Other values fall back to the default sort order, which sorts assets by asset score in descending order and then by record ID in ascending order.</p>
+         * <p>The sort field. Only <strong>PathCnt</strong> is supported. This value sorts results by the number of reachable attack paths. Other values fall back to the default sort order, which sorts results by asset score in descending order and then by record ID in ascending order.</p>
          * 
          * <strong>example:</strong>
          * <p>PathCnt</p>
@@ -220,7 +220,7 @@ public class ListRiskAttackSurfaceAssetsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page during a paged query. Default value: <strong>10</strong>. Maximum value: 200.</p>
+         * <p>The maximum number of entries to return per page in a paging query. Default value: <strong>10</strong>. Maximum value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -232,7 +232,7 @@ public class ListRiskAttackSurfaceAssetsRequest extends Request {
         }
 
         /**
-         * <p>Reserved. The server in the current version does not use this parameter. Specifying this parameter does not take effect and is not used for filtering.</p>
+         * <p>The reserved parameter. The server does not use this parameter in the current version. Specifying this parameter does not take effect or affect the filtering results.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

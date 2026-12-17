@@ -353,7 +353,10 @@ public class DescribeWebLockEventsRequest extends Request {
         } 
 
         /**
-         * AliUid.
+         * <p>The UID of the Alibaba Cloud account. This parameter is automatically populated by the POP gateway based on the caller identity. If you explicitly specify a value, the specified value is used. If this parameter is empty, an invalid parameter error is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder aliUid(Long aliUid) {
             this.putQueryParameter("AliUid", aliUid);
@@ -362,7 +365,14 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * Bid.
+         * <p>The channel BID. This parameter is automatically populated by the POP gateway based on the caller identity and is not consumed by this operation. Valid values:</p>
+         * <ul>
+         * <li><strong>26842</strong>: China site.</li>
+         * <li><strong>26888</strong>: International site.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>26842</p>
          */
         public Builder bid(String bid) {
             this.putQueryParameter("Bid", bid);
@@ -371,7 +381,10 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * CurrentPage.
+         * <p>The page number of the returned page. Default value: <strong>1</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder currentPage(Integer currentPage) {
             this.putQueryParameter("CurrentPage", currentPage);
@@ -380,7 +393,14 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * Dealed.
+         * <p>Specifies whether the queried web tamper-proofing events are handled. Valid values:</p>
+         * <ul>
+         * <li><strong>n</strong>: Not handled.</li>
+         * <li><strong>y</strong>: Handled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>n</p>
          */
         public Builder dealed(String dealed) {
             this.putQueryParameter("Dealed", dealed);
@@ -389,7 +409,10 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * EventIds.
+         * <p>Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The event IDs are consumed by the ModifyWebLockOperateEvents operation. Separate multiple event IDs with commas (,).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3555953980</p>
          */
         public Builder eventIds(String eventIds) {
             this.putQueryParameter("EventIds", eventIds);
@@ -398,7 +421,18 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * EventName.
+         * <p>The name of the web tamper-proofing event. Fuzzy match is supported. You can specify a partial string of the full event name. Valid values:</p>
+         * <ul>
+         * <li><strong>异常添加文件</strong>: Abnormal file addition event.</li>
+         * <li><strong>异常修改文件</strong>: Abnormal file modification event.</li>
+         * <li><strong>异常删除文件</strong>: Abnormal file deletion event.<blockquote>
+         * <p>If the language is set to English (Lang=en), the valid values are <strong>File Added</strong>, <strong>File Modified</strong>, and <strong>File Deleted</strong>. If you specify a value that does not match any event, an empty list is returned.</p>
+         * </blockquote>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>异常修改文件</p>
          */
         public Builder eventName(String eventName) {
             this.putQueryParameter("EventName", eventName);
@@ -407,7 +441,10 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * From.
+         * <p>Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The data source identifier. Set the value to <strong>sas</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sas</p>
          */
         public Builder from(String from) {
             this.putQueryParameter("From", from);
@@ -416,7 +453,10 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * GmtEventEndTs.
+         * <p>Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The end time of the event occurrence range used by the web tamper-proofing event statistics operation. The value is a UNIX timestamp in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1657244824669</p>
          */
         public Builder gmtEventEndTs(Long gmtEventEndTs) {
             this.putQueryParameter("GmtEventEndTs", gmtEventEndTs);
@@ -425,7 +465,10 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * GmtEventStartTs.
+         * <p>Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The start time of the event occurrence range used by the web tamper-proofing event statistics operation. The value is a UNIX timestamp in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1657244824669</p>
          */
         public Builder gmtEventStartTs(Long gmtEventStartTs) {
             this.putQueryParameter("GmtEventStartTs", gmtEventStartTs);
@@ -434,7 +477,13 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * GroupId.
+         * <p>The IDs of the asset groups. Separate multiple IDs with commas (,).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to query the asset group IDs.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>18768</p>
          */
         public Builder groupId(String groupId) {
             this.putQueryParameter("GroupId", groupId);
@@ -443,7 +492,14 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <ul>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -452,7 +508,10 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * Level.
+         * <p>The vulnerability priority of the event. Separate multiple priorities with commas (,). Only <strong>medium</strong> (medium-risk) is supported. The specified value must include medium. Otherwise, an empty list is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>medium</p>
          */
         public Builder level(String level) {
             this.putQueryParameter("Level", level);
@@ -461,7 +520,17 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * Operation.
+         * <p>Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The event handling operation type is consumed by the ModifyWebLockOperateEvents operation. Valid values:</p>
+         * <ul>
+         * <li><strong>mark_mis_info</strong>: Mark as false positive.</li>
+         * <li><strong>rm_mark_mis_info</strong>: Unmark as false positive.</li>
+         * <li><strong>offline_handled</strong>: Handled offline.</li>
+         * <li><strong>whitelist</strong>: Add to whitelist.</li>
+         * <li><strong>rm_whitelist</strong>: Remove from whitelist.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>whitelist</p>
          */
         public Builder operation(String operation) {
             this.putQueryParameter("Operation", operation);
@@ -470,7 +539,10 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of tamper-proofing events to return on each page during a paged query. Default value: <strong>10</strong>. If you specify a value less than or equal to 0 or greater than 1,000,000, the default value 10 is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -479,7 +551,10 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * ProcessName.
+         * <p>Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The name of the process.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cron</p>
          */
         public Builder processName(String processName) {
             this.putQueryParameter("ProcessName", processName);
@@ -488,7 +563,13 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * Remark.
+         * <p>The name of the asset.</p>
+         * <blockquote>
+         * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the asset name.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>test-ecs</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -497,7 +578,25 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * StatusList.
+         * <p>The statuses of the events. Separate multiple statuses with commas (,). Valid values:</p>
+         * <ul>
+         * <li><strong>1</strong>: Not handled.</li>
+         * <li><strong>2</strong>: Ignored.</li>
+         * <li><strong>4</strong>: Handled offline.</li>
+         * <li><strong>8</strong>: False positive.</li>
+         * <li><strong>10</strong>: Added to whitelist.</li>
+         * <li><strong>16</strong>: Handling.</li>
+         * <li><strong>32</strong>: Defended.</li>
+         * <li><strong>64</strong>: Invalidated.</li>
+         * <li><strong>128</strong>: Deleted.</li>
+         * <li><strong>512</strong>: Automatically handled.<blockquote>
+         * <p>If both Dealed and StatusList are specified, the intersection of the corresponding status sets is used.</p>
+         * </blockquote>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1,2</p>
          */
         public Builder statusList(String statusList) {
             this.putQueryParameter("StatusList", statusList);
@@ -506,7 +605,13 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * Tag.
+         * <p>The IDs of the asset tags. Separate multiple IDs with commas (,).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeGroupedTags~~">DescribeGroupedTags</a> operation to query the asset tag IDs.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>3897941</p>
          */
         public Builder tag(String tag) {
             this.putQueryParameter("Tag", tag);
@@ -515,7 +620,10 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * TimeBegin.
+         * <p>Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder timeBegin(Long timeBegin) {
             this.putQueryParameter("TimeBegin", timeBegin);
@@ -524,7 +632,10 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * TimeEnd.
+         * <p>Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder timeEnd(Long timeEnd) {
             this.putQueryParameter("TimeEnd", timeEnd);
@@ -533,7 +644,10 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * Uuid.
+         * <p>Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The UUID of the asset instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>49e25e0f-bb51-4a5a-a1b3-13a4ddaa****</p>
          */
         public Builder uuid(String uuid) {
             this.putQueryParameter("Uuid", uuid);
@@ -542,7 +656,10 @@ public class DescribeWebLockEventsRequest extends Request {
         }
 
         /**
-         * Uuids.
+         * <p>Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The UUIDs of the asset instances. Separate multiple UUIDs with commas (,).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>bb5d2484-f10e-450d-8917-3e79667e****,0e7c2fcd-7100-42c7-a21a-db6e4f32****</p>
          */
         public Builder uuids(String uuids) {
             this.putQueryParameter("Uuids", uuids);

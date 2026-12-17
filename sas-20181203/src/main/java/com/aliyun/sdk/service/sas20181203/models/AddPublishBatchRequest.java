@@ -108,7 +108,7 @@ public class AddPublishBatchRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Batch1</p>
+         * <p>Batch 1</p>
          */
         public Builder batchName(String batchName) {
             this.putQueryParameter("BatchName", batchName);
@@ -130,10 +130,10 @@ public class AddPublishBatchRequest extends Request {
         }
 
         /**
-         * <p>The dimension for asset selection. Valid values:</p>
+         * <p>The asset selection dimension. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: server instance</li>
-         * <li><strong>1</strong>: server group</li>
+         * <li><strong>0</strong>: machine instance</li>
+         * <li><strong>1</strong>: machine group</li>
          * <li><strong>2</strong>: VPC-connected instance ID</li>
          * </ul>
          * 
@@ -147,7 +147,7 @@ public class AddPublishBatchRequest extends Request {
         }
 
         /**
-         * <p>The target version to which you want to upgrade.</p>
+         * <p>Specifies the target upgrade version.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

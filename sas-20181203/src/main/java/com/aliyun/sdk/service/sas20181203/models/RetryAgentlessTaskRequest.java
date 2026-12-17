@@ -59,7 +59,7 @@ public class RetryAgentlessTaskRequest extends Request {
         } 
 
         /**
-         * <p>The task ID. Call <a href="~~ListAgentlessTask~~">ListAgentlessTask</a> to obtain the task ID.</p>
+         * <p>The ID of the task. Call <a href="~~ListAgentlessTask~~">ListAgentlessTask</a> to obtain the task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>5347c7b6-c85c-4070-846a-3029e08e****</p>

@@ -73,7 +73,14 @@ public class DescribeOperateInfoRequest extends Request {
         } 
 
         /**
-         * Lang.
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <ul>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -82,7 +89,10 @@ public class DescribeOperateInfoRequest extends Request {
         }
 
         /**
-         * SourceIp.
+         * <p>The source IP address of the request. You do not need to specify this parameter because the system automatically retrieves the value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1.2.XXX.XXX</p>
          */
         public Builder sourceIp(String sourceIp) {
             this.putQueryParameter("SourceIp", sourceIp);

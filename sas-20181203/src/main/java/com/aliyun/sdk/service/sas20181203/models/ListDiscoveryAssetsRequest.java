@@ -154,7 +154,7 @@ public class ListDiscoveryAssetsRequest extends Request {
         }
 
         /**
-         * <p>The filter conditions. This parameter is a JSON array string. Each element contains name, value, and logicalExp (AND or OR, default is AND). The supported name values vary based on the Category. In the subdomain scenario, supported names include Scope, Source, Status, SubDomain, RootDomain, RelatedIp, Reg, CreateTime, ExpireTime, Grouped, OrderBy, Order, TagIdList, and IdList. In other scenarios, supported names include RootDomain, SubDomain, RelatedIp, IP, Port, ISP, Status, LicenseStatus, CreateTime, ExpireTime, OrderBy, Order, InstanceId, TagIdList, WebUrl, and WebName. The value for CreateTime and ExpireTime is a binary array of start and end millisecond timestamps.</p>
+         * <p>The filter conditions. The value is a JSON array string. Each element contains name, value, and logicalExp (AND or OR, default is AND). The supported name values vary based on the Category. In the subdomain scenario, supported names include Scope, Source, Status, SubDomain, RootDomain, RelatedIp, Reg, CreateTime, ExpireTime, Grouped, OrderBy, Order, TagIdList, and IdList. In other scenarios, supported names include RootDomain, SubDomain, RelatedIp, IP, Port, ISP, Status, LicenseStatus, CreateTime, ExpireTime, OrderBy, Order, InstanceId, TagIdList, WebUrl, and WebName. The value for CreateTime and ExpireTime is a binary array of start and end times in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;name&quot;:&quot;SubDomain&quot;,&quot;value&quot;:&quot;<a href="http://www.example.test%22%7D%5D">www.example.test&quot;}]</a></p>
@@ -166,7 +166,7 @@ public class ListDiscoveryAssetsRequest extends Request {
         }
 
         /**
-         * <p>The current page number for pagination. Default value: 1.</p>
+         * <p>The current page number. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -187,10 +187,10 @@ public class ListDiscoveryAssetsRequest extends Request {
         }
 
         /**
-         * <p>The language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -203,7 +203,7 @@ public class ListDiscoveryAssetsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page for pagination. Valid values: 1 to 200. Default value: 10.</p>
+         * <p>The number of entries per page. Valid values: 1 to 200. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

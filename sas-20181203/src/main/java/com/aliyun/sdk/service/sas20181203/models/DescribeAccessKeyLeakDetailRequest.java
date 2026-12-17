@@ -74,9 +74,9 @@ public class DescribeAccessKeyLeakDetailRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AccessKey pair leak event to query.</p>
+         * <p>The ID of the AccessKey leak event.</p>
          * <blockquote>
-         * <p>Call the <a href="~~DescribeAccesskeyLeakList~~">DescribeAccesskeyLeakList</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeAccesskeyLeakList~~">DescribeAccesskeyLeakList</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -92,7 +92,7 @@ public class DescribeAccessKeyLeakDetailRequest extends Request {
         /**
          * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
          * <blockquote>
-         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

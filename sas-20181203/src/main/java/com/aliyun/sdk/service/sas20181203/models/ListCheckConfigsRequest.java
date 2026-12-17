@@ -127,7 +127,7 @@ public class ListCheckConfigsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page.</p>
+         * <p>The maximum number of entries to return on each page during a paged query. This parameter specifies the paging size.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -141,7 +141,7 @@ public class ListCheckConfigsRequest extends Request {
         /**
          * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

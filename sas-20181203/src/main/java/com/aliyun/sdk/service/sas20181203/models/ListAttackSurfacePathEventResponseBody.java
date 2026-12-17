@@ -289,10 +289,10 @@ public class ListAttackSurfacePathEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The path name description. The readable text is returned in the language specified by Lang.</p>
+             * <p>The path name description, which returns the readable text in the language specified by Lang.</p>
              * 
              * <strong>example:</strong>
-             * <p>Internet Exposure attack path to expose</p>
+             * <p>Internet exposure attack path</p>
              */
             public Builder pathNameDesc(String pathNameDesc) {
                 this.pathNameDesc = pathNameDesc;
@@ -308,7 +308,7 @@ public class ListAttackSurfacePathEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of path type descriptions, which corresponds to PathType one by one. The readable text is returned in the language specified by Lang.</p>
+             * <p>The list of path type descriptions. Each item corresponds to a path type in PathType and returns the readable text in the language specified by Lang.</p>
              */
             public Builder pathTypeDesc(java.util.List<String> pathTypeDesc) {
                 this.pathTypeDesc = pathTypeDesc;
@@ -318,8 +318,8 @@ public class ListAttackSurfacePathEventResponseBody extends TeaModel {
             /**
              * <p>The risk level of the path. Valid values:</p>
              * <ul>
-             * <li><strong>high</strong>: High risk. The score is not lower than the high-risk threshold, which is 80 by default.</li>
-             * <li><strong>medium</strong>: Medium risk. The score is not lower than the medium-risk threshold, which is 50 by default.</li>
+             * <li><strong>high</strong>: High risk. The score is not lower than the high-risk threshold, which defaults to 80.</li>
+             * <li><strong>medium</strong>: Medium risk. The score is not lower than the medium-risk threshold, which defaults to 50.</li>
              * <li><strong>low</strong>: Low risk. The score is lower than the medium-risk threshold.
              * The thresholds are configurable on the server side.</li>
              * </ul>
@@ -440,7 +440,7 @@ public class ListAttackSurfacePathEventResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of entries displayed on the current page during paging in a paged query.</p>
+             * <p>The number of entries returned on the current page.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -451,7 +451,7 @@ public class ListAttackSurfacePathEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the current page displayed during paging in a paged query.</p>
+             * <p>The current page number.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

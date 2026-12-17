@@ -87,11 +87,11 @@ public class InitSasModuleRuleRequest extends Request {
         } 
 
         /**
-         * <p>The automatic binding mode for protecting new assets. Valid values:</p>
+         * <p>Specifies the automatic protection binding mode for new assets. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Do not bind.</li>
-         * <li><strong>1</strong>: Bind only for the Free Edition.</li>
-         * <li><strong>2</strong>: Bind for paid editions.</li>
+         * <li><strong>0</strong>: No binding.</li>
+         * <li><strong>1</strong>: Bind only for free protection.</li>
+         * <li><strong>2</strong>: Bind for paid protection.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class InitSasModuleRuleRequest extends Request {
         /**
          * <p>Specifies whether to activate the service in trial mode. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Trial.</li>
+         * <li><strong>true</strong>: Trial mode.</li>
          * <li><strong>false</strong>: Official activation.</li>
          * </ul>
          */
@@ -246,7 +246,7 @@ public class InitSasModuleRuleRequest extends Request {
             /**
              * <p>The UUID of the asset instance, which is the Server Guard agent UUID.</p>
              * <blockquote>
-             * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
+             * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to retrieve this parameter.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

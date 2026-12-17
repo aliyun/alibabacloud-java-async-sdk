@@ -171,7 +171,13 @@ public class CreateFileDetectCustomRuleRequest extends Request {
         } 
 
         /**
-         * AssetSelectionFlag.
+         * <p>The asset scope. Valid values:</p>
+         * <ul>
+         * <li><strong>all_bucket</strong>: All assets.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>all_bucket</p>
          */
         public Builder assetSelectionFlag(String assetSelectionFlag) {
             this.putQueryParameter("AssetSelectionFlag", assetSelectionFlag);
@@ -180,7 +186,7 @@ public class CreateFileDetectCustomRuleRequest extends Request {
         }
 
         /**
-         * BucketList.
+         * <p>The list of buckets to which the rule applies.</p>
          */
         public Builder bucketList(java.util.List<String> bucketList) {
             this.putQueryParameter("BucketList", bucketList);
@@ -189,7 +195,10 @@ public class CreateFileDetectCustomRuleRequest extends Request {
         }
 
         /**
-         * Description.
+         * <p>The alert description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Suspicious script file detected in the core business directory</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -198,7 +207,10 @@ public class CreateFileDetectCustomRuleRequest extends Request {
         }
 
         /**
-         * EventName.
+         * <p>The name of the threat tag.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WEBSHELL</p>
          */
         public Builder eventName(String eventName) {
             this.putQueryParameter("EventName", eventName);
@@ -207,7 +219,10 @@ public class CreateFileDetectCustomRuleRequest extends Request {
         }
 
         /**
-         * Remark.
+         * <p>The remark.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Detection rule for core business directories</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -216,7 +231,18 @@ public class CreateFileDetectCustomRuleRequest extends Request {
         }
 
         /**
-         * RiskLevel.
+         * <p>The risk level. Valid values:</p>
+         * <ul>
+         * <li><p><strong>high</strong>: High risk.</p>
+         * </li>
+         * <li><p><strong>medium</strong>: Medium risk.</p>
+         * </li>
+         * <li><p><strong>low</strong>: Low risk.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>high</p>
          */
         public Builder riskLevel(String riskLevel) {
             this.putQueryParameter("RiskLevel", riskLevel);
@@ -225,7 +251,7 @@ public class CreateFileDetectCustomRuleRequest extends Request {
         }
 
         /**
-         * RuleContent.
+         * <p>The rule content.</p>
          */
         public Builder ruleContent(java.util.List<RuleContent> ruleContent) {
             this.putQueryParameter("RuleContent", ruleContent);
@@ -234,7 +260,15 @@ public class CreateFileDetectCustomRuleRequest extends Request {
         }
 
         /**
-         * Source.
+         * <p>The type of the service to which the rule applies. Valid values:</p>
+         * <ul>
+         * <li><strong>OSS</strong>: Object Storage Service (OSS).</li>
+         * <li><strong>NAS</strong>: File Storage NAS.</li>
+         * </ul>
+         * <p>If you do not specify this parameter, the rule applies to file detection events of all service types.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OSS</p>
          */
         public Builder source(String source) {
             this.putQueryParameter("Source", source);
@@ -243,7 +277,14 @@ public class CreateFileDetectCustomRuleRequest extends Request {
         }
 
         /**
-         * Status.
+         * <p>The enabling status of the rule. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder status(Integer status) {
             this.putQueryParameter("Status", status);
@@ -324,7 +365,15 @@ public class CreateFileDetectCustomRuleRequest extends Request {
             } 
 
             /**
-             * ItemType.
+             * <p>The type of the matching item. Valid values:</p>
+             * <ul>
+             * <li><strong>md5</strong>: The MD5 hash of the file.</li>
+             * <li><strong>sha256</strong>: The SHA-256 hash of the file.</li>
+             * <li><strong>path</strong>: The file path.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>PATH</p>
              */
             public Builder itemType(String itemType) {
                 this.itemType = itemType;
@@ -332,7 +381,10 @@ public class CreateFileDetectCustomRuleRequest extends Request {
             }
 
             /**
-             * ItemValue.
+             * <p>The value of the matching item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/root/1.sh</p>
              */
             public Builder itemValue(String itemValue) {
                 this.itemValue = itemValue;
@@ -340,7 +392,17 @@ public class CreateFileDetectCustomRuleRequest extends Request {
             }
 
             /**
-             * Operator.
+             * <p>The matching operator. Valid values:</p>
+             * <ul>
+             * <li><strong>str_equal</strong>: Equal to.</li>
+             * <li><strong>str_not_equal</strong>: Not equal to.</li>
+             * <li><strong>contains</strong>: Contains.</li>
+             * <li><strong>not_contains</strong>: Does not contain.</li>
+             * <li><strong>regex</strong>: Regular expression match.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>contains</p>
              */
             public Builder operator(String operator) {
                 this.operator = operator;

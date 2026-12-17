@@ -118,7 +118,7 @@ public class InitSasPostPaidAsyncRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to automatically disable the service when the trial plan expires. Valid values: 1 (enabled) and 0 (disabled). Default value: 1.</p>
+         * <p>Specifies whether to automatically disable the service when the trial plan expires. A value of 1 indicates that the feature is enabled. A value of 0 indicates that the feature is disabled. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -272,7 +272,7 @@ public class InitSasPostPaidAsyncRequest extends Request {
             /**
              * <p>The UUID of the asset instance, which is the UUID of the Server Guard agent.</p>
              * <blockquote>
-             * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the value of this parameter.</p>
+             * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to retrieve this parameter.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

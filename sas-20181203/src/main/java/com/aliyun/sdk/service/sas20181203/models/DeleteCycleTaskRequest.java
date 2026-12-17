@@ -60,10 +60,7 @@ public class DeleteCycleTaskRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the configuration.</p>
-         * <blockquote>
-         * <p>Call the <a href="~~DescribeCycleTaskList~~">DescribeCycleTaskList</a> operation to obtain this parameter.</p>
-         * </blockquote>
+         * <p>The ID of the configuration. You can call the <a href="~~DescribeCycleTaskList~~">DescribeCycleTaskList</a> operation to query the value of this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

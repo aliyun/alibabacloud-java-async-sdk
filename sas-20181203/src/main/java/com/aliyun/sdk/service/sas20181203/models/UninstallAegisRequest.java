@@ -86,7 +86,7 @@ public class UninstallAegisRequest extends Request {
         }
 
         /**
-         * <p>The UUIDs of the client machines to uninstall. Separate multiple UUIDs with commas.</p>
+         * <p>The list of UUIDs of the client machines to uninstall. Separate multiple UUIDs with commas.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -77,7 +77,7 @@ public class OperateSwitchStatusRequest extends Request {
         /**
          * <p>The rule ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2623606.html">ListSasContainerWebDefenseRule</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2623606.html">ListSasContainerWebDefenseRule</a> operation to retrieve the value of this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -91,10 +91,10 @@ public class OperateSwitchStatusRequest extends Request {
         }
 
         /**
-         * <p>The status of the container tamper-proofing rule. Valid values:</p>
+         * <p>The status of the container file defense rule. Valid values:</p>
          * <ul>
-         * <li>on: enabled.</li>
-         * <li>off: disabled.</li>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

@@ -88,7 +88,7 @@ public class ListChokePointNodeRequest extends Request {
         } 
 
         /**
-         * <p>The page number. Default value: 1.</p>
+         * <p>The current page number. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -112,7 +112,7 @@ public class ListChokePointNodeRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Default value: 10.</p>
+         * <p>The number of entries per page. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

@@ -104,7 +104,7 @@ public class ModifyAccessKeyLeakDealRequest extends Request {
         /**
          * <p>The ID of the AccessKey leak record.</p>
          * <blockquote>
-         * <p>Call the <a href="~~DescribeAccesskeyLeakList~~">DescribeAccesskeyLeakList</a> operation to obtain this parameter. This parameter and <strong>IdList</strong> cannot both be empty.</p>
+         * <p>You can call the <a href="~~DescribeAccesskeyLeakList~~">DescribeAccesskeyLeakList</a> operation to obtain this parameter. This parameter and the <strong>IdList</strong> parameter cannot both be empty.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -117,7 +117,7 @@ public class ModifyAccessKeyLeakDealRequest extends Request {
         }
 
         /**
-         * <p>The collection of AccessKey leak record IDs.</p>
+         * <p>The list of AccessKey leak record IDs.</p>
          */
         public Builder idList(java.util.List<Long> idList) {
             this.putQueryParameter("IdList", idList);
@@ -126,7 +126,7 @@ public class ModifyAccessKeyLeakDealRequest extends Request {
         }
 
         /**
-         * <p>The remarks for handling the AccessKey leak record.</p>
+         * <p>The remarks for processing the AccessKey leak record.</p>
          * 
          * <strong>example:</strong>
          * <p>disabled.</p>
@@ -138,11 +138,11 @@ public class ModifyAccessKeyLeakDealRequest extends Request {
         }
 
         /**
-         * <p>The method used to handle the AccessKey leak information. Valid values:</p>
+         * <p>The method used to process the AccessKey leak information. Valid values:</p>
          * <ul>
-         * <li><strong>manual</strong>: Manual handling.</li>
-         * <li><strong>disable</strong>: Disable.</li>
-         * <li><strong>add-whitelist</strong>: Add to whitelist.</li>
+         * <li><strong>manual</strong>: Manually processes the record.</li>
+         * <li><strong>disable</strong>: Disables the AccessKey.</li>
+         * <li><strong>add-whitelist</strong>: Adds the AccessKey to the whitelist.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

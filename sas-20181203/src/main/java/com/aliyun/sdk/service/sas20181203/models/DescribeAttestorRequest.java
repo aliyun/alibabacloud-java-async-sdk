@@ -87,7 +87,13 @@ public class DescribeAttestorRequest extends Request {
         } 
 
         /**
-         * Name.
+         * <p>The name of the attestor.</p>
+         * <blockquote>
+         * <p>Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message &quot;The parameter Name should not be empty&quot;.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>attestor-auto-ad5316</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -105,7 +111,10 @@ public class DescribeAttestorRequest extends Request {
         }
 
         /**
-         * SourceIp.
+         * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves it.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1.2.XXX.XXX</p>
          */
         public Builder sourceIp(String sourceIp) {
             this.putQueryParameter("SourceIp", sourceIp);
