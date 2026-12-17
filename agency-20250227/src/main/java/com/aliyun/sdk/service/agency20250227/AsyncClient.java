@@ -65,10 +65,34 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetCommissionDetailFileListResponse> getCommissionDetailFileList(GetCommissionDetailFileListRequest request);
 
     /**
+     * @param request the request parameters of GetCustomerBasicDetail  GetCustomerBasicDetailRequest
+     * @return GetCustomerBasicDetailResponse
+     */
+    CompletableFuture<GetCustomerBasicDetailResponse> getCustomerBasicDetail(GetCustomerBasicDetailRequest request);
+
+    /**
+     * @param request the request parameters of GetCustomerInvitationList  GetCustomerInvitationListRequest
+     * @return GetCustomerInvitationListResponse
+     */
+    CompletableFuture<GetCustomerInvitationListResponse> getCustomerInvitationList(GetCustomerInvitationListRequest request);
+
+    /**
+     * @param request the request parameters of GetCustomerList  GetCustomerListRequest
+     * @return GetCustomerListResponse
+     */
+    CompletableFuture<GetCustomerListResponse> getCustomerList(GetCustomerListRequest request);
+
+    /**
      * @param request the request parameters of GetCustomerOrderList  GetCustomerOrderListRequest
      * @return GetCustomerOrderListResponse
      */
     CompletableFuture<GetCustomerOrderListResponse> getCustomerOrderList(GetCustomerOrderListRequest request);
+
+    /**
+     * @param request the request parameters of GetCustomerReportList  GetCustomerReportListRequest
+     * @return GetCustomerReportListResponse
+     */
+    CompletableFuture<GetCustomerReportListResponse> getCustomerReportList(GetCustomerReportListRequest request);
 
     /**
      * <b>description</b> :
@@ -79,6 +103,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetIntlCommissionDetailFileListResponse
      */
     CompletableFuture<GetIntlCommissionDetailFileListResponse> getIntlCommissionDetailFileList(GetIntlCommissionDetailFileListRequest request);
+
+    /**
+     * @param request the request parameters of GetReleasedCustomerList  GetReleasedCustomerListRequest
+     * @return GetReleasedCustomerListResponse
+     */
+    CompletableFuture<GetReleasedCustomerListResponse> getReleasedCustomerList(GetReleasedCustomerListRequest request);
 
     /**
      * @param request the request parameters of GetRenewalRateList  GetRenewalRateListRequest
