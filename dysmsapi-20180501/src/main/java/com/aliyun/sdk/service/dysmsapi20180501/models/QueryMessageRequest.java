@@ -60,7 +60,7 @@ public class QueryMessageRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the message.</p>
+         * <p>The message ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

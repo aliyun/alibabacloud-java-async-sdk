@@ -132,7 +132,7 @@ public class SendMessageWithTemplateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the message.</p>
+         * <p>The message ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1**************3</p>
@@ -143,7 +143,7 @@ public class SendMessageWithTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details about the mobile phone number of the recipient.</p>
+         * <p>The details of the phone number.</p>
          */
         public Builder numberDetail(NumberDetail numberDetail) {
             this.numberDetail = numberDetail;
@@ -151,7 +151,7 @@ public class SendMessageWithTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>F655A8D5-B967-440B-8683-DAD6FF8D23D6</p>
@@ -162,7 +162,7 @@ public class SendMessageWithTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status code of the delivery request.</p>
+         * <p>The submission status of the text message.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -173,7 +173,7 @@ public class SendMessageWithTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the delivery request status.</p>
+         * <p>The detailed description of the text message submission status.</p>
          * 
          * <strong>example:</strong>
          * <p>The SMS Send Request was accepted</p>
@@ -184,7 +184,7 @@ public class SendMessageWithTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of messages that incurred fees.</p>
+         * <p>The number of billed text message segments.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -195,7 +195,7 @@ public class SendMessageWithTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The mobile phone number to which the message was sent. The dialing code was added to the beginning of the mobile phone number. Example: 861503871****.</p>
+         * <p>The phone number of the recipient. Format: country code + phone number. Example: 861503871****.</p>
          * 
          * <strong>example:</strong>
          * <p>861503871****</p>
@@ -277,7 +277,7 @@ public class SendMessageWithTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The carrier that owns the mobile phone number.</p>
+             * <p>The carrier network to which the phone number belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>China Mobile</p>
@@ -288,7 +288,7 @@ public class SendMessageWithTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The country to which the mobile phone number belongs.</p>
+             * <p>The country to which the phone number belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>China</p>
@@ -299,7 +299,7 @@ public class SendMessageWithTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region to which the mobile phone number belongs.</p>
+             * <p>The region to which the phone number belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>Nanjing, Jiangsu</p>

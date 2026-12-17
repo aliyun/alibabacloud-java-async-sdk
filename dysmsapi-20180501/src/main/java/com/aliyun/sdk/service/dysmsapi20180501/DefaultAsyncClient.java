@@ -48,13 +48,14 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
      * <ul>
-     * <li>You cannot call the BatchSendMessageToGlobe operation to send messages to the Chinese mainland.</li>
-     * <li>You can call the BatchSendMessageToGlobe operation to send notifications and promotional messages to a small number of mobile phone numbers at a time. To send messages to a large number of mobile phone numbers at a time, use the mass messaging feature of the SMS console.</li>
-     * <li>To ensure that messages can be sent on time, call the <a href="https://help.aliyun.com/document_detail/406238.html">SendMessageToGlobe</a> operation.</li>
-     * <li>In each request, you can send messages to up to 1,000 mobile phone numbers.</li>
+     * <li>This operation does not support sending text messages to the Chinese mainland.</li>
+     * <li>The BatchSendMessageToGlobe operation is mainly used for sending small batches of promotional and notification text messages. To send text messages in large batches, use the quick send feature in the Short Message Service (SMS) console.</li>
+     * <li>If you have requirements for text message timeliness, use the <a href="https://www.alibabacloud.com/help/zh/sms/developer-reference/api-dysmsapi-2018-05-01-batchsendmessagetoglobe">SendMessageToGlobe</a> operation.</li>
+     * <li>In a single request, you can send text messages to up to 1,000 mobile phone numbers.</li>
      * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) is 1 call per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</p>
      * 
      * @param request the request parameters of BatchSendMessageToGlobe  BatchSendMessageToGlobeRequest
      * @return BatchSendMessageToGlobeResponse
@@ -75,11 +76,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Metrics:</p>
+     * <p>Metric descriptions:</p>
      * <ul>
-     * <li>Requested OTP messages</li>
-     * <li>Verified OTP messages
-     * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.</li>
+     * <li>OTP sent: The number of OTP messages sent.</li>
+     * <li>OTP conversions: The number of OTP conversions. (The user successfully receives the verification code, and the event is reported back.)
+     * Conversion rate = OTP conversions / OTP sent.</li>
      * </ul>
      * 
      * @param request the request parameters of ConversionData  ConversionDataRequest
@@ -101,8 +102,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 300 times per second. If the number of the calls per second exceeds a limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limits when you call this operation.</p>
+     * <h3>QPS limits</h3>
+     * <p>The queries per second (QPS) limit on this API operation for a single user (within the same Alibaba Cloud account) is 300 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of QueryMessage  QueryMessageRequest
      * @return QueryMessageResponse
@@ -123,10 +124,14 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a></h3>
-     * <p>The SendMessageToGlobe API operation does not support message delivery to the Chinese mainland.</p>
-     * <h3><a href="#qps-"></a>QPS limit</h3>
-     * <p>You can call this operation up to 2,000 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation.</p>
+     * <ul>
+     * <li>You can invoke this operation to send text messages to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland, or manually send text messages on the <a href="https://sms.console.alibabacloud.com/batch">Send node</a> interface.</li>
+     * <li>This operation does not support sending text messages to the Chinese mainland.</li>
+     * <li>Resource plans cannot be used when your account has an overdue payment. Check your <a href="https://home.console.alibabacloud.com/home/dashboard/ProductAndService">account balance</a> and <a href="https://sms-intl.console.aliyun.com/expense">resource plan balance</a> before you invoke this operation.</li>
+     * <li>Short Message Service (SMS) on the international site is billed based on the commit status of text messages. You are still charged even if the carrier receipt indicates &quot;failed&quot;. For details about resource plans and the pay-as-you-go billing method, see <a href="https://www.alibabacloud.com/help/zh/sms/product-overview/pricing">Billing</a>.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) on this operation is 2,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of SendMessageToGlobe  SendMessageToGlobeRequest
      * @return SendMessageToGlobeResponse
@@ -148,7 +153,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h3>Usage notes</h3>
-     * <p>You can call the SendMessageWithTemplate operation to send messages only to the Chinese mainland.</p>
+     * <p>The SendMessageWithTemplate operation only supports sending text messages to the Chinese mainland.</p>
      * 
      * @param request the request parameters of SendMessageWithTemplate  SendMessageWithTemplateRequest
      * @return SendMessageWithTemplateResponse
@@ -168,19 +173,35 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of SendRcsMessage  SendRcsMessageRequest
+     * @return SendRcsMessageResponse
+     */
+    @Override
+    public CompletableFuture<SendRcsMessageResponse> sendRcsMessage(SendRcsMessageRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SendRcsMessage").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SendRcsMessageResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SendRcsMessageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <p>Metrics:</p>
+     * <p>Metric description:</p>
      * <ul>
-     * <li>Requested OTP messages</li>
-     * <li>Verified OTP messages
-     * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.<blockquote>
-     * <p>If you call the SmsConversion operation to query OTP conversion rates, your business may be affected. We recommend that you perform the following operations:</p>
-     * <ul>
-     * <li>Call the SmsConversion operation in an asynchronous manner by configuring queues or events.</li>
-     * <li>Manually degrade your services or use a circuit breaker to automatically degrade services.</li>
-     * </ul>
+     * <li>OTP sent: The number of verification codes sent.</li>
+     * <li>OTP conversions: The number of verification codes successfully received and reported back by users.
+     * Conversion rate = OTP conversions / OTP sent.<blockquote>
+     * <p>The conversion rate feedback feature may intrude on your business system to some extent. To prevent API call fluctuations from affecting your business logic, consider the following measures:</p>
      * </blockquote>
      * </li>
+     * <li>Use an asynchronous mode, such as a queue or event-driven approach, to call the API.</li>
+     * <li>Implement a fallback mechanism to protect your business logic, such as manual fallback or automatic fallback by using a circuit breaker.</li>
      * </ul>
      * 
      * @param request the request parameters of SmsConversion  SmsConversionRequest

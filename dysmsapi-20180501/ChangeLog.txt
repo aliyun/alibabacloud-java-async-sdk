@@ -1,3 +1,6 @@
+2026-12-17 Version: 1.0.8
+- Generated java-async 2018-05-01 for Dysmsapi.
+
 2025-12-03 Version: 1.0.7
 - Generated java-async 2018-05-01 for Dysmsapi.
 
