@@ -74,10 +74,10 @@ public class GetTranslationTaskRequest extends Request {
         } 
 
         /**
-         * <p>The API key that identifies a member accounts identity. You can obtain it from the RuiYiBao console.</p>
+         * <p>The API key that represents the identity of member accounts. You can obtain the API key from the Ruiyibao console.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>sk-0123456789ab****0123456789abcdef</p>
          */
         public Builder APIKey(String APIKey) {
             this.putQueryParameter("APIKey", APIKey);
@@ -86,7 +86,7 @@ public class GetTranslationTaskRequest extends Request {
         }
 
         /**
-         * <p>The translation task ID, which is the TaskId obtained from UploadTranslationFile.</p>
+         * <p>The ID of the translation task. This ID is returned by the UploadTranslationFile operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
