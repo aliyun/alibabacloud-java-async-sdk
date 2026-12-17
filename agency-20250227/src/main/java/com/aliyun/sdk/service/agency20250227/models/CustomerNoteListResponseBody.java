@@ -132,7 +132,7 @@ public class CustomerNoteListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the access denial returned by the POP API when the RAM user lacks the required permissions.</p>
+         * <p>The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -388,7 +388,7 @@ public class CustomerNoteListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. Format: yyyy-MM-dd HH:mm:ss.</p>
+             * <p>The time when the note was created. Format: yyyy-MM-dd HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-07-17 12:18:23</p>
@@ -421,7 +421,7 @@ public class CustomerNoteListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The note type. Valid value: CUSTOMER.</p>
+             * <p>The note type.</p>
              * 
              * <strong>example:</strong>
              * <p>CUSTOMER</p>
@@ -735,7 +735,7 @@ public class CustomerNoteListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The details of the access denial returned by the POP API when the RAM user lacks the required permissions.</p>
+             * <p>The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -798,7 +798,7 @@ public class CustomerNoteListResponseBody extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> The pagination information compatible with the legacy fenxiao-service API.</p>
+             * <p><strong>[Deprecated]</strong> The pagination information compatible with the legacy API.</p>
              */
             public Builder pageInfo(PageInfo pageInfo) {
                 this.pageInfo = pageInfo;

@@ -243,7 +243,19 @@ public class OutboundQueryRecordListRequest extends Request {
         } 
 
         /**
-         * CallStatus.
+         * <p>The call status filter. Valid values:</p>
+         * <ul>
+         * <li>1: Waiting for answer.</li>
+         * <li>2: Connecting.</li>
+         * <li>3: Call completed.</li>
+         * <li>4: No answer.</li>
+         * <li>5: Rejected.</li>
+         * <li>6: Call failed.</li>
+         * <li>7: Canceled by agent.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
          */
         public Builder callStatus(Integer callStatus) {
             this.putQueryParameter("CallStatus", callStatus);
@@ -252,7 +264,10 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * CallTimeEnd.
+         * <p>The end time of the outbound call, which is the record creation time. Format: yyyy-MM-dd HH:mm:ss.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-11-18 23:59:59</p>
          */
         public Builder callTimeEnd(String callTimeEnd) {
             this.putQueryParameter("CallTimeEnd", callTimeEnd);
@@ -261,7 +276,10 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * CallTimeStart.
+         * <p>The start time of the outbound call, which is the record creation time. Format: yyyy-MM-dd HH:mm:ss.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-11-18 00:00:00</p>
          */
         public Builder callTimeStart(String callTimeStart) {
             this.putQueryParameter("CallTimeStart", callTimeStart);
@@ -270,7 +288,10 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * CallerName.
+         * <p>The caller name for exact search.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Li Si</p>
          */
         public Builder callerName(String callerName) {
             this.putQueryParameter("CallerName", callerName);
@@ -279,7 +300,10 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * CustomerName.
+         * <p>The customer name for fuzzy search.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Example Technology Co., Ltd</p>
          */
         public Builder customerName(String customerName) {
             this.putQueryParameter("CustomerName", customerName);
@@ -288,7 +312,10 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * Language.
+         * <p>The language code for display.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder language(String language) {
             this.putQueryParameter("Language", language);
@@ -297,7 +324,10 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * LeadName.
+         * <p>The lead name for fuzzy search.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Cloud server purchase intention</p>
          */
         public Builder leadName(String leadName) {
             this.putQueryParameter("LeadName", leadName);
@@ -306,6 +336,7 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
+         * <p>The page number. Pages start from 1.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -318,6 +349,7 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
+         * <p>The number of entries per page. Minimum value: 1. Maximum value: 100. Default value: 50.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -330,7 +362,10 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * PhoneLast4.
+         * <p>The last four digits of the phone number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8000</p>
          */
         public Builder phoneLast4(String phoneLast4) {
             this.putQueryParameter("PhoneLast4", phoneLast4);
@@ -339,7 +374,10 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * SortField.
+         * <p>The field used for sorting. Valid value: callStartTime.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>callStartTime</p>
          */
         public Builder sortField(String sortField) {
             this.putQueryParameter("SortField", sortField);
@@ -348,7 +386,10 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * SortOrder.
+         * <p>The sort order. Valid values: asc, desc.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>desc</p>
          */
         public Builder sortOrder(String sortOrder) {
             this.putQueryParameter("SortOrder", sortOrder);
@@ -357,7 +398,10 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * ViewPartnerUid.
+         * <p>The UID of the partner whose records you want to view. This parameter takes effect only when called by a primary account and must be consistent with the partner to which the caller belongs. Otherwise, the query is performed based on the caller identity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
          */
         public Builder viewPartnerUid(Long viewPartnerUid) {
             this.putBodyParameter("ViewPartnerUid", viewPartnerUid);
@@ -366,7 +410,10 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * ViewRamUid.
+         * <p>The UID of the RAM user whose records you want to view. This parameter takes effect only when called by a RAM user and must be consistent with the caller. Otherwise, the query is performed based on the caller identity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
          */
         public Builder viewRamUid(Long viewRamUid) {
             this.putBodyParameter("ViewRamUid", viewRamUid);

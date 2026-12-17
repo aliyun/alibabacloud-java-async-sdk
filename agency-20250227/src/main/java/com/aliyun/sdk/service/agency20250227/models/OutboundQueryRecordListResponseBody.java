@@ -132,7 +132,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -140,7 +143,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The return code. A value of 200 indicates success.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -148,7 +154,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The paginated result of outbound call records.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -156,7 +162,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         }
 
         /**
-         * HttpStatusCode.
+         * <p>The HTTP status code used in the response of the POP API.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder httpStatusCode(Integer httpStatusCode) {
             this.httpStatusCode = httpStatusCode;
@@ -164,7 +173,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The message. This is a compatibility field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SUCCESS</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -172,7 +184,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         }
 
         /**
-         * Msg.
+         * <p>The message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SUCCESS</p>
          */
         public Builder msg(String msg) {
             this.msg = msg;
@@ -180,7 +195,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A1B2C3D4-0006</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -480,7 +498,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             } 
 
             /**
-             * AsrText.
+             * <p>The content of the ASR transcript.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>The customer expressed a purchase intention recently..</p>
              */
             public Builder asrText(String asrText) {
                 this.asrText = asrText;
@@ -488,7 +509,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * AsrTextShow.
+             * <p>The display content of the ASR transcript. It is a JSON array string concatenated sentence by sentence according to the speaker, such as [&quot;Partner: xxx&quot;, &quot;Customer: yyy&quot;].</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;Partner: Hello, is this Example Technology Co., Ltd.?&quot;, &quot;Customer: Yes, please go ahead.&quot;]</p>
              */
             public Builder asrTextShow(String asrTextShow) {
                 this.asrTextShow = asrTextShow;
@@ -496,7 +520,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * CallDuration.
+             * <p>The duration of the call, in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>340</p>
              */
             public Builder callDuration(Long callDuration) {
                 this.callDuration = callDuration;
@@ -504,7 +531,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * CallEndTime.
+             * <p>The end time of the call. Format: yyyy-MM-dd HH:mm:ss.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-11-18 10:26:10</p>
              */
             public Builder callEndTime(String callEndTime) {
                 this.callEndTime = callEndTime;
@@ -512,7 +542,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * CallStartTime.
+             * <p>The start time of the call. Format: yyyy-MM-dd HH:mm:ss.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-11-18 10:20:30</p>
              */
             public Builder callStartTime(String callStartTime) {
                 this.callStartTime = callStartTime;
@@ -520,7 +553,19 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * CallStatus.
+             * <p>The call status. Valid values:</p>
+             * <ul>
+             * <li>1: Waiting for answer.</li>
+             * <li>2: Connecting.</li>
+             * <li>3: Call completed.</li>
+             * <li>4: No answer.</li>
+             * <li>5: Rejected.</li>
+             * <li>6: Call failed.</li>
+             * <li>7: Canceled by agent.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder callStatus(Integer callStatus) {
                 this.callStatus = callStatus;
@@ -528,7 +573,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * CallStatusName.
+             * <p>The Chinese name of the call status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>通话完成</p>
              */
             public Builder callStatusName(String callStatusName) {
                 this.callStatusName = callStatusName;
@@ -536,7 +584,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * CallerName.
+             * <p>The name of the caller.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Li Si</p>
              */
             public Builder callerName(String callerName) {
                 this.callerName = callerName;
@@ -544,7 +595,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * ContactName.
+             * <p>The name of the contact. The name is masked by retaining the first character and replacing the remaining characters with asterisks (*).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Z*</p>
              */
             public Builder contactName(String contactName) {
                 this.contactName = contactName;
@@ -552,7 +606,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * ContactPhone.
+             * <p>The contact phone number. The phone number is masked by retaining only the last four digits.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>****8000</p>
              */
             public Builder contactPhone(String contactPhone) {
                 this.contactPhone = contactPhone;
@@ -560,7 +617,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * CtiId.
+             * <p>The unique identifier of the CTI call.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cti-20261118-0001</p>
              */
             public Builder ctiId(String ctiId) {
                 this.ctiId = ctiId;
@@ -568,7 +628,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * CustomerAccountName.
+             * <p>The name of the customer account. The name is masked by retaining only the last four characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>**** Co., Ltd</p>
              */
             public Builder customerAccountName(String customerAccountName) {
                 this.customerAccountName = customerAccountName;
@@ -576,7 +639,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * CustomerName.
+             * <p>The name of the customer.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Example Technology Co., Ltd</p>
              */
             public Builder customerName(String customerName) {
                 this.customerName = customerName;
@@ -584,7 +650,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * CustomerUid.
+             * <p>The UID of the customer. The UID is masked by retaining only the last four digits.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>****7890</p>
              */
             public Builder customerUid(String customerUid) {
                 this.customerUid = customerUid;
@@ -592,7 +661,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * GmtCreate.
+             * <p>The time when the record was created. Format: yyyy-MM-dd HH:mm:ss.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-11-18 10:20:30</p>
              */
             public Builder gmtCreate(String gmtCreate) {
                 this.gmtCreate = gmtCreate;
@@ -600,7 +672,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * HasAsrText.
+             * <p>Indicates whether an ASR transcript is available.</p>
              */
             public Builder hasAsrText(Boolean hasAsrText) {
                 this.hasAsrText = hasAsrText;
@@ -608,7 +680,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * HasRecording.
+             * <p>Indicates whether a recording is available.</p>
              */
             public Builder hasRecording(Boolean hasRecording) {
                 this.hasRecording = hasRecording;
@@ -616,7 +688,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * LeadName.
+             * <p>The name of the lead.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Cloud server purchase intention, database upgrade requirement</p>
              */
             public Builder leadName(String leadName) {
                 this.leadName = leadName;
@@ -624,7 +699,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * RecordingUrl.
+             * <p>The signed URL for recording playback. The URL is valid for 2 hours.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://oss.example.com/record/cti-20261118-0001.wav?sign=xxx">https://oss.example.com/record/cti-20261118-0001.wav?sign=xxx</a></p>
              */
             public Builder recordingUrl(String recordingUrl) {
                 this.recordingUrl = recordingUrl;
@@ -632,7 +710,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * Summary.
+             * <p>The summary of the call.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>The customer has an intention to purchase cloud servers and agreed to further communicate next week</p>
              */
             public Builder summary(String summary) {
                 this.summary = summary;
@@ -712,7 +793,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             } 
 
             /**
-             * Page.
+             * <p>The current page number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder page(Integer page) {
                 this.page = page;
@@ -720,7 +804,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * PageSize.
+             * <p>The number of entries per page.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>50</p>
              */
             public Builder pageSize(Integer pageSize) {
                 this.pageSize = pageSize;
@@ -728,7 +815,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * Total.
+             * <p>The total number of entries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder total(Integer total) {
                 this.total = total;
@@ -912,7 +1002,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             } 
 
             /**
-             * AccessDeniedDetail.
+             * <p>The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder accessDeniedDetail(String accessDeniedDetail) {
                 this.accessDeniedDetail = accessDeniedDetail;
@@ -920,7 +1013,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * Code.
+             * <p>The return code. A value of 200 indicates success.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>200</p>
              */
             public Builder code(String code) {
                 this.code = code;
@@ -928,7 +1024,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * Data.
+             * <p>The list of outbound call records.</p>
              */
             public Builder data(java.util.List<DataData> data) {
                 this.data = data;
@@ -936,7 +1032,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * HttpStatusCode.
+             * <p>The HTTP status code used in the response of the POP API.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>200</p>
              */
             public Builder httpStatusCode(Integer httpStatusCode) {
                 this.httpStatusCode = httpStatusCode;
@@ -944,7 +1043,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * Message.
+             * <p>The message. This is a compatibility field.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SUCCESS</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -952,7 +1054,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * Msg.
+             * <p>The message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SUCCESS</p>
              */
             public Builder msg(String msg) {
                 this.msg = msg;
@@ -960,7 +1065,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * PageInfo.
+             * <p>The pagination information compatible with the legacy fenxiao-service API.</p>
              */
             public Builder pageInfo(PageInfo pageInfo) {
                 this.pageInfo = pageInfo;
@@ -968,7 +1073,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * PageNo.
+             * <p>The current page number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder pageNo(Integer pageNo) {
                 this.pageNo = pageNo;
@@ -976,7 +1084,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * PageSize.
+             * <p>The number of entries per page.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>50</p>
              */
             public Builder pageSize(Integer pageSize) {
                 this.pageSize = pageSize;
@@ -984,7 +1095,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * RequestId.
+             * <p>The request ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>A1B2C3D4-0006</p>
              */
             public Builder requestId(String requestId) {
                 this.requestId = requestId;
@@ -992,7 +1106,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * Total.
+             * <p>The total number of records.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder total(Integer total) {
                 this.total = total;

@@ -99,6 +99,60 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetSubPartnerOrderListResponse> getSubPartnerOrderList(GetSubPartnerOrderListRequest request);
 
     /**
+     * @param request the request parameters of IntelligenceDetail  IntelligenceDetailRequest
+     * @return IntelligenceDetailResponse
+     */
+    CompletableFuture<IntelligenceDetailResponse> intelligenceDetail(IntelligenceDetailRequest request);
+
+    /**
+     * @param request the request parameters of IntelligenceFeedback  IntelligenceFeedbackRequest
+     * @return IntelligenceFeedbackResponse
+     */
+    CompletableFuture<IntelligenceFeedbackResponse> intelligenceFeedback(IntelligenceFeedbackRequest request);
+
+    /**
+     * @param request the request parameters of IntelligenceList  IntelligenceListRequest
+     * @return IntelligenceListResponse
+     */
+    CompletableFuture<IntelligenceListResponse> intelligenceList(IntelligenceListRequest request);
+
+    /**
+     * @param request the request parameters of IntelligenceProcessRecords  IntelligenceProcessRecordsRequest
+     * @return IntelligenceProcessRecordsResponse
+     */
+    CompletableFuture<IntelligenceProcessRecordsResponse> intelligenceProcessRecords(IntelligenceProcessRecordsRequest request);
+
+    /**
+     * @param request the request parameters of LeadsDetail  LeadsDetailRequest
+     * @return LeadsDetailResponse
+     */
+    CompletableFuture<LeadsDetailResponse> leadsDetail(LeadsDetailRequest request);
+
+    /**
+     * @param request the request parameters of LeadsList  LeadsListRequest
+     * @return LeadsListResponse
+     */
+    CompletableFuture<LeadsListResponse> leadsList(LeadsListRequest request);
+
+    /**
+     * @param request the request parameters of LeadsProcessRecords  LeadsProcessRecordsRequest
+     * @return LeadsProcessRecordsResponse
+     */
+    CompletableFuture<LeadsProcessRecordsResponse> leadsProcessRecords(LeadsProcessRecordsRequest request);
+
+    /**
+     * @param request the request parameters of LeadsReportRecords  LeadsReportRecordsRequest
+     * @return LeadsReportRecordsResponse
+     */
+    CompletableFuture<LeadsReportRecordsResponse> leadsReportRecords(LeadsReportRecordsRequest request);
+
+    /**
+     * @param request the request parameters of LeadsSubmitFeedback  LeadsSubmitFeedbackRequest
+     * @return LeadsSubmitFeedbackResponse
+     */
+    CompletableFuture<LeadsSubmitFeedbackResponse> leadsSubmitFeedback(LeadsSubmitFeedbackRequest request);
+
+    /**
      * @param request the request parameters of OutboundQueryRecordList  OutboundQueryRecordListRequest
      * @return OutboundQueryRecordListResponse
      */
