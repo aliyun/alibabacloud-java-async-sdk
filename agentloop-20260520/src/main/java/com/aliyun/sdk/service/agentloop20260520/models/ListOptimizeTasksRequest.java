@@ -22,8 +22,16 @@ public class ListOptimizeTasksRequest extends Request {
     private String agentSpace;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("hasActiveRun")
+    private Boolean hasActiveRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("maxResults")
     private Integer maxResults;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("namePrefix")
+    private String namePrefix;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("nextToken")
@@ -40,7 +48,9 @@ public class ListOptimizeTasksRequest extends Request {
     private ListOptimizeTasksRequest(Builder builder) {
         super(builder);
         this.agentSpace = builder.agentSpace;
+        this.hasActiveRun = builder.hasActiveRun;
         this.maxResults = builder.maxResults;
+        this.namePrefix = builder.namePrefix;
         this.nextToken = builder.nextToken;
         this.status = builder.status;
         this.type = builder.type;
@@ -67,10 +77,24 @@ public class ListOptimizeTasksRequest extends Request {
     }
 
     /**
+     * @return hasActiveRun
+     */
+    public Boolean getHasActiveRun() {
+        return this.hasActiveRun;
+    }
+
+    /**
      * @return maxResults
      */
     public Integer getMaxResults() {
         return this.maxResults;
+    }
+
+    /**
+     * @return namePrefix
+     */
+    public String getNamePrefix() {
+        return this.namePrefix;
     }
 
     /**
@@ -96,7 +120,9 @@ public class ListOptimizeTasksRequest extends Request {
 
     public static final class Builder extends Request.Builder<ListOptimizeTasksRequest, Builder> {
         private String agentSpace; 
+        private Boolean hasActiveRun; 
         private Integer maxResults; 
+        private String namePrefix; 
         private String nextToken; 
         private String status; 
         private String type; 
@@ -108,7 +134,9 @@ public class ListOptimizeTasksRequest extends Request {
         private Builder(ListOptimizeTasksRequest request) {
             super(request);
             this.agentSpace = request.agentSpace;
+            this.hasActiveRun = request.hasActiveRun;
             this.maxResults = request.maxResults;
+            this.namePrefix = request.namePrefix;
             this.nextToken = request.nextToken;
             this.status = request.status;
             this.type = request.type;
@@ -127,6 +155,18 @@ public class ListOptimizeTasksRequest extends Request {
         }
 
         /**
+         * <p>Specifies whether to query only tasks with active runs. If you set this parameter to true, only optimization tasks with queued or running instances are returned, including instances that are being published or automatically applied. If this parameter is omitted, tasks are not filtered by run status. The value false is not supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder hasActiveRun(Boolean hasActiveRun) {
+            this.putQueryParameter("hasActiveRun", hasActiveRun);
+            this.hasActiveRun = hasActiveRun;
+            return this;
+        }
+
+        /**
          * <p>The maximum number of entries to return. Default value: 20. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
@@ -135,6 +175,18 @@ public class ListOptimizeTasksRequest extends Request {
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("maxResults", maxResults);
             this.maxResults = maxResults;
+            return this;
+        }
+
+        /**
+         * <p>The prefix of the task name used for exact match. The match is case-sensitive and supports up to 128 characters. Underscores and percent signs are matched as literal characters. If this parameter is omitted, no filtering is applied.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>opt_my_project_</p>
+         */
+        public Builder namePrefix(String namePrefix) {
+            this.putQueryParameter("namePrefix", namePrefix);
+            this.namePrefix = namePrefix;
             return this;
         }
 
@@ -151,7 +203,7 @@ public class ListOptimizeTasksRequest extends Request {
         }
 
         /**
-         * <p>Filters the results by status.</p>
+         * <p>The task status used to filter results.</p>
          * 
          * <strong>example:</strong>
          * <p>Enabled</p>
@@ -163,7 +215,7 @@ public class ListOptimizeTasksRequest extends Request {
         }
 
         /**
-         * <p>Filters the results by task type.</p>
+         * <p>The task type used to filter results.</p>
          * 
          * <strong>example:</strong>
          * <p>EfficiencyAnalysis</p>

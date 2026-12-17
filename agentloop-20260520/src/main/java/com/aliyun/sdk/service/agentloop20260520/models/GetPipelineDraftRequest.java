@@ -73,7 +73,7 @@ public class GetPipelineDraftRequest extends Request {
         } 
 
         /**
-         * <p>The name of the AgentSpace.</p>
+         * <p>The AgentSpace name.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent-space</p>

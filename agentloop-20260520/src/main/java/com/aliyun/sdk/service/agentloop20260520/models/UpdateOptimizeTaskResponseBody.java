@@ -17,10 +17,14 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>UpdateOptimizeTaskResponseBody</p>
  */
 public class UpdateOptimizeTaskResponseBody extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("extra")
+    private java.util.Map<String, ?> extra;
+
     @com.aliyun.core.annotation.NameInMap("requestId")
     private String requestId;
 
     private UpdateOptimizeTaskResponseBody(Builder builder) {
+        this.extra = builder.extra;
         this.requestId = builder.requestId;
     }
 
@@ -37,6 +41,13 @@ public class UpdateOptimizeTaskResponseBody extends TeaModel {
     }
 
     /**
+     * @return extra
+     */
+    public java.util.Map<String, ?> getExtra() {
+        return this.extra;
+    }
+
+    /**
      * @return requestId
      */
     public String getRequestId() {
@@ -44,14 +55,27 @@ public class UpdateOptimizeTaskResponseBody extends TeaModel {
     }
 
     public static final class Builder {
+        private java.util.Map<String, ?> extra; 
         private String requestId; 
 
         private Builder() {
         } 
 
         private Builder(UpdateOptimizeTaskResponseBody model) {
+            this.extra = model.extra;
             this.requestId = model.requestId;
         } 
+
+        /**
+         * <p>The version number and update time returned when saving managed backtesting configurations. Idempotent replays return the original receipt from the first save.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;revision&quot;:19,&quot;updateTime&quot;:&quot;2026-12-15T06:00:00.123456Z&quot;}</p>
+         */
+        public Builder extra(java.util.Map<String, ?> extra) {
+            this.extra = extra;
+            return this;
+        }
 
         /**
          * <p>The request ID.</p>

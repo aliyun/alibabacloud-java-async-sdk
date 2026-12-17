@@ -30,6 +30,10 @@ public class UpdateOptimizeTaskRequest extends Request {
     private java.util.Map<String, ?> config;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("expectedUpdateTime")
+    private String expectedUpdateTime;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("status")
     private String status;
 
@@ -42,6 +46,7 @@ public class UpdateOptimizeTaskRequest extends Request {
         this.agentSpace = builder.agentSpace;
         this.optimizeTaskName = builder.optimizeTaskName;
         this.config = builder.config;
+        this.expectedUpdateTime = builder.expectedUpdateTime;
         this.status = builder.status;
         this.clientToken = builder.clientToken;
     }
@@ -81,6 +86,13 @@ public class UpdateOptimizeTaskRequest extends Request {
     }
 
     /**
+     * @return expectedUpdateTime
+     */
+    public String getExpectedUpdateTime() {
+        return this.expectedUpdateTime;
+    }
+
+    /**
      * @return status
      */
     public String getStatus() {
@@ -98,6 +110,7 @@ public class UpdateOptimizeTaskRequest extends Request {
         private String agentSpace; 
         private String optimizeTaskName; 
         private java.util.Map<String, ?> config; 
+        private String expectedUpdateTime; 
         private String status; 
         private String clientToken; 
 
@@ -110,12 +123,13 @@ public class UpdateOptimizeTaskRequest extends Request {
             this.agentSpace = request.agentSpace;
             this.optimizeTaskName = request.optimizeTaskName;
             this.config = request.config;
+            this.expectedUpdateTime = request.expectedUpdateTime;
             this.status = request.status;
             this.clientToken = request.clientToken;
         } 
 
         /**
-         * <p>The AgentSpace name.</p>
+         * <p>The name of the AgentSpace.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent-space</p>
@@ -127,7 +141,7 @@ public class UpdateOptimizeTaskRequest extends Request {
         }
 
         /**
-         * <p>The optimization task name.</p>
+         * <p>The name of the optimization task.</p>
          * 
          * <strong>example:</strong>
          * <p>efficiency-analysis</p>
@@ -139,7 +153,7 @@ public class UpdateOptimizeTaskRequest extends Request {
         }
 
         /**
-         * <p>The type-related configurations. For ExperienceMining or SkillOptimize, optional prompts support only inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.</p>
+         * <p>The type-specific configurations. Optional prompts for ExperienceMining or SkillOptimize support only inline Markdown. The content is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ioVersion&quot;:2,&quot;inputs&quot;:{&quot;experienceLibrary&quot;:{&quot;type&quot;:&quot;dataset&quot;,&quot;dataset&quot;:&quot;experiences&quot;},&quot;trajectory&quot;:{&quot;type&quot;:&quot;sls&quot;,&quot;project&quot;:&quot;my-project&quot;,&quot;logstore&quot;:&quot;agent-trajectory&quot;,&quot;format&quot;:&quot;atif&quot;},&quot;prompt&quot;:{&quot;type&quot;:&quot;inline&quot;,&quot;format&quot;:&quot;markdown&quot;,&quot;content&quot;:&quot;# Guidance\nExtract evidence-backed tool contracts.&quot;}},&quot;outputs&quot;:{&quot;changePlan&quot;:{&quot;type&quot;:&quot;dataset&quot;,&quot;dataset&quot;:&quot;experience-plans&quot;}},&quot;operators&quot;:[&quot;tool_contract&quot;],&quot;application&quot;:{&quot;mode&quot;:&quot;manual&quot;}}</p>
@@ -151,7 +165,19 @@ public class UpdateOptimizeTaskRequest extends Request {
         }
 
         /**
-         * <p>The task status. Valid values: Enabled, Disabled.</p>
+         * <p>The original updateTime value returned by the most recent task query. If the version has changed, a 409 OptimizeTaskUpdateConflict error is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-14T06:00:00.123456Z</p>
+         */
+        public Builder expectedUpdateTime(String expectedUpdateTime) {
+            this.putBodyParameter("expectedUpdateTime", expectedUpdateTime);
+            this.expectedUpdateTime = expectedUpdateTime;
+            return this;
+        }
+
+        /**
+         * <p>Valid values: Enabled, Disabled, and Draft. When a task transitions from Draft to another status, it must pass executable configuration validation. An RSIOptimize task can return to the draft state by submitting Draft and replacing the configuration simultaneously.</p>
          * 
          * <strong>example:</strong>
          * <p>Disabled</p>

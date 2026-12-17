@@ -17,6 +17,9 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>ListOptimizeRunsResponseBody</p>
  */
 public class ListOptimizeRunsResponseBody extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("extra")
+    private java.util.Map<String, ?> extra;
+
     @com.aliyun.core.annotation.NameInMap("maxResults")
     private Integer maxResults;
 
@@ -33,6 +36,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
     private Integer totalCount;
 
     private ListOptimizeRunsResponseBody(Builder builder) {
+        this.extra = builder.extra;
         this.maxResults = builder.maxResults;
         this.nextToken = builder.nextToken;
         this.optimizeRuns = builder.optimizeRuns;
@@ -50,6 +54,13 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
 
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return extra
+     */
+    public java.util.Map<String, ?> getExtra() {
+        return this.extra;
     }
 
     /**
@@ -88,6 +99,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
     }
 
     public static final class Builder {
+        private java.util.Map<String, ?> extra; 
         private Integer maxResults; 
         private String nextToken; 
         private java.util.List<OptimizeRuns> optimizeRuns; 
@@ -98,12 +110,24 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
         } 
 
         private Builder(ListOptimizeRunsResponseBody model) {
+            this.extra = model.extra;
             this.maxResults = model.maxResults;
             this.nextToken = model.nextToken;
             this.optimizeRuns = model.optimizeRuns;
             this.requestId = model.requestId;
             this.totalCount = model.totalCount;
         } 
+
+        /**
+         * <p>The summary content is determined by the task type and is not affected by the filter conditions on the current page. For example, BenchmarkRegression can return the run ID and summary of the most recent valid full backtest.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;latestFullRunId&quot;:&quot;or-20261215-0001&quot;}</p>
+         */
+        public Builder extra(java.util.Map<String, ?> extra) {
+            this.extra = extra;
+            return this;
+        }
 
         /**
          * <p>The maximum number of entries per page.</p>
@@ -446,7 +470,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current execution stage.</p>
+             * <p>The current run stage.</p>
              * 
              * <strong>example:</strong>
              * <p>attribution</p>
@@ -479,7 +503,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution summary and finite-state information. Full result references, frozen outputs, and publish receipts are retrieved by calling GetOptimizeRun.</p>
+             * <p>The run overview and finite state information. Full result references, frozen outputs, and publish receipts are read by calling GetOptimizeRun.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -540,7 +564,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current execution progress. The fields are defined by the task type.</p>
+             * <p>The current run progress. The fields are defined by the task type.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -567,7 +591,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution status.</p>
+             * <p>The run status.</p>
              * 
              * <strong>example:</strong>
              * <p>Succeeded</p>
@@ -578,7 +602,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of analyzed trajectories.</p>
+             * <p>The number of analysis trajectories.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>

@@ -67,7 +67,7 @@ public class DeletePipelineDraftResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether a record was actually deleted. A value of true indicates that the record was deleted. A value of false indicates that the draft did not exist.</p>
+         * <p>Indicates whether a record was actually deleted. A value of true indicates that the record was deleted. A value of false indicates that the draft did not originally exist.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -78,7 +78,7 @@ public class DeletePipelineDraftResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID used to trace this call.</p>
+         * <p>The request ID used to trace the call.</p>
          * 
          * <strong>example:</strong>
          * <p>9ACFB10A-1B2C-4D4E-8F60-0123456789AB</p>

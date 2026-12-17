@@ -26,6 +26,10 @@ public class ListOptimizeRunsRequest extends Request {
     private String optimizeTaskName;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("filters")
+    private java.util.Map<String, String> filters;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("maxResults")
     private Integer maxResults;
 
@@ -49,6 +53,7 @@ public class ListOptimizeRunsRequest extends Request {
         super(builder);
         this.agentSpace = builder.agentSpace;
         this.optimizeTaskName = builder.optimizeTaskName;
+        this.filters = builder.filters;
         this.maxResults = builder.maxResults;
         this.nextToken = builder.nextToken;
         this.status = builder.status;
@@ -81,6 +86,13 @@ public class ListOptimizeRunsRequest extends Request {
      */
     public String getOptimizeTaskName() {
         return this.optimizeTaskName;
+    }
+
+    /**
+     * @return filters
+     */
+    public java.util.Map<String, String> getFilters() {
+        return this.filters;
     }
 
     /**
@@ -121,6 +133,7 @@ public class ListOptimizeRunsRequest extends Request {
     public static final class Builder extends Request.Builder<ListOptimizeRunsRequest, Builder> {
         private String agentSpace; 
         private String optimizeTaskName; 
+        private java.util.Map<String, String> filters; 
         private Integer maxResults; 
         private String nextToken; 
         private String status; 
@@ -135,6 +148,7 @@ public class ListOptimizeRunsRequest extends Request {
             super(request);
             this.agentSpace = request.agentSpace;
             this.optimizeTaskName = request.optimizeTaskName;
+            this.filters = request.filters;
             this.maxResults = request.maxResults;
             this.nextToken = request.nextToken;
             this.status = request.status;
@@ -167,6 +181,19 @@ public class ListOptimizeRunsRequest extends Request {
         }
 
         /**
+         * <p>The available filter keys are determined by the task type. For example, BenchmarkRegression supports runScope, businessStatus, and triggerSource.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;runScope&quot;:&quot;full&quot;}</p>
+         */
+        public Builder filters(java.util.Map<String, String> filters) {
+            String filtersShrink = shrink(filters, "filters", "json");
+            this.putQueryParameter("filters", filtersShrink);
+            this.filters = filters;
+            return this;
+        }
+
+        /**
          * <p>The maximum number of entries to return. Default value: 20. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
@@ -191,7 +218,7 @@ public class ListOptimizeRunsRequest extends Request {
         }
 
         /**
-         * <p>The status used to filter results.</p>
+         * <p>Filters the results by status.</p>
          * 
          * <strong>example:</strong>
          * <p>Succeeded</p>
