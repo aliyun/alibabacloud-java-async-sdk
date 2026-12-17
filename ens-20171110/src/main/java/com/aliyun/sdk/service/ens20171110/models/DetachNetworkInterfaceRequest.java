@@ -60,7 +60,7 @@ public class DetachNetworkInterfaceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the ENI.</p>
+         * <p>The ID of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

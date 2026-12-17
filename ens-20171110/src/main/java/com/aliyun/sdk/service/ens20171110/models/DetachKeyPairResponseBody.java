@@ -119,7 +119,7 @@ public class DetachKeyPairResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of instances for which the detach operation failed.</p>
+         * <p>The number of instances from which the key pair failed to be detached.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -163,7 +163,7 @@ public class DetachKeyPairResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The results of the operation for each instance.</p>
+         * <p>The result set that indicates whether the key pair was successfully detached from the instances.</p>
          */
         public Builder results(java.util.List<Results> results) {
             this.results = results;
@@ -171,7 +171,7 @@ public class DetachKeyPairResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of instances specified in the request.</p>
+         * <p>The total number of instances from which the key pair was detached.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -266,7 +266,7 @@ public class DetachKeyPairResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The status code for the operation on a specific instance. A value of <code>200</code> indicates a successful operation.</p>
+             * <p>The status code returned for the operation. A value of 200 indicates that the operation was successful.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -288,7 +288,7 @@ public class DetachKeyPairResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The response message for the operation. If the <code>Code</code> is <code>200</code>, the message is <code>successful</code>.</p>
+             * <p>The operation message. If the code is 200, the message is &quot;successful&quot;.</p>
              * 
              * <strong>example:</strong>
              * <p>successful</p>
@@ -299,7 +299,7 @@ public class DetachKeyPairResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the operation on the instance succeeded. Valid values: <code>true</code> and <code>false</code>.</p>
+             * <p>Indicates whether the operation was successful.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

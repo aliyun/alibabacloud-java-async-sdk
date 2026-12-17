@@ -114,7 +114,7 @@ public class DescribeDataDistResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number for the paged query.</p>
+         * <p>The page number for a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -125,7 +125,7 @@ public class DescribeDataDistResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page for the paged query.</p>
+         * <p>The number of entries returned per page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -147,7 +147,7 @@ public class DescribeDataDistResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries in the dataset.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>49</p>

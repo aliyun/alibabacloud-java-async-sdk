@@ -129,7 +129,7 @@ public class DescribeFileSystemsRequest extends Request {
         }
 
         /**
-         * <p>The NAS file system ID.</p>
+         * <p>The ID of the NAS file system.</p>
          * 
          * <strong>example:</strong>
          * <p>c50f8*****</p>
@@ -141,7 +141,7 @@ public class DescribeFileSystemsRequest extends Request {
         }
 
         /**
-         * <p>The NAS file system name.</p>
+         * <p>The name of the NAS file system.</p>
          * 
          * <strong>example:</strong>
          * <p>FileSystem1</p>
@@ -153,7 +153,7 @@ public class DescribeFileSystemsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Starting value: <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number. The starting value is <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

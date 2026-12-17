@@ -18,6 +18,11 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BackendServerPort")
+    @com.aliyun.core.annotation.Validation(maximum = 65535, minimum = 1)
+    private Integer backendServerPort;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Description")
     @com.aliyun.core.annotation.Validation(maxLength = 80, minLength = 1)
     private String description;
@@ -95,6 +100,7 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
 
     private SetLoadBalancerTCPListenerAttributeRequest(Builder builder) {
         super(builder);
+        this.backendServerPort = builder.backendServerPort;
         this.description = builder.description;
         this.eipTransmit = builder.eipTransmit;
         this.establishedTimeout = builder.establishedTimeout;
@@ -124,6 +130,13 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return backendServerPort
+     */
+    public Integer getBackendServerPort() {
+        return this.backendServerPort;
     }
 
     /**
@@ -239,6 +252,7 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<SetLoadBalancerTCPListenerAttributeRequest, Builder> {
+        private Integer backendServerPort; 
         private String description; 
         private String eipTransmit; 
         private Integer establishedTimeout; 
@@ -262,6 +276,7 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
 
         private Builder(SetLoadBalancerTCPListenerAttributeRequest request) {
             super(request);
+            this.backendServerPort = request.backendServerPort;
             this.description = request.description;
             this.eipTransmit = request.eipTransmit;
             this.establishedTimeout = request.establishedTimeout;
@@ -281,6 +296,18 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
         } 
 
         /**
+         * <p>The port used by the backend server of the load balancing instance. Valid values: 1 to 65535.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8080</p>
+         */
+        public Builder backendServerPort(Integer backendServerPort) {
+            this.putQueryParameter("BackendServerPort", backendServerPort);
+            this.backendServerPort = backendServerPort;
+            return this;
+        }
+
+        /**
          * <p>The description of the listener. The description must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
          * <blockquote>
          * <p>The description cannot start with <code>http://</code> or <code>https://</code>.</p>
@@ -298,8 +325,8 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
         /**
          * <p>Specifies whether to enable EIP pass-through. Valid values:</p>
          * <ul>
-         * <li><strong>on</strong>: Enabled.</li>
-         * <li><strong>off</strong> (default): Disabled.</li>
+         * <li><strong>on</strong>: enables EIP pass-through.</li>
+         * <li><strong>off</strong> (default): disables EIP pass-through.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -324,7 +351,7 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
         }
 
         /**
-         * <p>The port used for health checks. Valid values: <strong>1</strong> to <strong>65535</strong>. If this parameter is not set, the backend service port (BackendServerPort) is used.</p>
+         * <p>The port used for health checks. Valid values: <strong>1</strong> to <strong>65535</strong>. If you do not configure the Settings for this parameter, the backend service port (BackendServerPort) is used.</p>
          * 
          * <strong>example:</strong>
          * <p>8000</p>
@@ -336,14 +363,14 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
         }
 
         /**
-         * <p>The maximum amount of time to wait for a response from a health check. If the backend ENS does not respond within the specified time, the health check fails.</p>
+         * <p>The maximum timeout period for a health check response. If a backend ENS instance does not respond within the specified period, the health check fails.</p>
          * <ul>
-         * <li>Default value: 5 seconds.</li>
+         * <li>Default value: 5.</li>
          * <li>Valid values: <strong>1</strong> to <strong>300</strong>.</li>
          * <li>Unit: seconds.</li>
          * </ul>
          * <blockquote>
-         * <p>If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout becomes invalid and the timeout period is set to the value of HealthCheckInterval.</p>
+         * <p>If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout is ignored and the timeout period is the value of HealthCheckInterval.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -368,12 +395,12 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
         }
 
         /**
-         * <p>The HTTP status code for a Normal health check. Valid values:</p>
+         * <p>The HTTP status codes that indicate a successful health check. Valid values:</p>
          * <ul>
-         * <li><strong>http_2xx</strong> (default).</li>
-         * <li><strong>http_3xx</strong>.</li>
-         * <li><strong>http_4xx</strong>.</li>
-         * <li><strong>http_5xx</strong>.</li>
+         * <li><strong>http_2xx</strong> (default)</li>
+         * <li><strong>http_3xx</strong></li>
+         * <li><strong>http_4xx</strong></li>
+         * <li><strong>http_5xx</strong></li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -400,8 +427,8 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
         /**
          * <p>The health check type. Valid values:</p>
          * <ul>
-         * <li><strong>tcp</strong> (default).</li>
-         * <li><strong>http</strong>.</li>
+         * <li><strong>tcp</strong> (default)</li>
+         * <li><strong>http</strong></li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -416,7 +443,7 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
         /**
          * <p>The URI used for health checks. The URI must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
          * <blockquote>
-         * <p>The URI cannot be only <code>/</code> but must start with <code>/</code>.</p>
+         * <p>The URI cannot be only <code>/</code>, but must start with <code>/</code>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -429,7 +456,7 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
         }
 
         /**
-         * <p>The number of consecutive successful health checks required before the health check status of a backend server changes from fail (unreachable) to success (reachable). Valid values: <strong>2</strong> to <strong>10</strong>.</p>
+         * <p>The number of consecutive successful health checks that must occur before the health check status of a backend server changes from fail (unreachable) to success (reachable). Valid values: <strong>2</strong> to <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -441,7 +468,7 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
         }
 
         /**
-         * <p>The listener port whose attributes you want to modify. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+         * <p>The frontend port of the listener whose attributes you want to modify. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -467,9 +494,9 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
         }
 
         /**
-         * <p>The timeout period of session persistence.</p>
+         * <p>The timeout period for session persistence.</p>
          * <ul>
-         * <li>Default value: 0, which indicates that session persistence is disabled.</li>
+         * <li>Default value: 0. This value indicates that session persistence is disabled.</li>
          * <li>Valid values: <strong>0</strong> to <strong>3600</strong>.</li>
          * <li>Unit: seconds.</li>
          * </ul>
@@ -487,10 +514,10 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
          * <p>The scheduling algorithm. Valid values:</p>
          * <ul>
          * <li><strong>wrr</strong>: Backend servers with higher weights receive more requests.</li>
-         * <li><strong>wlc</strong>: Requests are distributed based on the weight and actual load (number of connections) of each backend server. When the weights are the same, backend servers with fewer connections receive more requests.</li>
-         * <li><strong>rr</strong>: Requests are distributed to backend servers in sequence.</li>
+         * <li><strong>wlc</strong>: Requests are distributed based on the weights and actual loads (number of connections) of backend servers. If two backend servers have the same weight, the backend server with fewer connections receives more requests.</li>
+         * <li><strong>rr</strong>: Requests are evenly and sequentially distributed to backend servers.</li>
          * <li><strong>sch</strong>: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.</li>
-         * <li><strong>tch</strong>: Consistent hashing based on four factors: source IP address, destination IP address, source port, and destination port. Requests from the same flow are distributed to the same backend server.</li>
+         * <li><strong>tch</strong>: Consistent hashing based on four tuples (source IP address, destination IP address, source port, and destination port). Requests from the same stream are distributed to the same backend server.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -503,7 +530,7 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends Request {
         }
 
         /**
-         * <p>The number of consecutive failed health checks required before the health check status of a backend server changes from success (reachable) to fail (unreachable). Valid values: <strong>2</strong> to <strong>10</strong>.</p>
+         * <p>The number of consecutive failed health checks that must occur before the health check status of a backend server changes from success (reachable) to fail (unreachable). Valid values: <strong>2</strong> to <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>

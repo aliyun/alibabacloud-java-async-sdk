@@ -78,7 +78,7 @@ public class DescribeClusterAttachScriptsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cluster onboarding script.</p>
+         * <p>The cluster access script.</p>
          * 
          * <strong>example:</strong>
          * <p>Y2QgWnhiU0o=</p>

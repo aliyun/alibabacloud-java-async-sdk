@@ -116,7 +116,7 @@ public class DescribeApplicationRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the application. You can obtain the ID by calling the ListApplications operation.</p>
+         * <p>The ID of the application. You can call the ListApplications operation to obtain the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -129,7 +129,7 @@ public class DescribeApplicationRequest extends Request {
         }
 
         /**
-         * <p>The business service version numbers of the application. Multiple values are supported and separated by commas (,). If you enter All, data of all versions is returned. By default, only data associated with the stable version number is returned.</p>
+         * <p>The business service version numbers of the application. Multiple values are supported and separated by commas (,). If you enter All, data of all versions is returned. By default, only data associated with stable version numbers is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>v1,v2</p>
@@ -141,7 +141,7 @@ public class DescribeApplicationRequest extends Request {
         }
 
         /**
-         * <p>The regional statistical level of the application edge resources. Valid values:</p>
+         * <p>The regional statistical level of the edge resources for the application. Valid values:</p>
          * <ul>
          * <li>National: nationwide</li>
          * <li>Big: region</li>
@@ -161,10 +161,10 @@ public class DescribeApplicationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return information about statistical resource instances and container pods. The value is a JSON string. By default, all information is returned.</p>
+         * <p>Specifies whether to output information in dimensions such as statistical resource instances and container pods. The value is a JSON string. By default, all information is returned.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;appInfo\&quot;:true,\&quot;detailStat\&quot;: true, \&quot;appVersionStat\&quot;: true, \&quot;districtStat\&quot;:true ,\&quot;instanceStat\&quot;: true, \&quot;podCountStat\&quot;: true}</p>
+         * <p>{&quot;appInfo&quot;:true,&quot;detailStat&quot;: true, &quot;appVersionStat&quot;: true, &quot;districtStat&quot;:true ,&quot;instanceStat&quot;: true, &quot;podCountStat&quot;: true}</p>
          */
         public Builder outDetailStatParams(String outDetailStatParams) {
             this.putQueryParameter("OutDetailStatParams", outDetailStatParams);
@@ -176,7 +176,7 @@ public class DescribeApplicationRequest extends Request {
          * <p>The resource filter conditions.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;regionCode\&quot;: \&quot;cn-wuxi-telecom_unicom_cmcc-3\&quot;,    \&quot;ispCode\&quot;: \&quot;telecom\&quot;,    \&quot;count\&quot;: 2	},{    \&quot;regionCode\&quot;: \&quot;cn-shanghai-cmcc\&quot;,    \&quot;count\&quot;: 4	}]</p>
+         * <p>[{&quot;regionCode&quot;: &quot;cn-wuxi-telecom_unicom_cmcc-3&quot;,    &quot;ispCode&quot;: &quot;telecom&quot;,    &quot;count&quot;: 2	},{    &quot;regionCode&quot;: &quot;cn-shanghai-cmcc&quot;,    &quot;count&quot;: 4	}]</p>
          */
         public Builder resourceSelector(String resourceSelector) {
             this.putQueryParameter("ResourceSelector", resourceSelector);

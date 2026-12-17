@@ -91,7 +91,7 @@ public class ModifyImageSharePermissionRequest extends Request {
          * <p>The ID of the Alibaba Cloud account with which you want to share the image. You can specify multiple Alibaba Cloud IDs. Separate multiple IDs with commas (,).</p>
          * 
          * <strong>example:</strong>
-         * <p>1122334455**</p>
+         * <p>112233445566</p>
          */
         public Builder addAccounts(String addAccounts) {
             this.putQueryParameter("AddAccounts", addAccounts);
@@ -104,7 +104,7 @@ public class ModifyImageSharePermissionRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>m-5s7qotzavwbrnzaqh4unm****</p>
+         * <p>m-5s7qotzavwbrnzaqh4unm7lt7</p>
          */
         public Builder imageId(String imageId) {
             this.putQueryParameter("ImageId", imageId);
@@ -116,7 +116,7 @@ public class ModifyImageSharePermissionRequest extends Request {
          * <p>The ID of the Alibaba Cloud account from which you want to unshare the image. You can specify only one Alibaba Cloud account ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>113355**</p>
+         * <p>11335577</p>
          */
         public Builder removeAccounts(String removeAccounts) {
             this.putQueryParameter("RemoveAccounts", removeAccounts);

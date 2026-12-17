@@ -67,7 +67,7 @@ public class DescribeLoadBalancerListenMonitorResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The array of Layer 4 monitoring data for the load balancer.</p>
+         * <p>The array of Layer 4 monitoring data for ELB.</p>
          */
         public Builder loadBalancerMonitorListenData(java.util.List<LoadBalancerMonitorListenData> loadBalancerMonitorListenData) {
             this.loadBalancerMonitorListenData = loadBalancerMonitorListenData;
@@ -402,7 +402,7 @@ public class DescribeLoadBalancerListenMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business time.</p>
+             * <p>The service time. Format: yyyy-MM-dd HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-01-15 16:03:00</p>
@@ -501,7 +501,7 @@ public class DescribeLoadBalancerListenMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of unavailable backend servers associated with the listener.</p>
+             * <p>The number of unavailable backend servers attached to the listener.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -512,7 +512,7 @@ public class DescribeLoadBalancerListenMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The load balancing instance.</p>
+             * <p>The load balancer instance.</p>
              * 
              * <strong>example:</strong>
              * <p>lb-5q73cv04zeyh43lh74lp4****</p>
@@ -589,7 +589,7 @@ public class DescribeLoadBalancerListenMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of available backend servers associated with the listener.</p>
+             * <p>The number of available backend servers attached to the listener.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>

@@ -125,7 +125,7 @@ public class DescribeEnsEipAddressesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page in a paging query. Default value: 10. Valid values: <strong>10</strong> to <strong>100</strong>.</p>
+         * <p>The paging Settings for the number of entries per page in a paged query. Default value: 10. Valid values: <strong>10</strong> to <strong>100</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>

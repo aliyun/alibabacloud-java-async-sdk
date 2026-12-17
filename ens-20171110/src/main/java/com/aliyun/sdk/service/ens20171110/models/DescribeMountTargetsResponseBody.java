@@ -106,7 +106,7 @@ public class DescribeMountTargetsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The mount target information.</p>
+         * <p>The collection of mount targets.</p>
          */
         public Builder mountTargets(java.util.List<MountTargets> mountTargets) {
             this.mountTargets = mountTargets;
@@ -114,7 +114,10 @@ public class DescribeMountTargetsResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -324,7 +327,7 @@ public class DescribeMountTargetsResponseBody extends TeaModel {
              * <ul>
              * <li>active: Available.</li>
              * <li>inactive: Unavailable.</li>
-             * <li>pending: Queued.</li>
+             * <li>pending: Queuing.</li>
              * <li>deleting: Deleting.</li>
              * </ul>
              * 

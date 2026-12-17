@@ -141,7 +141,7 @@ public class DescribeDeviceServiceRequest extends Request {
         }
 
         /**
-         * <p>Invalid parameter.</p>
+         * <p>This parameter is invalid.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-chongqing-10</p>
@@ -177,7 +177,7 @@ public class DescribeDeviceServiceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ENS edge node.</p>
+         * <p>The Edge Node Service (ENS) edge node ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-chongqing-11</p>

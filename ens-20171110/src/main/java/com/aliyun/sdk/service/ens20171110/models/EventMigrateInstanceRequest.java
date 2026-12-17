@@ -150,7 +150,7 @@ public class EventMigrateInstanceRequest extends Request {
          * <p>The data migration policy. Valid values:</p>
          * <ul>
          * <li>abandon: Does not migrate data. This is the default value.</li>
-         * <li>force_transfer: forcible migration of EPS resource.</li>
+         * <li>force_transfer: Performs forcible migration of EPS resource data.</li>
          * <li>try_transfer: Attempts to migrate data.</li>
          * </ul>
          * 
@@ -194,7 +194,7 @@ public class EventMigrateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The instance password. This parameter is optional. If you do not specify this parameter, a random password is used.</p>
+         * <p>The password of the instance. This parameter is optional. If you do not specify this parameter, a random password is used.</p>
          * <p>The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits.</p>
          * <p>Note: You cannot specify a password when you schedule the execution time.</p>
          * 
@@ -208,8 +208,7 @@ public class EventMigrateInstanceRequest extends Request {
         }
 
         /**
-         * <p>The scheduled execution time. The value is a timestamp in milliseconds.
-         * This parameter is required when OpsType is set to scheduled.</p>
+         * <p>The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled.</p>
          * 
          * <strong>example:</strong>
          * <p>1742452232000</p>
@@ -222,6 +221,9 @@ public class EventMigrateInstanceRequest extends Request {
 
         /**
          * <p>The scheduled UTC time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-03-20T15:42:09Z</p>
          */
         public Builder planUtcTime(String planUtcTime) {
             this.putQueryParameter("PlanUtcTime", planUtcTime);

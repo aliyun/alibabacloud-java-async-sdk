@@ -106,7 +106,7 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>A list of the network peering connections.</p>
+         * <p>The details of the queried network peer connections.</p>
          */
         public Builder networkPeerConnects(java.util.List<NetworkPeerConnects> networkPeerConnects) {
             this.networkPeerConnects = networkPeerConnects;
@@ -125,7 +125,7 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries per page during paging for a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -216,7 +216,7 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The CIDR blocks of the accepter network.</p>
+             * <p>The CIDR block information of the acceptor.</p>
              */
             public Builder ipv4Cidrs(java.util.List<String> ipv4Cidrs) {
                 this.ipv4Cidrs = ipv4Cidrs;
@@ -224,7 +224,7 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network ID of the accepter.</p>
+             * <p>The network ID of the acceptor.</p>
              * 
              * <strong>example:</strong>
              * <p>n-5q28114****</p>
@@ -294,7 +294,7 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The CIDR blocks of the requester network.</p>
+             * <p>The IPv4 CIDR block information of the initiator.</p>
              */
             public Builder ipv4Cidrs(java.util.List<String> ipv4Cidrs) {
                 this.ipv4Cidrs = ipv4Cidrs;
@@ -302,7 +302,7 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network ID of the requester.</p>
+             * <p>The network ID of the initiator.</p>
              * 
              * <strong>example:</strong>
              * <p>n-5q73bm****</p>
@@ -476,7 +476,7 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Details of the accepter network.</p>
+             * <p>The CIDR block information of the acceptor.</p>
              */
             public Builder acceptingNetwork(AcceptingNetwork acceptingNetwork) {
                 this.acceptingNetwork = acceptingNetwork;
@@ -484,7 +484,7 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network ID of the accepter.</p>
+             * <p>The network ID of the acceptor end of the network peer connection.</p>
              * 
              * <strong>example:</strong>
              * <p>n-5q28114****</p>
@@ -506,7 +506,7 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the network peering connection.</p>
+             * <p>The description.</p>
              * 
              * <strong>example:</strong>
              * <p>desc</p>
@@ -517,7 +517,7 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the ENS node.</p>
+             * <p>The ENS edge zone ID.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-dongguan-9</p>
@@ -528,7 +528,7 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the network peering connection.</p>
+             * <p>The instance ID of the network peer connection.</p>
              * 
              * <strong>example:</strong>
              * <p>pcc-521pzxdg****</p>
@@ -539,7 +539,7 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the network peering connection.</p>
+             * <p>The name of the network peer connection instance.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -550,7 +550,7 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Details of the requester network.</p>
+             * <p>The details of the initiator network instance.</p>
              */
             public Builder network(Network network) {
                 this.network = network;
@@ -558,7 +558,7 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network ID of the requester.</p>
+             * <p>The network ID of the initiator end of the network peer connection.</p>
              * 
              * <strong>example:</strong>
              * <p>n-5q73bm****</p>
@@ -569,14 +569,11 @@ public class DescribeNetworkPeerConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the network peering connection. Valid values:</p>
+             * <p>The status of the network peer connection instance. Valid values:</p>
              * <ul>
-             * <li><p><code>Creating</code>: The connection is being created.</p>
-             * </li>
-             * <li><p><code>Activated</code>: The connection is active.</p>
-             * </li>
-             * <li><p><code>Deleting</code>: The connection is being deleted.</p>
-             * </li>
+             * <li>Creating: The network peer connection is being created.</li>
+             * <li>Activated: The network peer connection is activated.</li>
+             * <li>Deleting: The network peer connection is being deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>

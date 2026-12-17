@@ -106,7 +106,7 @@ public class DescribeInstanceBandwidthDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The collection of Internet bandwidth cap information.</p>
+         * <p>The Internet bandwidth limit information.</p>
          */
         public Builder bandwidths(java.util.List<Bandwidths> bandwidths) {
             this.bandwidths = bandwidths;
@@ -114,7 +114,7 @@ public class DescribeInstanceBandwidthDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -147,7 +147,7 @@ public class DescribeInstanceBandwidthDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of records.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -344,7 +344,7 @@ public class DescribeInstanceBandwidthDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The bandwidth business time. The bandwidth calculation granularity is 5 minutes.</p>
+             * <p>The time when the bandwidth is used. The bandwidth calculation granularity is 5 minutes. Format: yyyy-MM-dd HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-01-11 00:00:00</p>
@@ -366,11 +366,7 @@ public class DescribeInstanceBandwidthDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The bandwidth type. Valid values:</p>
-             * <ul>
-             * <li>1: public network.</li>
-             * <li>2: internal network.</li>
-             * </ul>
+             * <p>The bandwidth type. Valid values: 1: Internet. 2: Internal network.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -392,7 +388,7 @@ public class DescribeInstanceBandwidthDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance type, such as vm, eip, single_tenant, or nc.</p>
+             * <p>The instance type, such as vm, eip, single_tenant, and nc.</p>
              * 
              * <strong>example:</strong>
              * <p>vm</p>
@@ -414,7 +410,7 @@ public class DescribeInstanceBandwidthDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Internet service provider (ISP) of the IP address.</p>
+             * <p>The ISP of the IP address.</p>
              * 
              * <strong>example:</strong>
              * <p>cmcc</p>
@@ -436,7 +432,7 @@ public class DescribeInstanceBandwidthDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service type, such as vm, eip, esk, or meta.</p>
+             * <p>The service type, such as vm, eip, esk, and meta.</p>
              * 
              * <strong>example:</strong>
              * <p>vm</p>

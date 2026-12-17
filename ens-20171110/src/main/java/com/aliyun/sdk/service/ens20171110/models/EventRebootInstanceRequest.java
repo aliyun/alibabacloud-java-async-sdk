@@ -118,7 +118,7 @@ public class EventRebootInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The system event ID.</p>
+         * <p>The ID of the system event.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class EventRebootInstanceRequest extends Request {
         }
 
         /**
-         * <p>The O&amp;M task type. Valid values:</p>
+         * <p>The type of the O&amp;M task. Valid values:</p>
          * <ul>
          * <li><p>immediate: Executes the task immediately.</p>
          * </li>
@@ -150,7 +150,7 @@ public class EventRebootInstanceRequest extends Request {
         }
 
         /**
-         * <p>The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled.</p>
+         * <p>The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. <strong>[Deprecated]</strong> Use PlanUtcTime instead.</p>
          * 
          * <strong>example:</strong>
          * <p>1742452232000</p>
@@ -162,7 +162,11 @@ public class EventRebootInstanceRequest extends Request {
         }
 
         /**
-         * PlanUtcTime.
+         * <p>The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ.
+         * If both this parameter and PlanTime are specified, PlanUtcTime takes precedence.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-03-20T15:42:09Z</p>
          */
         public Builder planUtcTime(String planUtcTime) {
             this.putQueryParameter("PlanUtcTime", planUtcTime);
@@ -171,7 +175,7 @@ public class EventRebootInstanceRequest extends Request {
         }
 
         /**
-         * <p>The resource ID.</p>
+         * <p>The ID of the resource.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

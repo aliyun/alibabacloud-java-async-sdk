@@ -69,7 +69,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <ul>
      * <li>API call rate limit: 100 calls per second.</li>
-     * <li>Per-user call rate limit: 10 calls per second.</li>
+     * <li>Rate limit per user: 10 calls per second.</li>
      * </ul>
      * 
      * @param request the request parameters of AddBackendServers  AddBackendServersRequest
@@ -204,9 +204,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The maximum number of secondary CIDR blocks that can be added to a network is as follows:</p>
+     * <p>The maximum number of secondary CIDR blocks that you can add to a network is as follows:</p>
      * <ul>
-     * <li>You can add up to 5 secondary IPv4 CIDR blocks to a network.</li>
+     * <li>A network supports up to five secondary IPv4 CIDR blocks.</li>
      * </ul>
      * 
      * @param request the request parameters of AssociateNetworkCidrBlock  AssociateNetworkCidrBlockRequest
@@ -309,11 +309,11 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Operation description</h2>
-     * <p>This batch operation attaches a key pair to instances. You can only perform this operation on stopped instances.</p>
+     * <p>This batch API operation attaches a key pair to instances. You can only perform this operation on stopped instances.</p>
      * <ul>
-     * <li>You can attach the key pair to a maximum of 30 instances in a single call.</li>
-     * <li>You must specify at least one of the KeyPairName and KeyPairId parameters.</li>
-     * <li>Specify KeyPairId when you call this operation. The KeyPairName parameter will be deprecated.</li>
+     * <li>A maximum of 30 instances can be specified in a single request.</li>
+     * <li>At least one of key_pair_name and key_pair_id must be specified.</li>
+     * <li>Pass key_pair_id when you call this operation. The key_pair_name parameter will be deprecated.</li>
      * </ul>
      * 
      * @param request the request parameters of AttachKeyPair  AttachKeyPairRequest
@@ -335,13 +335,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Note the following when you call this operation:</p>
+     * <p>When you invoke this operation, note the following:</p>
      * <ul>
-     * <li>The elastic network interfaces (ENIs) must be in the Available state.</li>
-     * <li>Each ENI can be attached to only one instance in the same zone and VPC at a time.</li>
+     * <li>The elastic network interfaces (ENIs), which function as a network interface controller (NIC), must be in the Available state.</li>
+     * <li>Each of the elastic network interfaces (ENIs) can be attached to only one instance in the same zone and VPC at a time.</li>
      * <li>The instance must be in the Stopped state.</li>
-     * <li>You can attach up to 10 elastic network interfaces (ENIs) to an instance.</li>
-     * <li>This operation is asynchronous. After the call succeeds, you can query the ENI status to check the operation result.</li>
+     * <li>Up to 10 elastic network interfaces (ENIs) can be attached to an instance.</li>
+     * <li>This operation is asynchronous. After you successfully invoke the operation, you can query the status of the elastic network interfaces (ENIs) to check the operation result.</li>
      * </ul>
      * 
      * @param request the request parameters of AttachNetworkInterface  AttachNetworkInterfaceRequest
@@ -402,9 +402,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying infrastructure upgrade).</li>
+     * <li>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).</li>
      * </ul>
      * 
      * @param request the request parameters of BatchEventMigrateInstance  BatchEventMigrateInstanceRequest
@@ -1235,6 +1235,15 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>前提条件</h2>
+     * <ol>
+     * <li>先调用 CreateStorageGateway 创建存储网关，并轮询 DescribeStorageGateway 等待网关状态变为 available。</li>
+     * <li>通过 DescribeDisks 获取 Portable=true 且 Status=Available 的云盘，作为 StorageId。</li>
+     * <li>通过 DescribeNetworks 获取网络。</li>
+     * <li>存储网关、云盘与网络必须属于同一个 EnsRegionId；可用节点可通过 DescribeStorageGatewayAvailableResourceInfo 查询。</li>
+     * </ol>
+     * 
      * @param request the request parameters of CreateStorageVolume  CreateStorageVolumeRequest
      * @return CreateStorageVolumeResponse
      */
@@ -2425,7 +2434,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the pre-push results of application data. Before calling this operation, make sure that your account has activated the Edge Node Service (ENS) edge application hosting service.</p>
+     * <p>Queries the pre-push results of application data. Before you call this operation, make sure that the Edge Node Service (ENS) edge application hosting service is activated for your account.</p>
      * 
      * @param request the request parameters of DescribeDataPushResult  DescribeDataPushResultRequest
      * @return DescribeDataPushResultResponse
@@ -3000,7 +3009,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>EventTypes must specify at least one event type for the query. Multiple event types can be queried at the same time.</li>
+     * <li>You must specify at least one event type in EventTypes. Multiple event types can be queried simultaneously.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeHistoryEvents  DescribeHistoryEventsRequest
@@ -3095,7 +3104,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Request parameters act as filters. Filters are evaluated by using the logical AND operator. If a parameter is empty, the corresponding filter does not take effect. However, if InstanceIds is set to an empty JSON array, the filter is considered valid and an empty result is returned.</li>
+     * <li>Request parameters act as filters and are combined with the logical AND operator. If a parameter is empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeInstanceBandwidthDetail  DescribeInstanceBandwidthDetailRequest
@@ -3229,7 +3238,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call frequency: 800 calls per second.</li>
+     * <li>API rate limit: 800 calls per second.</li>
+     * <li>Per-user rate limit: 100 calls per second.</li>
+     * <li>Request parameters act as filters and are combined with the logical AND operator. If a parameter is left empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeInstances  DescribeInstancesRequest
@@ -3342,8 +3353,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call rate: 100 calls per second.</li>
-     * <li>Call rate per user: 10 calls per second.</li>
+     * <li>API call rate limit: 100 calls per second.</li>
+     * <li>Call rate limit per user: 10 calls per second.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeLoadBalancerListenMonitor  DescribeLoadBalancerListenMonitorRequest
@@ -3936,8 +3947,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call rate: 100 calls per second.</li>
-     * <li>Per-user call rate: 10 calls per second.</li>
+     * <li>API call rate limit: 100 calls per second.</li>
+     * <li>Call rate limit per user: 10 calls per second.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeServerLoadBalancerListenMonitor  DescribeServerLoadBalancerListenMonitorRequest
@@ -3960,8 +3971,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call frequency: 100 calls per second.</li>
-     * <li>Per-user call frequency: 10 calls per second.</li>
+     * <li>API call rate: 100 calls per second.</li>
+     * <li>Call rate per user: 10 calls per second.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeServerLoadBalancerMonitor  DescribeServerLoadBalancerMonitorRequest
@@ -4181,13 +4192,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>This operation detaches a key pair from multiple instances in a batch. The target instances must be in a stopped state.</p>
+     * <h2>Request description</h2>
+     * <p>This batch API operation detaches a key pair from instances. You can only perform this operation on stopped instances.</p>
      * <ul>
-     * <li>You can detach a key pair from a maximum of 30 instances in a single request.</li>
-     * <li>The operation returns an error if you specify the <code>KeyPairName</code> parameter and any of the specified instances are not associated with that key pair name.</li>
-     * <li>You must specify either the <code>KeyPairName</code> or <code>KeyPairId</code> parameter.</li>
-     * <li>We recommend using the <code>KeyPairId</code> parameter. The <code>KeyPairName</code> parameter will be deprecated in a future release.</li>
+     * <li>You can detach the key pair from up to 30 instances in a single request.</li>
+     * <li>If the key pair name of an instance does not match the specified KeyPairName, an error is returned.</li>
+     * <li>You must specify at least one of KeyPairName and KeyPairId.</li>
+     * <li>Pass KeyPairId when you call this operation. KeyPairName will be deprecated.</li>
      * </ul>
      * 
      * @param request the request parameters of DetachKeyPair  DetachKeyPairRequest
@@ -4209,12 +4220,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, take note of the following items:</p>
+     * <p>When you invoke this operation, take note of the following items:</p>
      * <ul>
-     * <li>You cannot detach a primary ENI from an instance.</li>
-     * <li>The ENI must be in the InUse state.</li>
-     * <li>The instances are in the Stopped state.</li>
-     * <li>This operation is an asynchronous operation. After this operation is called to detach an ENI, you can check the state of the ENI to determine whether the ENI is detached.</li>
+     * <li>You cannot uninstall the primary network interface controller (NIC) from an instance.</li>
+     * <li>The elastic network interfaces (ENIs) must be in the InUse state.</li>
+     * <li>The instance must be in the Stopped state.</li>
+     * <li>This operation is asynchronous. After you invoke it successfully, you can query the status of the elastic network interfaces (ENIs) to check the operation result.</li>
      * </ul>
      * 
      * @param request the request parameters of DetachNetworkInterface  DetachNetworkInterfaceRequest
@@ -4255,7 +4266,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required for underlying upgrades).</li>
+     * <li>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).</li>
      * </ul>
      * 
      * @param request the request parameters of EventMigrateInstance  EventMigrateInstanceRequest
@@ -4301,7 +4312,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This O\&amp;M operation supports only the following event types: <code>Instance:SystemFailure.Redeploy</code> (redeployment due to a system failure) and <code>Instance:SystemMaintenance.Redeploy</code> (redeployment for system maintenance).</li>
+     * <li>This O&amp;M operation currently supports only the following event types: Instance:SystemFailure.Redeploy (instance redeployment due to system failures) and Instance:SystemMaintenance.Redeploy (instance redeployment due to system maintenance).</li>
      * </ul>
      * 
      * @param request the request parameters of EventRedeployInstance  EventRedeployInstanceRequest
@@ -4490,6 +4501,11 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <p>Before you call this operation, you must grant ENS the permissions to read OSS image files. Create a RAM role whose trusted entity is ens.aliyuncs.com, and attach the AliyunOSSReadOnlyAccess system policy or another OSS read-only policy to the role. Then, store the OSS image files in a bucket that the role can read.
+     * For the specific role name and authorization page, refer to the instructions for importing an image in the ENS console. If the authorization is not completed, the operation fails because the OSS files cannot be read.</p>
+     * 
      * @param request the request parameters of ImportImage  ImportImageRequest
      * @return ImportImageResponse
      */
@@ -5044,9 +5060,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You cannot reset the password of an instance when the instance status is Starting.</li>
-     * <li>You cannot modify the password of an instance when the instance status is Running.</li>
-     * <li>After you reset the password, you must restart the instance in the console or invoke the RebootInstance operation for the changes to take effect. Restarting the instance from within the operating system does not take effect.</li>
+     * <li>You cannot reset the instance password when the instance status is Starting.</li>
+     * <li>You cannot modify the instance password when the instance status is Running.</li>
+     * <li>After you reset the password, the instance automatically starts and the new password takes effect.</li>
      * </ul>
      * 
      * @param request the request parameters of ModifyInstanceAttribute  ModifyInstanceAttributeRequest
@@ -5107,8 +5123,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and pricing of Edge Node Service (ENS).
-     * The target instance must be in the Running or Stopped state and must not have an overdue payment before you can change the billing method.</p>
+     * <p>Make sure that you fully understand the billing methods and pricing of ENS before you call this operation.
+     * The target instance must be in the Running or Stopped state and have no overdue payments before you can change its billing method.</p>
      * 
      * @param request the request parameters of ModifyInstanceChargeType  ModifyInstanceChargeTypeRequest
      * @return ModifyInstanceChargeTypeResponse
@@ -6198,8 +6214,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call rate limit: 100 calls per second.</li>
-     * <li>Per-user call rate limit: 10 calls per second.</li>
+     * <li>API rate limit: 100 calls per second.</li>
+     * <li>Rate limit per user: 10 calls per second.</li>
      * </ul>
      * 
      * @param request the request parameters of SetLoadBalancerTCPListenerAttribute  SetLoadBalancerTCPListenerAttributeRequest
@@ -6223,7 +6239,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <ul>
      * <li>API call rate: 100 calls per second.</li>
-     * <li>Rate limit per user: 10 calls per second.</li>
+     * <li>Call rate per user: 10 calls per second.</li>
      * </ul>
      * 
      * @param request the request parameters of SetLoadBalancerUDPListenerAttribute  SetLoadBalancerUDPListenerAttributeRequest
@@ -6660,7 +6676,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <ul>
      * <li>Rate limit per user: 10 calls per second.</li>
-     * <li>Updating the cluster certificate is an asynchronous operation. After you call the API operation, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.</li>
+     * <li>Updating a cluster certificate is an asynchronous operation. After the API call returns, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateClusterCertificate  UpdateClusterCertificateRequest

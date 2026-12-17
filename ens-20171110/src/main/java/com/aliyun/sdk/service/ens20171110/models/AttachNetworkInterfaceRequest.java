@@ -88,7 +88,7 @@ public class AttachNetworkInterfaceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the elastic network interfaces (ENIs).</p>
+         * <p>The ID of the elastic network interfaces (ENIs), which identifies the network interface controller (NIC).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

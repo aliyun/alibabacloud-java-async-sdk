@@ -201,10 +201,10 @@ public class RunServiceScheduleRequest extends Request {
         }
 
         /**
-         * <p>The list of directories of user data files to be mounted. The directories must be absolute paths, and the \&quot;/../\&quot; format is not supported. Example: [&quot;/data/app01&quot;, &quot;/data/user&quot;]. Note: The input directory path is relative to the /data directory of the virtual device. The actual path on the virtual device is /data/{input path}.</p>
+         * <p>The list of directories of user data files to be mounted. The directories must be absolute paths, and the &quot;/../&quot; format is not supported. Example: [&quot;/data/app01&quot;, &quot;/data/user&quot;]. Note: The input directory path is relative to the /data directory of the virtual device. The actual path on the virtual device is /data/{input path}.</p>
          * 
          * <strong>example:</strong>
-         * <p>[\&quot;/data/app01\&quot;, \&quot;/data/user\&quot;]</p>
+         * <p>[&quot;/data/app01&quot;, &quot;/data/user&quot;]</p>
          */
         public Builder directorys(String directorys) {
             this.putQueryParameter("Directorys", directorys);
@@ -240,7 +240,7 @@ public class RunServiceScheduleRequest extends Request {
          * <p>The device scheduling policy. The value is a string in JSON format.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;selectLevel\&quot;: \&quot;RegionId\&quot;, \&quot;values\&quot;: [\&quot;cn-chengdu-telecom-2\&quot;]  }</p>
+         * <p>{&quot;selectLevel&quot;: &quot;RegionId&quot;, &quot;values&quot;: [&quot;cn-chengdu-telecom-2&quot;]  }</p>
          */
         public Builder scheduleStrategy(String scheduleStrategy) {
             this.putQueryParameter("ScheduleStrategy", scheduleStrategy);
@@ -278,7 +278,7 @@ public class RunServiceScheduleRequest extends Request {
          * <p>The list of container service commands. The value is a string in JSON array format.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;containerName\&quot;: \&quot;android\&quot;,       \&quot;commands\&quot;:[\&quot;cat /tmp/token.json\&quot;]    },    {      \&quot;commands\&quot;:[\&quot;ls -l /data/data\&quot;]    }]</p>
+         * <p>[{&quot;containerName&quot;: &quot;android&quot;,       &quot;commands&quot;:[&quot;cat /tmp/token.json&quot;]    },    {      &quot;commands&quot;:[&quot;ls -l /data/data&quot;]    }]</p>
          */
         public Builder serviceCommands(String serviceCommands) {
             this.putQueryParameter("ServiceCommands", serviceCommands);

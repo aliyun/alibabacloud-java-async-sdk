@@ -139,7 +139,7 @@ public class DescribeSharedDiskRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of shared disk billing records.</p>
+         * <p>The shared disk billing records.</p>
          */
         public Builder sharedDisks(java.util.List<SharedDisks> sharedDisks) {
             this.sharedDisks = sharedDisks;
@@ -353,7 +353,7 @@ public class DescribeSharedDiskRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance from which the shared disk was last detached.</p>
+             * <p>The ID of the instance from which the shared disk was last detached.</p>
              * 
              * <strong>example:</strong>
              * <p>standard</p>
@@ -397,7 +397,7 @@ public class DescribeSharedDiskRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recycle time of the shared disk.</p>
+             * <p>The reclamation time of the shared disk.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-06-15 14:30:00</p>

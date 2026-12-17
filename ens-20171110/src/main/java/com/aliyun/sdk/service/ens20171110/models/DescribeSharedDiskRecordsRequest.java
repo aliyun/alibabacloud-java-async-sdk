@@ -158,7 +158,7 @@ public class DescribeSharedDiskRecordsRequest extends Request {
         } 
 
         /**
-         * <p>The list of shared disk IDs.</p>
+         * <p>The shared disk IDs.</p>
          */
         public Builder diskIds(java.util.List<String> diskIds) {
             String diskIdsShrink = shrink(diskIds, "DiskIds", "json");
@@ -180,7 +180,7 @@ public class DescribeSharedDiskRecordsRequest extends Request {
         }
 
         /**
-         * <p>The list of namespaces.</p>
+         * <p>The namespaces.</p>
          */
         public Builder namespaces(java.util.List<String> namespaces) {
             String namespacesShrink = shrink(namespaces, "Namespaces", "json");
@@ -190,7 +190,7 @@ public class DescribeSharedDiskRecordsRequest extends Request {
         }
 
         /**
-         * <p>The page number used for paging in a paged query.</p>
+         * <p>The page number for the paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -214,7 +214,7 @@ public class DescribeSharedDiskRecordsRequest extends Request {
         }
 
         /**
-         * <p>The list of region IDs.</p>
+         * <p>The region IDs.</p>
          */
         public Builder regionIds(java.util.List<String> regionIds) {
             String regionIdsShrink = shrink(regionIds, "RegionIds", "json");
@@ -224,7 +224,7 @@ public class DescribeSharedDiskRecordsRequest extends Request {
         }
 
         /**
-         * <p>The list of SDG IDs.</p>
+         * <p>The SDG IDs.</p>
          */
         public Builder sdgIds(java.util.List<String> sdgIds) {
             String sdgIdsShrink = shrink(sdgIds, "SdgIds", "json");

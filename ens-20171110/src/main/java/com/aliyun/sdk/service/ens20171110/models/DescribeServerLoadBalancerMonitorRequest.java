@@ -90,7 +90,7 @@ public class DescribeServerLoadBalancerMonitorRequest extends Request {
         } 
 
         /**
-         * <p>The end time. The maximum interval between StartTime and EndTime cannot exceed 24 hours.</p>
+         * <p>The end time. The maximum time interval between StartTime and EndTime cannot exceed 24 hours. Format: yyyy-MM-dd HH:mm:ss.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class DescribeServerLoadBalancerMonitorRequest extends Request {
         }
 
         /**
-         * <p>The start time in the format of yyyy-MM-dd HH:mm:ss.</p>
+         * <p>The start time. Format: yyyy-MM-dd HH:mm:ss.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

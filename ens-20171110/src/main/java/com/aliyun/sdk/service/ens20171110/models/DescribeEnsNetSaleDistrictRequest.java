@@ -74,11 +74,11 @@ public class DescribeEnsNetSaleDistrictRequest extends Request {
         } 
 
         /**
-         * <p>The region code.</p>
+         * <p>The district code.</p>
          * <ul>
-         * <li><p>If this parameter is empty, only the nodes under the specified network level (NetLevelCode) are queried.</p>
+         * <li><p>If this parameter is left empty, only the nodes under the network level specified by NetLevelCode are queried.</p>
          * </li>
-         * <li><p>If this parameter is not empty, only the child nodes under the specified region code (NetDistrictCode) are queried.</p>
+         * <li><p>If this parameter is specified, only the child nodes under the district specified by NetDistrictCode are queried.</p>
          * </li>
          * </ul>
          * 

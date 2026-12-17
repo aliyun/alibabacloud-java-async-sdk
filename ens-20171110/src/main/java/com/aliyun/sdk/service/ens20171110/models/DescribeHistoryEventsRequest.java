@@ -130,7 +130,7 @@ public class DescribeHistoryEventsRequest extends Request {
         } 
 
         /**
-         * <p>The list of event levels.</p>
+         * <p>The event levels.</p>
          */
         public Builder eventLevels(java.util.List<String> eventLevels) {
             String eventLevelsShrink = shrink(eventLevels, "EventLevels", "simple");
@@ -140,7 +140,7 @@ public class DescribeHistoryEventsRequest extends Request {
         }
 
         /**
-         * <p>The list of event statuses.</p>
+         * <p>The event statuses.</p>
          */
         public Builder eventStatus(java.util.List<String> eventStatus) {
             String eventStatusShrink = shrink(eventStatus, "EventStatus", "simple");
@@ -150,7 +150,7 @@ public class DescribeHistoryEventsRequest extends Request {
         }
 
         /**
-         * <p>The list of event types.</p>
+         * <p>The event types.</p>
          * <p>This parameter is required.</p>
          */
         public Builder eventTypes(java.util.List<String> eventTypes) {
@@ -173,7 +173,7 @@ public class DescribeHistoryEventsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page in a paged query.</p>
+         * <p>The number of entries per page for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -185,7 +185,7 @@ public class DescribeHistoryEventsRequest extends Request {
         }
 
         /**
-         * <p>The list of resource IDs.</p>
+         * <p>The resource IDs.</p>
          */
         public Builder resourceIds(java.util.List<String> resourceIds) {
             String resourceIdsShrink = shrink(resourceIds, "ResourceIds", "simple");

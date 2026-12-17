@@ -185,7 +185,7 @@ public class DescribeDataDistResultRequest extends Request {
         }
 
         /**
-         * <p>The data file names. This parameter is a filter condition. You can specify multiple names separated by commas (,). By default, all data files are queried.</p>
+         * <p>The names of the data files. This parameter is used as a filter condition for the query. You can specify multiple names separated by commas (,). By default, all data files are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>cloudgame-shanghai/deploy_app/20220215/1644895216305ACG_M21B-ota-1.1.2-D-0215.0628_V1_0002-pre-weiduan.zip</p>
@@ -197,7 +197,7 @@ public class DescribeDataDistResultRequest extends Request {
         }
 
         /**
-         * <p>The data file version numbers. This parameter is a filter condition. You can specify multiple versions separated by commas (,). By default, all versions are queried.</p>
+         * <p>The version numbers of the data files. This parameter is used as a filter condition for the query. You can specify multiple version numbers separated by commas (,). By default, all versions are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>4885</p>
@@ -209,7 +209,7 @@ public class DescribeDataDistResultRequest extends Request {
         }
 
         /**
-         * <p>The list of ENS edge zone IDs.</p>
+         * <p>The IDs of the ENS edge zones.</p>
          */
         public Builder ensRegionIds(java.util.List<String> ensRegionIds) {
             String ensRegionIdsShrink = shrink(ensRegionIds, "EnsRegionIds", "json");
@@ -219,7 +219,7 @@ public class DescribeDataDistResultRequest extends Request {
         }
 
         /**
-         * <p>The list of edge instance IDs. This parameter is a filter condition. You can specify multiple IDs separated by commas (,). By default, all instances are queried.</p>
+         * <p>The list of edge instance IDs. This parameter is used as a filter condition for the query. You can specify multiple instance IDs separated by commas (,). By default, all instance IDs are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>i-7ecpqvkicnchxccozrp,i-6ecpqvkicnchxccozrp</p>
@@ -231,7 +231,7 @@ public class DescribeDataDistResultRequest extends Request {
         }
 
         /**
-         * <p>The end date of the query in the format &quot;2006-01-02&quot;. By default, no time limit is applied.</p>
+         * <p>The end time of the query. Specify the time in the yyyy-MM-dd format. By default, no time limit is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-02-01</p>
@@ -243,7 +243,7 @@ public class DescribeDataDistResultRequest extends Request {
         }
 
         /**
-         * <p>The start date of the query in the format &quot;2006-01-02&quot;. By default, no time limit is applied.</p>
+         * <p>The start time of the query. Specify the time in the yyyy-MM-dd format. By default, no time limit is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-01-02</p>
@@ -255,7 +255,7 @@ public class DescribeDataDistResultRequest extends Request {
         }
 
         /**
-         * <p>The page number, starting from 1. You do not need to specify this parameter when exporting all data.</p>
+         * <p>The page number. Pages start from 1. You do not need to specify this parameter when you export all information.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -267,7 +267,7 @@ public class DescribeDataDistResultRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page for paging queries. This parameter is not required when exporting all data.</p>
+         * <p>The number of entries to return per page in a paging query. You do not need to specify this parameter when you export all entries.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

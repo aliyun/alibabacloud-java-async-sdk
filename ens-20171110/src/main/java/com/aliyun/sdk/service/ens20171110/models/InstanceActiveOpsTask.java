@@ -68,6 +68,9 @@ public class InstanceActiveOpsTask extends TeaModel {
 
         /**
          * <p>instance active ops task id</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FF53E96D-3F1A-42F0-8373-1C2B39D72D44</p>
          */
         public Builder instanceActiveOpsTaskId(String instanceActiveOpsTaskId) {
             this.instanceActiveOpsTaskId = instanceActiveOpsTaskId;
@@ -76,6 +79,9 @@ public class InstanceActiveOpsTask extends TeaModel {
 
         /**
          * <p>the status of instance active ops task</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RUNNING</p>
          */
         public Builder instanceActiveOpsTaskStatus(String instanceActiveOpsTaskStatus) {
             this.instanceActiveOpsTaskStatus = instanceActiveOpsTaskStatus;

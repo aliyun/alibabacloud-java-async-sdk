@@ -106,7 +106,7 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of events.</p>
+         * <p>The events.</p>
          */
         public Builder events(java.util.List<Events> events) {
             this.events = events;
@@ -125,7 +125,7 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page in a paged query.</p>
+         * <p>The number of entries per page for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -344,7 +344,7 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event level. Valid values:</p>
+             * <p>The specific event level. Valid values:</p>
              * <ul>
              * <li>CRITICAL: Critical.</li>
              * <li>WARN: Warning.</li>
@@ -382,15 +382,15 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
             /**
              * <p>The event type. Valid values:</p>
              * <ul>
-             * <li>Instance:SystemFailure.Redeploy: The instance deployment due to a system fault.</li>
+             * <li>Instance:SystemFailure.Redeploy: The instance undergoes a new deployment due to a system failure.</li>
              * <li>Instance:SystemFailure.Reboot: The instance is restarted due to a system fault.</li>
-             * <li>Instance:RegionNetworkDown: The edge zone network break.</li>
-             * <li>Disk:Stalled: The disk performance is degraded.</li>
+             * <li>Instance:RegionNetworkDown: Edge zone network break.</li>
+             * <li>Disk:Stalled: The cloud disk performance is impaired.</li>
              * <li>EnsRegion:NetworkMigration: Instance migration due to a system fault.</li>
-             * <li>IP:SafeRisk: IP alerting.</li>
+             * <li>IP:SafeRisk: IP address alerting.</li>
              * <li>IP:SafeBan: The IP address is blocked.</li>
-             * <li>Instance:SystemUpgrade.Migrate: The instance needs to be migrated due to an underlying upgrade.</li>
-             * <li>Instance:SystemMaintenance.Redeploy: The instance deployment due to system maintenance.</li>
+             * <li>Instance:SystemUpgrade.Migrate: Instance migration due to an underlying upgrade.</li>
+             * <li>Instance:SystemMaintenance.Redeploy: The instance undergoes a new deployment due to system maintenance.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -402,7 +402,7 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended attribute.</p>
+             * <p>The extended attributes.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -424,7 +424,10 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
             }
 
             /**
-             * NotBeforeUtcTime.
+             * <p>The scheduled execution time of the event in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-03-25T15:42:09Z</p>
              */
             public Builder notBeforeUtcTime(String notBeforeUtcTime) {
                 this.notBeforeUtcTime = notBeforeUtcTime;
@@ -432,7 +435,7 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The publish time, in milliseconds.</p>
+             * <p>The time when the event was published, in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1715578245000</p>
@@ -443,7 +446,10 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
             }
 
             /**
-             * PublishUtcTime.
+             * <p>The time when the event was published in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-03-20T15:42:09Z</p>
              */
             public Builder publishUtcTime(String publishUtcTime) {
                 this.publishUtcTime = publishUtcTime;
@@ -451,7 +457,7 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason for the event.</p>
+             * <p>The cause of the event.</p>
              * 
              * <strong>example:</strong>
              * <p>The current system policy quota is insufficient</p>

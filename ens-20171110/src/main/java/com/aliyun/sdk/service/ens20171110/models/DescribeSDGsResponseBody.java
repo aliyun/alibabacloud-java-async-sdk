@@ -170,7 +170,7 @@ public class DescribeSDGsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time of the SDG in the edge zone.</p>
+             * <p>The time when the SDG was created in the edge zone. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-02-27 15:13:26</p>
@@ -306,7 +306,7 @@ public class DescribeSDGsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the SDG was deployed on the instance.</p>
+             * <p>The time when the SDG was deployed on the instance. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-02-27 16:48:43</p>
@@ -319,8 +319,8 @@ public class DescribeSDGsResponseBody extends TeaModel {
             /**
              * <p>The SDG deployment type. Valid values:</p>
              * <ul>
-             * <li>common: standard deployment</li>
-             * <li>overlay: read/write splitting deployment</li>
+             * <li>common: Common deployment.</li>
+             * <li>overlay: Read/write splitting deployment.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -628,7 +628,7 @@ public class DescribeSDGsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID of the instance used to create the SDG.</p>
+             * <p>The instance ID used to create the SDG.</p>
              * 
              * <strong>example:</strong>
              * <p>aic-5x20dyeos****</p>
@@ -639,7 +639,7 @@ public class DescribeSDGsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The edge zone ID where the SDG was created.</p>
+             * <p>The ID of the edge zone where the SDG was created.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-26</p>
@@ -650,7 +650,7 @@ public class DescribeSDGsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the SDG was first created.</p>
+             * <p>The time when the SDG was first created. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-02-27 15:07:21</p>
@@ -680,7 +680,7 @@ public class DescribeSDGsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the source SDG used for incremental creation. This is the <strong>FromSDGId</strong> parameter passed when calling <a href="https://help.aliyun.com/document_detail/608128.html">CreateSDG</a>.</p>
+             * <p>The ID of the source SDG for incremental creation, which is the <strong>FromSDGId</strong> passed when calling <a href="https://help.aliyun.com/document_detail/608128.html">CreateSDG</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>sdg-xxxxx</p>
@@ -741,7 +741,7 @@ public class DescribeSDGsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the SDG was last updated.</p>
+             * <p>The last update time of the SDG. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-02-27 16:04:39</p>

@@ -276,6 +276,9 @@ public class CreateEipInstanceRequest extends Request {
 
         /**
          * <p>The instance ID of the EIP.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>eip-25877c70gddh****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -298,6 +301,9 @@ public class CreateEipInstanceRequest extends Request {
 
         /**
          * <p>The IP address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>120.24.243.91</p>
          */
         public Builder ipAddress(String ipAddress) {
             this.putQueryParameter("IpAddress", ipAddress);

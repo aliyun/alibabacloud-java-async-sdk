@@ -78,7 +78,7 @@ public class BatchEventMigrateInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of results.</p>
+         * <p>The result list.</p>
          */
         public Builder results(java.util.List<Results> results) {
             this.results = results;
@@ -192,7 +192,7 @@ public class BatchEventMigrateInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned when Code is not 200.</p>
+             * <p>The specific error message returned when Code is not 200.</p>
              * 
              * <strong>example:</strong>
              * <p>success</p>

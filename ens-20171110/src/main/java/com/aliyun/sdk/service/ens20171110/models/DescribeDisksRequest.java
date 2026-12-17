@@ -255,10 +255,10 @@ public class DescribeDisksRequest extends Request {
         } 
 
         /**
-         * <p>The disk category.</p>
+         * <p>The category of the cloud disk. Valid values:</p>
          * <ul>
-         * <li>cloud_efficiency: ultra cloud disk</li>
-         * <li>cloud_ssd: all-flash cloud disk</li>
+         * <li>cloud_efficiency: ultra disk</li>
+         * <li>cloud_ssd: standard SSD</li>
          * <li>local_hdd: local HDD</li>
          * <li>local_ssd: local SSD</li>
          * </ul>
@@ -273,7 +273,7 @@ public class DescribeDisksRequest extends Request {
         }
 
         /**
-         * <p>The billing type.</p>
+         * <p>The billing method. Valid values:</p>
          * <ul>
          * <li>prepay: subscription</li>
          * <li>postpay: pay-as-you-go</li>
@@ -301,10 +301,10 @@ public class DescribeDisksRequest extends Request {
         }
 
         /**
-         * <p>The disk IDs.</p>
+         * <p>The IDs of the cloud disks.</p>
          * 
          * <strong>example:</strong>
-         * <p>[\&quot;d-wz99njena32z90ki****\&quot;]</p>
+         * <p>[&quot;d-wz99njena32z90ki****&quot;]</p>
          */
         public Builder diskIds(String diskIds) {
             this.putQueryParameter("DiskIds", diskIds);
@@ -313,7 +313,7 @@ public class DescribeDisksRequest extends Request {
         }
 
         /**
-         * <p>The name of the disk.</p>
+         * <p>The name of the cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>DiskName</p>
@@ -325,9 +325,9 @@ public class DescribeDisksRequest extends Request {
         }
 
         /**
-         * <p>The disk purchase method.</p>
+         * <p>The purchase method of the cloud disk. Valid values:</p>
          * <ul>
-         * <li>ServiceDisk: disk created by an edge service</li>
+         * <li>ServiceDisk: created by Edge Node Service</li>
          * <li>ResoureDisk: purchased with an instance</li>
          * <li>PostPayDisk: purchased separately</li>
          * </ul>
@@ -366,7 +366,7 @@ public class DescribeDisksRequest extends Request {
         }
 
         /**
-         * <p>The instance to which the cloud disk is mounted.</p>
+         * <p>The ID of the instance to which the cloud disk is mounted.</p>
          * 
          * <strong>example:</strong>
          * <p>i-5t77rb0yoz79m28ku60sx****</p>
@@ -378,7 +378,7 @@ public class DescribeDisksRequest extends Request {
         }
 
         /**
-         * <p>The sorting parameter. Format example: {&quot;EnsRegionId&quot;:&quot;desc&quot;}. By default, results are sorted by edge zone ID in descending order.</p>
+         * <p>The sorting parameter. Example format: {&quot;EnsRegionId&quot;:&quot;desc&quot;}. By default, the results are sorted in descending order of edge zone ID.</p>
          * 
          * <strong>example:</strong>
          * <p>{ &quot;DiskNameSort&quot;:&quot;desc&quot;,&quot;EnsRegionIdSort&quot;:&quot;asc&quot; }</p>
@@ -390,7 +390,7 @@ public class DescribeDisksRequest extends Request {
         }
 
         /**
-         * <p>The page number of the query list. Minimum value: <strong>1</strong>.</p>
+         * <p>The page number of the query list. Pages start from <strong>1</strong>.</p>
          * <p>Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
@@ -403,7 +403,7 @@ public class DescribeDisksRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page for a paged query. Maximum value: <strong>50</strong>.</p>
+         * <p>The number of entries per page in a paged query. Maximum value: <strong>50</strong>.</p>
          * <p>Default value: <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
@@ -416,7 +416,7 @@ public class DescribeDisksRequest extends Request {
         }
 
         /**
-         * <p>The snapshot ID.</p>
+         * <p>The ID of the snapshot.</p>
          * 
          * <strong>example:</strong>
          * <p>s-897654321****</p>
@@ -428,17 +428,17 @@ public class DescribeDisksRequest extends Request {
         }
 
         /**
-         * <p>The disk status.</p>
+         * <p>The status of the cloud disk. Valid values:</p>
          * <ul>
          * <li>In-use: in use</li>
-         * <li>Available: to be mounted</li>
+         * <li>Available: available for mounting</li>
          * <li>Attaching: being mounted</li>
          * <li>Detaching: being unmounted</li>
          * <li>Creating: being created</li>
          * <li>ReIniting: being reset</li>
          * <li>Deleting: being released</li>
          * <li>Deleted: released</li>
-         * <li>Expiring: about to expire</li>
+         * <li>Expiring: expiring</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -451,7 +451,7 @@ public class DescribeDisksRequest extends Request {
         }
 
         /**
-         * <p>The disk property.</p>
+         * <p>The type of the cloud disk. Valid values:</p>
          * <ul>
          * <li>system: system cloud disk</li>
          * <li>data: data cloud disk</li>

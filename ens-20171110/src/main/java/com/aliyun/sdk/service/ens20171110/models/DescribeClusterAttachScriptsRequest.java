@@ -118,7 +118,7 @@ public class DescribeClusterAttachScriptsRequest extends Request {
          * <p>The optional parameters.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;key1\&quot;:\&quot;val1\&quot;}</p>
+         * <p>{&quot;key1&quot;:&quot;val1&quot;}</p>
          */
         public Builder options(String options) {
             this.putQueryParameter("Options", options);

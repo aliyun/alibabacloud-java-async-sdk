@@ -67,7 +67,7 @@ public class DescribeServerLoadBalancerListenMonitorResponseBody extends TeaMode
         } 
 
         /**
-         * <p>Id of the request。</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>125B04C7-3D0D-4245-AF96-14E3758E3F06</p>
@@ -78,7 +78,7 @@ public class DescribeServerLoadBalancerListenMonitorResponseBody extends TeaMode
         }
 
         /**
-         * <p>The array of objects.</p>
+         * <p>The array object.</p>
          */
         public Builder serverLoadBalancerMonitorData(java.util.List<ServerLoadBalancerMonitorData> serverLoadBalancerMonitorData) {
             this.serverLoadBalancerMonitorData = serverLoadBalancerMonitorData;
@@ -324,7 +324,7 @@ public class DescribeServerLoadBalancerListenMonitorResponseBody extends TeaMode
             }
 
             /**
-             * <p>The log business time. The log collection granularity is 1 minute.</p>
+             * <p>The log business time in yyyy-MM-dd HH:mm:ss format. The log collection granularity is 1 minute.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-05-16 15:00:00</p>
@@ -335,7 +335,7 @@ public class DescribeServerLoadBalancerListenMonitorResponseBody extends TeaMode
             }
 
             /**
-             * <p>The ID of the edge node.</p>
+             * <p>The ID of the edge zone.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-fuzhou-7</p>
@@ -357,7 +357,7 @@ public class DescribeServerLoadBalancerListenMonitorResponseBody extends TeaMode
             }
 
             /**
-             * <p>The load balancing instance name.</p>
+             * <p>The name of the load balancing instance.</p>
              * 
              * <strong>example:</strong>
              * <p>esk-edge-service-lb-8377****</p>
@@ -368,7 +368,7 @@ public class DescribeServerLoadBalancerListenMonitorResponseBody extends TeaMode
             }
 
             /**
-             * <p>The load balancing instance specification.</p>
+             * <p>The specification of the load balancing instance.</p>
              * 
              * <strong>example:</strong>
              * <p>elb.s2.medium</p>
@@ -379,7 +379,7 @@ public class DescribeServerLoadBalancerListenMonitorResponseBody extends TeaMode
             }
 
             /**
-             * <p>The request protocol, such as http, https, and tcp.</p>
+             * <p>The request protocol, such as http, https, or tcp.</p>
              * 
              * <strong>example:</strong>
              * <p>tcp</p>
@@ -390,7 +390,7 @@ public class DescribeServerLoadBalancerListenMonitorResponseBody extends TeaMode
             }
 
             /**
-             * <p>The number of 2xx status code responses.</p>
+             * <p>The number of requests with 2xx status codes.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -401,7 +401,7 @@ public class DescribeServerLoadBalancerListenMonitorResponseBody extends TeaMode
             }
 
             /**
-             * <p>The number of 3xx status code responses.</p>
+             * <p>The number of requests with 3xx status codes.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -412,7 +412,7 @@ public class DescribeServerLoadBalancerListenMonitorResponseBody extends TeaMode
             }
 
             /**
-             * <p>The number of 4xx status code responses.</p>
+             * <p>The number of requests with 4xx status codes.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -423,7 +423,7 @@ public class DescribeServerLoadBalancerListenMonitorResponseBody extends TeaMode
             }
 
             /**
-             * <p>The number of 5xx status code responses.</p>
+             * <p>The number of requests with 5xx status codes.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -434,7 +434,7 @@ public class DescribeServerLoadBalancerListenMonitorResponseBody extends TeaMode
             }
 
             /**
-             * <p>The average request latency in milliseconds.</p>
+             * <p>The average request duration in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1037</p>
@@ -467,7 +467,7 @@ public class DescribeServerLoadBalancerListenMonitorResponseBody extends TeaMode
             }
 
             /**
-             * <p>The VIP port, such as 80, 8080, and 443.</p>
+             * <p>The VIP port, such as 80, 8080, or 443.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>

@@ -80,7 +80,7 @@ public class DescribeInstanceTypesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business code. A value of 0 indicates success. An error code is returned upon failure.</p>
+         * <p>The business code. Returns 0 for a successful call and an error code for a failed call.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -131,6 +131,9 @@ public class DescribeInstanceTypesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("InstanceBandwidthTx")
         private Long instanceBandwidthTx;
 
+        @com.aliyun.core.annotation.NameInMap("InstancePpsRx")
+        private Long instancePpsRx;
+
         @com.aliyun.core.annotation.NameInMap("InstanceType")
         private String instanceType;
 
@@ -143,14 +146,19 @@ public class DescribeInstanceTypesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("MemorySize")
         private Integer memorySize;
 
+        @com.aliyun.core.annotation.NameInMap("QueueNumber")
+        private Long queueNumber;
+
         private InstanceType(Builder builder) {
             this.cpuCoreCount = builder.cpuCoreCount;
             this.instanceBandwidthRx = builder.instanceBandwidthRx;
             this.instanceBandwidthTx = builder.instanceBandwidthTx;
+            this.instancePpsRx = builder.instancePpsRx;
             this.instanceType = builder.instanceType;
             this.instanceTypeId = builder.instanceTypeId;
             this.instanceTypeName = builder.instanceTypeName;
             this.memorySize = builder.memorySize;
+            this.queueNumber = builder.queueNumber;
         }
 
         public static Builder builder() {
@@ -183,6 +191,13 @@ public class DescribeInstanceTypesResponseBody extends TeaModel {
         }
 
         /**
+         * @return instancePpsRx
+         */
+        public Long getInstancePpsRx() {
+            return this.instancePpsRx;
+        }
+
+        /**
          * @return instanceType
          */
         public String getInstanceType() {
@@ -210,14 +225,23 @@ public class DescribeInstanceTypesResponseBody extends TeaModel {
             return this.memorySize;
         }
 
+        /**
+         * @return queueNumber
+         */
+        public Long getQueueNumber() {
+            return this.queueNumber;
+        }
+
         public static final class Builder {
             private Integer cpuCoreCount; 
             private Long instanceBandwidthRx; 
             private Long instanceBandwidthTx; 
+            private Long instancePpsRx; 
             private String instanceType; 
             private String instanceTypeId; 
             private String instanceTypeName; 
             private Integer memorySize; 
+            private Long queueNumber; 
 
             private Builder() {
             } 
@@ -226,10 +250,12 @@ public class DescribeInstanceTypesResponseBody extends TeaModel {
                 this.cpuCoreCount = model.cpuCoreCount;
                 this.instanceBandwidthRx = model.instanceBandwidthRx;
                 this.instanceBandwidthTx = model.instanceBandwidthTx;
+                this.instancePpsRx = model.instancePpsRx;
                 this.instanceType = model.instanceType;
                 this.instanceTypeId = model.instanceTypeId;
                 this.instanceTypeName = model.instanceTypeName;
                 this.memorySize = model.memorySize;
+                this.queueNumber = model.queueNumber;
             } 
 
             /**
@@ -253,6 +279,14 @@ public class DescribeInstanceTypesResponseBody extends TeaModel {
              */
             public Builder instanceBandwidthTx(Long instanceBandwidthTx) {
                 this.instanceBandwidthTx = instanceBandwidthTx;
+                return this;
+            }
+
+            /**
+             * InstancePpsRx.
+             */
+            public Builder instancePpsRx(Long instancePpsRx) {
+                this.instancePpsRx = instancePpsRx;
                 return this;
             }
 
@@ -285,6 +319,14 @@ public class DescribeInstanceTypesResponseBody extends TeaModel {
              */
             public Builder memorySize(Integer memorySize) {
                 this.memorySize = memorySize;
+                return this;
+            }
+
+            /**
+             * QueueNumber.
+             */
+            public Builder queueNumber(Long queueNumber) {
+                this.queueNumber = queueNumber;
                 return this;
             }
 

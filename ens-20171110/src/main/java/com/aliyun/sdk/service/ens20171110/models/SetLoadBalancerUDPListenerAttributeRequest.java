@@ -18,6 +18,11 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class SetLoadBalancerUDPListenerAttributeRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BackendServerPort")
+    @com.aliyun.core.annotation.Validation(maximum = 65535, minimum = 1)
+    private Integer backendServerPort;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Description")
     @com.aliyun.core.annotation.Validation(maxLength = 80, minLength = 1)
     private String description;
@@ -82,6 +87,7 @@ public class SetLoadBalancerUDPListenerAttributeRequest extends Request {
 
     private SetLoadBalancerUDPListenerAttributeRequest(Builder builder) {
         super(builder);
+        this.backendServerPort = builder.backendServerPort;
         this.description = builder.description;
         this.eipTransmit = builder.eipTransmit;
         this.establishedTimeout = builder.establishedTimeout;
@@ -108,6 +114,13 @@ public class SetLoadBalancerUDPListenerAttributeRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return backendServerPort
+     */
+    public Integer getBackendServerPort() {
+        return this.backendServerPort;
     }
 
     /**
@@ -202,6 +215,7 @@ public class SetLoadBalancerUDPListenerAttributeRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<SetLoadBalancerUDPListenerAttributeRequest, Builder> {
+        private Integer backendServerPort; 
         private String description; 
         private String eipTransmit; 
         private Integer establishedTimeout; 
@@ -222,6 +236,7 @@ public class SetLoadBalancerUDPListenerAttributeRequest extends Request {
 
         private Builder(SetLoadBalancerUDPListenerAttributeRequest request) {
             super(request);
+            this.backendServerPort = request.backendServerPort;
             this.description = request.description;
             this.eipTransmit = request.eipTransmit;
             this.establishedTimeout = request.establishedTimeout;
@@ -236,6 +251,18 @@ public class SetLoadBalancerUDPListenerAttributeRequest extends Request {
             this.scheduler = request.scheduler;
             this.unhealthyThreshold = request.unhealthyThreshold;
         } 
+
+        /**
+         * <p>The port used by the backend server of the load balancing instance. Valid values: 1 to 65535.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8080</p>
+         */
+        public Builder backendServerPort(Integer backendServerPort) {
+            this.putQueryParameter("BackendServerPort", backendServerPort);
+            this.backendServerPort = backendServerPort;
+            return this;
+        }
 
         /**
          * <p>The name of the listener. The name must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
@@ -281,7 +308,7 @@ public class SetLoadBalancerUDPListenerAttributeRequest extends Request {
         }
 
         /**
-         * <p>The port used for health checks. Valid values: <strong>1</strong> to <strong>65535</strong>. If no Settings are specified for this parameter, the backend service port (BackendServerPort) is used.</p>
+         * <p>The port used for health checks. Valid values: <strong>1</strong> to <strong>65535</strong>. If you do not specify this parameter in the Settings, the backend service port (BackendServerPort) is used.</p>
          * 
          * <strong>example:</strong>
          * <p>8080</p>
@@ -300,7 +327,7 @@ public class SetLoadBalancerUDPListenerAttributeRequest extends Request {
          * <li>Unit: seconds.</li>
          * </ul>
          * <blockquote>
-         * <p>If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout is invalid and the timeout period is the value of HealthCheckInterval.</p>
+         * <p>If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout is ignored and the value of HealthCheckInterval is used as the timeout period.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -394,8 +421,8 @@ public class SetLoadBalancerUDPListenerAttributeRequest extends Request {
          * <li><strong>rr</strong>: Requests are evenly and sequentially distributed to backend servers.</li>
          * <li><strong>sch</strong>: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.</li>
          * <li><strong>tch</strong>: Consistent hashing based on quadruples (source IP address, destination IP address, source port, and destination port). Requests from the same stream are distributed to the same backend server.</li>
-         * <li><strong>qch</strong>: Consistent hashing based on QUIC connection IDs. Requests with the same QUIC connection ID are distributed to the same backend server.</li>
-         * <li><strong>iqch</strong>: Consistent hashing based on specific three bytes of the iQUIC CID. Requests with the same second to fourth bytes are distributed to the same backend server.</li>
+         * <li><strong>qch</strong>: Consistent hashing based on QUIC Connection IDs. Requests with the same QUIC Connection ID are distributed to the same backend server.</li>
+         * <li><strong>iqch</strong>: Consistent hashing based on specific three bytes of the iQUIC CID. Requests with the same 2nd to 4th bytes are distributed to the same backend server.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -136,7 +136,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>762DD527-358B-1E48-8005-CCE3ED4EB9E0</p>
@@ -147,7 +147,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total count.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -242,7 +242,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The mount target path.</p>
+             * <p>The path of the mount target.</p>
              * 
              * <strong>example:</strong>
              * <p><em>.</em>.<em>.</em>:/${FileSystemName}/{MountTargetName}</p>
@@ -253,7 +253,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mount target name.</p>
+             * <p>The name of the mount target.</p>
              * 
              * <strong>example:</strong>
              * <p>target1</p>
@@ -264,7 +264,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network ID.</p>
+             * <p>The ID of the network.</p>
              * 
              * <strong>example:</strong>
              * <p>n-****</p>
@@ -275,12 +275,12 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mount target status. Valid values:</p>
+             * <p>The status of the mount target. Valid values:</p>
              * <ul>
              * <li>active: Available.</li>
              * <li>inactive: Unavailable.</li>
-             * <li>pending: Processing a task.</li>
-             * <li>deleting: Being deleted.</li>
+             * <li>pending: The task is being processed.</li>
+             * <li>deleting: The mount target is being deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -492,7 +492,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the file system was created.</p>
+             * <p>The time when the file system was created. Format: yyyy-MM-dd HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-31 12:00:00</p>
@@ -514,7 +514,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID.</p>
+             * <p>The edge zone ID.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing-cmcc</p>
@@ -525,7 +525,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file system ID.</p>
+             * <p>The ID of the file system.</p>
              * 
              * <strong>example:</strong>
              * <p>c50f8*****</p>
@@ -536,7 +536,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file system name.</p>
+             * <p>The name of the file system.</p>
              * 
              * <strong>example:</strong>
              * <p>FileSystem1</p>
@@ -547,8 +547,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file system usage.
-             * Non-real-time usage. It indicates the maximum usage in the previous hour. Unit: bytes.</p>
+             * <p>The usage of the file system. This is not real-time usage. It indicates the maximum usage in the previous hour. Unit: Byte.</p>
              * 
              * <strong>example:</strong>
              * <p>102400</p>
@@ -567,7 +566,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing method. Valid values: PostPaid (pay-as-you-go).</p>
+             * <p>The billing method. Valid value: PostPaid (pay-as-you-go).</p>
              * 
              * <strong>example:</strong>
              * <p>PostPaid</p>
@@ -578,7 +577,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file system protocol type. Valid values:</p>
+             * <p>The protocol type of the file system. Valid values:</p>
              * <ul>
              * <li>NFS: NFS protocol.</li>
              * <li>SMB: SMB protocol.</li>
@@ -593,12 +592,12 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file system status. Valid values:</p>
+             * <p>The status of the file system. Valid values:</p>
              * <ul>
              * <li>pending: The file system is processing a node.</li>
-             * <li>running: The file system is active. You can perform What to do next, such as creating a mount target, only when the status is running.</li>
+             * <li>running: The file system is active. You can perform What to do next, such as creating a mount target, only when the file system is in the running state.</li>
              * <li>stopped: The file system is unavailable.</li>
-             * <li>extending: The file system is being expanded.</li>
+             * <li>extending: The file system is being scaled out.</li>
              * <li>stopping: The file system is being stopped.</li>
              * <li>deleting: The file system is being deleted.</li>
              * </ul>
@@ -614,7 +613,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
             /**
              * <p>The storage type. Valid values:</p>
              * <ul>
-             * <li>capacity: Storage-optimized.</li>
+             * <li>capacity: Capacity.</li>
              * <li>performance: Extreme.</li>
              * </ul>
              * 

@@ -73,7 +73,7 @@ public class DescribeSDGsRequest extends Request {
         } 
 
         /**
-         * <p>The list of AIC instance IDs to query.</p>
+         * <p>The instance ID of the AIC instances to query.</p>
          */
         public Builder instanceIds(java.util.List<String> instanceIds) {
             String instanceIdsShrink = shrink(instanceIds, "InstanceIds", "json");
@@ -83,7 +83,7 @@ public class DescribeSDGsRequest extends Request {
         }
 
         /**
-         * <p>The list of SDG IDs to query.</p>
+         * <p>The IDs of the SDGs to query.</p>
          */
         public Builder SDGIds(java.util.List<String> SDGIds) {
             String SDGIdsShrink = shrink(SDGIds, "SDGIds", "json");

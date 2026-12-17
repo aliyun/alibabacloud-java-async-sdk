@@ -67,7 +67,7 @@ public class BatchEventRedeployInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>125B04C7-3D0D-4245-AF96-14E3758E3F06</p>
@@ -181,7 +181,7 @@ public class BatchEventRedeployInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The system event ID.</p>
+             * <p>The ID of the system event.</p>
              * 
              * <strong>example:</strong>
              * <p>e-d71ff150945b9c02eb6ebc0016328468</p>
@@ -192,7 +192,7 @@ public class BatchEventRedeployInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation message. When code is 200, the message is successful.</p>
+             * <p>The operation message. If Code is 200, the message is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>success</p>
@@ -203,7 +203,7 @@ public class BatchEventRedeployInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ID.</p>
+             * <p>The ID of the resource.</p>
              * 
              * <strong>example:</strong>
              * <p>i-55qi8m11rr53c4i964md8a00l</p>

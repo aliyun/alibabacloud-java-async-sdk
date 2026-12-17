@@ -234,10 +234,7 @@ public class ListObjectsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>If the delimiter parameter is specified in the request, the response contains CommonPrefixes. Objects whose names contain the same string from the prefix to the next occurrence of the delimiter are grouped as a single result element in CommonPrefixes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Not applicable</p>
+         * <p>The common prefixes. If the Delimiter parameter is specified in the request, the response contains the CommonPrefixes element. This element indicates a collection of object names that share the same prefix up to the delimiter.</p>
          */
         public Builder commonPrefixes(java.util.List<String> commonPrefixes) {
             this.commonPrefixes = commonPrefixes;
@@ -253,7 +250,7 @@ public class ListObjectsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token used in this list operation.</p>
+         * <p>The continuation token used for the current listing operation.</p>
          * 
          * <strong>example:</strong>
          * <p>test1.txt</p>
@@ -264,7 +261,7 @@ public class ListObjectsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The character used to group objects by name.</p>
+         * <p>The character used to group object names.</p>
          * 
          * <strong>example:</strong>
          * <p>/</p>
@@ -275,10 +272,10 @@ public class ListObjectsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The encoding type of the object names in the response.</p>
+         * <p>The encoding type used in the response.</p>
          * 
          * <strong>example:</strong>
-         * <p>Not applicable</p>
+         * <p>N/A</p>
          */
         public Builder encodingType(String encodingType) {
             this.encodingType = encodingType;
@@ -286,11 +283,11 @@ public class ListObjectsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the listed objects are truncated. Valid values:</p>
+         * <p>Indicates whether the listing is truncated.</p>
          * <ul>
-         * <li><p><strong>false</strong></p>
+         * <li><p><strong>false</strong>: The listing is not truncated.</p>
          * </li>
-         * <li><p><strong>true</strong></p>
+         * <li><p><strong>true</strong>: The listing is truncated.</p>
          * </li>
          * </ul>
          * 
@@ -303,7 +300,7 @@ public class ListObjectsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of keys returned for this request.</p>
+         * <p>The number of keys returned in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -314,7 +311,7 @@ public class ListObjectsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The position from which the list operation starts.</p>
+         * <p>The starting point for the current listing.</p>
          * 
          * <strong>example:</strong>
          * <p>ceshi.txt1617853707991</p>
@@ -325,7 +322,7 @@ public class ListObjectsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of objects returned.</p>
+         * <p>The maximum number of objects to list.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -336,7 +333,7 @@ public class ListObjectsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token used in the next list operation.</p>
+         * <p>The continuation token for the next listing.</p>
          * 
          * <strong>example:</strong>
          * <p>CgJiYw--</p>
@@ -347,7 +344,7 @@ public class ListObjectsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The position from which the next list operation starts.</p>
+         * <p>The starting point for the next listing.</p>
          * 
          * <strong>example:</strong>
          * <p>ceshi.txt1617853707991</p>
@@ -358,7 +355,7 @@ public class ListObjectsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The prefix contained in the names of returned objects.</p>
+         * <p>The prefix of the current query result.</p>
          * 
          * <strong>example:</strong>
          * <p>b</p>
@@ -369,7 +366,7 @@ public class ListObjectsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>4833C4AC-9396-458C-8F25-1D701334E560</p>
@@ -464,13 +461,13 @@ public class ListObjectsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The entity tag (ETag). When an object is created, an ETag is created to identify the content of the object.</p>
+             * <p>The ETag that is generated when the object is created to identify the object content.</p>
              * <ul>
-             * <li><p>For an object that is created by calling the PutObject operation, the ETag value of the object is the MD5 hash of the object content.</p>
+             * <li><p>For an object created by a PutObject request, the ETag value is the MD5 hash of the object content.</p>
              * </li>
-             * <li><p>For an object that is not created by calling the PutObject operation, the ETag value of the object is the UUID of the object content.</p>
+             * <li><p>For an object created by other methods, the ETag value is the UUID of the object content.</p>
              * </li>
-             * <li><p>The ETag of an object can be used to check whether the object content is modified. However, we recommend that you use the MD5 hash of an object rather than the ETag value of the object to verify data integrity.</p>
+             * <li><p>You can use the ETag value to check whether the object content has changed. Do not use the ETag value as the MD5 hash to verify data integrity.</p>
              * </li>
              * </ul>
              * 
@@ -505,7 +502,7 @@ public class ListObjectsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the returned object. Unit: bytes.</p>
+             * <p>The size of the object in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>15</p>

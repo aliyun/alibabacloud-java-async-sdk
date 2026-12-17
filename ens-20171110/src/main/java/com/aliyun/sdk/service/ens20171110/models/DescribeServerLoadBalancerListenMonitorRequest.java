@@ -118,7 +118,7 @@ public class DescribeServerLoadBalancerListenMonitorRequest extends Request {
         } 
 
         /**
-         * <p>The end time. The maximum interval between StartTime and EndTime cannot exceed 24 hours.</p>
+         * <p>The end time in yyyy-MM-dd HH:mm:ss format. The maximum interval between StartTime and EndTime is 24 hours.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class DescribeServerLoadBalancerListenMonitorRequest extends Request {
         }
 
         /**
-         * <p>The request protocol, such as http, https, and tcp.</p>
+         * <p>The request protocol, such as http, https, or tcp.</p>
          * 
          * <strong>example:</strong>
          * <p>tcp</p>
@@ -156,7 +156,7 @@ public class DescribeServerLoadBalancerListenMonitorRequest extends Request {
         }
 
         /**
-         * <p>The start time in the format of yyyy-MM-dd HH:mm:ss.</p>
+         * <p>The start time in yyyy-MM-dd HH:mm:ss format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -169,7 +169,7 @@ public class DescribeServerLoadBalancerListenMonitorRequest extends Request {
         }
 
         /**
-         * <p>The VIP port, such as 80, 8080, and 443.</p>
+         * <p>The VIP port, such as 80, 8080, or 443.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
