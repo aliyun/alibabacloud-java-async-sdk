@@ -67,7 +67,10 @@ public class CreateCustomEntityResponseBody extends TeaModel {
         } 
 
         /**
-         * CustomEntityId.
+         * <p>The ID of the custom entity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder customEntityId(String customEntityId) {
             this.customEntityId = customEntityId;
@@ -75,7 +78,10 @@ public class CreateCustomEntityResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>580e8ce3-3b80-44c5-9f3f-36ac3cc5bdd5</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

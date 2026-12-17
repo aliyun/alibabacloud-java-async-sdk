@@ -80,7 +80,7 @@ public class ListAllMediaBucketResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The media buckets returned.</p>
+         * MediaBucketList.
          */
         public Builder mediaBucketList(MediaBucketList mediaBucketList) {
             this.mediaBucketList = mediaBucketList;
@@ -181,10 +181,7 @@ public class ListAllMediaBucketResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the media bucket.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example-bucket-****</p>
+             * Bucket.
              */
             public Builder bucket(String bucket) {
                 this.bucket = bucket;
@@ -192,10 +189,7 @@ public class ListAllMediaBucketResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The settings of Object Storage Service (OSS) hotlink protection. For more information, see <a href="https://help.aliyun.com/document_detail/31869.html">Hotlink protection</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="http://www.example.com">http://www.example.com</a></p>
+             * Referer.
              */
             public Builder referer(String referer) {
                 this.referer = referer;
@@ -203,14 +197,7 @@ public class ListAllMediaBucketResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the media bucket. Valid values:</p>
-             * <ul>
-             * <li>Input: input media bucket</li>
-             * <li>Output: output media bucket</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Input</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;

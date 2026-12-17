@@ -174,6 +174,11 @@ public class RegisterCustomViewRequest extends Request {
         } 
 
         /**
+         * <p>The custom type. Valid values:</p>
+         * <ul>
+         * <li>landmark: custom landmark.</li>
+         * <li>object: custom object.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -186,6 +191,7 @@ public class RegisterCustomViewRequest extends Request {
         }
 
         /**
+         * <p>The ID of the custom entity.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -198,6 +204,7 @@ public class RegisterCustomViewRequest extends Request {
         }
 
         /**
+         * <p>The ID of the custom library.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -210,7 +217,7 @@ public class RegisterCustomViewRequest extends Request {
         }
 
         /**
-         * ImageUrl.
+         * <p>The URL of the image.</p>
          */
         public Builder imageUrl(String imageUrl) {
             this.putQueryParameter("ImageUrl", imageUrl);
@@ -219,7 +226,10 @@ public class RegisterCustomViewRequest extends Request {
         }
 
         /**
-         * LabelPrompt.
+         * <p>The custom label text prompt.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Little sister to the mobile phone live</p>
          */
         public Builder labelPrompt(String labelPrompt) {
             this.putQueryParameter("LabelPrompt", labelPrompt);

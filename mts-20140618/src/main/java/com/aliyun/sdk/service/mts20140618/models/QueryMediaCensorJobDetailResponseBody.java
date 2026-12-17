@@ -67,7 +67,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The results of the content moderation job.</p>
+         * <p>The list of content moderation job results.</p>
          */
         public Builder mediaCensorJobDetail(MediaCensorJobDetail mediaCensorJobDetail) {
             this.mediaCensorJobDetail = mediaCensorJobDetail;
@@ -75,7 +75,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>B42299E6-F71F-465F-8FE9-4FC2E3D3C2CA</p>
@@ -336,7 +336,23 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Label.
+             * <p>The category of the detection result. Valid values:</p>
+             * <ul>
+             * <li><strong>normal</strong>: Normal text.</li>
+             * <li><strong>spam</strong>: Spam.</li>
+             * <li><strong>ad</strong>: Advertisement.</li>
+             * <li><strong>politics</strong>: Political content.</li>
+             * <li><strong>terrorism</strong>: Terrorism.</li>
+             * <li><strong>abuse</strong>: Abuse.</li>
+             * <li><strong>porn</strong>: Pornography.</li>
+             * <li><strong>flood</strong>: Flooding.</li>
+             * <li><strong>contraband</strong>: Contraband.</li>
+             * <li><strong>meaningless</strong>: Meaningless.</li>
+             * <li><strong>harmful</strong>: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>normal</p>
              */
             public Builder label(String label) {
                 this.label = label;
@@ -344,7 +360,15 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * Suggestion.
+             * <p>The moderation suggestion. Valid values:</p>
+             * <ul>
+             * <li><strong>pass</strong>: The content passes the moderation.</li>
+             * <li><strong>review</strong>: The content requires manual review.</li>
+             * <li><strong>block</strong>: The content is blocked.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>pass</p>
              */
             public Builder suggestion(String suggestion) {
                 this.suggestion = suggestion;
@@ -437,15 +461,19 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The labels of the moderation result. Multiple labels are separated with commas (,). Valid values:</p>
+             * <p>The category of the moderation result. Multiple categories are separated by commas (,). Valid values:</p>
              * <ul>
-             * <li><strong>spam</strong>: spam</li>
-             * <li><strong>ad</strong>: ads</li>
-             * <li><strong>abuse</strong>: abuse</li>
-             * <li><strong>flood</strong>: excessive junk content</li>
-             * <li><strong>contraband</strong>: prohibited content</li>
-             * <li><strong>meaningless</strong>: meaningless content</li>
-             * <li><strong>normal</strong>: normal content</li>
+             * <li><strong>normal</strong>: Normal.</li>
+             * <li><strong>spam</strong>: Spam.</li>
+             * <li><strong>ad</strong>: Advertisement.</li>
+             * <li><strong>politics</strong>: Political content.</li>
+             * <li><strong>terrorism</strong>: Terrorism.</li>
+             * <li><strong>abuse</strong>: Abuse.</li>
+             * <li><strong>porn</strong>: Pornography.</li>
+             * <li><strong>flood</strong>: Flooding.</li>
+             * <li><strong>contraband</strong>: Contraband.</li>
+             * <li><strong>meaningless</strong>: Meaningless.</li>
+             * <li><strong>harmful</strong>: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -457,7 +485,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The score.</p>
+             * <p>The confidence score.</p>
              * 
              * <strong>example:</strong>
              * <p>99.91</p>
@@ -468,7 +496,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation scenario. Valid values: The value is <strong>antispam</strong>.</p>
+             * <p>The moderation scenario. Set the value to <strong>antispam</strong>, which indicates text anti-spam.</p>
              * 
              * <strong>example:</strong>
              * <p>antispam</p>
@@ -479,11 +507,11 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recommended subsequent operation. Valid values:</p>
+             * <p>The moderation suggestion. Valid values:</p>
              * <ul>
              * <li><strong>pass</strong>: The content passes the moderation.</li>
-             * <li><strong>review</strong>: The content needs to be manually reviewed again.</li>
-             * <li><strong>block</strong>: The content needs to be blocked.</li>
+             * <li><strong>review</strong>: The content requires manual review.</li>
+             * <li><strong>block</strong>: The content is blocked.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -580,64 +608,19 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The labels of the moderation result. Multiple labels are separated with commas (,).</p>
+             * <p>The category of the moderation result. Multiple categories are separated by commas (,). Valid values:</p>
              * <ul>
-             * <li><p>Valid values in the pornographic content moderation scenario:</p>
-             * <ul>
-             * <li><strong>normal</strong>: normal content</li>
-             * <li><strong>sexy</strong>: sexy content</li>
-             * <li><strong>porn</strong>: pornographic content</li>
-             * </ul>
-             * </li>
-             * <li><p>Valid values in the terrorist content moderation scenario:</p>
-             * <ul>
-             * <li><strong>narmal</strong>: normal content</li>
-             * <li><strong>bloody</strong>: bloody content</li>
-             * <li><strong>explosion</strong>: explosion and smoke</li>
-             * <li><strong>outfit</strong>: special costume</li>
-             * <li><strong>logo</strong>: special logo</li>
-             * <li><strong>weapon</strong>: weapon</li>
-             * <li><strong>politics</strong>: political content</li>
-             * <li><strong>violence</strong>: violence</li>
-             * <li><strong>crowd</strong>: crowd</li>
-             * <li><strong>parade</strong>: parade</li>
-             * <li><strong>carcrash</strong>: car accident</li>
-             * <li><strong>flag</strong>: flag</li>
-             * <li><strong>location</strong>: landmark</li>
-             * <li><strong>others</strong>: other content</li>
-             * </ul>
-             * </li>
-             * <li><p>Valid values in the ad moderation scenario:</p>
-             * <ul>
-             * <li><strong>normal</strong>: normal content</li>
-             * <li><strong>ad</strong>: other ads</li>
-             * <li><strong>politics</strong>: political content in text</li>
-             * <li><strong>porn</strong>: pornographic content in text</li>
-             * <li><strong>abuse</strong>: abuse in text</li>
-             * <li><strong>terrorism</strong>: terrorist content in text</li>
-             * <li><strong>contraband</strong>: prohibited content in text</li>
-             * <li><strong>spam</strong>: spam in text</li>
-             * <li><strong>npx</strong>: illegal ads</li>
-             * <li><strong>qrcode</strong>: QR code</li>
-             * <li><strong>programCode</strong>: mini program code</li>
-             * </ul>
-             * </li>
-             * <li><p>Valid values in the live moderation scenario:</p>
-             * <ul>
-             * <li><strong>normal</strong>: normal content</li>
-             * <li><strong>meaningless</strong>: meaningless content, such as a black or white screen</li>
-             * <li><strong>PIP</strong>: picture-in-picture</li>
-             * <li><strong>smoking</strong>: smoking</li>
-             * <li><strong>drivelive</strong>: live broadcasting in a running vehicle</li>
-             * </ul>
-             * </li>
-             * <li><p>Valid values in the logo moderation scenario:</p>
-             * <ul>
-             * <li><strong>normal</strong>: normal content</li>
-             * <li><strong>TV</strong>: controlled TV station logo</li>
-             * <li><strong>trademark</strong>: trademark</li>
-             * </ul>
-             * </li>
+             * <li><strong>normal</strong>: Normal.</li>
+             * <li><strong>spam</strong>: Spam.</li>
+             * <li><strong>ad</strong>: Advertisement.</li>
+             * <li><strong>politics</strong>: Political content.</li>
+             * <li><strong>terrorism</strong>: Terrorism.</li>
+             * <li><strong>abuse</strong>: Abuse.</li>
+             * <li><strong>porn</strong>: Pornography.</li>
+             * <li><strong>flood</strong>: Flooding.</li>
+             * <li><strong>contraband</strong>: Contraband.</li>
+             * <li><strong>meaningless</strong>: Meaningless.</li>
+             * <li><strong>harmful</strong>: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -649,10 +632,10 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The score. Valid values: <strong>0 to 100</strong>.</p>
+             * <p>The confidence score.</p>
              * 
              * <strong>example:</strong>
-             * <p>100</p>
+             * <p>99.91</p>
              */
             public Builder rate(String rate) {
                 this.rate = rate;
@@ -660,17 +643,10 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation scenario. Valid values:</p>
-             * <ul>
-             * <li><strong>porn</strong>: pornographic content moderation</li>
-             * <li><strong>terrorism</strong>: terrorist content moderation</li>
-             * <li><strong>ad</strong>: ad violation moderation</li>
-             * <li><strong>live</strong>: undesirable scene moderation</li>
-             * <li><strong>logo</strong>: logo moderation</li>
-             * </ul>
+             * <p>The moderation scenario. Set the value to <strong>antispam</strong>, which indicates text anti-spam.</p>
              * 
              * <strong>example:</strong>
-             * <p>porn</p>
+             * <p>antispam</p>
              */
             public Builder scene(String scene) {
                 this.scene = scene;
@@ -678,11 +654,11 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recommended subsequent operation. Valid values:</p>
+             * <p>The moderation suggestion. Valid values:</p>
              * <ul>
              * <li><strong>pass</strong>: The content passes the moderation.</li>
-             * <li><strong>review</strong>: The content needs to be manually reviewed again.</li>
-             * <li><strong>block</strong>: The content needs to be blocked.</li>
+             * <li><strong>review</strong>: The content requires manual review.</li>
+             * <li><strong>block</strong>: The content is blocked.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -833,10 +809,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The OSS bucket that stores the video thumbnail.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>bucket-out-test-****</p>
+             * Bucket.
              */
             public Builder bucket(String bucket) {
                 this.bucket = bucket;
@@ -844,10 +817,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS region in which the video thumbnail resides.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>oss-cn-shanghai</p>
+             * Location.
              */
             public Builder location(String location) {
                 this.location = location;
@@ -855,10 +825,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Object Storage Service (OSS) object that is used as the video thumbnail.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test/ai/censor/v2/vme-****.jpg</p>
+             * Object.
              */
             public Builder object(String object) {
                 this.object = object;
@@ -866,7 +833,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation results.</p>
+             * Results.
              */
             public Builder results(Results results) {
                 this.results = results;
@@ -1013,15 +980,19 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The labels of the moderation result. Valid values:</p>
+             * <p>The category of the moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>spam</strong>: spam</li>
-             * <li><strong>ad</strong>: ads</li>
-             * <li><strong>abuse</strong>: abuse</li>
-             * <li><strong>flood</strong>: excessive junk content</li>
-             * <li><strong>contraband</strong>: prohibited content</li>
-             * <li><strong>meaningless</strong>: meaningless content</li>
-             * <li><strong>normal</strong>: normal content</li>
+             * <li><strong>normal</strong>: Normal.</li>
+             * <li><strong>spam</strong>: Spam.</li>
+             * <li><strong>ad</strong>: Advertisement.</li>
+             * <li><strong>politics</strong>: Political content.</li>
+             * <li><strong>terrorism</strong>: Terrorism.</li>
+             * <li><strong>abuse</strong>: Abuse.</li>
+             * <li><strong>porn</strong>: Pornography.</li>
+             * <li><strong>flood</strong>: Flooding.</li>
+             * <li><strong>contraband</strong>: Contraband.</li>
+             * <li><strong>meaningless</strong>: Meaningless.</li>
+             * <li><strong>harmful</strong>: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1033,7 +1004,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The score.</p>
+             * <p>The confidence score.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1044,7 +1015,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation scenario. Valid values: The value is <strong>antispam</strong>.</p>
+             * <p>The moderation scenario. Set the value to <strong>antispam</strong>, which indicates text anti-spam.</p>
              * 
              * <strong>example:</strong>
              * <p>antispam</p>
@@ -1055,11 +1026,11 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recommended subsequent operation. Valid values:</p>
+             * <p>The moderation suggestion. Valid values:</p>
              * <ul>
              * <li><strong>pass</strong>: The content passes the moderation.</li>
-             * <li><strong>review</strong>: The content needs to be manually reviewed again.</li>
-             * <li><strong>block</strong>: The content needs to be blocked.</li>
+             * <li><strong>review</strong>: The content requires manual review.</li>
+             * <li><strong>block</strong>: The content is blocked.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1143,7 +1114,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the OSS bucket in which the input media file is stored.</p>
+             * <p>The OSS bucket of the input file.</p>
              * 
              * <strong>example:</strong>
              * <p>bucket-test-in-****</p>
@@ -1154,7 +1125,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS region in which the input media file resides.</p>
+             * <p>The OSS location of the input file.</p>
              * 
              * <strong>example:</strong>
              * <p>oss-cn-shanghai</p>
@@ -1165,7 +1136,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the OSS object that is used as the input media file.</p>
+             * <p>The OSS object of the input file.</p>
              * 
              * <strong>example:</strong>
              * <p>test/ai/censor/test-****.mp4</p>
@@ -1261,15 +1232,19 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The labels of the moderation result. Valid values:</p>
+             * <p>The label of the moderation result. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: normal content</li>
-             * <li><strong>spam</strong>: spam</li>
-             * <li><strong>ad</strong>: ads</li>
-             * <li><strong>abuse</strong>: abuse</li>
-             * <li><strong>flood</strong>: excessive junk content</li>
-             * <li><strong>contraband</strong>: prohibited content</li>
-             * <li><strong>meaningless</strong>: meaningless content</li>
+             * <li><strong>normal</strong>: Normal.</li>
+             * <li><strong>spam</strong>: Spam.</li>
+             * <li><strong>ad</strong>: Advertisement.</li>
+             * <li><strong>politics</strong>: Political content.</li>
+             * <li><strong>terrorism</strong>: Terrorism.</li>
+             * <li><strong>abuse</strong>: Abuse.</li>
+             * <li><strong>porn</strong>: Pornography.</li>
+             * <li><strong>flood</strong>: Flooding.</li>
+             * <li><strong>contraband</strong>: Contraband.</li>
+             * <li><strong>meaningless</strong>: Meaningless.</li>
+             * <li><strong>harmful</strong>: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1281,7 +1256,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The score.</p>
+             * <p>The confidence score.</p>
              * 
              * <strong>example:</strong>
              * <p>99.91</p>
@@ -1292,7 +1267,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation scenario. Valid values: The value is <strong>antispam</strong>.</p>
+             * <p>The moderation scenario. Set the value to <strong>antispam</strong>, which indicates text anti-spam.</p>
              * 
              * <strong>example:</strong>
              * <p>antispam</p>
@@ -1303,11 +1278,11 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recommended subsequent operation. Valid values:</p>
+             * <p>The moderation suggestion. Valid values:</p>
              * <ul>
              * <li><strong>pass</strong>: The content passes the moderation.</li>
-             * <li><strong>review</strong>: The content needs to be manually reviewed again.</li>
-             * <li><strong>block</strong>: The content needs to be blocked.</li>
+             * <li><strong>review</strong>: The content requires manual review.</li>
+             * <li><strong>block</strong>: The content is blocked.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1404,64 +1379,19 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The labels of the moderation result. Multiple labels are separated with commas (,). Valid values:</p>
+             * <p>The label of the moderation result. Valid values:</p>
              * <ul>
-             * <li><p>Valid values in the pornographic content moderation scenario:</p>
-             * <ul>
-             * <li><strong>porn</strong>: pornographic content</li>
-             * <li><strong>sexy</strong>: sexy content</li>
-             * <li><strong>normal</strong>: normal content</li>
-             * </ul>
-             * </li>
-             * <li><p>Valid values in the terrorist content moderation scenario:</p>
-             * <ul>
-             * <li><strong>normal</strong>: normal content</li>
-             * <li><strong>bloody</strong>: bloody content</li>
-             * <li><strong>explosion</strong>: explosion and smoke</li>
-             * <li><strong>outfit</strong>: special costume</li>
-             * <li><strong>logo</strong>: special logo</li>
-             * <li><strong>weapon</strong>: weapon</li>
-             * <li><strong>politics</strong>: political content</li>
-             * <li><strong>violence</strong>: violence</li>
-             * <li><strong>crowd</strong>: crowd</li>
-             * <li><strong>parade</strong>: parade</li>
-             * <li><strong>carcrash</strong>: car accident</li>
-             * <li><strong>flag</strong>: flag</li>
-             * <li><strong>location</strong>: landmark</li>
-             * <li><strong>others</strong>: other content</li>
-             * </ul>
-             * </li>
-             * <li><p>Valid values in the ad moderation scenario:</p>
-             * <ul>
-             * <li><strong>normal</strong>: normal content</li>
-             * <li><strong>ad</strong>: other ads</li>
-             * <li><strong>politics</strong>: political content in text</li>
-             * <li><strong>porn</strong>: pornographic content in text</li>
-             * <li><strong>abuse</strong>: abuse in text</li>
-             * <li><strong>terrorism</strong>: terrorist content in text</li>
-             * <li><strong>contraband</strong>: prohibited content in text</li>
-             * <li><strong>spam</strong>: spam in text</li>
-             * <li><strong>npx</strong>: illegal ads</li>
-             * <li><strong>qrcode</strong>: QR code</li>
-             * <li><strong>programCode</strong>: mini program code</li>
-             * </ul>
-             * </li>
-             * <li><p>Valid values in the live moderation scenario:</p>
-             * <ul>
-             * <li><strong>normal</strong>: normal content</li>
-             * <li><strong>meaningless</strong>: meaningless content, such as a black or white screen</li>
-             * <li><strong>PIP</strong>: picture-in-picture</li>
-             * <li><strong>smoking</strong>: smoking</li>
-             * <li><strong>drivelive</strong>: live broadcasting in a running vehicle</li>
-             * </ul>
-             * </li>
-             * <li><p>Valid values in the logo moderation scenario:</p>
-             * <ul>
-             * <li><strong>normal</strong>: normal content</li>
-             * <li><strong>TV</strong>: controlled TV station logo</li>
-             * <li><strong>trademark</strong>: trademark</li>
-             * </ul>
-             * </li>
+             * <li><strong>normal</strong>: Normal.</li>
+             * <li><strong>spam</strong>: Spam.</li>
+             * <li><strong>ad</strong>: Advertisement.</li>
+             * <li><strong>politics</strong>: Political content.</li>
+             * <li><strong>terrorism</strong>: Terrorism.</li>
+             * <li><strong>abuse</strong>: Abuse.</li>
+             * <li><strong>porn</strong>: Pornography.</li>
+             * <li><strong>flood</strong>: Flooding.</li>
+             * <li><strong>contraband</strong>: Contraband.</li>
+             * <li><strong>meaningless</strong>: Meaningless.</li>
+             * <li><strong>harmful</strong>: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1473,10 +1403,10 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The score.</p>
+             * <p>The confidence score.</p>
              * 
              * <strong>example:</strong>
-             * <p>100</p>
+             * <p>99.91</p>
              */
             public Builder rate(String rate) {
                 this.rate = rate;
@@ -1484,17 +1414,10 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation scenario. Valid values:</p>
-             * <ul>
-             * <li><strong>porn</strong>: pornographic content moderation</li>
-             * <li><strong>terrorism</strong>: terrorist content moderation</li>
-             * <li><strong>ad</strong>: ad violation moderation</li>
-             * <li><strong>live</strong>: undesirable scene moderation</li>
-             * <li><strong>logo</strong>: logo moderation</li>
-             * </ul>
+             * <p>The moderation scenario. Set the value to <strong>antispam</strong>, which indicates text anti-spam.</p>
              * 
              * <strong>example:</strong>
-             * <p>terrorism</p>
+             * <p>antispam</p>
              */
             public Builder scene(String scene) {
                 this.scene = scene;
@@ -1502,15 +1425,15 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recommended subsequent operation. Valid values:</p>
+             * <p>The moderation suggestion. Valid values:</p>
              * <ul>
              * <li><strong>pass</strong>: The content passes the moderation.</li>
-             * <li><strong>review</strong>: The content needs to be manually reviewed again.</li>
-             * <li><strong>block</strong>: The content needs to be blocked.</li>
+             * <li><strong>review</strong>: The content requires manual review.</li>
+             * <li><strong>block</strong>: The content is blocked.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>review</p>
+             * <p>block</p>
              */
             public Builder suggestion(String suggestion) {
                 this.suggestion = suggestion;
@@ -1657,68 +1580,23 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The labels of the moderation result. Multiple labels are separated with commas (,). Valid values:</p>
+             * <p>The label of the moderation result. Valid values:</p>
              * <ul>
-             * <li><p>Valid values in the pornographic content moderation scenario:</p>
-             * <ul>
-             * <li><strong>porn</strong>: pornographic content</li>
-             * <li><strong>sexy</strong>: sexy content</li>
-             * <li><strong>normal</strong>: normal content</li>
-             * </ul>
-             * </li>
-             * <li><p>Valid values in the terrorist content moderation scenario:</p>
-             * <ul>
-             * <li><strong>normal</strong>: normal content</li>
-             * <li><strong>bloody</strong>: bloody content</li>
-             * <li><strong>explosion</strong>: explosion and smoke</li>
-             * <li><strong>outfit</strong>: special costume</li>
-             * <li><strong>logo</strong>: special logo</li>
-             * <li><strong>weapon</strong>: weapon</li>
-             * <li><strong>politics</strong>: political content</li>
-             * <li><strong>violence</strong>: violence</li>
-             * <li><strong>crowd</strong>: crowd</li>
-             * <li><strong>parade</strong>: parade</li>
-             * <li><strong>carcrash</strong>: car accident</li>
-             * <li><strong>flag</strong>: flag</li>
-             * <li><strong>location</strong>: landmark</li>
-             * <li><strong>others</strong>: other content</li>
-             * </ul>
-             * </li>
-             * <li><p>Valid values in the ad moderation scenario:</p>
-             * <ul>
-             * <li><strong>normal</strong>: normal content</li>
-             * <li><strong>ad</strong>: other ads</li>
-             * <li><strong>politics</strong>: political content in text</li>
-             * <li><strong>porn</strong>: pornographic content in text</li>
-             * <li><strong>abuse</strong>: abuse in text</li>
-             * <li><strong>terrorism</strong>: terrorist content in text</li>
-             * <li><strong>contraband</strong>: prohibited content in text</li>
-             * <li><strong>spam</strong>: spam in text</li>
-             * <li><strong>npx</strong>: illegal ads</li>
-             * <li><strong>qrcode</strong>: QR code</li>
-             * <li><strong>programCode</strong>: mini program code</li>
-             * </ul>
-             * </li>
-             * <li><p>Valid values in the live moderation scenario:</p>
-             * <ul>
-             * <li><strong>normal</strong>: normal content</li>
-             * <li><strong>meaningless</strong>: meaningless content, such as a black or white screen</li>
-             * <li><strong>PIP</strong>: picture-in-picture</li>
-             * <li><strong>smoking</strong>: smoking</li>
-             * <li><strong>drivelive</strong>: live broadcasting in a running vehicle</li>
-             * </ul>
-             * </li>
-             * <li><p>Valid values in the logo moderation scenario:</p>
-             * <ul>
-             * <li><strong>normal</strong>: normal content</li>
-             * <li><strong>TV</strong>: controlled TV station logo</li>
-             * <li><strong>trademark</strong>: trademark</li>
-             * </ul>
-             * </li>
+             * <li><strong>normal</strong>: Normal.</li>
+             * <li><strong>spam</strong>: Spam.</li>
+             * <li><strong>ad</strong>: Advertisement.</li>
+             * <li><strong>politics</strong>: Political content.</li>
+             * <li><strong>terrorism</strong>: Terrorism.</li>
+             * <li><strong>abuse</strong>: Abuse.</li>
+             * <li><strong>porn</strong>: Pornography.</li>
+             * <li><strong>flood</strong>: Flooding.</li>
+             * <li><strong>contraband</strong>: Contraband.</li>
+             * <li><strong>meaningless</strong>: Meaningless.</li>
+             * <li><strong>harmful</strong>: Undesirable scene. This includes scenarios such as money worship, fan support, negative emotions, and negative inducement.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>porn,ad</p>
+             * <p>meaningless</p>
              */
             public Builder label(String label) {
                 this.label = label;
@@ -1726,10 +1604,10 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The score.</p>
+             * <p>The confidence score.</p>
              * 
              * <strong>example:</strong>
-             * <p>99.99</p>
+             * <p>99.91</p>
              */
             public Builder rate(String rate) {
                 this.rate = rate;
@@ -1737,17 +1615,10 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation scenario. Valid values:</p>
-             * <ul>
-             * <li><strong>porn</strong>: pornographic content moderation</li>
-             * <li><strong>terrorism</strong>: terrorist content moderation</li>
-             * <li><strong>ad</strong>: ad violation moderation</li>
-             * <li><strong>live</strong>: undesirable scene moderation</li>
-             * <li><strong>logo</strong>: logo moderation</li>
-             * </ul>
+             * <p>The moderation scenario. Set the value to <strong>antispam</strong>, which indicates text anti-spam.</p>
              * 
              * <strong>example:</strong>
-             * <p>porn</p>
+             * <p>antispam</p>
              */
             public Builder scene(String scene) {
                 this.scene = scene;
@@ -1755,11 +1626,11 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recommended subsequent operation. Valid values:</p>
+             * <p>The moderation suggestion. Valid values:</p>
              * <ul>
              * <li><strong>pass</strong>: The content passes the moderation.</li>
-             * <li><strong>review</strong>: The content needs to be manually reviewed again.</li>
-             * <li><strong>block</strong>: The content needs to be blocked.</li>
+             * <li><strong>review</strong>: The content requires manual review.</li>
+             * <li><strong>block</strong>: The content is blocked.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1897,7 +1768,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The moderation results that include information such as labels and scores.</p>
+             * CensorResults.
              */
             public Builder censorResults(VideoTimelineCensorResults censorResults) {
                 this.censorResults = censorResults;
@@ -1905,13 +1776,10 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The one or more OSS objects that are generated as the output snapshots.</p>
-             * <blockquote>
-             * <p>In the example, {Count} is a placeholder. The OSS objects that are generated as output snapshots are named <code>output00001-****.jpg</code>, <code>output00002-****.jpg</code>, and so on.</p>
-             * </blockquote>
+             * <p>The OSS object of the input file.</p>
              * 
              * <strong>example:</strong>
-             * <p>output{Count}.jpg</p>
+             * <p>test/ai/censor/test-****.mp4</p>
              */
             public Builder object(String object) {
                 this.object = object;
@@ -1919,10 +1787,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The position in the video. Format: <code>hh:mm:ss[.SSS]</code>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>00:02:59.999</p>
+             * Timestamp.
              */
             public Builder timestamp(String timestamp) {
                 this.timestamp = timestamp;
@@ -2056,7 +1921,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>A collection of the moderation results. The information includes the summary of various scenarios such as pornographic content and terrorist content.</p>
+             * CensorResults.
              */
             public Builder censorResults(CensorResults censorResults) {
                 this.censorResults = censorResults;
@@ -2064,7 +1929,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results.</p>
+             * <p>The token for the next page.</p>
              * 
              * <strong>example:</strong>
              * <p>ea04afcca7cd4e80b9ece8fbb251****</p>
@@ -2075,7 +1940,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation results that are sorted in ascending order by time.</p>
+             * VideoTimelines.
              */
             public Builder videoTimelines(VideoTimelines videoTimelines) {
                 this.videoTimelines = videoTimelines;
@@ -2155,7 +2020,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The OSS bucket that stores the output snapshots.</p>
+             * <p>The OSS bucket where the snapshot output file is stored.</p>
              * 
              * <strong>example:</strong>
              * <p>test-bucket-****</p>
@@ -2166,7 +2031,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region in which the OSS bucket that stores the output snapshot resides.</p>
+             * <p>The OSS location of the data center where the snapshot output OSS bucket resides.</p>
              * 
              * <strong>example:</strong>
              * <p>oss-cn-shanghai</p>
@@ -2177,9 +2042,9 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The one or more OSS objects that are generated as the output snapshots.</p>
+             * <p>The OSS object of the snapshot output file.</p>
              * <blockquote>
-             * <p>In the example, {Count} is a placeholder. The OSS objects that are generated as output snapshots are named <code>output00001-****.jpg</code>, <code>output00002-****.jpg</code>, and so on.</p>
+             * <p>In the example, {Count} is a placeholder. The image objects are named in the format of <code>output00001-****.jpg</code>, <code>output00002-****.jpg</code>, and so on.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2274,7 +2139,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about output snapshots.</p>
+             * <p>The storage path of the video snapshot results.</p>
              */
             public Builder outputFile(OutputFile outputFile) {
                 this.outputFile = outputFile;
@@ -2282,10 +2147,10 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the video content needs to be moderated. Default value: <strong>true</strong> Valid values:</p>
+             * <p>Specifies whether to moderate the video content. Default value: <strong>true</strong>. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: The video content needs to be moderated.</li>
-             * <li><strong>false</strong>: The video content does not need to be moderated.</li>
+             * <li><strong>true</strong>: Moderate the video content.</li>
+             * <li><strong>false</strong>: Do not moderate the video content.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2551,7 +2416,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * AudioCensorResult.
+             * <p>The audio moderation result.</p>
              */
             public Builder audioCensorResult(AudioCensorResult audioCensorResult) {
                 this.audioCensorResult = audioCensorResult;
@@ -2559,7 +2424,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation result of live comments.</p>
+             * <p>The live comment moderation result.</p>
              */
             public Builder barrageCensorResult(BarrageCensorResult barrageCensorResult) {
                 this.barrageCensorResult = barrageCensorResult;
@@ -2567,7 +2432,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error code returned if the job fails. This parameter is not returned if the job is successful.</p>
+             * <p>The error code returned when the job fails. This parameter is not returned when the job is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>InvalidParameter.ResourceNotFound</p>
@@ -2578,7 +2443,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation results of thumbnails.</p>
+             * CoverImageCensorResults.
              */
             public Builder coverImageCensorResults(CoverImageCensorResults coverImageCensorResults) {
                 this.coverImageCensorResults = coverImageCensorResults;
@@ -2586,7 +2451,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job was created.</p>
+             * <p>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2018-09-13T16:32:24Z</p>
@@ -2597,7 +2462,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation result of the description.</p>
+             * <p>The description moderation result.</p>
              */
             public Builder descCensorResult(DescCensorResult descCensorResult) {
                 this.descCensorResult = descCensorResult;
@@ -2605,7 +2470,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job was complete.</p>
+             * <p>The completion time in the YYYY-MM-DD format.</p>
              * 
              * <strong>example:</strong>
              * <p>2018-09-21</p>
@@ -2616,7 +2481,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the job input.</p>
+             * <p>The job input.</p>
              */
             public Builder input(Input input) {
                 this.input = input;
@@ -2635,7 +2500,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned if the job fails. This parameter is not returned if the job is successful.</p>
+             * <p>The error message returned when the job fails. This parameter is not returned when the job is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>The resource operated cannot be found</p>
@@ -2646,7 +2511,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the ApsaraVideo Media Processing (MPS) queue to which the content moderation job is submitted.</p>
+             * <p>The ID of the MPS queue.</p>
              * 
              * <strong>example:</strong>
              * <p>c5b30b7c0d0e4a0abde1d5f9e751****</p>
@@ -2657,7 +2522,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the job. Valid values:</p>
+             * <p>The job status.</p>
              * 
              * <strong>example:</strong>
              * <p>Success</p>
@@ -2668,13 +2533,13 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The overall result of the job. Valid values:</p>
+             * <p>The overall moderation result of the job. Valid values:</p>
              * <ul>
              * <li><strong>pass</strong>: The content passes the moderation.</li>
-             * <li><strong>review</strong>: The content needs to be manually reviewed again.</li>
-             * <li><strong>block</strong>: The content needs to be blocked.</li>
+             * <li><strong>review</strong>: The content requires manual review.</li>
+             * <li><strong>block</strong>: The content is blocked.</li>
              * </ul>
-             * <p>If the moderation result of one type of the moderated content is review, the overall result is review. If the moderation result of one type of the moderated content is block, the overall result is block.</p>
+             * <p>If the moderation result of any category is review, the overall result is review. If the moderation result of any category is block, the overall result is block.</p>
              * 
              * <strong>example:</strong>
              * <p>block</p>
@@ -2685,7 +2550,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation result of the title.</p>
+             * <p>The title moderation result.</p>
              */
             public Builder titleCensorResult(TitleCensorResult titleCensorResult) {
                 this.titleCensorResult = titleCensorResult;
@@ -2693,7 +2558,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom data.</p>
+             * <p>The custom user data.</p>
              * 
              * <strong>example:</strong>
              * <p>example userdata ****</p>
@@ -2704,7 +2569,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation results of the video.</p>
+             * <p>The video moderation result.</p>
              */
             public Builder vensorCensorResult(VensorCensorResult vensorCensorResult) {
                 this.vensorCensorResult = vensorCensorResult;
@@ -2712,7 +2577,7 @@ public class QueryMediaCensorJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video moderation configurations.</p>
+             * <p>The video moderation configuration.</p>
              */
             public Builder videoCensorConfig(VideoCensorConfig videoCensorConfig) {
                 this.videoCensorConfig = videoCensorConfig;

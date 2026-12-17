@@ -116,7 +116,7 @@ public class UnbindOutputBucketRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The name of the output media bucket to detach. You can find it in the <strong>MPS console</strong> &gt; <strong>Workflow Management</strong> &gt; <strong>Media Buckets</strong>, or in the <strong>OSS console</strong> &gt; <strong>My Access Paths</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

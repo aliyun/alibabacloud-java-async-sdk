@@ -21,9 +21,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to activate a media workflow that has been deactivated. After you activate a media workflow, you cannot modify the workflow information, such as the name, topology, or trigger mode. A media workflow is activated by default after it is created.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>Activates a media workflow that is in the inactive state. When a media workflow is in the active state, you cannot modify the workflow information, such as the name, topology, and trigger mode. A newly created workflow is in the Active state by default and does not require manual activation.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
      * 
      * @param request the request parameters of ActivateMediaWorkflow  ActivateMediaWorkflowRequest
      * @return ActivateMediaWorkflowResponse
@@ -32,12 +32,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation to process videos that are uploaded to Object Storage Service (OSS) but not processed. This way, you do not need to upload the videos to OSS again. If you have configured media workflows, OSS automatically notifies ApsaraVideo Media Processing (MPS) when a media file is uploaded to OSS. MPS automatically finds the corresponding workflow in the Active state based on the specified OSS bucket and object. Therefore, in most cases, you do not need to manually call the AddMedia operation to process the media file.</p>
      * <ul>
-     * <li>Media information is automatically obtained only when the specified media workflow is in the Active state. If no media workflow is specified or the specified media workflow is not in the Active state, media information is not obtained.</li>
+     * <li>If you have existing videos in OSS, you can use this operation to process them without re-uploading the videos to OSS. If a workflow is configured, OSS automatically notifies ApsaraVideo Media Processing (MPS) after a media file is uploaded to OSS. Based on the configured OSS bucket, the object automatically matches and triggers an active workflow. Therefore, you usually do not need to manually call the AddMedia operation to process files.</li>
+     * <li>Media information is automatically retrieved only when an active workflow is specified to process the media file. If no workflow is specified or a workflow in another state is specified, media information is not retrieved.</li>
      * </ul>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user for this operation is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of AddMedia  AddMediaRequest
      * @return AddMediaResponse
@@ -57,12 +57,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation to define the topology, activities, and dependencies of a media workflow. The topology is represented by a directed acyclic graph (DAG) in the console. For more information, see <a href="https://help.aliyun.com/document_detail/68494.html">Workflow activities</a>. You can view and run the workflows that are created by calling this operation in the ApsaraVideo Media Processing (MPS) console.</p>
      * <ul>
-     * <li>MPS media workflows can be automatically triggered only by using the prefix of the file path. Automatic triggering by using the suffix is not supported. For more information about the trigger rules, see <a href="https://help.aliyun.com/document_detail/68574.html">Workflow triggering rules for files</a>.</li>
+     * <li>This operation defines the topology (DAG), activities, and dependencies of a media workflow. For more information about activities, see <a href="https://help.aliyun.com/document_detail/68494.html">Introduction to media workflow activities</a>. Workflows created by using this operation can be viewed and called in the ApsaraVideo Media Processing console.</li>
+     * <li>ApsaraVideo Media Processing media workflows can only be automatically triggered by prefixes (file paths). They cannot be triggered by file name extensions. For detailed trigger rules, see <a href="https://help.aliyun.com/document_detail/68574.html">File trigger matching rules for media workflows</a>.</li>
      * </ul>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of AddMediaWorkflow  AddMediaWorkflowRequest
      * @return AddMediaWorkflowResponse
@@ -76,6 +76,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<AddPipelineResponse> addPipeline(AddPipelineRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>The template added by this operation specifies the analysis algorithms used in a smart tagging job. You can combine different parameters based on your actual business requirements.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * 
      * @param request the request parameters of AddSmarttagTemplate  AddSmarttagTemplateRequest
      * @return AddSmarttagTemplateResponse
      */
@@ -83,9 +88,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation, you need to set transcoding parameters such as those related to the container format, video stream, and audio stream. If you do not specify some parameters, streams that are generated by using the template do not contain the information specified by those parameters.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>The request parameters of this operation include container information, video stream settings, and audio stream settings. If you do not configure a specific part, the corresponding information is not included in the output stream transcoded by using the template.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of AddTemplate  AddTemplateRequest
      * @return AddTemplateResponse
@@ -140,12 +145,25 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CancelJobResponse> cancelJob(CancelJobRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * 
      * @param request the request parameters of CreateCustomEntity  CreateCustomEntityRequest
      * @return CreateCustomEntityResponse
      */
     CompletableFuture<CreateCustomEntityResponse> createCustomEntity(CreateCustomEntityRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</li>
+     * <li>To use self-registered objects or landmarks (taking objects as an example): create a custom object library and a custom object entity. After creation, register images for the custom object entity. After registration, create Template A that includes the self-registered object library, submit an analysis job by using Template A, and then query the results.</li>
+     * </ul>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * 
      * @param request the request parameters of CreateCustomGroup  CreateCustomGroupRequest
      * @return CreateCustomGroupResponse
      */
@@ -153,13 +171,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation to submit a job to create a video or text fingerprint library. You can use a text fingerprint library to store fingerprints for text.</p>
      * <ul>
-     * <li>You can submit a job of creating a text fingerprint library only in the China (Shanghai) region.</li>
-     * <li>By default, you can submit up to 10 jobs of creating a video fingerprint library to an ApsaraVideo Media Processing (MPS) queue at a time. If you submit more than 10 jobs at a time, the call may fail.</li>
+     * <li>This operation creates video, audio, image, and text DNA libraries.</li>
+     * <li>Text DNA-related operations are currently supported only in the China (Shanghai) region.</li>
+     * <li>By default, each user can create up to 5 fingerprint libraries. To increase the quota, submit a ticket. You can call the SubmitFpDBDeleteJob operation to delete unused fingerprint libraries.</li>
      * </ul>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for this operation is 100 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of CreateFpShotDB  CreateFpShotDBRequest
      * @return CreateFpShotDBResponse
@@ -168,7 +186,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The time when the media workflow was created.</p>
+     * <ul>
+     * <li>You can modify the information about a media workflow when it is deactivated.</li>
+     * <li>After a media workflow is deleted or deactivated, it becomes unavailable. If you upload a file to the bucket path specified for the workflow, the workflow is not automatically triggered.
+     * &lt;props=&quot;china&quot;&gt;<blockquote>
+     * <p>Notice: Deleting or deactivating a media workflow does not affect submitted jobs. If you delete or deactivate a workflow after submitting a job, the job that is already queued for processing cannot be canceled. The job will be executed as usual and you will be charged for it.</p>
+     * </blockquote>
+     * </li>
+     * </ul>
+     * <h2>QPS limits</h2>
+     * <p>The Queries Per Second (QPS) limit per user for this API operation is 100. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Call this API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of DeactivateMediaWorkflow  DeactivateMediaWorkflowRequest
      * @return DeactivateMediaWorkflowResponse
@@ -176,6 +203,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeactivateMediaWorkflowResponse> deactivateMediaWorkflow(DeactivateMediaWorkflowRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * 
      * @param request the request parameters of DeleteCustomEntity  DeleteCustomEntityRequest
      * @return DeleteCustomEntityResponse
      */
@@ -183,9 +215,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of DeleteCustomGroup  DeleteCustomGroupRequest
      * @return DeleteCustomGroupResponse
@@ -193,6 +225,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteCustomGroupResponse> deleteCustomGroup(DeleteCustomGroupRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * 
      * @param request the request parameters of DeleteCustomView  DeleteCustomViewRequest
      * @return DeleteCustomViewResponse
      */
@@ -222,9 +259,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>After you delete or disable a workflow, the workflow cannot be used. In this case, the workflow is not automatically triggered when you upload a file to the bucket specified by the workflow.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>After a workflow is deleted or disabled, it becomes unavailable. In this case, if you upload a file to the bucket path specified by the workflow, the workflow is not automatically triggered.
+     * &lt;props=&quot;china&quot;&gt;</p>
+     * <blockquote>
+     * <p>Notice: Deleting or disabling a workflow does not affect submitted jobs. If you delete or disable a workflow after submitting a job, jobs that have entered the processing queue cannot be canceled. They are executed normally and you are charged accordingly.</p>
+     * </blockquote>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user calling this API operation is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
      * 
      * @param request the request parameters of DeleteMediaWorkflow  DeleteMediaWorkflowRequest
      * @return DeleteMediaWorkflowResponse
@@ -244,9 +285,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to delete only one template at a time.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>You can delete only one template at a time by calling this operation.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit per user is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of DeleteSmarttagTemplate  DeleteSmarttagTemplateRequest
      * @return DeleteSmarttagTemplateResponse
@@ -277,12 +318,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  The moderation results are synchronously returned after the moderation is complete.</p>
      * <ul>
-     * <li>You can use the image and text moderation feature only in the China (Beijing), China (Shanghai), and Singapore regions.</li>
+     * <li>The moderation results are synchronously returned after the moderation is completed.</li>
+     * <li>The image and text moderation feature is currently available in the China (Beijing), China (Shanghai), and Singapore regions. Other regions are not supported.</li>
      * </ul>
-     * <h3>QPS limits</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit per user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of ImAudit  ImAuditRequest
      * @return ImAuditResponse
@@ -291,12 +332,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation to import multiple text files to a text fingerprint library at a time. The system extracts fingerprints from the text files and saves the fingerprints to the text fingerprint library.</p>
      * <ul>
-     * <li>You can call this operation only in the China (Shanghai) region.</li>
+     * <li>This operation imports text in batches into a text DNA library by extracting and saving text features.</li>
+     * <li>Text DNA features are currently supported only in the China (Shanghai) region.</li>
      * </ul>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit per user for this operation is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of ImportFpShotJob  ImportFpShotJobRequest
      * @return ImportFpShotJobResponse
@@ -315,12 +356,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListAllMediaBucketResponse> listAllMediaBucket(ListAllMediaBucketRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>This API operation is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit per user for this API operation is 50 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * 
      * @param request the request parameters of ListCustomEntities  ListCustomEntitiesRequest
      * @return ListCustomEntitiesResponse
      */
     CompletableFuture<ListCustomEntitiesResponse> listCustomEntities(ListCustomEntitiesRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>This API operation is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit per user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * 
      * @param request the request parameters of ListCustomGroups  ListCustomGroupsRequest
      * @return ListCustomGroupsResponse
      */
@@ -328,9 +379,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can specify the ID of a figure or a figure library to query the corresponding information. If neither the figure ID nor figure library ID is specified, the operation returns the information about all figures and faces in all figure libraries within the current RAM user.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>This operation queries by person ID and person library ID. If neither is specified, all person libraries and face information of the current Resource Access Management (RAM) user are listed by default.</p>
+     * <h2>QPS limit</h2>
+     * <p>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API invocation is throttled, which may affect your business. Invoke this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
      * 
      * @param request the request parameters of ListCustomPersons  ListCustomPersonsRequest
      * @return ListCustomPersonsResponse
@@ -338,6 +389,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListCustomPersonsResponse> listCustomPersons(ListCustomPersonsRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * 
      * @param request the request parameters of ListCustomViews  ListCustomViewsRequest
      * @return ListCustomViewsResponse
      */
@@ -345,13 +401,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation to query the status and information about the media fingerprint libraries based on the specified IDs.</p>
      * <ul>
-     * <li>You can query text fingerprint libraries only in the China (Shanghai) region.</li>
-     * <li>You can call this operation to query up to 10 media fingerprint libraries.</li>
+     * <li>This operation returns the status and information of DNA libraries based on their IDs.</li>
+     * <li>Text DNA-related features are currently supported only in the China (Shanghai) region.</li>
+     * <li>You can query up to 10 DNA libraries in a single call.</li>
      * </ul>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 500 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of ListFpShotDB  ListFpShotDBRequest
      * @return ListFpShotDBResponse
@@ -360,12 +416,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation to query media files in a specific media fingerprint library based on the library ID. This operation supports paged queries.</p>
      * <ul>
-     * <li>You can call this operation only in the China (Beijing), China (Hangzhou), China (Shanghai), and Singapore regions.</li>
+     * <li>This operation queries the file list by media fingerprint library ID and supports paging.</li>
+     * <li>This operation is currently available in the China (Beijing), China (Hangzhou), China (Shanghai), Asia-Pacific Southeast 1 (Singapore), and Saudi Arabia (Riyadh) regions.</li>
      * </ul>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <h2>QPS limit</h2>
+     * <p>A single user can invoke this operation up to 100 times per second. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Manage your calls appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
      * 
      * @param request the request parameters of ListFpShotFiles  ListFpShotFilesRequest
      * @return ListFpShotFilesResponse
@@ -374,9 +430,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only in the China (Shanghai) region.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>Text fingerprint-related API operations are currently supported only in the China (Shanghai) region.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of ListFpShotImportJob  ListFpShotImportJobRequest
      * @return ListFpShotImportJobResponse
@@ -385,14 +441,14 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  By default, the returned transcoding jobs are sorted by CreationTime in descending order.</p>
      * <ul>
-     * <li>You can call this operation to return transcoding jobs of the last 90 days. The jobs are returned based on the specified time range.</li>
-     * <li>You can filter query results by configuring request parameters such as job status, creation time interval, and ApsaraVideo Media Processing (MPS) queue for transcoding.</li>
-     * <li>By default, MPS does not allow you to access data across regions within the same account. Before you call this operation, make sure that the region that you specify is the same as the region of the transcoding jobs to be queried. Otherwise, this operation may fail to be called, or invalid information may be returned.</li>
+     * <li>By default, the response returned by this operation is sorted in descending order of CreationTime.</li>
+     * <li>This operation returns only the nodes created within the last 90 days. If the specified time range is less than 90 days, the nodes are returned based on the actual Settings time.</li>
+     * <li>You can perform a filtered query based on the Settings of request parameters such as the job status, creation time range, and MPS queue.</li>
+     * <li>By default, data in different regions within the same account is not interconnected in ApsaraVideo Media Processing. Before you invoke this operation, confirm that the region you specify is the same as the region where the files to be queried are stored. Otherwise, it may result in a failed API invocation or inconsistent information.</li>
      * </ul>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user is 100 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Make API invocations at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
      * 
      * @param request the request parameters of ListJob  ListJobRequest
      * @return ListJobResponse
@@ -401,9 +457,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation returns execution instances only in the recent 90 days.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>This operation returns only the execution instances from the last 90 days.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of ListMediaWorkflowExecutions  ListMediaWorkflowExecutionsRequest
      * @return ListMediaWorkflowExecutionsResponse
@@ -412,7 +468,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The time when the job was created.</p>
+     * <p>This operation queries up to 10 template analysis jobs at a time.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of QueryAnalysisJobList  QueryAnalysisJobListRequest
      * @return QueryAnalysisJobListResponse
@@ -420,12 +478,21 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<QueryAnalysisJobListResponse> queryAnalysisJobList(QueryAnalysisJobListRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Currently, digital watermarking API operations are supported only in the China (Shanghai) and China (Beijing) regions.</p>
+     * 
      * @param request the request parameters of QueryCopyrightExtractJob  QueryCopyrightExtractJobRequest
      * @return QueryCopyrightExtractJobResponse
      */
     CompletableFuture<QueryCopyrightExtractJobResponse> queryCopyrightExtractJob(QueryCopyrightExtractJobRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Currently, digital watermarking API operations are supported only in the China (Shanghai) and China (Beijing) regions. </li>
+     * <li>The maximum time range for querying historical data (job information) is six months.</li>
+     * </ul>
+     * 
      * @param request the request parameters of QueryCopyrightJob  QueryCopyrightJobRequest
      * @return QueryCopyrightJobResponse
      */
@@ -433,9 +500,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the specified jobs of clearing or deleting a media fingerprint library based on the job IDs. If you do not specify job IDs, the system returns the latest 20 jobs that are submitted.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>This operation queries jobs based on the IDs of jobs that clear or delete DNA libraries. If no IDs are specified, a list of the latest 20 jobs is returned by default.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of QueryFpDBDeleteJobList  QueryFpDBDeleteJobListRequest
      * @return QueryFpDBDeleteJobListResponse
@@ -444,9 +511,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the specified jobs of deleting media files from a media fingerprint library based on the job IDs. If you do not specify job IDs, the system returns the latest 20 jobs that are submitted.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 500 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>This operation queries the details of DNA file deletion jobs by job ID. If no job ID is specified, it returns a list of the 20 most recent jobs.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of QueryFpFileDeleteJobList  QueryFpFileDeleteJobListRequest
      * @return QueryFpFileDeleteJobListResponse
@@ -455,12 +522,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  After a media fingerprint analysis job is submitted, the media fingerprinting service compares the fingerprints of the job input with those of the media files in the media fingerprint library. You can call this operation to query the job results.</p>
      * <ul>
-     * <li>You can query the results of a text fingerprint analysis job only in the China (Shanghai) region.</li>
+     * <li>After you submit a DNA job, the DNA service performs DNA comparison. You can call this operation to query the job results.</li>
+     * <li>Querying text DNA jobs is currently supported only in the China (Shanghai) region.</li>
+     * <li>This operation supports querying DNA job information only within the last six months.</li>
      * </ul>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of QueryFpShotJobList  QueryFpShotJobListRequest
      * @return QueryFpShotJobListResponse
@@ -468,6 +536,14 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<QueryFpShotJobListResponse> queryFpShotJobList(QueryFpShotJobListRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The query results of this operation contain the processing results of the corresponding request algorithm.</li>
+     * <li>If the response contains only RequestId and JobId, confirm whether the job is an intelligent production job.</li>
+     * </ul>
+     * <h2>QPS limit</h2>
+     * <p>The queries per second (QPS) limit for a single user of this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * 
      * @param request the request parameters of QueryIProductionJob  QueryIProductionJobRequest
      * @return QueryIProductionJobResponse
      */
@@ -475,13 +551,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  By default, returned jobs are sorted in descending order by CreationTime.</p>
      * <ul>
-     * <li>You can call this operation to query up to 10 transcoding jobs at a time.</li>
-     * <li>If you do not set the JobIds parameter, the <code>InvalidParameter</code> error code is returned.</li>
+     * <li>This operation queries up to 10 transcoding jobs at a time.</li>
+     * <li>If you do not specify JobIds, the <code>InvalidParameter</code> error code is returned.</li>
      * </ul>
      * <h2>QPS limit</h2>
-     * <p>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limit</a>.</p>
+     * <p>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
      * 
      * @param request the request parameters of QueryJobList  QueryJobListRequest
      * @return QueryJobListResponse
@@ -490,9 +565,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>In the content moderation results, the moderation results of the video are sorted in ascending order by time into a timeline. If the video is long, the content moderation results are paginated, and the first page is returned. You can call this operation again to query the remaining moderation results of the video.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>In the content moderation results, the video section is organized into a timeline sorted by timestamp in ascending order. If the video is very long, the query returns only the first page of results. To query the full results of the video section, call this operation separately.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user for this operation is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
      * 
      * @param request the request parameters of QueryMediaCensorJobDetail  QueryMediaCensorJobDetailRequest
      * @return QueryMediaCensorJobDetailResponse
@@ -501,9 +576,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query only the content moderation jobs within three months.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>This operation only supports querying content moderation jobs from the past three months.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of QueryMediaCensorJobList  QueryMediaCensorJobListRequest
      * @return QueryMediaCensorJobListResponse
@@ -512,13 +587,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  In asynchronous mode, the media information can be retrieved only after the Message Service (MNS) callback of <strong>submitting a media information job</strong> is returned. If you have not retrieved the media information for a long period, the job may have failed.</p>
      * <ul>
-     * <li>You can call this operation to query up to 10 media information analysis jobs at a time.</li>
-     * <li>By default, returned jobs are sorted in descending order by CreationTime.</li>
+     * <li>In asynchronous mode, media information can be queried only after the Message Service (MNS) callback for the <strong><a href="https://help.aliyun.com/document_detail/602827.html">Submit a media information analysis job</a></strong> operation succeeds. If you cannot query the media information after a long period of time, the media information analysis job may have failed.</li>
+     * <li>You can query up to 10 media information analysis jobs at a time by calling this operation.</li>
+     * <li>By default, the response elements are sorted in descending order of CreationTime.</li>
      * </ul>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <h2>QPS limit</h2>
+     * <p>The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of QueryMediaInfoJobList  QueryMediaInfoJobListRequest
      * @return QueryMediaInfoJobListResponse
@@ -527,9 +602,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query up to 10 media files at a time.</p>
+     * <p>This operation queries up to 10 media files at a time.</p>
      * <h2>QPS limit</h2>
-     * <p>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limits</a>.</p>
+     * <p>The QPS limit for this operation is 100 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of QueryMediaList  QueryMediaListRequest
      * @return QueryMediaListResponse
@@ -538,13 +613,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation to query up to 10 media files at a time.</p>
      * <ul>
-     * <li>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/44458.html">AddMedia</a> operation to add media files.</li>
-     * <li>You can call this operation to query only media files that are processed in a workflow. To obtain comprehensive information about a media file that is newly uploaded to OSS, you can call this operation after the corresponding workflow is complete. To query media files that are not processed in a workflow, you must call the <a href="https://help.aliyun.com/document_detail/29220.html">SubmitMediaInfoJob</a> operation to submit a media information analysis job. After the job is complete, you can query the information about the media files.</li>
+     * <li>This operation queries up to 10 media files at a time.</li>
+     * <li>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/44458.html">Add media</a> operation to add media files, and then call this operation to query media information.</li>
+     * <li>This operation only supports querying file information processed by workflows. For newly uploaded media files, the file information obtained by using this operation is complete only after the workflow execution is completed. To obtain video data information for non-workflow processing tasks, you must call the <a href="https://help.aliyun.com/document_detail/29220.html">SubmitMediaInfoJob</a> operation to submit a media information analysis job before you can view the information.</li>
      * </ul>
-     * <h2>QPS limit</h2>
-     * <p>You can call this API operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit">QPS limit</a>.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of QueryMediaListByURL  QueryMediaListByURLRequest
      * @return QueryMediaListByURLResponse
@@ -553,12 +628,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation to query a maximum of 10 media workflow execution instances at a time.</p>
      * <ul>
-     * <li>Before you call this operation, make sure that the workflow pipeline is enabled. Otherwise, the workflow may not run as expected. For example, the following exceptions may occur: the workflow node is invalid and jobs created in the workflow cannot be executed.</li>
+     * <li>This operation queries up to 10 media workflow execute instances at a time.</li>
+     * <li>Make sure that the MPS queue used in the workflow is in the enabling status. Otherwise, the workflow may not operate in a Normal state. For example, the workflow streaming node may be displayed as invalid, or the workflow status may remain stuck in the commit state.</li>
      * </ul>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user is 100 times per second. If the limit is exceeded, API invoke requests are throttled, which may affect your business. Invoke APIs at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
      * 
      * @param request the request parameters of QueryMediaWorkflowExecutionList  QueryMediaWorkflowExecutionListRequest
      * @return QueryMediaWorkflowExecutionListResponse
@@ -567,9 +642,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query up to 10 media workflows at a time.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>This operation queries up to 10 media workflows at a time.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of QueryMediaWorkflowList  QueryMediaWorkflowListRequest
      * @return QueryMediaWorkflowListResponse
@@ -578,12 +653,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation to query up to 10 MPS queues at a time.</p>
      * <ul>
-     * <li>If <code>&quot;Code&quot;: &quot;InvalidIdentity.ServiceDisabled&quot;,&quot;Message&quot;: &quot;The request identity was not allowed operated.&quot;,&quot;Recommend&quot;</code> is returned after you call this operation, check whether the RAM user that you use is assigned the AliyunMTSDefaultRole role to obtain the permissions on MPS and whether your Alibaba Cloud account has overdue payments.</li>
+     * <li>You can query up to 10 MPS queues at a time by calling this operation.</li>
+     * <li>If the response contains <code>&quot;Code&quot;: &quot;InvalidIdentity.ServiceDisabled&quot;,&quot;Message&quot;: &quot;The request identity was not allowed operated.&quot;,&quot;Recommend&quot;</code>, check whether you have the permissions on ApsaraVideo Media Processing (whether the AliyunMTSDefaultRole role is authorized) and whether your account has overdue payments.</li>
      * </ul>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of QueryPipelineList  QueryPipelineListRequest
      * @return QueryPipelineListResponse
@@ -591,6 +666,14 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<QueryPipelineListResponse> queryPipelineList(QueryPipelineListRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The response data of this operation includes data obtained through intelligent algorithm analysis, such as figures, scenes, and keywords in a video.</li>
+     * <li>The smart tag feature is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The queries per second (QPS) limit on this API operation is 100 calls per second for a single user. If the limit is exceeded, API calls are throttled, which may affect your business. Plan your API calls accordingly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * 
      * @param request the request parameters of QuerySmarttagJob  QuerySmarttagJobRequest
      * @return QuerySmarttagJobResponse
      */
@@ -598,9 +681,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>If you call this operation to query the information about a smart tagging template, you must specify the template ID. Otherwise, the operation returns the information about all the templates that are created by the current RAM user.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>This operation queries a template by template ID. If no template ID is specified, all templates of the current Resource Access Management (RAM) user are queried by default.</p>
+     * <h2>QPS limit</h2>
+     * <p>The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API invoke is throttled, which may affect your business. Invoke this operation appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
      * 
      * @param request the request parameters of QuerySmarttagTemplateList  QuerySmarttagTemplateListRequest
      * @return QuerySmarttagTemplateListResponse
@@ -609,13 +692,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The status of the snapshot jobs that you want to query.</p>
      * <ul>
-     * <li><strong>Submitted</strong>: The job was submitted.</li>
-     * <li><strong>Snapshoting</strong>: The job is being processed.</li>
-     * <li><strong>Success</strong>: The job was successfully processed.</li>
-     * <li><strong>Fail</strong>: The job failed.</li>
+     * <li>You can specify multiple snapshot job IDs (SnapshotJobIds) to query. Alternatively, you can perform a paging query by filtering conditions such as snapshot status, creation time, and MPS queue without specifying specific snapshot job IDs.</li>
+     * <li>This operation can query up to 10 snapshot jobs at a time.</li>
+     * <li>By default, the response of this operation is sorted in descending order of CreationTime.</li>
      * </ul>
+     * <h2>QPS limit</h2>
+     * <p>The queries per second (QPS) limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API properly. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of QuerySnapshotJobList  QuerySnapshotJobListRequest
      * @return QuerySnapshotJobListResponse
@@ -624,7 +707,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The IDs of the transcoding templates that you want to query. You can query up to 10 transcoding templates at a time. Separate multiple IDs of custom transcoding templates with commas (,).</p>
+     * <p>You can query the information of up to 10 templates in a single request.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user is 100 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of QueryTemplateList  QueryTemplateListRequest
      * @return QueryTemplateListResponse
@@ -632,18 +717,31 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<QueryTemplateListResponse> queryTemplateList(QueryTemplateListRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Currently, API operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</p>
+     * 
      * @param request the request parameters of QueryTraceAbJob  QueryTraceAbJobRequest
      * @return QueryTraceAbJobResponse
      */
     CompletableFuture<QueryTraceAbJobResponse> queryTraceAbJob(QueryTraceAbJobRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Digital watermarking API operations are currently supported only in the China (Shanghai) and China (Beijing) regions.</p>
+     * 
      * @param request the request parameters of QueryTraceExtractJob  QueryTraceExtractJobRequest
      * @return QueryTraceExtractJobResponse
      */
     CompletableFuture<QueryTraceExtractJobResponse> queryTraceExtractJob(QueryTraceExtractJobRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Currently, API operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</li>
+     * <li>The signature authentication for the absolute path of the M3U8 file generated by a video tracing watermark M3U8 job is valid for 24 hours starting from the completion of the job. Query the result promptly. After the signature authentication expires, the watermark information of the job cannot be queried. To obtain the information after expiration, recommit the video tracing watermark M3U8 job.</li>
+     * <li>The maximum time range for querying historical data (job information) is six months.</li>
+     * </ul>
+     * 
      * @param request the request parameters of QueryTraceM3u8Job  QueryTraceM3u8JobRequest
      * @return QueryTraceM3u8JobResponse
      */
@@ -662,12 +760,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation to register only one custom face at a time.</p>
      * <ul>
-     * <li>A maximum of 10 images can be registered for a custom face.</li>
+     * <li>This operation can register only one custom face at a time.</li>
+     * <li>You can register up to 10 images for a single custom face.</li>
      * </ul>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <h2>Rate limit</h2>
+     * <p>The rate limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of RegisterCustomFace  RegisterCustomFaceRequest
      * @return RegisterCustomFaceResponse
@@ -675,6 +773,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<RegisterCustomFaceResponse> registerCustomFace(RegisterCustomFaceRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>This API operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit per user for this API operation is 50 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * 
      * @param request the request parameters of RegisterCustomView  RegisterCustomViewRequest
      * @return RegisterCustomViewResponse
      */
@@ -682,9 +785,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query media workflows in the specified state. If you do not specify the state, all media workflows are queried by default.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>This operation searches for media workflows by workflow state. If no state is specified, workflows in all states are searched by default.</p>
+     * <h2>QPS limits</h2>
+     * <p>The queries per second (QPS) limit per user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of SearchMediaWorkflow  SearchMediaWorkflowRequest
      * @return SearchMediaWorkflowResponse
@@ -693,9 +796,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query MPS queues in the specified state. If you do not specify the state, all MPS queues are queried by default.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>This operation searches for MPS queues by status. If no status is specified, all MPS queues are searched by default.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of SearchPipeline  SearchPipelineRequest
      * @return SearchPipelineResponse
@@ -713,7 +816,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The total number of returned entries.</p>
+     * <p>This operation searches for watermark templates by status. If no status is specified, all templates are searched by default.</p>
+     * <h2>QPS limits</h2>
+     * <p>The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of SearchWaterMarkTemplate  SearchWaterMarkTemplateRequest
      * @return SearchWaterMarkTemplateResponse
@@ -722,12 +827,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  After you call the SubmitAnalysisJob operation to submit a preset template analysis job, ApsaraVideo Media Processing (MPS) intelligently analyzes the input file of the job and recommends a suitable preset template. You can call the <a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a> operation to query the analysis result or enable asynchronous notifications to receive the analysis result.</p>
      * <ul>
-     * <li>The analysis result is retained only for two weeks after it is generated. The analysis result is deleted after two weeks. If you use the recommended preset template in a transcoding job after two weeks, the job fails, and the <code>AnalysisResultNotFound</code> error code is returned.</li>
+     * <li>After you submit a job by calling this operation, ApsaraVideo Media Processing intelligently analyzes the input file and recommends preset templates that are suitable for the input file. You can obtain the template analysis job result by calling the <a href="https://help.aliyun.com/document_detail/29224.html">Query template analysis jobs</a> operation, or use the asynchronous notification mechanism.</li>
+     * <li>The preset template analysis results are retained for only half a month from the time the results are generated. After half a month, the results are deleted. If you use a recommended preset template to submit a job after half a month, the transcoding job fails and the <code>AnalysisResultNotFound</code> error code is returned.</li>
      * </ul>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of SubmitAnalysisJob  SubmitAnalysisJobRequest
      * @return SubmitAnalysisJobResponse
@@ -735,12 +840,26 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SubmitAnalysisJobResponse> submitAnalysisJob(SubmitAnalysisJobRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Currently, digital watermarking-related API operations are only supported in the China (Shanghai) and China (Beijing) regions.</li>
+     * <li>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous API operation</a>. After you submit a node, a node ID is returned. The node is not completed at this time and is queued to execute asynchronously in the background. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/2834790.html">Query copyright watermark extraction jobs</a> operation to query the node status.</li>
+     * </ul>
+     * 
      * @param request the request parameters of SubmitCopyrightExtractJob  SubmitCopyrightExtractJobRequest
      * @return SubmitCopyrightExtractJobResponse
      */
     CompletableFuture<SubmitCopyrightExtractJobResponse> submitCopyrightExtractJob(SubmitCopyrightExtractJobRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>By default, submitting a video copyright watermark job supports only videos that are 3 minutes or longer. If the video is too short, the API call may fail or produce no output. To add a copyright watermark to a short video that is less than 3 minutes long, you can specify this by using the Params parameter. For more information, see the parameter description.</li>
+     * <li>Each API call for submitting a video copyright watermark job adds a watermark to a single video. Submitting multiple videos at the same time is not supported.</li>
+     * <li>Digital watermark-related API operations are currently supported only in the China (Shanghai) and China (Beijing) regions. For more information about limits, see <a href="~~2527021#893034503fwvw~~">Digital watermarking</a>.</li>
+     * <li>This API operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified by using a callback. You can also call the <a href="https://help.aliyun.com/document_detail/2834792.html">Query a video copyright watermark job</a> operation to query the job status.</li>
+     * </ul>
+     * 
      * @param request the request parameters of SubmitCopyrightJob  SubmitCopyrightJobRequest
      * @return SubmitCopyrightJobResponse
      */
@@ -748,9 +867,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to clear or delete the specified media fingerprint library based on the library ID. If you clear a media fingerprint library, the content in the library is deleted, but the library is not deleted. If you delete a media fingerprint library, both the library and the content in the library are deleted. If you do not specify the operation type, the system clears the media fingerprint library by default.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>This operation clears or deletes a DNA library by specifying the DNA library ID. Clearing a DNA library removes all content in the library without deleting the library itself, whereas deleting a DNA library removes the library entirely. If the operation type is not specified, the DNA library is cleared by default. Note that new fingerprint libraries with a modelId in the range of [11, 14] only support the delete operation, which means DelType must be set to Delete.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of SubmitFpDBDeleteJob  SubmitFpDBDeleteJobRequest
      * @return SubmitFpDBDeleteJobResponse
@@ -759,13 +878,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Limits</h2>
      * <ul>
-     * <li>You can call this operation to delete up to 200 media files from a media fingerprint library at a time.</li>
-     * <li>This operation is available in the following regions: China (Beijing), China (Hangzhou), China (Shanghai), and Singapore.</li>
+     * <li>This operation deletes up to 200 DNA files at a time.</li>
+     * <li>This operation is currently supported in the China (Beijing), China (Hangzhou), China (Shanghai), Singapore, and Saudi Arabia (Riyadh) regions.</li>
      * </ul>
-     * <h2><a href="#qps-"></a>QPS limits</h2>
-     * <p>You can call this operation up to 10 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of SubmitFpFileDeleteJob  SubmitFpFileDeleteJobRequest
      * @return SubmitFpFileDeleteJobResponse
@@ -774,19 +892,20 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation to submit a video, audio, image, or text fingerprint analysis job.</p>
      * <ul>
-     * <li>This operation asynchronously submits a job. The query results may not have been generated when the response is returned. After the results are generated, an asynchronous message is returned.</li>
-     * <li>You can submit a text fingerprint analysis job only in the China (Shanghai) region.</li>
-     * <li>The input file of the job must be in one of the following formats:<ul>
+     * <li>You can call this operation to submit video, audio, image, and text DNA jobs.</li>
+     * <li>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed immediately but queued for asynchronous execution in the background. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/602896.html">Query DNA job results</a> operation to actively query the job status.</li>
+     * <li>DNA-related operations are currently available in the China (Beijing), China (Shanghai), China (Hangzhou), Singapore, and Saudi Arabia (Riyadh) regions. The Saudi Arabia (Riyadh) region is operated by a partner. Other regions are not supported. Text DNA-related features are currently available only in the China (Shanghai) region.</li>
+     * <li>Input file format limits:<ul>
      * <li>Image formats: JPEG, PNG, and BMP.</li>
-     * <li>Video formats: MP4, AVI, MKV, MPG, TS, MOV, FLV, MXF.</li>
-     * <li>Video encoding formats: MPEG2, MPEG4, H264, HEVC, and WMV.</li>
+     * <li>Video formats: MP4, AVI, MKV, MPG, TS, MOV, FLV, and MXF.</li>
+     * <li>Video codecs: MPEG-2, MPEG-4, H.264, HEVC, and WMV.</li>
      * </ul>
      * </li>
+     * <li>Text DNA scenarios: The library only supports importing long text strings with TextType=Text. For search, the input with TextType=ASR is the ASR recognition result, which is a JSON string array containing start, end, and text.</li>
      * </ul>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 150 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <h2>QPS limits</h2>
+     * <p>The queries per second (QPS) limit on this operation is 100 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation within the limit. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of SubmitFpShotJob  SubmitFpShotJobRequest
      * @return SubmitFpShotJobResponse
@@ -795,12 +914,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  Jobs that are submitted by calling this operation run in an asynchronous manner. After a job is added to the ApsaraVideo Media Processing (MPS) queue, the job is scheduled to run. You can call the <a href="https://help.aliyun.com/document_detail/170217.html">QueryIProductionJob</a> operation or configure a callback to query the job result.</p>
-     * <ul>
-     * <li>Capabilities provided by the intelligent production feature vary based on the region. Before you call this operation to submit an intelligent production job, check whether the job is supported in the region in which your service is activated. For more information, see <a href="https://help.aliyun.com/document_detail/43248.html">Regions and endpoints</a>.</li>
-     * </ul>
-     * <h3><a href="#qps"></a>QPS limit</h3>
-     * <p>You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * <p>Jobs committed by invoking this operation are executed in <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous mode</a>. The job is added to an MPS queue for scheduling and execution. You can invoke the <a href="https://help.aliyun.com/document_detail/170217.html">QueryIProductionJob</a> operation to query the job execution result, or use the asynchronous message notification mechanism to obtain the result.</p>
+     * <h2>QPS limit</h2>
+     * <p>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
      * 
      * @param request the request parameters of SubmitIProductionJob  SubmitIProductionJobRequest
      * @return SubmitIProductionJobResponse
@@ -808,6 +924,13 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SubmitIProductionJobResponse> submitIProductionJob(SubmitIProductionJobRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>This operation currently supports transparent image watermarks. A transparent image watermark is a transparent image that contains invisible watermark information. You can place this image at the top layer of a web page to defend against attacks such as screenshot capturing. You must specify the Params, Output, and Message parameters.</li>
+     * <li>This operation is available only in the China (Shanghai) region.</li>
+     * <li>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, the system returns a job ID. The job is not completed immediately and is queued for asynchronous execution in the background. The final result is returned through a callback notification.</li>
+     * </ul>
+     * 
      * @param request the request parameters of SubmitImageCopyright  SubmitImageCopyrightRequest
      * @return SubmitImageCopyrightResponse
      */
@@ -815,16 +938,17 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  SubmitJobs is an asynchronous operation. After you submit transcoding jobs, the jobs are added to an MPS queue to be scheduled and run. The transcoding jobs may not have been complete when the response is returned. After you call this operation, you can call the <a href="https://help.aliyun.com/document_detail/602836.html">QueryJobList</a> operation to query the job results. You can also associate a Message Service (MNS) queue or topic with the MPS queue to receive notifications on the jobs. For more information, see <a href="https://help.aliyun.com/document_detail/42618.html">Receive notifications</a>.</p>
      * <ul>
-     * <li>An input file can be up to 100 GB in size. If the size of the input file exceeds this limit, the job may fail.</li>
-     * <li>If you use an <strong>intelligent preset template</strong> to transcode an input file, you must first call the <a href="https://help.aliyun.com/document_detail/29223.html">SubmitAnalysisJob</a> operation to submit a preset template analysis job. After the analysis job is complete, you can call the <a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a>operation to obtain the available preset templates for the input file. When you submit a transcoding job, set TemplateId to the ID of an available preset template. If you specify a preset template that is not in the available preset templates, the transcoding job fails.</li>
-     * <li>If you use a <strong>static preset template</strong> to transcode an input file, you do not need to submit a preset template analysis job.</li>
-     * <li>If you want to use multiple accounts in MPS, you can create Resource Access Management (RAM) users by using your Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/42841.html">Create a RAM user and grant permissions to the RAM user</a>. If the Alibaba Cloud account that is used to query transcoding jobs is not the one that is used to submit the transcoding jobs, no data is returned.</li>
-     * <li>For information about transcoding FAQ, see <a href="https://help.aliyun.com/document_detail/38986.html">FAQ about MPS</a>.</li>
+     * <li>A transcoding job is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous job</a>, and its completion time is not guaranteed. After you submit a transcoding job, the job is added to an ApsaraVideo Media Processing (MPS) queue for scheduling and execution. Therefore, when the operation returns, transcoding may not be complete. After the job completes, call the <a href="https://help.aliyun.com/document_detail/602836.html">Query transcoding jobs</a> operation to poll the execution result, or attach a Message Service (MNS) message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">Receive message notifications</a>.</li>
+     * <li>The maximum size of a single input file is 100 GB. If the size exceeds 100 GB, the job may fail.</li>
+     * <li>To transcode an input file by using a <strong>preset intelligent template</strong>, you must first call the operation that submits a preset template analysis job (<a href="https://help.aliyun.com/document_detail/29223.html">SubmitAnalysisJob</a>). After the analysis job succeeds, you can call the operation that queries template analysis jobs (<a href="https://help.aliyun.com/document_detail/29224.html">QueryAnalysisJobList</a>) to obtain the list of available preset templates for the input file. When you submit a transcoding job, the TemplateId parameter Settings must be an available preset template ID. If the template specified in the submitted transcoding job is not in the list of available preset templates, the transcoding job fails.</li>
+     * <li>To transcode an input file by using a <strong>preset static template</strong>, you do not need to submit a template analysis job.</li>
+     * <li>If you need to use multiple accounts in MPS, you can create a Resource Access Management (RAM) user for your Alibaba Cloud account and grant permissions to the user. For more information, see <a href="https://help.aliyun.com/document_detail/42841.html">Create a RAM user and grant permissions</a>. If you use different Alibaba Cloud accounts to submit and query a transcoding job, the query returns no data.
+     * &lt;props=&quot;china&quot;&gt;- If your account has an overdue payment, the service is paused within 24 hours after the payment becomes overdue. For more information, see <a href="https://help.aliyun.com/document_detail/29203.html">Overdue payments</a>.</li>
+     * <li>For more frequently asked questions about transcoding, see <a href="https://help.aliyun.com/document_detail/38986.html">ApsaraVideo Media Processing FAQ</a>.</li>
      * </ul>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * <h2>QPS limit</h2>
+     * <p>The single-user queries per second (QPS) limit for this operation is 100 requests per second. If you exceed this limit, API calls are throttled. This may affect your business. Call this operation as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
      * 
      * @param request the request parameters of SubmitJobs  SubmitJobsRequest
      * @return SubmitJobsResponse
@@ -833,9 +957,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The job that you submit by calling this operation is run in asynchronous mode. The job is added to an ApsaraVideo Media Processing (MPS) queue and then scheduled, queued, and run. You can call the <a href="https://help.aliyun.com/document_detail/91779.html">QueryMediaCensorJobDetail</a> operation or configure an asynchronous notification to obtain the job result.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <ul>
+     * <li>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a task, the task ID is returned. The task is not yet complete at this point and enters a backend queue for asynchronous execution. The final result is sent through a callback notification. You can also proactively query the task status by calling <a href="https://help.aliyun.com/document_detail/91779.html">QueryMediaCensorJobDetail</a>.</li>
+     * <li>The content moderation feature is currently available only in the China (Beijing), China (Shanghai), and Asia-Pacific Southeast 1 (Singapore) regions. Other regions are not supported.</li>
+     * </ul>
+     * <h2>QPS limit</h2>
+     * <p>The queries per second (QPS) limit for a single user for this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
      * 
      * @param request the request parameters of SubmitMediaCensorJob  SubmitMediaCensorJobRequest
      * @return SubmitMediaCensorJobResponse
@@ -844,13 +971,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  Before you submit a media information analysis job, make sure that the input file is uploaded to an Object Storage Service (OSS) bucket. Otherwise, the job fails. You can configure upload callbacks to be notified of the upload status of files.****</p>
      * <ul>
-     * <li>A media information analysis job can be run in synchronous or asynchronous mode.</li>
-     * <li>In asynchronous mode, the media information analysis job is submitted to and scheduled in an ApsaraVideo Media Processing (MPS) queue. In this case, the media information analysis job may be queued. The media information analysis job may not be generated when the response to the SubmitMediaInfoJob operation is returned. After the execution is complete, you can call the <a href="https://help.aliyun.com/document_detail/602828.html">QueryMediaInfoJobList</a> operation to poll the execution results, or associate a Message Service (MNS) queue or topic with the MPS queue to receive the execution results. For more information, see <a href="https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca">Receive message notifications</a>.</li>
+     * <li>Make sure that the file is successfully uploaded to OSS before you submit a media information analysis job. Otherwise, the job fails. You can check the file upload status by <strong>configuring OSS callback messages</strong>.</li>
+     * <li>Media information analysis jobs support synchronous and asynchronous modes.</li>
+     * <li>The asynchronous mode does not guarantee timeliness. After you submit a media information analysis job, the task is added to the MPS queue for scheduling and execution. Therefore, the job may not be generated when the API response is returned. After the execution is complete, you must call the <a href="https://help.aliyun.com/document_detail/602828.html">Query media information analysis jobs</a> operation to poll the execution result, or bind an MNS message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca">Receive message notifications</a>.</li>
      * </ul>
-     * <h3>QPS limits</h3>
-     * <p>You can call this operation up to 50 times per second per account. If the number of requests that you send to call this operation within one second reaches the request limit of this operation, new requests fail and you may experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of SubmitMediaInfoJob  SubmitMediaInfoJobRequest
      * @return SubmitMediaInfoJobResponse
@@ -858,6 +985,17 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SubmitMediaInfoJobResponse> submitMediaInfoJob(SubmitMediaInfoJobRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>When you call this operation to submit a smart tagging job, you must first configure the analysis type by using a template. For more information, see <a href="https://help.aliyun.com/document_detail/187759.html">Add a template</a>.</li>
+     * <li>The smart tagging feature is available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.</li>
+     * <li>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and is queued for asynchronous execution in the background. The final result is sent by using a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/602909.html">Query smart tagging jobs</a> operation to query the job status.</li>
+     * <li>The default concurrency of a smart tagging MPS queue is 2. If you require a higher concurrency, &lt;props=&quot;china&quot;&gt;<a href="https://smartservice.console.aliyun.com/service/create-ticket?product=mts">submit a ticket</a>&lt;props=&quot;intl&quot;&gt;<a href="https://workorder-intl.console.aliyun.com/?spm=5176.12246746.top-nav.dticket.68797bbcm8H408#/ticket/add/?productId=1232">submit a ticket</a> to contact Alibaba Cloud technical support for evaluation and configuration.</li>
+     * <li>Smart tagging jobs and related results are retained for 180 days and are automatically cleared after this period.</li>
+     * </ul>
+     * <h2>QPS limits</h2>
+     * <p>The queries per second (QPS) limit for a single user calling this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
+     * 
      * @param request the request parameters of SubmitSmarttagJob  SubmitSmarttagJobRequest
      * @return SubmitSmarttagJobResponse
      */
@@ -865,13 +1003,20 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  Only JPG images can be generated by calling this operation.</p>
      * <ul>
-     * <li>Asynchronous mode: This operation may return a response before snapshots are captured. Snapshot jobs are queued in the background and asynchronously processed by ApsaraVideo Media Processing (MPS). If the <strong>Interval</strong> or <strong>Num</strong> parameter is set, the snapshot job is processed in asynchronous mode. For more information about FAQ about capturing snapshots, see <a href="https://help.aliyun.com/document_detail/60805.html">FAQ about taking snapshots</a>.</li>
-     * <li>Notifications: When you submit a snapshot job, the <strong>PipelineId</strong> parameter is required. An asynchronous message is sent only after the notification feature is enabled for the MPS queue.</li>
+     * <li>The maximum size of a single input file is 100 GB. If the file size exceeds this limit, the job may fail.</li>
+     * <li>Make sure that the file is uploaded to Object Storage Service (OSS) before you submit the snapshot job. Otherwise, the job fails. You can configure OSS callback messages to check the file upload status.</li>
+     * <li>Snapshot jobs support synchronous and asynchronous modes.<ul>
+     * <li>The synchronous mode supports only single-frame snapshots. The snapshot is generated when the API response is returned.</li>
+     * <li>The <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous mode</a> does not guarantee real-time processing. After you submit a snapshot job, the task is added to an MPS queue for scheduling and execution. Therefore, the snapshot may not be generated when the API response is returned. After the job is completed, you must call the <a href="https://help.aliyun.com/document_detail/602858.html">query snapshot job result</a> operation to poll the execution result, or bind an MNS message to the MPS queue to receive the execution result. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">Receive message notifications</a>.</li>
+     * <li>If you specify the <strong>Interval</strong> or <strong>Num</strong> parameter, the asynchronous mode is used.</li>
      * </ul>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * </li>
+     * <li>Only JPG images can be generated.</li>
+     * <li>For more information about snapshot FAQs, see <a href="https://help.aliyun.com/document_detail/60805.html">FAQ about snapshots</a>.</li>
+     * </ul>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of SubmitSnapshotJob  SubmitSnapshotJobRequest
      * @return SubmitSnapshotJobResponse
@@ -879,18 +1024,39 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SubmitSnapshotJobResponse> submitSnapshotJob(SubmitSnapshotJobRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>You can submit a video tracing watermark A/B stream job only for videos that are 3 minutes or longer. Processing shorter videos may cause the operation to fail or produce no output.</li>
+     * <li>Digital watermark-related operations are currently available only in the China (Shanghai) and China (Beijing) regions.</li>
+     * <li>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After submission, the system returns a job ID and processes the job in the background. A callback notification delivers the final result. You can also call the <a href="https://help.aliyun.com/document_detail/2834788.html">QueryTraceAbJob</a> operation to query the job status.</li>
+     * </ul>
+     * 
      * @param request the request parameters of SubmitTraceAbJob  SubmitTraceAbJobRequest
      * @return SubmitTraceAbJobResponse
      */
     CompletableFuture<SubmitTraceAbJobResponse> submitTraceAbJob(SubmitTraceAbJobRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Digital watermark APIs are available only in the China (Shanghai) and China (Beijing) regions.</li>
+     * <li>This is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous API</a>. After you submit a job, a job ID is returned. The job is then queued for background processing. The final result is sent via a callback. You can also check the job status by calling the <a href="https://help.aliyun.com/document_detail/2834787.html">Query Trace Extraction Job</a> operation.</li>
+     * </ul>
+     * 
      * @param request the request parameters of SubmitTraceExtractJob  SubmitTraceExtractJobRequest
      * @return SubmitTraceExtractJobResponse
      */
     CompletableFuture<SubmitTraceExtractJobResponse> submitTraceExtractJob(SubmitTraceExtractJobRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Before invoking this operation, invoke the operation for committing a video tracing watermark AB stream to obtain the media ID of the processed AB stream, and then invoke this operation.</li>
+     * <li>Currently, operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.</li>
+     * <li>This operation is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous operation</a>. After a node is committed, a node ID is returned. The node is not completed immediately but is queued and executed asynchronously in the background. The final result is notified through a callback. You can also invoke the <a href="https://help.aliyun.com/document_detail/2834784.html">Query a video tracing watermark M3U8 job</a> operation to query the node status.</li>
+     * <li>The signature authentication for the M3U8 file generated by the video tracing watermark M3U8 job is valid for 24 hours starting from the completion of the job. Query the result promptly. After the signature authentication expires, the watermark information of the job cannot be queried. To obtain the watermark information after expiration, recommit the video tracing watermark M3U8 job.</li>
+     * </ul>
+     * 
      * @param request the request parameters of SubmitTraceM3u8Job  SubmitTraceM3u8JobRequest
      * @return SubmitTraceM3u8JobResponse
      */
@@ -898,7 +1064,14 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The response parameters.</p>
+     * <p>You can add labels to a custom person library or a person in two ways:</p>
+     * <ul>
+     * <li>Specify CategoryId, and set CategoryName and CategoryDescription.</li>
+     * <li>Specify PersonId, and set PersonName and PersonDescription.
+     * You can set both at the same time or set only one at a time.</li>
+     * </ul>
+     * <h2>Queries per second (QPS) limit</h2>
+     * <p>The queries per second (QPS) limit for this API is 100 requests per second per user. If you exceed this limit, your API calls will be subject to rate limiting, which may impact your business. Call the API appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of TagCustomPerson  TagCustomPersonRequest
      * @return TagCustomPersonResponse
@@ -919,7 +1092,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The name of the output media bucket to be unbound. To obtain the media bucket name, you can log on to the <strong>ApsaraVideo Media Processing (MPS)</strong> console and choose <strong>Workflows</strong> &gt; <strong>Media Buckets</strong> in the left-side navigation pane. Alternatively, you can log on to the <strong>Object Storage Service (OSS) console</strong> and click <strong>My OSS Paths</strong>.</p>
+     * <p>This API operation detaches the specified output media bucket by its bucket name.</p>
+     * <h2>QPS limit</h2>
+     * <p>The queries per second (QPS) limit for this API operation is 100 per user. Exceeding this limit triggers rate limiting, which may affect your business. Call this operation only as needed. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of UnbindOutputBucket  UnbindOutputBucketRequest
      * @return UnbindOutputBucketResponse
@@ -928,9 +1103,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to delete a specific custom face, all the custom faces that are registered in a custom figure library, or a custom figure library.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>This operation unregisters a custom face, or all faces or the person library under a specific custom person library.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit per user is 100 queries per second (QPS). If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
      * 
      * @param request the request parameters of UnregisterCustomFace  UnregisterCustomFaceRequest
      * @return UnregisterCustomFaceResponse
@@ -939,9 +1114,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The basic information that you can update by calling this operation includes the title, description, and category of a media file. This operation applies to a full update. You must set all the parameters unless you want to replace the value of a specific parameter with a NULL value.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>This operation updates the basic information of a media file, including the title, description, and category. Note that this is a full update. You must specify all properties. Unspecified properties will be overwritten with null values.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of UpdateMedia  UpdateMediaRequest
      * @return UpdateMediaResponse
@@ -983,13 +1158,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation to update the topology of a media workflow. To update the trigger mode of a media workflow, call the <a href="https://help.aliyun.com/document_detail/70372.html">UpdateMediaWorkflowTriggerMode</a> operation.</p>
      * <ul>
-     * <li>After you delete or deactivate a media workflow, the workflow cannot be used. In this case, the workflow is not automatically triggered when you upload a file to the bucket specified by the workflow.
-     * <warning>Deleting or deactivating a workflow will not affect tasks that have already been submitted. If a workflow is deleted or deactivated after a task has been submitted, tasks that are already in the processing queue will not be canceled and will be executed normally and charged the corresponding fees.</li>
+     * <li>This operation updates the topology of a media workflow. To update the trigger mode of a media workflow, see <a href="https://help.aliyun.com/document_detail/70372.html">Update the trigger mode of a media workflow</a>.</li>
+     * <li>After a workflow is deleted or disabled, the workflow becomes unavailable. In this case, if you upload a file to the Object Storage Service (OSS) bucket path specified by the workflow, the workflow is not automatically triggered.
+     * &lt;props=&quot;china&quot;&gt;<blockquote>
+     * <p>Notice: Deleting or disabling a workflow does not affect submitted jobs. If you delete or disable a workflow after submitting a job, jobs that have entered the processing queue cannot be canceled. These jobs are executed as usual and you are charged for the execution.</p>
+     * </blockquote>
+     * </li>
      * </ul>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.&gt;</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of UpdateMediaWorkflow  UpdateMediaWorkflowRequest
      * @return UpdateMediaWorkflowResponse
@@ -998,9 +1176,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only to modify the trigger mode of a media workflow. To modify other information about the workflow, call the <a href="https://help.aliyun.com/document_detail/44438.html">UpdateMediaWorkflow</a> operation.</p>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>This operation only modifies the trigger mode of a workflow. To modify other information, refer to <a href="https://help.aliyun.com/document_detail/44438.html">Update a media workflow</a>.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit per user is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency. For more information, refer to <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of UpdateMediaWorkflowTriggerMode  UpdateMediaWorkflowTriggerModeRequest
      * @return UpdateMediaWorkflowTriggerModeResponse
@@ -1009,12 +1187,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation to modify the name, status, and notification settings of the specified MPS queue.</p>
      * <ul>
-     * <li>If a paused MPS queue is selected in a workflow or a job, such as a video review or media fingerprint job, the workflow or job fails.</li>
+     * <li>This API allows you to modify the name, status, and notification settings of a specified MPS queue.  </li>
+     * <li>If an MPS queue is paused, any pipeline or individual job (such as automated review or media fingerprint) that uses this paused queue will fail and cannot proceed.
+     * &lt;props=&quot;china&quot;&gt;<blockquote>
+     * <p>Notice: Pausing an MPS queue does not affect jobs already submitted. If an MPS queue is shut down after a job is submitted, any job already queued for processing cannot be canceled and will execute normally, incurring the corresponding fee.</p>
+     * </blockquote>
+     * </li>
      * </ul>
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <h2>Queries per second (QPS) limit</h2>
+     * <p>The QPS limit for this API is 100 requests per second per user. If this limit is exceeded, API calls will be rate-limited, which may impact your business operations. Please invoke the API appropriately. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of UpdatePipeline  UpdatePipelineRequest
      * @return UpdatePipelineResponse
@@ -1022,6 +1204,11 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdatePipelineResponse> updatePipeline(UpdatePipelineRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>The template updated by this operation specifies the analysis algorithm for a smart tag job. You can combine different parameters based on your business requirements.</p>
+     * <h2>QPS limit</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * 
      * @param request the request parameters of UpdateSmarttagTemplate  UpdateSmarttagTemplateRequest
      * @return UpdateSmarttagTemplateResponse
      */
@@ -1029,9 +1216,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>A custom transcoding template cannot be updated if it is being used by a job that has been submitted.The ID of the template. You can obtain the template ID from the response of the <a href="https://help.aliyun.com/document_detail/213306.html">AddTemplate</a> operation.</p>
-     * <h3>QPS limits</h3>
-     * <p>You can call this operation up to 100 times per second. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limit</a>.</p>
+     * <p>If a job in the Submitted state is configured to use this custom template, the corresponding transcoding template information cannot be updated.</p>
+     * <h2>QPS limits</h2>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342832.html">QPS limits</a>.</p>
      * 
      * @param request the request parameters of UpdateTemplate  UpdateTemplateRequest
      * @return UpdateTemplateResponse

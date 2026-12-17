@@ -80,7 +80,7 @@ public class ListFpShotFilesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The media fingerprint files. For more information, see the &quot;FpShotFile&quot; section of the <a href="https://help.aliyun.com/document_detail/29251.html">Data types</a> topic.</p>
+         * FpShotFileList.
          */
         public Builder fpShotFileList(FpShotFileList fpShotFileList) {
             this.fpShotFileList = fpShotFileList;
@@ -88,7 +88,7 @@ public class ListFpShotFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.</p>
+         * <p>The token for the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>ae0fd49c0840e14daf0d66a75b83****</p>
@@ -99,7 +99,7 @@ public class ListFpShotFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>25818875-5F78-4A13-BEF6-D7393642CA58</p>
@@ -181,10 +181,7 @@ public class ListFpShotFilesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the OSS bucket in which the input file is stored.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example-bucket-****</p>
+             * Bucket.
              */
             public Builder bucket(String bucket) {
                 this.bucket = bucket;
@@ -192,10 +189,7 @@ public class ListFpShotFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the OSS region in which the input file resides.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>oss-cn-beijing</p>
+             * Location.
              */
             public Builder location(String location) {
                 this.location = location;
@@ -203,10 +197,7 @@ public class ListFpShotFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the OSS object that is used as the input file.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example-****.mp4</p>
+             * Object.
              */
             public Builder object(String object) {
                 this.object = object;
@@ -299,10 +290,7 @@ public class ListFpShotFilesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the video file.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>41e6536e4f2250e2e9bf26cdea19****</p>
+             * FileId.
              */
             public Builder fileId(String fileId) {
                 this.fileId = fileId;
@@ -310,7 +298,7 @@ public class ListFpShotFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the input file.</p>
+             * InputFile.
              */
             public Builder inputFile(InputFile inputFile) {
                 this.inputFile = inputFile;
@@ -318,10 +306,7 @@ public class ListFpShotFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique primary key of the input video.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>fb712a6890464059b1b2ea7c8647****</p>
+             * PrimaryKey.
              */
             public Builder primaryKey(String primaryKey) {
                 this.primaryKey = primaryKey;
@@ -329,13 +314,7 @@ public class ListFpShotFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the media fingerprint file was stored. The time follows the ISO 8601 standard in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time is displayed in UTC.</p>
-             * <blockquote>
-             * <p>This parameter is available only in the China (Beijing), China (Hangzhou), and China (Shanghai) regions.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>2022-09-08T23:32:56Z</p>
+             * StoreTime.
              */
             public Builder storeTime(String storeTime) {
                 this.storeTime = storeTime;

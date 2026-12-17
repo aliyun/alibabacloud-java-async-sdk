@@ -80,7 +80,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the media workflows.</p>
+         * MediaWorkflowExecutionList.
          */
         public Builder mediaWorkflowExecutionList(MediaWorkflowExecutionList mediaWorkflowExecutionList) {
             this.mediaWorkflowExecutionList = mediaWorkflowExecutionList;
@@ -88,7 +88,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.</p>
+         * <p>The token used to return the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>39f8e0bc005e4f309379701645f4****</p>
@@ -99,7 +99,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>D1D5C080-8E2F-5030-8AB4-13092F17631B</p>
@@ -181,10 +181,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code returned if the job failed. If the job was successful, this parameter is not returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>The Topic/Queue config is empty, not send message</p>
+             * ErrorCode.
              */
             public Builder errorCode(String errorCode) {
                 this.errorCode = errorCode;
@@ -192,10 +189,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned if the job failed. If the job was successful, this parameter is not returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>MessageConfigEmpty</p>
+             * ErrorMessage.
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;
@@ -203,10 +197,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the success message. If the job failed, this parameter is not returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>4f3bc83233de4e2f81c7dade443e****</p>
+             * MessageId.
              */
             public Builder messageId(String messageId) {
                 this.messageId = messageId;
@@ -364,14 +355,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code returned if the request failed.</p>
-             * <ul>
-             * <li>The specific error code appears if the state of the activity is <strong>Fail</strong>.</li>
-             * <li>This parameter is not returned if the state of the activity is <strong>Success</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>null</p>
+             * Code.
              */
             public Builder code(String code) {
                 this.code = code;
@@ -379,10 +363,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the activity.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2016-04-01T06:54:00Z</p>
+             * EndTime.
              */
             public Builder endTime(String endTime) {
                 this.endTime = endTime;
@@ -390,10 +371,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the job generated when the activity is executed. We recommend that you keep this ID for subsequent operation calls.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2376030d9d0849399cd20e20c876****</p>
+             * JobId.
              */
             public Builder jobId(String jobId) {
                 this.jobId = jobId;
@@ -401,7 +379,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message sent by Message Service (MNS) to notify the user of the job result.</p>
+             * MNSMessageResult.
              */
             public Builder MNSMessageResult(MNSMessageResult MNSMessageResult) {
                 this.MNSMessageResult = MNSMessageResult;
@@ -409,14 +387,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned if the request failed.</p>
-             * <ul>
-             * <li>The detailed error message appears if the state of the activity is <strong>Fail</strong>.</li>
-             * <li>This parameter is not returned if the state of the activity is <strong>Success</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>null</p>
+             * Message.
              */
             public Builder message(String message) {
                 this.message = message;
@@ -424,13 +395,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the media workflow activity.</p>
-             * <blockquote>
-             * <p>The name of an activity in a media workflow is unique.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>Act-2</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -438,10 +403,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the activity.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2016-04-01T06:53:45Z</p>
+             * StartTime.
              */
             public Builder startTime(String startTime) {
                 this.startTime = startTime;
@@ -449,19 +411,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the activity. Valid values:</p>
-             * <ul>
-             * <li><strong>Running</strong>: The activity is being executed.</li>
-             * <li><strong>Fail</strong>: The activity failed to be executed.</li>
-             * <li><strong>Skipped</strong>: The activity was skipped.</li>
-             * <li><strong>Success</strong>: The activity was successfully executed.</li>
-             * </ul>
-             * <blockquote>
-             * <p>For example, the high-definition and standard-definition transcoding activities are to be run after the analysis activity is complete. The system determines the activity to run based on the analysis result. If the definition of the input video content is insufficient, the high-definition transcoding activity may be skipped.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>Success</p>
+             * State.
              */
             public Builder state(String state) {
                 this.state = state;
@@ -469,10 +419,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the media workflow activity. Valid values: Start, Snapshot, Transcode, Analysis, and Report. For more information, see <a href="https://help.aliyun.com/document_detail/68494.html">Methods supported for media workflows</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Start</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -606,10 +553,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the OSS bucket in which the input media file is stored.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example-bucket-****</p>
+             * Bucket.
              */
             public Builder bucket(String bucket) {
                 this.bucket = bucket;
@@ -617,10 +561,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS region in which the input file resides.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-shanghai</p>
+             * Location.
              */
             public Builder location(String location) {
                 this.location = location;
@@ -628,7 +569,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the OSS object that is used as the input media file.</p>
+             * Object.
              */
             public Builder object(String object) {
                 this.object = object;
@@ -695,7 +636,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The information about the storage location of the input file of the media workflow in OSS.</p>
+             * InputFile.
              */
             public Builder inputFile(InputFile inputFile) {
                 this.inputFile = inputFile;
@@ -703,10 +644,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom data.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example data</p>
+             * UserData.
              */
             public Builder userData(String userData) {
                 this.userData = userData;
@@ -851,7 +789,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The activities that are executed in the media workflow.</p>
+             * ActivityList.
              */
             public Builder activityList(ActivityList activityList) {
                 this.activityList = activityList;
@@ -859,10 +797,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the media workflow was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2016-04-01T06:53:43Z</p>
+             * CreationTime.
              */
             public Builder creationTime(String creationTime) {
                 this.creationTime = creationTime;
@@ -870,7 +805,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom data of the media workflow.</p>
+             * Input.
              */
             public Builder input(Input input) {
                 this.input = input;
@@ -878,10 +813,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the media file. A media file contains all the information about a media workflow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>512046582a924698a41e0f8b0d2b****</p>
+             * MediaId.
              */
             public Builder mediaId(String mediaId) {
                 this.mediaId = mediaId;
@@ -889,10 +821,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the media workflow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>43b7335a4b1d4fe883670036affb****</p>
+             * MediaWorkflowId.
              */
             public Builder mediaWorkflowId(String mediaWorkflowId) {
                 this.mediaWorkflowId = mediaWorkflowId;
@@ -900,10 +829,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the media workflow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example-mediaworkflow-****</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -911,10 +837,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the execution instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>48e33690ac19445488c706924321****</p>
+             * RunId.
              */
             public Builder runId(String runId) {
                 this.runId = runId;
@@ -922,21 +845,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the media workflow. Valid values:</p>
-             * <ul>
-             * <li><strong>running</strong>: The execution is in progress.</li>
-             * <li><strong>Completed</strong>: The execution is complete.</li>
-             * </ul>
-             * <blockquote>
-             * <p>A value of Completed indicates that the execution is complete. For the information about whether each activity, such as Transcode or Snapshot, is successful, check the status of the activity.</p>
-             * </blockquote>
-             * <ul>
-             * <li><strong>Fail</strong>: The execution failed.</li>
-             * <li><strong>Success</strong>: The execution was successful.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Success</p>
+             * State.
              */
             public Builder state(String state) {
                 this.state = state;

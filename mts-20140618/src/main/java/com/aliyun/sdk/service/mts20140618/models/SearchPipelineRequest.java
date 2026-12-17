@@ -162,7 +162,7 @@ public class SearchPipelineRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+         * <p>The page number. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -174,10 +174,12 @@ public class SearchPipelineRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The page size Settings for paging in a paged query.</p>
          * <ul>
-         * <li>A maximum of <strong>100</strong> entries can be returned on each page.</li>
-         * <li>Default value: <strong>10</strong>.</li>
+         * <li><p>Maximum value: <strong>100</strong>.</p>
+         * </li>
+         * <li><p>Default value: <strong>10</strong>.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -208,12 +210,16 @@ public class SearchPipelineRequest extends Request {
         }
 
         /**
-         * <p>The status of the MPS queues that you want to query. If you leave this parameter empty, all MPS queues are queried.</p>
+         * <p>The status of the MPS queues to search for. If this parameter is left empty, all MPS queues are searched by default. Valid values:</p>
          * <ul>
-         * <li><strong>All</strong>: queries all MPS queues.</li>
-         * <li><strong>Active</strong>: queries the MPS queues that are active.</li>
-         * <li><strong>Paused</strong>: queues the MPS queues that are paused.</li>
-         * <li>Default value: <strong>All</strong>.</li>
+         * <li><p><strong>All</strong>: all MPS queues.</p>
+         * </li>
+         * <li><p><strong>Active</strong>: the MPS queue is enabled.</p>
+         * </li>
+         * <li><p><strong>Paused</strong>: the MPS queue is paused.</p>
+         * </li>
+         * <li><p>Default value: <strong>All</strong>.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

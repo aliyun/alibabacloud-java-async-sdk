@@ -201,7 +201,10 @@ public class SubmitCopyrightJobRequest extends Request {
         } 
 
         /**
-         * CallBack.
+         * <p>The callback URL for the node result. Currently, only HTTP URLs are supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://example.com/callback">http://example.com/callback</a></p>
          */
         public Builder callBack(String callBack) {
             this.putQueryParameter("CallBack", callBack);
@@ -210,7 +213,10 @@ public class SubmitCopyrightJobRequest extends Request {
         }
 
         /**
-         * Description.
+         * <p>The description of the watermark information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Address: Chuanhe Road, Shangke Road, Pudong New Area, Shanghai</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -219,7 +225,20 @@ public class SubmitCopyrightJobRequest extends Request {
         }
 
         /**
-         * Input.
+         * <p>The OSS URL of the media file to which you want to add a watermark. Currently, only video files are supported. The value is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Input details</a>.</p>
+         * <blockquote>
+         * <ul>
+         * <li>The region of the OSS bucket must be the same as the region where MPS is deployed.</li>
+         * </ul>
+         * </blockquote>
+         * <ul>
+         * <li>Bucket: the name of the OSS bucket for the input file.</li>
+         * <li>Location: the region where OSS is deployed. The region must be the same as the region where MPS is deployed.</li>
+         * <li>Object: the OSS object to be processed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Bucket&quot;:&quot;example-bucket&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;example.mp4&quot;}</p>
          */
         public Builder input(String input) {
             this.putQueryParameter("Input", input);
@@ -228,7 +247,10 @@ public class SubmitCopyrightJobRequest extends Request {
         }
 
         /**
-         * Level.
+         * <p>The watermark level, which indicates the embedding channel. Valid values: 0 (u channel), 1 (uv channel), and 2 (yuv channel).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder level(Long level) {
             this.putQueryParameter("Level", level);
@@ -237,7 +259,11 @@ public class SubmitCopyrightJobRequest extends Request {
         }
 
         /**
+         * <p>The watermark information to be added.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>T-Head Semiconductor</p>
          */
         public Builder message(String message) {
             this.putQueryParameter("Message", message);
@@ -246,6 +272,12 @@ public class SubmitCopyrightJobRequest extends Request {
         }
 
         /**
+         * <p>The OSS URL for the output file. The value is a JSON object.</p>
+         * <blockquote>
+         * <ul>
+         * <li>The region of the OSS bucket must be the same as the region where MPS is deployed.</li>
+         * </ul>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -258,7 +290,17 @@ public class SubmitCopyrightJobRequest extends Request {
         }
 
         /**
-         * Params.
+         * <p>The parameters for the watermark job. The value is a JSON string. The following parameters are supported:</p>
+         * <ul>
+         * <li>algoType: the algorithm type. Default value: v1.<ul>
+         * <li>v1: long video copyright watermark. Only videos longer than 3 minutes are supported.</li>
+         * <li>v2: short video copyright watermark.</li>
+         * </ul>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;algoType&quot;:&quot;v2&quot;}</p>
          */
         public Builder params(String params) {
             this.putQueryParameter("Params", params);
@@ -267,7 +309,10 @@ public class SubmitCopyrightJobRequest extends Request {
         }
 
         /**
-         * StartTime.
+         * <p>The start time of watermark embedding, in seconds. If you do not specify this parameter, the default value is 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder startTime(Long startTime) {
             this.putQueryParameter("StartTime", startTime);
@@ -276,7 +321,10 @@ public class SubmitCopyrightJobRequest extends Request {
         }
 
         /**
-         * TotalTime.
+         * <p>The total duration of watermark embedding, in seconds. If you do not specify this parameter, the default value is the duration of the video.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder totalTime(Long totalTime) {
             this.putQueryParameter("TotalTime", totalTime);
@@ -285,7 +333,10 @@ public class SubmitCopyrightJobRequest extends Request {
         }
 
         /**
-         * Url.
+         * <p>The video URL that supports public network access. If you specify this parameter, it is preferentially used as the node input. Otherwise, the Input parameter is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.example.com/video/test.mp4">http://www.example.com/video/test.mp4</a></p>
          */
         public Builder url(String url) {
             this.putQueryParameter("Url", url);
@@ -294,7 +345,10 @@ public class SubmitCopyrightJobRequest extends Request {
         }
 
         /**
-         * UserData.
+         * <p>The custom user data. The maximum length is 1,024 bytes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123</p>
          */
         public Builder userData(String userData) {
             this.putQueryParameter("UserData", userData);

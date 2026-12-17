@@ -115,7 +115,10 @@ public class QueryTraceM3u8JobRequest extends Request {
         } 
 
         /**
-         * CreateTimeEnd.
+         * <p>The end of the creation time range. The value is a UNIX timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1527441303</p>
          */
         public Builder createTimeEnd(Long createTimeEnd) {
             this.putQueryParameter("CreateTimeEnd", createTimeEnd);
@@ -124,7 +127,10 @@ public class QueryTraceM3u8JobRequest extends Request {
         }
 
         /**
-         * CreateTimeStart.
+         * <p>The start of the creation time range. The value is a UNIX timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1527441300</p>
          */
         public Builder createTimeStart(Long createTimeStart) {
             this.putQueryParameter("CreateTimeStart", createTimeStart);
@@ -133,7 +139,10 @@ public class QueryTraceM3u8JobRequest extends Request {
         }
 
         /**
-         * JobId.
+         * <p>The job ID. You can obtain the job ID from the response parameters of the API operation used to submit a video tracing watermark M3U8 job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>88c6ca184c0e47098a5b665e2a12****</p>
          */
         public Builder jobId(String jobId) {
             this.putQueryParameter("JobId", jobId);
@@ -142,7 +151,10 @@ public class QueryTraceM3u8JobRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Long pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -151,7 +163,10 @@ public class QueryTraceM3u8JobRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Long pageSize) {
             this.putQueryParameter("PageSize", pageSize);

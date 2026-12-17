@@ -106,7 +106,20 @@ public class QuerySmarttagJobResponseBody extends TeaModel {
         } 
 
         /**
-         * JobStatus.
+         * <p>The status of the job. Valid values:</p>
+         * <ul>
+         * <li><p><strong>Success</strong>: The job succeeded.</p>
+         * </li>
+         * <li><p><strong>Fail</strong>: The job failed.</p>
+         * </li>
+         * <li><p><strong>Processing</strong>: The job is being processed.</p>
+         * </li>
+         * <li><p><strong>Submitted</strong>: The job is submitted and pending processing.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Success</p>
          */
         public Builder jobStatus(String jobStatus) {
             this.jobStatus = jobStatus;
@@ -114,7 +127,10 @@ public class QuerySmarttagJobResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The message about job processing.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Job Success!</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -122,7 +138,10 @@ public class QuerySmarttagJobResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7B117AF5-2A16-412C-B127-FA6175ED1AD0</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +157,10 @@ public class QuerySmarttagJobResponseBody extends TeaModel {
         }
 
         /**
-         * UserData.
+         * <p>The information passed through when a callback is triggered by Message Service (MNS). For the message format, see the <strong>Callback message format definition</strong> section below.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example UserData ****</p>
          */
         public Builder userData(String userData) {
             this.userData = userData;

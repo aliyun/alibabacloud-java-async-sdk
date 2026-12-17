@@ -116,7 +116,7 @@ public class DeactivateMediaWorkflowRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the media workflow that is deactivated.</p>
+         * <p>The ID of the media workflow to be deactivated. You can obtain the ID from the <strong>ApsaraVideo Media Processing console</strong> by choosing <strong>Workflows</strong> &gt; <strong>Workflow Settings</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

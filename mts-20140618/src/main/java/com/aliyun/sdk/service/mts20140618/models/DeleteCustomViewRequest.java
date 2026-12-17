@@ -161,6 +161,11 @@ public class DeleteCustomViewRequest extends Request {
         } 
 
         /**
+         * <p>The custom type. Valid values:</p>
+         * <ul>
+         * <li>landmark: custom landmark.</li>
+         * <li>object: custom object.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -173,6 +178,7 @@ public class DeleteCustomViewRequest extends Request {
         }
 
         /**
+         * <p>The ID of the entity in the custom library.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -185,6 +191,7 @@ public class DeleteCustomViewRequest extends Request {
         }
 
         /**
+         * <p>The ID of the custom library.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -197,6 +204,7 @@ public class DeleteCustomViewRequest extends Request {
         }
 
         /**
+         * <p>The ID of the view image for the entity in the custom library.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

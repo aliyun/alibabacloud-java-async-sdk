@@ -172,11 +172,12 @@ public class QueryMediaListRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to include media information in the returned result.</p>
+         * <p>Specifies whether to include media information in the response. Valid values:</p>
          * <ul>
-         * <li>Valid values: true and false.</li>
-         * <li>Default value: <strong>false</strong>.</li>
+         * <li>true: yes</li>
+         * <li>false: no</li>
          * </ul>
+         * <p>Default value: <strong>false</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -188,11 +189,12 @@ public class QueryMediaListRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include playback information in the returned result.</p>
+         * <p>Specifies whether to include playback information in the response. Valid values:</p>
          * <ul>
-         * <li>Valid values: true and false.</li>
-         * <li>Default value: <strong>false</strong>.</li>
+         * <li>true: yes</li>
+         * <li>false: no</li>
          * </ul>
+         * <p>Default value: <strong>false</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -204,11 +206,12 @@ public class QueryMediaListRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include snapshot information in the returned result.</p>
+         * <p>Specifies whether to include snapshot information in the response. Valid values:</p>
          * <ul>
-         * <li>Valid values: true and false.</li>
-         * <li>Default value: <strong>false</strong>.</li>
+         * <li>true: yes</li>
+         * <li>false: no</li>
          * </ul>
+         * <p>Default value: <strong>false</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -220,11 +223,12 @@ public class QueryMediaListRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include summaries in the returned result.</p>
+         * <p>Specifies whether to include summaries in the response. Valid values:</p>
          * <ul>
-         * <li>Valid values: true and false.</li>
-         * <li>Default value: <strong>false</strong>.</li>
+         * <li>true: yes</li>
+         * <li>false: no</li>
          * </ul>
+         * <p>Default value: <strong>false</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -236,7 +240,7 @@ public class QueryMediaListRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the media files. To obtain the ID of a media file, you can perform the following operations in the ApsaraVideo Media Processing (MPS) console: In the left-side navigation pane, choose <strong>Media Management</strong> &gt; <strong>Media List</strong>. Find the required video and click Manage. The ID of the video is displayed on the Basics tab. Separate multiple IDs with commas (,). You can query up to 10 media files at a time.</p>
+         * <p>The IDs of the media files to query. You can log on to the ApsaraVideo Media Processing console and obtain the IDs by choosing <strong>Media Management</strong> &gt; <strong>Media List</strong>. Separate multiple IDs with commas (,). You can query up to 10 media files at a time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

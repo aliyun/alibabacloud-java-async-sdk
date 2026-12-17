@@ -93,7 +93,7 @@ public class QueryTraceExtractJobResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -101,7 +101,10 @@ public class QueryTraceExtractJobResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The returned message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ok</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -120,7 +123,10 @@ public class QueryTraceExtractJobResponseBody extends TeaModel {
         }
 
         /**
-         * StatusCode.
+         * <p>The status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder statusCode(Long statusCode) {
             this.statusCode = statusCode;
@@ -173,7 +179,10 @@ public class QueryTraceExtractJobResponseBody extends TeaModel {
             } 
 
             /**
-             * Trace.
+             * <p>The tracing watermark information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example water mark</p>
              */
             public Builder trace(String trace) {
                 this.trace = trace;

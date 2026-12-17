@@ -75,7 +75,7 @@ public class AddPipelineResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>CFEA608A-5A1C-4C83-A54B-6197BC250D23</p>
@@ -170,7 +170,7 @@ public class AddPipelineResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The tag string.</p>
+             * <p>The MSMQ label.</p>
              * 
              * <strong>example:</strong>
              * <p>mts-test</p>
@@ -181,7 +181,7 @@ public class AddPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The queue of messages that are received.</p>
+             * <p>The MSMQ topic.</p>
              * 
              * <strong>example:</strong>
              * <p>example1</p>
@@ -365,7 +365,7 @@ public class AddPipelineResponseBody extends TeaModel {
              * <p>The name of the MPS queue.</p>
              * 
              * <strong>example:</strong>
-             * <p>Media Fingerprint</p>
+             * <p>Video DNA</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -373,7 +373,7 @@ public class AddPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The MNS configuration.</p>
+             * <p>The MNS notification configuration.</p>
              */
             public Builder notifyConfig(NotifyConfig notifyConfig) {
                 this.notifyConfig = notifyConfig;
@@ -381,7 +381,7 @@ public class AddPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota that is allocated to the MPS queue.</p>
+             * <p>The quota allocation of the MPS queue.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -425,10 +425,10 @@ public class AddPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the MPS queue.</p>
+             * <p>The status of the MPS queue. Valid values:</p>
              * <ul>
-             * <li>Active: The MPS queue is active. The jobs in the MPS queue are scheduled and transcoded by MPS.</li>
-             * <li>Paused: The MPS queue is paused. Jobs in the MPS queue are no longer scheduled for transcoding by MPS. All of the jobs in the MPS queue remain in the Submitted state. Jobs that are being transcoded are not affected.</li>
+             * <li>Active: Jobs in the MPS queue are scheduled and executed by ApsaraVideo Media Processing.</li>
+             * <li>Paused: The MPS queue is paused. Jobs are no longer scheduled and executed by ApsaraVideo Media Processing. All jobs in the MPS queue remain in the submitted state. Jobs that are already being transcoded continue to be transcoded and are not affected.</li>
              * </ul>
              * 
              * <strong>example:</strong>

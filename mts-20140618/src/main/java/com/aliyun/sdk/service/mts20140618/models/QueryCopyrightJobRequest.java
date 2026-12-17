@@ -129,7 +129,10 @@ public class QueryCopyrightJobRequest extends Request {
         } 
 
         /**
-         * CreateTimeEnd.
+         * <p>The end creation time, in the UNIX timestamp format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1627357325</p>
          */
         public Builder createTimeEnd(Long createTimeEnd) {
             this.putQueryParameter("CreateTimeEnd", createTimeEnd);
@@ -138,7 +141,10 @@ public class QueryCopyrightJobRequest extends Request {
         }
 
         /**
-         * CreateTimeStart.
+         * <p>The start creation time, in the UNIX timestamp format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1627357322</p>
          */
         public Builder createTimeStart(Long createTimeStart) {
             this.putQueryParameter("CreateTimeStart", createTimeStart);
@@ -147,7 +153,10 @@ public class QueryCopyrightJobRequest extends Request {
         }
 
         /**
-         * JobId.
+         * <p>The job ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2a0697e35a7342859f733a9190c4****</p>
          */
         public Builder jobId(String jobId) {
             this.putQueryParameter("JobId", jobId);
@@ -156,7 +165,10 @@ public class QueryCopyrightJobRequest extends Request {
         }
 
         /**
-         * Level.
+         * <p>The watermark level, which indicates the embedding channel. Valid values: 0 (u channel), 1 (uv channels), and 2 (yuv channels).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder level(Long level) {
             this.putQueryParameter("Level", level);
@@ -165,7 +177,10 @@ public class QueryCopyrightJobRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder pageNumber(Long pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -174,7 +189,10 @@ public class QueryCopyrightJobRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageSize(Long pageSize) {
             this.putQueryParameter("PageSize", pageSize);

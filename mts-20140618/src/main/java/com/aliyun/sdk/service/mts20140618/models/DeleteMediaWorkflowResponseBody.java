@@ -67,7 +67,7 @@ public class DeleteMediaWorkflowResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the media workflow.</p>
+         * <p>The detailed information about the media workflow.</p>
          */
         public Builder mediaWorkflow(MediaWorkflow mediaWorkflow) {
             this.mediaWorkflow = mediaWorkflow;
@@ -75,7 +75,7 @@ public class DeleteMediaWorkflowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>7D752035-97DA-54E5-88E2-E8405EEA4394</p>
@@ -183,7 +183,7 @@ public class DeleteMediaWorkflowResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the media workflow was created.</p>
+             * <p>The time when the media workflow was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2016-04-01T05:29:37Z</p>
@@ -194,7 +194,7 @@ public class DeleteMediaWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the media workflow that is deleted.</p>
+             * <p>The ID of the deleted media workflow.</p>
              * 
              * <strong>example:</strong>
              * <p>93ab850b4f6f44eab54b6e9181d4****</p>
@@ -205,7 +205,7 @@ public class DeleteMediaWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the media workflow that is deleted.</p>
+             * <p>The name of the deleted media workflow.</p>
              * 
              * <strong>example:</strong>
              * <p>example-mediaworkflow-****</p>
@@ -216,7 +216,7 @@ public class DeleteMediaWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the media workflow. The value is <strong>Deleted</strong>.</p>
+             * <p>The state of the media workflow. The value is <strong>Deleted</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>Deleted</p>

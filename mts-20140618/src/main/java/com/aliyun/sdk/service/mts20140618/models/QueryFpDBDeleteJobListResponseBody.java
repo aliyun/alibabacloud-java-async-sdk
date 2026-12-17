@@ -80,7 +80,7 @@ public class QueryFpDBDeleteJobListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The jobs of deleting a media fingerprint library. For more information, see the &quot;FpDBDeleteJob&quot; section of the <a href="https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/datatypes">Data types</a> topic.</p>
+         * FpDBDeleteJobList.
          */
         public Builder fpDBDeleteJobList(FpDBDeleteJobList fpDBDeleteJobList) {
             this.fpDBDeleteJobList = fpDBDeleteJobList;
@@ -88,7 +88,7 @@ public class QueryFpDBDeleteJobListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The IDs of the jobs that do not exist.</p>
+         * NonExistIds.
          */
         public Builder nonExistIds(NonExistIds nonExistIds) {
             this.nonExistIds = nonExistIds;
@@ -269,10 +269,7 @@ public class QueryFpDBDeleteJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code returned if the job fails. This parameter is not returned if the job is successful.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>ServiceUnavailable</p>
+             * Code.
              */
             public Builder code(String code) {
                 this.code = code;
@@ -280,10 +277,7 @@ public class QueryFpDBDeleteJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2020-06-30T00:33:18Z</p>
+             * CreationTime.
              */
             public Builder creationTime(String creationTime) {
                 this.creationTime = creationTime;
@@ -291,10 +285,7 @@ public class QueryFpDBDeleteJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the operation.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Purge</p>
+             * DelType.
              */
             public Builder delType(String delType) {
                 this.delType = delType;
@@ -302,10 +293,7 @@ public class QueryFpDBDeleteJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job was complete.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2020-06-30T00:34:02Z</p>
+             * FinishTime.
              */
             public Builder finishTime(String finishTime) {
                 this.finishTime = finishTime;
@@ -313,10 +301,7 @@ public class QueryFpDBDeleteJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the media fingerprint library.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>88c6ca184c0e47098a5b665e2a12****</p>
+             * FpDBId.
              */
             public Builder fpDBId(String fpDBId) {
                 this.fpDBId = fpDBId;
@@ -324,10 +309,7 @@ public class QueryFpDBDeleteJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the job.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>25bacf2824614bcf9273dc0744db****</p>
+             * Id.
              */
             public Builder id(String id) {
                 this.id = id;
@@ -335,10 +317,7 @@ public class QueryFpDBDeleteJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned if the job fails. This parameter is not returned if the job is successful.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>The request has failed due to a temporary failure of the server.</p>
+             * Message.
              */
             public Builder message(String message) {
                 this.message = message;
@@ -346,10 +325,7 @@ public class QueryFpDBDeleteJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the ApsaraVideo Media Processing (MPS) queue to which the job was submitted.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>fb712a6890464059b1b2ea7c8647****</p>
+             * PipelineId.
              */
             public Builder pipelineId(String pipelineId) {
                 this.pipelineId = pipelineId;
@@ -357,16 +333,7 @@ public class QueryFpDBDeleteJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the job. Valid values:</p>
-             * <ul>
-             * <li><strong>Queuing</strong>: The job is waiting in the queue.</li>
-             * <li><strong>Analysing</strong>: The job is in progress.</li>
-             * <li><strong>Success</strong>: The job is successful.</li>
-             * <li><strong>Fail</strong>: The job fails.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Success</p>
+             * Status.
              */
             public Builder status(String status) {
                 this.status = status;
@@ -374,10 +341,7 @@ public class QueryFpDBDeleteJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user-defined data.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example data</p>
+             * UserData.
              */
             public Builder userData(String userData) {
                 this.userData = userData;

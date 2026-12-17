@@ -93,7 +93,7 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -101,7 +101,10 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The returned message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ok</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -120,7 +123,10 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
         }
 
         /**
-         * StatusCode.
+         * <p>The status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder statusCode(Long statusCode) {
             this.statusCode = statusCode;
@@ -277,7 +283,10 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
             } 
 
             /**
-             * GmtCreate.
+             * <p>The creation time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1627357322</p>
              */
             public Builder gmtCreate(Long gmtCreate) {
                 this.gmtCreate = gmtCreate;
@@ -285,7 +294,10 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
             }
 
             /**
-             * GmtModified.
+             * <p>The update time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1627357327</p>
              */
             public Builder gmtModified(Long gmtModified) {
                 this.gmtModified = gmtModified;
@@ -293,7 +305,10 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
             }
 
             /**
-             * JobId.
+             * <p>The job ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>88c6ca184c0e47098a5b665e2a12****</p>
              */
             public Builder jobId(String jobId) {
                 this.jobId = jobId;
@@ -301,7 +316,10 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
             }
 
             /**
-             * MediaId.
+             * <p>The media ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>437bd2b516ffda105d07b12a9a82****</p>
              */
             public Builder mediaId(String mediaId) {
                 this.mediaId = mediaId;
@@ -309,7 +327,10 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
             }
 
             /**
-             * Output.
+             * <p>The watermarked video output.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Bucket&quot;:&quot;ivison-test&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;out.mp4&quot;}</p>
              */
             public Builder output(String output) {
                 this.output = output;
@@ -317,7 +338,10 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>success</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -325,7 +349,10 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
             }
 
             /**
-             * Trace.
+             * <p>The watermark information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>T-Head Semiconductor(Shanghai)</p>
              */
             public Builder trace(String trace) {
                 this.trace = trace;
@@ -333,7 +360,10 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
             }
 
             /**
-             * UserData.
+             * <p>The user data.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123</p>
              */
             public Builder userData(String userData) {
                 this.userData = userData;
@@ -341,7 +371,10 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
             }
 
             /**
-             * UserId.
+             * <p>The user ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>13466****</p>
              */
             public Builder userId(Long userId) {
                 this.userId = userId;

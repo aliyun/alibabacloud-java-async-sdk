@@ -116,7 +116,7 @@ public class DeleteMediaWorkflowRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the media workflow that you want to delete. To obtain the ID of the media workflow, you can log on to the <strong>ApsaraVideo Media Processing (MPS) console</strong> and choose <strong>Workflows</strong> &gt; <strong>Workflow Settings</strong> in the left-side navigation pane.</p>
+         * <p>The ID of the media workflow to be deleted. You can obtain the ID by choosing <strong>MPS console</strong> &gt; <strong>Workflows</strong> &gt; <strong>Workflow settings</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

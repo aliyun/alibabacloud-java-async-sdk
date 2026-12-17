@@ -80,7 +80,7 @@ public class ListFpShotDBResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The media fingerprint libraries.</p>
+         * FpShotDBList.
          */
         public Builder fpShotDBList(FpShotDBList fpShotDBList) {
             this.fpShotDBList = fpShotDBList;
@@ -88,7 +88,7 @@ public class ListFpShotDBResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The IDs of the media fingerprint libraries that do not exist.</p>
+         * NonExistIds.
          */
         public Builder nonExistIds(NonExistIds nonExistIds) {
             this.nonExistIds = nonExistIds;
@@ -96,7 +96,7 @@ public class ListFpShotDBResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>25818875-5F78-4A13-BEF6-D7393642CA58</p>
@@ -204,10 +204,7 @@ public class ListFpShotDBResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the media fingerprint library.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>The library is a text fingerprint library.</p>
+             * Description.
              */
             public Builder description(String description) {
                 this.description = description;
@@ -215,10 +212,7 @@ public class ListFpShotDBResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the media fingerprint library.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>88c6ca184c0e47098a5b665e2a12****</p>
+             * FpDBId.
              */
             public Builder fpDBId(String fpDBId) {
                 this.fpDBId = fpDBId;
@@ -226,10 +220,7 @@ public class ListFpShotDBResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model ID of the media fingerprint library. A value of <strong>11</strong> indicates that the library is a text fingerprint library. A value of <strong>12</strong> indicates that the library is a video fingerprint library. A value of <strong>13</strong> indicates that the library is an audio fingerprint library. A value of <strong>14</strong> indicates that the library is an image fingerprint library.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>11</p>
+             * ModelId.
              */
             public Builder modelId(Integer modelId) {
                 this.modelId = modelId;
@@ -237,10 +228,7 @@ public class ListFpShotDBResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the media fingerprint library.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test-****</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -248,16 +236,7 @@ public class ListFpShotDBResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the media fingerprint library. Default value: <strong>offline</strong>. ****Valid values:</p>
-             * <ul>
-             * <li><strong>offline</strong>: The media fingerprint library is offline.</li>
-             * <li><strong>active</strong>: The media fingerprint library is online.</li>
-             * <li><strong>paused</strong>: The media fingerprint library is paused.</li>
-             * <li><strong>deleted</strong>: The media fingerprint library is deleted.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>active</p>
+             * Status.
              */
             public Builder status(String status) {
                 this.status = status;

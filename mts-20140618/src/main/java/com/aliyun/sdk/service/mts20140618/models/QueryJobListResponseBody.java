@@ -80,7 +80,7 @@ public class QueryJobListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The transcoding jobs.</p>
+         * JobList.
          */
         public Builder jobList(JobList jobList) {
             this.jobList = jobList;
@@ -88,7 +88,7 @@ public class QueryJobListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of nonexistent job IDs. If all queried job IDs exist, the response does not contain this parameter.</p>
+         * NonExistJobIds.
          */
         public Builder nonExistJobIds(NonExistJobIds nonExistJobIds) {
             this.nonExistJobIds = nonExistJobIds;
@@ -96,7 +96,7 @@ public class QueryJobListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>197ADF44-104C-514C-9F92-D8924CB34E2A</p>
@@ -178,10 +178,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the OSS bucket in which the input file is stored.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>exampleBucket</p>
+             * Bucket.
              */
             public Builder bucket(String bucket) {
                 this.bucket = bucket;
@@ -189,10 +186,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS region in which the input file resides.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>oss-cn-shanghai</p>
+             * Location.
              */
             public Builder location(String location) {
                 this.location = location;
@@ -200,10 +194,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the OSS object that is used as the input file.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>video_01.mp4</p>
+             * Object.
              */
             public Builder object(String object) {
                 this.object = object;
@@ -283,10 +274,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code returned if the job failed. This parameter is not returned if the job was successful.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>InvalidParameter.ResourceNotFound</p>
+             * ErrorCode.
              */
             public Builder errorCode(String errorCode) {
                 this.errorCode = errorCode;
@@ -294,10 +282,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned if the job failed. This parameter is not returned if the job was successful.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>The resource operated “%s” cannot be found.</p>
+             * ErrorMessage.
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;
@@ -305,10 +290,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the message returned if the job was successful.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>123</p>
+             * MessageId.
              */
             public Builder messageId(String messageId) {
                 this.messageId = messageId;
@@ -375,10 +357,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The volume adjustment range. Default value: -20. Unit: dB.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>-20</p>
+             * Level.
              */
             public Builder level(String level) {
                 this.level = level;
@@ -386,15 +365,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The method that is used to adjust the volume. Valid values:</p>
-             * <ul>
-             * <li><strong>auto</strong></li>
-             * <li><strong>dynamic</strong></li>
-             * <li><strong>linear</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>auto</p>
+             * Method.
              */
             public Builder method(String method) {
                 this.method = method;
@@ -526,14 +497,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The audio bitrate of the output file.</p>
-             * <ul>
-             * <li>Unit: Kbit/s.</li>
-             * <li>Default value: <strong>128</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>128</p>
+             * Bitrate.
              */
             public Builder bitrate(String bitrate) {
                 this.bitrate = bitrate;
@@ -541,14 +505,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of sound channels.</p>
-             * <ul>
-             * <li>Valid values: 1, 2, 3, 4, 5, 6, 7, and 8.</li>
-             * <li>Default value: <strong>2</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * Channels.
              */
             public Builder channels(String channels) {
                 this.channels = channels;
@@ -556,14 +513,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The audio codec.</p>
-             * <ul>
-             * <li>Valid values: aac, mp3, vorbis, and flac.</li>
-             * <li>Default value: <strong>aac</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>aac</p>
+             * Codec.
              */
             public Builder codec(String codec) {
                 this.codec = codec;
@@ -571,10 +521,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The codec profile of the audio. Valid values when the value of Codec is aac: aaclow, aache, aachev2, aacld, and aaceld.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>aaclow</p>
+             * Profile.
              */
             public Builder profile(String profile) {
                 this.profile = profile;
@@ -582,10 +529,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The level of quality control on the audio.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>15</p>
+             * Qscale.
              */
             public Builder qscale(String qscale) {
                 this.qscale = qscale;
@@ -593,18 +537,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sampling rate.</p>
-             * <ul>
-             * <li>Valid values: 22050, 32000, 44100, 48000, and 96000.</li>
-             * <li>Unit: Hz.</li>
-             * <li>Default value: 44100.</li>
-             * </ul>
-             * <blockquote>
-             * <p> If the video container format is FLV and the audio codec is MP3, the value of this parameter cannot be 32000, 48000, or 96000. If the audio codec is MP3, the value of this parameter cannot be 96000.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>44100</p>
+             * Samplerate.
              */
             public Builder samplerate(String samplerate) {
                 this.samplerate = samplerate;
@@ -612,7 +545,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The volume configurations.</p>
+             * Volume.
              */
             public Builder volume(Volume volume) {
                 this.volume = volume;
@@ -679,19 +612,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The duration of the clip.</p>
-             * <ul>
-             * <li>Format: <code>hh:mm:ss[.SSS]</code>.</li>
-             * <li>Example: 01:00:59.999.</li>
-             * </ul>
-             * <p>Or</p>
-             * <ul>
-             * <li>Format: <code>sssss[.SSS]</code>.</li>
-             * <li>Example: 32000.23.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>01:00:59.999</p>
+             * Duration.
              */
             public Builder duration(String duration) {
                 this.duration = duration;
@@ -699,19 +620,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The point in time when the clip starts.</p>
-             * <ul>
-             * <li>Format: <code>hh:mm:ss[.SSS]</code>.</li>
-             * <li>Example: 01:59:59.999.</li>
-             * </ul>
-             * <p>Or</p>
-             * <ul>
-             * <li>Format: <code>sssss[.SSS]</code>.</li>
-             * <li>Example: 32000.23.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>01:59:59.999</p>
+             * Seek.
              */
             public Builder seek(String seek) {
                 this.seek = seek;
@@ -765,7 +674,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time span of the clip.</p>
+             * TimeSpan.
              */
             public Builder timeSpan(TimeSpan timeSpan) {
                 this.timeSpan = timeSpan;
@@ -819,18 +728,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The container format.</p>
-             * <ul>
-             * <li>Default value: mp4.</li>
-             * <li>Video formats include FLV, MP4, HLS (M3U8 + TS), and MPEG-DASH (MPD + fMP4).</li>
-             * <li>Audio formats include MP3, MP4, Ogg, FLAC, and M4A.</li>
-             * <li>Image formats include GIF and WebP. If the container format is GIF, the video codec must be GIF.</li>
-             * <li>If the container format is WebP, the video codec must be WebP.</li>
-             * <li>If the container format is FLV, the video codec cannot be H.265.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>mp4</p>
+             * Format.
              */
             public Builder format(String format) {
                 this.format = format;
@@ -949,10 +847,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The encryption ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>31fa3c9ca8134f9cec2b4b0b0f78****</p>
+             * Id.
              */
             public Builder id(String id) {
                 this.id = id;
@@ -960,10 +855,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key that is used to encrypt the video.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>encryptionkey128</p>
+             * Key.
              */
             public Builder key(String key) {
                 this.key = key;
@@ -971,13 +863,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key encryption method. Valid values: Base64 and KMS.</p>
-             * <blockquote>
-             * <p> For example, if the key is <code>encryptionkey128</code>, the key can be encrypted as <code>Base64(&quot;encryptionkey128&quot;)</code> or <code>KMS(Base64(&quot;encryptionkey128&quot;)</code> depending on the encryption method used.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>Base64</p>
+             * KeyType.
              */
             public Builder keyType(String keyType) {
                 this.keyType = keyType;
@@ -985,10 +871,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL that is used to request the key. The URL is Base64-encoded.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="https://1161758785*****.cn-shanghai.fc.aliyuncs.com/2016-08-15/proxy/HLS-decyptServer/decyptServer/">https://1161758785*****.cn-shanghai.fc.aliyuncs.com/2016-08-15/proxy/HLS-decyptServer/decyptServer/</a></p>
+             * KeyUri.
              */
             public Builder keyUri(String keyUri) {
                 this.keyUri = keyUri;
@@ -996,10 +879,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of unencrypted frames at the beginning of the video. Leaving these frames unencrypted enables video playback to quickly start.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3</p>
+             * SkipCnt.
              */
             public Builder skipCnt(String skipCnt) {
                 this.skipCnt = skipCnt;
@@ -1007,10 +887,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encryption type. Only <strong>hls-aes-128</strong> may be returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>hls-aes-128</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -1077,14 +954,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the output of the MD5 value of the TS file is supported in the M3U8 file. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * Md5Support.
              */
             public Builder md5Support(Boolean md5Support) {
                 this.md5Support = md5Support;
@@ -1092,14 +962,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the output of the size of the TS file is supported in the M3U8 file. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * SizeSupport.
              */
             public Builder sizeSupport(Boolean sizeSupport) {
                 this.sizeSupport = sizeSupport;
@@ -1153,7 +1016,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The non-standard support configurations for TS files. The value is a JSON object. For more information, see the TS section of the <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a> topic.</p>
+             * TS.
              */
             public Builder ts(Ts ts) {
                 this.ts = ts;
@@ -1246,14 +1109,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The duration of the clip.</p>
-             * <ul>
-             * <li>Format: <code>hh:mm:ss[.SSS]</code> or <code>sssss[.SSS]</code>.</li>
-             * <li>Examples: 01:59:59.999 and 32000.23.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>01:59:59.999</p>
+             * Duration.
              */
             public Builder duration(String duration) {
                 this.duration = duration;
@@ -1261,14 +1117,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS URL of the clip.</p>
-             * <ul>
-             * <li>Example: <code>http://example-bucket-.oss-cn-hangzhou.aliyuncs.com/example-object.flv</code>.</li>
-             * <li>The object must be URL-encoded by using the UTF-8 standard. For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding</a>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="http://example-bucket.oss-cn-hangzhou.aliyuncs.com/example-object.flv">http://example-bucket.oss-cn-hangzhou.aliyuncs.com/example-object.flv</a></p>
+             * MergeURL.
              */
             public Builder mergeURL(String mergeURL) {
                 this.mergeURL = mergeURL;
@@ -1276,10 +1125,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud Resource Name (ARN) of the Resource Access Management (RAM) role used for delegated authorization.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>acs:ram::<your uid>:role/<your role name></p>
+             * RoleArn.
              */
             public Builder roleArn(String roleArn) {
                 this.roleArn = roleArn;
@@ -1287,14 +1133,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start point in time of the clip.</p>
-             * <ul>
-             * <li>Format: <code>hh:mm:ss[.SSS]</code> or <code>sssss[.SSS]</code>.</li>
-             * <li>Examples: 01:59:59.999 and 32000.23.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>01:59:59.999</p>
+             * Start.
              */
             public Builder start(String start) {
                 this.start = start;
@@ -1493,10 +1332,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code returned if high-speed transcoding is not enabled.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Boost.NotNeedSpeed</p>
+             * Code.
              */
             public Builder code(String code) {
                 this.code = code;
@@ -1504,10 +1340,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The downgrade policy if high-speed transcoding is not supported.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>NormalSpeed</p>
+             * DowngradePolicy.
              */
             public Builder downgradePolicy(String downgradePolicy) {
                 this.downgradePolicy = downgradePolicy;
@@ -1515,10 +1348,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration of the output video.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>21.0</p>
+             * Duration.
              */
             public Builder duration(Double duration) {
                 this.duration = duration;
@@ -1526,10 +1356,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether high-speed transcoding is enabled.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * Enable.
              */
             public Builder enable(String enable) {
                 this.enable = enable;
@@ -1537,10 +1364,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned if high-speed transcoding is not enabled.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>success</p>
+             * Message.
              */
             public Builder message(String message) {
                 this.message = message;
@@ -1548,10 +1372,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual transcoding speed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>6.576886940181647</p>
+             * RealSpeed.
              */
             public Builder realSpeed(Double realSpeed) {
                 this.realSpeed = realSpeed;
@@ -1559,10 +1380,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The speed setting.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>30</p>
+             * SettingSpeed.
              */
             public Builder settingSpeed(Integer settingSpeed) {
                 this.settingSpeed = settingSpeed;
@@ -1570,10 +1388,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of time consumed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3.193</p>
+             * TimeCost.
              */
             public Builder timeCost(Double timeCost) {
                 this.timeCost = timeCost;
@@ -1666,10 +1481,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The color dithering algorithm of the palette. Valid values: sierra and bayer.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>bayer</p>
+             * DitherMode.
              */
             public Builder ditherMode(String ditherMode) {
                 this.ditherMode = ditherMode;
@@ -1677,10 +1489,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration for which the final frame is paused. Unit: centisecond.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * FinalDelay.
              */
             public Builder finalDelay(String finalDelay) {
                 this.finalDelay = finalDelay;
@@ -1688,14 +1497,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a custom palette is used. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsCustomPalette.
              */
             public Builder isCustomPalette(String isCustomPalette) {
                 this.isCustomPalette = isCustomPalette;
@@ -1703,10 +1505,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The loop count.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * Loop.
              */
             public Builder loop(String loop) {
                 this.loop = loop;
@@ -1760,10 +1559,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The segment length. Unit: seconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>20</p>
+             * Duration.
              */
             public Builder duration(String duration) {
                 this.duration = duration;
@@ -1817,10 +1613,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The loop count.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * Loop.
              */
             public Builder loop(String loop) {
                 this.loop = loop;
@@ -1900,7 +1693,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The transmuxing configurations for GIF.</p>
+             * Gif.
              */
             public Builder gif(Gif gif) {
                 this.gif = gif;
@@ -1908,7 +1701,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The segment configurations. The value is a JSON object.</p>
+             * Segment.
              */
             public Builder segment(Segment segment) {
                 this.segment = segment;
@@ -1916,7 +1709,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The transmuxing configurations for WebP.</p>
+             * Webp.
              */
             public Builder webp(Webp webp) {
                 this.webp = webp;
@@ -2009,16 +1802,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The height of the opening part.</p>
-             * <ul>
-             * <li>Valid values: values in the range of (0,4096), -1, and full.</li>
-             * <li>A value of -1 indicates that the original height of the opening part is retained.</li>
-             * <li>A value of full indicates that the height of the opening part equals the height of the main part.</li>
-             * <li>Default value: <strong>-1</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>-1</p>
+             * Height.
              */
             public Builder height(String height) {
                 this.height = height;
@@ -2026,15 +1810,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of time after which the opening part is played.</p>
-             * <ul>
-             * <li>The value starts from 0.</li>
-             * <li>Unit: seconds.</li>
-             * <li>Default value: <strong>0</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * Start.
              */
             public Builder start(String start) {
                 this.start = start;
@@ -2042,16 +1818,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width of the opening part.</p>
-             * <ul>
-             * <li>Valid values: values in the range of (0,4096), -1, and full.</li>
-             * <li>A value of -1 indicates that the original width of the opening part is retained.</li>
-             * <li>A value of full indicates that the width of the opening part equals the width of the main part.</li>
-             * <li>Default value: <strong>-1</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>-1</p>
+             * Width.
              */
             public Builder width(String width) {
                 this.width = width;
@@ -2059,10 +1826,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS URL of the opening part.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="http://example.oss-cn-shanghai.aliyuncs.com/t5.mp4">http://example.oss-cn-shanghai.aliyuncs.com/t5.mp4</a></p>
+             * openUrl.
              */
             public Builder openUrl(String openUrl) {
                 this.openUrl = openUrl;
@@ -2209,10 +1973,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the OSS bucket in which the output caption is stored.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>exampleBucket</p>
+             * Bucket.
              */
             public Builder bucket(String bucket) {
                 this.bucket = bucket;
@@ -2220,10 +1981,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS region in which the output caption resides.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>oss-cn-hangzhou</p>
+             * Location.
              */
             public Builder location(String location) {
                 this.location = location;
@@ -2231,10 +1989,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the OSS object that is used as the output caption.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example.flv</p>
+             * Object.
              */
             public Builder object(String object) {
                 this.object = object;
@@ -2242,10 +1997,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ARN of the RAM role used for delegated authorization.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>acs:ram::<your uid>:role/<your role name></p>
+             * RoleArn.
              */
             public Builder roleArn(String roleArn) {
                 this.roleArn = roleArn;
@@ -2338,10 +2090,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The video track. Format: <code>0:{Stream}:{Stream sequence number}</code>, which is <code>0:v:{video_index}</code>. The value of Stream is v, which indicates a video stream. The sequence number is the index of the video stream in the list and starts from 0.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0:v:0</p>
+             * Map.
              */
             public Builder map(String map) {
                 this.map = map;
@@ -2349,10 +2098,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned if the job failed to be created. This parameter is not returned if the job was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>The specified parameter “%s” cannot be null.</p>
+             * Message.
              */
             public Builder message(String message) {
                 this.message = message;
@@ -2360,7 +2106,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the output caption.</p>
+             * OutSubtitleFile.
              */
             public Builder outSubtitleFile(OutSubtitleFile outSubtitleFile) {
                 this.outSubtitleFile = outSubtitleFile;
@@ -2368,14 +2114,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the job was successful. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: The job was successful.</li>
-             * <li><strong>false</strong>: The job failed.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * Success.
              */
             public Builder success(Boolean success) {
                 this.success = success;
@@ -2522,10 +2261,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the OSS bucket in which the output file is stored.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example-bucket</p>
+             * Bucket.
              */
             public Builder bucket(String bucket) {
                 this.bucket = bucket;
@@ -2533,10 +2269,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS region in which the output file resides.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>oss-cn-hangzhou</p>
+             * Location.
              */
             public Builder location(String location) {
                 this.location = location;
@@ -2544,10 +2277,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the OSS object that is used as the output file.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example-output.flv</p>
+             * Object.
              */
             public Builder object(String object) {
                 this.object = object;
@@ -2555,10 +2285,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ARN of the RAM role used for delegated authorization.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>acs:ram::<your uid>:role/<your role name></p>
+             * RoleArn.
              */
             public Builder roleArn(String roleArn) {
                 this.roleArn = roleArn;
@@ -2703,10 +2430,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The total bitrate.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>490.784</p>
+             * Bitrate.
              */
             public Builder bitrate(String bitrate) {
                 this.bitrate = bitrate;
@@ -2714,10 +2438,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total duration.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>17.234000</p>
+             * Duration.
              */
             public Builder duration(String duration) {
                 this.duration = duration;
@@ -2725,10 +2446,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The full name of the container format.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>QuickTime / MOV</p>
+             * FormatLongName.
              */
             public Builder formatLongName(String formatLongName) {
                 this.formatLongName = formatLongName;
@@ -2736,10 +2454,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The short name of the container format. Valid values: mov, mp4, m4a, 3gp, 3g2, and mj2.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mov</p>
+             * FormatName.
              */
             public Builder formatName(String formatName) {
                 this.formatName = formatName;
@@ -2747,10 +2462,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of program streams.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * NumPrograms.
              */
             public Builder numPrograms(String numPrograms) {
                 this.numPrograms = numPrograms;
@@ -2758,10 +2470,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of media streams.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * NumStreams.
              */
             public Builder numStreams(String numStreams) {
                 this.numStreams = numStreams;
@@ -2769,10 +2478,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the media file.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1057273</p>
+             * Size.
              */
             public Builder size(String size) {
                 this.size = size;
@@ -2780,10 +2486,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>-0.064000</p>
+             * StartTime.
              */
             public Builder startTime(String startTime) {
                 this.startTime = startTime;
@@ -2837,10 +2540,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The keyword.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example</p>
+             * Source.
              */
             public Builder source(String source) {
                 this.source = source;
@@ -3143,10 +2843,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The bitrate of the audio stream.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>64.136</p>
+             * Bitrate.
              */
             public Builder bitrate(String bitrate) {
                 this.bitrate = bitrate;
@@ -3154,10 +2851,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The output layout of the sound channels.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mono</p>
+             * ChannelLayout.
              */
             public Builder channelLayout(String channelLayout) {
                 this.channelLayout = channelLayout;
@@ -3165,10 +2859,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of sound channels.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * Channels.
              */
             public Builder channels(String channels) {
                 this.channels = channels;
@@ -3176,10 +2867,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The full name of the codec.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>AAC (Advanced Audio Coding)</p>
+             * CodecLongName.
              */
             public Builder codecLongName(String codecLongName) {
                 this.codecLongName = codecLongName;
@@ -3187,10 +2875,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The short name of the codec.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>aac</p>
+             * CodecName.
              */
             public Builder codecName(String codecName) {
                 this.codecName = codecName;
@@ -3198,10 +2883,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag of the codec.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0x6134706d</p>
+             * CodecTag.
              */
             public Builder codecTag(String codecTag) {
                 this.codecTag = codecTag;
@@ -3209,10 +2891,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag string of the codec.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mp4</p>
+             * CodecTagString.
              */
             public Builder codecTagString(String codecTagString) {
                 this.codecTagString = codecTagString;
@@ -3220,10 +2899,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The codec time base.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1/32000</p>
+             * CodecTimeBase.
              */
             public Builder codecTimeBase(String codecTimeBase) {
                 this.codecTimeBase = codecTimeBase;
@@ -3231,10 +2907,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration of the audio stream.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>17.223562</p>
+             * Duration.
              */
             public Builder duration(String duration) {
                 this.duration = duration;
@@ -3242,10 +2915,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sequence number of the audio stream. The value indicates the position of the audio stream in all audio streams.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * Index.
              */
             public Builder index(String index) {
                 this.index = index;
@@ -3253,10 +2923,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The language of the audio stream. For more information, see <a href="https://www.ffmpeg.org/ffmpeg-all.html#Metadata">FFmpeg documentation</a> and <a href="https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes">ISO 639</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>und</p>
+             * Lang.
              */
             public Builder lang(String lang) {
                 this.lang = lang;
@@ -3264,10 +2931,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of frames.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>50</p>
+             * NumFrames.
              */
             public Builder numFrames(String numFrames) {
                 this.numFrames = numFrames;
@@ -3275,10 +2939,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sampling format.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>fltp</p>
+             * SampleFmt.
              */
             public Builder sampleFmt(String sampleFmt) {
                 this.sampleFmt = sampleFmt;
@@ -3286,10 +2947,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sampling rate.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>32000</p>
+             * Samplerate.
              */
             public Builder samplerate(String samplerate) {
                 this.samplerate = samplerate;
@@ -3297,10 +2955,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0.064000</p>
+             * StartTime.
              */
             public Builder startTime(String startTime) {
                 this.startTime = startTime;
@@ -3308,10 +2963,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time base of the audio stream.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1/32000</p>
+             * Timebase.
              */
             public Builder timebase(String timebase) {
                 this.timebase = timebase;
@@ -3432,10 +3084,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The sequence number of the caption stream. The value indicates the position of the caption stream in all caption streams.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * Index.
              */
             public Builder index(String index) {
                 this.index = index;
@@ -3443,10 +3092,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The language of the caption stream. For more information, see <a href="https://www.ffmpeg.org/ffmpeg-all.html#Metadata">FFmpeg documentation</a> and <a href="https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes">ISO 639</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>eng</p>
+             * Lang.
              */
             public Builder lang(String lang) {
                 this.lang = lang;
@@ -3580,10 +3226,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The average bitrate.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>300</p>
+             * AvgBitrate.
              */
             public Builder avgBitrate(String avgBitrate) {
                 this.avgBitrate = avgBitrate;
@@ -3591,10 +3234,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum bandwidth that was consumed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10</p>
+             * CostBandwidth.
              */
             public Builder costBandwidth(String costBandwidth) {
                 this.costBandwidth = costBandwidth;
@@ -3602,10 +3242,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of time consumed to preload the video stream.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>8</p>
+             * PreloadTime.
              */
             public Builder preloadTime(String preloadTime) {
                 this.preloadTime = preloadTime;
@@ -3984,10 +3621,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The average frame rate of the video stream.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>30.0</p>
+             * AvgFPS.
              */
             public Builder avgFPS(String avgFPS) {
                 this.avgFPS = avgFPS;
@@ -3995,10 +3629,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video bitrate.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>421.117</p>
+             * Bitrate.
              */
             public Builder bitrate(String bitrate) {
                 this.bitrate = bitrate;
@@ -4006,10 +3637,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The full name of the codec.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</p>
+             * CodecLongName.
              */
             public Builder codecLongName(String codecLongName) {
                 this.codecLongName = codecLongName;
@@ -4017,10 +3645,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The short name of the codec.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>h264</p>
+             * CodecName.
              */
             public Builder codecName(String codecName) {
                 this.codecName = codecName;
@@ -4028,10 +3653,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag of the codec.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0x31637661</p>
+             * CodecTag.
              */
             public Builder codecTag(String codecTag) {
                 this.codecTag = codecTag;
@@ -4039,10 +3661,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag string of the codec.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>avc1</p>
+             * CodecTagString.
              */
             public Builder codecTagString(String codecTagString) {
                 this.codecTagString = codecTagString;
@@ -4050,10 +3669,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The codec time base.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1/60</p>
+             * CodecTimeBase.
              */
             public Builder codecTimeBase(String codecTimeBase) {
                 this.codecTimeBase = codecTimeBase;
@@ -4061,10 +3677,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display aspect ratio (DAR) of the video stream.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>9:16</p>
+             * Dar.
              */
             public Builder dar(String dar) {
                 this.dar = dar;
@@ -4072,10 +3685,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration of the video stream.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>17.233333</p>
+             * Duration.
              */
             public Builder duration(String duration) {
                 this.duration = duration;
@@ -4083,10 +3693,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The frame rate of the video stream.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>30.0</p>
+             * Fps.
              */
             public Builder fps(String fps) {
                 this.fps = fps;
@@ -4094,10 +3701,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the video stream contains bidirectional frames (B-frames).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * HasBFrames.
              */
             public Builder hasBFrames(String hasBFrames) {
                 this.hasBFrames = hasBFrames;
@@ -4105,10 +3709,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The height of the video stream in pixels.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1280</p>
+             * Height.
              */
             public Builder height(String height) {
                 this.height = height;
@@ -4116,10 +3717,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sequence number of the video stream. The value indicates the position of the video stream in all video streams.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * Index.
              */
             public Builder index(String index) {
                 this.index = index;
@@ -4127,10 +3725,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The language of the video stream. For more information, see <a href="https://www.ffmpeg.org/ffmpeg-all.html#Metadata">FFmpeg documentation</a> and <a href="https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes">ISO 639</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>eng</p>
+             * Lang.
              */
             public Builder lang(String lang) {
                 this.lang = lang;
@@ -4138,10 +3733,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The codec level.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>31</p>
+             * Level.
              */
             public Builder level(String level) {
                 this.level = level;
@@ -4149,7 +3741,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network bandwidth that was consumed.</p>
+             * NetworkCost.
              */
             public Builder networkCost(NetworkCost networkCost) {
                 this.networkCost = networkCost;
@@ -4157,10 +3749,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of frames.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>30</p>
+             * NumFrames.
              */
             public Builder numFrames(String numFrames) {
                 this.numFrames = numFrames;
@@ -4168,10 +3757,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pixel format of the video stream.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>yuv420p</p>
+             * PixFmt.
              */
             public Builder pixFmt(String pixFmt) {
                 this.pixFmt = pixFmt;
@@ -4179,10 +3765,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The codec profile.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>high</p>
+             * Profile.
              */
             public Builder profile(String profile) {
                 this.profile = profile;
@@ -4190,10 +3773,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sample aspect ratio (SAR) of the video stream.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1:1</p>
+             * Sar.
              */
             public Builder sar(String sar) {
                 this.sar = sar;
@@ -4201,10 +3781,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0.000000</p>
+             * StartTime.
              */
             public Builder startTime(String startTime) {
                 this.startTime = startTime;
@@ -4212,10 +3789,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time base of the video stream.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1/15360</p>
+             * Timebase.
              */
             public Builder timebase(String timebase) {
                 this.timebase = timebase;
@@ -4223,10 +3797,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width of the video stream in pixels.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>720</p>
+             * Width.
              */
             public Builder width(String width) {
                 this.width = width;
@@ -4234,10 +3805,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of binary bits used by each sample or pixel.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>8</p>
+             * bitsPerRawSample.
              */
             public Builder bitsPerRawSample(String bitsPerRawSample) {
                 this.bitsPerRawSample = bitsPerRawSample;
@@ -4245,10 +3813,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The primary colors.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>bt709</p>
+             * colorPrimaries.
              */
             public Builder colorPrimaries(String colorPrimaries) {
                 this.colorPrimaries = colorPrimaries;
@@ -4256,10 +3821,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The color transfer configuration.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>bt709</p>
+             * colorTransfer.
              */
             public Builder colorTransfer(String colorTransfer) {
                 this.colorTransfer = colorTransfer;
@@ -4393,7 +3955,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The audio streams.</p>
+             * AudioStreamList.
              */
             public Builder audioStreamList(AudioStreamList audioStreamList) {
                 this.audioStreamList = audioStreamList;
@@ -4401,7 +3963,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The caption streams.</p>
+             * SubtitleStreamList.
              */
             public Builder subtitleStreamList(SubtitleStreamList subtitleStreamList) {
                 this.subtitleStreamList = subtitleStreamList;
@@ -4409,7 +3971,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video streams.</p>
+             * VideoStreamList.
              */
             public Builder videoStreamList(VideoStreamList videoStreamList) {
                 this.videoStreamList = videoStreamList;
@@ -4593,10 +4155,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The video bitrate.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>490</p>
+             * Bitrate.
              */
             public Builder bitrate(String bitrate) {
                 this.bitrate = bitrate;
@@ -4604,10 +4163,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video duration.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>17</p>
+             * Duration.
              */
             public Builder duration(String duration) {
                 this.duration = duration;
@@ -4615,10 +4171,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video format.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mp4</p>
+             * FileFormat.
              */
             public Builder fileFormat(String fileFormat) {
                 this.fileFormat = fileFormat;
@@ -4634,10 +4187,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the media file.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1057273</p>
+             * FileSize.
              */
             public Builder fileSize(String fileSize) {
                 this.fileSize = fileSize;
@@ -4645,7 +4195,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The format information.</p>
+             * Format.
              */
             public Builder format(Format format) {
                 this.format = format;
@@ -4653,10 +4203,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The frame rate of the video.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>30</p>
+             * Fps.
              */
             public Builder fps(String fps) {
                 this.fps = fps;
@@ -4664,10 +4211,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video height.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1280</p>
+             * Height.
              */
             public Builder height(String height) {
                 this.height = height;
@@ -4675,7 +4219,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The non-engine layer keywords.</p>
+             * SourceLogos.
              */
             public Builder sourceLogos(SourceLogos sourceLogos) {
                 this.sourceLogos = sourceLogos;
@@ -4683,7 +4227,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The stream information.</p>
+             * Streams.
              */
             public Builder streams(Streams streams) {
                 this.streams = streams;
@@ -4691,10 +4235,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video width.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>720</p>
+             * Width.
              */
             public Builder width(String width) {
                 this.width = width;
@@ -4774,10 +4315,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the OSS bucket in which the input caption file is stored.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example-bucket-****</p>
+             * Bucket.
              */
             public Builder bucket(String bucket) {
                 this.bucket = bucket;
@@ -4785,10 +4323,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS region in which the input caption file resides.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>oss-cn-hangzhou</p>
+             * Location.
              */
             public Builder location(String location) {
                 this.location = location;
@@ -4796,10 +4331,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the OSS object that is used as the input caption file.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example-output.flv</p>
+             * Object.
              */
             public Builder object(String object) {
                 this.object = object;
@@ -4879,17 +4411,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The character set used by the external caption.</p>
-             * <ul>
-             * <li>Valid values: UTF-8, GBK, BIG5, and auto.</li>
-             * <li>Default value: <strong>auto</strong>.</li>
-             * </ul>
-             * <blockquote>
-             * <p> If the value of CharEnc is auto, the detected character set may not be the actual character set. We recommend that you set this parameter to another value.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>auto</p>
+             * CharEnc.
              */
             public Builder charEnc(String charEnc) {
                 this.charEnc = charEnc;
@@ -4897,10 +4419,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The font of the hardcoded captions converted from external captions. Default value: SimSum. For more information, see <a href="https://help.aliyun.com/document_detail/59950.html">Fonts</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>&quot;WenQuanYi Zen Hei&quot;, &quot;Yuanti SC Regular&quot;, &quot;SimSun&quot;</p>
+             * FontName.
              */
             public Builder fontName(String fontName) {
                 this.fontName = fontName;
@@ -4908,11 +4427,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The input caption file.</p>
-             * <ul>
-             * <li>SRT and ASS files are supported. For more information, see the Input section of the <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a> topic.</li>
-             * <li>Example: <code>{&quot;Bucket&quot;:&quot;example-bucket&quot;,&quot;Location&quot;:&quot;oss-cn-hangzhou&quot;,&quot;Object&quot;:&quot;example.srt&quot;}</code>.</li>
-             * </ul>
+             * Input.
              */
             public Builder input(ExtSubtitleInput input) {
                 this.input = input;
@@ -5020,10 +4535,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The audio track. Format: <code>0:{Stream}:{Stream sequence number}</code>, which is <code>0:a:{audio_index}</code>. The value of Stream is a, which indicates an audio stream. The sequence number is the index of the audio stream in the list and starts from 0.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0:a:0</p>
+             * Map.
              */
             public Builder map(String map) {
                 this.map = map;
@@ -5144,7 +4656,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The external captions.</p>
+             * ExtSubtitleList.
              */
             public Builder extSubtitleList(ExtSubtitleList extSubtitleList) {
                 this.extSubtitleList = extSubtitleList;
@@ -5152,7 +4664,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The captions.</p>
+             * SubtitleList.
              */
             public Builder subtitleList(SubtitleList subtitleList) {
                 this.subtitleList = subtitleList;
@@ -5206,14 +4718,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether parameters related to the sampling rate are obtained. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * IsHalfSample.
              */
             public Builder isHalfSample(String isHalfSample) {
                 this.isHalfSample = isHalfSample;
@@ -5345,10 +4850,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The color of the bars that are added to the ending part if the size of the ending part is smaller than that of the main part. Default value: White. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>White</p>
+             * BgColor.
              */
             public Builder bgColor(String bgColor) {
                 this.bgColor = bgColor;
@@ -5356,10 +4858,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration of the transition between the main part and the ending part. A fade transition is used: The last frame of the main part fades out, and the first frame of the ending part fades in. Unit: seconds. Default value: 0.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * BlendDuration.
              */
             public Builder blendDuration(String blendDuration) {
                 this.blendDuration = blendDuration;
@@ -5367,16 +4866,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The height of the ending part.</p>
-             * <ul>
-             * <li>Valid values: values in the range of (0,4096), -1, and full.</li>
-             * <li>A value of -1 indicates that the original height of the ending part is retained.</li>
-             * <li>A value of full indicates that the height of the ending part equals the height of the main part.</li>
-             * <li>Default value: -1.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>-1</p>
+             * Height.
              */
             public Builder height(String height) {
                 this.height = height;
@@ -5384,14 +4874,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the audio content of the ending part is merged. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * IsMergeAudio.
              */
             public Builder isMergeAudio(Boolean isMergeAudio) {
                 this.isMergeAudio = isMergeAudio;
@@ -5399,10 +4882,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the ending part is played.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>00000.00</p>
+             * Start.
              */
             public Builder start(String start) {
                 this.start = start;
@@ -5410,10 +4890,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS URL of the ending part.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="http://example-bucket-****.oss-cn-hangzhou.aliyuncs.com/opening_01.flv">http://example-bucket-****.oss-cn-hangzhou.aliyuncs.com/opening_01.flv</a></p>
+             * TailUrl.
              */
             public Builder tailUrl(String tailUrl) {
                 this.tailUrl = tailUrl;
@@ -5421,15 +4898,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width of the ending part. Valid values: values in the range of (0,4096), -1, and full.</p>
-             * <ul>
-             * <li>A value of -1 indicates that the original width of the ending part is retained.</li>
-             * <li>A value of full indicates that the width of the ending part equals the width of the main part.</li>
-             * <li>Default value: -1.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>-1</p>
+             * Width.
              */
             public Builder width(String width) {
                 this.width = width;
@@ -5628,10 +5097,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The method of resolution adjustment. Default value: <strong>none</strong>. Valid values: rescale, crop, pad, and none.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>none</p>
+             * AdjDarMethod.
              */
             public Builder adjDarMethod(String adjDarMethod) {
                 this.adjDarMethod = adjDarMethod;
@@ -5639,22 +5105,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the audio bitrate is checked. If the bitrate of the output audio is higher than that of the input audio, the input bitrate is retained and the specified audio bitrate does not take effect. This parameter has a lower priority than IsCheckAudioBitrateFail. Valid values:</p>
-             * <ul>
-             * <li><p><strong>true</strong></p>
-             * </li>
-             * <li><p><strong>false</strong></p>
-             * </li>
-             * <li><p>Default value:</p>
-             * <ul>
-             * <li>If this parameter is empty and the codec of the output audio is different from that of the input audio, the default value is false.</li>
-             * <li>If this parameter is empty and the codec of the output audio is the same as that of the input audio, the default value is true.</li>
-             * </ul>
-             * </li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsCheckAudioBitrate.
              */
             public Builder isCheckAudioBitrate(String isCheckAudioBitrate) {
                 this.isCheckAudioBitrate = isCheckAudioBitrate;
@@ -5662,15 +5113,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the audio bitrate is checked. If the bitrate of the output audio is higher than that of the input audio, the input audio is not transcoded and a transcoding failure is returned. This parameter has a higher priority than IsCheckAudioBitrate. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * <li>Default value: <strong>false</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsCheckAudioBitrateFail.
              */
             public Builder isCheckAudioBitrateFail(String isCheckAudioBitrateFail) {
                 this.isCheckAudioBitrateFail = isCheckAudioBitrateFail;
@@ -5678,15 +5121,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the resolution is checked. If the output resolution is higher than the input resolution based on the width or height, the input resolution is retained. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>:</li>
-             * <li><strong>false</strong></li>
-             * <li>Default value: <strong>false</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsCheckReso.
              */
             public Builder isCheckReso(String isCheckReso) {
                 this.isCheckReso = isCheckReso;
@@ -5694,15 +5129,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the resolution is checked. If the output resolution is higher than the input resolution based on the width or height, a transcoding failure is returned. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * <li>Default value: <strong>false</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsCheckResoFail.
              */
             public Builder isCheckResoFail(String isCheckResoFail) {
                 this.isCheckResoFail = isCheckResoFail;
@@ -5710,15 +5137,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the video bitrate is checked. If the bitrate of the output video is higher than that of the input video, the input bitrate is retained. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * <li>Default value: <strong>false</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsCheckVideoBitrate.
              */
             public Builder isCheckVideoBitrate(String isCheckVideoBitrate) {
                 this.isCheckVideoBitrate = isCheckVideoBitrate;
@@ -5726,15 +5145,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the video bitrate is checked. If the bitrate of the output video is higher than that of the input video, the input video is not transcoded and a transcoding failure is returned. This parameter has a higher priority than IsCheckVideoBitrate. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * <li>Default value: <strong>false</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsCheckVideoBitrateFail.
              */
             public Builder isCheckVideoBitrateFail(String isCheckVideoBitrateFail) {
                 this.isCheckVideoBitrateFail = isCheckVideoBitrateFail;
@@ -5742,14 +5153,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The transcoding mode.</p>
-             * <ul>
-             * <li>Valid values: onepass, twopass, and CBR.</li>
-             * <li>Default value: <strong>onepass</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>onepass</p>
+             * TransMode.
              */
             public Builder transMode(String transMode) {
                 this.transMode = transMode;
@@ -5816,10 +5220,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum bitrate.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1000</p>
+             * Max.
              */
             public Builder max(String max) {
                 this.max = max;
@@ -5827,10 +5228,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum bitrate.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>300</p>
+             * Min.
              */
             public Builder min(String min) {
                 this.min = min;
@@ -6131,10 +5529,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The average bitrate of the video. Unit: Kbit/s.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>500</p>
+             * Bitrate.
              */
             public Builder bitrate(String bitrate) {
                 this.bitrate = bitrate;
@@ -6142,7 +5537,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average bitrate range of the video.</p>
+             * BitrateBnd.
              */
             public Builder bitrateBnd(BitrateBnd bitrateBnd) {
                 this.bitrateBnd = bitrateBnd;
@@ -6150,14 +5545,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The buffer size.</p>
-             * <ul>
-             * <li>Unit: KB.</li>
-             * <li>Default value: <strong>6000</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>6000</p>
+             * Bufsize.
              */
             public Builder bufsize(String bufsize) {
                 this.bufsize = bufsize;
@@ -6165,14 +5553,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video codec.</p>
-             * <ul>
-             * <li>Valid values: H.264 and H.265.</li>
-             * <li>Default value: H.264.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>H.264</p>
+             * Codec.
              */
             public Builder codec(String codec) {
                 this.codec = codec;
@@ -6180,14 +5561,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The constant rate factor.</p>
-             * <ul>
-             * <li>Default value when the value of Codec is H.264: <strong>23</strong>, default value when the value of Codec is H.265: <strong>26</strong>.</li>
-             * <li>If the value of this parameter is returned, the value of Bitrate becomes invalid.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>26</p>
+             * Crf.
              */
             public Builder crf(String crf) {
                 this.crf = crf;
@@ -6195,14 +5569,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The method of video cropping. Valid values:</p>
-             * <ul>
-             * <li><strong>border</strong>: automatically detects and removes borders.</li>
-             * <li>A value in the width:height:left:top format: The video image is cropped based on custom settings.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>1280:800:0:140</p>
+             * Crop.
              */
             public Builder crop(String crop) {
                 this.crop = crop;
@@ -6210,10 +5577,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The strength of the independent noise reduction algorithm.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>5</p>
+             * Degrain.
              */
             public Builder degrain(String degrain) {
                 this.degrain = degrain;
@@ -6221,15 +5585,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The frame rate of the video.</p>
-             * <ul>
-             * <li>Unit: frames per second.</li>
-             * <li>The value is 60 if the frame rate of the input file exceeds 60.</li>
-             * <li>Default value: the frame rate of the input video.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>25</p>
+             * Fps.
              */
             public Builder fps(String fps) {
                 this.fps = fps;
@@ -6237,14 +5593,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum interval between keyframes or the maximum number of frames in a frame group. Unit: seconds.</p>
-             * <ul>
-             * <li>Default value: <strong>250</strong>.</li>
-             * <li>If the maximum number of frames is returned, the value does not contain a unit.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>250</p>
+             * Gop.
              */
             public Builder gop(String gop) {
                 this.gop = gop;
@@ -6252,14 +5601,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The height of the video.</p>
-             * <ul>
-             * <li>Unit: pixel.</li>
-             * <li>Default value: the height of the input video.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>720</p>
+             * Height.
              */
             public Builder height(String height) {
                 this.height = height;
@@ -6267,10 +5609,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum frame rate.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>60</p>
+             * MaxFps.
              */
             public Builder maxFps(String maxFps) {
                 this.maxFps = maxFps;
@@ -6278,10 +5617,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum bitrate of the video. Unit: Kbit/s.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3000</p>
+             * Maxrate.
              */
             public Builder maxrate(String maxrate) {
                 this.maxrate = maxrate;
@@ -6289,14 +5625,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The black bars that are added to the video.</p>
-             * <ul>
-             * <li>Unit: pixel.</li>
-             * <li>Format: width:height:left:top.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>1280:800:0:140</p>
+             * Pad.
              */
             public Builder pad(String pad) {
                 this.pad = pad;
@@ -6304,10 +5633,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pixel format of the video. Valid values: standard pixel formats such as yuv420p and yuvj420p.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>yuv420p</p>
+             * PixFmt.
              */
             public Builder pixFmt(String pixFmt) {
                 this.pixFmt = pixFmt;
@@ -6315,17 +5641,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The preset video algorithm. Default value: <strong>medium</strong>. Valid values:</p>
-             * <ul>
-             * <li><strong>veryfast</strong></li>
-             * <li><strong>fast</strong></li>
-             * <li><strong>medium</strong></li>
-             * <li><strong>slow</strong></li>
-             * <li><strong>slower</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>medium</p>
+             * Preset.
              */
             public Builder preset(String preset) {
                 this.preset = preset;
@@ -6333,19 +5649,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The codec profile of the video. Valid values: baseline, main, and high.</p>
-             * <blockquote>
-             * <p> If multiple definitions are involved, we recommend that you use baseline for the lowest definition to ensure normal playback on low-end devices, and use main or high for other definitions.</p>
-             * </blockquote>
-             * <ul>
-             * <li><strong>baseline</strong>: applicable to mobile devices.</li>
-             * <li><strong>main</strong>: applicable to standard-definition devices.</li>
-             * <li><strong>high</strong>: applicable to high-definition devices.</li>
-             * <li>Default value: <strong>high</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>high</p>
+             * Profile.
              */
             public Builder profile(String profile) {
                 this.profile = profile;
@@ -6353,10 +5657,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The level of quality control on the video.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>15</p>
+             * Qscale.
              */
             public Builder qscale(String qscale) {
                 this.qscale = qscale;
@@ -6364,10 +5665,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource priority.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * ResoPriority.
              */
             public Builder resoPriority(String resoPriority) {
                 this.resoPriority = resoPriority;
@@ -6375,22 +5673,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scan mode. Valid values:</p>
-             * <ul>
-             * <li>If this parameter is left <strong>empty</strong>, the scan mode of the input video is used.</li>
-             * <li><strong>auto</strong>: automatic deinterlacing.</li>
-             * <li><strong>progressive</strong>: progressive scan.</li>
-             * <li><strong>interlaced</strong>: interlaced scan.</li>
-             * <li><strong>By default</strong>, this parameter is left empty.</li>
-             * </ul>
-             * <p><strong>Best practice</strong>: The interlaced scan mode saves data traffic than the progressive scan mode but provides poor image quality. Therefore, the progressive scan mode is commonly used in mainstream video production.</p>
-             * <ul>
-             * <li>If <strong>progressive</strong> or <strong>interlaced</strong> is used when the scan mode of the input video is neither of them, the transcoding job fails.</li>
-             * <li>We recommend that you use <strong>the scan mode of the input video</strong> or <strong>automatic deinterlacing</strong> for higher compatibility.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>interlaced</p>
+             * ScanMode.
              */
             public Builder scanMode(String scanMode) {
                 this.scanMode = scanMode;
@@ -6398,14 +5681,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width of the video.</p>
-             * <ul>
-             * <li>Unit: pixel.</li>
-             * <li>Default value: the width of the input video.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>1280</p>
+             * Width.
              */
             public Builder width(String width) {
                 this.width = width;
@@ -6485,10 +5761,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the OSS bucket in which the input file is stored.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example-bucket</p>
+             * Bucket.
              */
             public Builder bucket(String bucket) {
                 this.bucket = bucket;
@@ -6496,10 +5769,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS region in which the input file resides.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>oss-cn-hangzhou</p>
+             * Location.
              */
             public Builder location(String location) {
                 this.location = location;
@@ -6507,10 +5777,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the Object Storage Service (OSS) object that is used as the input file.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example-logo-****.png</p>
+             * Object.
              */
             public Builder object(String object) {
                 this.object = object;
@@ -6655,24 +5922,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The horizontal offset of the watermark image relative to the output video. If this parameter is specified in the request, the corresponding parameter in the watermark template is overwritten. Default value: 0. The value can be an integer or a decimal number.</p>
-             * <ul>
-             * <li><p>An integer indicates the pixel value of the horizontal offset.</p>
-             * <ul>
-             * <li>Valid values: <strong>[8,4096]</strong>.</li>
-             * <li>Unit: pixel.</li>
-             * </ul>
-             * </li>
-             * <li><p>A decimal number indicates the ratio of the horizontal offset to the width in the output video resolution.</p>
-             * <ul>
-             * <li>Valid values: (0,1).</li>
-             * <li>The decimal number can be accurate to four decimal places, such as 0.9999. Excessive digits are automatically discarded.</li>
-             * </ul>
-             * </li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * Dx.
              */
             public Builder dx(String dx) {
                 this.dx = dx;
@@ -6680,24 +5930,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vertical offset of the watermark image relative to the output video. If this parameter is specified in the request, the corresponding parameter in the watermark template is overwritten. The value can be an integer or a decimal number.</p>
-             * <ul>
-             * <li><p>An integer indicates the pixel value of the vertical offset.</p>
-             * <ul>
-             * <li>Valid values: <strong>[8,4096]</strong>.</li>
-             * <li>Unit: pixel.</li>
-             * </ul>
-             * </li>
-             * <li><p>A decimal number indicates the ratio of the vertical offset to the height in the output video resolution.</p>
-             * <ul>
-             * <li>Valid values: <strong>(0,1)</strong>.</li>
-             * <li>The decimal number can be accurate to four decimal places, such as 0.9999. Excessive digits are automatically discarded.</li>
-             * </ul>
-             * </li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * Dy.
              */
             public Builder dy(String dy) {
                 this.dy = dy;
@@ -6705,24 +5938,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The height of the watermark image. If this parameter is specified in the request, the corresponding parameter in the watermark template is overwritten. The value can be an integer or a decimal number.</p>
-             * <ul>
-             * <li><p>An integer indicates the pixel value of the watermark height.</p>
-             * <ul>
-             * <li>Valid values: <strong>[8,4096]</strong>.</li>
-             * <li>Unit: pixel.</li>
-             * </ul>
-             * </li>
-             * <li><p>A decimal number indicates the ratio of the watermark height to the height in the output video resolution.</p>
-             * <ul>
-             * <li>Valid values: <strong>(0,1)</strong>.</li>
-             * <li>The decimal number can be accurate to four decimal places, such as 0.9999. Excessive digits are automatically discarded.</li>
-             * </ul>
-             * </li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>50</p>
+             * Height.
              */
             public Builder height(String height) {
                 this.height = height;
@@ -6730,7 +5946,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The watermark input file. PNG images and MOV files are supported.</p>
+             * InputFile.
              */
             public Builder inputFile(InputFile inputFile) {
                 this.inputFile = inputFile;
@@ -6738,16 +5954,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The position of the watermark. If this parameter is specified in the request, the corresponding parameter in the watermark template is overwritten. Valid values:</p>
-             * <ul>
-             * <li>TopRight</li>
-             * <li>TopLeft</li>
-             * <li>BottomRight</li>
-             * <li>BottomLeft</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>TopRight</p>
+             * ReferPos.
              */
             public Builder referPos(String referPos) {
                 this.referPos = referPos;
@@ -6755,14 +5962,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the watermark. If this parameter is specified in the request, the corresponding parameter in the watermark template is overwritten. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a>. Valid values:</p>
-             * <ul>
-             * <li>Image</li>
-             * <li>Text</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Image</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -6770,10 +5970,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the watermark template.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>88c6ca184c0e47098a5b665e2a12****</p>
+             * WaterMarkTemplateId.
              */
             public Builder waterMarkTemplateId(String waterMarkTemplateId) {
                 this.waterMarkTemplateId = waterMarkTemplateId;
@@ -6781,24 +5978,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width of the watermark image. If this parameter is specified in the request, the corresponding parameter in the watermark template is overwritten. The value can be an integer or a decimal number.</p>
-             * <ul>
-             * <li><p>An integer indicates the pixel value of the watermark width.</p>
-             * <ul>
-             * <li>Valid values: <strong>[8,4096]</strong>.</li>
-             * <li>Unit: pixel.</li>
-             * </ul>
-             * </li>
-             * <li><p>A decimal number indicates the ratio of the watermark width to the width in the output video resolution.</p>
-             * <ul>
-             * <li>Valid values: <strong>(0,1)</strong>.</li>
-             * <li>The decimal number can be accurate to four decimal places, such as 0.9999. Excessive digits are automatically discarded.</li>
-             * </ul>
-             * </li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>50</p>
+             * Width.
              */
             public Builder width(String width) {
                 this.width = width;
@@ -7257,10 +6437,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The audio configurations.</p>
-             * <blockquote>
-             * <p> If this parameter is specified in the request, the corresponding parameters in the specified transcoding template are overwritten.</p>
-             * </blockquote>
+             * Audio.
              */
             public Builder audio(Audio audio) {
                 this.audio = audio;
@@ -7268,15 +6445,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sequence number of the audio stream.</p>
-             * <ul>
-             * <li>Format: 0:a:{Sequence number}. Example: 0:a:0.</li>
-             * <li>The sequence number is the index of the audio stream in the list and starts from 0.</li>
-             * <li>If no sequence number is specified, the default audio stream is used.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>0:a:0</p>
+             * AudioStreamMap.
              */
             public Builder audioStreamMap(String audioStreamMap) {
                 this.audioStreamMap = audioStreamMap;
@@ -7284,7 +6453,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about clips.</p>
+             * Clip.
              */
             public Builder clip(Clip clip) {
                 this.clip = clip;
@@ -7292,7 +6461,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The container format configurations.</p>
+             * Container.
              */
             public Builder container(Container container) {
                 this.container = container;
@@ -7300,10 +6469,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of watermark blurring. The value is a JSON object. For more information, see the DeWatermark section of the <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a> topic.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;0&quot;:[{&quot;l&quot;:10,&quot;t&quot;:10,&quot;w&quot;:10,&quot;h&quot;:10},{&quot;l&quot;:100,&quot;t&quot;:0.1,&quot;w&quot;:10,&quot;h&quot;:10}],&quot;128000&quot;:[],&quot;250000&quot;:[{&quot;l&quot;:0.2,&quot;t&quot;:0.1,&quot;w&quot;:0.01,&quot;h&quot;:0.05}]}</p>
+             * DeWatermark.
              */
             public Builder deWatermark(String deWatermark) {
                 this.deWatermark = deWatermark;
@@ -7311,7 +6477,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encryption configurations. The encrypted video file is generated in the M3U8 format.</p>
+             * Encryption.
              */
             public Builder encryption(Encryption encryption) {
                 this.encryption = encryption;
@@ -7319,10 +6485,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom fields.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>testid-002</p>
+             * ExtendData.
              */
             public Builder extendData(String extendData) {
                 this.extendData = extendData;
@@ -7330,7 +6493,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The non-standard support configurations for M3U8. The value is a JSON object. For more information, see the M3U8NonStandardSupport section of the <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a> topic.</p>
+             * M3U8NonStandardSupport.
              */
             public Builder m3U8NonStandardSupport(M3U8NonStandardSupport m3U8NonStandardSupport) {
                 this.m3U8NonStandardSupport = m3U8NonStandardSupport;
@@ -7338,15 +6501,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the merging configuration file. Only one of MergeList and MergeConfigUrl takes effect.</p>
-             * <ul>
-             * <li>The configuration file specified by MergeConfigUrl can contain up to 50 clips.</li>
-             * <li>MergeConfigUrl indicates the URL of the configuration file for merging clips. Make sure that the configuration file is stored as an object in OSS and that MPS can access the OSS object. For information about the file content, see the details about merging parameters.</li>
-             * <li>Example of the content of the merging configuration file: <code>{&quot;MergeList&quot;:[{&quot;MergeURL&quot;:&quot;http://exampleBucket****.oss-cn-hangzhou.aliyuncs.com/video_01.mp4&quot;}]}</code>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="https://ceshi-***.oss-cn-shanghai.aliyuncs.com/ccc/p0903q9wkkb.m3u8">https://ceshi-***.oss-cn-shanghai.aliyuncs.com/ccc/p0903q9wkkb.m3u8</a></p>
+             * MergeConfigUrl.
              */
             public Builder mergeConfigUrl(String mergeConfigUrl) {
                 this.mergeConfigUrl = mergeConfigUrl;
@@ -7354,7 +6509,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations of clip merging. Up to four clips can be merged.</p>
+             * MergeList.
              */
             public Builder mergeList(MergeList mergeList) {
                 this.mergeList = mergeList;
@@ -7362,7 +6517,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the high-speed transcoding job. This information is available only for jobs that are submitted by using an MPS queue for high-speed transcoding. This does not support MPS queues for high-speed transcoding of an earlier version.</p>
+             * MultiSpeedInfo.
              */
             public Builder multiSpeedInfo(MultiSpeedInfo multiSpeedInfo) {
                 this.multiSpeedInfo = multiSpeedInfo;
@@ -7370,7 +6525,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The transmuxing configurations. The transmuxing configurations. If this parameter is specified in the request, the corresponding parameters in the specified transcoding template are overwritten.</p>
+             * MuxConfig.
              */
             public Builder muxConfig(MuxConfig muxConfig) {
                 this.muxConfig = muxConfig;
@@ -7378,7 +6533,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The opening parts. The value is a JSON object.</p>
+             * OpeningList.
              */
             public Builder openingList(OpeningList openingList) {
                 this.openingList = openingList;
@@ -7386,7 +6541,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The output captions.</p>
+             * OutSubtitleList.
              */
             public Builder outSubtitleList(OutSubtitleList outSubtitleList) {
                 this.outSubtitleList = outSubtitleList;
@@ -7394,7 +6549,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the output file.</p>
+             * OutputFile.
              */
             public Builder outputFile(OutputFile outputFile) {
                 this.outputFile = outputFile;
@@ -7402,14 +6557,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the job in the ApsaraVideo Media Processing (MPS) queue to which the job is added.</p>
-             * <ul>
-             * <li>A value of 10 indicates the highest priority.</li>
-             * <li>Default value: <strong>6</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>6</p>
+             * Priority.
              */
             public Builder priority(String priority) {
                 this.priority = priority;
@@ -7417,7 +6565,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The media properties.</p>
+             * Properties.
              */
             public Builder properties(Properties properties) {
                 this.properties = properties;
@@ -7425,10 +6573,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rotation angle of the video.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>90</p>
+             * Rotate.
              */
             public Builder rotate(String rotate) {
                 this.rotate = rotate;
@@ -7436,7 +6581,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The caption configurations.</p>
+             * SubtitleConfig.
              */
             public Builder subtitleConfig(SubtitleConfig subtitleConfig) {
                 this.subtitleConfig = subtitleConfig;
@@ -7444,7 +6589,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configurations for using the resolution of the source video.</p>
+             * SuperReso.
              */
             public Builder superReso(SuperReso superReso) {
                 this.superReso = superReso;
@@ -7452,7 +6597,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ending parts.</p>
+             * TailSlateList.
              */
             public Builder tailSlateList(TailSlateList tailSlateList) {
                 this.tailSlateList = tailSlateList;
@@ -7460,10 +6605,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The template ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>S00000001-200010</p>
+             * TemplateId.
              */
             public Builder templateId(String templateId) {
                 this.templateId = templateId;
@@ -7471,10 +6613,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The general transcoding configurations.</p>
-             * <blockquote>
-             * <p> If this parameter is specified in the request, the corresponding parameters in the specified transcoding template are overwritten.</p>
-             * </blockquote>
+             * TransConfig.
              */
             public Builder transConfig(TransConfig transConfig) {
                 this.transConfig = transConfig;
@@ -7482,10 +6621,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom data.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>testid-001</p>
+             * UserData.
              */
             public Builder userData(String userData) {
                 this.userData = userData;
@@ -7493,7 +6629,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video configurations.</p>
+             * Video.
              */
             public Builder video(Video video) {
                 this.video = video;
@@ -7501,10 +6637,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sequence number of the video stream. The sequence number is the index of the video stream in the list and starts from 0. If no sequence number is specified, the default video stream is used.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * VideoStreamMap.
              */
             public Builder videoStreamMap(String videoStreamMap) {
                 this.videoStreamMap = videoStreamMap;
@@ -7512,10 +6645,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the watermark configuration file.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="http://example.com/configure">http://example.com/configure</a></p>
+             * WaterMarkConfigUrl.
              */
             public Builder waterMarkConfigUrl(String waterMarkConfigUrl) {
                 this.waterMarkConfigUrl = waterMarkConfigUrl;
@@ -7523,7 +6653,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The watermarks.</p>
+             * WaterMarkList.
              */
             public Builder waterMarkList(WaterMarkList waterMarkList) {
                 this.waterMarkList = waterMarkList;
@@ -7720,10 +6850,7 @@ public class QueryJobListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code returned if the job failed. If the job was successful, this parameter is not returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>InvalidParameter.NullValue</p>
+             * Code.
              */
             public Builder code(String code) {
                 this.code = code;
@@ -7731,10 +6858,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2014-01-10T12:00:00Z</p>
+             * CreationTime.
              */
             public Builder creationTime(String creationTime) {
                 this.creationTime = creationTime;
@@ -7742,10 +6866,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job was complete.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2014-01-10T12:20:25Z</p>
+             * FinishTime.
              */
             public Builder finishTime(String finishTime) {
                 this.finishTime = finishTime;
@@ -7753,7 +6874,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the job input.</p>
+             * Input.
              */
             public Builder input(Input input) {
                 this.input = input;
@@ -7761,10 +6882,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>31fa3c9ca8134fb4b0b0f7878301****</p>
+             * JobId.
              */
             public Builder jobId(String jobId) {
                 this.jobId = jobId;
@@ -7772,7 +6890,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message sent by Message Service (MNS) to notify users of the job result.</p>
+             * MNSMessageResult.
              */
             public Builder MNSMessageResult(MNSMessageResult MNSMessageResult) {
                 this.MNSMessageResult = MNSMessageResult;
@@ -7780,10 +6898,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned if the job failed. If the job was successful, this parameter is not returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>The specified parameter &quot;%s&quot; cannot be null.</p>
+             * Message.
              */
             public Builder message(String message) {
                 this.message = message;
@@ -7791,7 +6906,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job output.</p>
+             * Output.
              */
             public Builder output(Output output) {
                 this.output = output;
@@ -7799,10 +6914,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The transcoding progress.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * Percent.
              */
             public Builder percent(Long percent) {
                 this.percent = percent;
@@ -7810,10 +6922,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the MPS queue that is used to run the job.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>88c6ca184c0e47b665e2a1267971****</p>
+             * PipelineId.
              */
             public Builder pipelineId(String pipelineId) {
                 this.pipelineId = pipelineId;
@@ -7821,17 +6930,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job state. Valid values:</p>
-             * <ul>
-             * <li><strong>Submitted</strong>: The job was submitted.</li>
-             * <li><strong>Transcoding</strong>: Transcoding is in process.</li>
-             * <li><strong>TranscodeSuccess</strong>: The job was successful.</li>
-             * <li><strong>TranscodeFail</strong>: The job failed.</li>
-             * <li><strong>TranscodeCancelled</strong>: The job was canceled.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>TranscodeSuccess</p>
+             * State.
              */
             public Builder state(String state) {
                 this.state = state;
@@ -7839,10 +6938,7 @@ public class QueryJobListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job was submitted.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021-03-04T06:44:43Z</p>
+             * SubmitTime.
              */
             public Builder submitTime(String submitTime) {
                 this.submitTime = submitTime;

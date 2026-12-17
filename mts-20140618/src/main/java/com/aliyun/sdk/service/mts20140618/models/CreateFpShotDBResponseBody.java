@@ -67,7 +67,7 @@ public class CreateFpShotDBResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the media fingerprint library.</p>
+         * <p>The details of the DNA library.</p>
          */
         public Builder fpShotDB(FpShotDB fpShotDB) {
             this.fpShotDB = fpShotDB;
@@ -75,7 +75,7 @@ public class CreateFpShotDBResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>25818875-5F78-4A13-BEF6-D7393642CA58</p>
@@ -196,7 +196,7 @@ public class CreateFpShotDBResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configurations of the media fingerprint library.</p>
+             * <p>The configuration of the DNA library.</p>
              * 
              * <strong>example:</strong>
              * <p>null</p>
@@ -207,10 +207,10 @@ public class CreateFpShotDBResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the media fingerprint library.</p>
+             * <p>The description of the DNA library.</p>
              * 
              * <strong>example:</strong>
-             * <p>The library is a text fingerprint library.</p>
+             * <p>This is a text DNA library</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -218,7 +218,7 @@ public class CreateFpShotDBResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the media fingerprint library. We recommend that you keep this ID for subsequent operation calls.</p>
+             * <p>The ID of the DNA library. Save this ID for subsequent calls to related operations.</p>
              * 
              * <strong>example:</strong>
              * <p>88c6ca184c0e47098a5b665e2a12****</p>
@@ -229,7 +229,7 @@ public class CreateFpShotDBResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model ID of the media fingerprint library.</p>
+             * <p>The model ID of the DNA library.</p>
              * 
              * <strong>example:</strong>
              * <p>11</p>
@@ -240,7 +240,7 @@ public class CreateFpShotDBResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the media fingerprint library.</p>
+             * <p>The name of the DNA library.</p>
              * 
              * <strong>example:</strong>
              * <p>example-name-****</p>
@@ -251,7 +251,7 @@ public class CreateFpShotDBResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the media fingerprint library. After the media fingerprint library is created, it enters the <strong>offline</strong> state. After the media fingerprint library is processed at the backend, it enters the <strong>active</strong> state.</p>
+             * <p>The status of the DNA library. After the DNA library is created, the default status is <strong>offline</strong>. The status automatically transforms to <strong>active</strong> after spooling is complete.</p>
              * 
              * <strong>example:</strong>
              * <p>offline</p>

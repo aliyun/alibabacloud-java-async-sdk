@@ -139,7 +139,7 @@ public class SearchTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The transcoding templates.</p>
+         * TemplateList.
          */
         public Builder templateList(TemplateList templateList) {
             this.templateList = templateList;
@@ -281,14 +281,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The audio bitrate of the output file.</p>
-             * <ul>
-             * <li>Unit: Kbit/s.</li>
-             * <li>Default value: <strong>128</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>500</p>
+             * Bitrate.
              */
             public Builder bitrate(String bitrate) {
                 this.bitrate = bitrate;
@@ -296,10 +289,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of sound channels. Default value: <strong>2</strong>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * Channels.
              */
             public Builder channels(String channels) {
                 this.channels = channels;
@@ -307,16 +297,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The audio codec format. Default value: <strong>aac</strong>. Valid values:</p>
-             * <ul>
-             * <li><strong>aac</strong></li>
-             * <li><strong>mp3</strong></li>
-             * <li><strong>vorbis</strong></li>
-             * <li><strong>flac</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>aac</p>
+             * Codec.
              */
             public Builder codec(String codec) {
                 this.codec = codec;
@@ -324,17 +305,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The codec profile of the audio. Valid values when the value of Codec is aac:</p>
-             * <ul>
-             * <li><strong>aac_low</strong></li>
-             * <li><strong>aac_he</strong></li>
-             * <li><strong>aac_he_v2</strong></li>
-             * <li><strong>aac_ld</strong></li>
-             * <li><strong>aac_eld</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>aac_low</p>
+             * Profile.
              */
             public Builder profile(String profile) {
                 this.profile = profile;
@@ -342,10 +313,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The strength of the independent denoising algorithm. Valid values: <strong>[1,9]</strong>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * Qscale.
              */
             public Builder qscale(String qscale) {
                 this.qscale = qscale;
@@ -353,15 +321,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the audio stream is deleted. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * <li>Default value: <strong>false</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * Remove.
              */
             public Builder remove(String remove) {
                 this.remove = remove;
@@ -369,14 +329,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sampling rate.</p>
-             * <ul>
-             * <li>Unit: Hz</li>
-             * <li>Default value: <strong>44100</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>44100</p>
+             * Samplerate.
              */
             public Builder samplerate(String samplerate) {
                 this.samplerate = samplerate;
@@ -430,20 +383,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The format of the container. Valid values:</p>
-             * <ul>
-             * <li><strong>flv</strong></li>
-             * <li><strong>mp4</strong></li>
-             * <li><strong>ts</strong></li>
-             * <li><strong>m3u8</strong></li>
-             * <li><strong>gif</strong></li>
-             * <li><strong>mp3</strong></li>
-             * <li><strong>ogg</strong></li>
-             * <li><strong>flac</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>mp4</p>
+             * Format.
              */
             public Builder format(String format) {
                 this.format = format;
@@ -536,10 +476,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The color dithering algorithm of the palette. Valid values: sierra and bayer.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>sierra</p>
+             * DitherMode.
              */
             public Builder ditherMode(String ditherMode) {
                 this.ditherMode = ditherMode;
@@ -547,10 +484,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration for which the final frame is paused. Unit: centisecond.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * FinalDelay.
              */
             public Builder finalDelay(String finalDelay) {
                 this.finalDelay = finalDelay;
@@ -558,10 +492,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a custom palette is used.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsCustomPalette.
              */
             public Builder isCustomPalette(String isCustomPalette) {
                 this.isCustomPalette = isCustomPalette;
@@ -569,10 +500,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The loop count.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * Loop.
              */
             public Builder loop(String loop) {
                 this.loop = loop;
@@ -626,10 +554,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The length of the segment. Unit: seconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10</p>
+             * Duration.
              */
             public Builder duration(String duration) {
                 this.duration = duration;
@@ -696,7 +621,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The transmuxing configurations for GIF.</p>
+             * Gif.
              */
             public Builder gif(Gif gif) {
                 this.gif = gif;
@@ -704,7 +629,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The segment configurations.</p>
+             * Segment.
              */
             public Builder segment(Segment segment) {
                 this.segment = segment;
@@ -849,15 +774,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The method of resolution adjustment. Default value: <strong>none</strong>. Valid values:</p>
-             * <ul>
-             * <li>rescale</li>
-             * <li>crop</li>
-             * <li>none</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>none</p>
+             * AdjDarMethod.
              */
             public Builder adjDarMethod(String adjDarMethod) {
                 this.adjDarMethod = adjDarMethod;
@@ -865,22 +782,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the audio bitrate is checked. If the bitrate of the output audio is higher than that of the input audio, the input bitrate is retained and the specified audio bitrate does not take effect. This parameter has a lower priority than IsCheckAudioBitrateFail. Valid values:</p>
-             * <ul>
-             * <li><p><strong>true</strong></p>
-             * </li>
-             * <li><p><strong>false</strong></p>
-             * </li>
-             * <li><p>Default value:</p>
-             * <ul>
-             * <li>If this parameter is empty and the codec of the output audio is different from that of the input audio, the default value is false.</li>
-             * <li>If this parameter is empty and the codec of the output audio is the same as that of the input audio, the default value is true.</li>
-             * </ul>
-             * </li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsCheckAudioBitrate.
              */
             public Builder isCheckAudioBitrate(String isCheckAudioBitrate) {
                 this.isCheckAudioBitrate = isCheckAudioBitrate;
@@ -888,15 +790,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether audio bitrate check errors are allowed. This parameter has a greater priority than IsCheckAudioBitrate. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: If the audio bitrate check fails, the input file is not transcoded.</li>
-             * <li><strong>false</strong>: The audio bitrate is not checked.</li>
-             * <li>Default value: <strong>false</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsCheckAudioBitrateFail.
              */
             public Builder isCheckAudioBitrateFail(String isCheckAudioBitrateFail) {
                 this.isCheckAudioBitrateFail = isCheckAudioBitrateFail;
@@ -904,15 +798,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the resolution is checked. If the output resolution is higher than the input resolution based on the width or height, the input resolution is retained. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * <li>Default value: <strong>false</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsCheckReso.
              */
             public Builder isCheckReso(String isCheckReso) {
                 this.isCheckReso = isCheckReso;
@@ -920,15 +806,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the resolution is checked. If the output resolution is higher than the input resolution based on the width or height, a transcoding failure is returned. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * <li>Default value: <strong>false</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsCheckResoFail.
              */
             public Builder isCheckResoFail(String isCheckResoFail) {
                 this.isCheckResoFail = isCheckResoFail;
@@ -936,15 +814,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the video bitrate is checked. If the bitrate of the output video is higher than that of the input video, the input bitrate is retained. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * <li>Default value: <strong>false</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsCheckVideoBitrate.
              */
             public Builder isCheckVideoBitrate(String isCheckVideoBitrate) {
                 this.isCheckVideoBitrate = isCheckVideoBitrate;
@@ -952,15 +822,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether video bitrate check errors are allowed. This parameter has a higher priority than IsCheckVideoBitrate. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: If the video bitrate check fails, the input file is not transcoded.</li>
-             * <li><strong>false</strong>: The video bitrate is not checked.</li>
-             * <li>Default value: <strong>false</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsCheckVideoBitrateFail.
              */
             public Builder isCheckVideoBitrateFail(String isCheckVideoBitrateFail) {
                 this.isCheckVideoBitrateFail = isCheckVideoBitrateFail;
@@ -968,15 +830,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The transcoding mode. Default value: <strong>onepass</strong>. Valid values:</p>
-             * <ul>
-             * <li><strong>onepass</strong></li>
-             * <li><strong>twopass</strong></li>
-             * <li><strong>CBR</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>onepass</p>
+             * TransMode.
              */
             public Builder transMode(String transMode) {
                 this.transMode = transMode;
@@ -1043,10 +897,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The upper limit of the total bitrate. Unit: Kbit/s.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>500</p>
+             * Max.
              */
             public Builder max(String max) {
                 this.max = max;
@@ -1054,10 +905,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lower limit of the total bitrate. Unit: Kbit/s.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * Min.
              */
             public Builder min(String min) {
                 this.min = min;
@@ -1137,10 +985,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The upper limit of the dynamic bitrate. If this parameter is set, the average bitrate is in the range of (0, 1000000].</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3000</p>
+             * Abrmax.
              */
             public Builder abrmax(Float abrmax) {
                 this.abrmax = abrmax;
@@ -1148,10 +993,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum ratio of the upper limit of dynamic bitrate. If this parameter is set, the value of Abrmax does not exceed x times of the source video bitrate. Valid values: (0,1.0].</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1.0</p>
+             * MaxAbrRatio.
              */
             public Builder maxAbrRatio(Float maxAbrRatio) {
                 this.maxAbrRatio = maxAbrRatio;
@@ -1159,10 +1001,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Narrowband HD version. Only 1.0 may be returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1.0</p>
+             * Version.
              */
             public Builder version(String version) {
                 this.version = version;
@@ -1515,10 +1354,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The average bitrate of the video. Unit: Kbit/s.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>200</p>
+             * Bitrate.
              */
             public Builder bitrate(String bitrate) {
                 this.bitrate = bitrate;
@@ -1526,7 +1362,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average bitrate range of the video.</p>
+             * BitrateBnd.
              */
             public Builder bitrateBnd(BitrateBnd bitrateBnd) {
                 this.bitrateBnd = bitrateBnd;
@@ -1534,14 +1370,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The buffer size.</p>
-             * <ul>
-             * <li>Unit: KB.</li>
-             * <li>Default value: <strong>6000</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>6000</p>
+             * Bufsize.
              */
             public Builder bufsize(String bufsize) {
                 this.bufsize = bufsize;
@@ -1549,14 +1378,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The codec.</p>
-             * <ul>
-             * <li>Valid values: H.264 and H.265.</li>
-             * <li>Default value: <strong>H.264</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>H.264</p>
+             * Codec.
              */
             public Builder codec(String codec) {
                 this.codec = codec;
@@ -1564,14 +1386,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The constant rate factor.</p>
-             * <ul>
-             * <li>Default value when the value of Codec is H.264: <strong>23</strong>, default value when the value of Codec is H.265: <strong>26</strong>.</li>
-             * <li>If this parameter is set, the value of Bitrate becomes invalid.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>15</p>
+             * Crf.
              */
             public Builder crf(String crf) {
                 this.crf = crf;
@@ -1579,14 +1394,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The method of video cropping. Valid values:</p>
-             * <ul>
-             * <li><strong>border</strong>: automatically detects and removes black bars.</li>
-             * <li><strong>Value in the width:height:left:top format</strong>: crops the video image based on the custom settings. Format: width:height:left:top. Example: 1280:800:0:140.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>border</p>
+             * Crop.
              */
             public Builder crop(String crop) {
                 this.crop = crop;
@@ -1594,10 +1402,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The level of video quality control.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10</p>
+             * Degrain.
              */
             public Builder degrain(String degrain) {
                 this.degrain = degrain;
@@ -1605,14 +1410,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The frame rate of the video.</p>
-             * <ul>
-             * <li>The value is 60 if the frame rate of the input video exceeds 60.</li>
-             * <li>Default value: <strong>the frame rate of the input video</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>25</p>
+             * Fps.
              */
             public Builder fps(String fps) {
                 this.fps = fps;
@@ -1620,10 +1418,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of frames between two keyframes. Default value: <strong>250</strong>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10</p>
+             * Gop.
              */
             public Builder gop(String gop) {
                 this.gop = gop;
@@ -1631,10 +1426,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the HDR2SDR conversion feature is enabled. If this feature is enabled, high dynamic range (HDR) videos are transcoded to standard dynamic range (SDR) videos.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * Hdr2sdr.
              */
             public Builder hdr2sdr(String hdr2sdr) {
                 this.hdr2sdr = hdr2sdr;
@@ -1642,14 +1434,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The height of the video.</p>
-             * <ul>
-             * <li>Unit: pixel.</li>
-             * <li>Default value: <strong>the height of the input video</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>800</p>
+             * Height.
              */
             public Builder height(String height) {
                 this.height = height;
@@ -1657,16 +1442,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the auto-rotate screen feature is enabled.</p>
-             * <ul>
-             * <li>If this feature is enabled, the width of the output video corresponds to the long side of the input video, which is the height of the input video in portrait mode. The height of the output video corresponds to the short side of the input video, which is the width of the input video in portrait mode. Valid values:</li>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * <li>Default value: <strong>false</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * LongShortMode.
              */
             public Builder longShortMode(String longShortMode) {
                 this.longShortMode = longShortMode;
@@ -1674,10 +1450,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum frame rate.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>60</p>
+             * MaxFps.
              */
             public Builder maxFps(String maxFps) {
                 this.maxFps = maxFps;
@@ -1685,10 +1458,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum bitrate of the video. Unit: Kbit/s.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>500</p>
+             * Maxrate.
              */
             public Builder maxrate(String maxrate) {
                 this.maxrate = maxrate;
@@ -1696,7 +1466,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Narrowband HD settings.</p>
+             * NarrowBand.
              */
             public Builder narrowBand(NarrowBand narrowBand) {
                 this.narrowBand = narrowBand;
@@ -1704,14 +1474,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The black bars that are added to the video.</p>
-             * <ul>
-             * <li>Format: width:height:left:top.</li>
-             * <li>Example: 1280:800:0:140.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>1280:800:0:140</p>
+             * Pad.
              */
             public Builder pad(String pad) {
                 this.pad = pad;
@@ -1719,10 +1482,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pixel format of the video. Valid values: standard pixel formats such as yuv420p and yuvj420p.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>yuv420p</p>
+             * PixFmt.
              */
             public Builder pixFmt(String pixFmt) {
                 this.pixFmt = pixFmt;
@@ -1730,17 +1490,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The preset video algorithm. Default value: <strong>medium</strong>. Valid values:</p>
-             * <ul>
-             * <li><strong>veryfast</strong></li>
-             * <li><strong>fast</strong></li>
-             * <li><strong>medium</strong></li>
-             * <li><strong>slow</strong></li>
-             * <li><strong>slower</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>medium</p>
+             * Preset.
              */
             public Builder preset(String preset) {
                 this.preset = preset;
@@ -1748,16 +1498,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The codec profile. Valid values:</p>
-             * <ul>
-             * <li><strong>baseline</strong>: applicable to mobile devices.</li>
-             * <li><strong>main</strong>: applicable to standard-definition devices.</li>
-             * <li><strong>high</strong>: applicable to high-definition devices.</li>
-             * <li>Default value: <strong>high</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>high</p>
+             * Profile.
              */
             public Builder profile(String profile) {
                 this.profile = profile;
@@ -1765,10 +1506,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The strength of the independent denoising algorithm.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * Qscale.
              */
             public Builder qscale(String qscale) {
                 this.qscale = qscale;
@@ -1776,15 +1514,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the video stream is deleted. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * <li>Default value: <strong>false</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * Remove.
              */
             public Builder remove(String remove) {
                 this.remove = remove;
@@ -1792,10 +1522,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The policy of resolution adjustment.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>heightFirst</p>
+             * ResoPriority.
              */
             public Builder resoPriority(String resoPriority) {
                 this.resoPriority = resoPriority;
@@ -1803,14 +1530,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scan mode. Valid values:</p>
-             * <ul>
-             * <li><strong>interlaced</strong></li>
-             * <li><strong>progressive</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>interlaced</p>
+             * ScanMode.
              */
             public Builder scanMode(String scanMode) {
                 this.scanMode = scanMode;
@@ -1818,15 +1538,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width of the video.</p>
-             * <ul>
-             * <li>Valid values: <strong>[128,4096]</strong>.</li>
-             * <li>Unit: pixel.</li>
-             * <li>Default value: <strong>the width of the input video</strong>.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>256</p>
+             * Width.
              */
             public Builder width(String width) {
                 this.width = width;
@@ -1984,7 +1696,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The audio codec configurations.</p>
+             * Audio.
              */
             public Builder audio(Audio audio) {
                 this.audio = audio;
@@ -1992,7 +1704,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The container format configurations.</p>
+             * Container.
              */
             public Builder container(Container container) {
                 this.container = container;
@@ -2000,10 +1712,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the template was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021-03-04T06:44:43Z</p>
+             * CreationTime.
              */
             public Builder creationTime(String creationTime) {
                 this.creationTime = creationTime;
@@ -2011,10 +1720,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The transcoding template ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>16f01ad6175e4230ac42bb5182cd****</p>
+             * Id.
              */
             public Builder id(String id) {
                 this.id = id;
@@ -2022,7 +1728,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The transmuxing configurations.</p>
+             * MuxConfig.
              */
             public Builder muxConfig(MuxConfig muxConfig) {
                 this.muxConfig = muxConfig;
@@ -2030,10 +1736,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the template.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>MPS-example</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2041,14 +1744,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the template. Valid values:</p>
-             * <ul>
-             * <li><strong>Normal</strong></li>
-             * <li><strong>Deleted</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Normal</p>
+             * State.
              */
             public Builder state(String state) {
                 this.state = state;
@@ -2056,7 +1752,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The general transcoding configurations.</p>
+             * TransConfig.
              */
             public Builder transConfig(TransConfig transConfig) {
                 this.transConfig = transConfig;
@@ -2064,7 +1760,7 @@ public class SearchTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video codec configurations.</p>
+             * Video.
              */
             public Builder video(Video video) {
                 this.video = video;

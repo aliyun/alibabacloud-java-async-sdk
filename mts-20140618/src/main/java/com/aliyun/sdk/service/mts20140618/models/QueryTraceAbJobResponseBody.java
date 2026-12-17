@@ -93,7 +93,7 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -101,7 +101,10 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The response message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ok</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -120,7 +123,10 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
         }
 
         /**
-         * StatusCode.
+         * <p>The status code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder statusCode(Long statusCode) {
             this.statusCode = statusCode;
@@ -316,7 +322,10 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
             } 
 
             /**
-             * Callback.
+             * <p>The callback URL.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="http://callbacktest.com/callback">http://callbacktest.com/callback</a></p>
              */
             public Builder callback(String callback) {
                 this.callback = callback;
@@ -324,7 +333,10 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
             }
 
             /**
-             * GmtCreate.
+             * <p>The creation time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1627357322</p>
              */
             public Builder gmtCreate(Long gmtCreate) {
                 this.gmtCreate = gmtCreate;
@@ -332,7 +344,10 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
             }
 
             /**
-             * GmtModified.
+             * <p>The update time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1627357325</p>
              */
             public Builder gmtModified(Long gmtModified) {
                 this.gmtModified = gmtModified;
@@ -340,7 +355,10 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
             }
 
             /**
-             * Input.
+             * <p>The watermarked video input.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Bucket&quot;:&quot;ivison-test&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;test.mp4&quot;}</p>
              */
             public Builder input(String input) {
                 this.input = input;
@@ -348,7 +366,10 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
             }
 
             /**
-             * JobId.
+             * <p>The job ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>bfb786c639894f4d80648792021e****</p>
              */
             public Builder jobId(String jobId) {
                 this.jobId = jobId;
@@ -356,7 +377,10 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
             }
 
             /**
-             * Level.
+             * <p>The watermark strength.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder level(Long level) {
                 this.level = level;
@@ -364,7 +388,10 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
             }
 
             /**
-             * MediaId.
+             * <p>The media ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>437bd2b516ffda105d07b12a9a82****</p>
              */
             public Builder mediaId(String mediaId) {
                 this.mediaId = mediaId;
@@ -372,7 +399,10 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
             }
 
             /**
-             * Output.
+             * <p>The watermarked video output.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Bucket&quot;:&quot;ivison-test&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;out.mp4&quot;}</p>
              */
             public Builder output(String output) {
                 this.output = output;
@@ -380,7 +410,10 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
             }
 
             /**
-             * Result.
+             * <p>The node result.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Code&quot;:&quot;success&quot;,&quot;Message&quot;:&quot;ok&quot;}</p>
              */
             public Builder result(String result) {
                 this.result = result;
@@ -388,7 +421,10 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>success</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -396,7 +432,10 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
             }
 
             /**
-             * UserData.
+             * <p>The user data.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123</p>
              */
             public Builder userData(String userData) {
                 this.userData = userData;
@@ -404,7 +443,10 @@ public class QueryTraceAbJobResponseBody extends TeaModel {
             }
 
             /**
-             * UserId.
+             * <p>The user ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>13466****</p>
              */
             public Builder userId(Long userId) {
                 this.userId = userId;

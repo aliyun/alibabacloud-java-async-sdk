@@ -73,7 +73,10 @@ public class QueryTraceAbJobRequest extends Request {
         } 
 
         /**
-         * JobId.
+         * <p>The job ID. You can obtain the job ID from the response parameters returned when you submit a video tracing watermark A/B stream job.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>31fa3c9ca8134fb4b0b0f7878301****</p>
          */
         public Builder jobId(String jobId) {
             this.putQueryParameter("JobId", jobId);
@@ -82,7 +85,10 @@ public class QueryTraceAbJobRequest extends Request {
         }
 
         /**
-         * MediaId.
+         * <p>The media ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3e6149d5a8c944c09b1a8d2dc3e4****</p>
          */
         public Builder mediaId(String mediaId) {
             this.putQueryParameter("MediaId", mediaId);

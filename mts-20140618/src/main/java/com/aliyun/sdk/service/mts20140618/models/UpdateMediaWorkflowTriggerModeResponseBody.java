@@ -67,7 +67,7 @@ public class UpdateMediaWorkflowTriggerModeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the media workflow.</p>
+         * <p>The detailed information about the media workflow.</p>
          */
         public Builder mediaWorkflow(MediaWorkflow mediaWorkflow) {
             this.mediaWorkflow = mediaWorkflow;
@@ -75,7 +75,7 @@ public class UpdateMediaWorkflowTriggerModeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>16CD0CDD-457E-420D-9755-8385075A1234</p>
@@ -196,7 +196,7 @@ public class UpdateMediaWorkflowTriggerModeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the media workflow was created.</p>
+             * <p>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2016-04-01T05:29:37Z</p>
@@ -231,8 +231,10 @@ public class UpdateMediaWorkflowTriggerModeResponseBody extends TeaModel {
             /**
              * <p>The status of the media workflow. Valid values:</p>
              * <ul>
-             * <li><strong>Inactive</strong>: The media workflow is disabled.</li>
-             * <li><strong>Active</strong>: The media workflow is enabled.</li>
+             * <li><p><strong>Inactive</strong>: Disabled.</p>
+             * </li>
+             * <li><p><strong>Active</strong>: Enabled.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -255,10 +257,12 @@ public class UpdateMediaWorkflowTriggerModeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger mode of the media workflow. Valid values:</p>
+             * <p>The trigger mode. Valid values:</p>
              * <ul>
-             * <li><strong>OssAutoTrigger</strong>: The media workflow is automatically triggered.</li>
-             * <li><strong>NotInAuto</strong>: The media workflow is not automatically triggered.</li>
+             * <li><p><strong>OssAutoTrigger</strong>: Automatically triggered.</p>
+             * </li>
+             * <li><p><strong>NotInAuto</strong>: Not automatically triggered.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>

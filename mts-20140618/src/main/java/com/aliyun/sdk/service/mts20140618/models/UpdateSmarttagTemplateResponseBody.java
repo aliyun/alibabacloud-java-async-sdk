@@ -54,7 +54,10 @@ public class UpdateSmarttagTemplateResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5210DBB0-E327-4D45-ADBC-0B83C8796E26</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

@@ -196,7 +196,7 @@ public class UpdateMediaWorkflowResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the media workflow was created.</p>
+             * <p>The time when the media workflow was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2016-04-01T05:29:38Z</p>
@@ -207,7 +207,7 @@ public class UpdateMediaWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the media workflow that is updated.</p>
+             * <p>The ID of the updated media workflow.</p>
              * 
              * <strong>example:</strong>
              * <p>6307eb0d3f85477882d205aa040f****</p>
@@ -231,8 +231,10 @@ public class UpdateMediaWorkflowResponseBody extends TeaModel {
             /**
              * <p>The state of the media workflow. Valid values:</p>
              * <ul>
-             * <li><strong>Inactive</strong>: The media workflow is disabled.</li>
-             * <li><strong>Active</strong>: The media workflow is enabled.</li>
+             * <li><p><strong>Inactive</strong>: The workflow is disabled.</p>
+             * </li>
+             * <li><p><strong>Active</strong>: The workflow is enabled.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -286,10 +288,12 @@ public class UpdateMediaWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger mode of the media workflow. Valid values:</p>
+             * <p>The trigger mode. Valid values:</p>
              * <ul>
-             * <li><strong>OssAutoTrigger</strong>: The media workflow is automatically triggered.</li>
-             * <li><strong>NotInAuto</strong>: The media workflow is not automatically triggered.</li>
+             * <li><p><strong>OssAutoTrigger</strong>: Automatically triggers the workflow.</p>
+             * </li>
+             * <li><p><strong>NotInAuto</strong>: Does not automatically trigger the workflow.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>

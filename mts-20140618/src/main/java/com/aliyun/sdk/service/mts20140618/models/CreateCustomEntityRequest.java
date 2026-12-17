@@ -160,6 +160,13 @@ public class CreateCustomEntityRequest extends Request {
         } 
 
         /**
+         * <p>The custom type. Valid values:</p>
+         * <ul>
+         * <li><p>landmark: custom landmark.</p>
+         * </li>
+         * <li><p>object: custom object.</p>
+         * </li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -172,7 +179,10 @@ public class CreateCustomEntityRequest extends Request {
         }
 
         /**
-         * CustomEntityInfo.
+         * <p>The additional information about the custom entity. The value is a JSON string and can be up to 256 bytes in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{ &quot;finegrainName&quot;:&quot;examplName&quot; }</p>
          */
         public Builder customEntityInfo(String customEntityInfo) {
             this.putQueryParameter("CustomEntityInfo", customEntityInfo);
@@ -181,7 +191,11 @@ public class CreateCustomEntityRequest extends Request {
         }
 
         /**
+         * <p>The name of the custom entity. The name can be up to 64 bytes in length.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Custom Library Entity Name</p>
          */
         public Builder customEntityName(String customEntityName) {
             this.putQueryParameter("CustomEntityName", customEntityName);
@@ -190,6 +204,7 @@ public class CreateCustomEntityRequest extends Request {
         }
 
         /**
+         * <p>The ID of the custom library.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

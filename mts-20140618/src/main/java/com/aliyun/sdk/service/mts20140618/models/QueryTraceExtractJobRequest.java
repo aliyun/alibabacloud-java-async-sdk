@@ -60,6 +60,7 @@ public class QueryTraceExtractJobRequest extends Request {
         } 
 
         /**
+         * <p>The job ID. You can obtain this ID from the response parameters of the API operation that submits a tracing watermark extraction job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

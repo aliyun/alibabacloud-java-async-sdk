@@ -152,7 +152,7 @@ public class QueryTemplateListRequest extends Request {
         }
 
         /**
-         * <p>The response parameters.</p>
+         * <p>The IDs of the templates to query. You can specify up to 10 template IDs at a time. Separate multiple IDs with commas (,).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

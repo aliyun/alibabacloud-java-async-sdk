@@ -67,7 +67,7 @@ public class ActivateMediaWorkflowResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the media workflow.</p>
+         * <p>The detailed parameters of the media workflow.</p>
          */
         public Builder mediaWorkflow(MediaWorkflow mediaWorkflow) {
             this.mediaWorkflow = mediaWorkflow;
@@ -75,7 +75,7 @@ public class ActivateMediaWorkflowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>A1326BD4-30B1-4CB6-Q123-3330B877B0D4</p>
@@ -183,7 +183,7 @@ public class ActivateMediaWorkflowResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the media workflow was created.</p>
+             * <p>The time when the media workflow was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2016-04-01T05:29:37Z</p>
@@ -216,7 +216,7 @@ public class ActivateMediaWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the media workflow. The value is <strong>Active</strong>.</p>
+             * <p>The state of the media workflow. The state returned by this operation is <strong>Active</strong> by default.</p>
              * 
              * <strong>example:</strong>
              * <p>Active</p>

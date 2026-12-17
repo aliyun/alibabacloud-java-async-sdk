@@ -67,7 +67,10 @@ public class CreateCustomGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * CustomGroupId.
+         * <p>The ID of the custom library. Save this ID for use in subsequent API calls.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>129****</p>
          */
         public Builder customGroupId(String customGroupId) {
             this.customGroupId = customGroupId;
@@ -75,7 +78,10 @@ public class CreateCustomGroupResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>580e8ce3-3b80-44c5-9f3f-36ac3cc5bdd5</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

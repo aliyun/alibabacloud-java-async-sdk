@@ -171,7 +171,43 @@ public class QueryIProductionJobResponseBody extends TeaModel {
         } 
 
         /**
-         * FunctionName.
+         * <p>The algorithm name. Valid values:</p>
+         * <ul>
+         * <li><p><strong>VideoH2V</strong>: intelligent landscape-to-portrait.</p>
+         * </li>
+         * <li><p><strong>VideoDelogo</strong>: video logo removal.</p>
+         * </li>
+         * <li><p><strong>Cover</strong>: intelligent cover.</p>
+         * </li>
+         * <li><p><strong>VideoClip</strong>: video synopsis.</p>
+         * </li>
+         * <li><p><strong>ImageH2V</strong>: landscape-to-portrait.</p>
+         * </li>
+         * <li><p><strong>ImageDelogo</strong>: image logo removal.</p>
+         * </li>
+         * <li><p><strong>CaptionExtraction</strong>: caption extraction.</p>
+         * </li>
+         * <li><p><strong>VideoDetext</strong>: video caption removal.</p>
+         * </li>
+         * <li><p><strong>VideoGreenScreenMatting</strong>: image matting.</p>
+         * </li>
+         * <li><p><strong>MusicSegmentDetect</strong>: chorus detection.</p>
+         * </li>
+         * <li><p><strong>AudioMixing</strong>: audio mixing.</p>
+         * </li>
+         * <li><p><strong>AudioBeatDetection</strong>: beat detection.</p>
+         * </li>
+         * <li><p><strong>ImageCartoonize</strong>: 3D style and face stylization. To use the face stylization feature, contact the DingTalk account yuanzhigao1209.</p>
+         * </li>
+         * <li><p><strong>AudioQualityAssessment</strong>: audio quality assessment.</p>
+         * <blockquote>
+         * <p>Audio quality assessment supports 16-bit quantized WAV audio files with mono or stereo channels and a sampling rate range of 8000 to 48000 Hz.</p>
+         * </blockquote>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>ImageCartoonize</p>
          */
         public Builder functionName(String functionName) {
             this.functionName = functionName;
@@ -179,7 +215,10 @@ public class QueryIProductionJobResponseBody extends TeaModel {
         }
 
         /**
-         * Input.
+         * <p>The OSS bucket of the input file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oss://example-****.oss-cn-hangzhou.aliyuncs.com/example.mp4</p>
          */
         public Builder input(String input) {
             this.input = input;
@@ -187,7 +226,10 @@ public class QueryIProductionJobResponseBody extends TeaModel {
         }
 
         /**
-         * JobId.
+         * <p>The job ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>88c6ca184c0e432bbf5b665e2a15****</p>
          */
         public Builder jobId(String jobId) {
             this.jobId = jobId;
@@ -195,7 +237,10 @@ public class QueryIProductionJobResponseBody extends TeaModel {
         }
 
         /**
-         * JobParams.
+         * <p>The algorithm job parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{mode:&quot;gif&quot;}</p>
          */
         public Builder jobParams(String jobParams) {
             this.jobParams = jobParams;
@@ -203,7 +248,10 @@ public class QueryIProductionJobResponseBody extends TeaModel {
         }
 
         /**
-         * Output.
+         * <p>The OSS bucket of the output file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oss://example-****.oss-cn-hangzhou.aliyuncs.com/iproduction/{source}-{timestamp}-{sequenceId}.srt</p>
          */
         public Builder output(String output) {
             this.output = output;
@@ -211,7 +259,10 @@ public class QueryIProductionJobResponseBody extends TeaModel {
         }
 
         /**
-         * PipelineId.
+         * <p>The MPS queue ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>39f8e0bc005e4f309379701645f4****</p>
          */
         public Builder pipelineId(String pipelineId) {
             this.pipelineId = pipelineId;
@@ -219,7 +270,10 @@ public class QueryIProductionJobResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>D127C68E-F1A1-4CE5-A874-8FF724881A12</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -227,7 +281,10 @@ public class QueryIProductionJobResponseBody extends TeaModel {
         }
 
         /**
-         * Result.
+         * <p>The detailed information about the job result. For more information, see <a href="https://help.aliyun.com/document_detail/352026.html">Supplementary description of intelligent production operation parameters</a>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Code&quot;:&quot;Success&quot;,&quot;Data&quot;:&quot;{&quot;result&quot;:[{&quot;file&quot;:&quot;iproduction/test-result.jpg&quot;},{&quot;file&quot;:&quot;iproduction/test-origin.jpg&quot;}]}&quot;,&quot;Message&quot;:&quot;Successful.&quot;}</p>
          */
         public Builder result(String result) {
             this.result = result;
@@ -235,7 +292,20 @@ public class QueryIProductionJobResponseBody extends TeaModel {
         }
 
         /**
-         * State.
+         * <p>The job status. Valid values:</p>
+         * <ul>
+         * <li><p>Queuing: The job is queued.</p>
+         * </li>
+         * <li><p>Analysing: The job is being analyzed.</p>
+         * </li>
+         * <li><p>Fail: The job failed.</p>
+         * </li>
+         * <li><p>Success: The job succeeded.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Success</p>
          */
         public Builder state(String state) {
             this.state = state;
@@ -243,7 +313,10 @@ public class QueryIProductionJobResponseBody extends TeaModel {
         }
 
         /**
-         * UserData.
+         * <p>The user business data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>null</p>
          */
         public Builder userData(String userData) {
             this.userData = userData;

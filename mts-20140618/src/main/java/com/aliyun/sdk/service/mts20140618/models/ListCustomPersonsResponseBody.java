@@ -67,7 +67,7 @@ public class ListCustomPersonsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The array of the figure libraries.</p>
+         * Categories.
          */
         public Builder categories(Categories categories) {
             this.categories = categories;
@@ -75,7 +75,7 @@ public class ListCustomPersonsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>FD4DED6B-0C26-5A8B-A6BE-4FA542AE4D57</p>
@@ -144,10 +144,7 @@ public class ListCustomPersonsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the face.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>15****</p>
+             * FaceId.
              */
             public Builder faceId(String faceId) {
                 this.faceId = faceId;
@@ -155,10 +152,7 @@ public class ListCustomPersonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the facial image that was registered for the figure.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="http://example-****.jpeg">http://example-****.jpeg</a></p>
+             * ImageUrl.
              */
             public Builder imageUrl(String imageUrl) {
                 this.imageUrl = imageUrl;
@@ -305,7 +299,7 @@ public class ListCustomPersonsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The array of the faces.</p>
+             * Faces.
              */
             public Builder faces(Faces faces) {
                 this.faces = faces;
@@ -313,10 +307,7 @@ public class ListCustomPersonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the figure.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>PersonDescription-****</p>
+             * PersonDescription.
              */
             public Builder personDescription(String personDescription) {
                 this.personDescription = personDescription;
@@ -324,10 +315,7 @@ public class ListCustomPersonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the figure.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>PersonId-****</p>
+             * PersonId.
              */
             public Builder personId(String personId) {
                 this.personId = personId;
@@ -335,10 +323,7 @@ public class ListCustomPersonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the figure.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>PersonName-****</p>
+             * PersonName.
              */
             public Builder personName(String personName) {
                 this.personName = personName;
@@ -485,10 +470,7 @@ public class ListCustomPersonsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the figure library.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>CategoryDescription-****</p>
+             * CategoryDescription.
              */
             public Builder categoryDescription(String categoryDescription) {
                 this.categoryDescription = categoryDescription;
@@ -496,10 +478,7 @@ public class ListCustomPersonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the figure library.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>CategoryId-****</p>
+             * CategoryId.
              */
             public Builder categoryId(String categoryId) {
                 this.categoryId = categoryId;
@@ -507,10 +486,7 @@ public class ListCustomPersonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the figure library.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>CategoryName-****</p>
+             * CategoryName.
              */
             public Builder categoryName(String categoryName) {
                 this.categoryName = categoryName;
@@ -518,7 +494,7 @@ public class ListCustomPersonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The array of the figures.</p>
+             * Persons.
              */
             public Builder persons(Persons persons) {
                 this.persons = persons;

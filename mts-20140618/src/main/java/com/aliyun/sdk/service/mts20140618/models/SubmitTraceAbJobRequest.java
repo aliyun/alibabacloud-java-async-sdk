@@ -172,7 +172,10 @@ public class SubmitTraceAbJobRequest extends Request {
         } 
 
         /**
-         * CallBack.
+         * <p>The URL for receiving callback notifications. Currently, only HTTP URLs are supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://example.com/callback">http://example.com/callback</a></p>
          */
         public Builder callBack(String callBack) {
             this.putQueryParameter("CallBack", callBack);
@@ -181,7 +184,10 @@ public class SubmitTraceAbJobRequest extends Request {
         }
 
         /**
-         * CipherBase64ed.
+         * <p>The Base64-encoded encryption key.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Qh6OdgIMcliQSI1fReOw****</p>
          */
         public Builder cipherBase64ed(String cipherBase64ed) {
             this.putQueryParameter("CipherBase64ed", cipherBase64ed);
@@ -190,7 +196,12 @@ public class SubmitTraceAbJobRequest extends Request {
         }
 
         /**
-         * Input.
+         * <p>The Object Storage Service (OSS) location of the input video. The region of the OSS bucket must be the same as the region where you use Media Processing Service (MPS).</p>
+         * <blockquote>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Bucket&quot;:&quot;ivison-test&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;test.mp4&quot;}</p>
          */
         public Builder input(String input) {
             this.putQueryParameter("Input", input);
@@ -199,7 +210,10 @@ public class SubmitTraceAbJobRequest extends Request {
         }
 
         /**
-         * Level.
+         * <p>The watermark level. This parameter specifies the color channels for embedding the watermark. Valid values: 0 (U channel), 1 (UV channels), and 2 (YUV channels).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder level(Long level) {
             this.putQueryParameter("Level", level);
@@ -208,6 +222,7 @@ public class SubmitTraceAbJobRequest extends Request {
         }
 
         /**
+         * <p>The Object Storage Service (OSS) location for the job output. You must specify the output directory by using the <code>Dir</code> parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -220,7 +235,10 @@ public class SubmitTraceAbJobRequest extends Request {
         }
 
         /**
-         * StartTime.
+         * <p>The start time for embedding the watermark, in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder startTime(Long startTime) {
             this.putQueryParameter("StartTime", startTime);
@@ -229,7 +247,10 @@ public class SubmitTraceAbJobRequest extends Request {
         }
 
         /**
-         * TotalTime.
+         * <p>The total duration for embedding the watermark, in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>360</p>
          */
         public Builder totalTime(Long totalTime) {
             this.putQueryParameter("TotalTime", totalTime);
@@ -238,7 +259,10 @@ public class SubmitTraceAbJobRequest extends Request {
         }
 
         /**
-         * Url.
+         * <p>A publicly accessible URL of the video. This URL overrides the <code>Input</code> parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.example.com/video/test.mp4">http://www.example.com/video/test.mp4</a></p>
          */
         public Builder url(String url) {
             this.putQueryParameter("Url", url);
@@ -247,7 +271,10 @@ public class SubmitTraceAbJobRequest extends Request {
         }
 
         /**
-         * UserData.
+         * <p>The custom user data. The maximum length is 1,024 bytes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123</p>
          */
         public Builder userData(String userData) {
             this.putQueryParameter("UserData", userData);

@@ -106,7 +106,7 @@ public class SearchPipelineResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -117,7 +117,7 @@ public class SearchPipelineResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The number of entries returned on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -128,7 +128,7 @@ public class SearchPipelineResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The MPS queues.</p>
+         * PipelineList.
          */
         public Builder pipelineList(PipelineList pipelineList) {
             this.pipelineList = pipelineList;
@@ -136,7 +136,7 @@ public class SearchPipelineResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>338CA33A-AE83-5DF4-B6F2-C6D3ED8143F5</p>
@@ -147,7 +147,7 @@ public class SearchPipelineResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -242,10 +242,7 @@ public class SearchPipelineResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The tags.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mts-test</p>
+             * MqTag.
              */
             public Builder mqTag(String mqTag) {
                 this.mqTag = mqTag;
@@ -253,10 +250,7 @@ public class SearchPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The queue of messages that are received.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example1,example2</p>
+             * MqTopic.
              */
             public Builder mqTopic(String mqTopic) {
                 this.mqTopic = mqTopic;
@@ -264,10 +258,7 @@ public class SearchPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the queue that is created in MNS.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example-queue-****</p>
+             * QueueName.
              */
             public Builder queueName(String queueName) {
                 this.queueName = queueName;
@@ -275,10 +266,7 @@ public class SearchPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the topic that is created in MNS.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example-topic-****</p>
+             * Topic.
              */
             public Builder topic(String topic) {
                 this.topic = topic;
@@ -444,10 +432,7 @@ public class SearchPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the MPS queue.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>d1ce4d3efcb549419193f50f1fcd****</p>
+             * Id.
              */
             public Builder id(String id) {
                 this.id = id;
@@ -455,10 +440,7 @@ public class SearchPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the MPS queue.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example-pipeline-****</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -466,7 +448,7 @@ public class SearchPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Message Service (MNS) configuration.</p>
+             * NotifyConfig.
              */
             public Builder notifyConfig(NotifyConfig notifyConfig) {
                 this.notifyConfig = notifyConfig;
@@ -474,10 +456,7 @@ public class SearchPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota that is allocated to the MPS queue.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10</p>
+             * QuotaAllocate.
              */
             public Builder quotaAllocate(Long quotaAllocate) {
                 this.quotaAllocate = quotaAllocate;
@@ -485,10 +464,7 @@ public class SearchPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The role that is assigned to the current RAM user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>AliyunMTSDefaultRole</p>
+             * Role.
              */
             public Builder role(String role) {
                 this.role = role;
@@ -496,23 +472,7 @@ public class SearchPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the MPS queue. Default value: <strong>Standard</strong>. Valid values:</p>
-             * <ul>
-             * <li><strong>Boost</strong>: MPS queue with transcoding speed boosted</li>
-             * <li><strong>Standard</strong>: standard MPS queue</li>
-             * <li><strong>NarrowBandHDV2</strong>: MPS queue that supports Narrowband HD 2.0</li>
-             * <li><strong>AIVideoCover</strong>: MPS queue for intelligent snapshot capture</li>
-             * <li><strong>AIVideoFPShot</strong>: MPS queue for media fingerprinting</li>
-             * <li><strong>AIVideoCensor</strong>: MPS queue for automated review</li>
-             * <li><strong>AIVideoMCU</strong>: MPS queue for smart tagging</li>
-             * <li><strong>AIVideoSummary</strong>: MPS queue for video synopsis</li>
-             * <li><strong>AIVideoPorn</strong>: MPS queue for pornography detection in videos</li>
-             * <li><strong>AIAudioKWS</strong>: MPS queue for keyword recognition in audio</li>
-             * <li><strong>AIAudioASR</strong>: MPS queue for speech-to-text conversion</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Standard</p>
+             * Speed.
              */
             public Builder speed(String speed) {
                 this.speed = speed;
@@ -520,10 +480,7 @@ public class SearchPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The level of the MPS queue.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * SpeedLevel.
              */
             public Builder speedLevel(Long speedLevel) {
                 this.speedLevel = speedLevel;
@@ -531,14 +488,7 @@ public class SearchPipelineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the MPS queue. Valid values:</p>
-             * <ul>
-             * <li><strong>Active</strong>: The MPS queue is active.</li>
-             * <li><strong>Paused</strong>: The MPS queue is paused.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Paused</p>
+             * State.
              */
             public Builder state(String state) {
                 this.state = state;

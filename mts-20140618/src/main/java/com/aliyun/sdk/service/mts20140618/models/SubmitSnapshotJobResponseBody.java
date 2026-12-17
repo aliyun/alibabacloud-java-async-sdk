@@ -67,7 +67,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>19B6D8C5-A5DD-467A-B435-29D393C71E2D</p>
@@ -78,7 +78,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the snapshot job.</p>
+         * <p>The snapshot job.</p>
          */
         public Builder snapshotJob(SnapshotJob snapshotJob) {
             this.snapshotJob = snapshotJob;
@@ -170,7 +170,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The OSS bucket that stores the object.</p>
+             * <p>The OSS bucket where the input file is stored.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -181,7 +181,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region in which the OSS bucket resides.</p>
+             * <p>The data center where the input OSS bucket resides (OSS location).</p>
              * 
              * <strong>example:</strong>
              * <p>example-location&quot;</p>
@@ -192,7 +192,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS object that is used as the input file.</p>
+             * <p>The input file (OSS object).</p>
              * 
              * <strong>example:</strong>
              * <p>example.flv</p>
@@ -203,7 +203,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ARN of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.</p>
+             * <p>The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:ram::1:role/testrole</p>
@@ -286,7 +286,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code returned if the job fails. This parameter is not returned if the job is successful.</p>
+             * <p>The error code returned when the notification fails. This parameter is not returned if the notification is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>InvalidParameter</p>
@@ -297,7 +297,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned if the job fails. This parameter is not returned if the job is successful.</p>
+             * <p>The error message returned when the notification fails. This parameter is not returned if the notification is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>The resource operated InputFile is bad</p>
@@ -308,7 +308,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the message. This parameter is not returned if the job fails.</p>
+             * <p>The message ID returned when the notification is successful. This parameter is not returned if the notification fails.</p>
              * 
              * <strong>example:</strong>
              * <p>799454621135656C7F815F198A76****</p>
@@ -404,7 +404,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The OSS bucket that stores the output snapshot.</p>
+             * <p>The OSS bucket where the output file is stored.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -415,7 +415,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS region in which the OSS bucket for storing the output snapshot resides.</p>
+             * <p>The data center where the output OSS bucket resides (OSS location).</p>
              * 
              * <strong>example:</strong>
              * <p>example-location</p>
@@ -426,7 +426,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS object that is generated as the output file of the snapshot job.</p>
+             * <p>The output file (OSS object).</p>
              * 
              * <strong>example:</strong>
              * <p>test.png</p>
@@ -437,7 +437,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud Resource Name (ARN) of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.</p>
+             * <p>The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:ram::1:role/testrole</p>
@@ -598,7 +598,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The height of a single image. The default value is the height of the output snapshot.</p>
+             * <p>The height of a single image. Default value: the height of the snapshot output resolution.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -609,7 +609,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The step for selecting a single image.</p>
+             * <p>The step size for selecting a single image.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -620,7 +620,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width of a single image. The default value is the width of the output snapshot.</p>
+             * <p>The width of a single image. Default value: the width of the snapshot output resolution.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -634,10 +634,10 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
              * <p>The background color.</p>
              * <ul>
              * <li>Default value: <strong>black</strong>.</li>
-             * <li>You can set the Color parameter to a <strong>color keyword</strong> or <strong>random</strong> in the request.</li>
+             * <li>Valid values: <strong>color keyword</strong> and <strong>random</strong>.</li>
              * </ul>
              * <blockquote>
-             * <p>If you want to set the background color to black, you can specify the color keyword in one of the following three formats: Black, black, and #000000.</p>
+             * <p>A color keyword supports three formats. For example, black can be specified as Black, black, or #000000.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -649,7 +649,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of columns that the tiled image contains. Default value: <strong>10</strong>.</p>
+             * <p>The number of columns in the image sprite. Default value: <strong>10</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -660,11 +660,14 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the single images are retained. Valid values:</p>
+             * <p>Specifies whether to retain the single images. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: The single images are retained.</li>
-             * <li><strong>false</strong>: The single images are not retained.</li>
-             * <li>Default value: <strong>true</strong>.</li>
+             * <li><p><strong>true</strong>: Retains the single images.</p>
+             * </li>
+             * <li><p><strong>false</strong>: Does not retain the single images.</p>
+             * </li>
+             * <li><p>Default value: <strong>true</strong>.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -676,7 +679,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows that the tiled image contains. Default value: <strong>10</strong>.</p>
+             * <p>The number of rows in the image sprite. Default value: <strong>10</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -687,10 +690,12 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The margin width of the tiled image.</p>
+             * <p>The width of the outer frame.</p>
              * <ul>
-             * <li>Default value: <strong>0</strong>.</li>
-             * <li>Unit: pixel.</li>
+             * <li><p>Default value: <strong>0</strong>.</p>
+             * </li>
+             * <li><p>Unit: pixels.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -702,10 +707,12 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The distance between two consecutive single images in the tiled image.</p>
+             * <p>The spacing between images.</p>
              * <ul>
-             * <li>Default value: <strong>0</strong>.</li>
-             * <li>Unit: pixel.</li>
+             * <li><p>Default value: <strong>0</strong>.</p>
+             * </li>
+             * <li><p>Unit: pixels.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -802,7 +809,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The OSS bucket that stores the object.</p>
+             * <p>The OSS bucket where the output file is stored.</p>
              * 
              * <strong>example:</strong>
              * <p>example</p>
@@ -813,7 +820,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region in which the OSS bucket that stores the object is located.</p>
+             * <p>The data center where the output OSS bucket resides (OSS location).</p>
              * 
              * <strong>example:</strong>
              * <p>example-location</p>
@@ -824,7 +831,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS object that is generated as the output file of the tiling job.</p>
+             * <p>The output file (OSS object).</p>
              * 
              * <strong>example:</strong>
              * <p>example.png</p>
@@ -835,7 +842,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ARN of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.</p>
+             * <p>The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:ram::1:role/testrole</p>
@@ -1063,13 +1070,13 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The type of the snapshot. Default value: <strong>Normal</strong>. Valid values:</p>
+             * <p>The snapshot type. Default value: <strong>normal</strong>. Valid values:</p>
              * <ul>
-             * <li><strong>normal</strong>: normal frames.</li>
-             * <li><strong>intra</strong>: I-frames (keyframes).</li>
+             * <li><strong>normal</strong>: normal frame.</li>
+             * <li><strong>intra</strong>: I-frame (keyframe).</li>
              * </ul>
              * <blockquote>
-             * <p>If the FrameType parameter is set to intra in the request, only keyframes are captured. If no keyframe is found at the specified point in time, the keyframe closest to the specified point in time is captured. Keyframes are captured faster than normal frames if the same snapshot rules are applied.</p>
+             * <p>If the FrameType parameter Settings in the request parameter is I-frame (keyframe), only keyframes are captured. If the specified time point is not a keyframe, the nearest keyframe is captured. Under the same snapshot rules, capturing keyframes is faster than capturing normal frames.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1081,7 +1088,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The height of the output snapshot.</p>
+             * <p>The height of the output snapshot image.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -1092,9 +1099,9 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The interval for capturing snapshots.</p>
+             * <p>The time interval between snapshots.</p>
              * <ul>
-             * <li>If this parameter is specified in the request, snapshots are captured at intervals. The value must be greater than 0 in the request.</li>
+             * <li>If this parameter is specified, sequential snapshots are taken, and the value must be greater than 0.</li>
              * <li>Unit: seconds.</li>
              * <li>Default value: <strong>10</strong>.</li>
              * </ul>
@@ -1108,7 +1115,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of snapshots. If the Num parameter is set in the request, snapshots are captured at intervals.</p>
+             * <p>The number of snapshots. If this parameter is specified, sequential snapshots are taken.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1119,7 +1126,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the output file of the snapshot job.</p>
+             * <p>The OSS configuration for the snapshot output.</p>
              */
             public Builder outputFile(OutputFile outputFile) {
                 this.outputFile = outputFile;
@@ -1127,7 +1134,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tiling configurations.</p>
+             * <p>The image sprite configuration.</p>
              */
             public Builder tileOut(TileOut tileOut) {
                 this.tileOut = tileOut;
@@ -1135,7 +1142,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the output file of the tiling job.</p>
+             * <p>The OSS configuration for the output image sprite.</p>
              */
             public Builder tileOutputFile(TileOutputFile tileOutputFile) {
                 this.tileOutputFile = tileOutputFile;
@@ -1143,7 +1150,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time for capturing snapshots. Unit: milliseconds.</p>
+             * <p>The start time of the snapshot. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -1162,7 +1169,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width of the output snapshot.</p>
+             * <p>The width of the output snapshot image.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -1362,7 +1369,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code returned if the job fails. This parameter is not returned if the job is successful.</p>
+             * <p>The error code returned when the snapshot job fails. This parameter is not returned if the job is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>ResourceContentBad</p>
@@ -1373,7 +1380,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of snapshots that are captured.</p>
+             * <p>The number of captured snapshots.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1384,7 +1391,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job was created.</p>
+             * <p>The time when the job was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-05-19T03:11:48Z</p>
@@ -1395,7 +1402,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the snapshot job.</p>
+             * <p>The snapshot job ID.</p>
              * 
              * <strong>example:</strong>
              * <p>f4e3b9ba9f3840c39d6e288056f0****</p>
@@ -1406,7 +1413,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the job input.</p>
+             * <p>The job input.</p>
              */
             public Builder input(Input input) {
                 this.input = input;
@@ -1414,7 +1421,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message sent by MNS to notify the user of the job result.</p>
+             * <p>The result of the MNS notification for job completion.</p>
              */
             public Builder MNSMessageResult(MNSMessageResult MNSMessageResult) {
                 this.MNSMessageResult = MNSMessageResult;
@@ -1422,7 +1429,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned if the job fails. This parameter is not returned if the job is successful.</p>
+             * <p>The error message returned when the snapshot job fails. This parameter is not returned if the job is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>The resource operated InputFile is bad</p>
@@ -1433,7 +1440,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the MPS queue to which the snapshot job is submitted.</p>
+             * <p>The MPS queue ID.</p>
              * 
              * <strong>example:</strong>
              * <p>dd3dae411e704030b921e52698e5****</p>
@@ -1444,7 +1451,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The snapshot configurations.</p>
+             * <p>The snapshot configuration.</p>
              */
             public Builder snapshotConfig(SnapshotConfig snapshotConfig) {
                 this.snapshotConfig = snapshotConfig;
@@ -1452,12 +1459,16 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the snapshot job. Valid values:</p>
+             * <p>The snapshot status. Valid values:</p>
              * <ul>
-             * <li><strong>Submitted</strong>: The job is submitted.</li>
-             * <li><strong>Snapshoting</strong>: The job is being processed.</li>
-             * <li><strong>Success</strong>: The job is successful.</li>
-             * <li><strong>Fail</strong>: The job fails.</li>
+             * <li><p><strong>Submitted</strong>: The job is submitted.</p>
+             * </li>
+             * <li><p><strong>Snapshoting</strong>: The snapshot is being taken.</p>
+             * </li>
+             * <li><p><strong>Success</strong>: The snapshot job is successful.</p>
+             * </li>
+             * <li><p><strong>Fail</strong>: The snapshot job fails.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1469,7 +1480,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of single images that are contained in the tiled image.</p>
+             * <p>The number of images in the image sprite.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -1480,7 +1491,7 @@ public class SubmitSnapshotJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom data.</p>
+             * <p>The custom user data.</p>
              * 
              * <strong>example:</strong>
              * <p>testid-001</p>

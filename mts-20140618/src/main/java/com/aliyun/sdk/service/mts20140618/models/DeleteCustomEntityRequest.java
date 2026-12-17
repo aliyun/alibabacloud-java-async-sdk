@@ -146,6 +146,13 @@ public class DeleteCustomEntityRequest extends Request {
         } 
 
         /**
+         * <p>The custom type. Valid values:</p>
+         * <ul>
+         * <li><p>landmark: custom landmark.</p>
+         * </li>
+         * <li><p>object: custom object.</p>
+         * </li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -158,6 +165,7 @@ public class DeleteCustomEntityRequest extends Request {
         }
 
         /**
+         * <p>The ID of the custom library entity.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -170,6 +178,7 @@ public class DeleteCustomEntityRequest extends Request {
         }
 
         /**
+         * <p>The ID of the custom library.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

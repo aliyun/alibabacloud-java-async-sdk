@@ -188,7 +188,10 @@ public class UpdatePipelineRequest extends Request {
         } 
 
         /**
-         * ExtendConfig.
+         * <p>Extension configuration</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;IsBoostNew&quot;:true,&quot;MultiSpeedDowngradePolicy&quot;:&quot;NormalSpeed&quot;,&quot;MaxMultiSpeed&quot;:20}</p>
          */
         public Builder extendConfig(String extendConfig) {
             this.putQueryParameter("ExtendConfig", extendConfig);

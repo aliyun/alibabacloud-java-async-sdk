@@ -106,7 +106,12 @@ public class ImAuditResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the image moderation QPS exceeds the limit. Valid values: true and false. A value of true indicates that the QPS does not exceed the limit. A value of false indicates that the QPS exceeds the limit.</p>
+         * <p>Indicates whether the queries per second (QPS) limit for image moderation is exceeded. Valid values:</p>
+         * <ul>
+         * <li>true: The limit is exceeded.</li>
+         * <li>false: The limit is not exceeded.
+         * The default QPS limit for image moderation is 5.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -117,7 +122,7 @@ public class ImAuditResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The image moderation results. If the HTTP status code 200 is returned, the array in the returned results contains one or more elements. For more information about the parameters, see <a href="https://help.aliyun.com/document_detail/268644.html">Data returned by the ImAudit operation</a>.</p>
+         * <p>The image moderation results. If the call is successful (code=200), the results contain one or more elements. For more information about the parameters, see <a href="https://help.aliyun.com/document_detail/268644.html">Return data of the image and text moderation API</a>.</p>
          */
         public Builder imageResults(ImageResults imageResults) {
             this.imageResults = imageResults;
@@ -125,7 +130,7 @@ public class ImAuditResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>5210DBB0-E327-4D45-ADBC-0B83C8793421</p>
@@ -136,7 +141,12 @@ public class ImAuditResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the text moderation QPS exceeds the limit. Valid values: true and false.</p>
+         * <p>Indicates whether the queries per second (QPS) limit for text moderation is exceeded. Valid values:</p>
+         * <ul>
+         * <li>true: The limit is exceeded.</li>
+         * <li>false: The limit is not exceeded.
+         * The default QPS limit for text moderation is 5.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -147,7 +157,7 @@ public class ImAuditResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The text moderation results. If the HTTP status code 200 is returned, the array in the returned results contains one or more elements. For more information about the parameters, see <a href="https://help.aliyun.com/document_detail/268644.html">Data returned by the ImAudit operation</a>.</p>
+         * <p>The text moderation results. If the call is successful (code=200), the results contain one or more elements. For more information about the parameters, see <a href="https://help.aliyun.com/document_detail/268644.html">Return data of the image and text moderation API</a>.</p>
          */
         public Builder textResults(TextResults textResults) {
             this.textResults = textResults;
@@ -213,7 +223,7 @@ public class ImAuditResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The score of the confidence level. Valid values: 0 to 100. A higher confidence level indicates higher reliability of the moderation result. We recommend that you do not use this score in your business.</p>
+             * <p>The confidence score. Valid values: 0 to 100. A higher confidence score indicates a higher credibility of the moderation result. Do not use this score in your business logic.</p>
              * 
              * <strong>example:</strong>
              * <p>89.85</p>
@@ -224,7 +234,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The temporary access URL of the truncated frame. The URL is valid for 5 minutes.</p>
+             * <p>The temporary access URL of the truncated image. The URL is valid for 5 minutes.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://example.com/test-01.jpg">http://example.com/test-01.jpg</a></p>
@@ -281,10 +291,10 @@ public class ImAuditResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The term hit by the detected text.</p>
+             * <p>The content of the risk keyword hit by the text.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sensitive words</p>
+             * <p>Sensitive keyword</p>
              */
             public Builder context(String context) {
                 this.context = context;
@@ -403,7 +413,7 @@ public class ImAuditResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The height of the logo area. Unit: pixel.</p>
+             * <p>The height of the logo area. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>106</p>
@@ -414,7 +424,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the detected logo.</p>
+             * <p>The name of the recognized logo.</p>
              * 
              * <strong>example:</strong>
              * <p>Hunan TV</p>
@@ -425,7 +435,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the detected logo. For example, a value of TV indicates a controlled media logo.</p>
+             * <p>The type of the recognized logo. Valid values: TV (TV station logo).</p>
              * 
              * <strong>example:</strong>
              * <p>TV</p>
@@ -436,7 +446,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width of the logo area. Unit: pixel.</p>
+             * <p>The width of the logo area. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>106</p>
@@ -447,7 +457,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The distance between the upper-left corner of the logo area and the y-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.</p>
+             * <p>The distance from the upper-left corner of the logo area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>140</p>
@@ -458,7 +468,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The distance between the upper-left corner of the logo area and the x-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.</p>
+             * <p>The distance from the upper-left corner of the logo area to the x-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>68</p>
@@ -554,7 +564,7 @@ public class ImAuditResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The height of the mini program code area. Unit: pixel.</p>
+             * <p>The height of the mini program code area. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>413.0</p>
@@ -565,7 +575,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width of the mini program code area. Unit: pixel.</p>
+             * <p>The width of the mini program code area. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>402.0</p>
@@ -576,7 +586,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The distance between the upper-left corner of the mini program code area and the y-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.</p>
+             * <p>The distance from the upper-left corner of the mini program code area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>11.0</p>
@@ -587,7 +597,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The distance between the upper-left corner of the mini program code area and the x-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.</p>
+             * <p>The distance from the upper-left corner of the mini program code area to the x-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>0.0</p>
@@ -696,7 +706,7 @@ public class ImAuditResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The height of the QR code area. Unit: pixel.</p>
+             * <p>The height of the QR code area. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>413.0</p>
@@ -707,7 +717,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL that the detected QR code points to.</p>
+             * <p>The recognized QR code link.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://xxx">http://xxx</a></p>
@@ -718,7 +728,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width of the QR code area. Unit: pixel.</p>
+             * <p>The width of the QR code area. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>402.0</p>
@@ -729,7 +739,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The distance between the upper-left corner of the QR code area and the y-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.</p>
+             * <p>The distance from the upper-left corner of the QR code area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>11</p>
@@ -740,7 +750,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The distance between the upper-left corner of the QR code area and the x-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.</p>
+             * <p>The distance from the upper-left corner of the QR code area to the x-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -823,7 +833,7 @@ public class ImAuditResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the detected face. The value is a string.</p>
+             * <p>The face ID. The value is a string.</p>
              * 
              * <strong>example:</strong>
              * <p>AliFace_0001234</p>
@@ -834,10 +844,10 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This value is a string, which indicates the name of a similar person.</p>
+             * <p>The name of the similar person. The value is a string.</p>
              * 
              * <strong>example:</strong>
-             * <p>Name</p>
+             * <p>Matched person name</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -845,7 +855,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The score of the confidence level. The value is a float point number. Valid values: 0 to 100. A greater value indicates a higher confidence level for facial recognition.</p>
+             * <p>The confidence score. The value is a floating-point number. Valid values: 0 to 100. A value of 0 indicates the lowest confidence, and a value of 100 indicates the highest confidence. A higher confidence score indicates a higher credibility of the person recognition result.</p>
              * 
              * <strong>example:</strong>
              * <p>91.54</p>
@@ -954,7 +964,7 @@ public class ImAuditResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The information about the face detected in the moderated image.</p>
+             * <p>The recognized face information.</p>
              */
             public Builder faces(java.util.List<Faces> faces) {
                 this.faces = faces;
@@ -962,7 +972,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The height of the face area. Unit: pixel.</p>
+             * <p>The height of the face area. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>121</p>
@@ -973,7 +983,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width of the face area. Unit: pixel.</p>
+             * <p>The width of the face area. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>47</p>
@@ -984,7 +994,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The distance between the upper-left corner of the face area and the y-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.</p>
+             * <p>The distance from the upper-left corner of the face area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>49</p>
@@ -995,7 +1005,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The distance between the upper-left corner of the face area and the y-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.</p>
+             * <p>The distance from the upper-left corner of the face area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.</p>
              * 
              * <strong>example:</strong>
              * <p>39</p>
@@ -1195,69 +1205,108 @@ public class ImAuditResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The category of the moderation results. Valid values vary based on the specified moderation scenario.</p>
+             * <p>The category of the moderation result. The categories vary based on the moderation scenario. Details:</p>
              * <ul>
-             * <li><p>If the Scenes parameter is set to porn, the valid values are:</p>
+             * <li><p>Categories for the porn scenario:</p>
              * <ul>
-             * <li>normal: no pornographic content</li>
-             * <li>sexy: sexy content</li>
-             * <li>porn: pornographic content</li>
+             * <li><p>normal: normal.</p>
+             * </li>
+             * <li><p>sexy: sexy.</p>
+             * </li>
+             * <li><p>porn: pornographic.</p>
+             * </li>
              * </ul>
              * </li>
-             * <li><p>If the Scenes parameter is set to terrorism, the valid values are:</p>
+             * <li><p>Categories for the terrorism scenario:</p>
              * <ul>
-             * <li>normal: no pornographic content</li>
-             * <li>bloody: bloody content</li>
-             * <li>explosion: explosions and smoke</li>
-             * <li>outfit: special costume</li>
-             * <li>logo: special logo</li>
-             * <li>weapon: weapon</li>
-             * <li>politics: political content</li>
-             * <li>violence: violence</li>
-             * <li>crowd: crowd</li>
-             * <li>parade: parade</li>
-             * <li>carcrash: car accident</li>
-             * <li>flag: flag</li>
-             * <li>location: landmark</li>
-             * <li>others: other content</li>
+             * <li><p>normal: normal.</p>
+             * </li>
+             * <li><p>bloody: bloody.</p>
+             * </li>
+             * <li><p>explosion: explosion and smoke.</p>
+             * </li>
+             * <li><p>outfit: special outfit.</p>
+             * </li>
+             * <li><p>logo: special logo.</p>
+             * </li>
+             * <li><p>weapon: weapon.</p>
+             * </li>
+             * <li><p>politics: political content.</p>
+             * </li>
+             * <li><p>violence: violence.</p>
+             * </li>
+             * <li><p>crowd: crowd.</p>
+             * </li>
+             * <li><p>parade: parade.</p>
+             * </li>
+             * <li><p>carcrash: car crash.</p>
+             * </li>
+             * <li><p>flag: flag.</p>
+             * </li>
+             * <li><p>location: landmark.</p>
+             * </li>
+             * <li><p>others: others.</p>
+             * </li>
              * </ul>
              * </li>
-             * <li><p>If the Scenes parameter is set to ad, the valid values are:</p>
+             * <li><p>Categories for the ad scenario:</p>
              * <ul>
-             * <li>normal: no pornographic content</li>
-             * <li>ad: ad violation</li>
-             * <li>politics: politically sensitive content in text</li>
-             * <li>porn: pornographic content in text</li>
-             * <li>abuse: abuse in text</li>
-             * <li>terrorism: terrorist content in text</li>
-             * <li>contraband: prohibited content in text</li>
-             * <li>spam: junk content in text</li>
-             * <li>npx: illegal ad</li>
-             * <li>qrcode: QR code</li>
-             * <li>programCode: mini program code</li>
+             * <li><p>normal: normal.</p>
+             * </li>
+             * <li><p>ad: other ads.</p>
+             * </li>
+             * <li><p>politics: political content in text.</p>
+             * </li>
+             * <li><p>porn: pornographic content in text.</p>
+             * </li>
+             * <li><p>abuse: abusive content in text.</p>
+             * </li>
+             * <li><p>terrorism: terrorist content in text.</p>
+             * </li>
+             * <li><p>contraband: contraband content in text.</p>
+             * </li>
+             * <li><p>spam: other spam content in text.</p>
+             * </li>
+             * <li><p>npx: nuisance ad.</p>
+             * </li>
+             * <li><p>qrcode: QR code.</p>
+             * </li>
+             * <li><p>programCode: mini program code.</p>
+             * </li>
              * </ul>
              * </li>
-             * <li><p>If the Scenes parameter is set to qrcode, the valid values are:</p>
+             * <li><p>Categories for the qrcode scenario:</p>
              * <ul>
-             * <li>normal: no pornographic content</li>
-             * <li>qrcode: QR code</li>
-             * <li>programCode: mini program code</li>
+             * <li><p>normal: normal.</p>
+             * </li>
+             * <li><p>qrcode: QR code.</p>
+             * </li>
+             * <li><p>programCode: mini program code.</p>
+             * </li>
              * </ul>
              * </li>
-             * <li><p>If the Scenes parameter is set to live, the valid values are:</p>
+             * <li><p>Categories for the live scenario:</p>
              * <ul>
-             * <li>normal: no pornographic content</li>
-             * <li>meaningless: no content in the image, such as black or white screen</li>
-             * <li>PIP: picture-in-picture</li>
-             * <li>smoking: smoking</li>
-             * <li>drivelive: live broadcasting in a running vehicle</li>
+             * <li><p>normal: normal.</p>
+             * </li>
+             * <li><p>meaningless: no content in the image, such as a black or white screen.</p>
+             * </li>
+             * <li><p>PIP: picture-in-picture.</p>
+             * </li>
+             * <li><p>smoking: smoking.</p>
+             * </li>
+             * <li><p>drivelive: in-car live streaming.</p>
+             * </li>
              * </ul>
              * </li>
-             * <li><p>If the Scenes parameter is set to logo, the valid values are:</p>
+             * <li><p>Categories for the logo scenario:</p>
              * <ul>
-             * <li>normal: no pornographic content</li>
-             * <li>TV: controlled logo</li>
-             * <li>trademark: trademark</li>
+             * <li><p>normal: normal.</p>
+             * </li>
+             * <li><p>TV: controlled logo.</p>
+             * </li>
+             * <li><p>trademark: trademark.</p>
+             * </li>
              * </ul>
              * </li>
              * </ul>
@@ -1271,9 +1320,9 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The score of the confidence level. Valid values: 0 to 100. A greater value indicates a higher confidence level. If a value of pass is returned for the suggestion parameter, a higher confidence level indicates a higher probability that the content is normal. If a value of review or block is returned for the suggestion parameter, a higher confidence level indicates a higher probability that the content contains violations.</p>
+             * <p>The confidence level. Valid values: 0 to 100. A value of 0 indicates the lowest confidence level, and a value of 100 indicates the highest confidence level. If suggestion is pass, a higher confidence level indicates a higher probability that the content is normal. If suggestion is review or block, a lower confidence level indicates a higher probability of a content violation.</p>
              * <blockquote>
-             * <p> This score is for reference only. We strongly recommend that you do not use this score in your business. We recommend that you use the values that are returned for the suggestion, label, and sublabel parameters to determine whether the content contains violations. The sublabel parameter is returned by some operations.</p>
+             * <p>This value is for reference only. Do not use this value in your business logic. Use the suggestion and label (or sublabel returned by some operations) results to determine content violations.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1287,12 +1336,18 @@ public class ImAuditResponseBody extends TeaModel {
             /**
              * <p>The image moderation scenario. Valid values:</p>
              * <ul>
-             * <li>porn: pornography</li>
-             * <li>terrorism: terrorist content</li>
-             * <li>ad: ad violation</li>
-             * <li>qrcode: QR code</li>
-             * <li>live: undesirable scene</li>
-             * <li>logo: special logo</li>
+             * <li><p>porn: intelligent pornography detection for images.</p>
+             * </li>
+             * <li><p>terrorism: terrorist and political content detection for images.</p>
+             * </li>
+             * <li><p>ad: ad and text violation detection.</p>
+             * </li>
+             * <li><p>qrcode: QR code detection for images.</p>
+             * </li>
+             * <li><p>live: undesirable scene detection for images.</p>
+             * </li>
+             * <li><p>logo: logo detection for images.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1304,11 +1359,14 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recommended subsequent operation. Valid values:</p>
+             * <p>The recommended operation to execute. Valid values for what to do next:</p>
              * <ul>
-             * <li>pass: The content passes the moderation. No further actions are required.</li>
-             * <li>review: The moderation object contains suspected violations and requires human review.</li>
-             * <li>block: The moderation object contains violations. We recommend that you delete or block the object.</li>
+             * <li><p>pass: The content is normal, and no further operation is required.</p>
+             * </li>
+             * <li><p>review: The result is uncertain, and manual review is required.</p>
+             * </li>
+             * <li><p>block: The content violates regulations. Delete the content or restrict its public access.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1320,7 +1378,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>If the temporary access URL of the image is too long, a truncated temporary access URL is returned for each frame.</p>
+             * <p>The temporary access URLs of each frame image after truncation. This parameter is returned if the image to be moderated is truncated because it is too long.</p>
              */
             public Builder frames(java.util.List<Frames> frames) {
                 this.frames = frames;
@@ -1328,7 +1386,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the term hit by the ad or violation text detected in the moderated image.</p>
+             * <p>The information about the risk keywords hit by the ad text in the image. This parameter is returned when the image contains ads or text violations.</p>
              */
             public Builder hintWordsInfo(java.util.List<HintWordsInfo> hintWordsInfo) {
                 this.hintWordsInfo = hintWordsInfo;
@@ -1336,7 +1394,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the logo detected in the moderated image.</p>
+             * <p>The recognized logo information. This parameter is returned when the image contains a logo.</p>
              */
             public Builder logoData(java.util.List<LogoData> logoData) {
                 this.logoData = logoData;
@@ -1352,7 +1410,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The location information of the mini program code detected in the moderated image.</p>
+             * <p>The location information of the mini program code. This parameter is returned when the image contains a mini program code.</p>
              */
             public Builder programCodeData(java.util.List<ProgramCodeData> programCodeData) {
                 this.programCodeData = programCodeData;
@@ -1360,7 +1418,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the text that is included in the QR code detected in the moderated image.</p>
+             * <p>The text information contained in all QR codes in the image. This parameter is returned when the image contains QR codes.</p>
              */
             public Builder qrcodeData(java.util.List<String> qrcodeData) {
                 this.qrcodeData = qrcodeData;
@@ -1368,7 +1426,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The coordinates of the QR code detected in the image.</p>
+             * <p>The coordinate information of the QR codes recognized in the image.</p>
              */
             public Builder qrcodeLocations(java.util.List<QrcodeLocations> qrcodeLocations) {
                 this.qrcodeLocations = qrcodeLocations;
@@ -1376,7 +1434,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the terrorist content detected in the moderated image.</p>
+             * <p>The recognized terrorist and political content information. This parameter is returned when the image contains terrorist or political content.</p>
              */
             public Builder sfaceData(java.util.List<SfaceData> sfaceData) {
                 this.sfaceData = sfaceData;
@@ -1508,7 +1566,7 @@ public class ImAuditResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code. The error code is the same as the HTTP status code. This parameter is not returned if the request is successful.</p>
+             * <p>The error code, which is the same as the HTTP status code. This parameter is not returned if the operation is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -1519,9 +1577,9 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the moderated object.</p>
+             * <p>The data ID of the moderated object.</p>
              * <blockquote>
-             * <p> If you set the dataId parameter in the moderation request, the dataId parameter is returned in the response.</p>
+             * <p>If dataId is specified in the request parameters, the corresponding dataId is returned.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1533,7 +1591,11 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The additional information about the image. If ad is specified for the Scenes parameter, the following content may be returned for this parameter: hitLibInfo: the information about the custom text library that is hit by the text in the image. The value of this parameter is an array. For more information about the structure, see <a href="https://help.aliyun.com/document_detail/268644.html">hitLibInfo</a>.</p>
+             * <p>The additional information. In the ad scenario, this parameter may return the following content:
+             * hitLibInfo: the information about the custom text library that is hit by the text in the image. The value is an array. For more information about the structure, see <a href="https://help.aliyun.com/document_detail/268644.html">hitLibInfo</a>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;hitLibInfo&quot;:[{&quot;context&quot;:&quot;Test video&quot;,&quot;libCode&quot;:&quot;1234567&quot;,&quot;libName&quot;:&quot;Similar text library a&quot;}]}</p>
              */
             public Builder extras(java.util.Map<String, ?> extras) {
                 this.extras = extras;
@@ -1541,7 +1603,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message that is returned for the request.</p>
+             * <p>The response message of the request.</p>
              * 
              * <strong>example:</strong>
              * <p>ok</p>
@@ -1552,7 +1614,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The returned data. If the call is successful, the array in the returned results contains one or more elements. Each element is a struct.</p>
+             * <p>The returned results. If the call is successful, the results contain one or more elements. Each element is a struct.</p>
              */
             public Builder results(java.util.List<Results> results) {
                 this.results = results;
@@ -1734,7 +1796,7 @@ public class ImAuditResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The term that the moderated text hits. If the text hits a term, the term is returned. If the text hits the algorithmic model, this parameter is not returned.</p>
+             * <p>The risk keyword hit by the moderated text. This parameter is returned if a keyword is hit. If an algorithm model is hit, this parameter is not returned.</p>
              * 
              * <strong>example:</strong>
              * <p>Door-to-door service</p>
@@ -1745,7 +1807,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the custom text library. This parameter is returned if the moderated text hits a term in the custom text library.</p>
+             * <p>The code of the custom text library. This parameter is returned only when your custom text library is hit. The value is the text library code returned by the system after the risk text library is created.</p>
              * 
              * <strong>example:</strong>
              * <p>123456</p>
@@ -1756,10 +1818,10 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the custom text library. This parameter is returned if the moderated text hits a term in the custom text library.</p>
+             * <p>The name of the custom text library. This parameter is returned only when a custom text library is hit. The value is the name specified when the text library is created.</p>
              * 
              * <strong>example:</strong>
-             * <p>Name of your custom text library</p>
+             * <p>Your custom dictionary name.</p>
              */
             public Builder libName(String libName) {
                 this.libName = libName;
@@ -1767,7 +1829,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The position of the term that the moderated text hits in the original text.</p>
+             * <p>The position of the keyword in the original text. This parameter is returned if a keyword is hit.</p>
              */
             public Builder positions(java.util.List<String> positions) {
                 this.positions = positions;
@@ -1775,7 +1837,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The behavior rule. This parameter is returned if the moderated text hits the behavior rule. Valid values:</p>
+             * <p>The type of the behavior rule. This parameter is returned only when a behavior rule is hit. Valid values:</p>
              * <ul>
              * <li>user_id</li>
              * <li>ip</li>
@@ -1854,18 +1916,26 @@ public class ImAuditResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The category of the risky content that the moderated text hits. Valid values:</p>
+             * <p>The category of the risk hit by the text. Valid values:</p>
              * <ul>
-             * <li>spam: spam</li>
-             * <li>ad: ad</li>
-             * <li>politics: political content</li>
-             * <li>terrorism: terrorist content</li>
-             * <li>abuse: abuse</li>
-             * <li>porn: pornographic content</li>
-             * <li>flood: excessive junk content</li>
-             * <li>contraband: prohibited content</li>
-             * <li>meaningless: meaningless content</li>
-             * <li>customized: custom content, such as a custom keyword</li>
+             * <li><p>spam: spam.</p>
+             * </li>
+             * <li><p>ad: ad.</p>
+             * </li>
+             * <li><p>politics: political content.</p>
+             * </li>
+             * <li><p>terrorism: terrorist content.</p>
+             * </li>
+             * <li><p>abuse: abusive content.</p>
+             * </li>
+             * <li><p>porn: pornographic content.</p>
+             * </li>
+             * <li><p>flood: flood.</p>
+             * </li>
+             * <li><p>contraband: contraband.</p>
+             * </li>
+             * <li><p>meaningless: meaningless content.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1877,7 +1947,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The context information of the risky content that the moderated text hits.</p>
+             * <p>The context information of the hit risk.</p>
              */
             public Builder contexts(java.util.List<Contexts> contexts) {
                 this.contexts = contexts;
@@ -1983,7 +2053,7 @@ public class ImAuditResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The risky content that the moderated text hits. A text entry can hit multiple pieces of risky content.</p>
+             * <p>The hit risk information. A single piece of text may hit multiple risk details.</p>
              */
             public Builder details(java.util.List<Details> details) {
                 this.details = details;
@@ -1991,19 +2061,30 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The category of the moderation result for the moderated text. Valid values:</p>
+             * <p>The category of the text spam detection result. Valid values:</p>
              * <ul>
-             * <li>normal: normal content</li>
-             * <li>spam: spam</li>
-             * <li>ad: ad</li>
-             * <li>politics: political content</li>
-             * <li>terrorism: terrorist content</li>
-             * <li>abuse: abuse</li>
-             * <li>porn: pornographic content</li>
-             * <li>flood: excessive junk content</li>
-             * <li>contraband: prohibited content</li>
-             * <li>meaningless: meaningless content</li>
-             * <li>customized: custom content, such as a custom keyword</li>
+             * <li><p>normal: Normal text.</p>
+             * </li>
+             * <li><p>spam: Spam.</p>
+             * </li>
+             * <li><p>ad: Advertising.</p>
+             * </li>
+             * <li><p>politics: Political content.</p>
+             * </li>
+             * <li><p>terrorism: Terrorism.</p>
+             * </li>
+             * <li><p>abuse: Abuse.</p>
+             * </li>
+             * <li><p>porn: Pornography.</p>
+             * </li>
+             * <li><p>flood: Flooding.</p>
+             * </li>
+             * <li><p>contraband: Contraband.</p>
+             * </li>
+             * <li><p>meaningless: Meaningless content.</p>
+             * </li>
+             * <li><p>customized: Custom (for example, matched a custom keyword).</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2015,9 +2096,9 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The score of the confidence level. Valid values: 0 to 100. A greater value indicates a higher confidence level. If a value of pass is returned for the suggestion parameter, a higher confidence level indicates a higher probability that the content is normal. If a value of review or block is returned for the suggestion parameter, a higher confidence level indicates a higher probability that the content contains violations.</p>
+             * <p>The confidence level score. Valid values: 0 (lowest confidence level) to 100 (highest confidence level). If suggestion is pass, a higher confidence level indicates a higher probability that the content is normal. If suggestion is review or block, a lower confidence level indicates a higher probability of a content violation.</p>
              * <blockquote>
-             * <p> This score is for reference only. We strongly recommend that you do not use this score in your business. We recommend that you use the values that are returned for the suggestion, label, and sublabel parameters to determine whether the content contains violations. The sublabel parameter is returned by some operations.</p>
+             * <p>This value is for reference only. We strongly recommend that you do not use it in your business. Refer to the suggestion and label (or sublabel returned by some operations) results to determine whether there is a content violation.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -2029,7 +2110,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation scenario.</p>
+             * <p>The detection scenario.</p>
              * 
              * <strong>example:</strong>
              * <p>antispam</p>
@@ -2040,11 +2121,14 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recommended subsequent operation. Valid values:</p>
+             * <p>The recommended What to do next to execute. Valid values:</p>
              * <ul>
-             * <li>pass: The content passes the moderation.</li>
-             * <li>review: The content needs to be manually reviewed again.</li>
-             * <li>block: The content contains violations. We recommend that you delete or block the content.</li>
+             * <li><p>pass: The text is normal and can be directly allowed.</p>
+             * </li>
+             * <li><p>review: The text requires further manual review.</p>
+             * </li>
+             * <li><p>block: The text is non-compliant and can be directly deleted or restricted from public access.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2167,7 +2251,7 @@ public class ImAuditResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code. The error code is the same as the HTTP status code. For more information, see <a href="https://help.aliyun.com/document_detail/29254.html">Error codes</a>.</p>
+             * <p>The error code, which is the same as the HTTP status code. For more information, see <a href="https://help.aliyun.com/document_detail/29254.html">Error codes</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -2178,10 +2262,10 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The text that you specify in the moderation request.</p>
+             * <p>The moderated text, which corresponds to the text to be moderated in the request.</p>
              * 
              * <strong>example:</strong>
-             * <p>This is test text.</p>
+             * <p>This is a test text.</p>
              */
             public Builder content(String content) {
                 this.content = content;
@@ -2200,7 +2284,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message that is returned for the request.</p>
+             * <p>The response message of the request.</p>
              * 
              * <strong>example:</strong>
              * <p>OK</p>
@@ -2211,7 +2295,7 @@ public class ImAuditResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The returned data. If the HTTP status code 200 is returned, the array in the returned results contains one or more elements. Each element is a struct.</p>
+             * <p>The returned results. If the call is successful (code=200), the results contain one or more elements. Each element is a struct.</p>
              */
             public Builder results(java.util.List<ResultResults> results) {
                 this.results = results;
