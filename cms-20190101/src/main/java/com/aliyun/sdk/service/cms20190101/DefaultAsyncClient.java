@@ -38,6 +38,7 @@ public final class DefaultAsyncClient implements AsyncClient {
             new TeaPair("ap-northeast-2", "metrics.ap-northeast-2.aliyuncs.com"),
             new TeaPair("ap-northeast-1", "metrics.ap-northeast-1.aliyuncs.com"),
             new TeaPair("ap-southeast-1", "metrics.ap-southeast-1.aliyuncs.com"),
+            new TeaPair("ap-southeast-2", "metrics.ap-southeast-2.aliyuncs.com"),
             new TeaPair("ap-southeast-3", "metrics.ap-southeast-3.aliyuncs.com"),
             new TeaPair("ap-southeast-5", "metrics.ap-southeast-5.aliyuncs.com"),
             new TeaPair("ap-southeast-6", "metrics.ap-southeast-6.aliyuncs.com"),
@@ -50,6 +51,8 @@ public final class DefaultAsyncClient implements AsyncClient {
             new TeaPair("cn-shanghai", "metrics.cn-shanghai.aliyuncs.com"),
             new TeaPair("cn-hongkong", "metrics.cn-hongkong.aliyuncs.com"),
             new TeaPair("cn-shenzhen", "metrics.cn-shenzhen.aliyuncs.com"),
+            new TeaPair("cn-nanjing", "metrics.cn-nanjing.aliyuncs.com"),
+            new TeaPair("cn-fuzhou", "metrics.cn-fuzhou.aliyuncs.com"),
             new TeaPair("cn-chengdu", "metrics.cn-chengdu.aliyuncs.com"),
             new TeaPair("cn-guangzhou", "metrics.cn-guangzhou.aliyuncs.com"),
             new TeaPair("cn-huhehaote", "metrics.cn-huhehaote.aliyuncs.com"),
@@ -57,8 +60,10 @@ public final class DefaultAsyncClient implements AsyncClient {
             new TeaPair("us-southeast-1", "metrics.us-southeast-1.aliyuncs.com"),
             new TeaPair("eu-west-1", "metrics.eu-west-1.aliyuncs.com"),
             new TeaPair("eu-west-2", "metrics.eu-west-2.aliyuncs.com"),
+            new TeaPair("eu-west-3", "metrics.eu-west-3.aliyuncs.com"),
             new TeaPair("eu-central-1", "metrics.eu-central-1.aliyuncs.com"),
             new TeaPair("us-east-1", "metrics.us-east-1.aliyuncs.com"),
+            new TeaPair("sa-east-1", "metrics.sa-east-1.aliyuncs.com"),
             new TeaPair("us-west-1", "metrics.us-west-1.aliyuncs.com"),
             new TeaPair("na-south-1", "metrics.na-south-1.aliyuncs.com"),
             new TeaPair("me-east-1", "metrics.me-east-1.aliyuncs.com"),
@@ -1005,7 +1010,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <code>InstanceId</code> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</p>
+     * <p>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <code>InstanceId</code> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</p>
      * 
      * @param request the request parameters of DeleteMonitoringAgentProcess  DeleteMonitoringAgentProcessRequest
      * @return DeleteMonitoringAgentProcessResponse
@@ -1410,7 +1415,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @deprecated OpenAPI DescribeExporterRuleList is deprecated  * @description This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is `Rule_01` and the ID is `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
+     * @deprecated OpenAPI DescribeExporterRuleList is deprecated  * @description This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named `Rule_01` with the ID `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
      * 
      * @param request the request parameters of DescribeExporterRuleList  DescribeExporterRuleListRequest
      * @return DescribeExporterRuleListResponse
@@ -1875,6 +1880,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<DescribeMetricTopResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DescribeMetricUnitList  DescribeMetricUnitListRequest
+     * @return DescribeMetricUnitListResponse
+     */
+    @Override
+    public CompletableFuture<DescribeMetricUnitListResponse> describeMetricUnitList(DescribeMetricUnitListRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeMetricUnitList").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeMetricUnitListResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeMetricUnitListResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

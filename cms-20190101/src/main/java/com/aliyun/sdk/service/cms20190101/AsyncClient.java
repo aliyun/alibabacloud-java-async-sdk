@@ -392,7 +392,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <code>InstanceId</code> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</p>
+     * <p>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <code>InstanceId</code> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</p>
      * 
      * @param request the request parameters of DeleteMonitoringAgentProcess  DeleteMonitoringAgentProcessRequest
      * @return DeleteMonitoringAgentProcessResponse
@@ -557,7 +557,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeExporterOutputListResponse> describeExporterOutputList(DescribeExporterOutputListRequest request);
 
     /**
-     * @deprecated OpenAPI DescribeExporterRuleList is deprecated  * @description This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is `Rule_01` and the ID is `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
+     * @deprecated OpenAPI DescribeExporterRuleList is deprecated  * @description This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named `Rule_01` with the ID `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
      * 
      * @param request the request parameters of DescribeExporterRuleList  DescribeExporterRuleListRequest
      * @return DescribeExporterRuleListResponse
@@ -786,6 +786,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeMetricTopResponse
      */
     CompletableFuture<DescribeMetricTopResponse> describeMetricTop(DescribeMetricTopRequest request);
+
+    /**
+     * @param request the request parameters of DescribeMetricUnitList  DescribeMetricUnitListRequest
+     * @return DescribeMetricUnitListResponse
+     */
+    CompletableFuture<DescribeMetricUnitListResponse> describeMetricUnitList(DescribeMetricUnitListRequest request);
 
     /**
      * @param request the request parameters of DescribeMonitorGroupCategories  DescribeMonitorGroupCategoriesRequest
