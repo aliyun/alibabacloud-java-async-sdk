@@ -33,7 +33,7 @@ public class UpdateAppDatabaseRecordRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Id")
     private String id;
 
-    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Patch")
     private java.util.Map<String, ?> patch;
 
@@ -138,7 +138,7 @@ public class UpdateAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * <p>The business ID of the target site. Specify a site that the current account has permissions to manage and that is initialized with standard CMS.</p>
+         * <p>The business ID of the destination site. Specify a site that the current account has permissions to manage and that is initialized with standard CMS.</p>
          * 
          * <strong>example:</strong>
          * <p>WS20261215090000000001</p>
@@ -150,7 +150,7 @@ public class UpdateAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * <p>Required when modifying a record with a revision number. Use the revision returned when you read the record. If a version conflict occurs, re-read the record first.</p>
+         * <p>Required when you modify a record with a version number. Use the revision returned when you read the record. If a version conflict occurs, re-read the record first.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -162,7 +162,7 @@ public class UpdateAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the target record.</p>
+         * <p>The UUID of the destination record.</p>
          * 
          * <strong>example:</strong>
          * <p>c45ac3e8-e885-4b8f-91c9-b5b9a3103c21</p>
@@ -174,20 +174,17 @@ public class UpdateAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * <p>Contains only the writable columns that need to be modified. Fields that are not specified retain their original values.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;title&quot;:&quot;Thickened recycled paper bag&quot;}</p>
+         * <p>The JSON payload for partially updating the record. The fields must be included in the write whitelist.</p>
          */
         public Builder patch(java.util.Map<String, ?> patch) {
             String patchShrink = shrink(patch, "Patch", "json");
-            this.putQueryParameter("Patch", patchShrink);
+            this.putBodyParameter("Patch", patchShrink);
             this.patch = patch;
             return this;
         }
 
         /**
-         * <p>The name of the site content table. Use a lowercase table name. The available options depend on the operation. For example, products represents products.</p>
+         * <p>The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.</p>
          * 
          * <strong>example:</strong>
          * <p>products</p>

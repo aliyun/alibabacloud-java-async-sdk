@@ -136,7 +136,7 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request, which can be used for troubleshooting.</p>
+         * <p>The unique identifier of the request. You can use this ID for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>2BF206B1-8ACB-48D1-9578-3BEF56881FC9</p>
@@ -147,7 +147,7 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. For batch operations, you should also check the processing result of each record.</p>
+         * <p>Indicates whether the request is successful. For batch operations, also check the processing result of each record.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -255,7 +255,7 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the record was already soft deleted before the request. Repeated deletions do not update the version or deletion time.</p>
+             * <p>Indicates whether the record was already soft-deleted before the request. Repeated deletions do not update the version or deletion time.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -266,7 +266,7 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a soft delete was performed in this request.</p>
+             * <p>Indicates whether the soft delete operation is performed in the current request.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -277,7 +277,7 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the record was first soft deleted.</p>
+             * <p>The time when the record was first soft-deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-15T08:30:20Z</p>
@@ -299,7 +299,7 @@ public class DeleteAppDatabaseRecordResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The record version number after the operation is completed, which can be used for the next version check.</p>
+             * <p>The version number of the record after the operation is completed. You can use this version number for the next version check.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>

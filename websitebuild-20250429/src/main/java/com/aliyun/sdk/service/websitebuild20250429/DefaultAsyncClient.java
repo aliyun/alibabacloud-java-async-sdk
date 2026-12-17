@@ -72,7 +72,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     public CompletableFuture<AggregateAppDatabaseRecordsResponse> aggregateAppDatabaseRecords(AggregateAppDatabaseRecordsRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("AggregateAppDatabaseRecords").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("AggregateAppDatabaseRecords").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
             ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AggregateAppDatabaseRecordsResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {
@@ -171,7 +171,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     public CompletableFuture<BatchUpdateAppDatabaseRecordsResponse> batchUpdateAppDatabaseRecords(BatchUpdateAppDatabaseRecordsRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("BatchUpdateAppDatabaseRecords").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("BatchUpdateAppDatabaseRecords").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
             ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(BatchUpdateAppDatabaseRecordsResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {
@@ -189,7 +189,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     public CompletableFuture<BatchUpsertAppDatabaseRecordsResponse> batchUpsertAppDatabaseRecords(BatchUpsertAppDatabaseRecordsRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("BatchUpsertAppDatabaseRecords").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("BatchUpsertAppDatabaseRecords").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
             ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(BatchUpsertAppDatabaseRecordsResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {
@@ -442,7 +442,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     public CompletableFuture<CreateAppDatabaseRecordResponse> createAppDatabaseRecord(CreateAppDatabaseRecordRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateAppDatabaseRecord").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateAppDatabaseRecord").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
             ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateAppDatabaseRecordResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {
@@ -1229,7 +1229,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     public CompletableFuture<GetAppDatabaseRecordResponse> getAppDatabaseRecord(GetAppDatabaseRecordRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetAppDatabaseRecord").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetAppDatabaseRecord").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
             ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAppDatabaseRecordResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {
@@ -2954,7 +2954,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     public CompletableFuture<QueryAppDatabaseRecordsResponse> queryAppDatabaseRecords(QueryAppDatabaseRecordsRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("QueryAppDatabaseRecords").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("QueryAppDatabaseRecords").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
             ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(QueryAppDatabaseRecordsResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {
@@ -3606,7 +3606,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     public CompletableFuture<SaveAppProductAtomicResponse> saveAppProductAtomic(SaveAppProductAtomicRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SaveAppProductAtomic").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SaveAppProductAtomic").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
             ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SaveAppProductAtomicResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {
@@ -3969,7 +3969,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     public CompletableFuture<UpdateAppDatabaseRecordResponse> updateAppDatabaseRecord(UpdateAppDatabaseRecordRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UpdateAppDatabaseRecord").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UpdateAppDatabaseRecord").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
             ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateAppDatabaseRecordResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {

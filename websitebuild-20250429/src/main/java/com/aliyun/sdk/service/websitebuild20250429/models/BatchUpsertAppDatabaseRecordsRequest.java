@@ -37,7 +37,7 @@ public class BatchUpsertAppDatabaseRecordsRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("OnExisting")
     private String onExisting;
 
-    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Records")
     private java.util.List<java.util.Map<String, ?>> records;
 
@@ -152,7 +152,7 @@ public class BatchUpsertAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * <p>The business ID of the target site. Use a site that the current account has permissions to manage and that has the standard CMS initialized.</p>
+         * <p>The business ID of the target site. Use a site that is managed by the current account and has the standard CMS initialized.</p>
          * 
          * <strong>example:</strong>
          * <p>WS20261215090000000001</p>
@@ -176,7 +176,7 @@ public class BatchUpsertAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records to process in this request. The maximum value is 200.</p>
+         * <p>The maximum number of records to process in this request. Maximum value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -188,7 +188,7 @@ public class BatchUpsertAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * <p>The processing method when a valid record is matched. require_revision updates the record by version, and skip skips existing versioned records.</p>
+         * <p>The action to take when an active record is matched. require_revision updates the record by version. skip skips existing versioned records.</p>
          * 
          * <strong>example:</strong>
          * <p>require_revision</p>
@@ -200,17 +200,17 @@ public class BatchUpsertAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * <p>Each element is a record that contains the fields corresponding to the conflict key. When an existing versioned record is matched and updated, provide ExpectedRevision in the element.</p>
+         * <p>The array of records. The fields must be included in the write whitelist.</p>
          */
         public Builder records(java.util.List<java.util.Map<String, ?>> records) {
             String recordsShrink = shrink(records, "Records", "json");
-            this.putQueryParameter("Records", recordsShrink);
+            this.putBodyParameter("Records", recordsShrink);
             this.records = records;
             return this;
         }
 
         /**
-         * <p>The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents items.</p>
+         * <p>The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.</p>
          * 
          * <strong>example:</strong>
          * <p>products</p>

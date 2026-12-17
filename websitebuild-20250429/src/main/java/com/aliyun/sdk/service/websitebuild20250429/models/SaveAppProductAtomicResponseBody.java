@@ -117,7 +117,7 @@ public class SaveAppProductAtomicResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The result of saving the product, its categories, and its specifications in a single transaction.</p>
+         * <p>The result of saving the product and its categories and specifications in a single transaction.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -128,7 +128,7 @@ public class SaveAppProductAtomicResponseBody extends TeaModel {
          * <p>The error message returned when the request fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>No permissions to access the target site</p>
+         * <p>No permission to access the target site</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -136,7 +136,7 @@ public class SaveAppProductAtomicResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. You can use this ID for troubleshooting.</p>
+         * <p>The unique identifier of the request, which can be used for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>2BF206B1-8ACB-48D1-9578-3BEF56881FC9</p>
@@ -255,7 +255,7 @@ public class SaveAppProductAtomicResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether a record was created.</p>
+             * <p>Indicates whether a new record was created.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -277,7 +277,7 @@ public class SaveAppProductAtomicResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The product-category association records returned in this save operation.</p>
+             * <p>The product-category association records returned by this save operation.</p>
              */
             public Builder productCategoryLinks(java.util.List<java.util.Map<String, ?>> productCategoryLinks) {
                 this.productCategoryLinks = productCategoryLinks;
@@ -285,7 +285,7 @@ public class SaveAppProductAtomicResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SKU records returned in this save operation.</p>
+             * <p>The SKU records returned by this save operation.</p>
              */
             public Builder productSkus(java.util.List<java.util.Map<String, ?>> productSkus) {
                 this.productSkus = productSkus;
@@ -293,7 +293,7 @@ public class SaveAppProductAtomicResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The record version number after the operation is completed. You can use this version number for the next version check.</p>
+             * <p>The record version number after the operation is completed, which can be used for the next version check.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>

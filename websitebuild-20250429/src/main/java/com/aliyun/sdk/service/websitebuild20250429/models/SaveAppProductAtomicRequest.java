@@ -25,7 +25,7 @@ public class SaveAppProductAtomicRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("BizId")
     private String bizId;
 
-    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("CategoryIds")
     private java.util.List<String> categoryIds;
 
@@ -41,7 +41,7 @@ public class SaveAppProductAtomicRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ExternalSyncKey")
     private String externalSyncKey;
 
-    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Product")
     private java.util.Map<String, ?> product;
 
@@ -49,7 +49,7 @@ public class SaveAppProductAtomicRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ProductId")
     private String productId;
 
-    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Skus")
     private java.util.List<java.util.Map<String, ?>> skus;
 
@@ -194,7 +194,7 @@ public class SaveAppProductAtomicRequest extends Request {
         }
 
         /**
-         * <p>The business ID of the target site. Use a site that the current account has permissions to manage and that has the standard CMS initialized.</p>
+         * <p>The business ID of the target site. Use a site that the current account has permission to manage and where the standard CMS is initialized.</p>
          * 
          * <strong>example:</strong>
          * <p>WS20261215090000000001</p>
@@ -206,17 +206,17 @@ public class SaveAppProductAtomicRequest extends Request {
         }
 
         /**
-         * <p>The list of product category UUIDs to associate.</p>
+         * <p>The array of category UUIDs.</p>
          */
         public Builder categoryIds(java.util.List<String> categoryIds) {
             String categoryIdsShrink = shrink(categoryIds, "CategoryIds", "json");
-            this.putQueryParameter("CategoryIds", categoryIdsShrink);
+            this.putBodyParameter("CategoryIds", categoryIdsShrink);
             this.categoryIds = categoryIds;
             return this;
         }
 
         /**
-         * <p>The idempotency token used to identify a specific creation request. Keep the token and request content unchanged during retries.</p>
+         * <p>The idempotency token used to identify the same creation request. Keep the token and request content unchanged during retries.</p>
          * 
          * <strong>example:</strong>
          * <p>catalog-001-create-01</p>
@@ -240,7 +240,7 @@ public class SaveAppProductAtomicRequest extends Request {
         }
 
         /**
-         * <p>The synchronization identifier of the product in an external system. This identifier is used for subsequent lookups by business key.</p>
+         * <p>The synchronization identifier of the product in the external system, used for subsequent lookups by business key.</p>
          * 
          * <strong>example:</strong>
          * <p>catalog-001</p>
@@ -252,20 +252,17 @@ public class SaveAppProductAtomicRequest extends Request {
         }
 
         /**
-         * <p>The writable fields of the product main record. Provide at least the title and slug when creating a product.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;title&quot;:&quot;Recycled paper bag&quot;,&quot;slug&quot;:&quot;paper-bag&quot;,&quot;status&quot;:&quot;draft&quot;}</p>
+         * <p>The product main record JSON.</p>
          */
         public Builder product(java.util.Map<String, ?> product) {
             String productShrink = shrink(product, "Product", "json");
-            this.putQueryParameter("Product", productShrink);
+            this.putBodyParameter("Product", productShrink);
             this.product = product;
             return this;
         }
 
         /**
-         * <p>The UUID of the product to update. Provide this parameter along with ExpectedRevision when updating a product. Omit both parameters when creating a product.</p>
+         * <p>The UUID of the product to update. Provide this parameter along with ExpectedRevision when updating a product. Omit both parameters when creating a new product.</p>
          * 
          * <strong>example:</strong>
          * <p>c45ac3e8-e885-4b8f-91c9-b5b9a3103c21</p>
@@ -277,17 +274,17 @@ public class SaveAppProductAtomicRequest extends Request {
         }
 
         /**
-         * <p>The product specification details. Each object describes a SKU and uses fields such as sku_code, spec_key, and price.</p>
+         * <p>The array of SKUs.</p>
          */
         public Builder skus(java.util.List<java.util.Map<String, ?>> skus) {
             String skusShrink = shrink(skus, "Skus", "json");
-            this.putQueryParameter("Skus", skusShrink);
+            this.putBodyParameter("Skus", skusShrink);
             this.skus = skus;
             return this;
         }
 
         /**
-         * <p>The child synchronization mode. Set to patch_children for partial updates or replace_children for full replacement. Provide all child items when performing a full replacement.</p>
+         * <p>The child synchronization mode. Use patch_children for partial updates and replace_children for full replacement. Provide all child items when performing a full replacement.</p>
          * 
          * <strong>example:</strong>
          * <p>patch_children</p>

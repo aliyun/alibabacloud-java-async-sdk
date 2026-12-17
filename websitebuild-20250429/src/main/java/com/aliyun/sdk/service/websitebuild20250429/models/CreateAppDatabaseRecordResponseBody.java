@@ -147,7 +147,7 @@ public class CreateAppDatabaseRecordResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. For batch operations, also check the processing result of each record.</p>
+         * <p>Indicates whether the request was successful. For batch operations, you must also check the processing result of each record.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

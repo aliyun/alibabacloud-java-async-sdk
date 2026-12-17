@@ -29,11 +29,11 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("DistinctField")
     private String distinctField;
 
-    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Filters")
     private java.util.List<java.util.Map<String, ?>> filters;
 
-    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("GroupBy")
     private java.util.List<String> groupBy;
 
@@ -45,7 +45,7 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Limit")
     private Integer limit;
 
-    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Metrics")
     private java.util.List<java.util.Map<String, ?>> metrics;
 
@@ -194,7 +194,7 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * <p>The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS is initialized.</p>
+         * <p>The business ID of the target site. Use a site that the current account has permissions to manage and that has been initialized with the standard CMS.</p>
          * 
          * <strong>example:</strong>
          * <p>WS20261215090000000001</p>
@@ -206,7 +206,7 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * <p>The name of the field used to query distinct values. This parameter applies only to the distinct_values mode.</p>
+         * <p>The name of the field used to query distinct values. This parameter is only applicable to the distinct_values mode.</p>
          * 
          * <strong>example:</strong>
          * <p>status</p>
@@ -218,21 +218,21 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * <p>The list of filter conditions. Each condition specifies a field (Field), an operator (Op), and a comparison value (Value).</p>
+         * <p>The filter conditions in JSON format.</p>
          */
         public Builder filters(java.util.List<java.util.Map<String, ?>> filters) {
             String filtersShrink = shrink(filters, "Filters", "json");
-            this.putQueryParameter("Filters", filtersShrink);
+            this.putBodyParameter("Filters", filtersShrink);
             this.filters = filters;
             return this;
         }
 
         /**
-         * <p>The list of grouping fields. You can specify up to two fields. This parameter is used only in group_agg mode.</p>
+         * <p>The array of grouping fields.</p>
          */
         public Builder groupBy(java.util.List<String> groupBy) {
             String groupByShrink = shrink(groupBy, "GroupBy", "json");
-            this.putQueryParameter("GroupBy", groupByShrink);
+            this.putBodyParameter("GroupBy", groupByShrink);
             this.groupBy = groupBy;
             return this;
         }
@@ -250,7 +250,7 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of rows to return in the aggregation results. Maximum value: 2000.</p>
+         * <p>The maximum number of rows to return for the statistical results. Maximum value: 2000.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -262,22 +262,17 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * <p>The list of aggregation metrics. The Op parameter supports count, min, and max. The Field parameter specifies the field to be aggregated, and the Alias parameter specifies the name of the result column.</p>
+         * <p>The array of aggregation metrics.</p>
          */
         public Builder metrics(java.util.List<java.util.Map<String, ?>> metrics) {
             String metricsShrink = shrink(metrics, "Metrics", "json");
-            this.putQueryParameter("Metrics", metricsShrink);
+            this.putBodyParameter("Metrics", metricsShrink);
             this.metrics = metrics;
             return this;
         }
 
         /**
-         * <p>The statistical method. Valid values:</p>
-         * <ul>
-         * <li>group_agg: Performs grouping and aggregation by field.</li>
-         * <li>distinct_values: Queries values to deduplicate.</li>
-         * <li>jsonb_specs_summary: Summarizes product specifications.</li>
-         * </ul>
+         * <p>The statistical method. group_agg performs grouping and aggregation by field, distinct_values queries deduplicate values, and jsonb_specs_summary summarizes item specifications.</p>
          * 
          * <strong>example:</strong>
          * <p>group_agg</p>
@@ -289,7 +284,7 @@ public class AggregateAppDatabaseRecordsRequest extends Request {
         }
 
         /**
-         * <p>The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.</p>
+         * <p>The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents items.</p>
          * 
          * <strong>example:</strong>
          * <p>products</p>

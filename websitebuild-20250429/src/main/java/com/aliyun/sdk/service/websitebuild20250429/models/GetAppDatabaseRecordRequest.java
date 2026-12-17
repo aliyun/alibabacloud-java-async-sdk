@@ -29,7 +29,7 @@ public class GetAppDatabaseRecordRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Id")
     private String id;
 
-    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Include")
     private java.util.List<String> include;
 
@@ -41,7 +41,7 @@ public class GetAppDatabaseRecordRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("IncludeDeletedChildren")
     private Boolean includeDeletedChildren;
 
-    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("LookupKey")
     private java.util.Map<String, ?> lookupKey;
 
@@ -166,7 +166,7 @@ public class GetAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * <p>The business ID of the target site. Use a site that the current account has permissions to manage and that has been initialized with the standard CMS.</p>
+         * <p>The business ID of the target site. Specify a site that the current account has permissions to manage and that is initialized with the standard CMS.</p>
          * 
          * <strong>example:</strong>
          * <p>WS20261215090000000001</p>
@@ -178,7 +178,7 @@ public class GetAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the record. If you specify Id, you cannot specify LookupKey at the same time.</p>
+         * <p>The UUID of the record. You cannot specify both Id and LookupKey.</p>
          * 
          * <strong>example:</strong>
          * <p>c45ac3e8-e885-4b8f-91c9-b5b9a3103c21</p>
@@ -190,11 +190,11 @@ public class GetAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * <p>The associated data to return at the same time. For products, you can expand product_skus and product_category_links.</p>
+         * <p>The array of allowed expanded association aliases.</p>
          */
         public Builder include(java.util.List<String> include) {
             String includeShrink = shrink(include, "Include", "json");
-            this.putQueryParameter("Include", includeShrink);
+            this.putBodyParameter("Include", includeShrink);
             this.include = include;
             return this;
         }
@@ -224,20 +224,17 @@ public class GetAppDatabaseRecordRequest extends Request {
         }
 
         /**
-         * <p>Looks up a record by business key. You can query products by Slug or ExternalSyncKey. For categories, you must specify both CategoryType and Slug. You cannot specify this parameter and Id at the same time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;Slug&quot;:&quot;paper-bag&quot;}</p>
+         * <p>The unique business key in JSON format. Specify at least one of Id and LookupKey.</p>
          */
         public Builder lookupKey(java.util.Map<String, ?> lookupKey) {
             String lookupKeyShrink = shrink(lookupKey, "LookupKey", "json");
-            this.putQueryParameter("LookupKey", lookupKeyShrink);
+            this.putBodyParameter("LookupKey", lookupKeyShrink);
             this.lookupKey = lookupKey;
             return this;
         }
 
         /**
-         * <p>The name of the site content table. Use lowercase table names. The valid values depend on the operation. For example, products represents products.</p>
+         * <p>The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.</p>
          * 
          * <strong>example:</strong>
          * <p>products</p>

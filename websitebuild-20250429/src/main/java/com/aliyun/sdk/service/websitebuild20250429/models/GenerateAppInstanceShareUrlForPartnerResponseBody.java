@@ -67,7 +67,7 @@ public class GenerateAppInstanceShareUrlForPartnerResponseBody extends TeaModel 
         } 
 
         /**
-         * <p>The build status, original publish order ID, and conditionally returned share result of the PC share preview.</p>
+         * <p>The build status, original publish order ID, and conditionally returned sharing result of the PC sharing preview.</p>
          */
         public Builder module(Module module) {
             this.module = module;
@@ -75,7 +75,7 @@ public class GenerateAppInstanceShareUrlForPartnerResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The unique identifier of the current OpenAPI request, which is used to troubleshoot the call result.</p>
+         * <p>The unique identifier of the OpenAPI request, which is used to troubleshoot the call result.</p>
          * 
          * <strong>example:</strong>
          * <p>4F795B1E-6214-4B2F-8D98-308C1CD0A6DA</p>
@@ -196,7 +196,7 @@ public class GenerateAppInstanceShareUrlForPartnerResponseBody extends TeaModel 
             } 
 
             /**
-             * <p>Returned only when the status is READY. The expiration time of the share URL, which is a UNIX timestamp in milliseconds.</p>
+             * <p>Returned only when the status is READY. The expiration time of the sharing URL. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1797436800000</p>
@@ -207,10 +207,10 @@ public class GenerateAppInstanceShareUrlForPartnerResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The build failure description returned when the status is FAILED. You can use this description to provide feedback to the customer about the failure.</p>
+             * <p>Returned when the status is FAILED. The description of the build failure, which can be used to provide feedback to the customer about the failure.</p>
              * 
              * <strong>example:</strong>
-             * <p>The current preview build failed. Generate the share preview again</p>
+             * <p>The current preview build failed. Regenerate the sharing preview</p>
              */
             public Builder failureReason(String failureReason) {
                 this.failureReason = failureReason;
@@ -218,7 +218,7 @@ public class GenerateAppInstanceShareUrlForPartnerResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The publish order ID of the current PC preview. Use this ID and the BizId of the same site to continue querying during the build process.</p>
+             * <p>The publish order ID of the current PC preview. Use this ID and the BizId of the same site for subsequent queries during the build process.</p>
              * 
              * <strong>example:</strong>
              * <p>801234567890123456</p>
@@ -240,7 +240,7 @@ public class GenerateAppInstanceShareUrlForPartnerResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The build status. PUBLISHING indicates that the build is still in progress and you should continue to query by using the original ID. READY indicates that the preview is ready to be shared. FAILED indicates that the current build failed and you can read FailureReason for details.</p>
+             * <p>The build status. PUBLISHING indicates that the build is still in progress. Use the original ID for subsequent queries. READY indicates that the preview is ready to be shared. FAILED indicates that the current build failed. You can read FailureReason for details.</p>
              * 
              * <strong>example:</strong>
              * <p>READY</p>
@@ -251,7 +251,7 @@ public class GenerateAppInstanceShareUrlForPartnerResponseBody extends TeaModel 
             }
 
             /**
-             * <p>Returned only when the status is READY. The temporary share short URL that points to the same build preview.</p>
+             * <p>Returned only when the status is READY. The temporary sharing short URL that points to the same build preview.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://share.example.com/p/7qQ92mn">https://share.example.com/p/7qQ92mn</a></p>
