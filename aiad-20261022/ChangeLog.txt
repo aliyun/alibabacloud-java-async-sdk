@@ -1,3 +1,6 @@
+2026-12-17 Version: 1.0.1
+- Generated java-async 2026-10-22 for Aiad.
+
 2026-11-30 Version: 1.0.0
 - Generated java-async 2026-10-22 for Aiad.
 

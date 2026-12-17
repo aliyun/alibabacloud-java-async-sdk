@@ -125,7 +125,7 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>当前页任务，按创建时间倒序；无数据返回空数组。</p>
+         * <p>The tasks on the current page, sorted in descending order of creation time. If no data is found, an empty array is returned.</p>
          * <p>This parameter is required.</p>
          */
         public Builder jobs(java.util.List<Jobs> jobs) {
@@ -134,8 +134,11 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次查询页码。</p>
+         * <p>The current page number. Pages start from 1.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -143,8 +146,11 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次查询每页数量。</p>
+         * <p>The number of entries returned per page.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -152,8 +158,11 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次请求 ID，由平台生成并由后端回填。</p>
+         * <p>The ID of the request.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4CE6F4F7-6C36-54FC-A8B1-F65268E3934E</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -161,7 +170,7 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>成功响应固定为 true</p>
+         * <p>Indicates whether the request is successful. A value of true indicates success.</p>
          * <p>This parameter is required.</p>
          */
         public Builder success(Boolean success) {
@@ -170,8 +179,11 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>匹配条件的任务总数。</p>
+         * <p>The total number of tasks that match the query conditions.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder total(Long total) {
             this.total = total;
@@ -238,8 +250,11 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>产物视频的新媒资 ID；作为产物持久标识保存。</p>
+             * <p>The new media asset ID of the output video. This ID is saved as a persistent identifier for the output.</p>
              * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>c0ceaa22b24b71f1bb0aa60d9a55df02</p>
              */
             public Builder mediaId(String mediaId) {
                 this.mediaId = mediaId;
@@ -247,7 +262,10 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>产物播放/下载签名 URL，每次查询从媒资服务获取。不要持久化；媒资不可用或地址查询失败时为 null，可稍后重查或通过 MediaId 查询。</p>
+             * <p>The temporary playback or download URL of the output. If the media asset is temporarily unavailable, you can query it later by using MediaId.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://cdn.example.com/assets/2030/01/07/08/video/c0ceaa22b24b71f1bb0aa60d9a55df02.mp4">https://cdn.example.com/assets/2030/01/07/08/video/c0ceaa22b24b71f1bb0aa60d9a55df02.mp4</a></p>
              */
             public Builder mediaUrl(String mediaUrl) {
                 this.mediaUrl = mediaUrl;
@@ -478,8 +496,11 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>当前任务步骤。</p>
+             * <p>The current task step of the node.</p>
              * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MEDIA_REGISTER</p>
              */
             public Builder currentStep(String currentStep) {
                 this.currentStep = currentStep;
@@ -487,7 +508,10 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>仅 FAILED 时有值，可向用户展示，语言由本次查询的 YikeLang 决定。</p>
+             * <p>The error message that can be displayed to users. This parameter has a value only when the task status is FAILED. The language is determined by the YikeLang parameter in the current query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Resource not found</p>
              */
             public Builder displayErrorMessage(String displayErrorMessage) {
                 this.displayErrorMessage = displayErrorMessage;
@@ -495,7 +519,10 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>仅 FAILED 时有值，为任务错误码；不是请求级错误映射的根 ErrorCode。</p>
+             * <p>The error code returned when the task fails.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ResourceNotFound</p>
              */
             public Builder errorCode(String errorCode) {
                 this.errorCode = errorCode;
@@ -503,7 +530,10 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>仅 FAILED 时有值，任务失败的英文公共描述。</p>
+             * <p>The common English description of the task failure. This parameter has a value only when the task status is FAILED.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>The requested resource was not found</p>
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;
@@ -511,12 +541,12 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>创建时间，ISO-8601 UTC 字符串。</p>
+             * <p>The creation time in ISO 8601 format.</p>
              * <p>This parameter is required.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
              * 
              * <strong>example:</strong>
-             * <p>2026-11-10T09:45:35.068+00:00</p>
+             * <p>2030-01-07T08:00:00Z</p>
              */
             public Builder gmtCreateTime(String gmtCreateTime) {
                 this.gmtCreateTime = gmtCreateTime;
@@ -524,12 +554,12 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>最近修改时间，ISO-8601 UTC 字符串。</p>
+             * <p>The last update time in ISO 8601 format.</p>
              * <p>This parameter is required.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
              * 
              * <strong>example:</strong>
-             * <p>2026-11-10T09:47:50.819+00:00</p>
+             * <p>2030-01-07T08:00:05Z</p>
              */
             public Builder gmtModifiedTime(String gmtModifiedTime) {
                 this.gmtModifiedTime = gmtModifiedTime;
@@ -537,11 +567,11 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>任务业务 ID，由提交接口返回。</p>
+             * <p>The business ID of the task, which is returned by the submit operation.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>vaf_4e1aa349c07c417fa307a8d0792ea6ee</p>
+             * <p>vaf_1e513a549c2e45d1abfd1c1493f524a0</p>
              */
             public Builder jobId(String jobId) {
                 this.jobId = jobId;
@@ -549,8 +579,11 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>提交任务时的源视频媒资 ID。</p>
+             * <p>The media asset ID of the source video when the task is submitted.</p>
              * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>29fe30a0efa971f1ae2a7937aca6df02</p>
              */
             public Builder mediaId(String mediaId) {
                 this.mediaId = mediaId;
@@ -558,8 +591,11 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>输出视频高度（像素），必填正整数；无默认值。不限于竖屏或 9:16 比例。</p>
+             * <p>The height of the output video, in pixels. This parameter is required and must be a positive integer. No default value is provided. The value is not limited to portrait mode or a 9:16 aspect ratio.</p>
              * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1920</p>
              */
             public Builder outputHeight(Integer outputHeight) {
                 this.outputHeight = outputHeight;
@@ -567,8 +603,11 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>输出视频宽度（像素），必填正整数；无默认值。比例和实际处理能力由下游决定。</p>
+             * <p>The width of the output video, in pixels. This parameter is required and must be a positive integer. No default value is provided.</p>
              * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1080</p>
              */
             public Builder outputWidth(Integer outputWidth) {
                 this.outputWidth = outputWidth;
@@ -576,7 +615,7 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>仅 Status=FINISHED 时有值，其余为 null。</p>
+             * <p>The task result. This parameter has a value only when Status is FINISHED. Otherwise, the value is null.</p>
              */
             public Builder result(Result result) {
                 this.result = result;
@@ -584,7 +623,7 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>仅 FAILED 时有值，true 表示临时性错误；需要重做时换新的 ClientToken 提交，同 token 不复活任务。</p>
+             * <p>Indicates whether the task can be retried. This parameter is provided when the task fails. A value of true indicates that the task can be resubmitted. To re-execute the task, you must use a new ClientToken.</p>
              */
             public Builder retryable(Boolean retryable) {
                 this.retryable = retryable;
@@ -592,8 +631,11 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>业务任务状态。FINISHED 为成功，FAILED 为失败；查询成功不代表任务已成功。</p>
+             * <p>The business status of the task. A value of FINISHED indicates success, and a value of FAILED indicates failure. A successful query does not mean that the task is successful. Valid values: CREATED, EXECUTING, FINISHED, and FAILED.</p>
              * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>FINISHED</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -601,7 +643,10 @@ public class ListVideoAutoFlipJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>提交时保存的自定义 JSON 字符串，未传为 null。</p>
+             * <p>The custom JSON string saved when the task is submitted. If this parameter is not specified, the value is null.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;campaign&quot;:&quot;spring-demo&quot;}</p>
              */
             public Builder userData(String userData) {
                 this.userData = userData;

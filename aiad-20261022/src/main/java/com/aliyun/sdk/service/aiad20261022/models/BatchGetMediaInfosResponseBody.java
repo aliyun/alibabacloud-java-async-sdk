@@ -95,7 +95,7 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>未能返回详情的媒资 ID 列表。</p>
+         * <p>The IDs of the media assets whose details are not returned in this request. The request can still be successful even if some IDs appear in this list.</p>
          */
         public Builder ignoredList(java.util.List<String> ignoredList) {
             this.ignoredList = ignoredList;
@@ -103,7 +103,7 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
         }
 
         /**
-         * <p>媒资详情列表。</p>
+         * <p>The media assets whose details can be returned, arranged in the relative order of the request. If the same visible media asset is requested multiple times, the corresponding duplicates appear in the result.</p>
          */
         public Builder mediaInfos(java.util.List<MediaInfos> mediaInfos) {
             this.mediaInfos = mediaInfos;
@@ -111,8 +111,11 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次请求标识。</p>
+         * <p>The ID of the request.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7C05EDF2-AC7B-5CD7-85D6-B8D8AD10A1D4</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -120,7 +123,7 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
         }
 
         /**
-         * <p>成功响应固定为 true</p>
+         * <p>Indicates whether the query is successful. If the value is true, some media assets may still be listed in IgnoredList.</p>
          * <p>This parameter is required.</p>
          */
         public Builder success(Boolean success) {
@@ -343,7 +346,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>水印媒资封面地址，可能省略。</p>
+             * <p>The cover URL of the watermarked media asset. This may be omitted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://cdn.example.com/previews/fe3b2ee26aa271f1b3b1861cdce06002.jpg">https://cdn.example.com/previews/fe3b2ee26aa271f1b3b1861cdce06002.jpg</a></p>
              */
             public Builder coverUrl(String coverUrl) {
                 this.coverUrl = coverUrl;
@@ -351,7 +357,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>水印失败的展示错误信息。</p>
+             * <p>The display error message for watermark failure.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Resource not found</p>
              */
             public Builder displayErrorMessage(String displayErrorMessage) {
                 this.displayErrorMessage = displayErrorMessage;
@@ -359,7 +368,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>时长，毫秒。水印媒资可用且对应信息存在时返回。</p>
+             * <p>The duration of the watermarked version in milliseconds. This is returned when the watermark is available and the duration is obtained.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5000</p>
              */
             public Builder durationMs(Long durationMs) {
                 this.durationMs = durationMs;
@@ -367,7 +379,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>水印失败的公共错误码，仅失败时返回。</p>
+             * <p>The common error code for watermark failure. This is returned only when the watermark processing fails.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ResourceNotFound</p>
              */
             public Builder errorCode(String errorCode) {
                 this.errorCode = errorCode;
@@ -375,7 +390,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>水印失败的公共英文错误信息。</p>
+             * <p>The common English error message for watermark failure.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>The requested resource was not found</p>
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;
@@ -383,7 +401,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>水印媒资文件名。</p>
+             * <p>The recommended download file name for the watermarked version. This is returned when the watermarked version is available.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Travel Mug New Product Display.mp4</p>
              */
             public Builder fileName(String fileName) {
                 this.fileName = fileName;
@@ -391,7 +412,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>文件大小，字节。水印媒资可用且对应信息存在时返回。</p>
+             * <p>The file size in bytes. This is returned when the watermarked media asset is available and the corresponding information exists.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2814080</p>
              */
             public Builder fileSize(Long fileSize) {
                 this.fileSize = fileSize;
@@ -399,7 +423,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>水印文件临时访问地址，仅可用时返回，失效后重新查询。</p>
+             * <p>The temporary access URL of the watermarked file. This is returned only when it is available. Query it again after it expires.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://cdn.example.com/assets/fe3b2ee26aa271f1b3b1861cdce06002.mp4">https://cdn.example.com/assets/fe3b2ee26aa271f1b3b1861cdce06002.mp4</a></p>
              */
             public Builder fileUrl(String fileUrl) {
                 this.fileUrl = fileUrl;
@@ -407,7 +434,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>像素高度。水印媒资可用且对应信息存在时返回。</p>
+             * <p>The height in pixels. This is returned when the watermarked media asset is available and the corresponding information exists.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>720</p>
              */
             public Builder height(Long height) {
                 this.height = height;
@@ -415,7 +445,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>水印媒资 ID；仅水印任务成功且原始/水印媒资均可用时返回。</p>
+             * <p>The ID of the watermarked media asset. This is returned only when the watermark task is successful and both the original and watermarked media assets are available.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>fe3b2ee26aa271f1b3b1861cdce06002</p>
              */
             public Builder mediaId(String mediaId) {
                 this.mediaId = mediaId;
@@ -423,7 +456,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>水印媒资类型，使用媒资服务的返回值。</p>
+             * <p>The media type of the watermarked version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>video</p>
              */
             public Builder mediaType(String mediaType) {
                 this.mediaType = mediaType;
@@ -431,7 +467,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>水印交付状态：PROCESSING 处理中、SUCCESS 可用、FAILED 失败；与外层原始媒资状态独立。</p>
+             * <p>The watermark status. <code>PROCESSING</code> indicates that the watermark is being processed, <code>SUCCESS</code> indicates that the watermark is available, and <code>FAILED</code> indicates that the watermark processing failed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SUCCESS</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -439,7 +478,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>水印媒资展示标题。</p>
+             * <p>The display title of the watermarked media asset.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Travel Mug New Product Display</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -447,7 +489,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>像素宽度。水印媒资可用且对应信息存在时返回。</p>
+             * <p>The width in pixels. This is returned when the watermarked media asset is available and the corresponding information exists.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1280</p>
              */
             public Builder width(Long width) {
                 this.width = width;
@@ -683,7 +728,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>封面临时访问地址。</p>
+             * <p>The temporary access URL of the media asset cover. This is provided when the media asset status is Normal and a cover exists.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://cdn.example.com/previews/d493ec9b612371f1b3e6bb9d54926602.jpg">https://cdn.example.com/previews/d493ec9b612371f1b3e6bb9d54926602.jpg</a></p>
              */
             public Builder coverUrl(String coverUrl) {
                 this.coverUrl = coverUrl;
@@ -691,7 +739,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>创建时间，Unix 毫秒时间戳。 单位毫秒（宽高不在此列）。</p>
+             * <p>The creation time. It is a UNIX timestamp in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1894003200000</p>
              */
             public Builder creationTime(Long creationTime) {
                 this.creationTime = creationTime;
@@ -699,7 +750,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>媒体或灵感时长，毫秒。 单位毫秒（宽高不在此列）。</p>
+             * <p>The duration of the media asset in milliseconds. This can be empty if no duration is available.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5000</p>
              */
             public Builder durationMs(Long durationMs) {
                 this.durationMs = durationMs;
@@ -707,7 +761,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>可见动态元数据；默认仅允许的产品字段，不是任意内部元数据。</p>
+             * <p>The additional attributes of the media asset. You can read the asset type through MediaAssetType, such as Image or Video. If this attribute is missing, treat it as a null value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder dynamicMetadata(java.util.Map<String, String> dynamicMetadata) {
                 this.dynamicMetadata = dynamicMetadata;
@@ -715,7 +772,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>文件名；媒资查询结果中为可下载名称。</p>
+             * <p>The recommended file name for downloading, which usually consists of the display title and the file extension.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Travel Mug New Product Display.mp4</p>
              */
             public Builder fileName(String fileName) {
                 this.fileName = fileName;
@@ -723,7 +783,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>文件大小，字节。</p>
+             * <p>The file size in bytes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2949120</p>
              */
             public Builder fileSize(Long fileSize) {
                 this.fileSize = fileSize;
@@ -731,7 +794,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>文件临时访问地址；不要视为永久 URL，失效后重新查询。</p>
+             * <p>The temporary access URL of the media asset file. This is provided only when the media asset status is Normal and an available URL exists. You can query it again after the URL expires.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://cdn.example.com/assets/d493ec9b612371f1b3e6bb9d54926602.mp4">https://cdn.example.com/assets/d493ec9b612371f1b3e6bb9d54926602.mp4</a></p>
              */
             public Builder fileUrl(String fileUrl) {
                 this.fileUrl = fileUrl;
@@ -739,7 +805,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>像素高度；尚未探测完成时可能为空。</p>
+             * <p>The height in pixels. This may be empty if detection is not completed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>720</p>
              */
             public Builder height(Long height) {
                 this.height = height;
@@ -747,7 +816,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>媒资业务 ID。</p>
+             * <p>The business ID of the media asset.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>d493ec9b612371f1b3e6bb9d54926602</p>
              */
             public Builder mediaId(String mediaId) {
                 this.mediaId = mediaId;
@@ -755,7 +827,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>媒体类型；模型配置使用 image/video，媒资返回值以实际上游为准。</p>
+             * <p>The media type, such as <code>image</code> or <code>video</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>video</p>
              */
             public Builder mediaType(String mediaType) {
                 this.mediaType = mediaType;
@@ -763,7 +838,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>来源类型；取值按对应模块定义。</p>
+             * <p>The source of the media asset. For example, LocalUpload indicates local upload, RemoteImport indicates import by URL, and Generation indicates output from a generation task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Generation</p>
              */
             public Builder sourceType(String sourceType) {
                 this.sourceType = sourceType;
@@ -771,7 +849,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>状态；不同模块的枚举见状态说明。</p>
+             * <p>The current status of the media asset. For example, Normal indicates normal, Uploading indicates uploading, Processing indicates processing, and Blocked indicates restricted. For returned media assets that are not in the Normal status, the file URL, cover URL, and watermark information are unavailable.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Normal</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -779,7 +860,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>展示标题；媒资改名时不带扩展名。</p>
+             * <p>The display title. The extension is not included when the media asset is renamed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Travel Mug New Product Display</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -787,7 +871,7 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>独立水印处理信息。POP 保留外层原始媒资并附带本对象；水印功能关闭或没有映射记录时省略。本对象的成功或失败不改变原任务计费结算。</p>
+             * <p>Returned when the original media asset is available and watermark processing information exists. If the status is PROCESSING, you can query it later. If the status is SUCCESS, you can read the watermarked version. If the status is FAILED, you can view the error message.</p>
              */
             public Builder watermark(Watermark watermark) {
                 this.watermark = watermark;
@@ -795,7 +879,10 @@ public class BatchGetMediaInfosResponseBody extends TeaModel {
             }
 
             /**
-             * <p>像素宽度；尚未探测完成时可能为空。</p>
+             * <p>The width in pixels. This may be empty if detection is not completed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1280</p>
              */
             public Builder width(Long width) {
                 this.width = width;
