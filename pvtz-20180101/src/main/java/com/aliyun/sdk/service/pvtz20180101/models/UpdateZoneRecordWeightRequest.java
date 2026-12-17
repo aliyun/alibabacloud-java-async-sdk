@@ -103,7 +103,10 @@ public class UpdateZoneRecordWeightRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, the server generates a random value. The token must be unique across different requests and can be up to 64 ASCII characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>210bc45716943908285687176dcf0a</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -112,7 +115,10 @@ public class UpdateZoneRecordWeightRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>en</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -121,6 +127,7 @@ public class UpdateZoneRecordWeightRequest extends Request {
         }
 
         /**
+         * <p>The ID of the DNS record.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -133,6 +140,7 @@ public class UpdateZoneRecordWeightRequest extends Request {
         }
 
         /**
+         * <p>The updated weight. Valid values: 0 to 100.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

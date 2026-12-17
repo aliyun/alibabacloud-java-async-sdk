@@ -103,10 +103,10 @@ public class DescribeUserVpcAuthorizationsRequest extends Request {
         } 
 
         /**
-         * <p>The authorization scope. Valid values:</p>
+         * <p>The authorization type. Valid values:</p>
          * <ul>
-         * <li>NORMAL: general authorization</li>
-         * <li>CLOUD_PRODUCT: cloud service-related authorization</li>
+         * <li>NORMAL: Regular authorization.</li>
+         * <li>CLOUD_PRODUCT: Cloud service authorization.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -119,7 +119,7 @@ public class DescribeUserVpcAuthorizationsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud account to which the permissions on the resources are granted.</p>
+         * <p>The ID of the Alibaba Cloud account to which the authorized resources belong.</p>
          * 
          * <strong>example:</strong>
          * <p>141339776561****</p>
@@ -131,7 +131,7 @@ public class DescribeUserVpcAuthorizationsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number for paging in a paged query. Settings: the starting value is 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -143,7 +143,7 @@ public class DescribeUserVpcAuthorizationsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * <p>The data volume per page for paging in a paged query. Settings: the maximum value is 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

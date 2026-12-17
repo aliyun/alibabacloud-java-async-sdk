@@ -113,7 +113,7 @@ public class DescribeCustomLinesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1 to 100</strong>. Default value: <strong>10</strong>.</p>
+         * <p>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

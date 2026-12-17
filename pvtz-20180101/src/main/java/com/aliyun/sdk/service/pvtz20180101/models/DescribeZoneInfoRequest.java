@@ -76,8 +76,10 @@ public class DescribeZoneInfoRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><p><strong>zh</strong>: Chinese.</p>
+         * </li>
+         * <li><p><strong>en</strong>: English.</p>
+         * </li>
          * </ul>
          * <p>Default value: <strong>en</strong>.</p>
          * 
@@ -91,7 +93,7 @@ public class DescribeZoneInfoRequest extends Request {
         }
 
         /**
-         * <p>The zone ID. This ID uniquely identifies the zone.</p>
+         * <p>The ID of the zone.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

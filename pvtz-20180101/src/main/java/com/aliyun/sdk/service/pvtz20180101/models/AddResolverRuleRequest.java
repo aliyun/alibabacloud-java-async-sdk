@@ -159,7 +159,7 @@ public class AddResolverRuleRequest extends Request {
         } 
 
         /**
-         * EdgeDnsClusters.
+         * <p>The list of self-managed DNS clusters associated with the forwarding rule.</p>
          */
         public Builder edgeDnsClusters(java.util.List<EdgeDnsClusters> edgeDnsClusters) {
             this.putQueryParameter("EdgeDnsClusters", edgeDnsClusters);
@@ -168,7 +168,7 @@ public class AddResolverRuleRequest extends Request {
         }
 
         /**
-         * <p>The outbound endpoint ID. The outbound endpoint is used to forward the DNS requests to the specified destination IP addresses.</p>
+         * <p>The ID of the outbound endpoint. The outbound endpoint is used to forward DNS query traffic to the IP addresses specified in the destination IP address list.</p>
          * 
          * <strong>example:</strong>
          * <p>hr****</p>
@@ -180,9 +180,9 @@ public class AddResolverRuleRequest extends Request {
         }
 
         /**
-         * <p>The IP addresses and ports of the external DNS servers. Enter the IP addresses and ports of the destination servers to which the DNS requests are forwarded. You can enter up to <strong>six</strong> IP addresses and ports. Both private and public IP addresses are supported.</p>
+         * <p>The IP addresses and ports of the external DNS system. The IP addresses and ports of the destination servers to which DNS query traffic is forwarded. You can specify up to <strong>6</strong> IP addresses and ports. Both private and private IP addresses are supported.</p>
          * <blockquote>
-         * <p> If you specify public IP addresses as the IP addresses of the external DNS servers and Elastic Compute Service (ECS) instances in the outbound VPC are not assigned public IP addresses, you need to activate NAT Gateway for the VPC and create and manage SNAT entries on a NAT gateway.</p>
+         * <p>If the external DNS server you specify uses a private IP address and the ECS instances in the VPC of the outbound endpoint do not have private IP addresses, activate a NAT gateway and configure SNAT entries for the VPC NAT gateway.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          */
@@ -195,8 +195,10 @@ public class AddResolverRuleRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li><p>zh: Chinese.</p>
+         * </li>
+         * <li><p>en: English.</p>
+         * </li>
          * </ul>
          * <p>Default value: en.</p>
          * 
@@ -210,7 +212,7 @@ public class AddResolverRuleRequest extends Request {
         }
 
         /**
-         * <p>The name of the forwarding rule. You can name the rule based on your business requirements.</p>
+         * <p>The name of the forwarding rule. Specify a name based on your business requirements and the business meaning.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -222,10 +224,13 @@ public class AddResolverRuleRequest extends Request {
         }
 
         /**
-         * <p>The type of the forwarding rule. The parameter value can only be OUTBOUND, which indicates that DNS requests are forwarded to one or more external IP addresses.</p>
-         * <blockquote>
-         * <p> You cannot change the value of Type after you create the forwarding rule.</p>
+         * <p>The type of the forwarding rule. Valid values:</p>
+         * <ul>
+         * <li>OUTBOUND: Forwards DNS queries to external IP addresses. Currently, this is the only supported value.<blockquote>
+         * <p>You cannot change this value after the forwarding rule is created.</p>
          * </blockquote>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>OUTBOUND</p>
@@ -237,7 +242,7 @@ public class AddResolverRuleRequest extends Request {
         }
 
         /**
-         * Vpcs.
+         * <p>The list of VPCs associated with the forwarding rule.</p>
          */
         public Builder vpcs(java.util.List<Vpcs> vpcs) {
             this.putQueryParameter("Vpcs", vpcs);
@@ -246,9 +251,9 @@ public class AddResolverRuleRequest extends Request {
         }
 
         /**
-         * <p>The zone for which you want to forward DNS requests.</p>
+         * <p>The domain name (zone) for which DNS resolution requests need to be forwarded.</p>
          * <blockquote>
-         * <p> You cannot change the value of ZoneName after you create the forwarding rule.</p>
+         * <p>You cannot change this value after the forwarding rule is created.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -308,7 +313,10 @@ public class AddResolverRuleRequest extends Request {
             } 
 
             /**
-             * ClusterId.
+             * <p>The ID of the self-managed DNS cluster.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ec-1234567890123456789</p>
              */
             public Builder clusterId(String clusterId) {
                 this.clusterId = clusterId;
@@ -377,9 +385,9 @@ public class AddResolverRuleRequest extends Request {
             } 
 
             /**
-             * <p>The IP address of the destination server.</p>
+             * <p>The IP address of the forwarding destination.</p>
              * <blockquote>
-             * <p> The following CIDR blocks are reserved by the system: 100.100.2.136 to 100.100.2.138 and 100.100.2.116 to 100.100.2.118. You cannot specify the IP addresses within these CIDR blocks for the external DNS servers.</p>
+             * <p>IP addresses in the following CIDR blocks are reserved for the system and cannot be configured as IP addresses of the external DNS system: 100.100.2.136 to 100.100.2.138, and 100.100.2.116 to 100.100.2.118.</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -392,7 +400,7 @@ public class AddResolverRuleRequest extends Request {
             }
 
             /**
-             * <p>The port of the destination server.</p>
+             * <p>The port number of the forwarding destination.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -489,7 +497,10 @@ public class AddResolverRuleRequest extends Request {
             } 
 
             /**
-             * RegionId.
+             * <p>The ID of the region where the VPC resides.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-shenzhen</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -497,7 +508,10 @@ public class AddResolverRuleRequest extends Request {
             }
 
             /**
-             * VpcId.
+             * <p>The ID of the VPC.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vpc-bp1abcdefghijklmno</p>
              */
             public Builder vpcId(String vpcId) {
                 this.vpcId = vpcId;
@@ -505,7 +519,10 @@ public class AddResolverRuleRequest extends Request {
             }
 
             /**
-             * VpcType.
+             * <p>The type of the VPC.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>STANDARD</p>
              */
             public Builder vpcType(String vpcType) {
                 this.vpcType = vpcType;
@@ -513,7 +530,10 @@ public class AddResolverRuleRequest extends Request {
             }
 
             /**
-             * VpcUserId.
+             * <p>The ID of the user to which the VPC belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1344387</p>
              */
             public Builder vpcUserId(Long vpcUserId) {
                 this.vpcUserId = vpcUserId;

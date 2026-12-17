@@ -171,7 +171,10 @@ public class DescribePvtzStatisticsHistoryRequest extends Request {
         } 
 
         /**
-         * DomainName.
+         * <p>The domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -180,7 +183,10 @@ public class DescribePvtzStatisticsHistoryRequest extends Request {
         }
 
         /**
-         * EndTimestamp.
+         * <p>The end time (timestamp).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1571673600000</p>
          */
         public Builder endTimestamp(String endTimestamp) {
             this.putQueryParameter("EndTimestamp", endTimestamp);
@@ -189,7 +195,10 @@ public class DescribePvtzStatisticsHistoryRequest extends Request {
         }
 
         /**
-         * Module.
+         * <p>The statistics module.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Statistics module (AUTH\FORWARD)</p>
          */
         public Builder module(String module) {
             this.putQueryParameter("Module", module);
@@ -198,7 +207,7 @@ public class DescribePvtzStatisticsHistoryRequest extends Request {
         }
 
         /**
-         * NetworkParams.
+         * <p>The network parameters.</p>
          */
         public Builder networkParams(java.util.List<NetworkParams> networkParams) {
             this.putQueryParameter("NetworkParams", networkParams);
@@ -207,7 +216,10 @@ public class DescribePvtzStatisticsHistoryRequest extends Request {
         }
 
         /**
-         * Rcode.
+         * <p>The DNS response code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder rcode(String rcode) {
             this.putQueryParameter("Rcode", rcode);
@@ -216,7 +228,10 @@ public class DescribePvtzStatisticsHistoryRequest extends Request {
         }
 
         /**
-         * ServerRegion.
+         * <p>The service region.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder serverRegion(String serverRegion) {
             this.putQueryParameter("ServerRegion", serverRegion);
@@ -225,7 +240,10 @@ public class DescribePvtzStatisticsHistoryRequest extends Request {
         }
 
         /**
-         * StartTimestamp.
+         * <p>The start time (timestamp).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1516779348000</p>
          */
         public Builder startTimestamp(String startTimestamp) {
             this.putQueryParameter("StartTimestamp", startTimestamp);
@@ -234,7 +252,17 @@ public class DescribePvtzStatisticsHistoryRequest extends Request {
         }
 
         /**
-         * StatisticalType.
+         * <p>The collection statistics type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PROTOCOL: statistics on DNS requests by UDP and TCP protocols (only for global domain name statistics).
+         * FORWARD: forwarded resolution volume, including the number of successful resolutions, failed resolutions, and total resolutions.
+         * RECURSION: recursive resolution volume, including the number of successful resolutions, failed resolutions, and total resolutions.
+         * QTYPE: distribution of DNS request record types, such as A, AAAA, CNAME, and MX.
+         * RCODE: statistics on DNS negative responses.
+         * SUCCESS_RATIO: average resolution success rate (resolution success rate = number of valid responses matching the requested record type (QTYPE) / total number of resolutions).
+         * LATENCY: average DNS resolution latency (ms), which refers to the average time taken by Alibaba Cloud DNS servers from receiving a DNS query request to generating and returning a resolution response.
+         * REQUEST: statistics on DNS request volume, showing the QPS query trend</p>
          */
         public Builder statisticalType(String statisticalType) {
             this.putQueryParameter("StatisticalType", statisticalType);
@@ -243,7 +271,10 @@ public class DescribePvtzStatisticsHistoryRequest extends Request {
         }
 
         /**
-         * ZoneName.
+         * <p>The zone name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>host.local</p>
          */
         public Builder zoneName(String zoneName) {
             this.putQueryParameter("ZoneName", zoneName);
@@ -337,7 +368,10 @@ public class DescribePvtzStatisticsHistoryRequest extends Request {
             } 
 
             /**
-             * RegionId.
+             * <p>The region ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-beijing</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -345,7 +379,10 @@ public class DescribePvtzStatisticsHistoryRequest extends Request {
             }
 
             /**
-             * VpcId.
+             * <p>The VPC ID. The unique identifier of the VPC.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vpc-bp1hneq5pcy2gv87op0uf</p>
              */
             public Builder vpcId(String vpcId) {
                 this.vpcId = vpcId;
@@ -353,7 +390,10 @@ public class DescribePvtzStatisticsHistoryRequest extends Request {
             }
 
             /**
-             * VpcOwner.
+             * <p>The VPC owner.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1634808626233933</p>
              */
             public Builder vpcOwner(String vpcOwner) {
                 this.vpcOwner = vpcOwner;
@@ -361,7 +401,16 @@ public class DescribePvtzStatisticsHistoryRequest extends Request {
             }
 
             /**
-             * VpcType.
+             * <p>The VPC type. Valid values:</p>
+             * <ul>
+             * <li><p>STANDARD: standard VPC.</p>
+             * </li>
+             * <li><p>EDS: EDS workspace VPC.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>STANDARD</p>
              */
             public Builder vpcType(String vpcType) {
                 this.vpcType = vpcType;

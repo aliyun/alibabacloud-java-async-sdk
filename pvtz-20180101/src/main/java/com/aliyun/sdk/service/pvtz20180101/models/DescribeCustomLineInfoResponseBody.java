@@ -197,7 +197,7 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The time when the custom line was created. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2018-01-23T03:15Z</p>
@@ -208,7 +208,7 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the custom line was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The creation timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1516775741000</p>
@@ -219,7 +219,7 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creator of the custom line.</p>
+         * <p>The creator.</p>
          * 
          * <strong>example:</strong>
          * <p>260282302749096109</p>
@@ -234,7 +234,7 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
          * <ul>
          * <li>CUSTOM: Alibaba Cloud account</li>
          * <li>SUB: RAM user</li>
-         * <li>STS: assumed role that obtains the Security Token Service (STS) token of a RAM role</li>
+         * <li>STS: role assumption</li>
          * <li>OTHER: other roles</li>
          * </ul>
          * 
@@ -262,7 +262,10 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
         }
 
         /**
-         * Dnscategory.
+         * <p>The network type. Valid values: INTERNET (public network) and INTRANET (internal network).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>INTRANET</p>
          */
         public Builder dnscategory(String dnscategory) {
             this.dnscategory = dnscategory;
@@ -270,7 +273,7 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The IPv4 CIDR blocks.</p>
+         * <p>The list of IPv4 CIDR blocks.</p>
          */
         public Builder ipv4s(java.util.List<String> ipv4s) {
             this.ipv4s = ipv4s;
@@ -290,6 +293,9 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
 
         /**
          * <p>The name of the custom line.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Test</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -308,7 +314,7 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the custom line was updated. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The update time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2018-01-24T06:35Z</p>
@@ -319,7 +325,7 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the custom line was updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The update timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1516775741000</p>

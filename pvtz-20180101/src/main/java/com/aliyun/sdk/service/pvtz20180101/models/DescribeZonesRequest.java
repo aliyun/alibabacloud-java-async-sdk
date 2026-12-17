@@ -200,7 +200,7 @@ public class DescribeZonesRequest extends Request {
         } 
 
         /**
-         * <p>The keyword of the zone name. The value is not case-sensitive. You can set SearchMode to LIKE or EXACT. The default value of SearchMode is LIKE.</p>
+         * <p>The keyword of the zone name. The keyword is case-insensitive. You can set the SearchMode parameter to specify exact search or fuzzy search. By default, fuzzy search is used.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -212,10 +212,12 @@ public class DescribeZonesRequest extends Request {
         }
 
         /**
-         * <p>The language of the response. Valid values:</p>
+         * <p>The language of the returned values. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li><p>zh: Chinese.</p>
+         * </li>
+         * <li><p>en: English.</p>
+         * </li>
          * </ul>
          * <p>Default value: en.</p>
          * 
@@ -229,7 +231,7 @@ public class DescribeZonesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number Settings for paging in a paged query. The starting value is 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -241,10 +243,10 @@ public class DescribeZonesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1 to 100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The number of entries per page Settings for paging in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
-         * <p>100</p>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -253,7 +255,7 @@ public class DescribeZonesRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the virtual private cloud (VPC) associated with the zone.</p>
+         * <p>The region ID of the VPC associated with the zone.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -289,7 +291,7 @@ public class DescribeZonesRequest extends Request {
         }
 
         /**
-         * <p>The tags added to the zone.</p>
+         * <p>The resource tags associated with the zone.</p>
          */
         public Builder resourceTag(java.util.List<ResourceTag> resourceTag) {
             this.putQueryParameter("ResourceTag", resourceTag);
@@ -298,15 +300,15 @@ public class DescribeZonesRequest extends Request {
         }
 
         /**
-         * <p>The search mode. The value of Keyword is the search scope. Valid values:</p>
+         * <p>The search mode that applies to the Keyword parameter. Valid values:</p>
          * <ul>
-         * <li><strong>LIKE</strong> (default): fuzzy search</li>
-         * <li><strong>EXACT</strong>: exact search</li>
+         * <li><strong>LIKE</strong>: fuzzy search (default).</li>
+         * <li><strong>EXACT</strong>: exact search.</li>
          * </ul>
          * <p>Default value: <strong>LIKE</strong>.</p>
          * 
          * <strong>example:</strong>
-         * <p>LIKE</p>
+         * <p>EXACT</p>
          */
         public Builder searchMode(String searchMode) {
             this.putQueryParameter("SearchMode", searchMode);
@@ -315,10 +317,7 @@ public class DescribeZonesRequest extends Request {
         }
 
         /**
-         * <p>The types of cloud services.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>BLINK</p>
+         * <p>The list of cloud service types.</p>
          */
         public Builder zoneTag(java.util.List<String> zoneTag) {
             this.putQueryParameter("ZoneTag", zoneTag);
@@ -327,15 +326,15 @@ public class DescribeZonesRequest extends Request {
         }
 
         /**
-         * <p>The zone type. Valid values:</p>
+         * <p>The type of zones to query. Valid values:</p>
          * <ul>
-         * <li><strong>AUTH_ZONE</strong>: authoritative zone</li>
-         * <li><strong>CLOUD_PRODUCT_ZONE</strong>: authoritative zone for cloud services</li>
+         * <li><strong>AUTH_ZONE</strong>: authoritative zones.</li>
+         * <li><strong>CLOUD_PRODUCT_ZONE</strong>: zones used by cloud services.</li>
          * </ul>
          * <p>Default value: <strong>AUTH_ZONE</strong>.</p>
          * 
          * <strong>example:</strong>
-         * <p>CLOUD_PRODUCT_ZONE</p>
+         * <p>AUTH_ZONE</p>
          */
         public Builder zoneType(String zoneType) {
             this.putQueryParameter("ZoneType", zoneType);
@@ -403,7 +402,7 @@ public class DescribeZonesRequest extends Request {
             } 
 
             /**
-             * <p>The key of tag N added to the zone.</p>
+             * <p>The key of the resource tag.</p>
              * 
              * <strong>example:</strong>
              * <p>env</p>
@@ -414,7 +413,7 @@ public class DescribeZonesRequest extends Request {
             }
 
             /**
-             * <p>The value of tag N added to the zone.</p>
+             * <p>The value of the resource tag.</p>
              * 
              * <strong>example:</strong>
              * <p>daily</p>

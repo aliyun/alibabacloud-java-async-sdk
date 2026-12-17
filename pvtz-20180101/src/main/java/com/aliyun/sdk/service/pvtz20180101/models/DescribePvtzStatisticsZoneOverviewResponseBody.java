@@ -67,7 +67,7 @@ public class DescribePvtzStatisticsZoneOverviewResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The statistics result.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -157,7 +157,10 @@ public class DescribePvtzStatisticsZoneOverviewResponseBody extends TeaModel {
             } 
 
             /**
-             * RefusedDomainCount.
+             * <p>The number of domain names with negative responses.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder refusedDomainCount(Long refusedDomainCount) {
                 this.refusedDomainCount = refusedDomainCount;
@@ -165,7 +168,10 @@ public class DescribePvtzStatisticsZoneOverviewResponseBody extends TeaModel {
             }
 
             /**
-             * SuddenDropDomainCount.
+             * <p>The number of domain names with a sudden QPS drop.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder suddenDropDomainCount(Long suddenDropDomainCount) {
                 this.suddenDropDomainCount = suddenDropDomainCount;
@@ -173,7 +179,10 @@ public class DescribePvtzStatisticsZoneOverviewResponseBody extends TeaModel {
             }
 
             /**
-             * SuddenIncreaseDomainCount.
+             * <p>The number of domain names with a sudden QPS increase.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder suddenIncreaseDomainCount(Long suddenIncreaseDomainCount) {
                 this.suddenIncreaseDomainCount = suddenIncreaseDomainCount;

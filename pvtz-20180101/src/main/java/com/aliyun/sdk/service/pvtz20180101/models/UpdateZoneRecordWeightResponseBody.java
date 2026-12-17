@@ -67,7 +67,10 @@ public class UpdateZoneRecordWeightResponseBody extends TeaModel {
         } 
 
         /**
-         * RecordId.
+         * <p>The ID of the DNS record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5808</p>
          */
         public Builder recordId(Long recordId) {
             this.recordId = recordId;
@@ -75,7 +78,10 @@ public class UpdateZoneRecordWeightResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>39CB16E5-4180-49F2-A060-23C0ECEB80D9</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

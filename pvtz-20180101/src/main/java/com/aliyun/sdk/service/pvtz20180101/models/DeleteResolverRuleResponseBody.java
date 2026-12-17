@@ -54,7 +54,7 @@ public class DeleteResolverRuleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0C9959BE-3A6A-4803-8DCE-973B42ACD599</p>

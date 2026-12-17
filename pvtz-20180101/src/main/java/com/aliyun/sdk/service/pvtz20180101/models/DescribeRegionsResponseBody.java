@@ -67,7 +67,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The regions.</p>
+         * Regions.
          */
         public Builder regions(Regions regions) {
             this.regions = regions;
@@ -75,10 +75,10 @@ public class DescribeRegionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>AF7D4DCE-0776-47F2-A9B2-6FB85A87AA60</p>
+         * <p>1E0F6898-F854-5133-A4CB-9C094152D05A</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -170,10 +170,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The display name of the region, which varies based on the current language.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>China (Beijing)</p>
+             * LocalName.
              */
             public Builder localName(String localName) {
                 this.localName = localName;
@@ -181,10 +178,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint of the service in the region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>pvtz.aliyuncs.com</p>
+             * RegionEndpoint.
              */
             public Builder regionEndpoint(String regionEndpoint) {
                 this.regionEndpoint = regionEndpoint;
@@ -192,10 +186,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-beijing</p>
+             * RegionId.
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -203,10 +194,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>China (Beijing)</p>
+             * RegionName.
              */
             public Builder regionName(String regionName) {
                 this.regionName = regionName;

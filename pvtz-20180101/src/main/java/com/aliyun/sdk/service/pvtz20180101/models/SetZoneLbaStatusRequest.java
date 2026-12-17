@@ -162,7 +162,10 @@ public class SetZoneLbaStatusRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length. For more information, see How to ensure idempotence.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>210bc45716943908285687176dcf0a</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -171,7 +174,10 @@ public class SetZoneLbaStatusRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>en</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -180,6 +186,7 @@ public class SetZoneLbaStatusRequest extends Request {
         }
 
         /**
+         * <p>The DNS line.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -192,6 +199,11 @@ public class SetZoneLbaStatusRequest extends Request {
         }
 
         /**
+         * <p>Specifies whether to enable weight configuration. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Enabled.</li>
+         * <li><strong>false</strong>: Disabled.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -204,6 +216,7 @@ public class SetZoneLbaStatusRequest extends Request {
         }
 
         /**
+         * <p>The hostname record.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -216,6 +229,7 @@ public class SetZoneLbaStatusRequest extends Request {
         }
 
         /**
+         * <p>The DNS record type. Only <strong>A</strong> and <strong>AAAA</strong> records support the weight switch.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -228,7 +242,10 @@ public class SetZoneLbaStatusRequest extends Request {
         }
 
         /**
-         * UserClientIp.
+         * <p>The user IP address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127.0.0.1</p>
          */
         public Builder userClientIp(String userClientIp) {
             this.putQueryParameter("UserClientIp", userClientIp);
@@ -237,7 +254,7 @@ public class SetZoneLbaStatusRequest extends Request {
         }
 
         /**
-         * <p>Zone ID。</p>
+         * <p>The zone ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

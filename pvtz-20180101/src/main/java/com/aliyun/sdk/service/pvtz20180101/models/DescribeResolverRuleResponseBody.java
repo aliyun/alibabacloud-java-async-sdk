@@ -223,7 +223,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         } 
 
         /**
-         * BindEdgeDnsClusters.
+         * <p>The list of associated self-managed DNS clusters.</p>
          */
         public Builder bindEdgeDnsClusters(java.util.List<BindEdgeDnsClusters> bindEdgeDnsClusters) {
             this.bindEdgeDnsClusters = bindEdgeDnsClusters;
@@ -231,7 +231,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The virtual private clouds (VPCs) that are associated with the forwarding rule.</p>
+         * <p>The list of VPCs associated with the forwarding rule.</p>
          */
         public Builder bindVpcs(java.util.List<BindVpcs> bindVpcs) {
             this.bindVpcs = bindVpcs;
@@ -239,7 +239,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the forwarding rule was created.</p>
+         * <p>The creation time. The format is yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-07-13 10:51:44</p>
@@ -250,7 +250,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the forwarding rule was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The creation timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1594608704000</p>
@@ -261,7 +261,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The endpoint ID.</p>
+         * <p>The ID of the endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>hr****</p>
@@ -272,10 +272,10 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The endpoint name.</p>
+         * <p>The name of the endpoint.</p>
          * 
          * <strong>example:</strong>
-         * <p>endpoint-test</p>
+         * <p>Endpoint-test</p>
          */
         public Builder endpointName(String endpointName) {
             this.endpointName = endpointName;
@@ -283,7 +283,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The destination IP addresses.</p>
+         * <p>The list of destination IP addresses.</p>
          */
         public Builder forwardIps(java.util.List<ForwardIps> forwardIps) {
             this.forwardIps = forwardIps;
@@ -305,7 +305,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
          * <p>The name of the forwarding rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>forward rule-test</p>
+         * <p>Forwarding rule-test</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -313,7 +313,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>13D5113B-7E34-407F-A9C1-D96CD2B04277</p>
@@ -324,8 +324,8 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the forwarding rule. Valid value:</p>
-         * <p>OUTBOUND: outbound forwarding rule. This type of rule forwards Domain Name System (DNS) requests to one or more external IP addresses.</p>
+         * <p>The type of the forwarding rule. Only forwarding to external IP addresses is supported. Valid values:</p>
+         * <p>OUTBOUND: forwards traffic to external IP addresses.</p>
          * 
          * <strong>example:</strong>
          * <p>OUTBOUND</p>
@@ -336,7 +336,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the forwarding rule was updated.</p>
+         * <p>The update time. The format is yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-07-13 10:51:44</p>
@@ -347,7 +347,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the forwarding rule was updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The update timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1594608704000</p>
@@ -358,7 +358,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the forward zone.</p>
+         * <p>The name of the forwarding zone.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -440,7 +440,10 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * ClusterId.
+             * <p>The ID of the self-managed DNS cluster.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1344387</p>
              */
             public Builder clusterId(String clusterId) {
                 this.clusterId = clusterId;
@@ -448,7 +451,10 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
             }
 
             /**
-             * ClusterName.
+             * <p>The name of the self-managed DNS cluster.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Test 1</p>
              */
             public Builder clusterName(String clusterName) {
                 this.clusterName = clusterName;
@@ -456,7 +462,10 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
             }
 
             /**
-             * ClusterUserId.
+             * <p>The ID of the owner of the self-managed DNS cluster.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>52352345</p>
              */
             public Builder clusterUserId(Long clusterUserId) {
                 this.clusterUserId = clusterUserId;
@@ -575,7 +584,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The region ID.</p>
+             * <p>The ID of the region.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -586,10 +595,10 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region name.</p>
+             * <p>The name of the region.</p>
              * 
              * <strong>example:</strong>
-             * <p>hangzhou</p>
+             * <p>Hangzhou test</p>
              */
             public Builder regionName(String regionName) {
                 this.regionName = regionName;
@@ -608,7 +617,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC name.</p>
+             * <p>The name of the VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-name-test</p>
@@ -619,10 +628,12 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC type. Valid values:</p>
+             * <p>The type of the VPC. Valid values:</p>
              * <ul>
-             * <li>STANDARD: standard VPC</li>
-             * <li>EDS: Elastic Desktop Service (EDS) workspace VPC</li>
+             * <li><p>STANDARD: standard VPC.</p>
+             * </li>
+             * <li><p>EDS: Elastic Desktop Service (EDS) workspace VPC.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -634,7 +645,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user to which the VPC belongs.</p>
+             * <p>The ID of the VPC owner.</p>
              * 
              * <strong>example:</strong>
              * <p>32454****</p>
@@ -715,10 +726,10 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port number.</p>
+             * <p>The destination port number.</p>
              * 
              * <strong>example:</strong>
-             * <p>8080</p>
+             * <p>80</p>
              */
             public Builder port(Integer port) {
                 this.port = port;

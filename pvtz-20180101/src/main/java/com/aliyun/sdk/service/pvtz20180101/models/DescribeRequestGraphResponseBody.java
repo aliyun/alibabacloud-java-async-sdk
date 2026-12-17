@@ -67,7 +67,7 @@ public class DescribeRequestGraphResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the DNS requests.</p>
+         * RequestDetails.
          */
         public Builder requestDetails(RequestDetails requestDetails) {
             this.requestDetails = requestDetails;
@@ -75,7 +75,7 @@ public class DescribeRequestGraphResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>EB71815-A421-4E51-8E8D-667F44ABE633</p>
@@ -157,10 +157,7 @@ public class DescribeRequestGraphResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of DNS requests.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>103</p>
+             * RequestCount.
              */
             public Builder requestCount(Long requestCount) {
                 this.requestCount = requestCount;
@@ -168,10 +165,7 @@ public class DescribeRequestGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the data was collected. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-10-21T10:00Z</p>
+             * Time.
              */
             public Builder time(String time) {
                 this.time = time;
@@ -179,10 +173,7 @@ public class DescribeRequestGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the data was collected. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1571652000000</p>
+             * Timestamp.
              */
             public Builder timestamp(Long timestamp) {
                 this.timestamp = timestamp;

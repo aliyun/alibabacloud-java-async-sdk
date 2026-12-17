@@ -67,7 +67,7 @@ public class DescribePvtzStatisticsHistoryResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The statistics results.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -235,7 +235,10 @@ public class DescribePvtzStatisticsHistoryResponseBody extends TeaModel {
             } 
 
             /**
-             * Count.
+             * <p>The total number of tasks.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>29</p>
              */
             public Builder count(Long count) {
                 this.count = count;
@@ -243,7 +246,10 @@ public class DescribePvtzStatisticsHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * DomainName.
+             * <p>The domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>wget At8P8tza.popscan.xaliyun.com</p>
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -251,7 +257,10 @@ public class DescribePvtzStatisticsHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * FailCount.
+             * <p>The number of negative responses.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder failCount(Long failCount) {
                 this.failCount = failCount;
@@ -259,7 +268,10 @@ public class DescribePvtzStatisticsHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * Protocol.
+             * <p>The protocol type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>UDP、TCP</p>
              */
             public Builder protocol(String protocol) {
                 this.protocol = protocol;
@@ -267,7 +279,10 @@ public class DescribePvtzStatisticsHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * Qtype.
+             * <p>The request record type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>A</p>
              */
             public Builder qtype(String qtype) {
                 this.qtype = qtype;
@@ -275,7 +290,10 @@ public class DescribePvtzStatisticsHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * Ratio.
+             * <p>The success rate or proportion.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>95</p>
              */
             public Builder ratio(Long ratio) {
                 this.ratio = ratio;
@@ -283,7 +301,10 @@ public class DescribePvtzStatisticsHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * SuccessCount.
+             * <p>The total number of successes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder successCount(Long successCount) {
                 this.successCount = successCount;
@@ -291,7 +312,10 @@ public class DescribePvtzStatisticsHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * Timestamp.
+             * <p>The statistics time (timestamp).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1687190400000</p>
              */
             public Builder timestamp(Long timestamp) {
                 this.timestamp = timestamp;
@@ -299,7 +323,10 @@ public class DescribePvtzStatisticsHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * ZoneName.
+             * <p>The zone name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-zhangjiakou-share.log.aliyuncs.com</p>
              */
             public Builder zoneName(String zoneName) {
                 this.zoneName = zoneName;

@@ -130,7 +130,7 @@ public class UpdateResolverRuleRequest extends Request {
         } 
 
         /**
-         * <p>The endpoint ID.</p>
+         * <p>The ID of the endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>hr****</p>
@@ -142,9 +142,9 @@ public class UpdateResolverRuleRequest extends Request {
         }
 
         /**
-         * <p>The IP addresses and ports of the external Domain Name System (DNS) servers. Enter the IP addresses and ports of the destination servers to which the DNS requests are forwarded. You can enter up to six IP addresses and ports. Both private and public IP addresses are supported.</p>
+         * <p>The list of IP addresses and ports of external DNS servers. These are the IP addresses and ports of the destination servers to which DNS query traffic is forwarded. You can specify up to six destination servers. Both private and public IP addresses are supported.</p>
          * <blockquote>
-         * <p> If you specify public IP addresses as the IP addresses of the external DNS servers and Elastic Compute Service (ECS) instances in the outbound virtual private cloud (VPC) are not assigned public IP addresses, you need to activate NAT Gateway for the VPC and create and manage SNAT entries on a NAT gateway.</p>
+         * <p>If the specified external DNS server uses a public IP address and the ECS instances in the VPC of your outbound endpoint are not assigned public IP addresses, activate NAT Gateway and create and manage SNAT entries for the VPC NAT gateway.</p>
          * </blockquote>
          */
         public Builder forwardIp(java.util.List<ForwardIp> forwardIp) {
@@ -156,10 +156,10 @@ public class UpdateResolverRuleRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li>zh: Chinese.</li>
+         * <li>en: English.
+         * Default value: en.</li>
          * </ul>
-         * <p>Default value: en.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -174,7 +174,7 @@ public class UpdateResolverRuleRequest extends Request {
          * <p>The name of the forwarding rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>forward rule-test</p>
+         * <p>ForwardingRule-test</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -183,7 +183,7 @@ public class UpdateResolverRuleRequest extends Request {
         }
 
         /**
-         * PriorityForwardConfigs.
+         * <p>The list of priority forwarding configurations.</p>
          */
         public Builder priorityForwardConfigs(java.util.List<PriorityForwardConfigs> priorityForwardConfigs) {
             this.putQueryParameter("PriorityForwardConfigs", priorityForwardConfigs);
@@ -264,9 +264,11 @@ public class UpdateResolverRuleRequest extends Request {
             } 
 
             /**
-             * <p>The IP address of the destination server.</p>
+             * <p>The destination IP address for forwarding.</p>
              * <blockquote>
-             * <p> You cannot specify the following IP addresses as the IP addresses of the external DNS servers because the IP addresses are reserved by the system: 100.100.2.136 to 100.100.2.138, and 100.100.2.116 to 100.100.2.118.</p>
+             * <p>IP addresses in the following ranges are reserved for the system and cannot be configured as IP addresses of the external DNS system:
+             *  100.100.2.136-100.100.2.138
+             *  100.100.2.116-100.100.2.118</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -278,7 +280,7 @@ public class UpdateResolverRuleRequest extends Request {
             }
 
             /**
-             * <p>The port of the destination server.</p>
+             * <p>The port number of the destination IP address for forwarding.</p>
              * 
              * <strong>example:</strong>
              * <p>8080</p>
@@ -387,7 +389,7 @@ public class UpdateResolverRuleRequest extends Request {
             } 
 
             /**
-             * AlidnsServiceAddresses.
+             * <p>The list of DNS over HTTPS (DoH) service addresses provided by Alibaba Cloud DNS.</p>
              */
             public Builder alidnsServiceAddresses(java.util.List<String> alidnsServiceAddresses) {
                 this.alidnsServiceAddresses = alidnsServiceAddresses;
@@ -395,7 +397,7 @@ public class UpdateResolverRuleRequest extends Request {
             }
 
             /**
-             * CustomAddresses.
+             * <p>The list of custom DoH service addresses.</p>
              */
             public Builder customAddresses(java.util.List<String> customAddresses) {
                 this.customAddresses = customAddresses;
@@ -403,7 +405,14 @@ public class UpdateResolverRuleRequest extends Request {
             }
 
             /**
-             * EnableStatus.
+             * <p>The enabling status of the priority forwarding configuration. Valid values:</p>
+             * <ul>
+             * <li>enable: Enabled.</li>
+             * <li>disable: Disabled.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>enable</p>
              */
             public Builder enableStatus(String enableStatus) {
                 this.enableStatus = enableStatus;
@@ -411,7 +420,10 @@ public class UpdateResolverRuleRequest extends Request {
             }
 
             /**
-             * Priority.
+             * <p>The priority of the priority forwarding configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder priority(Integer priority) {
                 this.priority = priority;
@@ -419,7 +431,10 @@ public class UpdateResolverRuleRequest extends Request {
             }
 
             /**
-             * Protocol.
+             * <p>The protocol used for priority forwarding.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>doh</p>
              */
             public Builder protocol(String protocol) {
                 this.protocol = protocol;

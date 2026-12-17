@@ -74,7 +74,7 @@ public class DescribeCustomLineInfoRequest extends Request {
         } 
 
         /**
-         * <p>The language of the response.</p>
+         * <p>The language.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>

@@ -119,7 +119,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The custom lines.</p>
+         * CustomLines.
          */
         public Builder customLines(CustomLines customLines) {
             this.customLines = customLines;
@@ -127,7 +127,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The current page number. Starting value: <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -138,7 +138,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1 to 100</strong>. Default value: <strong>10</strong>.</p>
+         * <p>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -160,7 +160,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -171,7 +171,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of returned pages.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -411,10 +411,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the custom line was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2022-03-25T08:07Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -422,10 +419,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the custom line was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1671174074000</p>
+             * CreateTimestamp.
              */
             public Builder createTimestamp(Long createTimestamp) {
                 this.createTimestamp = createTimestamp;
@@ -433,10 +427,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creator of the custom line.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>21312421</p>
+             * Creator.
              */
             public Builder creator(String creator) {
                 this.creator = creator;
@@ -444,16 +435,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the creator for the custom line. Valid values:</p>
-             * <ul>
-             * <li>CUSTOM: Alibaba Cloud account</li>
-             * <li>SUB: RAM user</li>
-             * <li>STS: assumed role that obtains the Security Token Service (STS) token of a RAM role</li>
-             * <li>OTHER: other roles</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>SUB</p>
+             * CreatorSubType.
              */
             public Builder creatorSubType(String creatorSubType) {
                 this.creatorSubType = creatorSubType;
@@ -461,14 +443,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The role of the creator for the custom line. Valid values:</p>
-             * <ul>
-             * <li>USER: user</li>
-             * <li>SYSTEM: system</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>USER</p>
+             * CreatorType.
              */
             public Builder creatorType(String creatorType) {
                 this.creatorType = creatorType;
@@ -484,7 +459,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IPv4 CIDR blocks.</p>
+             * Ipv4s.
              */
             public Builder ipv4s(Ipv4s ipv4s) {
                 this.ipv4s = ipv4s;
@@ -492,10 +467,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique ID of the custom line.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>160002</p>
+             * LineId.
              */
             public Builder lineId(String lineId) {
                 this.lineId = lineId;
@@ -503,7 +475,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the custom line.</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -511,10 +483,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the custom line was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2020-08-24T16:08Z</p>
+             * UpdateTime.
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
@@ -522,10 +491,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the custom line was updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1681879029000</p>
+             * UpdateTimestamp.
              */
             public Builder updateTimestamp(Long updateTimestamp) {
                 this.updateTimestamp = updateTimestamp;

@@ -67,7 +67,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>7B07FBC3-3A53-4939-A3C6-2BDFE407BAB2</p>
@@ -78,7 +78,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The zones.</p>
+         * Zones.
          */
         public Builder zones(Zones zones) {
             this.zones = zones;
@@ -183,10 +183,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The region ID of the VPC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-heyuan</p>
+             * RegionId.
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -194,10 +191,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the region to which the VPC belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>China (Heyuan)</p>
+             * RegionName.
              */
             public Builder regionName(String regionName) {
                 this.regionName = regionName;
@@ -205,10 +199,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC ID. The unique ID of the VPC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>vpc-f8zvrvr1payllgz38****</p>
+             * VpcId.
              */
             public Builder vpcId(String vpcId) {
                 this.vpcId = vpcId;
@@ -216,10 +207,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>demo-vpc</p>
+             * VpcName.
              */
             public Builder vpcName(String vpcName) {
                 this.vpcName = vpcName;
@@ -227,14 +215,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC type. Valid values:</p>
-             * <ul>
-             * <li>STANDARD: standard VPC</li>
-             * <li>EDS: Elastic Desktop Service (EDS) workspace VPC</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>STANDARD</p>
+             * VpcType.
              */
             public Builder vpcType(String vpcType) {
                 this.vpcType = vpcType;
@@ -537,10 +518,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the zone was created. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-09-18T08:20Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -548,10 +526,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the zone was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1568794812000</p>
+             * CreateTimestamp.
              */
             public Builder createTimestamp(Long createTimestamp) {
                 this.createTimestamp = createTimestamp;
@@ -559,10 +534,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creator of the zone.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>141339776561****</p>
+             * Creator.
              */
             public Builder creator(String creator) {
                 this.creator = creator;
@@ -570,10 +542,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operator type.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>USER</p>
+             * CreatorType.
              */
             public Builder creatorType(String creatorType) {
                 this.creatorType = creatorType;
@@ -581,14 +550,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The logical location of the built-in authoritative module in which the zone is added. Valid values:</p>
-             * <ul>
-             * <li>NORMAL_ZONE: regular module</li>
-             * <li>FAST_ZONE: acceleration module</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>NORMAL_ZONE</p>
+             * DnsGroup.
              */
             public Builder dnsGroup(String dnsGroup) {
                 this.dnsGroup = dnsGroup;
@@ -596,14 +558,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the zone is being removed to another logical location. Valid values:</p>
-             * <ul>
-             * <li>true</li>
-             * <li>false</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * DnsGroupChanging.
              */
             public Builder dnsGroupChanging(Boolean dnsGroupChanging) {
                 this.dnsGroupChanging = dnsGroupChanging;
@@ -611,14 +566,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the zone is a reverse lookup zone. Valid values:</p>
-             * <ul>
-             * <li>true</li>
-             * <li>false</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsPtr.
              */
             public Builder isPtr(Boolean isPtr) {
                 this.isPtr = isPtr;
@@ -626,10 +574,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of Domain Name System (DNS) records added for the zone.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * RecordCount.
              */
             public Builder recordCount(Integer recordCount) {
                 this.recordCount = recordCount;
@@ -637,10 +582,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the zone.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>demo</p>
+             * Remark.
              */
             public Builder remark(String remark) {
                 this.remark = remark;
@@ -648,10 +590,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the zone was last modified. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-09-18T08:20Z</p>
+             * UpdateTime.
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
@@ -659,10 +598,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the zone was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1568794834000</p>
+             * UpdateTimestamp.
              */
             public Builder updateTimestamp(Long updateTimestamp) {
                 this.updateTimestamp = updateTimestamp;
@@ -670,7 +606,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPCs associated with the zone.</p>
+             * Vpcs.
              */
             public Builder vpcs(Vpcs vpcs) {
                 this.vpcs = vpcs;
@@ -678,10 +614,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone ID. This ID uniquely identifies the zone.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>6d83e3b31aa60ca4aaa7161f1b6baa95</p>
+             * ZoneId.
              */
             public Builder zoneId(String zoneId) {
                 this.zoneId = zoneId;
@@ -689,10 +622,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example.com</p>
+             * ZoneName.
              */
             public Builder zoneName(String zoneName) {
                 this.zoneName = zoneName;
@@ -700,17 +630,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the cloud service.</p>
-             * <p><strong>Valid values:</strong></p>
-             * <ul>
-             * <li><p>If ZoneType is set to AUTH_ZONE, no value is returned for this parameter.</p>
-             * </li>
-             * <li><p>If ZoneType is set to CLOUD_PRODUCT_ZONE, the type of the cloud service is returned.</p>
-             * </li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>BLINK</p>
+             * ZoneTag.
              */
             public Builder zoneTag(String zoneTag) {
                 this.zoneTag = zoneTag;
@@ -718,14 +638,7 @@ public class DescribeZoneVpcTreeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone type. Valid values:</p>
-             * <ul>
-             * <li>AUTH_ZONE: authoritative zone</li>
-             * <li>CLOUD_PRODUCT_ZONE: authoritative zone for cloud services</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>AUTH_ZONE</p>
+             * ZoneType.
              */
             public Builder zoneType(String zoneType) {
                 this.zoneType = zoneType;

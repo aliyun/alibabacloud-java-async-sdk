@@ -159,10 +159,10 @@ public class DescribeRequestGraphRequest extends Request {
         } 
 
         /**
-         * <p>The business ID. BizId is specified together with BizType.</p>
+         * <p>The data ID. This parameter is used together with BizType:</p>
          * <ul>
-         * <li>If you set BizType to AUTH_ZONE, set BizId to a zone ID.</li>
-         * <li>If you set BizType to RESOLVER_RULE, set BizId to the ID of a forwarding rule.</li>
+         * <li>If BizType is set to AUTH_ZONE, set this parameter to the zone ID.</li>
+         * <li>If BizType is set to RESOLVER_RULE, set this parameter to the forwarding rule ID.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -177,8 +177,8 @@ public class DescribeRequestGraphRequest extends Request {
         /**
          * <p>The business type. Valid values:</p>
          * <ul>
-         * <li>AUTH_ZONE: authoritative zone</li>
-         * <li>RESOLVER_RULE: forwarding rule</li>
+         * <li>AUTH_ZONE: Authoritative zone.</li>
+         * <li>RESOLVER_RULE: Forwarding rule.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -191,11 +191,11 @@ public class DescribeRequestGraphRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The end time (timestamp).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>1571673600000</p>
+         * <p>1721723624000</p>
          */
         public Builder endTimestamp(Long endTimestamp) {
             this.putQueryParameter("EndTimestamp", endTimestamp);
@@ -204,10 +204,12 @@ public class DescribeRequestGraphRequest extends Request {
         }
 
         /**
-         * <p>The language of the response. Valid values:</p>
+         * <p>The language of the returned values. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li><p>zh: Chinese.</p>
+         * </li>
+         * <li><p>en: English.</p>
+         * </li>
          * </ul>
          * <p>Default value: en.</p>
          * 
@@ -221,11 +223,11 @@ public class DescribeRequestGraphRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The start time (timestamp).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>1571587200000</p>
+         * <p>1721036404000</p>
          */
         public Builder startTimestamp(Long startTimestamp) {
             this.putQueryParameter("StartTimestamp", startTimestamp);
@@ -234,7 +236,7 @@ public class DescribeRequestGraphRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the client.</p>
+         * <p>The IP address of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.XX.XX</p>
@@ -246,7 +248,7 @@ public class DescribeRequestGraphRequest extends Request {
         }
 
         /**
-         * <p>The ID of the virtual private cloud (VPC).</p>
+         * <p>The VPC ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-f8zvrvr1payllgz38****</p>
@@ -260,7 +262,7 @@ public class DescribeRequestGraphRequest extends Request {
         /**
          * <p>The zone ID.</p>
          * <blockquote>
-         * <p> To query the number of DNS requests for a zone, you can specify ZoneId or BizType and BizId.</p>
+         * <p>When querying the request volume data for a zone, you can specify either ZoneId or the combination of BizType and BizId.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

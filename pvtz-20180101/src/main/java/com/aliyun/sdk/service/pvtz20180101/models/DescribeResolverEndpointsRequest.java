@@ -131,10 +131,10 @@ public class DescribeResolverEndpointsRequest extends Request {
         } 
 
         /**
-         * <p>The keyword of the endpoint name, which is used for fuzzy searches.</p>
+         * <p>The keyword of the endpoint name. Fuzzy match is supported.</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>Endpoint-test</p>
          */
         public Builder keyword(String keyword) {
             this.putQueryParameter("Keyword", keyword);
@@ -145,8 +145,10 @@ public class DescribeResolverEndpointsRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li><p>zh: Chinese.</p>
+         * </li>
+         * <li><p>en: English.</p>
+         * </li>
          * </ul>
          * <p>Default value: en.</p>
          * 
@@ -160,7 +162,7 @@ public class DescribeResolverEndpointsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The paging settings for the page number in a paged query. The starting value is 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -172,7 +174,7 @@ public class DescribeResolverEndpointsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * <p>The paging settings for the data volume per page in a paged query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -184,17 +186,17 @@ public class DescribeResolverEndpointsRequest extends Request {
         }
 
         /**
-         * <p>The state of the endpoint that you want to query. Valid values:</p>
+         * <p>The status of the endpoint. Valid values:</p>
          * <ul>
-         * <li>SUCCESS: The endpoint works as expected.</li>
-         * <li>INIT: The endpoint is being created.</li>
-         * <li>FAILED: The endpoint failed to be created.</li>
-         * <li>CHANGE_INIT: The endpoint is being modified.</li>
-         * <li>CHANGE_FAILED: The endpoint failed to be modified.</li>
-         * <li>EXCEPTION: The endpoint encountered an exception.</li>
+         * <li>SUCCESS: Normal.</li>
+         * <li>INIT: Creating.</li>
+         * <li>FAILED: Creation failed.</li>
+         * <li>CHANGE_INIT: Updating.</li>
+         * <li>CHANGE_FAILED: Update failed.</li>
+         * <li>EXCEPTION: Abnormal.</li>
          * </ul>
          * <blockquote>
-         * <p> If you do not specify this parameter, endpoints in all states are returned.</p>
+         * <p>If this parameter is not specified, all endpoints are queried. If this parameter is specified, only endpoints in the specified status are queried.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -207,7 +209,7 @@ public class DescribeResolverEndpointsRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the outbound virtual private cloud (VPC).</p>
+         * <p>The region ID of the outbound VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-zhangjiakou</p>

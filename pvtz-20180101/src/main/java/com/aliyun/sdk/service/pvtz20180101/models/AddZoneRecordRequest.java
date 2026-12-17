@@ -219,7 +219,7 @@ public class AddZoneRecordRequest extends Request {
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters.</p>
          * 
          * <strong>example:</strong>
          * <p>6447728c8578e66aacf062d2df4446dc</p>
@@ -233,8 +233,10 @@ public class AddZoneRecordRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li><p>zh: Chinese.</p>
+         * </li>
+         * <li><p>en: English.</p>
+         * </li>
          * </ul>
          * <p>Default value: en.</p>
          * 
@@ -248,20 +250,19 @@ public class AddZoneRecordRequest extends Request {
         }
 
         /**
-         * <p>The DNS request source. Valid values:</p>
+         * <p>The source of the DNS query. Valid values:</p>
          * <ul>
-         * <li>default: the default resolution line. The default line is equivalent to a global line. We recommend that you configure a default line to ensure that a DNS record can be returned if no intelligent line is matched.</li>
-         * <li>Alibaba Cloud lines: indicate that DNS requests are originated from Alibaba Cloud, including Alibaba Cloud public cloud, Alibaba Finance Cloud, and Alibaba Gov Cloud.</li>
-         * <li>Custom lines: You can configure custom lines so that Private DNS can return specific IP addresses for DNS requests that are originated from a specific CIDR block.</li>
+         * <li>default: The default DNS line, which is equivalent to a global line. We recommend that you configure the default line as a fallback to ensure that a DNS record is returned when no intelligent line is matched.</li>
+         * <li>Alibaba Cloud line: Indicates that the DNS query originates from Alibaba Cloud, including the public cloud, Finance Cloud, and Gov Cloud.</li>
+         * <li>Custom line: Allows you to customize internal domain name resolution to return specific IP addresses for DNS queries from a specific CIDR block.</li>
          * </ul>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>Only built-in authoritative acceleration zones support custom lines.</p>
-         * </li>
-         * <li><p>Set Line to default if you want to choose the default line. Set Line to a specific line code if you want to choose an Alibaba Cloud line or a custom line. Example: aliyun_r_cn-beijing-a.</p>
-         * </li>
+         * <li>Only domain names in built-in authoritative accelerated zones support adding DNS query source lines.</li>
+         * <li>To select the default resolution, enter default. For the Alibaba Cloud line and custom lines, you must enter the specified line code.</li>
          * </ul>
+         * </blockquote>
+         * <p>Example: aliyun_r_cn-beijing-a.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -273,7 +274,7 @@ public class AddZoneRecordRequest extends Request {
         }
 
         /**
-         * <p>The priority of the mail exchanger (MX) record. Valid values: <strong>1 to 99</strong>. A smaller value indicates a higher priority.</p>
+         * <p>The priority of the MX record. A smaller value indicates a higher priority. Valid values: <strong>[1,99]</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -285,7 +286,7 @@ public class AddZoneRecordRequest extends Request {
         }
 
         /**
-         * <p>The description of the DNS record.</p>
+         * <p>The remark.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -297,8 +298,8 @@ public class AddZoneRecordRequest extends Request {
         }
 
         /**
-         * <p>The hostname. The hostname is the prefix of the subdomain name for the zone. Example: www, @, * (used for wildcard DNS resolution), and mail (used for specifying the mail server that receives emails).</p>
-         * <p>For example, if you want to resolve the domain name @.exmaple.com, you must set Rr to @ instead of leaving Rr empty.</p>
+         * <p>The hostname record. The hostname record is the prefix of the domain name. Common values include www, @, * (wildcard DNS record), and mail (commonly used for email).</p>
+         * <p>For example, to resolve @.example.com, set the hostname record to @ instead of leaving it empty.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -311,7 +312,7 @@ public class AddZoneRecordRequest extends Request {
         }
 
         /**
-         * <p>The time to live (TTL) period. Valid values: 5, 30, 60, 3600, 43200, and 86400. Unit: seconds. Default value: 60.</p>
+         * <p>The local cache time-to-live (TTL). Valid values: 5, 30, 60, 3600 (1 hour), 43200 (12 hours), and 86400 (24 hours). Unit: seconds. Default value: 60.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -325,16 +326,16 @@ public class AddZoneRecordRequest extends Request {
         /**
          * <p>The type of the DNS record. Valid values:</p>
          * <ul>
-         * <li><strong>A</strong>: An A record maps a domain name to an IPv4 address in the dotted decimal notation format.</li>
-         * <li><strong>AAAA</strong>: An AAAA record maps a domain name to an IPv6 address.</li>
-         * <li><strong>CNAME</strong>: A canonical name (CNAME) record maps a domain name to another domain name.</li>
-         * <li><strong>TXT</strong>: A text (TXT) record usually serves as a Sender Policy Framework (SPF) record to prevent email spam. The record value of the TXT record can be up to 255 characters in length.</li>
-         * <li><strong>MX</strong>: A mail exchanger (MX) record maps a domain name to the domain name of a mail server.</li>
-         * <li><strong>PTR</strong>: A pointer (PTR) record maps an IP address to a domain name.</li>
-         * <li><strong>SRV</strong>: A service (SRV) record specifies a server that hosts a specific service. Enter a record value in the format of Priority Weight Port Destination domain name. Separate these items with spaces.</li>
+         * <li><strong>A</strong>: Maps the domain name to an IPv4 address in dotted-decimal format.</li>
+         * <li><strong>AAAA</strong>: Maps the domain name to an IPv6 address.</li>
+         * <li><strong>CNAME</strong>: Maps the domain name to another domain name.</li>
+         * <li><strong>TXT</strong>: Specifies a text string up to 255 characters in length. It is typically used for Sender Policy Framework (SPF) records to prevent spam.</li>
+         * <li><strong>MX</strong>: Maps the domain name to the domain name of a mail server.</li>
+         * <li><strong>PTR</strong>: Maps an IP address to a domain name.</li>
+         * <li><strong>SRV</strong>: Records the server that provides a specific service. The format is priority weight port target address, with each item separated by a space.</li>
          * </ul>
          * <blockquote>
-         * <p> Before you add a PTR record, you must configure a reverse lookup zone. For more information, see <a href="https://help.aliyun.com/document_detail/2592976.html">Add PTR records</a>.</p>
+         * <p>Before adding a PTR record, you must configure a reverse resolution zone. For more information, see <a href="https://help.aliyun.com/document_detail/2592976.html">Reverse resolution and PTR records</a>.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -348,7 +349,7 @@ public class AddZoneRecordRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the client.</p>
+         * <p>The IP address of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.XX.XX</p>
@@ -360,7 +361,7 @@ public class AddZoneRecordRequest extends Request {
         }
 
         /**
-         * <p>The record value. You need to enter the record value based on the DNS record type.</p>
+         * <p>The record value. Specify the record value based on the DNS record type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -373,7 +374,7 @@ public class AddZoneRecordRequest extends Request {
         }
 
         /**
-         * <p>The weight value of the address. You can set a different weight value for each address. This way, addresses are returned based on the weight values for DNS requests. A weight value must be an integer that ranges from 1 to 100. Default value: 1.</p>
+         * <p>The weight value. The value must be an integer from 1 to 100. Default value: 1. You can set different weight values for each address so that DNS queries return addresses based on the weight ratio.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -385,7 +386,7 @@ public class AddZoneRecordRequest extends Request {
         }
 
         /**
-         * <p>The zone ID. This ID uniquely identifies the zone.</p>
+         * <p>The zone ID, which is the unique identifier of the zone.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

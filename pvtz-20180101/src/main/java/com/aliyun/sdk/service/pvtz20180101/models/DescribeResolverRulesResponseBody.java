@@ -119,7 +119,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The page number.</p>
+         * <p>The current page number of the returned data.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -130,7 +130,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -141,7 +141,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>A10E03D7-808C-422D-9144-F8586C2E2297</p>
@@ -152,7 +152,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The forwarding rules.</p>
+         * <p>The list of forwarding rules.</p>
          */
         public Builder rules(java.util.List<Rules> rules) {
             this.rules = rules;
@@ -160,7 +160,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -171,7 +171,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of returned pages.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -253,7 +253,10 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * ClusterId.
+             * <p>The ID of the self-managed DNS cluster.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1344387</p>
              */
             public Builder clusterId(String clusterId) {
                 this.clusterId = clusterId;
@@ -261,7 +264,10 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * ClusterName.
+             * <p>The name of the self-managed DNS cluster.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Test1</p>
              */
             public Builder clusterName(String clusterName) {
                 this.clusterName = clusterName;
@@ -269,7 +275,10 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * ClusterUserId.
+             * <p>The user ID of the owner of the self-managed DNS cluster.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>52352345</p>
              */
             public Builder clusterUserId(Long clusterUserId) {
                 this.clusterUserId = clusterUserId;
@@ -388,10 +397,10 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The region ID of the VPC.</p>
+             * <p>The ID of the region to which the VPC belongs.</p>
              * 
              * <strong>example:</strong>
-             * <p>cn-hangzhou</p>
+             * <p>cn-wulanchabu</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -402,7 +411,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
              * <p>The name of the region to which the VPC belongs.</p>
              * 
              * <strong>example:</strong>
-             * <p>ap-southeast-1</p>
+             * <p>China (Ulanqab)</p>
              */
             public Builder regionName(String regionName) {
                 this.regionName = regionName;
@@ -410,7 +419,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC ID. This ID uniquely identifies the VPC.</p>
+             * <p>The ID of the VPC, which is the unique identifier of the VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-0jl96awrjt75ezglc****</p>
@@ -421,7 +430,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC name.</p>
+             * <p>The name of the VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-name-test</p>
@@ -432,10 +441,12 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC type. Valid values:</p>
+             * <p>The type of the VPC. Valid values:</p>
              * <ul>
-             * <li>STANDARD: standard VPC</li>
-             * <li>EDS: Elastic Desktop Service (EDS) workspace VPC</li>
+             * <li><p>STANDARD: Standard VPC.</p>
+             * </li>
+             * <li><p>EDS: EDS workspace VPC.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -447,7 +458,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID to which the VPC belongs.</p>
+             * <p>The UID of the Alibaba Cloud account to which the VPC actually belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>141339776561****</p>
@@ -517,7 +528,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The IP address of the destination server.</p>
+             * <p>The destination IP address for forwarding.</p>
              * 
              * <strong>example:</strong>
              * <p>172.16.XX.XX</p>
@@ -528,10 +539,10 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port of the destination server.</p>
+             * <p>The port number of the destination IP address for forwarding.</p>
              * 
              * <strong>example:</strong>
-             * <p>8080</p>
+             * <p>80</p>
              */
             public Builder port(Integer port) {
                 this.port = port;
@@ -637,7 +648,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * AlidnsServiceAddresses.
+             * <p>The list of DoH service addresses provided by Alibaba Cloud DNS.</p>
              */
             public Builder alidnsServiceAddresses(java.util.List<String> alidnsServiceAddresses) {
                 this.alidnsServiceAddresses = alidnsServiceAddresses;
@@ -645,7 +656,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * CustomAddresses.
+             * <p>The list of custom DoH service addresses.</p>
              */
             public Builder customAddresses(java.util.List<String> customAddresses) {
                 this.customAddresses = customAddresses;
@@ -653,7 +664,10 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * EnableStatus.
+             * <p>The enabling status of the priority forwarding configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>enable</p>
              */
             public Builder enableStatus(String enableStatus) {
                 this.enableStatus = enableStatus;
@@ -661,7 +675,10 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * Priority.
+             * <p>The priority of the priority forwarding configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder priority(Integer priority) {
                 this.priority = priority;
@@ -669,7 +686,10 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * Protocol.
+             * <p>The protocol used for priority forwarding.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>doh</p>
              */
             public Builder protocol(String protocol) {
                 this.protocol = protocol;
@@ -892,7 +912,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * BindEdgeDnsClusters.
+             * <p>The list of associated self-managed DNS clusters.</p>
              */
             public Builder bindEdgeDnsClusters(java.util.List<BindEdgeDnsClusters> bindEdgeDnsClusters) {
                 this.bindEdgeDnsClusters = bindEdgeDnsClusters;
@@ -900,7 +920,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPCs associated with the forwarding rule.</p>
+             * <p>The list of associated VPCs.</p>
              */
             public Builder bindVpcs(java.util.List<BindVpcs> bindVpcs) {
                 this.bindVpcs = bindVpcs;
@@ -908,7 +928,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the forwarding was created. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</p>
+             * <p>The creation time. Format: yyyy-MM-dd HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-07-13 10:51:44</p>
@@ -919,7 +939,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the forwarding rule was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+             * <p>The creation timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1594608704000</p>
@@ -930,7 +950,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint ID.</p>
+             * <p>The ID of the endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>hr****</p>
@@ -941,10 +961,10 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint name.</p>
+             * <p>The name of the endpoint.</p>
              * 
              * <strong>example:</strong>
-             * <p>endpoint-test</p>
+             * <p>Endpoint-test</p>
              */
             public Builder endpointName(String endpointName) {
                 this.endpointName = endpointName;
@@ -952,7 +972,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP addresses and ports of the external DNS servers. Enter the IP addresses and ports of the destination servers to which the DNS requests are forwarded.</p>
+             * <p>The IP addresses and ports of the external DNS system. The IP addresses and ports of the destination servers to which DNS query traffic is forwarded.</p>
              */
             public Builder forwardIps(java.util.List<ForwardIps> forwardIps) {
                 this.forwardIps = forwardIps;
@@ -974,7 +994,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
              * <p>The name of the forwarding rule.</p>
              * 
              * <strong>example:</strong>
-             * <p>forward rule-test</p>
+             * <p>ForwardingRule-test</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -982,7 +1002,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * PriorityForwardConfigs.
+             * <p>The list of priority forwarding configurations.</p>
              */
             public Builder priorityForwardConfigs(java.util.List<PriorityForwardConfigs> priorityForwardConfigs) {
                 this.priorityForwardConfigs = priorityForwardConfigs;
@@ -990,8 +1010,8 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the forwarding rule.</p>
-             * <p>The parameter value can only be OUTBOUND, which indicates that Domain Name System (DNS) requests are forwarded to one or more external IP addresses.</p>
+             * <p>The type of the forwarding rule. Currently, only forwarding to external IP addresses is supported. Valid values:</p>
+             * <p>OUTBOUND: Forward to external IP addresses.</p>
              * 
              * <strong>example:</strong>
              * <p>OUTBOUND</p>
@@ -1002,7 +1022,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the forwarding rule was last modified. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</p>
+             * <p>The update time. Format: yyyy-MM-dd HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-07-13 10:51:44</p>
@@ -1013,7 +1033,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the forwarding rule was updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+             * <p>The update timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1594608704000</p>
@@ -1024,7 +1044,7 @@ public class DescribeResolverRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone for which you want to forward DNS requests.</p>
+             * <p>The domain name (zone) for which resolution requests need to be forwarded.</p>
              * 
              * <strong>example:</strong>
              * <p>example.com</p>

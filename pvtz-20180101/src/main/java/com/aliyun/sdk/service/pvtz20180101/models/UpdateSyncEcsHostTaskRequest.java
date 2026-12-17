@@ -106,8 +106,10 @@ public class UpdateSyncEcsHostTaskRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li><p>zh: Chinese.</p>
+         * </li>
+         * <li><p>en: English.</p>
+         * </li>
          * </ul>
          * <p>Default value: en.</p>
          * 
@@ -121,7 +123,7 @@ public class UpdateSyncEcsHostTaskRequest extends Request {
         }
 
         /**
-         * <p>The regions to be synchronized.</p>
+         * <p>The list of regions to synchronize.</p>
          * <p>This parameter is required.</p>
          */
         public Builder region(java.util.List<Region> region) {
@@ -131,10 +133,10 @@ public class UpdateSyncEcsHostTaskRequest extends Request {
         }
 
         /**
-         * <p>The state of the hostname synchronization task. Valid values:</p>
+         * <p>The status of the hostname synchronization task. Valid values:</p>
          * <ul>
-         * <li>ON: The task is started.</li>
-         * <li>OFF: The task is ended.</li>
+         * <li>ON: Enabled.</li>
+         * <li>OFF: Disabled.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -148,7 +150,7 @@ public class UpdateSyncEcsHostTaskRequest extends Request {
         }
 
         /**
-         * <p>The zone ID. This ID uniquely identifies the zone.</p>
+         * <p>The zone ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -231,7 +233,7 @@ public class UpdateSyncEcsHostTaskRequest extends Request {
             }
 
             /**
-             * <p>The user ID to which the region belongs. This parameter is used in cross-account synchronization scenarios.</p>
+             * <p>The ID of the user that owns the region. This parameter is used in cross-account synchronization scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>141339776561****</p>

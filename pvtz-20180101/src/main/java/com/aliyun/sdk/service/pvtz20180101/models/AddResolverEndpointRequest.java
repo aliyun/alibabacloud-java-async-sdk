@@ -134,9 +134,9 @@ public class AddResolverEndpointRequest extends Request {
         } 
 
         /**
-         * <p>The source IP addresses of outbound traffic. You must add two to six source IP addresses.</p>
+         * <p>The list of source IP addresses for outbound traffic. You must add at least 2 and at most 6 IP addresses.</p>
          * <blockquote>
-         * <p> You must add at least two source IP addresses for outbound traffic to ensure high availability. We recommend that you add two IP addresses that reside in different zones. You can add up to six source IP addresses.</p>
+         * <p>To ensure high availability, an outbound endpoint requires at least two outbound source IP addresses. Assign these two IP addresses to different zones. You can add up to six outbound source IP addresses for an outbound endpoint.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          */
@@ -149,8 +149,10 @@ public class AddResolverEndpointRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li><p>zh: Chinese.</p>
+         * </li>
+         * <li><p>en: English.</p>
+         * </li>
          * </ul>
          * <p>Default value: en.</p>
          * 
@@ -164,7 +166,7 @@ public class AddResolverEndpointRequest extends Request {
         }
 
         /**
-         * <p>The endpoint name. The name can be up to 20 characters in length. If the upper limit is exceeded, an error message is returned.</p>
+         * <p>The name of the endpoint. The name can be up to 20 characters in length. An error is returned if the limit is exceeded.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -177,14 +179,14 @@ public class AddResolverEndpointRequest extends Request {
         }
 
         /**
-         * <p>The ID of the security group. The security group rules are applied to the outbound VPC.</p>
+         * <p>The ID of the security group. The rules in the security group are applied to the outbound VPC.</p>
          * <blockquote>
-         * <p> After you create the outbound endpoint, you cannot change the value of SecurityGroupId. This prevents the forwarding of DNS requests from being interrupted due to misoperations.</p>
+         * <p>To prevent service interruptions caused by accidental operations, this value cannot be changed after the outbound endpoint is created.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>kqlqlqjqqkq</p>
+         * <p>sg-0jld3m9yq7l2cw12****</p>
          */
         public Builder securityGroupId(String securityGroupId) {
             this.putQueryParameter("SecurityGroupId", securityGroupId);
@@ -193,14 +195,14 @@ public class AddResolverEndpointRequest extends Request {
         }
 
         /**
-         * <p>The outbound VPC ID. All outbound Domain Name System (DNS) requests of the resolver are forwarded by this VPC.</p>
+         * <p>The ID of the outbound virtual private cloud (VPC). All outbound DNS query traffic from the Resolver is forwarded through this VPC.</p>
          * <blockquote>
-         * <p> After you create the outbound endpoint, you cannot change the value of VpcId. This prevents the forwarding of DNS requests from being interrupted due to misoperations.</p>
+         * <p>To prevent service interruptions caused by accidental operations, this value cannot be changed after the outbound endpoint is created.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>vpc-129343jslslsks</p>
+         * <p>vpc-0jl96awrjt75ezglc****</p>
          */
         public Builder vpcId(String vpcId) {
             this.putQueryParameter("VpcId", vpcId);
@@ -209,7 +211,7 @@ public class AddResolverEndpointRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the outbound virtual private cloud (VPC).</p>
+         * <p>The region ID of the outbound VPC.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -310,7 +312,7 @@ public class AddResolverEndpointRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the zone to which the vSwitch belongs.</p>
+             * <p>The zone ID of the vSwitch.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -322,11 +324,11 @@ public class AddResolverEndpointRequest extends Request {
             }
 
             /**
-             * <p>The IPv4 CIDR block of the vSwitch.</p>
+             * <p>The subnet mask, which is the IPv4 CIDR block of the vSwitch.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>172.16.0.0/24</p>
+             * <p>172.16.XX.XX/24</p>
              */
             public Builder cidrBlock(String cidrBlock) {
                 this.cidrBlock = cidrBlock;
@@ -334,10 +336,10 @@ public class AddResolverEndpointRequest extends Request {
             }
 
             /**
-             * <p>The source IP address of outbound traffic. The IP address must be within the specified CIDR block. If you leave this parameter empty, the system automatically allocates an IP address.</p>
+             * <p>The IP address within the range specified by the subnet mask. If left empty, the system automatically assigns an IP address.</p>
              * 
              * <strong>example:</strong>
-             * <p>172.16.xx.xx</p>
+             * <p>172.16.XX.XX</p>
              */
             public Builder ip(String ip) {
                 this.ip = ip;
@@ -349,7 +351,7 @@ public class AddResolverEndpointRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>sjqkql</p>
+             * <p>vsw-0jlgeyq4oazkh5xue****</p>
              */
             public Builder vSwitchId(String vSwitchId) {
                 this.vSwitchId = vSwitchId;

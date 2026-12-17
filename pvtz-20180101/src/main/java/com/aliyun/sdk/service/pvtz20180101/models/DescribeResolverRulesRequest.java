@@ -131,7 +131,7 @@ public class DescribeResolverRulesRequest extends Request {
         } 
 
         /**
-         * <p>The outbound endpoint ID.</p>
+         * <p>The ID of the outbound endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>hr****</p>
@@ -143,7 +143,7 @@ public class DescribeResolverRulesRequest extends Request {
         }
 
         /**
-         * <p>The keyword of the forwarding rule name. Fuzzy search is supported. The value is not case-sensitive.</p>
+         * <p>The keyword for the forwarding rule name. Fuzzy match is supported and the search is case-insensitive.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -157,8 +157,10 @@ public class DescribeResolverRulesRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li><p>zh: Chinese.</p>
+         * </li>
+         * <li><p>en: English.</p>
+         * </li>
          * </ul>
          * <p>Default value: en.</p>
          * 
@@ -172,10 +174,10 @@ public class DescribeResolverRulesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return virtual private clouds (VPCs) associated with the forwarding rule. Valid values:</p>
+         * <p>Specifies whether to return additional information, such as the list of VPCs associated with the forwarding rule. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
          * </ul>
          * <p>Default value: false.</p>
          * 
@@ -189,7 +191,7 @@ public class DescribeResolverRulesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The paging settings for the page number in the paged query. The starting value is 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -201,7 +203,7 @@ public class DescribeResolverRulesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * <p>The paging settings for the data volume per page in the paged query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

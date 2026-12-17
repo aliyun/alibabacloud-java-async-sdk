@@ -93,7 +93,7 @@ public class DescribeStatisticSummaryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>A73F3BD0-B1A8-42A9-A9B6-689BBABC4891</p>
@@ -104,7 +104,7 @@ public class DescribeStatisticSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of requests from yesterday.</p>
          * 
          * <strong>example:</strong>
          * <p>2254</p>
@@ -115,7 +115,7 @@ public class DescribeStatisticSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The top three VPCs with the largest number of DNS requests.</p>
+         * VpcRequestTops.
          */
         public Builder vpcRequestTops(VpcRequestTops vpcRequestTops) {
             this.vpcRequestTops = vpcRequestTops;
@@ -123,7 +123,7 @@ public class DescribeStatisticSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The top three zones with the largest number of DNS requests.</p>
+         * ZoneRequestTops.
          */
         public Builder zoneRequestTops(ZoneRequestTops zoneRequestTops) {
             this.zoneRequestTops = zoneRequestTops;
@@ -241,10 +241,7 @@ public class DescribeStatisticSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The region ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-beijing</p>
+             * RegionId.
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -252,10 +249,7 @@ public class DescribeStatisticSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>华北 2</p>
+             * RegionName.
              */
             public Builder regionName(String regionName) {
                 this.regionName = regionName;
@@ -263,10 +257,7 @@ public class DescribeStatisticSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of DNS requests on the previous day.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2254</p>
+             * RequestCount.
              */
             public Builder requestCount(Long requestCount) {
                 this.requestCount = requestCount;
@@ -274,10 +265,7 @@ public class DescribeStatisticSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tunnel ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>tun-7h33lkqfuhgnyy****</p>
+             * TunnelId.
              */
             public Builder tunnelId(String tunnelId) {
                 this.tunnelId = tunnelId;
@@ -285,10 +273,7 @@ public class DescribeStatisticSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>vpc-f8zvrvr1payllgz38****</p>
+             * VpcId.
              */
             public Builder vpcId(String vpcId) {
                 this.vpcId = vpcId;
@@ -296,14 +281,7 @@ public class DescribeStatisticSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC type. Valid values:</p>
-             * <ul>
-             * <li>STANDARD: standard VPC</li>
-             * <li>EDS: Elastic Desktop Service (EDS) workspace VPC</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>STANDARD</p>
+             * VpcType.
              */
             public Builder vpcType(String vpcType) {
                 this.vpcType = vpcType;
@@ -437,15 +415,7 @@ public class DescribeStatisticSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The business type. Valid values:</p>
-             * <ul>
-             * <li>AUTH_ZONE: authoritative zone</li>
-             * <li>RESOLVER_RULE: forwarding rule</li>
-             * <li>INBOUND: inbound endpoint</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>AUTH_ZONE</p>
+             * BizType.
              */
             public Builder bizType(String bizType) {
                 this.bizType = bizType;
@@ -453,10 +423,7 @@ public class DescribeStatisticSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of DNS requests on the previous day.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2251</p>
+             * RequestCount.
              */
             public Builder requestCount(Long requestCount) {
                 this.requestCount = requestCount;
@@ -464,10 +431,7 @@ public class DescribeStatisticSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test.com</p>
+             * ZoneName.
              */
             public Builder zoneName(String zoneName) {
                 this.zoneName = zoneName;

@@ -54,7 +54,7 @@ public class DeleteUserVpcAuthorizationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>46973D4C-E3E4-4ABA-9190-9A9DE406C7E</p>

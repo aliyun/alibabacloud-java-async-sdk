@@ -80,10 +80,10 @@ public class CheckZoneNameResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the zone name can be added. Valid values:</p>
+         * <p>The check result. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: The zone can be added.</li>
+         * <li><strong>false</strong>: The zone cannot be added.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -95,7 +95,7 @@ public class CheckZoneNameResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>CA29B88F-A571-4123-80D5-768AC2F7F806</p>

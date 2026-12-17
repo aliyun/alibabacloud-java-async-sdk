@@ -172,10 +172,10 @@ public class DescribeChangeLogsRequest extends Request {
         } 
 
         /**
-         * <p>The end of the time range to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The end time (UNIX timestamp).</p>
          * 
          * <strong>example:</strong>
-         * <p>1516779348000</p>
+         * <p>2516779348000</p>
          */
         public Builder endTimestamp(Long endTimestamp) {
             this.putQueryParameter("EndTimestamp", endTimestamp);
@@ -184,18 +184,18 @@ public class DescribeChangeLogsRequest extends Request {
         }
 
         /**
-         * <p>The type of operation logs. Valid values:</p>
+         * <p>The log type to retrieve. Valid values:</p>
          * <ul>
-         * <li><strong>PV_ZONE</strong>: the logs that record the operations on built-in authoritative zones</li>
-         * <li><strong>PV_RECORD</strong>: the logs that record the operations on DNS records</li>
-         * <li><strong>RESOLVER_RULE</strong>: the logs that record the operations on forwarding rules</li>
-         * <li><strong>CUSTOM_LINE</strong>: the logs that record the operations on user-defined lines</li>
-         * <li><strong>RESOLVER_ENDPOINT</strong>: the logs that record the operations on outbound endpoints</li>
-         * <li><strong>INBOUND_ENDPOINT</strong>: the logs that record the operations on inbound endpoints</li>
-         * <li><strong>CACHE_RESERVE_DOMAIN</strong>: the logs that record the operations on cache retention domain names</li>
+         * <li><strong>PV_ZONE</strong>: Operation logs for built-in authoritative zones.</li>
+         * <li><strong>PV_RECORD</strong>: Operation logs for DNS records.</li>
+         * <li><strong>RESOLVER_RULE</strong>: Operation logs for forwarding rules.</li>
+         * <li><strong>CUSTOM_LINE</strong>: Operation logs for custom lines.</li>
+         * <li><strong>RESOLVER_ENDPOINT</strong>: Operation logs for outbound endpoints.</li>
+         * <li><strong>INBOUND_ENDPOINT</strong>: Operation logs for inbound endpoints.</li>
+         * <li><strong>CACHE_RESERVE_DOMAIN</strong>: Operation logs for cache-reserved domain names.</li>
          * </ul>
          * <blockquote>
-         * <p> If you set EntityType to other values, all types of logs are queried.</p>
+         * <p>Other values are ignored, and logs of all types are retrieved.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -208,7 +208,7 @@ public class DescribeChangeLogsRequest extends Request {
         }
 
         /**
-         * <p>The keyword of the operation or the operation content. Fuzzy search is supported. The value is not case-sensitive.</p>
+         * <p>The keyword, such as an action or content. Fuzzy match is supported and is case-insensitive.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -222,8 +222,10 @@ public class DescribeChangeLogsRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li><p>zh: Chinese.</p>
+         * </li>
+         * <li><p>en: English.</p>
+         * </li>
          * </ul>
          * <p>Default value: en.</p>
          * 
@@ -237,7 +239,7 @@ public class DescribeChangeLogsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number for a paged query. The starting value is 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -249,7 +251,7 @@ public class DescribeChangeLogsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * <p>The number of entries per page for a paged query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -261,7 +263,7 @@ public class DescribeChangeLogsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The start time (UNIX timestamp).</p>
          * 
          * <strong>example:</strong>
          * <p>1516779348000</p>
@@ -273,7 +275,7 @@ public class DescribeChangeLogsRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the client.</p>
+         * <p>The IP address of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>192.0.XX.XX</p>
@@ -285,12 +287,10 @@ public class DescribeChangeLogsRequest extends Request {
         }
 
         /**
-         * <p>The zone ID. Valid values:</p>
+         * <p>The zone ID. </p>
          * <ul>
-         * <li><p>If you set ZoneId to a zone ID, the logs that record the operations on the DNS records of the specified zone are queried.\</p>
-         * </li>
-         * <li><p>If you leave ZoneId empty, the logs that record the operations on all zones and the DNS records of these zones that belong to the current Alibaba Cloud account are queried.</p>
-         * </li>
+         * <li>If ZoneId is not empty, the change logs of DNS records for the specified zone are retrieved.<br></li>
+         * <li>If ZoneId is empty, the operation logs for all zones and the change logs of DNS records for all zones under the current account are retrieved.</li>
          * </ul>
          * 
          * <strong>example:</strong>

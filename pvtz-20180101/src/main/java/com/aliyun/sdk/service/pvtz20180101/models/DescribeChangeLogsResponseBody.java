@@ -119,7 +119,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The operation logs.</p>
+         * ChangeLogs.
          */
         public Builder changeLogs(ChangeLogs changeLogs) {
             this.changeLogs = changeLogs;
@@ -127,10 +127,10 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The current page number of the returned data.</p>
          * 
          * <strong>example:</strong>
-         * <p>2</p>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -138,7 +138,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -149,7 +149,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>F0FCB52A-D512-41A0-8595-40234EDCFD8B</p>
@@ -160,10 +160,10 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of log entries.</p>
          * 
          * <strong>example:</strong>
-         * <p>100</p>
+         * <p>1</p>
          */
         public Builder totalItems(Integer totalItems) {
             this.totalItems = totalItems;
@@ -171,10 +171,10 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
-         * <p>100</p>
+         * <p>1</p>
          */
         public Builder totalPages(Integer totalPages) {
             this.totalPages = totalPages;
@@ -383,10 +383,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The operation content.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Add RR:test.03 Type:A Line:default TTL:300 Value:172.20.XX.XX</p>
+             * Content.
              */
             public Builder content(String content) {
                 this.content = content;
@@ -394,10 +391,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operator ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>141339776561****</p>
+             * CreatorId.
              */
             public Builder creatorId(String creatorId) {
                 this.creatorId = creatorId;
@@ -405,16 +399,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The subtype of the operator. Valid values:</p>
-             * <ul>
-             * <li>CUSTOMER: Alibaba Cloud account</li>
-             * <li>SUB: RAM user</li>
-             * <li>STS: assumed role that obtains the Security Token Service (STS) token of a RAM role</li>
-             * <li>OTHER: other types</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>SUB</p>
+             * CreatorSubType.
              */
             public Builder creatorSubType(String creatorSubType) {
                 this.creatorSubType = creatorSubType;
@@ -422,10 +407,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operator type. No value or <strong>USER</strong> is returned for this parameter.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>USER</p>
+             * CreatorType.
              */
             public Builder creatorType(String creatorType) {
                 this.creatorType = creatorType;
@@ -433,10 +415,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operator ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>141339776561****</p>
+             * CreatorUserId.
              */
             public Builder creatorUserId(String creatorUserId) {
                 this.creatorUserId = creatorUserId;
@@ -444,10 +423,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique ID of the zone, user-defined line, forwarding rule, outbound endpoint, or inbound endpoint.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>df2d03865266bd9842306db586d3****</p>
+             * EntityId.
              */
             public Builder entityId(String entityId) {
                 this.entityId = entityId;
@@ -455,10 +431,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the object on which the operation was performed, such as the domain name, user-defined line, cache retention domain name, forwarding rule, outbound endpoint, or inbound endpoint.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test-api.com</p>
+             * EntityName.
              */
             public Builder entityName(String entityName) {
                 this.entityName = entityName;
@@ -466,10 +439,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the operation log.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>90761578646770****</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -477,10 +447,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specific operation performed on the object, such as adding, deleting, modifying, or associating the object.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>add</p>
+             * OperAction.
              */
             public Builder operAction(String operAction) {
                 this.operAction = operAction;
@@ -488,10 +455,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public IP address of the operator terminal. If the IP address of the operator terminal is a private IP address, the value of this parameter is the public IP address to which the private IP address is mapped after network address translation (NAT).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>192.0.XX.XX</p>
+             * OperIp.
              */
             public Builder operIp(String operIp) {
                 this.operIp = operIp;
@@ -499,19 +463,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the object on which the operation was performed. Valid values:</p>
-             * <ul>
-             * <li><strong>PV_ZONE</strong>: the built-in authoritative zone</li>
-             * <li><strong>PV_RECORD</strong>: the DNS record</li>
-             * <li><strong>RESOLVER_RULE</strong>: the forwarding rule</li>
-             * <li><strong>CUSTOM_LINE</strong>: the user-defined line</li>
-             * <li><strong>RESOLVER_ENDPOINT</strong>: the outbound endpoint</li>
-             * <li><strong>INBOUND_ENDPOINT</strong>: the inbound endpoint</li>
-             * <li><strong>CACHE_RESERVE_DOMAIN</strong>: the cache retention domain name</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>PV_ZONE</p>
+             * OperObject.
              */
             public Builder operObject(String operObject) {
                 this.operObject = operObject;
@@ -519,10 +471,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the operation is performed. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2018-01-24T07:35Z</p>
+             * OperTime.
              */
             public Builder operTime(String operTime) {
                 this.operTime = operTime;
@@ -530,10 +479,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the operation was performed. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1516779348000</p>
+             * OperTimestamp.
              */
             public Builder operTimestamp(Long operTimestamp) {
                 this.operTimestamp = operTimestamp;

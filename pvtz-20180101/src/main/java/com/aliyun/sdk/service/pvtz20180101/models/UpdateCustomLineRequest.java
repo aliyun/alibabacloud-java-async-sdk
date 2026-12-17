@@ -117,7 +117,10 @@ public class UpdateCustomLineRequest extends Request {
         } 
 
         /**
-         * DnsCategory.
+         * <p>The network category. Valid values: INTERNET (public network) and INTRANET (internal network).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>INTRANET</p>
          */
         public Builder dnsCategory(String dnsCategory) {
             this.putQueryParameter("DnsCategory", dnsCategory);
@@ -126,7 +129,7 @@ public class UpdateCustomLineRequest extends Request {
         }
 
         /**
-         * <p>The IPv4 CIDR blocks.</p>
+         * <p>The list of IPv4 CIDR blocks.</p>
          * <p>This parameter is required.</p>
          */
         public Builder ipv4s(java.util.List<String> ipv4s) {
@@ -162,6 +165,9 @@ public class UpdateCustomLineRequest extends Request {
 
         /**
          * <p>The name of the custom line.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Test</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);

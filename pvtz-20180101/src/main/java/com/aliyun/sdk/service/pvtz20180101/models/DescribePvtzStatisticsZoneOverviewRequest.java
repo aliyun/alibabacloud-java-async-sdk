@@ -129,7 +129,18 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends Request {
         } 
 
         /**
-         * AcceptLanguage.
+         * <p>The supported language. Valid values:</p>
+         * <ul>
+         * <li>zh-CN: Chinese</li>
+         * <li>en-US: English</li>
+         * </ul>
+         * <p>Default value: en-US.</p>
+         * <blockquote>
+         * <p>This parameter takes precedence over Lang.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>zh-CN</p>
          */
         public Builder acceptLanguage(String acceptLanguage) {
             this.putQueryParameter("AcceptLanguage", acceptLanguage);
@@ -138,7 +149,10 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends Request {
         }
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>234534535432323...</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -147,7 +161,10 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends Request {
         }
 
         /**
-         * Module.
+         * <p>The statistics module.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AUTHORITY</p>
          */
         public Builder module(String module) {
             this.putQueryParameter("Module", module);
@@ -156,7 +173,7 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends Request {
         }
 
         /**
-         * NetworkParams.
+         * <p>The network parameters.</p>
          */
         public Builder networkParams(java.util.List<NetworkParams> networkParams) {
             this.putQueryParameter("NetworkParams", networkParams);
@@ -165,7 +182,11 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends Request {
         }
 
         /**
-         * OverviewPeriod.
+         * <p>The statistical period.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DAY
+         * The statistical period (DAY, WEEK, MONTH)</p>
          */
         public Builder overviewPeriod(String overviewPeriod) {
             this.putQueryParameter("OverviewPeriod", overviewPeriod);
@@ -174,7 +195,10 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends Request {
         }
 
         /**
-         * ServerRegion.
+         * <p>The service region.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder serverRegion(String serverRegion) {
             this.putQueryParameter("ServerRegion", serverRegion);
@@ -268,7 +292,10 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends Request {
             } 
 
             /**
-             * RegionId.
+             * <p>The region ID of the VPC.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hongkong</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -287,7 +314,10 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends Request {
             }
 
             /**
-             * VpcOwner.
+             * <p>The VPC owner.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5209821778041881</p>
              */
             public Builder vpcOwner(String vpcOwner) {
                 this.vpcOwner = vpcOwner;
@@ -295,7 +325,16 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends Request {
             }
 
             /**
-             * VpcType.
+             * <p>The VPC type. Valid values:</p>
+             * <ul>
+             * <li><p>STANDARD: standard VPC.</p>
+             * </li>
+             * <li><p>EDS: Wuying Workspace VPC.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>STANDARD</p>
              */
             public Builder vpcType(String vpcType) {
                 this.vpcType = vpcType;

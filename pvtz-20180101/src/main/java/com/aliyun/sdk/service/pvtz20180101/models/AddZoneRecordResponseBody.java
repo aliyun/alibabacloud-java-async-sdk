@@ -80,7 +80,7 @@ public class AddZoneRecordResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the DNS record.</p>
+         * <p>The DNS record ID.</p>
          * 
          * <strong>example:</strong>
          * <p>429570****</p>
@@ -102,7 +102,7 @@ public class AddZoneRecordResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

@@ -143,7 +143,10 @@ public class DescribeIntranetUserCanAnalysisVpcsRequest extends Request {
         } 
 
         /**
-         * NetworkType.
+         * <p>The query type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CLOUD</p>
          */
         public Builder networkType(String networkType) {
             this.putQueryParameter("NetworkType", networkType);
@@ -152,7 +155,10 @@ public class DescribeIntranetUserCanAnalysisVpcsRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The current page number of the returned data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -161,7 +167,10 @@ public class DescribeIntranetUserCanAnalysisVpcsRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The page size.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -170,7 +179,10 @@ public class DescribeIntranetUserCanAnalysisVpcsRequest extends Request {
         }
 
         /**
-         * QueryTreeLevel.
+         * <p>The query level, such as a specific VPC under an account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder queryTreeLevel(Integer queryTreeLevel) {
             this.putQueryParameter("QueryTreeLevel", queryTreeLevel);
@@ -179,7 +191,10 @@ public class DescribeIntranetUserCanAnalysisVpcsRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region ID, returned when the query level is region.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
@@ -188,7 +203,10 @@ public class DescribeIntranetUserCanAnalysisVpcsRequest extends Request {
         }
 
         /**
-         * VpcOwner.
+         * <p>The VPC owner.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1204673843521685</p>
          */
         public Builder vpcOwner(Long vpcOwner) {
             this.putQueryParameter("VpcOwner", vpcOwner);
@@ -197,7 +215,10 @@ public class DescribeIntranetUserCanAnalysisVpcsRequest extends Request {
         }
 
         /**
-         * VpcType.
+         * <p>The VPC type, returned when the query level is VPC type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>STANDARD</p>
          */
         public Builder vpcType(String vpcType) {
             this.putQueryParameter("VpcType", vpcType);

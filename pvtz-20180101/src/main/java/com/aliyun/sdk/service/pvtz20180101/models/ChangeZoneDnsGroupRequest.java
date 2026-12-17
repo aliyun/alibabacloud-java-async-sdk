@@ -89,7 +89,7 @@ public class ChangeZoneDnsGroupRequest extends Request {
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can generate the parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter only supports ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</p>
          * 
          * <strong>example:</strong>
          * <p>85456erer657cfgfg3437</p>
@@ -101,10 +101,13 @@ public class ChangeZoneDnsGroupRequest extends Request {
         }
 
         /**
-         * <p>The logical location of the built-in authoritative module in which the zone is added. Valid values:</p>
+         * <p>The built-in authoritative location zone. Valid values:</p>
          * <ul>
-         * <li>Normal zone: regular module</li>
-         * <li>Fast Zone: acceleration module</li>
+         * <li>NORMAL_ZONE: Normal zone.</li>
+         * <li>FAST_ZONE: Accelerated zone.<blockquote>
+         * <p>&lt;props=&quot;china&quot;&gt;Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone create a zone, the zone is set to an accelerated zone by default.</p>
+         * </blockquote>
+         * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

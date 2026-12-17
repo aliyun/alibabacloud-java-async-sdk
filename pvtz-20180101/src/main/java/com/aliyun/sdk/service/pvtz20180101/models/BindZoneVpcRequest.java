@@ -116,7 +116,7 @@ public class BindZoneVpcRequest extends Request {
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>Ensures the idempotence of the request. Generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>6447728c8578e66aacf062d2df4446dc</p>
@@ -130,8 +130,10 @@ public class BindZoneVpcRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li><p>zh: Chinese.</p>
+         * </li>
+         * <li><p>en: English.</p>
+         * </li>
          * </ul>
          * <p>Default value: en.</p>
          * 
@@ -145,7 +147,7 @@ public class BindZoneVpcRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the client.</p>
+         * <p>The user IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.XX.XX</p>
@@ -157,9 +159,9 @@ public class BindZoneVpcRequest extends Request {
         }
 
         /**
-         * <p>The VPCs.</p>
+         * <p>The list of VPCs.</p>
          * <blockquote>
-         * <p> If Vpcs is left empty, all VPCs that are associated with the zone are disassociated from the zone.</p>
+         * <p>If this parameter is left empty, all VPCs are dissociated.</p>
          * </blockquote>
          */
         public Builder vpcs(java.util.List<Vpcs> vpcs) {
@@ -169,7 +171,7 @@ public class BindZoneVpcRequest extends Request {
         }
 
         /**
-         * <p>The zone ID. This ID uniquely identifies the zone.</p>
+         * <p>The ID of the zone.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -265,7 +267,7 @@ public class BindZoneVpcRequest extends Request {
             }
 
             /**
-             * <p>The VPC ID. If the zone is already associated with VPCs and you do not specify this parameter, the associated VPCs are disassociated from the zone.</p>
+             * <p>The ID of the VPC. If the zone is already associated with a VPC and this parameter is not specified, the zone is dissociated from the VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-f8zvrvr1payllgz38****</p>
@@ -276,10 +278,12 @@ public class BindZoneVpcRequest extends Request {
             }
 
             /**
-             * <p>The VPC type. Valid values:</p>
+             * <p>The type of the VPC. Valid values:</p>
              * <ul>
-             * <li><strong>STANDARD</strong>: standard VPC</li>
-             * <li><strong>EDS</strong>: Elastic Desktop Service (EDS) workspace VPC</li>
+             * <li><p><strong>STANDARD</strong>: standard VPC.</p>
+             * </li>
+             * <li><p><strong>EDS</strong>: EDS workspace VPC.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>

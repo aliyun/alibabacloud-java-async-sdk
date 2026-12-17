@@ -78,7 +78,7 @@ public class UpdateZoneRecordResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>250E2C38-D0AD-4518-851D-1C1055805F82</p>

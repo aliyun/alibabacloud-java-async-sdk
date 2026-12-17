@@ -78,10 +78,10 @@ public class UpdateSyncEcsHostTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li>True: Successful.</li>
+         * <li>False: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

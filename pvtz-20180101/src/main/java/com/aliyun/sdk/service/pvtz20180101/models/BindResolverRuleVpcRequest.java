@@ -90,8 +90,10 @@ public class BindResolverRuleVpcRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li><p>zh: Chinese.</p>
+         * </li>
+         * <li><p>en: English.</p>
+         * </li>
          * </ul>
          * <p>Default value: en.</p>
          * 
@@ -118,7 +120,7 @@ public class BindResolverRuleVpcRequest extends Request {
         }
 
         /**
-         * <p>The VPCs that you want to associate with the forwarding rule.</p>
+         * <p>The list of VPCs to associate.</p>
          */
         public Builder vpc(java.util.List<Vpc> vpc) {
             this.putQueryParameter("Vpc", vpc);
@@ -223,8 +225,10 @@ public class BindResolverRuleVpcRequest extends Request {
             /**
              * <p>The VPC type. Valid values:</p>
              * <ul>
-             * <li>STANDARD: standard VPC</li>
-             * <li>EDS: Elastic Desktop Service (EDS) workspace VPC</li>
+             * <li><p>STANDARD: standard VPC.</p>
+             * </li>
+             * <li><p>EDS: Elastic Desktop Service workspace VPC.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>

@@ -119,7 +119,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The page number.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -130,7 +130,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -152,7 +152,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -163,7 +163,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of returned pages.</p>
+         * <p>The total number of pages returned.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -174,7 +174,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The Alibaba Cloud accounts to which the permissions on the resources are granted.</p>
+         * <p>The information about the Alibaba Cloud accounts to which the authorized resources belong.</p>
          */
         public Builder users(java.util.List<Users> users) {
             this.users = users;
@@ -279,10 +279,10 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The authorization scope. Valid values:</p>
+             * <p>The authorization type. Valid values:</p>
              * <ul>
-             * <li>NORMAL: general authorization</li>
-             * <li>CLOUD_PRODUCT: cloud service-related authorization</li>
+             * <li>NORMAL: Regular authorization.</li>
+             * <li>CLOUD_PRODUCT: Cloud service authorization.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -294,7 +294,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the Alibaba Cloud account to which the permissions on the resources are granted.</p>
+             * <p>The name of the Alibaba Cloud account to which the authorized resources belong.</p>
              * 
              * <strong>example:</strong>
              * <p>alidn****@test.com</p>
@@ -305,7 +305,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account to which the permissions on the resources are granted.</p>
+             * <p>The ID of the Alibaba Cloud account to which the authorized resources belong.</p>
              * 
              * <strong>example:</strong>
              * <p>141339776561****</p>
@@ -316,7 +316,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the authorization was performed. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
+             * <p>The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-05-08T02:31Z</p>
@@ -327,7 +327,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the authorization was performed. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+             * <p>The creation timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1672740294000</p>

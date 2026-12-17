@@ -74,11 +74,11 @@ public class DescribeResolverEndpointRequest extends Request {
         } 
 
         /**
-         * <p>The endpoint ID. This ID uniquely identifies the endpoint.</p>
+         * <p>The ID of the endpoint.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>hr****</p>
+         * <p>hra0**</p>
          */
         public Builder endpointId(String endpointId) {
             this.putQueryParameter("EndpointId", endpointId);
@@ -89,8 +89,10 @@ public class DescribeResolverEndpointRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li><p>zh: Chinese.</p>
+         * </li>
+         * <li><p>en: English.</p>
+         * </li>
          * </ul>
          * <p>Default value: en.</p>
          * 

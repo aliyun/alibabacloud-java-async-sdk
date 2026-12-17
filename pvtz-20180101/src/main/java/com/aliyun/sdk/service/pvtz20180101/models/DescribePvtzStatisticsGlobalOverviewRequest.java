@@ -87,7 +87,7 @@ public class DescribePvtzStatisticsGlobalOverviewRequest extends Request {
         } 
 
         /**
-         * NetworkParams.
+         * <p>The network parameters.</p>
          */
         public Builder networkParams(java.util.List<NetworkParams> networkParams) {
             this.putQueryParameter("NetworkParams", networkParams);
@@ -96,7 +96,10 @@ public class DescribePvtzStatisticsGlobalOverviewRequest extends Request {
         }
 
         /**
-         * OverviewPeriod.
+         * <p>The statistical period.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DAY, WEEK, MONTH</p>
          */
         public Builder overviewPeriod(String overviewPeriod) {
             this.putQueryParameter("OverviewPeriod", overviewPeriod);
@@ -105,7 +108,10 @@ public class DescribePvtzStatisticsGlobalOverviewRequest extends Request {
         }
 
         /**
-         * ServerRegion.
+         * <p>The service region.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder serverRegion(String serverRegion) {
             this.putQueryParameter("ServerRegion", serverRegion);
@@ -199,7 +205,10 @@ public class DescribePvtzStatisticsGlobalOverviewRequest extends Request {
             } 
 
             /**
-             * RegionId.
+             * <p>The region ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hongkong</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -218,7 +227,10 @@ public class DescribePvtzStatisticsGlobalOverviewRequest extends Request {
             }
 
             /**
-             * VpcOwner.
+             * <p>The VPC owner.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5924158341670144</p>
              */
             public Builder vpcOwner(String vpcOwner) {
                 this.vpcOwner = vpcOwner;
@@ -226,7 +238,17 @@ public class DescribePvtzStatisticsGlobalOverviewRequest extends Request {
             }
 
             /**
-             * VpcType.
+             * <p>The VPC type.</p>
+             * <p>Valid values:</p>
+             * <ul>
+             * <li><p><strong>STANDARD</strong>: standard VPC.</p>
+             * </li>
+             * <li><p><strong>EDS</strong>: Elastic Desktop Service workspace VPC.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>STANDARD</p>
              */
             public Builder vpcType(String vpcType) {
                 this.vpcType = vpcType;

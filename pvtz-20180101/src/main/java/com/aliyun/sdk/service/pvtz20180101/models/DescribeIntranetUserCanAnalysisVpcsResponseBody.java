@@ -119,7 +119,10 @@ public class DescribeIntranetUserCanAnalysisVpcsResponseBody extends TeaModel {
         } 
 
         /**
-         * CurPage.
+         * <p>The current page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>11</p>
          */
         public Builder curPage(Integer curPage) {
             this.curPage = curPage;
@@ -127,7 +130,10 @@ public class DescribeIntranetUserCanAnalysisVpcsResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -135,7 +141,10 @@ public class DescribeIntranetUserCanAnalysisVpcsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>C6F1D541-E7A6-447A-A2B5-9F7A20B2A8FB</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -143,7 +152,10 @@ public class DescribeIntranetUserCanAnalysisVpcsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalPage.
+         * <p>The total number of pages of the queried workspaces.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder totalPage(Integer totalPage) {
             this.totalPage = totalPage;
@@ -151,7 +163,10 @@ public class DescribeIntranetUserCanAnalysisVpcsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalSize.
+         * <p>The total number of entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>35</p>
          */
         public Builder totalSize(Integer totalSize) {
             this.totalSize = totalSize;

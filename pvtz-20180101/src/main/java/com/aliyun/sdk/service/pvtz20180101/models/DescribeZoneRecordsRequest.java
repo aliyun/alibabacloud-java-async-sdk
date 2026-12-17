@@ -159,7 +159,7 @@ public class DescribeZoneRecordsRequest extends Request {
         } 
 
         /**
-         * <p>The keyword of the hostname. The value is not case-sensitive. You can set SearchMode to LIKE or EXACT. The default value of SearchMode is EXACT.</p>
+         * <p>The keyword for the hostname record. The keyword is case-insensitive. You can set SearchMode to switch between fuzzy match and exact match. The default search mode is exact match.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -173,8 +173,10 @@ public class DescribeZoneRecordsRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li><p>zh: Chinese</p>
+         * </li>
+         * <li><p>en: English</p>
+         * </li>
          * </ul>
          * <p>Default value: en.</p>
          * 
@@ -188,7 +190,7 @@ public class DescribeZoneRecordsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>Settings for paging in a paged query: the page number. The starting value is 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -200,10 +202,10 @@ public class DescribeZoneRecordsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * <p>Settings for paging in a paged query: the data volume per page. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
-         * <p>100</p>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -214,13 +216,13 @@ public class DescribeZoneRecordsRequest extends Request {
         /**
          * <p>The search mode. Valid values:</p>
          * <ul>
-         * <li><strong>LIKE</strong>: fuzzy search</li>
-         * <li><strong>EXACT</strong> (default): exact search</li>
+         * <li><strong>LIKE</strong>: fuzzy match</li>
+         * <li><strong>EXACT</strong>: exact match (default)</li>
          * </ul>
-         * <p>The value of Keyword is the search scope.</p>
+         * <p>This parameter takes effect only on the Keyword field.</p>
          * 
          * <strong>example:</strong>
-         * <p>LIKE</p>
+         * <p>EXACT</p>
          */
         public Builder searchMode(String searchMode) {
             this.putQueryParameter("SearchMode", searchMode);
@@ -229,10 +231,10 @@ public class DescribeZoneRecordsRequest extends Request {
         }
 
         /**
-         * <p>The tag added to the DNS record. Valid values:</p>
+         * <p>The tag. Valid values:</p>
          * <ul>
-         * <li>ecs: If you set Tag to ecs, the DNS records added to the hostnames of Elastic Compute Service (ECS) instances in the zone are queried.</li>
-         * <li>If Tag is left empty, the DNS records in the zone are queried.</li>
+         * <li>ecs: Queries the ECS hostname records synchronized to the current zone.</li>
+         * <li>Empty: Queries the DNS records of the current zone.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -257,7 +259,7 @@ public class DescribeZoneRecordsRequest extends Request {
         }
 
         /**
-         * <p>The zone ID. This ID uniquely identifies the zone.</p>
+         * <p>The zone ID, which is the unique identifier of the zone.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

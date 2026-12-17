@@ -92,6 +92,9 @@ public class AddCustomLineResponseBody extends TeaModel {
 
         /**
          * <p>The name of the custom line.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CustomLine-test</p>
          */
         public Builder name(String name) {
             this.name = name;

@@ -119,7 +119,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
         } 
 
         /**
-         * CurPage.
+         * <p>The current page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder curPage(Integer curPage) {
             this.curPage = curPage;
@@ -127,7 +130,7 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * PageData.
+         * <p>The pagination data.</p>
          */
         public Builder pageData(java.util.List<PageData> pageData) {
             this.pageData = pageData;
@@ -135,7 +138,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page for paging. Maximum value: <strong>100</strong>. Default value: <strong>10</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -154,7 +160,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * TotalPage.
+         * <p>The total number of pages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder totalPage(Integer totalPage) {
             this.totalPage = totalPage;
@@ -162,7 +171,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * TotalSize.
+         * <p>The total number of entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>11</p>
          */
         public Builder totalSize(Integer totalSize) {
             this.totalSize = totalSize;
@@ -436,7 +448,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * AggrTimestamp.
+             * <p>The start time of the current period (the 0th second of the minute).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1776774900000</p>
              */
             public Builder aggrTimestamp(Long aggrTimestamp) {
                 this.aggrTimestamp = aggrTimestamp;
@@ -444,7 +459,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Count.
+             * <p>The total number of tasks.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4</p>
              */
             public Builder count(Long count) {
                 this.count = count;
@@ -452,7 +470,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * DomainName.
+             * <p>The domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>lb-ni1iadds-2c8uyzvgrm5ftsnq.clb.gz-tencentclb.com</p>
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -460,7 +481,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * FluctuationValue.
+             * <p>The fluctuation rate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>19</p>
              */
             public Builder fluctuationValue(Integer fluctuationValue) {
                 this.fluctuationValue = fluctuationValue;
@@ -468,7 +492,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Latency.
+             * <p>The average resolution latency, in ms.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>30</p>
              */
             public Builder latency(Long latency) {
                 this.latency = latency;
@@ -476,7 +503,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Line.
+             * <p>The resolution line.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>default</p>
              */
             public Builder line(String line) {
                 this.line = line;
@@ -484,7 +514,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Module.
+             * <p>The statistics module.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AUTHORITY</p>
              */
             public Builder module(String module) {
                 this.module = module;
@@ -492,7 +525,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * PreviousCount.
+             * <p>The value of the previous period.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2227</p>
              */
             public Builder previousCount(Long previousCount) {
                 this.previousCount = previousCount;
@@ -500,7 +536,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Protocol.
+             * <p>The protocol type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>UDP</p>
              */
             public Builder protocol(String protocol) {
                 this.protocol = protocol;
@@ -508,7 +547,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Qtype.
+             * <p>The request record type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>A</p>
              */
             public Builder qtype(String qtype) {
                 this.qtype = qtype;
@@ -516,7 +558,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Ratio.
+             * <p>The success rate or ratio.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>30</p>
              */
             public Builder ratio(Long ratio) {
                 this.ratio = ratio;
@@ -524,7 +569,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Rcode.
+             * <p>The DNS response code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder rcode(String rcode) {
                 this.rcode = rcode;
@@ -532,7 +580,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * SourceIp.
+             * <p>The request source IP address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>110.19.60.72</p>
              */
             public Builder sourceIp(String sourceIp) {
                 this.sourceIp = sourceIp;
@@ -540,7 +591,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * SourceIsp.
+             * <p>The ISP of the request source.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>telecom</p>
              */
             public Builder sourceIsp(String sourceIsp) {
                 this.sourceIsp = sourceIsp;
@@ -548,7 +602,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * SourceRegion.
+             * <p>The source region of the product.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-beijing</p>
              */
             public Builder sourceRegion(String sourceRegion) {
                 this.sourceRegion = sourceRegion;
@@ -567,7 +624,14 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ZoneId.
+             * <p>The zone ID. Whether this parameter is empty:<br></p>
+             * <ul>
+             * <li>If ZoneId is not empty, the DNS record change logs of the current zone are returned.<br></li>
+             * <li>If ZoneId is empty, the operation logs and DNS record change logs of all zones under the current account are returned.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>479226c2db1f9bed449b0502c13bcd9d</p>
              */
             public Builder zoneId(String zoneId) {
                 this.zoneId = zoneId;
@@ -575,7 +639,10 @@ public class DescribePvtzStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ZoneName.
+             * <p>The zone name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>bwcj.biz</p>
              */
             public Builder zoneName(String zoneName) {
                 this.zoneName = zoneName;

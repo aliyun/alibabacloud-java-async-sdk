@@ -119,7 +119,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The endpoints.</p>
+         * <p>The list of endpoints.</p>
          */
         public Builder endpoints(java.util.List<Endpoints> endpoints) {
             this.endpoints = endpoints;
@@ -127,7 +127,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -138,7 +138,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -171,7 +171,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -266,7 +266,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the zone to which the vSwitch belongs.</p>
+             * <p>The zone ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-zhangjiakou-a</p>
@@ -277,7 +277,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IPv4 CIDR block of the vSwitch.</p>
+             * <p>The subnet mask and IPv4 CIDR block of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>172.16.XX.XX/24</p>
@@ -288,7 +288,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source IP address of outbound traffic. The IP address must be within the specified CIDR block.</p>
+             * <p>The IP address within the subnet mask range.</p>
              * 
              * <strong>example:</strong>
              * <p>172.16.XX.XX</p>
@@ -512,7 +512,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the endpoint was created.</p>
+             * <p>The creation time. Format: yyyy-MM-dd HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-07-13 10:36:26</p>
@@ -523,7 +523,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the endpoint was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+             * <p>The creation timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1594607786000</p>
@@ -534,7 +534,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint ID.</p>
+             * <p>The ID of the endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>hr****</p>
@@ -545,7 +545,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source IP addresses of outbound traffic.</p>
+             * <p>The list of source IP addresses for outbound traffic.</p>
              */
             public Builder ipConfigs(java.util.List<IpConfigs> ipConfigs) {
                 this.ipConfigs = ipConfigs;
@@ -556,7 +556,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
              * <p>The name of the endpoint.</p>
              * 
              * <strong>example:</strong>
-             * <p>endpoint-test</p>
+             * <p>Endpoint-test</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -575,14 +575,14 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the endpoint that you queried. Valid values:</p>
+             * <p>The status of the endpoint. Valid values:</p>
              * <ul>
-             * <li>SUCCESS: The endpoint works as expected.</li>
-             * <li>INIT: The endpoint is being created.</li>
-             * <li>FAILED: The endpoint failed to be created.</li>
-             * <li>CHANGE_INIT: The endpoint is being modified.</li>
-             * <li>CHANGE_FAILED: The endpoint failed to be modified.</li>
-             * <li>EXCEPTION: The endpoint encountered an exception.</li>
+             * <li>SUCCESS: Normal.</li>
+             * <li>INIT: Creating.</li>
+             * <li>FAILED: Creation failed.</li>
+             * <li>CHANGE_INIT: Updating.</li>
+             * <li>CHANGE_FAILED: Update failed.</li>
+             * <li>EXCEPTION: Abnormal.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -594,7 +594,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the endpoint was updated.</p>
+             * <p>The update time. Format: yyyy-MM-dd HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-07-13 10:38:24</p>
@@ -605,7 +605,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the endpoint was updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+             * <p>The update timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1594607904000</p>
@@ -616,7 +616,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the outbound VPC. All outbound Domain Name System (DNS) requests of the resolver are forwarded by this VPC.</p>
+             * <p>The ID of the outbound VPC. All outbound DNS query traffic of the Resolver is forwarded through this VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-0jlxhpfnj5bfu0bsd****</p>
@@ -649,10 +649,10 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the region where the VPC resides.</p>
+             * <p>The region name of the outbound VPC.</p>
              * 
              * <strong>example:</strong>
-             * <p>China East 1 (Hangzhou)</p>
+             * <p>Hangzhou VPC test</p>
              */
             public Builder vpcRegionName(String vpcRegionName) {
                 this.vpcRegionName = vpcRegionName;

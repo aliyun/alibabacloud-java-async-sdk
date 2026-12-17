@@ -187,7 +187,7 @@ public class SearchCustomLinesRequest extends Request {
         } 
 
         /**
-         * <p>The end of the time range during which the custom lines are created to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The end of the creation time range. The value is a UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1672136518234</p>
@@ -199,7 +199,7 @@ public class SearchCustomLinesRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range during which the custom lines are created to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The start of the creation time range. The value is a UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1672136518123</p>
@@ -211,7 +211,7 @@ public class SearchCustomLinesRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the creators for the custom lines.</p>
+         * <p>The list of creator IDs.</p>
          */
         public Builder creator(java.util.List<String> creator) {
             this.putQueryParameter("Creator", creator);
@@ -245,6 +245,9 @@ public class SearchCustomLinesRequest extends Request {
 
         /**
          * <p>The name of the custom line.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Test</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -253,7 +256,7 @@ public class SearchCustomLinesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The current page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -265,7 +268,7 @@ public class SearchCustomLinesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1 to 100</strong>. Default value: <strong>10</strong>.</p>
+         * <p>The settings for the number of entries to return on each page during paging in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -277,7 +280,7 @@ public class SearchCustomLinesRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range during which the custom lines are updated to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The end of the update time range. The value is a UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1672136518000</p>
@@ -289,7 +292,7 @@ public class SearchCustomLinesRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range during which the custom lines are updated to query. Set the time to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The start of the update time range. The value is a UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1672136515000</p>

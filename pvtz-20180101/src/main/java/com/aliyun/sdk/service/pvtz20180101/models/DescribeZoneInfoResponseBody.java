@@ -322,7 +322,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The VPCs associated with the zone.</p>
+         * BindVpcs.
          */
         public Builder bindVpcs(BindVpcs bindVpcs) {
             this.bindVpcs = bindVpcs;
@@ -330,10 +330,10 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the zone was created. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
-         * <p>2018-01-23T03:15Z</p>
+         * <p>2024-07-15T09:40Z</p>
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -341,10 +341,10 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the zone was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The creation timestamp.</p>
          * 
          * <strong>example:</strong>
-         * <p>1516775741000</p>
+         * <p>1721036404000</p>
          */
         public Builder createTimestamp(Long createTimestamp) {
             this.createTimestamp = createTimestamp;
@@ -374,10 +374,10 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The logical location type of the built-in authoritative module in which the zone is added. Valid values:</p>
+         * <p>The built-in authoritative zone group. Valid values:</p>
          * <ul>
-         * <li><strong>NORMAL_ZONE</strong>: regular module</li>
-         * <li><strong>FAST_ZONE</strong>: acceleration module</li>
+         * <li><strong>NORMAL_ZONE</strong>: Standard zone group.</li>
+         * <li><strong>FAST_ZONE</strong>: Fast zone group.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -389,10 +389,10 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the zone is being removed to another logical location. Valid values:</p>
+         * <p>Indicates whether the zone is switching zone groups (between the standard zone group and the fast zone group). Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li>true: Switching.</li>
+         * <li>false: Not switching.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -406,8 +406,8 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the zone is a reverse lookup zone. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -419,10 +419,12 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the recursive resolution proxy for subdomain names is enabled. Valid values:</p>
+         * <p>Indicates whether recursive proxying for subdomains is enabled. Description:</p>
          * <ul>
-         * <li>ZONE: The recursive resolution proxy for subdomain names is disabled. In this case, NXDOMAIN is returned if the queried domain name does not exist in the zone.</li>
-         * <li>RECORD: The recursive resolution proxy for subdomain names is enabled. In this case, if the queried domain name does not exist in the zone, DNS requests are recursively forwarded to the forward module and then to the recursion module until DNS results are returned.</li>
+         * <li><p>ZONE: Disabled. If a query is made for a non-existent subdomain under the domain name, NXDOMAIN is returned to indicate that the subdomain does not exist.</p>
+         * </li>
+         * <li><p>RECORD: Enabled. If a query is made for a non-existent subdomain under the domain name, the system queries the forwarding and recursive modules in sequence and responds with the final resolution result.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -434,10 +436,10 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of DNS records added in the zone.</p>
+         * <p>The total number of DNS records configured for the zone.</p>
          * 
          * <strong>example:</strong>
-         * <p>2</p>
+         * <p>5</p>
          */
         public Builder recordCount(Integer recordCount) {
             this.recordCount = recordCount;
@@ -445,7 +447,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the zone.</p>
+         * <p>The remark.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -456,7 +458,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>F73F41A3-B6DD-42CA-A793-FFF93277835D</p>
@@ -478,14 +480,14 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone. Valid values:</p>
+         * <p>Indicates whether Secondary DNS is enabled. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The secondary DNS feature is enabled.</li>
-         * <li><strong>false</strong>: The secondary DNS feature is disabled.</li>
+         * <li><strong>true</strong>: Enabled.</li>
+         * <li><strong>false</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>true</p>
+         * <p>false</p>
          */
         public Builder slaveDns(Boolean slaveDns) {
             this.slaveDns = slaveDns;
@@ -493,10 +495,10 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the zone was last updated. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The update time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
-         * <p>2018-01-24T06:35Z</p>
+         * <p>2024-07-22T09:39Z</p>
          */
         public Builder updateTime(String updateTime) {
             this.updateTime = updateTime;
@@ -504,10 +506,10 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the zone was last updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The update timestamp.</p>
          * 
          * <strong>example:</strong>
-         * <p>1516775741000</p>
+         * <p>1721641148000</p>
          */
         public Builder updateTimestamp(Long updateTimestamp) {
             this.updateTimestamp = updateTimestamp;
@@ -515,7 +517,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The zone ID. This ID uniquely identifies the zone.</p>
+         * <p>The ID of the zone.</p>
          * 
          * <strong>example:</strong>
          * <p>df2d03865266bd9842306db586d3****</p>
@@ -526,7 +528,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The zone name.</p>
+         * <p>The name of the zone.</p>
          * 
          * <strong>example:</strong>
          * <p>zone-test.cn</p>
@@ -537,7 +539,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tag added to the zone.</p>
+         * <p>The tag of the zone.</p>
          * 
          * <strong>example:</strong>
          * <p>pvtz</p>
@@ -550,12 +552,12 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
         /**
          * <p>The zone type. Valid values:</p>
          * <ul>
-         * <li><strong>AUTH_ZONE</strong>: authoritative zone</li>
-         * <li><strong>CLOUD_PRODUCT_ZONE</strong>: authoritative zone for cloud services</li>
+         * <li><strong>AUTH_ZONE</strong>: Authoritative zone.</li>
+         * <li><strong>CLOUD_PRODUCT_ZONE</strong>: Cloud product authoritative zone.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>CLOUD_PRODUCT_ZONE</p>
+         * <p>AUTH_ZONE</p>
          */
         public Builder zoneType(String zoneType) {
             this.zoneType = zoneType;
@@ -823,10 +825,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The region ID of the VPC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-heyuan</p>
+             * RegionId.
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -834,10 +833,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the region where the VPC resides.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>China (Heyuan)</p>
+             * RegionName.
              */
             public Builder regionName(String regionName) {
                 this.regionName = regionName;
@@ -845,10 +841,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC ID. This ID uniquely identifies the VPC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>vpc-f8zvrvr1payllgz38****</p>
+             * VpcId.
              */
             public Builder vpcId(String vpcId) {
                 this.vpcId = vpcId;
@@ -856,10 +849,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>vpc_test</p>
+             * VpcName.
              */
             public Builder vpcName(String vpcName) {
                 this.vpcName = vpcName;
@@ -867,14 +857,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC type. Valid values:</p>
-             * <ul>
-             * <li>STANDARD: standard VPC</li>
-             * <li>EDS: Elastic Desktop Service (EDS) workspace VPC</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>STANDARD</p>
+             * VpcType.
              */
             public Builder vpcType(String vpcType) {
                 this.vpcType = vpcType;
@@ -882,10 +865,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID to which the VPC belongs. If null is returned, the VPC belongs to the current user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>141339776561****</p>
+             * VpcUserId.
              */
             public Builder vpcUserId(Long vpcUserId) {
                 this.vpcUserId = vpcUserId;

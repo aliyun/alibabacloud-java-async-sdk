@@ -255,7 +255,10 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         } 
 
         /**
-         * Direction.
+         * <p>The sort direction (ASC, DESC).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ASC</p>
          */
         public Builder direction(String direction) {
             this.putQueryParameter("Direction", direction);
@@ -264,7 +267,10 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * DomainName.
+         * <p>The domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -273,7 +279,10 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * EndTimestamp.
+         * <p>The end time (UNIX timestamp).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1571673600000</p>
          */
         public Builder endTimestamp(String endTimestamp) {
             this.putQueryParameter("EndTimestamp", endTimestamp);
@@ -282,7 +291,10 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * GrowType.
+         * <p>The report on subdomains with sudden increases or decreases in request volume.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>up</p>
          */
         public Builder growType(String growType) {
             this.putQueryParameter("GrowType", growType);
@@ -291,7 +303,11 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * Module.
+         * <p>The statistics module.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AUTHORITY
+         * Statistics module (AUTH_FAST, AUTH_SLOW, GLOBAL, CACHE, FORWARD, RECURSION)</p>
          */
         public Builder module(String module) {
             this.putQueryParameter("Module", module);
@@ -300,7 +316,7 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * NetworkParams.
+         * <p>The network parameters.</p>
          */
         public Builder networkParams(java.util.List<NetworkParams> networkParams) {
             this.putQueryParameter("NetworkParams", networkParams);
@@ -309,7 +325,10 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * OrderBy.
+         * <p>The sort field. Sort by fluctuation rate: fluctuation_ratio.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>fluctuation_ratio</p>
          */
         public Builder orderBy(String orderBy) {
             this.putQueryParameter("OrderBy", orderBy);
@@ -318,7 +337,10 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number of the returned data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -327,7 +349,10 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -336,7 +361,10 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * Period.
+         * <p>The statistical period.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>day</p>
          */
         public Builder period(String period) {
             this.putQueryParameter("Period", period);
@@ -345,7 +373,10 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * Rcode.
+         * <p>The DNS response code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder rcode(String rcode) {
             this.putQueryParameter("Rcode", rcode);
@@ -354,7 +385,10 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * ServerRegion.
+         * <p>The service region.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder serverRegion(String serverRegion) {
             this.putQueryParameter("ServerRegion", serverRegion);
@@ -363,7 +397,10 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * StartTimestamp.
+         * <p>The start time (UNIX timestamp).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1571587200000</p>
          */
         public Builder startTimestamp(String startTimestamp) {
             this.putQueryParameter("StartTimestamp", startTimestamp);
@@ -372,7 +409,20 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * StatisticalType.
+         * <p>The collection statistics type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>QTYPE_RATIO: Ratio of DNS request record types
+         * NEGATIVE_RCODE: Statistics on DNS negative response types
+         * RCODE_DOMAIN: Top ranking of negative response domain names
+         * RCODE_SOURCE_IP: Top ranking of request source addresses for a specific negative response domain name
+         * REQUEST_ZONE: Domain name request volume ranking (zone level)
+         * REQUEST_DOMAIN: Subdomain request volume ranking (domain name level)
+         * VPC_RATIO: Request source ratio
+         * SOURCE_VPC: Request hotspot source network analysis
+         * SOURCE_IP: Request source address statistics
+         * LINE_RATIO: Resolution line traffic ratio
+         * LINE_HIT: Resolution line hit details</p>
          */
         public Builder statisticalType(String statisticalType) {
             this.putQueryParameter("StatisticalType", statisticalType);
@@ -381,7 +431,10 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * ZoneName.
+         * <p>The zone name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>host.local</p>
          */
         public Builder zoneName(String zoneName) {
             this.putQueryParameter("ZoneName", zoneName);
@@ -475,7 +528,10 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
             } 
 
             /**
-             * RegionId.
+             * <p>The region ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-shanghai</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -494,7 +550,10 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
             }
 
             /**
-             * VpcOwner.
+             * <p>The VPC owner.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1256177436790486</p>
              */
             public Builder vpcOwner(String vpcOwner) {
                 this.vpcOwner = vpcOwner;
@@ -502,7 +561,16 @@ public class DescribePvtzStatisticsSummaryRequest extends Request {
             }
 
             /**
-             * VpcType.
+             * <p>The VPC type. Valid values:</p>
+             * <ul>
+             * <li><p>STANDARD: Standard VPC.</p>
+             * </li>
+             * <li><p>EDS: WUYING Workspace VPC.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>STANDARD</p>
              */
             public Builder vpcType(String vpcType) {
                 this.vpcType = vpcType;

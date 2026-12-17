@@ -119,7 +119,7 @@ public class DescribeZonesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The page number.</p>
+         * <p>The page number of the returned page.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -130,7 +130,7 @@ public class DescribeZonesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -141,7 +141,7 @@ public class DescribeZonesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -155,7 +155,7 @@ public class DescribeZonesResponseBody extends TeaModel {
          * <p>The total number of entries returned.</p>
          * 
          * <strong>example:</strong>
-         * <p>3</p>
+         * <p>1</p>
          */
         public Builder totalItems(Integer totalItems) {
             this.totalItems = totalItems;
@@ -163,10 +163,10 @@ public class DescribeZonesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of returned pages.</p>
+         * <p>The total number of pages returned.</p>
          * 
          * <strong>example:</strong>
-         * <p>3</p>
+         * <p>1</p>
          */
         public Builder totalPages(Integer totalPages) {
             this.totalPages = totalPages;
@@ -174,7 +174,7 @@ public class DescribeZonesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The zones.</p>
+         * Zones.
          */
         public Builder zones(Zones zones) {
             this.zones = zones;
@@ -240,10 +240,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The key of tag N added to the zone.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>env</p>
+             * Key.
              */
             public Builder key(String key) {
                 this.key = key;
@@ -251,10 +248,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of tag N added to the zone.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>daily</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -596,10 +590,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the zone was created. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2017-12-28T13:08Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -607,10 +598,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the zone was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1514466483000</p>
+             * CreateTimestamp.
              */
             public Builder createTimestamp(Long createTimestamp) {
                 this.createTimestamp = createTimestamp;
@@ -618,10 +606,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creator of the zone.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>546356****</p>
+             * Creator.
              */
             public Builder creator(String creator) {
                 this.creator = creator;
@@ -629,16 +614,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account type. Valid values:</p>
-             * <ul>
-             * <li><strong>CUSTOMER</strong>: Alibaba Cloud account</li>
-             * <li><strong>SUB</strong>: RAM user</li>
-             * <li><strong>STS</strong>: assumed role that obtains the Security Token Service (STS) token of a RAM role</li>
-             * <li><strong>OTHER</strong>: other types</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>SUB</p>
+             * CreatorSubType.
              */
             public Builder creatorSubType(String creatorSubType) {
                 this.creatorSubType = creatorSubType;
@@ -646,14 +622,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The logical location type of the built-in authoritative module in which the zone is added. Valid values:</p>
-             * <ul>
-             * <li><strong>NORMAL_ZONE</strong>: regular module</li>
-             * <li><strong>FAST_ZONE</strong>: acceleration module</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>NORMAL_ZONE</p>
+             * DnsGroup.
              */
             public Builder dnsGroup(String dnsGroup) {
                 this.dnsGroup = dnsGroup;
@@ -661,14 +630,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the zone is being removed to another logical location. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * DnsGroupChanging.
              */
             public Builder dnsGroupChanging(Boolean dnsGroupChanging) {
                 this.dnsGroupChanging = dnsGroupChanging;
@@ -676,14 +638,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the zone is a reverse lookup zone. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * IsPtr.
              */
             public Builder isPtr(Boolean isPtr) {
                 this.isPtr = isPtr;
@@ -691,14 +646,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the recursive resolution proxy for subdomain names is enabled. Valid values:</p>
-             * <ul>
-             * <li><strong>ZONE</strong>: The recursive resolution proxy for subdomain names is disabled. In this case, NXDOMAIN is returned if the queried domain name does not exist in the zone.</li>
-             * <li><strong>RECORD</strong>: The recursive resolution proxy for subdomain names is enabled. In this case, if the queried domain name does not exist in the zone, DNS requests are recursively forwarded to the forward module and then to the recursion module until DNS results are returned.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>ZONE</p>
+             * ProxyPattern.
              */
             public Builder proxyPattern(String proxyPattern) {
                 this.proxyPattern = proxyPattern;
@@ -706,10 +654,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of Domain Name System (DNS) records added in the zone.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * RecordCount.
              */
             public Builder recordCount(Integer recordCount) {
                 this.recordCount = recordCount;
@@ -717,10 +662,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the zone.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Remark.
              */
             public Builder remark(String remark) {
                 this.remark = remark;
@@ -728,10 +670,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group to which the zone belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>rg-aekz2qj7awz****</p>
+             * ResourceGroupId.
              */
             public Builder resourceGroupId(String resourceGroupId) {
                 this.resourceGroupId = resourceGroupId;
@@ -739,7 +678,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags added to the zone.</p>
+             * ResourceTags.
              */
             public Builder resourceTags(ResourceTags resourceTags) {
                 this.resourceTags = resourceTags;
@@ -755,10 +694,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the zone was last modified. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2018-01-03T08:57Z</p>
+             * UpdateTime.
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
@@ -766,10 +702,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the DNS record was updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1514969843000</p>
+             * UpdateTimestamp.
              */
             public Builder updateTimestamp(Long updateTimestamp) {
                 this.updateTimestamp = updateTimestamp;
@@ -777,10 +710,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone ID. This ID uniquely identifies the zone.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>6d83e3b31aa60ca4aaa7161f1b6b**95</p>
+             * ZoneId.
              */
             public Builder zoneId(String zoneId) {
                 this.zoneId = zoneId;
@@ -788,10 +718,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the zone.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test.com</p>
+             * ZoneName.
              */
             public Builder zoneName(String zoneName) {
                 this.zoneName = zoneName;
@@ -799,14 +726,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the cloud service. Valid values:</p>
-             * <ul>
-             * <li>If ZoneType is set to AUTH_ZONE, no value is returned for this parameter.</li>
-             * <li>If ZoneType is set to CLOUD_PRODUCT_ZONE, the type of the cloud service is returned.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>BLINK</p>
+             * ZoneTag.
              */
             public Builder zoneTag(String zoneTag) {
                 this.zoneTag = zoneTag;
@@ -814,14 +734,7 @@ public class DescribeZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone type. Valid values:</p>
-             * <ul>
-             * <li><strong>AUTH_ZONE</strong>: authoritative zone</li>
-             * <li><strong>CLOUD_PRODUCT_ZONE</strong>: authoritative zone for cloud services</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>CLOUD_PRODUCT_ZONE</p>
+             * ZoneType.
              */
             public Builder zoneType(String zoneType) {
                 this.zoneType = zoneType;
