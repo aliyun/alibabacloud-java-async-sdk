@@ -144,7 +144,11 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether the IP address is the primary private IP address. A value of true indicates that the IP address is the primary private IP address. A value of false indicates that the IP address is a secondary private IP address.</p>
+             * <p>Indicates whether the IP address is the primary private IP address. Valid values:</p>
+             * <ul>
+             * <li>true: The IP address is the primary private IP address.</li>
+             * <li>false: The IP address is a secondary private IP address.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -299,7 +303,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The GPU memory size of the instance type, in MB.</p>
+             * <p>The GPU memory size in MB.</p>
              * 
              * <strong>example:</strong>
              * <p>16384</p>
@@ -321,7 +325,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The memory size. Unit: MB.</p>
+             * <p>The memory size in MB.</p>
              * 
              * <strong>example:</strong>
              * <p>8192</p>
@@ -383,6 +387,9 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("OutputModalities")
         private java.util.List<String> outputModalities;
 
+        @com.aliyun.core.annotation.NameInMap("RunConfig")
+        private java.util.Map<String, ?> runConfig;
+
         @com.aliyun.core.annotation.NameInMap("ServedModelName")
         private String servedModelName;
 
@@ -396,6 +403,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             this.modelName = builder.modelName;
             this.modelServiceInferenceStatus = builder.modelServiceInferenceStatus;
             this.outputModalities = builder.outputModalities;
+            this.runConfig = builder.runConfig;
             this.servedModelName = builder.servedModelName;
         }
 
@@ -471,6 +479,13 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         }
 
         /**
+         * @return runConfig
+         */
+        public java.util.Map<String, ?> getRunConfig() {
+            return this.runConfig;
+        }
+
+        /**
          * @return servedModelName
          */
         public String getServedModelName() {
@@ -487,6 +502,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             private String modelName; 
             private String modelServiceInferenceStatus; 
             private java.util.List<String> outputModalities; 
+            private java.util.Map<String, ?> runConfig; 
             private String servedModelName; 
 
             private Builder() {
@@ -502,6 +518,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
                 this.modelName = model.modelName;
                 this.modelServiceInferenceStatus = model.modelServiceInferenceStatus;
                 this.outputModalities = model.outputModalities;
+                this.runConfig = model.runConfig;
                 this.servedModelName = model.servedModelName;
             } 
 
@@ -550,7 +567,11 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model access method. Valid values: Normal (standard access) and Lan (LAN access).</p>
+             * <p>The model access method. Valid values:</p>
+             * <ul>
+             * <li>Normal: Standard access.</li>
+             * <li>Lan: Local area network (LAN) access.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>Lan</p>
@@ -605,7 +626,18 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom model ID used when integrating with the model service.</p>
+             * <p>The model runtime parameters saved when the workstation is created. The key names and JSON value types are returned based on the purchased specifications.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;serviceType&quot;:&quot;ref2va&quot;,&quot;steps&quot;:20}</p>
+             */
+            public Builder runConfig(java.util.Map<String, ?> runConfig) {
+                this.runConfig = runConfig;
+                return this;
+            }
+
+            /**
+             * <p>The custom model ID used when connecting to the model service.</p>
              * 
              * <strong>example:</strong>
              * <p>demo-model</p>
@@ -968,7 +1000,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time in the US English date and time format, using the 12-hour clock.</p>
+             * <p>The creation time, in the 12-hour US English date and time format.</p>
              * 
              * <strong>example:</strong>
              * <p>Sep 2, 2026 1:46:41 PM</p>
@@ -990,7 +1022,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time in the US English date and time format, using the 12-hour clock.</p>
+             * <p>The expiration time, in the 12-hour US English date and time format.</p>
              * 
              * <strong>example:</strong>
              * <p>Oct 3, 2026 12:00:00 AM</p>

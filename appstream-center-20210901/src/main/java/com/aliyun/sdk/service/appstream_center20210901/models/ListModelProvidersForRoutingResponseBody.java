@@ -67,7 +67,7 @@ public class ListModelProvidersForRoutingResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The candidate results of the current query.</p>
+         * <p>The candidate results for this query.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ProviderList&quot;:[{&quot;ProviderName&quot;:&quot;seedance&quot;,&quot;Name&quot;:&quot;Seedance&quot;,&quot;ProviderType&quot;:&quot;Managed&quot;}]}</p>
@@ -78,7 +78,7 @@ public class ListModelProvidersForRoutingResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID, which uniquely identifies the request.</p>
+         * <p>The unique ID that identifies the request.</p>
          * 
          * <strong>example:</strong>
          * <p>XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX</p>
@@ -171,7 +171,7 @@ public class ListModelProvidersForRoutingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The provider code used to query candidate models.</p>
+             * <p>The provider code, which is used to query candidate models.</p>
              * 
              * <strong>example:</strong>
              * <p>seedance</p>

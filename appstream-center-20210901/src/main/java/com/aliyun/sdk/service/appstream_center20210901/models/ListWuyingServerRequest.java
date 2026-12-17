@@ -402,7 +402,7 @@ public class ListWuyingServerRequest extends Request {
         }
 
         /**
-         * <p>The end time of the creation time range in ISO 8601 format, exclusive.</p>
+         * <p>The end time of the creation time range, in ISO 8601 format. This time is excluded.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-01T00:00:00Z</p>
@@ -414,7 +414,7 @@ public class ListWuyingServerRequest extends Request {
         }
 
         /**
-         * <p>The start time of the creation time range in ISO 8601 format, inclusive.</p>
+         * <p>The start time of the creation time range, in ISO 8601 format. This time is included.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-07-01T00:00:00Z</p>
@@ -426,7 +426,7 @@ public class ListWuyingServerRequest extends Request {
         }
 
         /**
-         * <p>The end time of the expiration time range in ISO 8601 format, exclusive.</p>
+         * <p>The end time of the expiration time range, in ISO 8601 format. This time is excluded.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-01T00:00:00Z</p>
@@ -438,7 +438,7 @@ public class ListWuyingServerRequest extends Request {
         }
 
         /**
-         * <p>The start time of the expiration time range in ISO 8601 format, inclusive.</p>
+         * <p>The start time of the expiration time range, in ISO 8601 format. This time is included.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-07-01T00:00:00Z</p>
@@ -534,7 +534,7 @@ public class ListWuyingServerRequest extends Request {
         }
 
         /**
-         * <p>The workstation specifications.</p>
+         * <p>The workstation specification.</p>
          * 
          * <strong>example:</strong>
          * <p>eds.proworkstation_flagship_elite.32c64g.48g1x</p>

@@ -54,7 +54,7 @@ public class TestModelProviderConnectionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID of the connection test.</p>
+         * <p>The request ID for this connection test.</p>
          * 
          * <strong>example:</strong>
          * <p>XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX</p>

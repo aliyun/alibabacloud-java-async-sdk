@@ -75,7 +75,7 @@ public class AddProviderTemplateToModelTemplateRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the target model group. If the configuration has already been added, repeated calls return a success response.</p>
+         * <p>The ID of the target model group. If the configuration is already added, repeated calls return a success response.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

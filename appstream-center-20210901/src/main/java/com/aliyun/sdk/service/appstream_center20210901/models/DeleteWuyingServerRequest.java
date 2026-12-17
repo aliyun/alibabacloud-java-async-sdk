@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DeleteWuyingServerRequest extends Request {
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("ProductType")
+    private String productType;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("WuyingServerId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String wuyingServerId;
 
     private DeleteWuyingServerRequest(Builder builder) {
         super(builder);
+        this.productType = builder.productType;
         this.wuyingServerId = builder.wuyingServerId;
     }
 
@@ -41,6 +46,13 @@ public class DeleteWuyingServerRequest extends Request {
     }
 
     /**
+     * @return productType
+     */
+    public String getProductType() {
+        return this.productType;
+    }
+
+    /**
      * @return wuyingServerId
      */
     public String getWuyingServerId() {
@@ -48,6 +60,7 @@ public class DeleteWuyingServerRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DeleteWuyingServerRequest, Builder> {
+        private String productType; 
         private String wuyingServerId; 
 
         private Builder() {
@@ -56,8 +69,21 @@ public class DeleteWuyingServerRequest extends Request {
 
         private Builder(DeleteWuyingServerRequest request) {
             super(request);
+            this.productType = request.productType;
             this.wuyingServerId = request.wuyingServerId;
         } 
+
+        /**
+         * <p>The product type of the workstation. If this parameter is omitted, it is treated as WuyingServer. For an AI model workstation, set this parameter to WuyingModelServer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WuyingModelServer</p>
+         */
+        public Builder productType(String productType) {
+            this.putBodyParameter("ProductType", productType);
+            this.productType = productType;
+            return this;
+        }
 
         /**
          * <p>The ID of the workstation.</p>
