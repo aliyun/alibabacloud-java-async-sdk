@@ -213,7 +213,7 @@ public class UpdateModelApiRequest extends Request {
         }
 
         /**
-         * <p>The access prefix of the API. The default value is / during creation. If omitted during an update, the current value is retained.</p>
+         * <p>The access prefix of the API. The default value is / when created. If this parameter is omitted during an update, the original value is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>/beta</p>
@@ -225,7 +225,7 @@ public class UpdateModelApiRequest extends Request {
         }
 
         /**
-         * <p>The description of the model API. If omitted during an update, the current value is retained.</p>
+         * <p>The description of the model API. If this parameter is omitted during an update, the original value is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>Model API for business integration</p>
@@ -237,7 +237,7 @@ public class UpdateModelApiRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable direct supply fallback. If omitted during an update, the original value is retained. An explicit false value disables the feature.</p>
+         * <p>Specifies whether to enable the direct supply fallback. If this parameter is omitted during an update, the original value is retained. An explicit value of false disables the feature.</p>
          */
         public Builder directSupplyFallbackEnabled(Boolean directSupplyFallbackEnabled) {
             this.putBodyParameter("directSupplyFallbackEnabled", directSupplyFallbackEnabled);
@@ -246,7 +246,7 @@ public class UpdateModelApiRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the selected custom or default domain names of the instance. This parameter must be explicitly non-empty during creation. If omitted during an update, the current value is retained. When submitted, the entire list is replaced and cannot be empty.</p>
+         * <p>The IDs of the selected custom or instance default domain names. This parameter must be explicitly non-empty when created. If this parameter is omitted during an update, the original value is retained. When submitted, the entire list is replaced and cannot be empty.</p>
          */
         public Builder domainIds(java.util.List<String> domainIds) {
             this.putBodyParameter("domainIds", domainIds);
@@ -255,7 +255,7 @@ public class UpdateModelApiRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable API key authentication for consumers. If omitted during an update, the current value is retained. The type is fixed to Apikey or Custom.</p>
+         * <p>Specifies whether to enable consumer API key authentication. If this parameter is omitted during an update, the original value is retained. The type is fixed to Apikey or Custom.</p>
          */
         public Builder enableAuth(Boolean enableAuth) {
             this.putBodyParameter("enableAuth", enableAuth);
@@ -264,7 +264,7 @@ public class UpdateModelApiRequest extends Request {
         }
 
         /**
-         * <p>The timeout period for the first byte.</p>
+         * <p>The timeout period for waiting for the backend to return the first byte.</p>
          * 
          * <strong>example:</strong>
          * <p>30000</p>
@@ -276,7 +276,7 @@ public class UpdateModelApiRequest extends Request {
         }
 
         /**
-         * <p>The model selection. This parameter is required during creation. If omitted during an update, the current value is retained. When submitted, the entire list is replaced.</p>
+         * <p>The model selection. This parameter is required when created. If this parameter is omitted during an update, the original value is retained. When submitted, the entire list is replaced.</p>
          */
         public Builder modelSelection(ModelSelection modelSelection) {
             this.putBodyParameter("modelSelection", modelSelection);
@@ -285,7 +285,7 @@ public class UpdateModelApiRequest extends Request {
         }
 
         /**
-         * <p>The incremental operations for models and model groups to be merged into the current open scope. This parameter is supported only by the new version of ModelAPI in minimalist mode. It is mutually exclusive with modelSelection and cannot be null or empty. The standard update and publish process applies.</p>
+         * <p>The model selection delta. This parameter is supported only by the new version of ModelAPI in minimalist mode. It merges the incremental operations of models and model groups in the current request into the current open scope. This parameter is mutually exclusive with modelSelection and cannot be null or an empty delta. The standard update and release process is followed.</p>
          */
         public Builder modelSelectionDelta(ModelSelectionDelta modelSelectionDelta) {
             this.putBodyParameter("modelSelectionDelta", modelSelectionDelta);
@@ -294,7 +294,7 @@ public class UpdateModelApiRequest extends Request {
         }
 
         /**
-         * <p>The name of the model API. If omitted or set to null, the current value is retained. When submitted, the value is trimmed of leading and trailing whitespace, must be non-empty, can be up to 128 UTF-8 bytes in length, and cannot contain @ or /. Renaming the API does not change the API ID or access prefix.</p>
+         * <p>The name of the model API. If this parameter is omitted or set to null, the original value is retained. When submitted, the value must not be empty after leading and trailing whitespaces are trimmed, must be up to 128 UTF-8 bytes in length, and cannot contain at signs (@) or forward slashes (/). Changing the name does not change the API ID or access prefix.</p>
          * 
          * <strong>example:</strong>
          * <p>beta-model-api</p>
@@ -306,7 +306,7 @@ public class UpdateModelApiRequest extends Request {
         }
 
         /**
-         * <p>The policy configurations for AI request logging and AI security protection. If omitted during an update, the current value is retained. When submitted, the inline policies of both types are entirely replaced. An empty array clears both types. Independent token quotas are not affected.</p>
+         * <p>The policy configurations, which apply only to AI request logs and AI security protection. If this parameter is omitted during an update, the original value is retained. When submitted, the two types of inline policies are entirely replaced. An empty array clears both types. Independent token quotas are not affected.</p>
          */
         public Builder policyConfigs(java.util.List<ModelApiPolicyConfig> policyConfigs) {
             this.putBodyParameter("policyConfigs", policyConfigs);

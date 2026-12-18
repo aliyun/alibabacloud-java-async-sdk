@@ -93,7 +93,7 @@ public class CreateConsumerAuthorizationRulesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response status code.</p>
+         * <p>The response status code. If the request is successful, Ok is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -104,7 +104,7 @@ public class CreateConsumerAuthorizationRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response data.</p>
+         * <p>The response data, which contains the list of IDs of the newly created consumer authorization rules.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -112,7 +112,7 @@ public class CreateConsumerAuthorizationRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The response message, which describes the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -123,7 +123,7 @@ public class CreateConsumerAuthorizationRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>3ACFC7A7-45A9-58CF-B2D5-765B60254695</p>

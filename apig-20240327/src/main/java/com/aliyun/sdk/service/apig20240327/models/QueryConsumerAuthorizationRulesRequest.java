@@ -268,7 +268,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The consumer group ID. If you specify this parameter, the authorization rules of the consumer group are queried. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.</p>
+         * <p>The consumer group ID. If specified, the authorization rules of the consumer group are queried. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.</p>
          * 
          * <strong>example:</strong>
          * <p>csg-8c13d2b4f8a1</p>
@@ -292,7 +292,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The consumer ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.</p>
+         * <p>The consumer ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.</p>
          * 
          * <strong>example:</strong>
          * <p>cs-ct21c16m1hkp64hk6qmg</p>
@@ -328,7 +328,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.</p>
+         * <p>The ID of the gateway. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-xxxxxxxx</p>
@@ -376,7 +376,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The parent resource ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.</p>
+         * <p>The parent resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.</p>
          * 
          * <strong>example:</strong>
          * <p>ha-cn-li942gy8p01</p>
@@ -388,7 +388,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The principal type. Valid values: Consumer and ConsumerGroup.</p>
+         * <p>The type of the authorized principal. Valid values: Consumer and ConsumerGroup.</p>
          * 
          * <strong>example:</strong>
          * <p>ConsumerGroup</p>
@@ -400,7 +400,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The resource ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.</p>
+         * <p>The resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.</p>
          * 
          * <strong>example:</strong>
          * <p>ha-cn-li942gy8p03</p>

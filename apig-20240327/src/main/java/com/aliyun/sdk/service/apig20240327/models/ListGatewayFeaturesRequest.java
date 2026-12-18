@@ -59,7 +59,7 @@ public class ListGatewayFeaturesRequest extends Request {
         } 
 
         /**
-         * <p>The gateway ID.</p>
+         * <p>The ID of the gateway whose attribute parameter settings you want to query.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-cpv4sqdl****</p>

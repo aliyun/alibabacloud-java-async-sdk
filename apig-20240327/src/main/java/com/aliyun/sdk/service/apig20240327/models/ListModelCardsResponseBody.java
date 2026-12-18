@@ -203,7 +203,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type identifier of the available path record. The set of valid values is not declared in the API definition.</p>
+             * <p>The type identifier of the availablePaths record. The set of valid values is not declared in the API definition.</p>
              * 
              * <strong>example:</strong>
              * <p>type-xxxxxxxx</p>
@@ -408,7 +408,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of available paths for the model card. Each element consists of the path and type members. The criteria for availability are not specified in the API definition.</p>
+             * <p>The availablePaths list of the model card. Each element consists of the path and type members. The criteria for availability are not specified in the API definition.</p>
              */
             public Builder availablePaths(java.util.List<AvailablePaths> availablePaths) {
                 this.availablePaths = availablePaths;
@@ -416,7 +416,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The feature configuration of the model card as a key-value map. The set of keys is not declared in the API definition.</p>
+             * <p>The feature configuration (features) of the model card, which is a map (key-value pair) structure. The set of keys is not declared in the API definition.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;functionCall&quot;:true}</p>
@@ -427,7 +427,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metadata container of the model card. Only the description member is declared in the API definition.</p>
+             * <p>The metadata container (meta) of the model card. Only the description member is declared in the API definition.</p>
              */
             public Builder meta(Meta meta) {
                 this.meta = meta;
@@ -446,7 +446,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pricing information of the model card as a key-value map. The set of keys and the billing criteria are not declared in the API definition.</p>
+             * <p>The pricing information (pricing) of the model card, which is a map (key-value pair) structure. The set of keys and billing criteria are not declared in the API definition.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;input&quot;:0.004,&quot;output&quot;:0.012}</p>
@@ -468,7 +468,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of snapshots for the model card. Array items are map structures with undeclared members. The snapshot content and generation rules are not specified in the API definition.</p>
+             * <p>The snapshots list of the model card. Array items are map structures with undeclared members. The snapshot content and generation rules are not specified in the API definition.</p>
              */
             public Builder snapshots(java.util.List<java.util.Map<String, ?>> snapshots) {
                 this.snapshots = snapshots;

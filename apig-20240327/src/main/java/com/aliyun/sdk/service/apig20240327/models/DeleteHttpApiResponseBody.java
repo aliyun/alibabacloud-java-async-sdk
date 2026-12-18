@@ -80,7 +80,7 @@ public class DeleteHttpApiResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response status code.</p>
+         * <p>The response status code. Ok is returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -91,7 +91,7 @@ public class DeleteHttpApiResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The response message, which describes the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -102,7 +102,7 @@ public class DeleteHttpApiResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request, which is used to trace the call.</p>
          * 
          * <strong>example:</strong>
          * <p>5B626361-070A-56A7-B127-ADAC8F3655DB</p>

@@ -270,7 +270,7 @@ public class ListHttpApiRoutesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the HTTP API. This parameter is a path parameter and is required. If it is not provided, the request URL cannot be constructed. You can obtain a valid value from the versionedHttpApis[].httpApiId field returned by the ListHttpApis operation. This parameter must specify an HTTP API of the Http, HttpIngress, or WebSocket type. Route operations are not supported for the Rest type.</p>
+         * <p>The HTTP API ID. This parameter is a path parameter and is required. If it is not provided, the request URL cannot be constructed. You can obtain a valid value from the versionedHttpApis[].httpApiId field returned by the ListHttpApis operation. This parameter must point to an HTTP API of the Http, HttpIngress, or WebSocket type. Route operations are not supported for the Rest type.</p>
          * 
          * <strong>example:</strong>
          * <p>api-cr68g1dlhtgm31f***</p>
@@ -282,7 +282,7 @@ public class ListHttpApiRoutesRequest extends Request {
         }
 
         /**
-         * <p>The backend service name. You can use this service name to filter routing.</p>
+         * <p>The backend service name. You can filter routing based on this name.</p>
          * 
          * <strong>example:</strong>
          * <p>test-svc</p>
@@ -294,7 +294,7 @@ public class ListHttpApiRoutesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the consumer authorization rule used to filter the API list. The API list in the response includes only authorized APIs.</p>
+         * <p>The ID of the consumer authorization rule used to filter the API list. The API list in the response contains only authorized APIs.</p>
          * 
          * <strong>example:</strong>
          * <p>cas-xxx</p>
@@ -306,7 +306,7 @@ public class ListHttpApiRoutesRequest extends Request {
         }
 
         /**
-         * <p>The deployment statuses of the routes.</p>
+         * <p>The deployment status of the route.</p>
          * 
          * <strong>example:</strong>
          * <p>NotDeployed</p>
@@ -378,7 +378,7 @@ public class ListHttpApiRoutesRequest extends Request {
         }
 
         /**
-         * <p>The keyword used to perform a fuzzy search by route name.</p>
+         * <p>The keyword used to perform a fuzzy match on the route name.</p>
          * 
          * <strong>example:</strong>
          * <p>item</p>
@@ -414,7 +414,7 @@ public class ListHttpApiRoutesRequest extends Request {
         }
 
         /**
-         * <p>The keyword used to perform a fuzzy search by route path.</p>
+         * <p>The keyword used to perform a fuzzy match on the route path.</p>
          * 
          * <strong>example:</strong>
          * <p>/v1</p>
@@ -438,7 +438,7 @@ public class ListHttpApiRoutesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include the authorization rules of a specified consumer ID in each route entry in the response.</p>
+         * <p>Specifies whether to include the authorization rules for a specified consumer ID in the information of each route in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>cs-xxx</p>
@@ -450,7 +450,7 @@ public class ListHttpApiRoutesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include the mount information of a specified plug-in ID in each route entry in the response.</p>
+         * <p>Specifies whether to include the attachment information for a specified plugin ID in the information of each route in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>pl-xxx</p>

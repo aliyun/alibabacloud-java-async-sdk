@@ -53,6 +53,12 @@ public class HttpRoute extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("name")
     private String name;
 
+    @com.aliyun.core.annotation.NameInMap("policyConfigs")
+    private java.util.List<HttpApiPolicyConfigs> policyConfigs;
+
+    @com.aliyun.core.annotation.NameInMap("policyRevision")
+    private String policyRevision;
+
     @com.aliyun.core.annotation.NameInMap("routeId")
     private String routeId;
 
@@ -72,6 +78,8 @@ public class HttpRoute extends TeaModel {
         this.match = builder.match;
         this.mcpServerInfo = builder.mcpServerInfo;
         this.name = builder.name;
+        this.policyConfigs = builder.policyConfigs;
+        this.policyRevision = builder.policyRevision;
         this.routeId = builder.routeId;
         this.updateTimestamp = builder.updateTimestamp;
     }
@@ -173,6 +181,20 @@ public class HttpRoute extends TeaModel {
     }
 
     /**
+     * @return policyConfigs
+     */
+    public java.util.List<HttpApiPolicyConfigs> getPolicyConfigs() {
+        return this.policyConfigs;
+    }
+
+    /**
+     * @return policyRevision
+     */
+    public String getPolicyRevision() {
+        return this.policyRevision;
+    }
+
+    /**
      * @return routeId
      */
     public String getRouteId() {
@@ -199,6 +221,8 @@ public class HttpRoute extends TeaModel {
         private HttpRouteMatch match; 
         private McpServerInfo mcpServerInfo; 
         private String name; 
+        private java.util.List<HttpApiPolicyConfigs> policyConfigs; 
+        private String policyRevision; 
         private String routeId; 
         private Long updateTimestamp; 
 
@@ -218,6 +242,8 @@ public class HttpRoute extends TeaModel {
             this.match = model.match;
             this.mcpServerInfo = model.mcpServerInfo;
             this.name = model.name;
+            this.policyConfigs = model.policyConfigs;
+            this.policyRevision = model.policyRevision;
             this.routeId = model.routeId;
             this.updateTimestamp = model.updateTimestamp;
         } 
@@ -242,7 +268,7 @@ public class HttpRoute extends TeaModel {
         }
 
         /**
-         * <p>The creation time, in milliseconds.</p>
+         * <p>The creation time. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1726649310593</p>
@@ -275,7 +301,7 @@ public class HttpRoute extends TeaModel {
         }
 
         /**
-         * <p>The ExtProc service selection mounted for fixed dynamic forwarding routes. This field is not returned when no matching binding exists.</p>
+         * <p>The ExtProc service selection actually mounted for fixed dynamic forwarding routes. This field is not returned when there is no matching binding.</p>
          */
         public Builder dfpConfig(DfpConfig dfpConfig) {
             this.dfpConfig = dfpConfig;
@@ -283,7 +309,7 @@ public class HttpRoute extends TeaModel {
         }
 
         /**
-         * <p>The domain name information list.</p>
+         * <p>The list of domain name information.</p>
          */
         public Builder domainInfos(java.util.List<DomainInfos> domainInfos) {
             this.domainInfos = domainInfos;
@@ -307,7 +333,7 @@ public class HttpRoute extends TeaModel {
         }
 
         /**
-         * <p>The route matching rules.</p>
+         * <p>The matching rules for the route.</p>
          */
         public Builder match(HttpRouteMatch match) {
             this.match = match;
@@ -334,6 +360,25 @@ public class HttpRoute extends TeaModel {
         }
 
         /**
+         * <p>The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect upon the next successful publish.</p>
+         */
+        public Builder policyConfigs(java.util.List<HttpApiPolicyConfigs> policyConfigs) {
+            this.policyConfigs = policyConfigs;
+            return this;
+        }
+
+        /**
+         * <p>The version of the current policy list returned by GetHttpApiRoute. You can pass this value to expectedPolicyRevision when updating.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945</p>
+         */
+        public Builder policyRevision(String policyRevision) {
+            this.policyRevision = policyRevision;
+            return this;
+        }
+
+        /**
          * <p>The HTTP API route ID.</p>
          * 
          * <strong>example:</strong>
@@ -345,7 +390,7 @@ public class HttpRoute extends TeaModel {
         }
 
         /**
-         * <p>The update time, in milliseconds.</p>
+         * <p>The update time. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1726819895636</p>
@@ -779,12 +824,16 @@ public class HttpRoute extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("subDomains")
         private java.util.List<SubDomains> subDomains;
 
+        @com.aliyun.core.annotation.NameInMap("subDomainsPublished")
+        private Boolean subDomainsPublished;
+
         private EnvironmentInfo(Builder builder) {
             this.alias = builder.alias;
             this.environmentId = builder.environmentId;
             this.gatewayInfo = builder.gatewayInfo;
             this.name = builder.name;
             this.subDomains = builder.subDomains;
+            this.subDomainsPublished = builder.subDomainsPublished;
         }
 
         public static Builder builder() {
@@ -830,12 +879,20 @@ public class HttpRoute extends TeaModel {
             return this.subDomains;
         }
 
+        /**
+         * @return subDomainsPublished
+         */
+        public Boolean getSubDomainsPublished() {
+            return this.subDomainsPublished;
+        }
+
         public static final class Builder {
             private String alias; 
             private String environmentId; 
             private GatewayInfo gatewayInfo; 
             private String name; 
             private java.util.List<SubDomains> subDomains; 
+            private Boolean subDomainsPublished; 
 
             private Builder() {
             } 
@@ -846,6 +903,7 @@ public class HttpRoute extends TeaModel {
                 this.gatewayInfo = model.gatewayInfo;
                 this.name = model.name;
                 this.subDomains = model.subDomains;
+                this.subDomainsPublished = model.subDomainsPublished;
             } 
 
             /**
@@ -890,10 +948,21 @@ public class HttpRoute extends TeaModel {
             }
 
             /**
-             * <p>The list of default second-level domain names of the environment.</p>
+             * <p>The list of default second-level domain names for the environment.</p>
              */
             public Builder subDomains(java.util.List<SubDomains> subDomains) {
                 this.subDomains = subDomains;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to show only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder subDomainsPublished(Boolean subDomainsPublished) {
+                this.subDomainsPublished = subDomainsPublished;
                 return this;
             }
 

@@ -195,7 +195,7 @@ public class ListGatewaysRequest extends Request {
         }
 
         /**
-         * <p>The keyword for full match search. The search is case-insensitive.</p>
+         * <p>The keyword for exact match search. The search is case-insensitive.</p>
          * 
          * <strong>example:</strong>
          * <p>dev</p>

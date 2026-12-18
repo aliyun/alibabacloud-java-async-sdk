@@ -102,7 +102,7 @@ public class ForceDeleteSourceRequest extends Request {
         }
 
         /**
-         * <p>The short-term confirmation token returned by the preview. This parameter is required when dryRun is set to false.</p>
+         * <p>The short-lived confirmation token returned by the preview. This parameter is required when dryRun is set to false.</p>
          * 
          * <strong>example:</strong>
          * <p>Zm9yY2UgZGVsZXRlIGRvY3VtZW50YXRpb24gdG9rZW4</p>
@@ -114,11 +114,7 @@ public class ForceDeleteSourceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform a dry run. Valid values:</p>
-         * <ul>
-         * <li>true: Preview only.</li>
-         * <li>false: The user has verified and confirmed the deletion.</li>
-         * </ul>
+         * <p>Specifies whether to run in preview mode. A value of true indicates preview only. A value of false indicates that the user has verified and confirmed the deletion.</p>
          * <p>This parameter is required.</p>
          */
         public Builder dryRun(Boolean dryRun) {

@@ -104,7 +104,7 @@ public class ChangeGatewaySpecResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Returned when the order ID can be determined, and contains the string orderId. Omitted when the transaction is accepted but the order ID cannot be determined.</p>
+         * <p>Returned when the order ID can be determined, containing the string orderId. Omitted when the transaction is accepted but the order ID cannot be determined.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;orderId&quot;:&quot;2000000000000001&quot;}</p>
@@ -115,7 +115,7 @@ public class ChangeGatewaySpecResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The specific cause returned when the call fails. This field is omitted in a successful response. The example shows the error description returned when the specified gateway does not exist.</p>
+         * <p>The specific reason returned when the call fails. This field is omitted in a successful response. The example shows the error description returned when the specified gateway does not exist.</p>
          * 
          * <strong>example:</strong>
          * <p>The specified gateway is not found.</p>

@@ -213,7 +213,7 @@ public class CreateGatewayRequest extends Request {
         } 
 
         /**
-         * <p>The billing method. This parameter is required for the Serverless edition and must be set to POSTPAY.</p>
+         * <p>The billing method. This parameter is required for Serverless instances and must be set to POSTPAY.</p>
          * 
          * <strong>example:</strong>
          * <p>POSTPAY</p>
@@ -225,15 +225,15 @@ public class CreateGatewayRequest extends Request {
         }
 
         /**
-         * <p>The gateway instance edition:</p>
+         * <p>The gateway instance edition. Valid values:</p>
          * <ul>
-         * <li><p>Standard instance: Professional</p>
+         * <li><p>Professional: Standard instance.</p>
          * </li>
-         * <li><p>Serverless: Serverless</p>
+         * <li><p>Serverless: Serverless instance.</p>
          * </li>
-         * <li><p>Multi-tenant Serverless: MultiTenantServerless</p>
+         * <li><p>MultiTenantServerless: Multi-tenant Serverless instance.</p>
          * </li>
-         * <li><p>Unknown: Unknown</p>
+         * <li><p>Unknown: Unknown.</p>
          * </li>
          * </ul>
          * 
@@ -247,7 +247,7 @@ public class CreateGatewayRequest extends Request {
         }
 
         /**
-         * <p>The operation mode for AI multi-tenant V2. The default value is ENTERPRISE. This parameter is only allowed for AI and MultiTenantServerless.</p>
+         * <p>The running mode for AI multi-tenant V2. The default value is ENTERPRISE. This parameter is only allowed for AI and MultiTenantServerless gateways.</p>
          * 
          * <strong>example:</strong>
          * <p>ENTERPRISE</p>
@@ -271,7 +271,7 @@ public class CreateGatewayRequest extends Request {
         }
 
         /**
-         * <p>The log configuration for the gateway.</p>
+         * <p>The log configuration of the gateway.</p>
          */
         public Builder logConfig(LogConfig logConfig) {
             this.putBodyParameter("logConfig", logConfig);
@@ -280,7 +280,7 @@ public class CreateGatewayRequest extends Request {
         }
 
         /**
-         * <p>The name of the gateway. This parameter is required for all editions.</p>
+         * <p>The name of the gateway. This parameter is required for all instance types.</p>
          * 
          * <strong>example:</strong>
          * <p>test-ceshi</p>
@@ -292,7 +292,7 @@ public class CreateGatewayRequest extends Request {
         }
 
         /**
-         * <p>The network access configuration. This parameter is actually required. If it is not provided, the service returns InvalidParameter.IsEmpty (400).</p>
+         * <p>The network access configuration. This parameter is required. If it is not provided, the service returns an InvalidParameter.IsEmpty (400) error.</p>
          */
         public Builder networkAccessConfig(NetworkAccessConfig networkAccessConfig) {
             this.putBodyParameter("networkAccessConfig", networkAccessConfig);
@@ -301,7 +301,7 @@ public class CreateGatewayRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The ID of the resource group to which the gateway belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-ahr5uil8raz0rq3b</p>
@@ -313,7 +313,7 @@ public class CreateGatewayRequest extends Request {
         }
 
         /**
-         * <p>The node specifications. This parameter is required for the Serverless edition.</p>
+         * <p>The node specifications. This parameter is required for Serverless instances.</p>
          * 
          * <strong>example:</strong>
          * <p>apigw.dev.x1</p>
@@ -325,7 +325,7 @@ public class CreateGatewayRequest extends Request {
         }
 
         /**
-         * <p>The list of tags.</p>
+         * <p>The list of tags for the gateway.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putBodyParameter("tag", tag);
@@ -334,7 +334,7 @@ public class CreateGatewayRequest extends Request {
         }
 
         /**
-         * <p>The ID of the VPC. This parameter is required for all editions.</p>
+         * <p>The VPC ID. This parameter is required for all instance types.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-zm0x16tomfiat1mk9f6rs</p>
@@ -346,7 +346,7 @@ public class CreateGatewayRequest extends Request {
         }
 
         /**
-         * <p>The zone configuration. This parameter is required for all editions.</p>
+         * <p>The zone configuration. This parameter is required for all instance types.</p>
          */
         public Builder zoneConfig(ZoneConfig zoneConfig) {
             this.putBodyParameter("zoneConfig", zoneConfig);
@@ -401,7 +401,7 @@ public class CreateGatewayRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable SLS.</p>
+             * <p>Specifies whether to enable SLS log collection.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -525,7 +525,7 @@ public class CreateGatewayRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the endpoint security group. This parameter is required when a multi-tenant API gateway or multi-tenant AI gateway Enterprise Edition selects private network or dual-entry access. It must be an unmanaged security group in the user VPC. Do not pass this parameter for public network requests.</p>
+             * <p>The endpoint security group ID. This parameter is required when a multi-tenant API gateway or multi-tenant AI gateway Enterprise Edition uses private network or dual-entry access. It must be an unmanaged security group in the user VPC. Do not pass this parameter for public network requests.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp1example123456789</p>
@@ -536,7 +536,7 @@ public class CreateGatewayRequest extends Request {
             }
 
             /**
-             * <p>The network access type.</p>
+             * <p>The network access type, such as Internet.</p>
              * 
              * <strong>example:</strong>
              * <p>Internet</p>
@@ -606,7 +606,7 @@ public class CreateGatewayRequest extends Request {
             } 
 
             /**
-             * <p>The tag key.</p>
+             * <p>The key of the tag.</p>
              * 
              * <strong>example:</strong>
              * <p>key</p>
@@ -617,7 +617,7 @@ public class CreateGatewayRequest extends Request {
             }
 
             /**
-             * <p>The tag value.</p>
+             * <p>The value of the tag.</p>
              * 
              * <strong>example:</strong>
              * <p>value</p>
@@ -687,7 +687,7 @@ public class CreateGatewayRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the vSwitch.</p>
+             * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-xx</p>
@@ -698,7 +698,7 @@ public class CreateGatewayRequest extends Request {
             }
 
             /**
-             * <p>The zone ID.</p>
+             * <p>The zone ID, such as cn-hangzhou-j.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-j</p>
@@ -781,7 +781,7 @@ public class CreateGatewayRequest extends Request {
             } 
 
             /**
-             * <p>The zone option.</p>
+             * <p>The zone selection method, such as Manual.</p>
              * 
              * <strong>example:</strong>
              * <p>Manual</p>
@@ -792,7 +792,7 @@ public class CreateGatewayRequest extends Request {
             }
 
             /**
-             * <p>The ID of the vSwitch.</p>
+             * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-xxx</p>

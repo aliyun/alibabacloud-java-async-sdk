@@ -161,7 +161,7 @@ public class UpdateAndAttachPolicyRequest extends Request {
         } 
 
         /**
-         * <p>The policy ID.</p>
+         * <p>The ID of the policy to update.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -174,7 +174,7 @@ public class UpdateAndAttachPolicyRequest extends Request {
         }
 
         /**
-         * <p>The list of mount point IDs.</p>
+         * <p>The IDs of the attachment points.</p>
          * <p>This parameter is required.</p>
          */
         public Builder attachResourceIds(java.util.List<String> attachResourceIds) {
@@ -184,15 +184,15 @@ public class UpdateAndAttachPolicyRequest extends Request {
         }
 
         /**
-         * <p>The mount point types supported by the policy. Valid values:</p>
+         * <p>The types of attachment points supported by the policy. Valid values:</p>
          * <ul>
-         * <li>HttpApi: HTTP API</li>
-         * <li>Operation: operation of the HTTP API</li>
-         * <li>GatewayRoute: gateway route</li>
-         * <li>GatewayService: gateway service</li>
-         * <li>GatewayServicePort: gateway service port</li>
-         * <li>Domain: gateway domain name</li>
-         * <li>Gateway: gateway</li>
+         * <li>HttpApi: HTTP API.</li>
+         * <li>Operation: Operation of an HTTP API.</li>
+         * <li>GatewayRoute: Gateway route.</li>
+         * <li>GatewayService: Gateway service.</li>
+         * <li>GatewayServicePort: Gateway service port.</li>
+         * <li>Domain: Gateway domain name.</li>
+         * <li>Gateway: Gateway.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -206,8 +206,7 @@ public class UpdateAndAttachPolicyRequest extends Request {
         }
 
         /**
-         * <p>The configuration information.
-         * JSON string.</p>
+         * <p>The configuration information. The value is a JSON string.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -220,7 +219,7 @@ public class UpdateAndAttachPolicyRequest extends Request {
         }
 
         /**
-         * <p>The policy description.</p>
+         * <p>The description of the policy.</p>
          * 
          * <strong>example:</strong>
          * <p>This is a policy description</p>
@@ -232,7 +231,7 @@ public class UpdateAndAttachPolicyRequest extends Request {
         }
 
         /**
-         * <p>The environment ID.</p>
+         * <p>The ID of the environment to which the attachment point belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>env-cq2avtllhtgja4dk5djg</p>
@@ -244,7 +243,7 @@ public class UpdateAndAttachPolicyRequest extends Request {
         }
 
         /**
-         * <p>The gateway ID.</p>
+         * <p>The ID of the gateway to which the attachment point belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-cq2avtllhtgja4dk5djg</p>
@@ -256,7 +255,7 @@ public class UpdateAndAttachPolicyRequest extends Request {
         }
 
         /**
-         * <p>The policy name.</p>
+         * <p>The name of the policy.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

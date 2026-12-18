@@ -51,6 +51,9 @@ public class HttpApiPolicyConfigs extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("semanticRouterConfig")
     private SemanticRouterConfig semanticRouterConfig;
 
+    @com.aliyun.core.annotation.NameInMap("systemParametersConfig")
+    private HttpRouteSystemParameters systemParametersConfig;
+
     @com.aliyun.core.annotation.NameInMap("type")
     private String type;
 
@@ -66,6 +69,7 @@ public class HttpApiPolicyConfigs extends TeaModel {
         this.enable = builder.enable;
         this.policyReference = builder.policyReference;
         this.semanticRouterConfig = builder.semanticRouterConfig;
+        this.systemParametersConfig = builder.systemParametersConfig;
         this.type = builder.type;
     }
 
@@ -159,6 +163,13 @@ public class HttpApiPolicyConfigs extends TeaModel {
     }
 
     /**
+     * @return systemParametersConfig
+     */
+    public HttpRouteSystemParameters getSystemParametersConfig() {
+        return this.systemParametersConfig;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -177,6 +188,7 @@ public class HttpApiPolicyConfigs extends TeaModel {
         private Boolean enable; 
         private HttpApiPolicyReference policyReference; 
         private SemanticRouterConfig semanticRouterConfig; 
+        private HttpRouteSystemParameters systemParametersConfig; 
         private String type; 
 
         private Builder() {
@@ -194,11 +206,12 @@ public class HttpApiPolicyConfigs extends TeaModel {
             this.enable = model.enable;
             this.policyReference = model.policyReference;
             this.semanticRouterConfig = model.semanticRouterConfig;
+            this.systemParametersConfig = model.systemParametersConfig;
             this.type = model.type;
         } 
 
         /**
-         * <p>The optional configuration object used exclusively for the AiBasicGuardrail policy, which is at the same level as the enable parameter of the policy item. The display field is a read-only display qualification. The responseEnabled field controls Detection and Response, and the responseMode field only processes async. If an update omits response fields or the configuration object, the saved values are retained. If no saved values exist, Detection and Response is enabled by default and no response pattern is declared. To only enable or disable protection, modify the outer enable parameter and retain other required API parameters. You do not need to resubmit this object.</p>
+         * <p>The optional configuration object used only for the AiBasicGuardrail policy. This object is at the same level as the enable field of the policy item. The display field indicates read-only display eligibility. The responseEnabled field controls response detection, and the responseMode field only processes asynchronous requests. If an update omits the response fields or the configuration object, the saved values are retained. If no saved values exist, Detection and Response is enabled by default and no response pattern is declared. To only enable or disable protection, modify the outer enable field and retain other required API parameters. You do not need to pass this object.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;responseEnabled&quot;:true}</p>
@@ -276,7 +289,7 @@ public class HttpApiPolicyConfigs extends TeaModel {
         }
 
         /**
-         * <p>The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for ModelAPI AiTokenRateLimit. This reference must be stripped before persistence in the write path and is not used as a bind or unbind instruction.</p>
+         * <p>The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for ModelAPI AiTokenRateLimit. This reference must be removed before the write path is persisted and must not be used as a bind or unbind instruction.</p>
          */
         public Builder policyReference(HttpApiPolicyReference policyReference) {
             this.policyReference = policyReference;
@@ -288,6 +301,14 @@ public class HttpApiPolicyConfigs extends TeaModel {
          */
         public Builder semanticRouterConfig(SemanticRouterConfig semanticRouterConfig) {
             this.semanticRouterConfig = semanticRouterConfig;
+            return this;
+        }
+
+        /**
+         * <p>The SystemParameters policy used only for standard HTTP routes of the dedicated gateway in the Professional Edition. You must provide the configuration object when the policy is enabled and can omit it when the policy is disabled. The policy takes effect when the route is published.</p>
+         */
+        public Builder systemParametersConfig(HttpRouteSystemParameters systemParametersConfig) {
+            this.systemParametersConfig = systemParametersConfig;
             return this;
         }
 

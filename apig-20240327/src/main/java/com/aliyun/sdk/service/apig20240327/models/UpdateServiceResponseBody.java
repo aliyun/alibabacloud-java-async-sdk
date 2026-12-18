@@ -80,7 +80,7 @@ public class UpdateServiceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response status code.</p>
+         * <p>The response status code. Ok is returned when the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -91,7 +91,7 @@ public class UpdateServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The response message, which describes the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -102,7 +102,7 @@ public class UpdateServiceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The request ID, which is used to track the call.</p>
          * 
          * <strong>example:</strong>
          * <p>B725275B-50C6-5A49-A9FD-F0332FCB3351</p>

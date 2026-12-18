@@ -20,6 +20,9 @@ public class UpdateNetworkAccessResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("code")
     private String code;
 
+    @com.aliyun.core.annotation.NameInMap("data")
+    private Data data;
+
     @com.aliyun.core.annotation.NameInMap("message")
     private String message;
 
@@ -28,6 +31,7 @@ public class UpdateNetworkAccessResponseBody extends TeaModel {
 
     private UpdateNetworkAccessResponseBody(Builder builder) {
         this.code = builder.code;
+        this.data = builder.data;
         this.message = builder.message;
         this.requestId = builder.requestId;
     }
@@ -52,6 +56,13 @@ public class UpdateNetworkAccessResponseBody extends TeaModel {
     }
 
     /**
+     * @return data
+     */
+    public Data getData() {
+        return this.data;
+    }
+
+    /**
      * @return message
      */
     public String getMessage() {
@@ -67,6 +78,7 @@ public class UpdateNetworkAccessResponseBody extends TeaModel {
 
     public static final class Builder {
         private String code; 
+        private Data data; 
         private String message; 
         private String requestId; 
 
@@ -75,6 +87,7 @@ public class UpdateNetworkAccessResponseBody extends TeaModel {
 
         private Builder(UpdateNetworkAccessResponseBody model) {
             this.code = model.code;
+            this.data = model.data;
             this.message = model.message;
             this.requestId = model.requestId;
         } 
@@ -87,6 +100,14 @@ public class UpdateNetworkAccessResponseBody extends TeaModel {
          */
         public Builder code(String code) {
             this.code = code;
+            return this;
+        }
+
+        /**
+         * <p>The change result of the multi-tenant gateway. A successful request only indicates that the request is accepted or the original operation is returned. Check whether the summary status is Succeeded to confirm completion. The original response is retained for common gateways.</p>
+         */
+        public Builder data(Data data) {
+            this.data = data;
             return this;
         }
 
@@ -118,4 +139,58 @@ public class UpdateNetworkAccessResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link UpdateNetworkAccessResponseBody} extends {@link TeaModel}
+     *
+     * <p>UpdateNetworkAccessResponseBody</p>
+     */
+    public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("networkAccessOperation")
+        private GatewayNetworkAccessOperation networkAccessOperation;
+
+        private Data(Builder builder) {
+            this.networkAccessOperation = builder.networkAccessOperation;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Data create() {
+            return builder().build();
+        }
+
+        /**
+         * @return networkAccessOperation
+         */
+        public GatewayNetworkAccessOperation getNetworkAccessOperation() {
+            return this.networkAccessOperation;
+        }
+
+        public static final class Builder {
+            private GatewayNetworkAccessOperation networkAccessOperation; 
+
+            private Builder() {
+            } 
+
+            private Builder(Data model) {
+                this.networkAccessOperation = model.networkAccessOperation;
+            } 
+
+            /**
+             * networkAccessOperation.
+             */
+            public Builder networkAccessOperation(GatewayNetworkAccessOperation networkAccessOperation) {
+                this.networkAccessOperation = networkAccessOperation;
+                return this;
+            }
+
+            public Data build() {
+                return new Data(this);
+            } 
+
+        } 
+
+    }
 }

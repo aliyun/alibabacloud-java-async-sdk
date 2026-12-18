@@ -123,7 +123,7 @@ public class GetHttpApiOperationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>B725275B-50C6-5A49-A9FD-F0332FCB3351</p>

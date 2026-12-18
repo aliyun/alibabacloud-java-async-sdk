@@ -93,7 +93,7 @@ public class CreateSourceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response status code.</p>
+         * <p>The response status code. A value of Ok is returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -104,7 +104,7 @@ public class CreateSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response data.</p>
+         * <p>The response data that contains the ID of the newly created source.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -112,7 +112,7 @@ public class CreateSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The response message that describes the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -123,7 +123,7 @@ public class CreateSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The request ID used to track the call.</p>
          * 
          * <strong>example:</strong>
          * <p>393E2630-DBE7-5221-AB35-9E740675491A</p>
@@ -179,7 +179,7 @@ public class CreateSourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The source ID.</p>
+             * <p>The ID of the newly created source.</p>
              * 
              * <strong>example:</strong>
              * <p>src-crdddallhtgt***</p>

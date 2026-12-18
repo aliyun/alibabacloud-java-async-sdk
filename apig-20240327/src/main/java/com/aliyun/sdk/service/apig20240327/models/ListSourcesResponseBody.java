@@ -93,7 +93,7 @@ public class ListSourcesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response status code.</p>
+         * <p>The response status code. Ok is returned when the request succeeds.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -104,7 +104,7 @@ public class ListSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response data.</p>
+         * <p>The response data, which includes pagination information and the list of sources.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -112,7 +112,7 @@ public class ListSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The response message that describes the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -123,7 +123,7 @@ public class ListSourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request used to track the call.</p>
          * 
          * <strong>example:</strong>
          * <p>8FA9BB94-915B-5299-A694-49FCC7F5DD00</p>
@@ -458,7 +458,7 @@ public class ListSourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The reason for the association status</p>
+             * <p>The reason for the association status of the source.</p>
              * 
              * <strong>example:</strong>
              * <p>Association completed</p>
@@ -469,7 +469,7 @@ public class ListSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The association status of the source</p>
+             * <p>The association status of the source.</p>
              * 
              * <strong>example:</strong>
              * <p>ASSOCIATED</p>
@@ -499,7 +499,7 @@ public class ListSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Container Service source information.</p>
+             * <p>The information about the Container Service source.</p>
              */
             public Builder k8sSourceInfo(K8sSourceInfo k8sSourceInfo) {
                 this.k8sSourceInfo = k8sSourceInfo;
@@ -507,7 +507,7 @@ public class ListSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The MSE Nacos source information.</p>
+             * <p>The information about the MSE Nacos source.</p>
              */
             public Builder nacosSourceInfo(NacosSourceInfo nacosSourceInfo) {
                 this.nacosSourceInfo = nacosSourceInfo;
@@ -526,10 +526,10 @@ public class ListSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group.</p>
+             * <p>The ID of the resource group to which the source belongs.</p>
              * 
              * <strong>example:</strong>
-             * <p>rg-xxxx</p>
+             * <p>rg-aekzq6bzz5uyg2q</p>
              */
             public Builder resourceGroupId(String resourceGroupId) {
                 this.resourceGroupId = resourceGroupId;
@@ -537,7 +537,7 @@ public class ListSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source ID.</p>
+             * <p>The ID of the source, which uniquely identifies the source in the gateway.</p>
              * 
              * <strong>example:</strong>
              * <p>src-crdddallhtgtria***</p>
@@ -644,7 +644,7 @@ public class ListSourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of sources.</p>
+             * <p>The list of sources on the current page.</p>
              */
             public Builder items(java.util.List<Items> items) {
                 this.items = items;
@@ -652,7 +652,7 @@ public class ListSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number.</p>
+             * <p>The current page number. Pages start from 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -663,7 +663,7 @@ public class ListSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries per page.</p>
+             * <p>The number of sources returned per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -674,7 +674,7 @@ public class ListSourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries.</p>
+             * <p>The total number of sources that meet the query conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

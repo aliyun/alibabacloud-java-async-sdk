@@ -310,8 +310,8 @@ public class GetGatewayResponseBody extends TeaModel {
             /**
              * <p>The protocol. Valid values:</p>
              * <ul>
-             * <li>TCP: TCP.</li>
-             * <li>UDP: UDP.</li>
+             * <li>TCP</li>
+             * <li>UDP</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -540,7 +540,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the address is the default ingress address for the gateway.</p>
+             * <p>Indicates whether the ingress address is the default ingress address of the gateway.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -578,7 +578,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The load balancing provisioning pattern for the gateway. Valid values:</p>
+             * <p>The load balancing provision mode of the gateway. Valid values:</p>
              * <ul>
              * <li>Managed: Managed by Cloud-native API Gateway.</li>
              * </ul>
@@ -592,7 +592,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of listened ports.</p>
+             * <p>The list of listener ports.</p>
              */
             public Builder ports(java.util.List<Ports> ports) {
                 this.ports = ports;
@@ -600,7 +600,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the load balancing. Valid values:</p>
+             * <p>The load balancing status. Valid values:</p>
              * <ul>
              * <li>Ready: Active.</li>
              * <li>NotCreate: Not associated with an instance.</li>
@@ -617,8 +617,8 @@ public class GetGatewayResponseBody extends TeaModel {
             /**
              * <p>The load balancing type. Valid values:</p>
              * <ul>
-             * <li>NLB: Network Load Balancer (NLB).</li>
-             * <li>CLB: Classic Load Balancer.</li>
+             * <li>NLB: Network Load Balancing.</li>
+             * <li>CLB: Classic load balancing.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -689,7 +689,7 @@ public class GetGatewayResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The O&amp;M end time in HH:mm format.</p>
+             * <p>The O&amp;M end time in the HH:mm format.</p>
              * 
              * <strong>example:</strong>
              * <p>06:00</p>
@@ -700,7 +700,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The O&amp;M start time in HH:mm format.</p>
+             * <p>The O&amp;M start time in the HH:mm format.</p>
              * 
              * <strong>example:</strong>
              * <p>02:00</p>
@@ -770,7 +770,7 @@ public class GetGatewayResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the security group configured for the internal endpoint. The security group belongs to the VPC selected by the user and is an unmanaged security group.</p>
+             * <p>The ID of the security group configured for the private endpoint. The security group belongs to the VPC selected by the user and is an unmanaged security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp1example123456789</p>
@@ -783,8 +783,8 @@ public class GetGatewayResponseBody extends TeaModel {
             /**
              * <p>The access endpoint type of the gateway. Valid values:</p>
              * <ul>
-             * <li>Intranet: Internal endpoint only.</li>
-             * <li>InternetAndIntranet: Internet and internal endpoints.</li>
+             * <li>Intranet: Private endpoint only.</li>
+             * <li>InternetAndIntranet: Public and private endpoints.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -866,7 +866,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone ID of the private endpoint.</p>
+             * <p>The ID of the zone where the private endpoint resides.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-h</p>
@@ -1053,7 +1053,7 @@ public class GetGatewayResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The connection status between the internal endpoint and the endpoint service. A value of Connected indicates that the endpoint is connected.</p>
+             * <p>The connection status between the private endpoint and the endpoint service. A value of Connected indicates that the endpoint is connected.</p>
              * 
              * <strong>example:</strong>
              * <p>Connected</p>
@@ -1064,7 +1064,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The access domain name of the internal endpoint, which can be used to access the gateway from the user VPC.</p>
+             * <p>The access domain name of the private endpoint, which can be used to access the gateway from within the user VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>ep-bp1example123456789.epsrv-bp1example123456789.cn-hangzhou.privatelink.aliyuncs.com</p>
@@ -1075,7 +1075,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The internal endpoint ID.</p>
+             * <p>The ID of the private endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>ep-bp1example123456789</p>
@@ -1086,7 +1086,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the security group configured for the internal endpoint.</p>
+             * <p>The ID of the security group configured for the private endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp1example123456789</p>
@@ -1097,7 +1097,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the internal endpoint. A value of Active indicates that the endpoint is available.</p>
+             * <p>The status of the private endpoint. A value of Active indicates that the endpoint is available.</p>
              * 
              * <strong>example:</strong>
              * <p>Active</p>
@@ -1108,7 +1108,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error code of the most recent fault that occurred during the creation or delete procedure of the private network ingress. This parameter is not returned if no error message is available.</p>
+             * <p>The error code of the most recent error that occurred during the process to create or delete the private access. This field is not returned if no error message is available.</p>
              * 
              * <strong>example:</strong>
              * <p>Forbidden.RAM</p>
@@ -1119,7 +1119,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the most recent fault that occurred during the creation or delete procedure of the private network ingress. You can use this description along with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.</p>
+             * <p>The description of the most recent error that occurred during the process to create or delete the private access. You can use this description together with the error code to locate the issue. This field is not returned if no error message is available.</p>
              * 
              * <strong>example:</strong>
              * <p>private ingress CheckProductOpen failed (Forbidden.RAM)</p>
@@ -1130,7 +1130,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the system last retrieved the status of the private endpoint. The time is in RFC 3339 format. This parameter is not returned if the status has not been retrieved.</p>
+             * <p>The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format. This field is not returned if the status has not been obtained.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-02T10:00:00Z</p>
@@ -1141,7 +1141,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint is created and its release is not confirmed. A value of false indicates that no charge prompt is available. Actual charges are subject to the bill.</p>
+             * <p>Specifies whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. The actual charges are subject to the bill.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1230,7 +1230,7 @@ public class GetGatewayResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the security group.</p>
+             * <p>The security group name.</p>
              * 
              * <strong>example:</strong>
              * <p>APIG-sg-gw-cq7ke5ll***</p>
@@ -1241,7 +1241,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp16tafq9***</p>
@@ -1392,7 +1392,7 @@ public class GetGatewayResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the vSwitch.</p>
+             * <p>The vSwitch name.</p>
              * 
              * <strong>example:</strong>
              * <p>Hangzhou VPC vSwitch</p>
@@ -1403,7 +1403,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the vSwitch.</p>
+             * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp1c7ggkj***</p>
@@ -1473,7 +1473,7 @@ public class GetGatewayResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the VPC.</p>
+             * <p>The VPC name.</p>
              * 
              * <strong>example:</strong>
              * <p>Hangzhou VPC</p>
@@ -1484,7 +1484,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-bp1llj52lvj6xc***</p>
@@ -1554,7 +1554,7 @@ public class GetGatewayResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the vSwitch.</p>
+             * <p>The vSwitch name.</p>
              * 
              * <strong>example:</strong>
              * <p>Hangzhou VPC vSwitch</p>
@@ -1565,7 +1565,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the vSwitch.</p>
+             * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp1c7ggkj***</p>
@@ -1648,7 +1648,7 @@ public class GetGatewayResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the zone.</p>
+             * <p>The zone name.</p>
              * 
              * <strong>example:</strong>
              * <p>Hangzhou Zone E</p>
@@ -1736,6 +1736,12 @@ public class GetGatewayResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("networkAccessConfig")
         private NetworkAccessConfig networkAccessConfig;
 
+        @com.aliyun.core.annotation.NameInMap("networkAccessMutationEnabled")
+        private Boolean networkAccessMutationEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("networkAccessOperation")
+        private GatewayNetworkAccessOperation networkAccessOperation;
+
         @com.aliyun.core.annotation.NameInMap("privateLink")
         private PrivateLink privateLink;
 
@@ -1797,6 +1803,8 @@ public class GetGatewayResponseBody extends TeaModel {
             this.maintenancePeriod = builder.maintenancePeriod;
             this.name = builder.name;
             this.networkAccessConfig = builder.networkAccessConfig;
+            this.networkAccessMutationEnabled = builder.networkAccessMutationEnabled;
+            this.networkAccessOperation = builder.networkAccessOperation;
             this.privateLink = builder.privateLink;
             this.replicas = builder.replicas;
             this.resourceGroupId = builder.resourceGroupId;
@@ -1928,6 +1936,20 @@ public class GetGatewayResponseBody extends TeaModel {
         }
 
         /**
+         * @return networkAccessMutationEnabled
+         */
+        public Boolean getNetworkAccessMutationEnabled() {
+            return this.networkAccessMutationEnabled;
+        }
+
+        /**
+         * @return networkAccessOperation
+         */
+        public GatewayNetworkAccessOperation getNetworkAccessOperation() {
+            return this.networkAccessOperation;
+        }
+
+        /**
          * @return privateLink
          */
         public PrivateLink getPrivateLink() {
@@ -2048,6 +2070,8 @@ public class GetGatewayResponseBody extends TeaModel {
             private MaintenancePeriod maintenancePeriod; 
             private String name; 
             private NetworkAccessConfig networkAccessConfig; 
+            private Boolean networkAccessMutationEnabled; 
+            private GatewayNetworkAccessOperation networkAccessOperation; 
             private PrivateLink privateLink; 
             private String replicas; 
             private String resourceGroupId; 
@@ -2083,6 +2107,8 @@ public class GetGatewayResponseBody extends TeaModel {
                 this.maintenancePeriod = model.maintenancePeriod;
                 this.name = model.name;
                 this.networkAccessConfig = model.networkAccessConfig;
+                this.networkAccessMutationEnabled = model.networkAccessMutationEnabled;
+                this.networkAccessOperation = model.networkAccessOperation;
                 this.privateLink = model.privateLink;
                 this.replicas = model.replicas;
                 this.resourceGroupId = model.resourceGroupId;
@@ -2103,8 +2129,8 @@ public class GetGatewayResponseBody extends TeaModel {
             /**
              * <p>The billing method. Valid values:</p>
              * <ul>
-             * <li>POSTPAY: Pay-as-you-go.</li>
-             * <li>PREPAY: Subscription.</li>
+             * <li>POSTPAY: pay-as-you-go.</li>
+             * <li>PREPAY: subscription.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2118,7 +2144,7 @@ public class GetGatewayResponseBody extends TeaModel {
             /**
              * <p>The source from which the gateway was created. Valid values:</p>
              * <ul>
-             * <li>Console: The console.</li>
+             * <li>Console: Alibaba Cloud Management Console.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2141,7 +2167,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or a missing value indicates that the status is unknown. This parameter is for query and display purposes only.</p>
+             * <p>Specifies whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or an empty value indicates that the status is unknown. This field is for query and display purposes only.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -2160,7 +2186,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration timestamp for subscription instances. Unit: milliseconds.</p>
+             * <p>The expiration timestamp for subscription resources. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1719386834548</p>
@@ -2171,10 +2197,12 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The gateway edition. Valid values:</p>
+             * <p>The gateway instance edition. Valid values:</p>
              * <ul>
-             * <li>Professional: Professional instance.</li>
-             * <li>Serverless: Serverless instance.</li>
+             * <li><p>Professional: Professional instance.</p>
+             * </li>
+             * <li><p>Serverless: Serverless instance.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2186,7 +2214,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The gateway ID.</p>
+             * <p>The ID of the gateway.</p>
              * 
              * <strong>example:</strong>
              * <p>gw-cq2vundlhtg***</p>
@@ -2197,7 +2225,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The AI multi-tenant V2 operation mode. The default value is ENTERPRISE. This parameter is allowed only for AI and MultiTenantServerless.</p>
+             * <p>The AI multi-tenant V2 running mode. Default value: ENTERPRISE. This parameter is allowed only for AI + MultiTenantServerless.</p>
              * 
              * <strong>example:</strong>
              * <p>STANDARD</p>
@@ -2234,7 +2262,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of ingress addresses for the gateway.</p>
+             * <p>The list of gateway ingress addresses.</p>
              */
             public Builder loadBalancers(java.util.List<LoadBalancers> loadBalancers) {
                 this.loadBalancers = loadBalancers;
@@ -2250,7 +2278,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The gateway name.</p>
+             * <p>The name of the gateway.</p>
              * 
              * <strong>example:</strong>
              * <p>itemcenter-gateway</p>
@@ -2261,10 +2289,26 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network access configuration of the gateway, including the access endpoint type and the security group used by the internal endpoint. This parameter is returned only when the gateway is configured with an internal endpoint.</p>
+             * <p>The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This field is returned only when a private endpoint is configured for the gateway.</p>
              */
             public Builder networkAccessConfig(NetworkAccessConfig networkAccessConfig) {
                 this.networkAccessConfig = networkAccessConfig;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether new network access changes can be submitted for the current region and instance. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored by using the original identity.</p>
+             */
+            public Builder networkAccessMutationEnabled(Boolean networkAccessMutationEnabled) {
+                this.networkAccessMutationEnabled = networkAccessMutationEnabled;
+                return this;
+            }
+
+            /**
+             * <p>The summary of the current or most recent network access change. This field is not returned if no changes have been executed.</p>
+             */
+            public Builder networkAccessOperation(GatewayNetworkAccessOperation networkAccessOperation) {
+                this.networkAccessOperation = networkAccessOperation;
                 return this;
             }
 
@@ -2321,7 +2365,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The gateway status. Valid values:</p>
+             * <p>The status of the gateway. Valid values:</p>
              * <ul>
              * <li>Running: The gateway is running.</li>
              * <li>Creating: The gateway is being created.</li>
@@ -2359,7 +2403,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The target version of the gateway. You can upgrade the gateway if this value is different from the current version.</p>
+             * <p>The target version of the gateway. If this value is different from the current version, you can upgrade the gateway.</p>
              * 
              * <strong>example:</strong>
              * <p>2.0.2</p>

@@ -104,7 +104,7 @@ public class GetHttpApiRouteResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The route details.</p>
+         * <p>The route details data.</p>
          */
         public Builder data(HttpRoute data) {
             this.data = data;

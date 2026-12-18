@@ -60,7 +60,7 @@ public class GetGatewayWebsocketUsageRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the dedicated Professional AI gateway that you have permissions to access in the current region.</p>
+         * <p>The ID of the gateway.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

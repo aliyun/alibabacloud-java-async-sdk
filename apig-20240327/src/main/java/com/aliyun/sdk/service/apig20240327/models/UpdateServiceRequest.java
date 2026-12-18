@@ -269,7 +269,7 @@ public class UpdateServiceRequest extends Request {
         } 
 
         /**
-         * <p>The service ID.</p>
+         * <p>The ID of the service to update.</p>
          * 
          * <strong>example:</strong>
          * <p>svc-cr6pk4tlhtgm58e***</p>
@@ -299,7 +299,7 @@ public class UpdateServiceRequest extends Request {
         }
 
         /**
-         * <p>The AI service configuration.</p>
+         * <p>The configuration information of the AI service.</p>
          */
         public Builder aiServiceConfig(AiServiceConfig aiServiceConfig) {
             this.putBodyParameter("aiServiceConfig", aiServiceConfig);
@@ -308,7 +308,7 @@ public class UpdateServiceRequest extends Request {
         }
 
         /**
-         * <p>Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision. The order of the remaining keys is preserved, and at least one key must be retained.</p>
+         * <p>The index of the custom upstream API key to remove from the current configuration. The index starts from 1. You must pass expectedConfigRevision. The order of the remaining keys is retained, and at least one key must be retained.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -320,7 +320,7 @@ public class UpdateServiceRequest extends Request {
         }
 
         /**
-         * <p>The list of KMS reference names to append. This parameter is only available in Reference mode. KMS content is not read.</p>
+         * <p>The list of Key Management Service (KMS) reference names to append. This parameter is only available in Reference mode. The KMS content is not read.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;my-kms-ref&quot;]</p>
@@ -332,10 +332,10 @@ public class UpdateServiceRequest extends Request {
         }
 
         /**
-         * <p>The list of API keys to append. This parameter is only available in Custom API Key mode for AI services. It must be used with fully masked apiKeys or omitted apiKeys. Existing keys are not read or returned.</p>
+         * <p>The list of API keys to append. This parameter is only available in the Custom API Key mode for AI services. It must be used with fully masked apiKeys or omitted apiKeys. Existing keys are not read or returned.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;sk-xxxxxxxx&quot;]</p>
+         * <p>[&quot;sk-example-for-documentation&quot;]</p>
          */
         public Builder apiKeysToAdd(java.util.List<String> apiKeysToAdd) {
             this.putBodyParameter("apiKeysToAdd", apiKeysToAdd);
@@ -353,7 +353,7 @@ public class UpdateServiceRequest extends Request {
         }
 
         /**
-         * <p>The conditional update version for the AI service. If not specified, the call is compatible with earlier versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.</p>
+         * <p>The conditional update version for AI services. If this parameter is not passed, it is compatible with legacy calls. If the version changes, Conflict.ServiceConfigurationChanged is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>7e4f52a9b0c34d16a268e913f5c2087b</p>
@@ -374,7 +374,7 @@ public class UpdateServiceRequest extends Request {
         }
 
         /**
-         * <p>The health check threshold.</p>
+         * <p>The panic threshold for health checks. When the proportion of healthy nodes is higher than this threshold, requests are sent only to healthy nodes. When the proportion is lower than or equal to this threshold, health checks are effectively disabled, and requests are sent to all nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -386,7 +386,7 @@ public class UpdateServiceRequest extends Request {
         }
 
         /**
-         * <p>The model provider ID.</p>
+         * <p>The ID of the model provider.</p>
          * 
          * <strong>example:</strong>
          * <p>mp-xxx****</p>
@@ -407,7 +407,7 @@ public class UpdateServiceRequest extends Request {
         }
 
         /**
-         * <p>The port information.</p>
+         * <p>The list of ports listened to by the service.</p>
          */
         public Builder ports(java.util.List<Ports> ports) {
             this.putBodyParameter("ports", ports);
@@ -416,7 +416,7 @@ public class UpdateServiceRequest extends Request {
         }
 
         /**
-         * <p>The protocol of the service.</p>
+         * <p>The protocol type of the service, such as HTTP.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP</p>
@@ -598,7 +598,7 @@ public class UpdateServiceRequest extends Request {
             }
 
             /**
-             * <p>The list of normal HTTP status codes returned by requests. This parameter is required when the protocol is HTTP.</p>
+             * <p>The list of normal HTTP status codes returned in responses. This parameter is required when the protocol is HTTP.</p>
              */
             public Builder expectedStatuses(java.util.List<String> expectedStatuses) {
                 this.expectedStatuses = expectedStatuses;
@@ -650,7 +650,7 @@ public class UpdateServiceRequest extends Request {
             }
 
             /**
-             * <p>The protocol for health checks.</p>
+             * <p>The protocol used for health checks.</p>
              * 
              * <strong>example:</strong>
              * <p>HTTP</p>
@@ -781,7 +781,7 @@ public class UpdateServiceRequest extends Request {
             } 
 
             /**
-             * <p>The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where k starts at 1. The isolation time increases with each ejection (k increases by 1) and gradually decreases if consecutive health checks are normal (k decreases by 1).</p>
+             * <p>The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k * base_ejection_time, where the initial value of k is 1. The isolation time is extended each time the node is ejected by incrementing k by 1. If consecutive health checks are normal, the isolation time is gradually reduced by decrementing k by 1.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -804,8 +804,8 @@ public class UpdateServiceRequest extends Request {
 
             /**
              * <p>The panic threshold.</p>
-             * <p>When the proportion of healthy nodes in the service is greater than the panic threshold, health checks take effect normally. Requests are sent only to healthy nodes and not to ejected nodes.
-             * When the proportion of healthy nodes in the service is less than or equal to the panic threshold, health checks are effectively disabled. Requests are sent to all nodes, including ejected nodes.</p>
+             * <p>When the proportion of healthy nodes in the service is greater than the panic threshold, health checks take effect normally, and requests are sent only to healthy nodes, not to ejected nodes.
+             * When the proportion of healthy nodes in the service is less than or equal to the panic threshold, health checks are effectively disabled, and requests are sent to all nodes, including ejected nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -816,7 +816,7 @@ public class UpdateServiceRequest extends Request {
             }
 
             /**
-             * <p>The failure rate threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.</p>
+             * <p>The failure percentage threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -827,7 +827,7 @@ public class UpdateServiceRequest extends Request {
             }
 
             /**
-             * <p>The detection interval.</p>
+             * <p>The interval for outlier detection. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -910,7 +910,7 @@ public class UpdateServiceRequest extends Request {
             } 
 
             /**
-             * <p>The port name.</p>
+             * <p>The name of the service port.</p>
              * 
              * <strong>example:</strong>
              * <p>catalog</p>
@@ -921,7 +921,7 @@ public class UpdateServiceRequest extends Request {
             }
 
             /**
-             * <p>The port number.</p>
+             * <p>The port number listened to by the service.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -932,7 +932,7 @@ public class UpdateServiceRequest extends Request {
             }
 
             /**
-             * <p>The protocol.</p>
+             * <p>The protocol used by the port, such as TCP or UDP.</p>
              * 
              * <strong>example:</strong>
              * <p>TCP|UDP</p>

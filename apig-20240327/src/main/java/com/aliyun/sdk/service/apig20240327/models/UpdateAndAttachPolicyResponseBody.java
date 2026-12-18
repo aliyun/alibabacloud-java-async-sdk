@@ -80,7 +80,7 @@ public class UpdateAndAttachPolicyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code.</p>
+         * <p>The response code. Ok is returned if the request succeeds.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -91,7 +91,7 @@ public class UpdateAndAttachPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The response message, which describes the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>

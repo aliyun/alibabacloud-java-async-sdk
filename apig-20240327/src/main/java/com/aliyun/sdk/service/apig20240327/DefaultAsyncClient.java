@@ -299,7 +299,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\n\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.</p>
+     * <p>Submits an order to upgrade or downgrade a running dedicated API gateway. Both pay-as-you-go and subscription billing methods are supported. Before you call this operation, make sure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to subsequent unit prices.
+     * Each call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order in the Order Center by gateway instance and submission time first, and retry only after confirming that no order was generated. Call GetGateway until the target specification is returned and the gateway status is Running to confirm that the specification change has taken effect.</p>
      * 
      * @param request the request parameters of ChangeGatewaySpec  ChangeGatewaySpecRequest
      * @return ChangeGatewaySpecResponse
@@ -504,11 +505,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+     * <p>Prerequisites: Before creating a consumer authorization rule, you must prepare resources according to the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
      * Gateway instance (CreateGateway → gatewayId, gw- prefix)
      * Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
      * HTTP API (CreateHttpApi → httpApiId, api- prefix)
-     * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+     * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3; then call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
      * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)</p>
      * 
      * @param request the request parameters of CreateConsumerAuthorizationRules  CreateConsumerAuthorizationRulesRequest
@@ -602,6 +603,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a cloud-native API gateway instance. You can specify the instance edition, gateway type, node specifications, network access configuration, zones, and log configuration.</p>
+     * 
      * @param request the request parameters of CreateGateway  CreateGatewayRequest
      * @return CreateGatewayResponse
      */
@@ -1074,7 +1078,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before creating a source, you must prepare the dependent resources for the source. For the K8S type, an existing ACK container service cluster is required. You can invoke ListK8sClusterSources to query active clusters. For the MSE_NACOS type, an existing MSE Nacos instance is required. You can invoke ListMseNacosSources to query active instances.</p>
+     * <p>Before you create a source, prepare the dependent resources for the source. For the K8S type, an existing Container Service for Kubernetes (ACK) cluster is required. You can call ListK8sClusterSources to query available clusters. For the MSE_NACOS type, an existing Microservices Engine (MSE) Nacos instance is required. You can call ListMseNacosSources to query available instances.</p>
      * 
      * @param request the request parameters of CreateSource  CreateSourceRequest
      * @return CreateSourceResponse
@@ -1317,6 +1321,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Deletes a specified HTTP API. You can use the dryRun parameter to perform a dry run for deletion admission and use the clientToken parameter to ensure idempotence.</p>
+     * 
      * @param request the request parameters of DeleteHttpApi  DeleteHttpApiRequest
      * @return DeleteHttpApiResponse
      */
@@ -1804,7 +1811,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.</p>
+     * <p>First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. To invoke this operation, you must have the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.</p>
      * 
      * @param request the request parameters of ForceDeleteSource  ForceDeleteSourceRequest
      * @return ForceDeleteSourceResponse
@@ -1860,6 +1867,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the details of a specified AI model source, including the associated gateway, model provider, call name prefix, and number of models.</p>
+     * 
      * @param request the request parameters of GetAiModelSource  GetAiModelSourceRequest
      * @return GetAiModelSourceResponse
      */
@@ -1986,6 +1996,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the details of a specified consumer, including the name, description, enabled status, validity period, identity authentication configuration, and associated consumer groups.</p>
+     * 
      * @param request the request parameters of GetConsumer  GetConsumerRequest
      * @return GetConsumerResponse
      */
@@ -2004,6 +2017,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the access overview of a specified consumer, including access details across dimensions such as gateways, resources, models, and quotas.</p>
+     * 
      * @param request the request parameters of GetConsumerAccessOverview  GetConsumerAccessOverviewRequest
      * @return GetConsumerAccessOverviewResponse
      */
@@ -2316,7 +2332,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</p>
+     * <p>Retrieves the Redis summary for the current half-open period of the configured metering policy for the dedicated Professional AI gateway of the current user. Only the total number of instances is supported. Time ranges, models, connections, or SLS destination filters are not accepted. A value of false for data_present indicates that no period data is available, and the value is not padded with zeros.</p>
      * 
      * @param request the request parameters of GetGatewayWebsocketUsage  GetGatewayWebsocketUsageRequest
      * @return GetGatewayWebsocketUsageResponse
@@ -2372,6 +2388,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Retrieves the details of a specified HTTP API, including basic information and configurations.</p>
+     * 
      * @param request the request parameters of GetHttpApi  GetHttpApiRequest
      * @return GetHttpApiResponse
      */
@@ -3410,6 +3429,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the attribute parameter settings of a specified gateway and returns the configuration information of each parameter, such as the name, type, current value, and value range.</p>
+     * 
      * @param request the request parameters of ListGatewayFeatures  ListGatewayFeaturesRequest
      * @return ListGatewayFeaturesResponse
      */
@@ -3560,6 +3582,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.</p>
+     * 
      * @param request the request parameters of ListHttpApiOperations  ListHttpApiOperationsRequest
      * @return ListHttpApiOperationsResponse
      */
@@ -3836,6 +3861,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the list of Codeup organizations and the repositories under each organization for the current user, allowing custom plug-ins to select a hosted repository.</p>
+     * 
      * @param request the request parameters of ListPluginRepositories  ListPluginRepositoriesRequest
      * @return ListPluginRepositoriesResponse
      */
@@ -3890,6 +3918,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. The response includes pagination information.</p>
+     * 
      * @param request the request parameters of ListPolicies  ListPoliciesRequest
      * @return ListPoliciesResponse
      */
@@ -4151,6 +4182,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the list of sources under a specified gateway. Supports filtering by source type and resource group, and returns pagination information and the association status of the sources.</p>
+     * 
      * @param request the request parameters of ListSources  ListSourcesRequest
      * @return ListSourcesResponse
      */
@@ -4736,6 +4770,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Updates the name, description, and configuration of a specified policy, and attaches the policy to specified resources.</p>
+     * 
      * @param request the request parameters of UpdateAndAttachPolicy  UpdateAndAttachPolicyRequest
      * @return UpdateAndAttachPolicyResponse
      */
@@ -5106,6 +5143,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Updates the configurations of a specified HTTP API route, such as matching rules, backend services, domain names, and route-level policies.</p>
+     * 
      * @param request the request parameters of UpdateHttpApiRoute  UpdateHttpApiRouteRequest
      * @return UpdateHttpApiRouteResponse
      */
@@ -5181,6 +5221,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Updates the configuration of a specified model API, including the name, description, access prefix, domain names, inline policies, and model selection.</p>
+     * 
      * @param request the request parameters of UpdateModelApi  UpdateModelApiRequest
      * @return UpdateModelApiResponse
      */
@@ -5400,6 +5443,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Updates the configuration of a specified service. Supports updating the service protocol, ports, health check configuration, AI service configuration, and upstream addresses.</p>
+     * 
      * @param request the request parameters of UpdateService  UpdateServiceRequest
      * @return UpdateServiceResponse
      */
