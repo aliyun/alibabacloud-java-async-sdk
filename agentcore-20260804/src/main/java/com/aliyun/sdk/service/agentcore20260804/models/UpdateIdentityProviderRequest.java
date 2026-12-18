@@ -102,7 +102,7 @@ public class UpdateIdentityProviderRequest extends Request {
         }
 
         /**
-         * <p>General CRUD operations support DingTalk, Lark, and CustomSSO. SP queries support only CustomSSO. The SCIM path uses the CustomSSO shared pool.</p>
+         * <p>General CRUD operations support DingTalk, Feishu, and CustomSSO. SP queries support only CustomSSO. The SCIM path uses the CustomSSO shared pool.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -138,6 +138,9 @@ public class UpdateIdentityProviderRequest extends Request {
      * <p>UpdateIdentityProviderRequest</p>
      */
     public static class Metadata extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("agentId")
+        private String agentId;
+
         @com.aliyun.core.annotation.NameInMap("appId")
         private String appId;
 
@@ -147,21 +150,38 @@ public class UpdateIdentityProviderRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("appSecret")
         private String appSecret;
 
+        @com.aliyun.core.annotation.NameInMap("callbackToken")
+        private String callbackToken;
+
+        @com.aliyun.core.annotation.NameInMap("contactSyncSecret")
+        private String contactSyncSecret;
+
         @com.aliyun.core.annotation.NameInMap("corpId")
         private String corpId;
 
+        @com.aliyun.core.annotation.NameInMap("encodingAesKey")
+        private String encodingAesKey;
+
         @com.aliyun.core.annotation.NameInMap("encryptKey")
         private String encryptKey;
+
+        @com.aliyun.core.annotation.NameInMap("proxyUrl")
+        private String proxyUrl;
 
         @com.aliyun.core.annotation.NameInMap("verificationToken")
         private String verificationToken;
 
         private Metadata(Builder builder) {
+            this.agentId = builder.agentId;
             this.appId = builder.appId;
             this.appKey = builder.appKey;
             this.appSecret = builder.appSecret;
+            this.callbackToken = builder.callbackToken;
+            this.contactSyncSecret = builder.contactSyncSecret;
             this.corpId = builder.corpId;
+            this.encodingAesKey = builder.encodingAesKey;
             this.encryptKey = builder.encryptKey;
+            this.proxyUrl = builder.proxyUrl;
             this.verificationToken = builder.verificationToken;
         }
 
@@ -171,6 +191,13 @@ public class UpdateIdentityProviderRequest extends Request {
 
         public static Metadata create() {
             return builder().build();
+        }
+
+        /**
+         * @return agentId
+         */
+        public String getAgentId() {
+            return this.agentId;
         }
 
         /**
@@ -195,10 +222,31 @@ public class UpdateIdentityProviderRequest extends Request {
         }
 
         /**
+         * @return callbackToken
+         */
+        public String getCallbackToken() {
+            return this.callbackToken;
+        }
+
+        /**
+         * @return contactSyncSecret
+         */
+        public String getContactSyncSecret() {
+            return this.contactSyncSecret;
+        }
+
+        /**
          * @return corpId
          */
         public String getCorpId() {
             return this.corpId;
+        }
+
+        /**
+         * @return encodingAesKey
+         */
+        public String getEncodingAesKey() {
+            return this.encodingAesKey;
         }
 
         /**
@@ -209,6 +257,13 @@ public class UpdateIdentityProviderRequest extends Request {
         }
 
         /**
+         * @return proxyUrl
+         */
+        public String getProxyUrl() {
+            return this.proxyUrl;
+        }
+
+        /**
          * @return verificationToken
          */
         public String getVerificationToken() {
@@ -216,27 +271,48 @@ public class UpdateIdentityProviderRequest extends Request {
         }
 
         public static final class Builder {
+            private String agentId; 
             private String appId; 
             private String appKey; 
             private String appSecret; 
+            private String callbackToken; 
+            private String contactSyncSecret; 
             private String corpId; 
+            private String encodingAesKey; 
             private String encryptKey; 
+            private String proxyUrl; 
             private String verificationToken; 
 
             private Builder() {
             } 
 
             private Builder(Metadata model) {
+                this.agentId = model.agentId;
                 this.appId = model.appId;
                 this.appKey = model.appKey;
                 this.appSecret = model.appSecret;
+                this.callbackToken = model.callbackToken;
+                this.contactSyncSecret = model.contactSyncSecret;
                 this.corpId = model.corpId;
+                this.encodingAesKey = model.encodingAesKey;
                 this.encryptKey = model.encryptKey;
+                this.proxyUrl = model.proxyUrl;
                 this.verificationToken = model.verificationToken;
             } 
 
             /**
-             * <p>The Lark App ID. It can be omitted during an update to retain the saved value. The Lark configuration after merging the old and new values must contain this item.</p>
+             * <p>The self-built application identifier used by WeCom. The merged WeCom configuration must contain this item. If omitted, the saved value is retained.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1000001</p>
+             */
+            public Builder agentId(String agentId) {
+                this.agentId = agentId;
+                return this;
+            }
+
+            /**
+             * <p>The Feishu App ID. It can be omitted during an update to retain the saved value. The merged Feishu configuration of the old and new values must contain this item.</p>
              * 
              * <strong>example:</strong>
              * <p>cli_exampleappid01</p>
@@ -247,7 +323,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The DingTalk AppKey. It can be omitted during an update to retain the saved value. The DingTalk configuration after merging the old and new values must contain this item.</p>
+             * <p>The DingTalk AppKey. It can be omitted during an update to retain the saved value. The merged DingTalk configuration of the old and new values must contain this item.</p>
              * 
              * <strong>example:</strong>
              * <p>dingexampleappkey01</p>
@@ -258,7 +334,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The vendor application secret. If omitted during an update, the saved value is retained. You can submit this field separately to update the secret. The explicit value cannot be empty. This is sensitive input and is not echoed in the response.</p>
+             * <p>The vendor application secret. If omitted during an update, the saved value is retained. You can submit this field separately to update the secret. The explicit value cannot be empty. It is sensitive input and is not echoed in the response.</p>
              * 
              * <strong>example:</strong>
              * <p>example-app-secret</p>
@@ -269,7 +345,29 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The DingTalk enterprise CorpId. It can be omitted during an update to retain the saved value. The DingTalk configuration after merging the old and new values must contain this item.</p>
+             * <p>The signature verification token for the WeCom address book event server. When WeCom incremental synchronization is enabled, the merged configuration must contain this item. If omitted, the saved value is retained. It is sensitive input and is not echoed in the response.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example-callback-token</p>
+             */
+            public Builder callbackToken(String callbackToken) {
+                this.callbackToken = callbackToken;
+                return this;
+            }
+
+            /**
+             * <p>The secret for WeCom address book synchronization. The merged WeCom configuration must contain this item. If omitted, the saved value is retained. It is sensitive input and is not echoed in the response.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example-contact-sync-secret</p>
+             */
+            public Builder contactSyncSecret(String contactSyncSecret) {
+                this.contactSyncSecret = contactSyncSecret;
+                return this;
+            }
+
+            /**
+             * <p>The DingTalk enterprise CorpId. It can be omitted during an update to retain the saved value. The merged DingTalk configuration of the old and new values must contain this item.</p>
              * 
              * <strong>example:</strong>
              * <p>dingexamplecorpid01</p>
@@ -280,7 +378,18 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Required when synchronization is enabled for DingTalk and Lark. This is sensitive input and is unrelated to the SCIM token.</p>
+             * <p>The 43-character message encryption key for the WeCom address book event server. When WeCom incremental synchronization is enabled, the merged configuration must contain this item. If omitted, the saved value is retained. It is sensitive input and is not echoed in the response.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopq</p>
+             */
+            public Builder encodingAesKey(String encodingAesKey) {
+                this.encodingAesKey = encodingAesKey;
+                return this;
+            }
+
+            /**
+             * <p>Required when synchronization is enabled for DingTalk and Feishu. It is sensitive input and is unrelated to the SCIM token.</p>
              * 
              * <strong>example:</strong>
              * <p>example-encrypt-key</p>
@@ -291,7 +400,18 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Required when synchronization is enabled for DingTalk and Lark. This is sensitive input and is unrelated to the SCIM token.</p>
+             * <p>The HTTP or HTTPS URL of the customer&quot;s self-built proxy, which is used to call the WeCom API. The merged WeCom configuration must contain this item. If omitted, the saved value is retained.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://proxy.example.com">https://proxy.example.com</a></p>
+             */
+            public Builder proxyUrl(String proxyUrl) {
+                this.proxyUrl = proxyUrl;
+                return this;
+            }
+
+            /**
+             * <p>Required when synchronization is enabled for DingTalk and Feishu. It is sensitive input and is unrelated to the SCIM token.</p>
              * 
              * <strong>example:</strong>
              * <p>example-verification-token</p>
@@ -526,7 +646,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The client identifier registered in the external IdP, which is different from the Matrix client. This value cannot be changed in place after configuration.</p>
+             * <p>The client identifier registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>example-client</p>
@@ -559,7 +679,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The absolute HTTPS discovery endpoint URL. This parameter is mutually exclusive with manually specified endpoints.</p>
+             * <p>The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually entered endpoints.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/.well-known/openid-configuration">https://idp.example.com/.well-known/openid-configuration</a></p>
@@ -570,7 +690,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The absolute HTTPS issuer of the external IdP. This value cannot be changed in place after configuration.</p>
+             * <p>The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com">https://idp.example.com</a></p>
@@ -592,7 +712,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.</p>
+             * <p>Specifies whether PKCE is enabled. The default value is true. This parameter must be set to true when no client authentication is used.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -603,7 +723,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>An array of strings that must include openid. Default values: openid, profile, and email.</p>
+             * <p>The array of strings. It must include openid. The default values are openid, profile, and email.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;openid&quot;,&quot;profile&quot;,&quot;email&quot;]</p>
@@ -614,7 +734,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The claim name in the ID token used to match the SCIM externalId. If omitted during initial configuration, the default value is sub. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, while oidcConfiguration returns the actual upstream value, which may be empty.</p>
+             * <p>The claim name in the ID token used to match the SCIM externalId. If omitted during the initial configuration, the default value is sub. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, while oidcConfiguration returns the actual upstream value, which may be empty.</p>
              * 
              * <strong>example:</strong>
              * <p>oid</p>
@@ -756,7 +876,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Required for manual entry. It must be non-empty and contain no more than 2,048 characters. The existing configuration cannot be replaced. It is different from our entity ID queried by the SP.</p>
+             * <p>Required for manual entry. It must be non-empty and contain up to 2,048 characters. The existing configuration does not support replacement. It is different from our entity ID queried by the SP.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/entity">https://idp.example.com/entity</a></p>
@@ -778,7 +898,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The input is the XML text of a single IdP EntityDescriptor, with a maximum size of 1 MiB. It cannot be a URL or file path. This field is mutually exclusive with the four manually entered fields. DTD and external entities are prohibited. If both SSO bindings are declared at the same time, HTTP-POST takes precedence.</p>
+             * <p>The input is the XML text of a single IdP EntityDescriptor, with a maximum size of 1 MiB. It is not a URL or file path. It is mutually exclusive with the four manually entered fields. DTD and external entities are prohibited. If two SSO bindings are declared at the same time, HTTP-POST takes precedence.</p>
              * 
              * <strong>example:</strong>
              * <p><EntityDescriptor xmlns="urn:oasis:names:tc:SAML:2.0:metadata" entityID="https://idp.example.com/entity"><IDPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"><KeyDescriptor use="signing"><KeyInfo xmlns="http://www.w3.org/2000/09/xmldsig#"><X509Data><X509Certificate>MIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQELBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoXDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8oGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYNW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbYEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Okkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0EBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUWld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImcaWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTqP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjocJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdVjfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5</X509Certificate></X509Data></KeyInfo></KeyDescriptor><SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://idp.example.com/sso"/></IDPSSODescriptor></EntityDescriptor></p>
@@ -789,7 +909,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Required for manual entry. It must be a non-empty array and use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.</p>
+             * <p>Required for manual entry. It must be a non-empty array and use PEM X.509 certificate text. The current validity period is verified. Up to two certificates are allowed after deduplication.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;-----BEGIN CERTIFICATE-----\nMIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQEL\nBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoX\nDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjAN\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8\noGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYN\nW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbY\nEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Ok\nkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0E\nBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQAB\nMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUW\nld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImca\nWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTq\nP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjoc\nJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdV\njfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5\n-----END CERTIFICATE-----&quot;]</p>
@@ -859,7 +979,7 @@ public class UpdateIdentityProviderRequest extends Request {
             } 
 
             /**
-             * <p>For SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. For AllAuthorized, pass an empty array or omit this parameter.</p>
+             * <p>For SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. For AllAuthorized, pass an empty array or omit it.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;10001&quot;]</p>
@@ -870,7 +990,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>AllAuthorized: all authorized scopes, subject to the application address book authorization limits. SelectedDepartments: selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.</p>
+             * <p>AllAuthorized: the full authorization scope, which is limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.</p>
              * 
              * <strong>example:</strong>
              * <p>SelectedDepartments</p>
@@ -1005,7 +1125,7 @@ public class UpdateIdentityProviderRequest extends Request {
             } 
 
             /**
-             * <p>Do not pass <code>true</code> during CustomSSO initialization. A valid SAML configuration must be saved before enabling. Disabling does not delete the configuration. When an asynchronous failure occurs, this expected value does not mean that it has taken effect upstream.</p>
+             * <p>Do not pass true during CustomSSO initialization. A valid SAML configuration must be saved before enabling. Disabling it does not delete the configuration. In the event of an asynchronous failure, this expected value does not indicate that it has taken effect upstream.</p>
              */
             public Builder loginEnabled(Boolean loginEnabled) {
                 this.loginEnabled = loginEnabled;
@@ -1013,7 +1133,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The vendor configuration for DingTalk and Lark supports partial updates: omitted fields retain their saved values, and submitted values cannot be <code>null</code>, empty strings, or blank strings. The complete configuration is verified after merging. CustomSSO updates use protocol and saml, and do not accept this field. The return value does not contain vendor keys.</p>
+             * <p>The vendor configurations for DingTalk and Feishu support partial updates: omitted fields retain their saved values, and submitted values cannot be null, empty strings, or blank strings. The complete configuration is verified after merging. CustomSSO updates use protocol and saml, and do not accept this field. The return value does not contain vendor keys.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;appSecret&quot;:&quot;example-app-secret&quot;}</p>
@@ -1024,7 +1144,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Accepted only for CustomSSO and mutually exclusive with SAML. Submit the complete public configuration. If credentials are omitted, the existing values are retained. New values replace the existing ones. Blank and masked values cannot be used as credentials.</p>
+             * <p>Accepted only by CustomSSO and mutually exclusive with SAML. Submit the complete public configuration. If credentials are omitted, the existing values are retained. New values replace the existing ones. Blank and masked values cannot be used as credentials.</p>
              */
             public Builder oidc(Oidc oidc) {
                 this.oidc = oidc;
@@ -1032,7 +1152,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The logon protocol for CustomSSO. Currently, only SAML is supported. You can pass SAML when saving the SAML configuration. You can omit this parameter if you only modify loginEnabled. DingTalk and Lark do not accept this field.</p>
+             * <p>The logon protocol for CustomSSO. Currently, only SAML is supported. You can pass SAML when saving the SAML configuration. You can omit this parameter if you only modify loginEnabled. DingTalk and Feishu do not accept this field.</p>
              * 
              * <strong>example:</strong>
              * <p>SAML</p>
@@ -1043,7 +1163,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The SAML configuration for CustomSSO. You must choose between metadataXml and the four manually entered fields: entityId, loginUrl, bindingType, and x509Certificates. If not submitted, the existing configuration is retained. DingTalk and Lark do not accept this field.</p>
+             * <p>The SAML configuration for CustomSSO. Choose either metadataXml or the four manually entered fields: entityId, loginUrl, bindingType, and x509Certificates. If not submitted, the existing configuration is retained. DingTalk and Feishu do not accept this field.</p>
              */
             public Builder saml(Saml saml) {
                 this.saml = saml;
@@ -1051,7 +1171,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable incremental synchronization for subsequent address book change events of DingTalk or Lark. If not passed, the original value is retained. It does not control the initial synchronization or manual synchronization. CustomSSO does not accept this field. You must use UpdateIdentityProviderSCIM.</p>
+             * <p>Specifies whether to enable incremental synchronization for subsequent address book change events of DingTalk or Feishu. If not passed, the original value is retained. It does not control the initial synchronization or manual synchronization. CustomSSO does not accept this field. You must use UpdateIdentityProviderSCIM.</p>
              */
             public Builder syncEnabled(Boolean syncEnabled) {
                 this.syncEnabled = syncEnabled;
@@ -1059,7 +1179,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Uses the synchronization scope definition by department. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to <code>null</code> during an update, the original value is retained. Updating and saving the scope does not automatically execute a full synchronization.</p>
+             * <p>Follows the definition of the department-based synchronization scope. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically execute full synchronization.</p>
              */
             public Builder syncScope(SyncScope syncScope) {
                 this.syncScope = syncScope;

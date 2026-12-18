@@ -309,7 +309,12 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).</p>
+             * <p>The encryption mode. Valid values:</p>
+             * <ul>
+             * <li>NONE: Resource-level KMS encryption is disabled.</li>
+             * <li>PLATFORM_MANAGED: Platform-managed.</li>
+             * <li>CUSTOMER_MANAGED: Customer-managed.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>NONE</p>
@@ -320,7 +325,11 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables have passed verification) and UNVERIFIED (coverage is pending verification).</p>
+             * <p>The verified coverage. This field is omitted in NONE mode. Valid values:</p>
+             * <ul>
+             * <li>OTS_BASE_TABLES: Independent base tables are verified.</li>
+             * <li>UNVERIFIED: Coverage is pending verification.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>OTS_BASE_TABLES</p>
@@ -332,6 +341,315 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
 
             public Encryption build() {
                 return new Encryption(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DeleteMemoryStoreResponseBody} extends {@link TeaModel}
+     *
+     * <p>DeleteMemoryStoreResponseBody</p>
+     */
+    public static class ImportProgress extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("status")
+        private String status;
+
+        private ImportProgress(Builder builder) {
+            this.status = builder.status;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ImportProgress create() {
+            return builder().build();
+        }
+
+        /**
+         * @return status
+         */
+        public String getStatus() {
+            return this.status;
+        }
+
+        public static final class Builder {
+            private String status; 
+
+            private Builder() {
+            } 
+
+            private Builder(ImportProgress model) {
+                this.status = model.status;
+            } 
+
+            /**
+             * <p>The import phase. Valid values:</p>
+             * <ul>
+             * <li>PENDING: Waiting for initialization.</li>
+             * <li>BACKFILLING: Backfilling in progress.</li>
+             * <li>FOLLOWING: Historical data has been transferred to incremental consumption.</li>
+             * <li>RETRYING: Retrying due to dependency errors.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>FOLLOWING</p>
+             */
+            public Builder status(String status) {
+                this.status = status;
+                return this;
+            }
+
+            public ImportProgress build() {
+                return new ImportProgress(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DeleteMemoryStoreResponseBody} extends {@link TeaModel}
+     *
+     * <p>DeleteMemoryStoreResponseBody</p>
+     */
+    public static class Resource extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("agentIds")
+        private java.util.List<String> agentIds;
+
+        @com.aliyun.core.annotation.NameInMap("agentNames")
+        private java.util.List<String> agentNames;
+
+        @com.aliyun.core.annotation.NameInMap("agentSpace")
+        private String agentSpace;
+
+        @com.aliyun.core.annotation.NameInMap("beginTime")
+        private String beginTime;
+
+        @com.aliyun.core.annotation.NameInMap("minStepCount")
+        private Integer minStepCount;
+
+        @com.aliyun.core.annotation.NameInMap("serviceNames")
+        private java.util.List<String> serviceNames;
+
+        private Resource(Builder builder) {
+            this.agentIds = builder.agentIds;
+            this.agentNames = builder.agentNames;
+            this.agentSpace = builder.agentSpace;
+            this.beginTime = builder.beginTime;
+            this.minStepCount = builder.minStepCount;
+            this.serviceNames = builder.serviceNames;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Resource create() {
+            return builder().build();
+        }
+
+        /**
+         * @return agentIds
+         */
+        public java.util.List<String> getAgentIds() {
+            return this.agentIds;
+        }
+
+        /**
+         * @return agentNames
+         */
+        public java.util.List<String> getAgentNames() {
+            return this.agentNames;
+        }
+
+        /**
+         * @return agentSpace
+         */
+        public String getAgentSpace() {
+            return this.agentSpace;
+        }
+
+        /**
+         * @return beginTime
+         */
+        public String getBeginTime() {
+            return this.beginTime;
+        }
+
+        /**
+         * @return minStepCount
+         */
+        public Integer getMinStepCount() {
+            return this.minStepCount;
+        }
+
+        /**
+         * @return serviceNames
+         */
+        public java.util.List<String> getServiceNames() {
+            return this.serviceNames;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> agentIds; 
+            private java.util.List<String> agentNames; 
+            private String agentSpace; 
+            private String beginTime; 
+            private Integer minStepCount; 
+            private java.util.List<String> serviceNames; 
+
+            private Builder() {
+            } 
+
+            private Builder(Resource model) {
+                this.agentIds = model.agentIds;
+                this.agentNames = model.agentNames;
+                this.agentSpace = model.agentSpace;
+                this.beginTime = model.beginTime;
+                this.minStepCount = model.minStepCount;
+                this.serviceNames = model.serviceNames;
+            } 
+
+            /**
+             * <p>Specifies an exact match for the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.</p>
+             */
+            public Builder agentIds(java.util.List<String> agentIds) {
+                this.agentIds = agentIds;
+                return this;
+            }
+
+            /**
+             * <p>Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.</p>
+             */
+            public Builder agentNames(java.util.List<String> agentNames) {
+                this.agentNames = agentNames;
+                return this;
+            }
+
+            /**
+             * <p>Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. It must be in the same region as the workspace to which the memory store belongs. The backend parses the trajectory storage location.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>support-demo</p>
+             */
+            public Builder agentSpace(String agentSpace) {
+                this.agentSpace = agentSpace;
+                return this;
+            }
+
+            /**
+             * <p>Read by trajectory reception time in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory store.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-12-02T06:00:00Z</p>
+             */
+            public Builder beginTime(String beginTime) {
+                this.beginTime = beginTime;
+                return this;
+            }
+
+            /**
+             * <p>A non-negative integer. If this parameter is omitted, no limit is applied.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
+             */
+            public Builder minStepCount(Integer minStepCount) {
+                this.minStepCount = minStepCount;
+                return this;
+            }
+
+            /**
+             * <p>Matches any service name. A single asterisk at the end of the name is supported. If this parameter is omitted or an empty array is passed, all services are matched.</p>
+             */
+            public Builder serviceNames(java.util.List<String> serviceNames) {
+                this.serviceNames = serviceNames;
+                return this;
+            }
+
+            public Resource build() {
+                return new Resource(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DeleteMemoryStoreResponseBody} extends {@link TeaModel}
+     *
+     * <p>DeleteMemoryStoreResponseBody</p>
+     */
+    public static class Source extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("resource")
+        private Resource resource;
+
+        @com.aliyun.core.annotation.NameInMap("type")
+        private String type;
+
+        private Source(Builder builder) {
+            this.resource = builder.resource;
+            this.type = builder.type;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Source create() {
+            return builder().build();
+        }
+
+        /**
+         * @return resource
+         */
+        public Resource getResource() {
+            return this.resource;
+        }
+
+        /**
+         * @return type
+         */
+        public String getType() {
+            return this.type;
+        }
+
+        public static final class Builder {
+            private Resource resource; 
+            private String type; 
+
+            private Builder() {
+            } 
+
+            private Builder(Source model) {
+                this.resource = model.resource;
+                this.type = model.type;
+            } 
+
+            /**
+             * <p>Required when source is specified. Select the AgentLoop AgentSpace and trajectory filter conditions.</p>
+             */
+            public Builder resource(Resource resource) {
+                this.resource = resource;
+                return this;
+            }
+
+            /**
+             * <p>Required when source is specified. Valid values: TRAJECTORY (imports AgentLoop trajectories).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TRAJECTORY</p>
+             */
+            public Builder type(String type) {
+                this.type = type;
+                return this;
+            }
+
+            public Source build() {
+                return new Source(this);
             } 
 
         } 
@@ -359,6 +677,9 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("extractInstructions")
         private String extractInstructions;
 
+        @com.aliyun.core.annotation.NameInMap("importProgress")
+        private ImportProgress importProgress;
+
         @com.aliyun.core.annotation.NameInMap("memoryCount")
         private Long memoryCount;
 
@@ -367,6 +688,9 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("memoryStoreName")
         private String memoryStoreName;
+
+        @com.aliyun.core.annotation.NameInMap("source")
+        private Source source;
 
         @com.aliyun.core.annotation.NameInMap("status")
         private String status;
@@ -383,9 +707,11 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
             this.encryption = builder.encryption;
             this.eventCount = builder.eventCount;
             this.extractInstructions = builder.extractInstructions;
+            this.importProgress = builder.importProgress;
             this.memoryCount = builder.memoryCount;
             this.memoryStoreId = builder.memoryStoreId;
             this.memoryStoreName = builder.memoryStoreName;
+            this.source = builder.source;
             this.status = builder.status;
             this.updatedAt = builder.updatedAt;
             this.workspaceId = builder.workspaceId;
@@ -435,6 +761,13 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         }
 
         /**
+         * @return importProgress
+         */
+        public ImportProgress getImportProgress() {
+            return this.importProgress;
+        }
+
+        /**
          * @return memoryCount
          */
         public Long getMemoryCount() {
@@ -453,6 +786,13 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
          */
         public String getMemoryStoreName() {
             return this.memoryStoreName;
+        }
+
+        /**
+         * @return source
+         */
+        public Source getSource() {
+            return this.source;
         }
 
         /**
@@ -482,9 +822,11 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
             private Encryption encryption; 
             private Long eventCount; 
             private String extractInstructions; 
+            private ImportProgress importProgress; 
             private Long memoryCount; 
             private String memoryStoreId; 
             private String memoryStoreName; 
+            private Source source; 
             private String status; 
             private String updatedAt; 
             private String workspaceId; 
@@ -498,9 +840,11 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
                 this.encryption = model.encryption;
                 this.eventCount = model.eventCount;
                 this.extractInstructions = model.extractInstructions;
+                this.importProgress = model.importProgress;
                 this.memoryCount = model.memoryCount;
                 this.memoryStoreId = model.memoryStoreId;
                 this.memoryStoreName = model.memoryStoreName;
+                this.source = model.source;
                 this.status = model.status;
                 this.updatedAt = model.updatedAt;
                 this.workspaceId = model.workspaceId;
@@ -518,10 +862,10 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the MemoryStore.</p>
+             * <p>The MemoryStore description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Used to store long-term user preferences</p>
+             * <p>Used to save long-term user preferences</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -537,7 +881,7 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of events, which can be queried by calling GetMemoryStore.</p>
+             * <p>The number of events. You can query this by calling GetMemoryStore.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -559,7 +903,15 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of valid memories, which can be queried by calling GetMemoryStore.</p>
+             * <p>The progress of historical backfill and incremental consumption returned when an SLS source is bound.</p>
+             */
+            public Builder importProgress(ImportProgress importProgress) {
+                this.importProgress = importProgress;
+                return this;
+            }
+
+            /**
+             * <p>The number of valid memories. You can query this by calling GetMemoryStore.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -570,7 +922,7 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the MemoryStore.</p>
+             * <p>The MemoryStore ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ms-2f5f9c5a8d0e4c3b</p>
@@ -581,13 +933,21 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the MemoryStore. It cannot be modified after creation.</p>
+             * <p>The MemoryStore name. It cannot be modified after creation.</p>
              * 
              * <strong>example:</strong>
              * <p>customer-memory</p>
              */
             public Builder memoryStoreName(String memoryStoreName) {
                 this.memoryStoreName = memoryStoreName;
+                return this;
+            }
+
+            /**
+             * <p>The automatic import source bound during creation. This field is returned only for memory stores configured with external imports.</p>
+             */
+            public Builder source(Source source) {
+                this.source = source;
                 return this;
             }
 
@@ -603,7 +963,7 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last updated time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+             * <p>The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-23T10:05:00Z</p>
@@ -614,7 +974,7 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the AgentCore workspace.</p>
+             * <p>The AgentCore workspace ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ws-2f5f9c5a8d0e4c3b</p>

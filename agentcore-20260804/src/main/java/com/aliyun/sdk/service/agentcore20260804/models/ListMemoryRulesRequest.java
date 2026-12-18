@@ -131,7 +131,7 @@ public class ListMemoryRulesRequest extends Request {
         } 
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace to which the memory store belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -157,7 +157,7 @@ public class ListMemoryRulesRequest extends Request {
         }
 
         /**
-         * <p>Filters the rules by enabled status.</p>
+         * <p>Specifies whether the rule is enabled.</p>
          */
         public Builder enabled(Boolean enabled) {
             this.putQueryParameter("enabled", enabled);
@@ -166,7 +166,7 @@ public class ListMemoryRulesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records per page.</p>
+         * <p>The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -178,7 +178,7 @@ public class ListMemoryRulesRequest extends Request {
         }
 
         /**
-         * <p>nameLike</p>
+         * <p>The keyword used for fuzzy filtering by name.</p>
          * 
          * <strong>example:</strong>
          * <p>Preference</p>
@@ -190,7 +190,7 @@ public class ListMemoryRulesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token returned for the same resource and filter conditions.</p>
+         * <p>The token for the next page. Omit this parameter for the first query. To query the next page, use the value returned in the previous response and keep other filter conditions unchanged.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwMH0=</p>

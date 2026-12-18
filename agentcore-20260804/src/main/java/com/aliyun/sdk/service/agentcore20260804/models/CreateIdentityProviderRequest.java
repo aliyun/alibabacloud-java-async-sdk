@@ -74,7 +74,7 @@ public class CreateIdentityProviderRequest extends Request {
         } 
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class CreateIdentityProviderRequest extends Request {
         }
 
         /**
-         * <p>The request content for binding an external identity provider.</p>
+         * <p>The request body for binding an external identity provider.</p>
          */
         public Builder body(CreateIdentityProviderRequestBody body) {
             String bodyShrink = shrink(body, "body", "json");
@@ -110,6 +110,9 @@ public class CreateIdentityProviderRequest extends Request {
      * <p>CreateIdentityProviderRequest</p>
      */
     public static class Metadata extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("agentId")
+        private String agentId;
+
         @com.aliyun.core.annotation.NameInMap("appId")
         private String appId;
 
@@ -119,21 +122,38 @@ public class CreateIdentityProviderRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("appSecret")
         private String appSecret;
 
+        @com.aliyun.core.annotation.NameInMap("callbackToken")
+        private String callbackToken;
+
+        @com.aliyun.core.annotation.NameInMap("contactSyncSecret")
+        private String contactSyncSecret;
+
         @com.aliyun.core.annotation.NameInMap("corpId")
         private String corpId;
 
+        @com.aliyun.core.annotation.NameInMap("encodingAesKey")
+        private String encodingAesKey;
+
         @com.aliyun.core.annotation.NameInMap("encryptKey")
         private String encryptKey;
+
+        @com.aliyun.core.annotation.NameInMap("proxyUrl")
+        private String proxyUrl;
 
         @com.aliyun.core.annotation.NameInMap("verificationToken")
         private String verificationToken;
 
         private Metadata(Builder builder) {
+            this.agentId = builder.agentId;
             this.appId = builder.appId;
             this.appKey = builder.appKey;
             this.appSecret = builder.appSecret;
+            this.callbackToken = builder.callbackToken;
+            this.contactSyncSecret = builder.contactSyncSecret;
             this.corpId = builder.corpId;
+            this.encodingAesKey = builder.encodingAesKey;
             this.encryptKey = builder.encryptKey;
+            this.proxyUrl = builder.proxyUrl;
             this.verificationToken = builder.verificationToken;
         }
 
@@ -143,6 +163,13 @@ public class CreateIdentityProviderRequest extends Request {
 
         public static Metadata create() {
             return builder().build();
+        }
+
+        /**
+         * @return agentId
+         */
+        public String getAgentId() {
+            return this.agentId;
         }
 
         /**
@@ -167,10 +194,31 @@ public class CreateIdentityProviderRequest extends Request {
         }
 
         /**
+         * @return callbackToken
+         */
+        public String getCallbackToken() {
+            return this.callbackToken;
+        }
+
+        /**
+         * @return contactSyncSecret
+         */
+        public String getContactSyncSecret() {
+            return this.contactSyncSecret;
+        }
+
+        /**
          * @return corpId
          */
         public String getCorpId() {
             return this.corpId;
+        }
+
+        /**
+         * @return encodingAesKey
+         */
+        public String getEncodingAesKey() {
+            return this.encodingAesKey;
         }
 
         /**
@@ -181,6 +229,13 @@ public class CreateIdentityProviderRequest extends Request {
         }
 
         /**
+         * @return proxyUrl
+         */
+        public String getProxyUrl() {
+            return this.proxyUrl;
+        }
+
+        /**
          * @return verificationToken
          */
         public String getVerificationToken() {
@@ -188,27 +243,48 @@ public class CreateIdentityProviderRequest extends Request {
         }
 
         public static final class Builder {
+            private String agentId; 
             private String appId; 
             private String appKey; 
             private String appSecret; 
+            private String callbackToken; 
+            private String contactSyncSecret; 
             private String corpId; 
+            private String encodingAesKey; 
             private String encryptKey; 
+            private String proxyUrl; 
             private String verificationToken; 
 
             private Builder() {
             } 
 
             private Builder(Metadata model) {
+                this.agentId = model.agentId;
                 this.appId = model.appId;
                 this.appKey = model.appKey;
                 this.appSecret = model.appSecret;
+                this.callbackToken = model.callbackToken;
+                this.contactSyncSecret = model.contactSyncSecret;
                 this.corpId = model.corpId;
+                this.encodingAesKey = model.encodingAesKey;
                 this.encryptKey = model.encryptKey;
+                this.proxyUrl = model.proxyUrl;
                 this.verificationToken = model.verificationToken;
             } 
 
             /**
-             * <p>The App ID of the Lark application. Required when the binding type is Feishu.</p>
+             * <p>The identifier of the custom application used by WeCom. This parameter is required when creating a WeCom binding.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1000001</p>
+             */
+            public Builder agentId(String agentId) {
+                this.agentId = agentId;
+                return this;
+            }
+
+            /**
+             * <p>The App ID of the Lark application. This parameter is required when the binding type is Feishu.</p>
              * 
              * <strong>example:</strong>
              * <p>cli_exampleappid01</p>
@@ -219,7 +295,7 @@ public class CreateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The AppKey of the DingTalk application. Required when the binding type is DingTalk.</p>
+             * <p>The AppKey of the DingTalk application. This parameter is required when the binding type is DingTalk.</p>
              * 
              * <strong>example:</strong>
              * <p>dingexampleappkey01</p>
@@ -230,7 +306,7 @@ public class CreateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Required. The secret of the external identity provider application. Used only for writing. This field is not returned by query operations.</p>
+             * <p>Required. The secret of the external identity provider application. This parameter is used only for writing and is not returned by query operations.</p>
              * 
              * <strong>example:</strong>
              * <p>example-app-secret</p>
@@ -241,7 +317,29 @@ public class CreateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The CorpId of the DingTalk enterprise. Required when the binding type is DingTalk.</p>
+             * <p>The signature verification token for the WeCom address book event server. This parameter is required when WeCom incremental synchronization is enabled. This is a sensitive input and is not echoed in the response.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example-callback-token</p>
+             */
+            public Builder callbackToken(String callbackToken) {
+                this.callbackToken = callbackToken;
+                return this;
+            }
+
+            /**
+             * <p>The secret for WeCom address book synchronization. This parameter is required when creating a WeCom binding. This is a sensitive input and is not echoed in the response.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example-contact-sync-secret</p>
+             */
+            public Builder contactSyncSecret(String contactSyncSecret) {
+                this.contactSyncSecret = contactSyncSecret;
+                return this;
+            }
+
+            /**
+             * <p>The CorpId of the DingTalk enterprise. This parameter is required when the binding type is DingTalk.</p>
              * 
              * <strong>example:</strong>
              * <p>dingexamplecorpid01</p>
@@ -252,7 +350,18 @@ public class CreateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The data encryption key for event subscription. The value must be the same as that configured in the external identity provider application. Used only for writing. This field is not returned by query operations.</p>
+             * <p>The 43-character message encryption key for the WeCom address book event server. This parameter is required when WeCom incremental synchronization is enabled. This is a sensitive input and is not echoed in the response.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopq</p>
+             */
+            public Builder encodingAesKey(String encodingAesKey) {
+                this.encodingAesKey = encodingAesKey;
+                return this;
+            }
+
+            /**
+             * <p>The data encryption key for event subscription. The value must be consistent with the configuration in the external identity provider application. This parameter is used only for writing and is not returned by query operations.</p>
              * 
              * <strong>example:</strong>
              * <p>example-encrypt-key</p>
@@ -263,7 +372,18 @@ public class CreateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The verification token for event subscription. The value must be the same as that configured in the external identity provider application. Used only for writing. This field is not returned by query operations.</p>
+             * <p>The HTTP or HTTPS address of the customer-built proxy used to call the WeCom API. This parameter is required when creating a WeCom binding.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://proxy.example.com">https://proxy.example.com</a></p>
+             */
+            public Builder proxyUrl(String proxyUrl) {
+                this.proxyUrl = proxyUrl;
+                return this;
+            }
+
+            /**
+             * <p>The verification token for event subscription. The value must be consistent with the configuration in the external identity provider application. This parameter is used only for writing and is not returned by query operations.</p>
              * 
              * <strong>example:</strong>
              * <p>example-verification-token</p>
@@ -333,7 +453,7 @@ public class CreateIdentityProviderRequest extends Request {
             } 
 
             /**
-             * <p>When set to SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When set to AllAuthorized, pass an empty array or omit this parameter.</p>
+             * <p>When the mode is SelectedDepartments, the list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;10001&quot;]</p>
@@ -344,7 +464,7 @@ public class CreateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>AllAuthorized: the full authorized scope, subject to the application address book authorization limits. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, a valid mode must be provided and is verified by the backend.</p>
+             * <p>AllAuthorized: the full authorized scope, which is limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.</p>
              * 
              * <strong>example:</strong>
              * <p>SelectedDepartments</p>
@@ -479,7 +599,7 @@ public class CreateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to allow workspace users to log on through this external identity provider.</p>
+             * <p>Specifies whether to allow workspace users to log on through the external identity provider.</p>
              */
             public Builder loginEnabled(Boolean loginEnabled) {
                 this.loginEnabled = loginEnabled;
@@ -495,7 +615,7 @@ public class CreateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable organization member synchronization. When enabled, organization members are synchronized as workspace users by this external identity provider.</p>
+             * <p>Specifies whether to enable organization member synchronization. When enabled, organization members are synchronized as workspace users by the external identity provider.</p>
              */
             public Builder syncEnabled(Boolean syncEnabled) {
                 this.syncEnabled = syncEnabled;
@@ -503,7 +623,7 @@ public class CreateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Controls the initial synchronization when binding DingTalk or Lark. If omitted or set to null, the default value is true. If set to false, only the configuration is saved, and synchronization is explicitly triggered later. CustomSSO does not use the vendor pull pipeline.</p>
+             * <p>Controls the initial synchronization when DingTalk or Lark is bound. If omitted or set to null, the default value is true. If set to false, only the configuration is saved, and synchronization is explicitly triggered later. CustomSSO does not use the vendor pull channel.</p>
              */
             public Builder syncOnBind(Boolean syncOnBind) {
                 this.syncOnBind = syncOnBind;
@@ -511,7 +631,7 @@ public class CreateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized, and the initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically perform full synchronization.</p>
+             * <p>Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.</p>
              */
             public Builder syncScope(SyncScope syncScope) {
                 this.syncScope = syncScope;

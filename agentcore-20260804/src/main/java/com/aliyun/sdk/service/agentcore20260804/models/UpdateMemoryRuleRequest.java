@@ -105,7 +105,7 @@ public class UpdateMemoryRuleRequest extends Request {
         } 
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace to which the memory store belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class UpdateMemoryRuleRequest extends Request {
         }
 
         /**
-         * <p>ruleId</p>
+         * <p>The unique ID of the memory rule.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class UpdateMemoryRuleRequest extends Request {
         }
 
         /**
-         * <p>The JSON request body.</p>
+         * <p>The request body for this operation.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(UpdateMemoryRuleRequestBody body) {
@@ -214,7 +214,7 @@ public class UpdateMemoryRuleRequest extends Request {
             } 
 
             /**
-             * <p>If omitted, the original value is retained. An empty string clears the value.</p>
+             * <p>The extraction requirements to update. If omitted, the original value is retained. If an empty string is provided, the value is cleared. The auto type does not support non-empty instructions. When switching to auto, you must clear existing instructions.</p>
              * 
              * <strong>example:</strong>
              * <p>Retain only long-term preferences explicitly expressed by the user</p>
@@ -225,7 +225,7 @@ public class UpdateMemoryRuleRequest extends Request {
             }
 
             /**
-             * <p>type</p>
+             * <p>The type of the memory extraction strategy. Valid values: auto (automatic extraction, which currently generates semantic memories), semantic (semantic memory), skill (skill memory), user_profile (user preference), and session_summary (session summary).</p>
              * 
              * <strong>example:</strong>
              * <p>auto</p>
@@ -237,6 +237,114 @@ public class UpdateMemoryRuleRequest extends Request {
 
             public Strategy build() {
                 return new Strategy(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateMemoryRuleRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateMemoryRuleRequest</p>
+     */
+    public static class Trigger extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("intervalSeconds")
+        @com.aliyun.core.annotation.Validation(maximum = 3000, minimum = 10)
+        private Integer intervalSeconds;
+
+        @com.aliyun.core.annotation.NameInMap("messageCount")
+        @com.aliyun.core.annotation.Validation(maximum = 50, minimum = 1)
+        private Integer messageCount;
+
+        @com.aliyun.core.annotation.NameInMap("tokenCount")
+        @com.aliyun.core.annotation.Validation(maximum = 500000, minimum = 100)
+        private Integer tokenCount;
+
+        private Trigger(Builder builder) {
+            this.intervalSeconds = builder.intervalSeconds;
+            this.messageCount = builder.messageCount;
+            this.tokenCount = builder.tokenCount;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Trigger create() {
+            return builder().build();
+        }
+
+        /**
+         * @return intervalSeconds
+         */
+        public Integer getIntervalSeconds() {
+            return this.intervalSeconds;
+        }
+
+        /**
+         * @return messageCount
+         */
+        public Integer getMessageCount() {
+            return this.messageCount;
+        }
+
+        /**
+         * @return tokenCount
+         */
+        public Integer getTokenCount() {
+            return this.tokenCount;
+        }
+
+        public static final class Builder {
+            private Integer intervalSeconds; 
+            private Integer messageCount; 
+            private Integer tokenCount; 
+
+            private Builder() {
+            } 
+
+            private Builder(Trigger model) {
+                this.intervalSeconds = model.intervalSeconds;
+                this.messageCount = model.messageCount;
+                this.tokenCount = model.tokenCount;
+            } 
+
+            /**
+             * <p>The time interval after which extraction is triggered. Timing starts when the server receives the earliest message to be extracted in the same session. Subsequent messages do not reset the timer. Extraction is not triggered if there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>60</p>
+             */
+            public Builder intervalSeconds(Integer intervalSeconds) {
+                this.intervalSeconds = intervalSeconds;
+                return this;
+            }
+
+            /**
+             * <p>The threshold for the cumulative number of messages to be extracted in the same session. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
+             */
+            public Builder messageCount(Integer messageCount) {
+                this.messageCount = messageCount;
+                return this;
+            }
+
+            /**
+             * <p>The threshold for the cumulative number of tokens in the text of messages to be extracted in the same session. Valid values: 100 to 500,000. Default value: 5,000.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1024</p>
+             */
+            public Builder tokenCount(Integer tokenCount) {
+                this.tokenCount = tokenCount;
+                return this;
+            }
+
+            public Trigger build() {
+                return new Trigger(this);
             } 
 
         } 
@@ -261,11 +369,15 @@ public class UpdateMemoryRuleRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("strategy")
         private Strategy strategy;
 
+        @com.aliyun.core.annotation.NameInMap("trigger")
+        private Trigger trigger;
+
         private UpdateMemoryRuleRequestBody(Builder builder) {
             this.description = builder.description;
             this.enabled = builder.enabled;
             this.name = builder.name;
             this.strategy = builder.strategy;
+            this.trigger = builder.trigger;
         }
 
         public static Builder builder() {
@@ -304,11 +416,19 @@ public class UpdateMemoryRuleRequest extends Request {
             return this.strategy;
         }
 
+        /**
+         * @return trigger
+         */
+        public Trigger getTrigger() {
+            return this.trigger;
+        }
+
         public static final class Builder {
             private String description; 
             private Boolean enabled; 
             private String name; 
             private Strategy strategy; 
+            private Trigger trigger; 
 
             private Builder() {
             } 
@@ -318,10 +438,11 @@ public class UpdateMemoryRuleRequest extends Request {
                 this.enabled = model.enabled;
                 this.name = model.name;
                 this.strategy = model.strategy;
+                this.trigger = model.trigger;
             } 
 
             /**
-             * <p>description</p>
+             * <p>The description of the memory rule. The description can be up to 1,024 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>Extract long-term preferences explicitly expressed by the user</p>
@@ -332,7 +453,7 @@ public class UpdateMemoryRuleRequest extends Request {
             }
 
             /**
-             * <p>enabled</p>
+             * <p>Specifies whether the rule is enabled.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -340,7 +461,7 @@ public class UpdateMemoryRuleRequest extends Request {
             }
 
             /**
-             * <p>name</p>
+             * <p>The name of the memory rule. The name must be 1 to 128 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>Long-term preferences</p>
@@ -351,10 +472,18 @@ public class UpdateMemoryRuleRequest extends Request {
             }
 
             /**
-             * <p>Performs a partial merge. Omitted fields retain their original values.</p>
+             * <p>The memory extraction strategy, including the strategy type and custom extraction requirements.</p>
              */
             public Builder strategy(Strategy strategy) {
                 this.strategy = strategy;
+                return this;
+            }
+
+            /**
+             * <p>If omitted, the original configuration is retained. If an object is passed, the original configuration is completely replaced. Missing conditions are filled with the default values of 6 messages, 5,000 tokens, and 20 seconds. Extraction is triggered when any condition is met. If an empty object {} is passed, the system default strategy is restored.</p>
+             */
+            public Builder trigger(Trigger trigger) {
+                this.trigger = trigger;
                 return this;
             }
 

@@ -90,7 +90,7 @@ public class GetMemoryRuleRequest extends Request {
         } 
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace to which the memory store belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class GetMemoryRuleRequest extends Request {
         }
 
         /**
-         * <p>ruleId</p>
+         * <p>The unique identifier of the memory rule.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

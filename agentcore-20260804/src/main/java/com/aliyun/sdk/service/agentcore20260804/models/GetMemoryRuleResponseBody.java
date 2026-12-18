@@ -119,7 +119,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>code</p>
+         * <p>The code of the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -130,7 +130,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>data</p>
+         * <p>The processing result of the request.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -138,7 +138,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>httpStatusCode</p>
+         * <p>The HTTP status code corresponding to the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>message</p>
+         * <p>The description of the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -160,7 +160,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>requestId</p>
+         * <p>The unique identifier of the request. You can provide this value for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>01A00000-0000-0000-0000-000000000001</p>
@@ -171,7 +171,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>success</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -238,7 +238,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.</p>
+             * <p>The custom extraction requirements used to restrict the content to be retained. If a conflict occurs with the memory store extraction instruction, the settings of this rule prevail. The auto type does not support non-empty instructions.</p>
              * 
              * <strong>example:</strong>
              * <p>Retain only long-term preferences explicitly expressed by the user</p>
@@ -249,7 +249,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>type</p>
+             * <p>The type of the memory extraction strategy. Valid values: auto (automatic extraction, which currently generates semantic memories), semantic (semantic memory), skill (skill), user_profile (user preference), and session_summary (session summary).</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -262,6 +262,114 @@ public class GetMemoryRuleResponseBody extends TeaModel {
 
             public Strategy build() {
                 return new Strategy(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetMemoryRuleResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetMemoryRuleResponseBody</p>
+     */
+    public static class Trigger extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("intervalSeconds")
+        @com.aliyun.core.annotation.Validation(maximum = 3000, minimum = 10)
+        private Integer intervalSeconds;
+
+        @com.aliyun.core.annotation.NameInMap("messageCount")
+        @com.aliyun.core.annotation.Validation(maximum = 50, minimum = 1)
+        private Integer messageCount;
+
+        @com.aliyun.core.annotation.NameInMap("tokenCount")
+        @com.aliyun.core.annotation.Validation(maximum = 500000, minimum = 100)
+        private Integer tokenCount;
+
+        private Trigger(Builder builder) {
+            this.intervalSeconds = builder.intervalSeconds;
+            this.messageCount = builder.messageCount;
+            this.tokenCount = builder.tokenCount;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Trigger create() {
+            return builder().build();
+        }
+
+        /**
+         * @return intervalSeconds
+         */
+        public Integer getIntervalSeconds() {
+            return this.intervalSeconds;
+        }
+
+        /**
+         * @return messageCount
+         */
+        public Integer getMessageCount() {
+            return this.messageCount;
+        }
+
+        /**
+         * @return tokenCount
+         */
+        public Integer getTokenCount() {
+            return this.tokenCount;
+        }
+
+        public static final class Builder {
+            private Integer intervalSeconds; 
+            private Integer messageCount; 
+            private Integer tokenCount; 
+
+            private Builder() {
+            } 
+
+            private Builder(Trigger model) {
+                this.intervalSeconds = model.intervalSeconds;
+                this.messageCount = model.messageCount;
+                this.tokenCount = model.tokenCount;
+            } 
+
+            /**
+             * <p>The trigger interval. Timing starts when the server receives the earliest message to be extracted in the same session, and extraction is triggered when the specified interval is reached. Subsequent messages do not reset the timer. Extraction is not triggered when there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>60</p>
+             */
+            public Builder intervalSeconds(Integer intervalSeconds) {
+                this.intervalSeconds = intervalSeconds;
+                return this;
+            }
+
+            /**
+             * <p>The threshold for the number of messages to be extracted in the same session. Extraction is triggered when the cumulative number of messages reaches this value. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
+             */
+            public Builder messageCount(Integer messageCount) {
+                this.messageCount = messageCount;
+                return this;
+            }
+
+            /**
+             * <p>The threshold for the number of tokens in the text of messages to be extracted in the same session. Extraction is triggered when the cumulative number of tokens reaches this value. Valid values: 100 to 500,000. Default value: 5,000.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1024</p>
+             */
+            public Builder tokenCount(Integer tokenCount) {
+                this.tokenCount = tokenCount;
+                return this;
+            }
+
+            public Trigger build() {
+                return new Trigger(this);
             } 
 
         } 
@@ -322,6 +430,9 @@ public class GetMemoryRuleResponseBody extends TeaModel {
         @com.aliyun.core.annotation.Validation(required = true)
         private Long taskCount;
 
+        @com.aliyun.core.annotation.NameInMap("trigger")
+        private Trigger trigger;
+
         @com.aliyun.core.annotation.NameInMap("updatedAt")
         @com.aliyun.core.annotation.Validation(required = true)
         private String updatedAt;
@@ -340,6 +451,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             this.strategy = builder.strategy;
             this.succeededTaskCount = builder.succeededTaskCount;
             this.taskCount = builder.taskCount;
+            this.trigger = builder.trigger;
             this.updatedAt = builder.updatedAt;
         }
 
@@ -443,6 +555,13 @@ public class GetMemoryRuleResponseBody extends TeaModel {
         }
 
         /**
+         * @return trigger
+         */
+        public Trigger getTrigger() {
+            return this.trigger;
+        }
+
+        /**
          * @return updatedAt
          */
         public String getUpdatedAt() {
@@ -463,6 +582,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             private Strategy strategy; 
             private Long succeededTaskCount; 
             private Long taskCount; 
+            private Trigger trigger; 
             private String updatedAt; 
 
             private Builder() {
@@ -482,11 +602,12 @@ public class GetMemoryRuleResponseBody extends TeaModel {
                 this.strategy = model.strategy;
                 this.succeededTaskCount = model.succeededTaskCount;
                 this.taskCount = model.taskCount;
+                this.trigger = model.trigger;
                 this.updatedAt = model.updatedAt;
             } 
 
             /**
-             * <p>createdAt</p>
+             * <p>The time when the rule was created. The time is in RFC 3339 format with time zone information.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -498,7 +619,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>description</p>
+             * <p>The description of the memory rule. The description can be up to 1,024 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>Extract long-term preferences explicitly expressed by the user</p>
@@ -509,7 +630,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>enabled</p>
+             * <p>Indicates whether the rule is enabled.</p>
              * <p>This parameter is required.</p>
              */
             public Builder enabled(Boolean enabled) {
@@ -518,7 +639,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>failedTaskCount</p>
+             * <p>The number of failed tasks corresponding to the rule.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -530,7 +651,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the last execution started, in RFC 3339 format.</p>
+             * <p>The start time of the latest task. The time is in RFC 3339 format with time zone information.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-23T10:00:00Z</p>
@@ -541,7 +662,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>lastTaskId</p>
+             * <p>The ID of the latest task for the rule.</p>
              * 
              * <strong>example:</strong>
              * <p>task-2f5f9c5a8d0e4c3b</p>
@@ -552,7 +673,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>lastTaskStatus</p>
+             * <p>The execution status of the latest task for the rule.</p>
              * 
              * <strong>example:</strong>
              * <p>SUCCEEDED</p>
@@ -563,7 +684,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>memoryStoreId</p>
+             * <p>The unique identifier of the memory store.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -575,7 +696,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>name</p>
+             * <p>The name of the memory rule. The name must be 1 to 128 characters in length.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -587,7 +708,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>ruleId</p>
+             * <p>The unique identifier of the memory rule.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -599,7 +720,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>strategy</p>
+             * <p>The memory extraction strategy, including the strategy type and custom extraction requirements.</p>
              * <p>This parameter is required.</p>
              */
             public Builder strategy(Strategy strategy) {
@@ -608,7 +729,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>succeededTaskCount</p>
+             * <p>The number of successful tasks corresponding to the rule.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -620,7 +741,7 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of distinct task IDs that have started execution. Retries are not counted separately.</p>
+             * <p>The total number of tasks corresponding to the rule.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -632,7 +753,15 @@ public class GetMemoryRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>updatedAt</p>
+             * <p>Returns all custom conditions with default values populated. Extraction is triggered when any condition is met. This field is not returned when the system default strategy is used.</p>
+             */
+            public Builder trigger(Trigger trigger) {
+                this.trigger = trigger;
+                return this;
+            }
+
+            /**
+             * <p>The time when the rule was last updated. The time is in RFC 3339 format with time zone information.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

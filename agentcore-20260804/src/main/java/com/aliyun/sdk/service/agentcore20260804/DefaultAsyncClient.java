@@ -750,15 +750,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Integrates an enterprise identity provider into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
-     * DingTalk, Lark, and custom identity providers (<code>CustomSSO</code>) are supported. A workspace can be bound to only one identity provider. To change the integration method, you must unbind the current identity provider first.</p>
+     * <p>Integrates an enterprise identity source into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
+     * DingTalk, Lark, and custom identity sources (CustomSSO) are supported. A workspace can be bound to only one identity source. To change the integration method, you must unbind the current identity source first.</p>
      * <h3>Select an integration method</h3>
      * <table>
      * <thead>
      * <tr>
      * <th>Integration method</th>
      * <th>Scenario</th>
-     * <th>Work completed by this operation</th>
+     * <th>Task completed by this operation</th>
      * </tr>
      * </thead>
      * <tbody><tr>
@@ -767,31 +767,31 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td>Saves the enterprise application credentials and establishes a binding for subsequent logon and address book synchronization configuration.</td>
      * </tr>
      * <tr>
-     * <td>Custom identity provider (<code>CustomSSO</code>)</td>
+     * <td>Custom identity source (CustomSSO)</td>
      * <td>The enterprise wants to integrate its own identity authentication and user management system.</td>
      * <td>Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration.</td>
      * </tr>
      * <tr>
-     * <td>The user pool is used to save application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.</td>
+     * <td>A user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon. SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Bind DingTalk or Lark</h3>
-     * <p>Fill in the enterprise application credentials in <code>metadata</code>: DingTalk requires <code>appKey</code>, <code>appSecret</code>, and <code>corpId</code>, while Lark requires <code>appId</code> and <code>appSecret</code>.
-     * Logon is enabled by default. A user synchronization is performed by default upon the first binding. If you want to select departments before synchronization, set <code>syncOnBind=false</code>.
-     * Subsequent address book change synchronization is controlled by <code>syncEnabled</code> and is disabled by default. When enabled, <code>encryptKey</code> and <code>verificationToken</code> must also be provided.</p>
-     * <h3>Bind a custom identity provider</h3>
-     * <p>When creating a <code>CustomSSO</code> binding, you only need to specify the identity provider type:</p>
+     * <p>Enter the enterprise application credentials in metadata. DingTalk requires appKey, appSecret, and corpId. Lark requires appId and appSecret.
+     * Logon is enabled by default. A user synchronization task is executed by default upon the first binding. If you want to select departments before synchronization, set syncOnBind to false.
+     * Subsequent address book change synchronization is controlled by syncEnabled and is disabled by default. When enabled, you must also provide encryptKey and verificationToken.</p>
+     * <h3>Bind a custom identity source</h3>
+     * <p>When you create a CustomSSO binding, you only need to specify the identity source type:</p>
      * <pre><code class="language-http">POST /workspaces/{workspaceId}/identity-providers
      * {&quot;identityProviderType&quot;:&quot;CustomSSO&quot;}
      * </code></pre>
-     * <p>This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in <code>metadata</code> or enable <code>loginEnabled</code> and <code>syncEnabled</code> during creation.
-     * After creation, query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. A return value of <code>WAITING_CONFIGURATION</code> indicates that the user pool has been created and you can continue to configure the integration:</p>
+     * <p>This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in metadata or enable loginEnabled and syncEnabled during creation.
+     * After creation, query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. A return value of WAITING_CONFIGURATION indicates that the user pool is created and you can proceed with the integration configuration:</p>
      * <ul>
      * <li><strong>Integrate enterprise account logon</strong>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the SAML integration information of AgentCore and configure it in the enterprise identity system. Then, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> to save the SAML configuration of the enterprise identity system and enable logon as needed.</li>
-     * <li><strong>Integrate user synchronization</strong>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After completing the external configuration, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a> to enable AgentCore user synchronization.
-     * The two processes are independent of each other. You can select one or integrate both based on your business needs.</li>
+     * <li><strong>Integrate user synchronization</strong>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After the external configuration is complete, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a> to enable AgentCore user synchronization.
+     * The two processes are independent of each other. You can select one or both based on your business requirements.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateIdentityProvider  CreateIdentityProviderRequest
@@ -843,22 +843,22 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Synchronizes users from an enterprise identity source to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</p>
+     * <p>Synchronizes users from an enterprise identity provider to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</p>
      * <h3>Prerequisites</h3>
      * <ul>
-     * <li>The identity source is configured and its status is <code>READY</code>. You can also re-initiate the synchronization if the status is <code>SYNC_FAILED</code> after a previous synchronization failure.</li>
-     * <li>The user pool is ready, and no identity source operations are in progress.</li>
-     * <li>Manual synchronization uses the saved <code>syncScope</code>. You do not need to enable <code>syncEnabled</code>, which is used for subsequent address book change synchronization.</li>
+     * <li>The identity provider is configured and its status is <code>READY</code>. You can also re-initiate synchronization if the status is <code>SYNC_FAILED</code> after a previous synchronization failure.</li>
+     * <li>The user pool is ready, and no identity provider operations are in progress.</li>
+     * <li>Manual synchronization uses the saved <code>syncScope</code>. You do not need to enable <code>syncEnabled</code>, which is used for subsequent directory change synchronization.</li>
      * </ul>
      * <h3>Steps for synchronizing by department</h3>
-     * <p><strong>Step 1:</strong> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to be synchronized.
-     * <strong>Step 2:</strong> Save the <code>syncScope</code> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>.
-     * <strong>Step 3:</strong> Call this operation to initiate the synchronization and save the returned <code>taskId</code>.
+     * <p><strong>Step 1:</strong> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to synchronize.
+     * <strong>Step 2:</strong> Save the <code>syncScope</code> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete.
+     * <strong>Step 3:</strong> Call this operation to initiate synchronization and save the returned <code>taskId</code>.
      * <strong>Step 4:</strong> Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a>. After the synchronization is complete, view the workspace user list.
-     * If you want to select departments before the initial synchronization, set <code>syncOnBind=false</code> when creating the identity source, and then perform the preceding steps.</p>
+     * If you want to select departments before the initial synchronization, set <code>syncOnBind=false</code> when creating the identity provider, and then perform the preceding steps.</p>
      * <h3>Synchronization results and re-execution</h3>
      * <p>Synchronization is subject to the maximum number of users allowed in the workspace. Narrowing the synchronization scope does not automatically delete users that have already been synchronized.
-     * A new synchronization task is created for each successful initiation. If a request times out or the response is lost, check the identity source status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</p>
+     * Each successful initiation creates a new synchronization task. If a request times out or the response is lost, check the identity provider status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</p>
      * 
      * @param request the request parameters of CreateIdentityProviderSyncJob  CreateIdentityProviderSyncJobRequest
      * @return CreateIdentityProviderSyncJobResponse
@@ -1073,7 +1073,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</p>
+     * <p>Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.</p>
      * 
      * @param request the request parameters of CreateMemoryRule  CreateMemoryRuleRequest
      * @return CreateMemoryRuleResponse
@@ -1094,7 +1094,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Creates a long-term memory store in a workspace to organize the long-term memories and source sessions of an agent. After the memory store is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories">AddMemories</a> to write messages or text, and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories">SearchMemories</a> to retrieve memories based on semantic search.</p>
+     * <p>Creates a long-term memory store (MemoryStore) in a workspace to organize the long-term memories and source sessions of an agent.
+     * After creation, you can write messages or text by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories">AddMemories</a> and retrieve memories by semantics by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories">SearchMemories</a>.</p>
      * 
      * @param request the request parameters of CreateMemoryStore  CreateMemoryStoreRequest
      * @return CreateMemoryStoreResponse
@@ -1569,15 +1570,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Disconnects a workspace from an enterprise identity source. This operation is used to terminate identity federation or clear the current attachment before connecting to another identity source.
-     * Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For <code>CustomSSO</code>, it also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.</p>
+     * <p>Disconnects a workspace from an enterprise identity source. Use this operation to end identity federation or clear the current attachment before connecting to another identity source.
+     * Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For <code>CustomSSO</code>, this also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.</p>
      * <h3>Preparations before disconnecting</h3>
-     * <p>Remove the reference relationships between the related users and collaboration teams first. If any teams still reference these users, the operation rejects the disconnection request.
+     * <p>First, remove the reference relationships between the related users and collaboration teams. If any teams still reference these users, the operation rejects the disconnection request.
      * If you only want to temporarily disable a specific capability, you can retain the identity source binding. You can disable logon by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> or disable SCIM synchronization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</p>
      * <h3>Verify the disconnection result</h3>
-     * <p>The disconnection is executed in the background. After the request is accepted, the status <code>DISCONNECTING</code> is returned. You can query the progress by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>:</p>
+     * <p>The disconnection is executed in the background. After the request is accepted, the system returns <code>DISCONNECTING</code>. You can query the progress by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>:</p>
      * <ul>
-     * <li>If the query returns <code>IdentityProviderNotFound</code>, the binding has been removed and the disconnection is complete.</li>
+     * <li>If the query returns <code>IdentityProviderNotFound</code>, the binding is removed and the disconnection is complete.</li>
      * <li>If the query returns <code>DISCONNECT_FAILED</code>, the cleanup failed. Some resources may have already been cleared. You can initiate the disconnection again.
      * You can bind a new identity source to the workspace only after the disconnection is complete.</li>
      * </ul>
@@ -1744,7 +1745,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeatedly deleting the same rule returns a success response.</p>
+     * <p>Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeated deletion of the same rule returns a success response.</p>
      * 
      * @param request the request parameters of DeleteMemoryRule  DeleteMemoryRuleRequest
      * @return DeleteMemoryRuleResponse
@@ -1786,7 +1787,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories in it.</p>
+     * <p>Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories within it.</p>
      * 
      * @param request the request parameters of DeleteMemoryStore  DeleteMemoryStoreRequest
      * @return DeleteMemoryStoreResponse
@@ -2798,9 +2799,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the enterprise identity providers bound to a workspace to view the access configuration, logon and user synchronization switches, and configuration processing progress.
+     * <p>Queries the enterprise identity providers bound to a workspace. You can use this operation to view the access configuration, logon and user synchronization switches, and configuration processing progress.
      * For a custom identity provider (<code>CustomSSO</code>), this operation also retrieves the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.</p>
-     * <h3>How to interpret the query results</h3>
+     * <h3>Understand the query results</h3>
      * <table>
      * <thead>
      * <tr>
@@ -2810,7 +2811,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </thead>
      * <tbody><tr>
      * <td><code>identityProviderType</code></td>
-     * <td>The currently connected identity provider, such as DingTalk, Lark, or a custom identity provider.</td>
+     * <td>The currently connected identity provider: DingTalk, Lark, or a custom identity provider.</td>
      * </tr>
      * <tr>
      * <td><code>loginEnabled</code></td>
@@ -2818,27 +2819,27 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * <tr>
      * <td><code>saml</code></td>
-     * <td>The saved SAML configuration of the enterprise identity system, used to backfill fields when editing the configuration.</td>
+     * <td>The saved SAML configuration of the enterprise identity system, which is used to backfill when you edit the configuration.</td>
      * </tr>
      * <tr>
      * <td><code>configuration</code></td>
-     * <td>The actual SAML configuration read from the identity service, used to verify whether the logon configuration has taken effect.</td>
+     * <td>The actual SAML configuration read from the identity service, which is used to verify whether the logon configuration has taken effect.</td>
      * </tr>
      * <tr>
      * <td><code>status</code></td>
      * <td>The processing progress of the identity provider attachment or logon configuration.</td>
      * </tr>
      * <tr>
-     * <td>When <code>CustomSSO</code> returns <code>WAITING_CONFIGURATION</code>, it indicates that the user pool is ready and the SAML logon configuration is pending. In this case, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and continue configuring enterprise single sign-on.</td>
+     * <td>When <code>CustomSSO</code> returns <code>WAITING_CONFIGURATION</code>, the user pool is ready and the SAML logon configuration is pending. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and continue configuring enterprise single sign-on.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>After saving the logon configuration, you can query <code>status</code> to track the processing progress. <code>READY</code> indicates that the configuration processing is complete. To check whether logon is enabled, you must also verify <code>loginEnabled</code> and <code>configuration</code>.</td>
+     * <td>After you save the logon configuration, you can query <code>status</code> to track the processing progress. <code>READY</code> indicates that the configuration is processed. To check whether logon is enabled, you must also verify <code>loginEnabled</code> and <code>configuration</code>.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
-     * <h3>Query user synchronization status</h3>
-     * <p>SAML logon and SCIM user synchronization are configured separately. SCIM is used to pre-provision users from the enterprise identity system to the user pool. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a> to query the receiver configuration and synchronization task results.</p>
+     * <h3>Query the user synchronization status</h3>
+     * <p>SAML logon and SCIM user synchronization are configured separately. SCIM is used to provision users from the enterprise identity system to the user pool in advance. You can query the receiver configuration and synchronization task results by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>.</p>
      * 
      * @param request the request parameters of GetIdentityProvider  GetIdentityProviderRequest
      * @return GetIdentityProviderResponse
@@ -3008,27 +3009,27 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is completed.
-     * Use the <code>taskId</code> returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> and keep the same workspace and identity source.</p>
+     * <p>Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is complete.
+     * Use the taskId returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> and keep the same workspace and identity provider.</p>
      * <h3>Determine synchronization results</h3>
      * <table>
      * <thead>
      * <tr>
      * <th><code>status</code></th>
-     * <th>Meaning and What to do next</th>
+     * <th>Meaning and what to do next</th>
      * </tr>
      * </thead>
      * <tbody><tr>
      * <td><code>PENDING</code>, <code>RUNNING</code></td>
-     * <td>The task is not completed. You can continue to query the task.</td>
+     * <td>The node is not yet complete. You can continue to query it.</td>
      * </tr>
      * <tr>
      * <td><code>PAUSED</code></td>
-     * <td>The task is paused and has not ended.</td>
+     * <td>The node is paused and has not ended.</td>
      * </tr>
      * <tr>
      * <td><code>SUCCESS</code></td>
-     * <td>The synchronization is completed. You can view the workspace users.</td>
+     * <td>The synchronization is complete. You can view the workspace users.</td>
      * </tr>
      * <tr>
      * <td><code>FAILED</code></td>
@@ -3036,10 +3037,10 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * <tr>
      * <td><code>CANCELED</code></td>
-     * <td>The task is canceled.</td>
+     * <td>The node is canceled.</td>
      * </tr>
      * <tr>
-     * <td><code>syncedUserCount</code> is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as the completion percentage. If the count is not obtained, <code>null</code> is returned.</td>
+     * <td><code>syncedUserCount</code> is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as a completion percentage. If the count is not yet available, <code>null</code> is returned.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
@@ -4167,17 +4168,17 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <p>Queries the enterprise identity providers currently connected to a workspace. You can use this operation to display the identity provider list or check whether a binding exists before configuring a connection.
-     * A workspace can be bound to at most one external identity provider: DingTalk, Lark, or a custom identity provider (<code>CustomSSO</code>). If no identity provider is bound, the returned <code>items</code> array is empty.</p>
+     * A workspace can be bound to at most one external identity provider: DingTalk, Lark, or a custom identity provider (<code>CustomSSO</code>). If no identity provider is bound, the returned <code>items</code> is an empty array.</p>
      * <h3>What you can view in the list</h3>
-     * <p>The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of <code>CustomSSO</code> is <code>WAITING_CONFIGURATION</code>, it indicates that the user pool is ready and you can proceed to fill in the connection configuration.
+     * <p>The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of <code>CustomSSO</code> is <code>WAITING_CONFIGURATION</code>, it indicates that the user pool is ready and you can proceed to fill in the connection configurations.
      * This operation returns a binding summary. To view specific connection configurations, use the corresponding operations:</p>
      * <ul>
-     * <li><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>: Retrieves the identity provider details and SAML logon configuration.</li>
+     * <li><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>: Views the identity provider details and SAML logon configurations.</li>
      * <li><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a>: Retrieves the SAML connection information required to configure AgentCore in the enterprise identity system.</li>
-     * <li><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>: Queries the SCIM receiver configuration and user synchronization status.</li>
+     * <li><a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>: Views the SCIM receiver configurations and user synchronization status.</li>
      * </ul>
      * <h3>Pagination</h3>
-     * <p>Currently, at most one binding is returned. The <code>nextToken</code> parameter should be omitted or set to an empty string. The default value of <code>maxResults</code> is 10, and valid values are 1 to 100.</p>
+     * <p>Currently, at most one binding is returned. <code>nextToken</code> should be omitted or passed as an empty string. The default value of <code>maxResults</code> is 10, and valid values are 1 to 100.</p>
      * 
      * @param request the request parameters of ListIdentityProviders  ListIdentityProvidersRequest
      * @return ListIdentityProvidersResponse
@@ -4376,7 +4377,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.</p>
+     * <p>Queries extraction rules in a memory store by using paging. Supports filtering by name and enabled status, and returns rule configurations.</p>
      * 
      * @param request the request parameters of ListMemoryRules  ListMemoryRulesRequest
      * @return ListMemoryRulesResponse
@@ -4440,7 +4441,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries long-term memory stores (MemoryStores) in a workspace by using paging for selection or management.</p>
+     * <p>Performs a paged query of the long-term memory stores (MemoryStores) in a workspace for selection or management with paging support.</p>
      * 
      * @param request the request parameters of ListMemoryStores  ListMemoryStoresRequest
      * @return ListMemoryStoresResponse
@@ -5745,7 +5746,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on.</p>
+     * <p>Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).</p>
      * <h3>Select the configuration to modify</h3>
      * <table>
      * <thead>
@@ -5755,23 +5756,23 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>DingTalk (DingTalk), Lark (Feishu)</td>
-     * <td>Enterprise application credentials metadata, logon switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. You must submit at least one item.</td>
+     * <td>DingTalk (<code>DingTalk</code>), Feishu (<code>Feishu</code>)</td>
+     * <td>Enterprise application credentials <code>metadata</code>, login switch <code>loginEnabled</code>, address book change synchronization switch <code>syncEnabled</code>, and synchronization scope <code>syncScope</code>. You must submit at least one item.</td>
      * </tr>
      * <tr>
-     * <td>Custom identity provider (CustomSSO)</td>
-     * <td>SAML protocol protocol, logon configuration saml, and logon switch loginEnabled. SCIM-based user synchronization is configured independently by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
+     * <td>Custom identity provider (<code>CustomSSO</code>)</td>
+     * <td>SAML protocol <code>protocol</code>, login configuration <code>saml</code>, and login switch <code>loginEnabled</code>. SCIM user synchronization is configured independently by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
      * </tr>
      * </tbody></table>
-     * <h3>Update DingTalk or Lark</h3>
-     * <p>The metadata parameter is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
+     * <h3>Update DingTalk or Feishu</h3>
+     * <p><code>metadata</code> is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include <code>encryptKey</code> and <code>verificationToken</code>.
      * To adjust synchronized departments:
-     * <strong>Step 1:</strong> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> to query and select departments.
-     * <strong>Step 2:</strong> Call this operation to save syncScope. If you omit this field or pass <code>null</code>, the current scope is retained.
-     * <strong>Step 3:</strong> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to synchronize users based on the new scope.
-     * Saving the scope does not automatically trigger a full synchronization. The syncEnabled parameter controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</p>
+     * <strong>Step 1:</strong> Query and select departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a>.
+     * <strong>Step 2:</strong> Save <code>syncScope</code> by using this operation. If you omit this field or pass <code>null</code>, the current scope is retained.
+     * <strong>Step 3:</strong> Wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to synchronize users based on the new scope.
+     * Saving the scope does not automatically trigger a full synchronization. <code>syncEnabled</code> controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</p>
      * <h3>Configure custom single sign-on</h3>
-     * <p>CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the access information of AgentCore and configure it in the enterprise identity system. Then, fill in the enterprise-side information in the saml parameter.
+     * <p><code>CustomSSO</code> uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> and configure it in the enterprise identity system. Then, fill in the enterprise-side information in <code>saml</code>.
      * Choose one of the following two methods:</p>
      * <table>
      * <thead>
@@ -5782,24 +5783,24 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </thead>
      * <tbody><tr>
      * <td>Import metadata</td>
-     * <td>metadataXml: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path.</td>
+     * <td><code>metadataXml</code>: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path.</td>
      * </tr>
      * <tr>
      * <td>Manual entry</td>
-     * <td>Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS logon URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates.</td>
+     * <td>Provide <code>entityId</code>, <code>loginUrl</code>, <code>bindingType</code>, and <code>x509Certificates</code> at the same time. Use an HTTPS login URL and a valid signing certificate. Set <code>bindingType</code> to <code>HTTP-Redirect</code> or <code>HTTP-POST</code>. You can provide up to two certificates.</td>
      * </tr>
      * <tr>
-     * <td>The entityId parameter cannot be changed after it is saved. If the XML contains both binding methods at the same time, HTTP-POST and its corresponding URL take precedence.</td>
+     * <td>The <code>entityId</code> cannot be changed after it is saved. If the XML contains both binding methods at the same time, <code>HTTP-POST</code> and its corresponding URL take precedence.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>After saving the configuration, set loginEnabled to <code>true</code> to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to <code>false</code> disables logon and retains the existing configuration.</td>
+     * <td>After saving the configuration, set <code>loginEnabled=true</code> to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to <code>false</code> disables logon and retains the existing configuration.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Confirm that the configuration takes effect</h3>
-     * <p>After the request is accepted, the UPDATING status is usually returned. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to query the progress. The READY status indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
-     * If the request times out, query the current configuration and processing status first, and then decide whether to retry. You can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a> to query the processing result of SCIM.</p>
+     * <p>After the request is accepted, <code>UPDATING</code> is usually returned. Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. <code>READY</code> indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
+     * If the request times out, query the current configuration and processing status first, and then decide whether to retry. Query the SCIM processing result by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>.</p>
      * 
      * @param request the request parameters of UpdateIdentityProvider  UpdateIdentityProviderRequest
      * @return UpdateIdentityProviderResponse
@@ -6081,7 +6082,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.</p>
+     * <p>Updates the name, description, enabled status, or extraction strategy of a memory rule. You must specify at least one field to update. Unspecified fields remain unchanged.</p>
      * 
      * @param request the request parameters of UpdateMemoryRule  UpdateMemoryRuleRequest
      * @return UpdateMemoryRuleResponse

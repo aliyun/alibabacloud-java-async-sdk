@@ -90,7 +90,7 @@ public class CreateMemoryRuleRequest extends Request {
         } 
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace to which the memory store belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class CreateMemoryRuleRequest extends Request {
         }
 
         /**
-         * <p>The JSON request body.</p>
+         * <p>The request body for this operation.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(CreateMemoryRuleRequestBody body) {
@@ -187,7 +187,7 @@ public class CreateMemoryRuleRequest extends Request {
             } 
 
             /**
-             * <p>The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.</p>
+             * <p>The custom extraction requirements used to restrict the content to be retained. If a conflict occurs with the extraction instructions of the memory store, the settings of this rule prevail. The auto type does not support non-empty instructions.</p>
              * 
              * <strong>example:</strong>
              * <p>Retain only long-term preferences explicitly expressed by the user</p>
@@ -198,7 +198,7 @@ public class CreateMemoryRuleRequest extends Request {
             }
 
             /**
-             * <p>type</p>
+             * <p>The type of the memory extraction strategy. Valid values: auto (automatic extraction, which currently generates semantic memories), semantic (semantic memory), skill (skill memory), user_profile (user preference), and session_summary (session summary).</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -211,6 +211,114 @@ public class CreateMemoryRuleRequest extends Request {
 
             public Strategy build() {
                 return new Strategy(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateMemoryRuleRequest} extends {@link TeaModel}
+     *
+     * <p>CreateMemoryRuleRequest</p>
+     */
+    public static class Trigger extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("intervalSeconds")
+        @com.aliyun.core.annotation.Validation(maximum = 3000, minimum = 10)
+        private Integer intervalSeconds;
+
+        @com.aliyun.core.annotation.NameInMap("messageCount")
+        @com.aliyun.core.annotation.Validation(maximum = 50, minimum = 1)
+        private Integer messageCount;
+
+        @com.aliyun.core.annotation.NameInMap("tokenCount")
+        @com.aliyun.core.annotation.Validation(maximum = 500000, minimum = 100)
+        private Integer tokenCount;
+
+        private Trigger(Builder builder) {
+            this.intervalSeconds = builder.intervalSeconds;
+            this.messageCount = builder.messageCount;
+            this.tokenCount = builder.tokenCount;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Trigger create() {
+            return builder().build();
+        }
+
+        /**
+         * @return intervalSeconds
+         */
+        public Integer getIntervalSeconds() {
+            return this.intervalSeconds;
+        }
+
+        /**
+         * @return messageCount
+         */
+        public Integer getMessageCount() {
+            return this.messageCount;
+        }
+
+        /**
+         * @return tokenCount
+         */
+        public Integer getTokenCount() {
+            return this.tokenCount;
+        }
+
+        public static final class Builder {
+            private Integer intervalSeconds; 
+            private Integer messageCount; 
+            private Integer tokenCount; 
+
+            private Builder() {
+            } 
+
+            private Builder(Trigger model) {
+                this.intervalSeconds = model.intervalSeconds;
+                this.messageCount = model.messageCount;
+                this.tokenCount = model.tokenCount;
+            } 
+
+            /**
+             * <p>Timing starts when the server receives the earliest pending message in the same session, and extraction is triggered when the specified interval is reached. Subsequent messages do not reset the timer. Extraction is not triggered when there are no pending messages. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>60</p>
+             */
+            public Builder intervalSeconds(Integer intervalSeconds) {
+                this.intervalSeconds = intervalSeconds;
+                return this;
+            }
+
+            /**
+             * <p>Extraction is triggered when the cumulative number of pending messages in the same session reaches this threshold. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
+             */
+            public Builder messageCount(Integer messageCount) {
+                this.messageCount = messageCount;
+                return this;
+            }
+
+            /**
+             * <p>Extraction is triggered when the cumulative number of tokens in the text of pending messages in the same session reaches this threshold. Valid values: 100 to 500,000. Default value: 5,000.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1024</p>
+             */
+            public Builder tokenCount(Integer tokenCount) {
+                this.tokenCount = tokenCount;
+                return this;
+            }
+
+            public Trigger build() {
+                return new Trigger(this);
             } 
 
         } 
@@ -237,11 +345,15 @@ public class CreateMemoryRuleRequest extends Request {
         @com.aliyun.core.annotation.Validation(required = true)
         private Strategy strategy;
 
+        @com.aliyun.core.annotation.NameInMap("trigger")
+        private Trigger trigger;
+
         private CreateMemoryRuleRequestBody(Builder builder) {
             this.description = builder.description;
             this.enabled = builder.enabled;
             this.name = builder.name;
             this.strategy = builder.strategy;
+            this.trigger = builder.trigger;
         }
 
         public static Builder builder() {
@@ -280,11 +392,19 @@ public class CreateMemoryRuleRequest extends Request {
             return this.strategy;
         }
 
+        /**
+         * @return trigger
+         */
+        public Trigger getTrigger() {
+            return this.trigger;
+        }
+
         public static final class Builder {
             private String description; 
             private Boolean enabled; 
             private String name; 
             private Strategy strategy; 
+            private Trigger trigger; 
 
             private Builder() {
             } 
@@ -294,10 +414,11 @@ public class CreateMemoryRuleRequest extends Request {
                 this.enabled = model.enabled;
                 this.name = model.name;
                 this.strategy = model.strategy;
+                this.trigger = model.trigger;
             } 
 
             /**
-             * <p>description</p>
+             * <p>The description of the memory rule. The description can be up to 1,024 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>Extract long-term preferences explicitly expressed by the user</p>
@@ -308,7 +429,7 @@ public class CreateMemoryRuleRequest extends Request {
             }
 
             /**
-             * <p>enabled</p>
+             * <p>Specifies whether the rule is enabled. If this parameter is omitted during creation, the default value is true.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -316,7 +437,7 @@ public class CreateMemoryRuleRequest extends Request {
             }
 
             /**
-             * <p>name</p>
+             * <p>The name of the memory rule. The name must be 1 to 128 characters in length.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -328,11 +449,19 @@ public class CreateMemoryRuleRequest extends Request {
             }
 
             /**
-             * <p>strategy</p>
+             * <p>The memory extraction strategy, which includes the strategy type and custom extraction requirements.</p>
              * <p>This parameter is required.</p>
              */
             public Builder strategy(Strategy strategy) {
                 this.strategy = strategy;
+                return this;
+            }
+
+            /**
+             * <p>If this parameter is omitted or an empty object {} is passed, the system default strategy is used. For a non-empty object, missing conditions are filled with default values (6 messages, 5,000 tokens, and 20 seconds). Extraction is triggered when any condition is met.</p>
+             */
+            public Builder trigger(Trigger trigger) {
+                this.trigger = trigger;
                 return this;
             }
 
