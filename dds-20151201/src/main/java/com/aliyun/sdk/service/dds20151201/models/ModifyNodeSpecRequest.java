@@ -393,7 +393,7 @@ public class ModifyNodeSpecRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true (aligned).</p>
+         * <p>Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is reduced. Default value: true (aligned).</p>
          */
         public Builder alignPrimaryZone(Boolean alignPrimaryZone) {
             this.putQueryParameter("AlignPrimaryZone", alignPrimaryZone);
@@ -404,8 +404,8 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>Specifies whether to enable automatic payment. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong> (default): Enables automatic payment. Make sure that your account has sufficient balance.</li>
-         * <li><strong>false</strong>: Disables automatic payment and requires manual payment.</li>
+         * <li><strong>true</strong>: enables automatic payment. Make sure that your account has sufficient balance. This is the default value.</li>
+         * <li><strong>false</strong>: disables automatic payment. You must manually pay the order.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -418,7 +418,7 @@ public class ModifyNodeSpecRequest extends Request {
         }
 
         /**
-         * <p>The additional parameter that contains business information.</p>
+         * <p>The additional parameter for business information.</p>
          * 
          * <strong>example:</strong>
          * <p>{“ActivityId&quot;:&quot;000000000&quot;}</p>
@@ -430,7 +430,7 @@ public class ModifyNodeSpecRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests and contains a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.</p>
+         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -444,8 +444,8 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>Specifies whether to use a coupon. Valid values:</p>
          * <ul>
-         * <li><strong>default</strong> or <strong>null</strong> (default): Uses a coupon.</li>
-         * <li><strong>youhuiquan_promotion_option_id_for_blank</strong>: Does not use a coupon.</li>
+         * <li><strong>default</strong> or <strong>null</strong>: uses a coupon. This is the default value.</li>
+         * <li><strong>youhuiquan_promotion_option_id_for_blank</strong>: does not use a coupon.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -473,8 +473,8 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
          * <ul>
-         * <li>true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
-         * <li>false (default): Sends the normal request and directly performs the operation after the request passes the check.</li>
+         * <li>true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
+         * <li>false: sends a normal request. If the request passes the check, the operation is directly performed. This is the default value.</li>
          * </ul>
          */
         public Builder dryRun(Boolean dryRun) {
@@ -486,7 +486,7 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>The effective period of the configuration change. Valid values: </p>
          * <ul>
-         * <li><strong>Immediately</strong> (default): The configuration change takes effect immediately.</li>
+         * <li><strong>Immediately</strong>: The configuration change immediately takes effect. This is the default value.</li>
          * <li><strong>MaintainTime</strong>: The configuration change takes effect within the maintenance window of the instance.</li>
          * </ul>
          * 
@@ -502,7 +502,7 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>The source of the request. Valid values:</p>
          * <ul>
-         * <li><strong>OpenApi</strong>: The request is sent from OpenAPI.</li>
+         * <li><strong>OpenApi</strong>: The request is sent from OpenAPI Explorer.</li>
          * <li><strong>mongo_buy</strong>: The request is sent from the console.</li>
          * </ul>
          * 
@@ -516,7 +516,7 @@ public class ModifyNodeSpecRequest extends Request {
         }
 
         /**
-         * <p>The specifications of the shard or mongos node. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.</p>
+         * <p>The specifications of the shard or mongos node. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>dds.mongos.standard</p>
@@ -544,10 +544,10 @@ public class ModifyNodeSpecRequest extends Request {
         }
 
         /**
-         * <p>The storage space of the shard node. The step size is 10. Unit: GB.</p>
+         * <p>The storage capacity of the shard node. The step size is 10 GB. Unit: GB.</p>
          * <ul>
-         * <li>Local SSD: <strong>10</strong> to <strong>2000</strong>.</li>
-         * <li>PL1 ESSD: <strong>20</strong> to <strong>16000</strong>.</li>
+         * <li>For local SSDs, valid values are <strong>10</strong> to <strong>2000</strong>.</li>
+         * <li>For PL1 ESSDs, valid values are <strong>20</strong> to <strong>16000</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -562,8 +562,8 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>The order type. Valid values:</p>
          * <ul>
-         * <li><strong>UPGRADE</strong>: Upgrade.</li>
-         * <li><strong>DOWNGRADE</strong>: Downgrade.</li>
+         * <li><strong>UPGRADE</strong>: upgrade.</li>
+         * <li><strong>DOWNGRADE</strong>: downgrade.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -642,7 +642,7 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>The destination hidden zone for zone migration.</p>
          * <blockquote>
-         * <p>Notice: Only cloud disk instances are supported.</notice></p>
+         * <p>Notice: This parameter is supported only for cloud disk instances.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -657,7 +657,7 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>The destination secondary zone for zone migration.</p>
          * <blockquote>
-         * <p>Notice: Only cloud disk instances are supported.</notice></p>
+         * <p>Notice: This parameter is supported only for cloud disk instances.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -670,9 +670,9 @@ public class ModifyNodeSpecRequest extends Request {
         }
 
         /**
-         * <p>The ID of the destination vSwitch for zone migration.</p>
+         * <p>The destination vSwitch ID for zone migration.</p>
          * <blockquote>
-         * <p>Notice: Only cloud disk instances are supported.</notice></p>
+         * <p>Notice: This parameter is supported only for cloud disk instances.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -687,7 +687,7 @@ public class ModifyNodeSpecRequest extends Request {
         /**
          * <p>The destination primary zone for zone migration.</p>
          * <blockquote>
-         * <p>Notice: Only cloud disk instances are supported.</notice></p>
+         * <p>Notice: This parameter is supported only for cloud disk instances.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
