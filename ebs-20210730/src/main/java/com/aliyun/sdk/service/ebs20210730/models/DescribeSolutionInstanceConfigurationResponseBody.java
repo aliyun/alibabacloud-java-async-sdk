@@ -67,7 +67,7 @@ public class DescribeSolutionInstanceConfigurationResponseBody extends TeaModel 
         } 
 
         /**
-         * <p>The returned data.</p>
+         * <p>The result set.</p>
          */
         public Builder data(java.util.List<java.util.Map<String, ?>> data) {
             this.data = data;

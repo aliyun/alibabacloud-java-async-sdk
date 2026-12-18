@@ -201,9 +201,9 @@ public class DescribeEventsRequest extends Request {
         /**
          * <p>The event level. Valid values:</p>
          * <ul>
-         * <li><strong>INFO</strong>: Notification.</li>
-         * <li><strong>WARN</strong>: Warning.</li>
-         * <li><strong>CRITICAL</strong>: Critical.</li>
+         * <li><strong>INFO</strong>: notification</li>
+         * <li><strong>WARN</strong>: warning</li>
+         * <li><strong>CRITICAL</strong>: critical</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -219,11 +219,11 @@ public class DescribeEventsRequest extends Request {
          * <p>The event name. Valid values:</p>
          * <ul>
          * <li>NoSnapshot: data protection</li>
-         * <li>BurstIOTriggered: burst I/O</li>
+         * <li>BurstIOTriggered: I/O burst</li>
          * <li>CostOptimizationNeeded: cost optimization</li>
-         * <li>DiskSpecNotMatchedWithInstance: instance and disk specification mismatch</li>
-         * <li>DiskIONo4kAligned: non-4K aligned read/write</li>
-         * <li>DiskIOHang: disk IOHang occurred</li>
+         * <li>DiskSpecNotMatchedWithInstance: mismatched instance and disk specifications</li>
+         * <li>DiskIONo4kAligned: non-4K aligned read and write operations</li>
+         * <li>DiskIOHang: disk I/O hang</li>
          * <li>InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit</li>
          * <li>InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit</li>
          * <li>DiskIOPSExceedInstanceMaxLimit: disk IOPS reached the instance upper limit</li>
@@ -242,7 +242,7 @@ public class DescribeEventsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page for a paged query. If you specify this parameter, the <code>MaxResults</code> and <code>NextToken</code> parameters are used together for the query.</p>
+         * <p>The maximum number of entries to return per page. If you specify this parameter, the query is paginated by using the MaxResults and NextToken parameters in combination.</p>
          * <p>Valid values: 1 to 100.</p>
          * <p>Default value: 10.</p>
          * 
@@ -256,7 +256,7 @@ public class DescribeEventsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Set this parameter to the NextToken value returned in the previous API call.</p>
+         * <p>The pagination token. Set the value to the NextToken value returned from the last API call.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAdDWBF2****</p>
@@ -268,7 +268,7 @@ public class DescribeEventsRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call DescribeRegions to query the list of regions supported by EBS Lens.</p>
+         * <p>The region ID. You can call the DescribeRegions operation to query the list of regions supported by EBS Lens.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

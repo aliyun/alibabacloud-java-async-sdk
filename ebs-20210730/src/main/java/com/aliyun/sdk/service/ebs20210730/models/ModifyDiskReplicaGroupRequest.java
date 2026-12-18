@@ -159,13 +159,13 @@ public class ModifyDiskReplicaGroupRequest extends Request {
         } 
 
         /**
-         * <p>The bandwidth. Unit: Kbps.</p>
+         * <p>The bandwidth. Unit: Kbit/s.</p>
          * <blockquote>
          * <p>This parameter is not available.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>102400</p>
          */
         public Builder bandwidth(Long bandwidth) {
             this.putQueryParameter("Bandwidth", bandwidth);
@@ -174,7 +174,7 @@ public class ModifyDiskReplicaGroupRequest extends Request {
         }
 
         /**
-         * <p>A client token to ensure the idempotence of the request. Generate a unique value for this parameter from your client. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>123e4567-e89b-12d3-a456-42665544****</p>
@@ -186,7 +186,7 @@ public class ModifyDiskReplicaGroupRequest extends Request {
         }
 
         /**
-         * <p>The description of the replication pair-consistent group. The description must be 2 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The description of the replication group. The description must be 2 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>This is description.</p>
@@ -200,13 +200,11 @@ public class ModifyDiskReplicaGroupRequest extends Request {
         /**
          * <p>Specifies whether to enable replication time control (RTC). Valid values:</p>
          * <ul>
-         * <li><p>false: RTC is disabled.</p>
-         * </li>
-         * <li><p>true: RTC is enabled.</p>
-         * </li>
+         * <li>false: Disabled.</li>
+         * <li>true: Enabled.</li>
          * </ul>
          * <blockquote>
-         * <p>If this parameter is set to true, RTC is enabled for the replication pair-consistent group. RTC is also enabled for all asynchronous replication pairs that are added to the group.</p>
+         * <p>If this parameter is set to true, RTC is enabled for the replication group, and RTC is enabled for all asynchronous replication pairs added to the replication group.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -219,7 +217,7 @@ public class ModifyDiskReplicaGroupRequest extends Request {
         }
 
         /**
-         * <p>The name of the replication pair-consistent group. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. The name can contain digits, colons (:), underscores (_), and hyphens (-).</p>
+         * <p>The name of the consistency replication group. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
          * 
          * <strong>example:</strong>
          * <p>myreplicagrouptest</p>
@@ -231,7 +229,7 @@ public class ModifyDiskReplicaGroupRequest extends Request {
         }
 
         /**
-         * <p>The recovery point objective (RPO) of the replication pair-consistent group. Unit: seconds. A value of 900 is supported.</p>
+         * <p>The recovery point objective (RPO) of the replication group. Unit: seconds. Currently, only 900 is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>900</p>
@@ -243,7 +241,7 @@ public class ModifyDiskReplicaGroupRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the replication pair-consistent group.</p>
+         * <p>The region ID of the replication group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -256,7 +254,7 @@ public class ModifyDiskReplicaGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the replication pair-consistent group. Call <a href="https://help.aliyun.com/document_detail/426614.html">DescribeDiskReplicaGroups</a> to query the IDs of replication pair-consistent groups.</p>
+         * <p>The ID of the replication group. You can call the <a href="https://help.aliyun.com/document_detail/426614.html">DescribeDiskReplicaGroups</a> operation to query the ID of the replication group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

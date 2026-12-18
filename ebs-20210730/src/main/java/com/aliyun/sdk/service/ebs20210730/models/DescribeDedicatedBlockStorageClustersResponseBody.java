@@ -119,7 +119,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
         } 
 
         /**
-         * <p>Details about the dedicated block storage clusters.</p>
+         * <p>The array of dedicated block storage clusters.</p>
          */
         public Builder dedicatedBlockStorageClusters(java.util.List<DedicatedBlockStorageClusters> dedicatedBlockStorageClusters) {
             this.dedicatedBlockStorageClusters = dedicatedBlockStorageClusters;
@@ -127,7 +127,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
         }
 
         /**
-         * <p>A pagination token. It can be used in the next request to retrieve a new page of results.</p>
+         * <p>The query token returned by this call.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAdDWBF2</p>
@@ -171,7 +171,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries returned in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -370,7 +370,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             } 
 
             /**
-             * <p>The available capacity of the dedicated block storage cluster. Unit: GiB.</p>
+             * <p>The available capacity of the dedicated block storage cluster, in GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>61440</p>
@@ -381,7 +381,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The total capacity of the dedicated block storage cluster that was delivered in disk creation orders. Unit: GB.</p>
+             * <p>The total allowed cloud disk creation capacity of the current cluster, which is the delivered order capacity, in GB.</p>
              * 
              * <strong>example:</strong>
              * <p>61440</p>
@@ -392,7 +392,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>This parameter is displayed only if Thin Provision is enabled.</p>
+             * <p>This parameter is displayed after thin provisioning is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>40000.3</p>
@@ -403,7 +403,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The capacity of the dedicated block storage cluster that was delivered in orders. Unit: GB.</p>
+             * <p>The delivered order capacity of the dedicated cluster, in GB.</p>
              * 
              * <strong>example:</strong>
              * <p>61440</p>
@@ -414,7 +414,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The capacity of the dedicated block storage cluster that is to be delivered in orders. Unit: GB.</p>
+             * <p>The pending delivery order capacity of the dedicated cluster, in GB.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -425,7 +425,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The capacity to be delivered for the dedicated block storage cluster. Unit: GiB.</p>
+             * <p>The pending delivery capacity, in GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -436,7 +436,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The total capacity of the dedicated block storage cluster. Unit: GiB.</p>
+             * <p>The total capacity of the dedicated block storage cluster, in GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>61440</p>
@@ -447,7 +447,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The total capacity of the dedicated block storage cluster that is to be delivered in disk creation orders. Unit: GB.</p>
+             * <p>The total cloud disk creation capacity of the current cluster, which is the ordered capacity, in GB.</p>
              * 
              * <strong>example:</strong>
              * <p>61440</p>
@@ -458,7 +458,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>This parameter is displayed only if Thin Provision is enabled.</p>
+             * <p>This parameter is displayed after thin provisioning is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>73728</p>
@@ -469,7 +469,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The used capacity of the dedicated block storage cluster. Unit: GiB.</p>
+             * <p>The used capacity of the current cluster, in GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>1440</p>
@@ -480,7 +480,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The capacity of the dedicated block storage cluster that was used to create disks. Unit: GB.</p>
+             * <p>The actual cloud disk creation capacity, in GB.</p>
              * 
              * <strong>example:</strong>
              * <p>32000</p>
@@ -491,7 +491,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>This parameter is displayed only if Thin Provision is enabled.</p>
+             * <p>This parameter is displayed after thin provisioning is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>33727.7</p>
@@ -866,7 +866,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
              * <p>The user ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>12345601234560***</p>
+             * <p>1234560123456****</p>
              */
             public Builder aliUid(String aliUid) {
                 this.aliUid = aliUid;
@@ -874,7 +874,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The category of disks that can be created in the dedicated block storage cluster.</p>
+             * <p>The type of cloud disk that can be created in the dedicated block storage cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_essd</p>
@@ -885,7 +885,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The time when the dedicated block storage cluster was created. The value is a UNIX timestamp. Unit: seconds.</p>
+             * <p>The time when the dedicated block storage cluster was created. The time is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1657113211</p>
@@ -896,7 +896,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>Details about the storage capacity of the dedicated block storage cluster.</p>
+             * <p>The storage capacity information of the dedicated block storage cluster.</p>
              */
             public Builder dedicatedBlockStorageClusterCapacity(DedicatedBlockStorageClusterCapacity dedicatedBlockStorageClusterCapacity) {
                 this.dedicatedBlockStorageClusterCapacity = dedicatedBlockStorageClusterCapacity;
@@ -937,7 +937,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>Indicates whether Thin Provision is enabled.</p>
+             * <p>Specifies whether thin provisioning is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -948,7 +948,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The time when the dedicated block storage cluster expires. The value is a UNIX timestamp. Unit: seconds.</p>
+             * <p>The time when the dedicated block storage cluster expires. The time is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1673020800</p>
@@ -959,7 +959,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The performance level of disks. Valid values:</p>
+             * <p>The performance level of the cloud disk. Valid values:</p>
              * <ul>
              * <li>PL0</li>
              * <li>PL1</li>
@@ -967,7 +967,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
              * <li>PL3</li>
              * </ul>
              * <blockquote>
-             * <p> This parameter is valid only when the SupportedCategory value is cloud_essd.</p>
+             * <p>This parameter is valid only when SupportedCategory is set to cloud_essd.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -990,7 +990,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The ID of the resource group to which the dedicated block storage cluster belongs. You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to obtain the ID of the resource group.</p>
+             * <p>The ID of the enterprise resource group to which the dedicated block storage cluster belongs. You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query resource group IDs.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-aekzsoux****</p>
@@ -1001,7 +1001,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The capacity oversold ratio.</p>
+             * <p>The capacity overselling ratio.</p>
              * 
              * <strong>example:</strong>
              * <p>1.2</p>
@@ -1012,12 +1012,12 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The state of the dedicated block storage cluster. Valid values:</p>
+             * <p>The status of the dedicated block storage cluster. Valid values:</p>
              * <ul>
-             * <li>Preparing</li>
-             * <li>Running</li>
-             * <li>Expired</li>
-             * <li>Offline</li>
+             * <li>Preparing: Pending delivery.</li>
+             * <li>Running: Running.</li>
+             * <li>Expired: Expired.</li>
+             * <li>Offline: Offline.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1051,7 +1051,7 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The tags of the dedicated block storage cluster.</p>
+             * <p>The tags of the dedicated cluster.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
@@ -1059,10 +1059,10 @@ public class DescribeDedicatedBlockStorageClustersResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The type of the dedicated block storage cluster. Valid values:</p>
+             * <p>The performance type of the dedicated block storage cluster. Valid values:</p>
              * <ul>
-             * <li>Standard: basic dedicated block storage cluster. ESSDs at performance level 0 (PL0 ESSDs) can be created in basic dedicated block storage clusters.</li>
-             * <li>Premium: performance dedicated block storage cluster. ESSDs at performance level 1 (PL1 ESSDs) can be created in performance dedicated block storage clusters.</li>
+             * <li>Standard: Basic. You can create PL0 ESSDs in this type of dedicated block storage cluster.</li>
+             * <li>Premium: Performance. You can create PL1 ESSDs in this type of dedicated block storage cluster.</li>
              * </ul>
              * 
              * <strong>example:</strong>

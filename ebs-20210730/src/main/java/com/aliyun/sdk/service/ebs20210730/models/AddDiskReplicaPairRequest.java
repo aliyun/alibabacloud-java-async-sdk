@@ -116,7 +116,7 @@ public class AddDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the replication pair-consistent group.</p>
+         * <p>The region ID of the consistency replication group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -129,7 +129,7 @@ public class AddDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The ID of the replication pair-consistent group.</p>
+         * <p>The ID of the consistency replication group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -142,7 +142,7 @@ public class AddDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The ID of the replication pair. You can call the <a href="https://help.aliyun.com/document_detail/354206.html">DescribeDiskReplicaPairs</a> operation to query the IDs of existing replication pairs.</p>
+         * <p>The ID of the replication pair. You can call the <a href="https://help.aliyun.com/document_detail/354206.html">DescribeDiskReplicaPairs</a> operation to query the IDs of created replication pairs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -119,7 +119,7 @@ public class QueryDedicatedBlockStorageClusterInventoryDataResponseBody extends 
         } 
 
         /**
-         * <p>The returned data.</p>
+         * <p>The monitoring data of cloud disks.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -149,10 +149,7 @@ public class QueryDedicatedBlockStorageClusterInventoryDataResponseBody extends 
         }
 
         /**
-         * <p>The type of the disk. Valid values:</p>
-         * <ul>
-         * <li>cloud_essd: enhanced SSD (ESSD).</li>
-         * </ul>
+         * <p>The disk category.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_essd</p>
@@ -174,7 +171,7 @@ public class QueryDedicatedBlockStorageClusterInventoryDataResponseBody extends 
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of queried data entries.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -243,7 +240,7 @@ public class QueryDedicatedBlockStorageClusterInventoryDataResponseBody extends 
             } 
 
             /**
-             * <p>Available capacity size of the dedicated block storage cluster.</p>
+             * <p>The available capacity of the dedicated block storage cluster. Unit: GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>61360</p>
@@ -254,7 +251,7 @@ public class QueryDedicatedBlockStorageClusterInventoryDataResponseBody extends 
             }
 
             /**
-             * <p>Total capacity size of the dedicated block storage cluster.</p>
+             * <p>The total capacity of the dedicated block storage cluster. Unit: GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>61440</p>
@@ -337,7 +334,7 @@ public class QueryDedicatedBlockStorageClusterInventoryDataResponseBody extends 
             } 
 
             /**
-             * <p>The returned metrics.</p>
+             * <p>The collection of monitoring metric values.</p>
              */
             public Builder monitorItems(MonitorItems monitorItems) {
                 this.monitorItems = monitorItems;
@@ -345,7 +342,7 @@ public class QueryDedicatedBlockStorageClusterInventoryDataResponseBody extends 
             }
 
             /**
-             * <p>The ID list of the resource.</p>
+             * <p>The ID of the resource.</p>
              * 
              * <strong>example:</strong>
              * <p>dbsc-xxx</p>
@@ -356,7 +353,7 @@ public class QueryDedicatedBlockStorageClusterInventoryDataResponseBody extends 
             }
 
             /**
-             * <p>The timestamp when the data is collected.</p>
+             * <p>The timestamp of the queried monitoring information.</p>
              * 
              * <strong>example:</strong>
              * <p>1606403800</p>

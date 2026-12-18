@@ -103,7 +103,7 @@ public class BindEnterpriseSnapshotPolicyRequest extends Request {
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>123e4567-e89b-12d3-a456-42665544****</p>
@@ -115,7 +115,7 @@ public class BindEnterpriseSnapshotPolicyRequest extends Request {
         }
 
         /**
-         * <p>The list of disks.</p>
+         * <p>The list of cloud disks to bind.</p>
          */
         public Builder diskTargets(java.util.List<String> diskTargets) {
             this.putQueryParameter("DiskTargets", diskTargets);
@@ -124,7 +124,7 @@ public class BindEnterpriseSnapshotPolicyRequest extends Request {
         }
 
         /**
-         * <p>The id of the policy.</p>
+         * <p>The ID of the snapshot policy.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -137,7 +137,7 @@ public class BindEnterpriseSnapshotPolicyRequest extends Request {
         }
 
         /**
-         * <p>The region ID . You can call the <a href="https://help.aliyun.com/document_detail/354276.html">DescribeRegions</a> operation to query the most recent list of regions in which snapshot policy is supported.</p>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -191,7 +191,7 @@ public class CreateDedicatedBlockStorageClusterRequest extends Request {
         } 
 
         /**
-         * <p>The zone ID of the dedicated block storage cluster. You can call <a href="https://help.aliyun.com/document_detail/25610.html">DescribeZones</a> to query the zone list.</p>
+         * <p>The zone ID of the dedicated block storage cluster. You can call the <a href="https://help.aliyun.com/document_detail/25610.html">DescribeZones</a> operation to query the zone list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -204,9 +204,9 @@ public class CreateDedicatedBlockStorageClusterRequest extends Request {
         }
 
         /**
-         * <p>The capacity of the dedicated block storage cluster. Valid values: 61440 to 2334720 GiB (2280 TiB). Minimum increment: 12288 GiB.</p>
+         * <p>The capacity of the dedicated block storage cluster. Valid values: 61440 to 2334720 GiB (2280 TiB). The minimum increment is 12288 GiB.</p>
          * <blockquote>
-         * <p>When the capacity of the dedicated block storage cluster is less than 576 TiB, the maximum throughput per TiB does not exceed 52 MB/s. When the capacity of the dedicated block storage cluster is greater than 576 TiB, the maximum throughput per TiB does not exceed 26 MB/s.</p>
+         * <p>If the capacity of the dedicated block storage cluster is less than 576 TiB, the maximum throughput performance supported per TiB does not exceed 52 MB/s. If the capacity of the dedicated block storage cluster is greater than 576 TiB, the maximum throughput performance supported per TiB does not exceed 26 MB/s.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -220,7 +220,7 @@ public class CreateDedicatedBlockStorageClusterRequest extends Request {
         }
 
         /**
-         * <p>This parameter is deprecated.</p>
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated.</p>
          * 
          * <strong>example:</strong>
          * <p>test1233</p>
@@ -257,7 +257,7 @@ public class CreateDedicatedBlockStorageClusterRequest extends Request {
         }
 
         /**
-         * <p>The unit of the subscription duration specified by the <code>Period</code> parameter. Only Month is supported.</p>
+         * <p>The unit of the subscription duration, which is the unit of the <code>Period</code> parameter. Only Month is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>Month</p>
@@ -269,7 +269,7 @@ public class CreateDedicatedBlockStorageClusterRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the dedicated block storage cluster. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+         * <p>The region ID of the dedicated block storage cluster. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -294,7 +294,7 @@ public class CreateDedicatedBlockStorageClusterRequest extends Request {
         }
 
         /**
-         * <p>The list of tags. A maximum of 20 tags can be specified.</p>
+         * <p>The list of tags. You can add up to 20 tags.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -305,11 +305,11 @@ public class CreateDedicatedBlockStorageClusterRequest extends Request {
         /**
          * <p>The performance type of the dedicated block storage cluster. Valid values:</p>
          * <ul>
-         * <li>Standard: basic. You can create PL0 ESSDs in this type of dedicated block storage cluster.</li>
-         * <li>Premium: performance. You can create PL1 ESSDs in this type of dedicated block storage cluster.</li>
+         * <li>Standard: basic type. You can create PL0 ESSDs in this type of dedicated block storage cluster.</li>
+         * <li>Premium: performance type. You can create PL1 ESSDs in this type of dedicated block storage cluster.</li>
          * </ul>
          * <p>Default value: Premium.</p>
-         * <p>For more information about standard SSDs, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSDs</a>.</p>
+         * <p>For more information about ESSDs, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSDs</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

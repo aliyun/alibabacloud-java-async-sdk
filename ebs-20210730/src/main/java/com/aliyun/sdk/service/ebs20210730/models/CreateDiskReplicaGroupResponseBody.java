@@ -67,7 +67,7 @@ public class CreateDiskReplicaGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the replication pair-consistent group.</p>
+         * <p>The ID of the consistent replication group.</p>
          * 
          * <strong>example:</strong>
          * <p>pg-xxxxxxx</p>

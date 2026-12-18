@@ -158,7 +158,7 @@ public class ModifyAppResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The details of the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -180,7 +180,7 @@ public class ModifyAppResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code.</p>
+         * <p>The dynamic error code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -191,12 +191,10 @@ public class ModifyAppResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic message. This parameter is not in use. Ignore it.</p>
+         * <p>The dynamic message. This parameter is not used. Ignore this parameter.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>Custom error occurred</p>
          */
         public Builder dynamicMessage(String dynamicMessage) {
             this.dynamicMessage = dynamicMessage;
@@ -237,7 +235,11 @@ public class ModifyAppResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values: true: The request was successful. false: The request failed.</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <ul>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request fails.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>true</p>

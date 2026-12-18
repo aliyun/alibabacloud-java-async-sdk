@@ -289,19 +289,15 @@ public class CreateDiskReplicaPairRequest extends Request {
         } 
 
         /**
-         * <p>The bandwidth for asynchronous data replication between disks. The unit is Kbps. Valid values:</p>
+         * <p>The bandwidth for asynchronous data replication between cloud disks. Unit: Kbit/s. Valid values:</p>
          * <ul>
-         * <li><p>10240</p>
-         * </li>
-         * <li><p>20480</p>
-         * </li>
-         * <li><p>51200</p>
-         * </li>
-         * <li><p>102400</p>
-         * </li>
+         * <li>10240</li>
+         * <li>20480</li>
+         * <li>51200</li>
+         * <li>102400</li>
          * </ul>
          * <p>Default value: 10240.
-         * When ChargeType is set to POSTPAY, you cannot specify this parameter. The system uses a value of 0, which means that the bandwidth is dynamically allocated based on data writes.</p>
+         * When <code>ChargeType</code> is set to <code>POSTPAY</code>, you cannot specify this parameter. The system sets the value to 0, which indicates that the bandwidth is dynamically allocated based on data write changes during asynchronous replication of cloud disks.</p>
          * 
          * <strong>example:</strong>
          * <p>10240</p>
@@ -313,12 +309,10 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The billing method of the replication pair. Valid values:</p>
+         * <p>The billing method of the asynchronous replication relationship. Valid values:</p>
          * <ul>
-         * <li><p>PREPAY: subscription.</p>
-         * </li>
-         * <li><p>POSTPAY: pay-as-you-go.</p>
-         * </li>
+         * <li>PREPAY: subscription.</li>
+         * <li>POSTPAY: pay-as-you-go.</li>
          * </ul>
          * <p>Default value: POSTPAY.</p>
          * 
@@ -332,7 +326,7 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>A client token to ensure the idempotence of the request. Generate a value from your client to make sure that the value is unique among different requests. The ClientToken parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>123e4567-e89b-12d3-a456-42665544****</p>
@@ -344,7 +338,7 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The description of the replication pair. The description must be 2 to 256 characters in length. It cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The description of the asynchronous replication relationship. The description must be 2 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>This is description.</p>
@@ -356,7 +350,7 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The ID of the destination disk (secondary disk).</p>
+         * <p>The ID of the destination cloud disk (secondary disk).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -369,7 +363,7 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the destination disk (secondary disk). You can call the <a href="https://help.aliyun.com/document_detail/354276.html">DescribeRegions</a> operation to query the regions that support asynchronous replication.</p>
+         * <p>The region ID of the destination cloud disk (secondary disk). You can call the <a href="https://help.aliyun.com/document_detail/354276.html">DescribeRegions</a> operation to query the regions supported by the asynchronous replication feature.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -382,7 +376,7 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The zone ID of the destination disk (secondary disk).</p>
+         * <p>The zone ID of the destination cloud disk (secondary disk).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -395,7 +389,7 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The ID of the source disk (primary disk).</p>
+         * <p>The ID of the source cloud disk (primary disk).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -410,14 +404,12 @@ public class CreateDiskReplicaPairRequest extends Request {
         /**
          * <p>Specifies whether to enable replication time control (RTC). Valid values:</p>
          * <ul>
-         * <li><p>false: Disables RTC.</p>
-         * </li>
-         * <li><p>true: Enables RTC.</p>
-         * </li>
+         * <li>false: disables RTC.</li>
+         * <li>true: enables RTC.</li>
          * </ul>
          * <p>Default value: false.</p>
          * <blockquote>
-         * <p>If the replication pair is added to a replication group, the setting of this parameter is the same as that of the replication group.</p>
+         * <p>If the replication pair is added to a replication group, the property remains consistent with that of the replication group.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -430,7 +422,7 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The name of the replication pair. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with <code>http://</code> or <code>https://</code>. It can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
+         * <p>The name of the asynchronous replication relationship. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
          * 
          * <strong>example:</strong>
          * <p>TestReplicaPair</p>
@@ -442,7 +434,7 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The subscription duration of the replication pair. This parameter is required when <code>ChargeType</code> is set to PREPAY. The unit of the duration is specified by <code>PeriodUnit</code>. Valid values: 1, 2, 3, 6, 12, 24, 36, and 60.</p>
+         * <p>The subscription duration of the asynchronous replication relationship. This parameter is required when <code>ChargeType</code> is set to <code>PREPAY</code>. The unit of the duration is specified by <code>PeriodUnit</code>. Valid values: 1, 2, 3, 6, 12, 24, 36, and 60.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -454,7 +446,8 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The unit of the subscription duration. Valid value: Month.</p>
+         * <p>The unit of the subscription duration of the asynchronous replication relationship. Currently, only Month is supported.
+         * Month: month.</p>
          * 
          * <strong>example:</strong>
          * <p>Month</p>
@@ -466,7 +459,7 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The recovery point objective (RPO) of the replication pair. The unit is seconds. Currently, only 900 is supported.</p>
+         * <p>The RPO value set for the cloud disk asynchronous replication relationship. Unit: seconds. Currently, only 900 seconds is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>900</p>
@@ -478,7 +471,7 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the replication pair.</p>
+         * <p>The region ID of the asynchronous replication relationship.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -491,7 +484,7 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group to which the replication pair belongs.</p>
+         * <p>The ID of the resource group to which the asynchronous replication pair belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmvs****</p>
@@ -503,7 +496,7 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The zone ID of the source disk (primary disk).</p>
+         * <p>The zone ID of the source cloud disk (primary disk).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -516,7 +509,7 @@ public class CreateDiskReplicaPairRequest extends Request {
         }
 
         /**
-         * <p>The list of tags. You can specify up to 20 tags.</p>
+         * <p>The list of tags. Up to 20 tags are supported.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -584,7 +577,7 @@ public class CreateDiskReplicaPairRequest extends Request {
             } 
 
             /**
-             * <p>The key of the tag.</p>
+             * <p>The tag key of the asynchronous replication pair.</p>
              * 
              * <strong>example:</strong>
              * <p>TestKey</p>
@@ -595,7 +588,7 @@ public class CreateDiskReplicaPairRequest extends Request {
             }
 
             /**
-             * <p>The value of the tag.</p>
+             * <p>The tag value of the asynchronous replication pair.</p>
              * 
              * <strong>example:</strong>
              * <p>TestValue</p>

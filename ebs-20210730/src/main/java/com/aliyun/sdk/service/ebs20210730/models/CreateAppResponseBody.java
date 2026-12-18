@@ -184,7 +184,7 @@ public class CreateAppResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The detailed reason why access was denied.</p>
+         * <p>The detailed reasons for access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -239,12 +239,10 @@ public class CreateAppResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic message. This parameter is not in use. Ignore this parameter.</p>
+         * <p>The dynamic message. This parameter is not used. Ignore it.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>Custom error occurred</p>
          */
         public Builder dynamicMessage(String dynamicMessage) {
             this.dynamicMessage = dynamicMessage;
@@ -263,7 +261,7 @@ public class CreateAppResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The additional information. If the request is successful, &quot;success&quot; is returned. If the request fails, a specific error code is returned.</p>
+         * <p>The additional information. If the request is successful, success is returned. If the request fails, a specific error code is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -285,7 +283,11 @@ public class CreateAppResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the app was created successfully. Valid values: true: The app was created successfully. false: The app failed to be created.</p>
+         * <p>Indicates whether the app was created. Valid values:</p>
+         * <ul>
+         * <li>true: The app was created.</li>
+         * <li>false: The app failed to be created.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>True</p>
