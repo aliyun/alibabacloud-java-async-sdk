@@ -2035,7 +2035,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>This operation is applicable only to PolarDB for MySQL clusters.</p>
+     * <p>This operation is applicable to PolarDB for MySQL and PolarDB for PostgreSQL. The performance metrics supported by different database engines may vary. For more information, see <a href="https://help.aliyun.com/document_detail/141787.html">Performance metrics</a>.</p>
      * </blockquote>
      * 
      * @param request the request parameters of DescribeDBProxyPerformance  DescribeDBProxyPerformanceRequest
@@ -2731,12 +2731,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the settings, enabling status, or orders of the database. Clusters that do not contain Search nodes cannot invoke this operation to manage Search Serverless.</p>
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.</p>
      * <ul>
      * <li>Switchs=1: Enabled. ScaleMin and ScaleMax indicate the current saved lower and upper limits of elastic PCUs for Search. The current sensitivity and CPU scale-up and scale-down thresholds are also returned.</li>
-     * <li>Switchs=0: Disabled. ScaleMin returns 0. ScaleMax returns the maximum allowed elastic PCUs for the instance, which serves as a configuration reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Advanced configuration fields may not be returned.</li>
-     * <li>TraditionalScaleMaxThreshold: The maximum allowed additional elastic PCUs for the current instance. This value is returned regardless of whether the feature is enabled or disabled, and can be used for validation when you set or modify ScaleMax. The value is determined by global configurations, customer UID policies, and instance configurations. Instance configurations take precedence over UID policies, and UID policies take precedence over global configurations.
-     * The enabling status must be based solely on Switchs. ScaleMin, ScaleMax, and TraditionalScaleMaxThreshold do not represent the real-time PCUs in use, nor do they include defined specifications. The query results do not indicate the execution progress of background tasks.</li>
+     * <li>Switchs=0: Disabled. ScaleMin returns 0, and ScaleMax returns the maximum allowed elastic PCUs for the instance, which serves as a configuration reference for enabling the feature and does not indicate that the feature is enabled. Advanced configuration fields may not be returned in this case.</li>
+     * <li>TraditionalScaleMaxThreshold: The maximum allowed additional elastic PCUs for the current instance. This value is returned regardless of whether the feature is enabled or disabled, and can be used for validation when setting or modifying ScaleMax. The value is determined based on global configurations, customer UID policies, and instance configurations. Instance configurations take precedence over UID policies, and UID policies take precedence over global configurations.
+     * The enabling status must be determined based on the Switchs parameter. ScaleMin, ScaleMax, and TraditionalScaleMaxThreshold do not represent the real-time PCU usage and do not include defined specifications. The query results do not indicate the execution progress of background tasks.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeSearchServerlessConf  DescribeSearchServerlessConfRequest

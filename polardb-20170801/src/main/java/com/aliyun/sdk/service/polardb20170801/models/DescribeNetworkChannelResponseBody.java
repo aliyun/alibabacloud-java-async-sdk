@@ -101,8 +101,14 @@ public class DescribeNetworkChannelResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ChannelName")
         private String channelName;
 
+        @com.aliyun.core.annotation.NameInMap("ChannelStatus")
+        private String channelStatus;
+
         @com.aliyun.core.annotation.NameInMap("DBClusterId")
         private String DBClusterId;
+
+        @com.aliyun.core.annotation.NameInMap("EndpointId")
+        private String endpointId;
 
         @com.aliyun.core.annotation.NameInMap("EniId")
         private String eniId;
@@ -130,7 +136,9 @@ public class DescribeNetworkChannelResponseBody extends TeaModel {
 
         private ChannelInfos(Builder builder) {
             this.channelName = builder.channelName;
+            this.channelStatus = builder.channelStatus;
             this.DBClusterId = builder.DBClusterId;
+            this.endpointId = builder.endpointId;
             this.eniId = builder.eniId;
             this.notes = builder.notes;
             this.regionId = builder.regionId;
@@ -157,10 +165,24 @@ public class DescribeNetworkChannelResponseBody extends TeaModel {
         }
 
         /**
+         * @return channelStatus
+         */
+        public String getChannelStatus() {
+            return this.channelStatus;
+        }
+
+        /**
          * @return DBClusterId
          */
         public String getDBClusterId() {
             return this.DBClusterId;
+        }
+
+        /**
+         * @return endpointId
+         */
+        public String getEndpointId() {
+            return this.endpointId;
         }
 
         /**
@@ -221,7 +243,9 @@ public class DescribeNetworkChannelResponseBody extends TeaModel {
 
         public static final class Builder {
             private String channelName; 
+            private String channelStatus; 
             private String DBClusterId; 
+            private String endpointId; 
             private String eniId; 
             private String notes; 
             private String regionId; 
@@ -236,7 +260,9 @@ public class DescribeNetworkChannelResponseBody extends TeaModel {
 
             private Builder(ChannelInfos model) {
                 this.channelName = model.channelName;
+                this.channelStatus = model.channelStatus;
                 this.DBClusterId = model.DBClusterId;
+                this.endpointId = model.endpointId;
                 this.eniId = model.eniId;
                 this.notes = model.notes;
                 this.regionId = model.regionId;
@@ -259,7 +285,22 @@ public class DescribeNetworkChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source instance name.</p>
+             * <p>The channel status. Valid values:</p>
+             * <ul>
+             * <li>Active: Available.</li>
+             * <li>NeedRebuild: The channel is currently unavailable and needs to be rebuilt. Solution: Call CreateNetworkChannel with the same name and set RebuildIfExists to true to rebuild the channel in place. If the channel cannot be rebuilt in place, delete the channel and recreate it with all parameters.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Active</p>
+             */
+            public Builder channelStatus(String channelStatus) {
+                this.channelStatus = channelStatus;
+                return this;
+            }
+
+            /**
+             * <p>The name of the source instance.</p>
              * 
              * <strong>example:</strong>
              * <p>pc-*************</p>
@@ -270,7 +311,18 @@ public class DescribeNetworkChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the elastic network interfaces (ENIs) used by the reverse access link of the network channel. The network interface controller (NIC) is used for the connection.</p>
+             * <p>The ID of the reverse endpoint anchored by the reverse access link of the network channel.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ep-2z********</p>
+             */
+            public Builder endpointId(String endpointId) {
+                this.endpointId = endpointId;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the elastic network interface controller (NIC) used by the reverse access link of the network channel.</p>
              * 
              * <strong>example:</strong>
              * <p>eni-2z******</p>
@@ -303,7 +355,7 @@ public class DescribeNetworkChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The target instance name.</p>
+             * <p>The name of the target instance.</p>
              * 
              * <strong>example:</strong>
              * <p>pc-*************</p>

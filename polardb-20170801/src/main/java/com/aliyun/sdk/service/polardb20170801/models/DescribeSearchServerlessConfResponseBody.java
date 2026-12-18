@@ -182,7 +182,7 @@ public class DescribeSearchServerlessConfResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the Search cluster queried through the associated PolarDB primary cluster.</p>
+         * <p>The ID of the Search cluster queried through the association with the PolarDB primary cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>psc-2zeibw6eox3m****</p>
@@ -204,7 +204,7 @@ public class DescribeSearchServerlessConfResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unit is PCU, excluding defined specifications. When the feature is enabled, this value indicates the current saved upper limit of additional elastic PCUs. When the feature is disabled, this value indicates the maximum allowed additional elastic PCUs for the instance, which serves as a reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Use TraditionalScaleMaxThreshold to validate the maximum settings during modification.</p>
+         * <p>The upper limit of additional elastic PCUs per node, in PCUs. This value does not include defined specifications. If the feature is enabled, this value indicates the current saved upper limit of additional elastic PCUs. If the feature is disabled, this value indicates the maximum allowed additional elastic PCUs for the instance, which serves as a reference for enabling the feature. A non-zero value does not indicate that the feature is enabled. Use TraditionalScaleMaxThreshold to validate the upper limit setting during modification.</p>
          * 
          * <strong>example:</strong>
          * <p>16</p>
@@ -215,7 +215,7 @@ public class DescribeSearchServerlessConfResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unit is PCU, excluding defined specifications. When the feature is enabled, this value indicates the current saved lower limit of additional elastic PCUs. When the feature is disabled, this value is 0. You cannot determine whether the feature is enabled based solely on this value.</p>
+         * <p>The lower limit of additional elastic PCUs per node, in PCUs. This value does not include defined specifications. If the feature is enabled, this value indicates the current saved lower limit of additional elastic PCUs. If the feature is disabled, this value is 0. You cannot determine whether the feature is enabled based solely on this value.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -226,7 +226,7 @@ public class DescribeSearchServerlessConfResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current saved CPU scale-up threshold for Search, in percentage. This field may not be returned when the feature is disabled.</p>
+         * <p>The current saved CPU scale-up threshold of Search, in percentage. This field may not be returned if the feature is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -237,7 +237,7 @@ public class DescribeSearchServerlessConfResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current saved CPU scale-down threshold for Search, in percentage. This field may not be returned when the feature is disabled.</p>
+         * <p>The current saved CPU scale-down threshold of Search, in percentage. This field may not be returned if the feature is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -248,7 +248,7 @@ public class DescribeSearchServerlessConfResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current saved elastic sensitivity for Search. Valid values: normal: standard. flexible: sensitive. This field may not be returned when the feature is disabled.</p>
+         * <p>The current saved elastic sensitivity of Search. Valid values: normal: Standard. flexible: Sensitive. This field may not be returned if the feature is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>normal</p>
@@ -270,7 +270,7 @@ public class DescribeSearchServerlessConfResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum allowed additional elastic PCUs for the current instance, in PCUs, excluding defined specifications. This value is returned regardless of whether the feature is enabled or disabled. It is used to validate ScaleMax and does not represent the current settings or actual usage. The value is dynamically determined by global configurations, customer UID policy, and instance configurations, with instance configurations having the highest priority.</p>
+         * <p>The maximum allowed additional elastic PCUs for the current instance, in PCUs. This value does not include defined specifications. This value is returned regardless of whether the feature is enabled or disabled. It is used to validate ScaleMax and does not represent the current configuration value or actual usage. The value is dynamically determined based on global configurations, customer UID policies, and instance configurations. Instance configurations have the highest priority.</p>
          * 
          * <strong>example:</strong>
          * <p>28</p>

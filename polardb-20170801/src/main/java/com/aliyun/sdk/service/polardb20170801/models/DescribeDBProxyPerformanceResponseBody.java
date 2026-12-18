@@ -132,7 +132,7 @@ public class DescribeDBProxyPerformanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The ID of the database cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>pc-*****************</p>
@@ -143,7 +143,7 @@ public class DescribeDBProxyPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the database engine.</p>
+         * <p>The compatible database type.</p>
          * 
          * <strong>example:</strong>
          * <p>MySQL</p>
@@ -154,7 +154,7 @@ public class DescribeDBProxyPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The version of the database engine.</p>
+         * <p>The compatible database version.</p>
          * 
          * <strong>example:</strong>
          * <p>8.0</p>
@@ -165,7 +165,7 @@ public class DescribeDBProxyPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The end time of the query. The time is in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time is displayed in UTC.</p>
+         * <p>The end time of the query. The time is in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format and displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-09-23T01:01:00Z</p>
@@ -184,7 +184,7 @@ public class DescribeDBProxyPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>35D3E3DA-4650-407A-BFF5-59BFF1******</p>
@@ -195,7 +195,7 @@ public class DescribeDBProxyPerformanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The start time of the query. The time is in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time is displayed in UTC.</p>
+         * <p>The start time of the query. The time is in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format and displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-09-23T01:00:00Z</p>
