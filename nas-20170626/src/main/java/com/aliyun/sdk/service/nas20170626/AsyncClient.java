@@ -212,7 +212,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Only general-purpose NAS file systems support this feature.</p>
+     * <p>Only General-purpose NAS file systems support this feature.</p>
      * 
      * @param request the request parameters of CancelLifecycleRetrieveJob  CancelLifecycleRetrieveJobRequest
      * @return CancelLifecycleRetrieveJobResponse
@@ -905,6 +905,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteLifecyclePolicyResponse
      */
     CompletableFuture<DeleteLifecyclePolicyResponse> deleteLifecyclePolicy(DeleteLifecyclePolicyRequest request);
+
+    /**
+     * @param request the request parameters of DeleteLifecycleRetrieveJob  DeleteLifecycleRetrieveJobRequest
+     * @return DeleteLifecycleRetrieveJobResponse
+     */
+    CompletableFuture<DeleteLifecycleRetrieveJobResponse> deleteLifecycleRetrieveJob(DeleteLifecycleRetrieveJobRequest request);
 
     /**
      * @param request the request parameters of DeleteLogAnalysis  DeleteLogAnalysisRequest

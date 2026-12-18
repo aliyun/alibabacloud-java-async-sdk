@@ -106,7 +106,7 @@ public class ListLifecycleRetrieveJobsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The collection of data retrieval task information.</p>
+         * <p>The collection of data retrieval tasks.</p>
          */
         public Builder lifecycleRetrieveJobs(java.util.List<LifecycleRetrieveJobs> lifecycleRetrieveJobs) {
             this.lifecycleRetrieveJobs = lifecycleRetrieveJobs;
@@ -308,7 +308,7 @@ public class ListLifecycleRetrieveJobsResponseBody extends TeaModel {
 
             /**
              * <p>The time when the task was created.</p>
-             * <p>The time follows the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format.</p>
+             * <p>The time is displayed in the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-02-30T10:08:08Z</p>
@@ -330,7 +330,7 @@ public class ListLifecycleRetrieveJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the file system.</p>
+             * <p>The file system ID.</p>
              * 
              * <strong>example:</strong>
              * <p>31a8e4****</p>
@@ -404,7 +404,7 @@ public class ListLifecycleRetrieveJobsResponseBody extends TeaModel {
 
             /**
              * <p>The time when the task was updated.</p>
-             * <p>The time follows the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format.</p>
+             * <p>The time is displayed in the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-02-30T11:08:08Z</p>
