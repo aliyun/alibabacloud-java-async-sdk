@@ -23,14 +23,29 @@ public class BrandKnowledgeProfile extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Competitors")
     private java.util.List<BrandKnowledgeCompetitor> competitors;
 
+    @com.aliyun.core.annotation.NameInMap("Customers")
+    private String customers;
+
     @com.aliyun.core.annotation.NameInMap("Faqs")
     private java.util.List<BrandKnowledgeFaq> faqs;
+
+    @com.aliyun.core.annotation.NameInMap("Gaps")
+    private BrandKnowledgeGaps gaps;
 
     @com.aliyun.core.annotation.NameInMap("IdentifierList")
     private java.util.List<String> identifierList;
 
+    @com.aliyun.core.annotation.NameInMap("Identity")
+    private String identity;
+
     @com.aliyun.core.annotation.NameInMap("Keywords")
     private java.util.List<String> keywords;
+
+    @com.aliyun.core.annotation.NameInMap("Offerings")
+    private String offerings;
+
+    @com.aliyun.core.annotation.NameInMap("Perception")
+    private String perception;
 
     @com.aliyun.core.annotation.NameInMap("Positioning")
     private String positioning;
@@ -47,9 +62,14 @@ public class BrandKnowledgeProfile extends TeaModel {
     private BrandKnowledgeProfile(Builder builder) {
         this.advantages = builder.advantages;
         this.competitors = builder.competitors;
+        this.customers = builder.customers;
         this.faqs = builder.faqs;
+        this.gaps = builder.gaps;
         this.identifierList = builder.identifierList;
+        this.identity = builder.identity;
         this.keywords = builder.keywords;
+        this.offerings = builder.offerings;
+        this.perception = builder.perception;
         this.positioning = builder.positioning;
         this.products = builder.products;
         this.targetAudience = builder.targetAudience;
@@ -83,10 +103,24 @@ public class BrandKnowledgeProfile extends TeaModel {
     }
 
     /**
+     * @return customers
+     */
+    public String getCustomers() {
+        return this.customers;
+    }
+
+    /**
      * @return faqs
      */
     public java.util.List<BrandKnowledgeFaq> getFaqs() {
         return this.faqs;
+    }
+
+    /**
+     * @return gaps
+     */
+    public BrandKnowledgeGaps getGaps() {
+        return this.gaps;
     }
 
     /**
@@ -97,10 +131,31 @@ public class BrandKnowledgeProfile extends TeaModel {
     }
 
     /**
+     * @return identity
+     */
+    public String getIdentity() {
+        return this.identity;
+    }
+
+    /**
      * @return keywords
      */
     public java.util.List<String> getKeywords() {
         return this.keywords;
+    }
+
+    /**
+     * @return offerings
+     */
+    public String getOfferings() {
+        return this.offerings;
+    }
+
+    /**
+     * @return perception
+     */
+    public String getPerception() {
+        return this.perception;
     }
 
     /**
@@ -134,9 +189,14 @@ public class BrandKnowledgeProfile extends TeaModel {
     public static final class Builder {
         private String advantages; 
         private java.util.List<BrandKnowledgeCompetitor> competitors; 
+        private String customers; 
         private java.util.List<BrandKnowledgeFaq> faqs; 
+        private BrandKnowledgeGaps gaps; 
         private java.util.List<String> identifierList; 
+        private String identity; 
         private java.util.List<String> keywords; 
+        private String offerings; 
+        private String perception; 
         private String positioning; 
         private String products; 
         private String targetAudience; 
@@ -148,9 +208,14 @@ public class BrandKnowledgeProfile extends TeaModel {
         private Builder(BrandKnowledgeProfile model) {
             this.advantages = model.advantages;
             this.competitors = model.competitors;
+            this.customers = model.customers;
             this.faqs = model.faqs;
+            this.gaps = model.gaps;
             this.identifierList = model.identifierList;
+            this.identity = model.identity;
             this.keywords = model.keywords;
+            this.offerings = model.offerings;
+            this.perception = model.perception;
             this.positioning = model.positioning;
             this.products = model.products;
             this.targetAudience = model.targetAudience;
@@ -158,10 +223,10 @@ public class BrandKnowledgeProfile extends TeaModel {
         } 
 
         /**
-         * <p>The differentiating advantages of the brand.</p>
+         * <p>The differentiated advantages of the brand.</p>
          * 
          * <strong>example:</strong>
-         * <p>Implementation support based on business processes</p>
+         * <p>Provides implementation support based on business processes</p>
          */
         public Builder advantages(String advantages) {
             this.advantages = advantages;
@@ -177,10 +242,29 @@ public class BrandKnowledgeProfile extends TeaModel {
         }
 
         /**
+         * <p>The target customer description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Primarily serves operations teams of small and medium-sized enterprises that require cross-departmental collaboration</p>
+         */
+        public Builder customers(String customers) {
+            this.customers = customers;
+            return this;
+        }
+
+        /**
          * <p>The list of brand FAQs with answers.</p>
          */
         public Builder faqs(java.util.List<BrandKnowledgeFaq> faqs) {
             this.faqs = faqs;
+            return this;
+        }
+
+        /**
+         * <p>The profile gaps and obvious conflicts.</p>
+         */
+        public Builder gaps(BrandKnowledgeGaps gaps) {
+            this.gaps = gaps;
             return this;
         }
 
@@ -193,6 +277,17 @@ public class BrandKnowledgeProfile extends TeaModel {
         }
 
         /**
+         * <p>The brand identity description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Example Technology is a collaborative software service provider for small and medium-sized enterprises</p>
+         */
+        public Builder identity(String identity) {
+            this.identity = identity;
+            return this;
+        }
+
+        /**
          * <p>The list of core brand keywords.</p>
          */
         public Builder keywords(java.util.List<String> keywords) {
@@ -201,7 +296,29 @@ public class BrandKnowledgeProfile extends TeaModel {
         }
 
         /**
-         * <p>The one-sentence brand positioning statement.</p>
+         * <p>The products and services description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Provides task collaboration, project progress tracking, and online approval features</p>
+         */
+        public Builder offerings(String offerings) {
+            this.offerings = offerings;
+            return this;
+        }
+
+        /**
+         * <p>The brand perception based on the profile.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Values ease of use and emphasizes team collaboration and operational efficiency</p>
+         */
+        public Builder perception(String perception) {
+            this.perception = perception;
+            return this;
+        }
+
+        /**
+         * <p>The one-sentence brand positioning.</p>
          * 
          * <strong>example:</strong>
          * <p>Software service provider for small and medium-sized enterprises</p>
@@ -212,7 +329,7 @@ public class BrandKnowledgeProfile extends TeaModel {
         }
 
         /**
-         * <p>The core products and services of the brand.</p>
+         * <p>The main brand products and services.</p>
          * 
          * <strong>example:</strong>
          * <p>Enterprise collaboration software and implementation services</p>
@@ -234,7 +351,7 @@ public class BrandKnowledgeProfile extends TeaModel {
         }
 
         /**
-         * <p>The writing tone used for content creation.</p>
+         * <p>The writing tone for content creation.</p>
          * 
          * <strong>example:</strong>
          * <p>Pragmatic and clear</p>

@@ -35,6 +35,9 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Faqs")
     private java.util.List<BrandKnowledgeProfileFaq> faqs;
 
+    @com.aliyun.core.annotation.NameInMap("Impression")
+    private BrandKnowledgeProfile impression;
+
     @com.aliyun.core.annotation.NameInMap("Keywords")
     private java.util.List<String> keywords;
 
@@ -75,6 +78,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         this.evidence = builder.evidence;
         this.excludedMaterials = builder.excludedMaterials;
         this.faqs = builder.faqs;
+        this.impression = builder.impression;
         this.keywords = builder.keywords;
         this.name = builder.name;
         this.positioning = builder.positioning;
@@ -140,6 +144,13 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
      */
     public java.util.List<BrandKnowledgeProfileFaq> getFaqs() {
         return this.faqs;
+    }
+
+    /**
+     * @return impression
+     */
+    public BrandKnowledgeProfile getImpression() {
+        return this.impression;
     }
 
     /**
@@ -226,6 +237,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         private java.util.List<BrandKnowledgeProfileEvidence> evidence; 
         private java.util.List<String> excludedMaterials; 
         private java.util.List<BrandKnowledgeProfileFaq> faqs; 
+        private BrandKnowledgeProfile impression; 
         private java.util.List<String> keywords; 
         private String name; 
         private String positioning; 
@@ -248,6 +260,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
             this.evidence = model.evidence;
             this.excludedMaterials = model.excludedMaterials;
             this.faqs = model.faqs;
+            this.impression = model.impression;
             this.keywords = model.keywords;
             this.name = model.name;
             this.positioning = model.positioning;
@@ -262,10 +275,10 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         } 
 
         /**
-         * <p>The differentiation advantages of the brand.</p>
+         * <p>The differentiating advantages of the brand.</p>
          * 
          * <strong>example:</strong>
-         * <p>Providing implementation support based on business processes</p>
+         * <p>Provides implementation support based on business processes</p>
          */
         public Builder advantages(String advantages) {
             this.advantages = advantages;
@@ -284,10 +297,10 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The profile of the brand or collection object.</p>
+         * <p>The profile of the brand or collected object.</p>
          * 
          * <strong>example:</strong>
-         * <p>Providing software services for enterprises</p>
+         * <p>Provides software services to enterprises</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -295,7 +308,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The list of source evidence supporting the analysis results.</p>
+         * <p>The list of source evidence used to support the analysis results.</p>
          */
         public Builder evidence(java.util.List<BrandKnowledgeProfileEvidence> evidence) {
             this.evidence = evidence;
@@ -303,7 +316,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The unread materials and reasons for this analysis.</p>
+         * <p>The materials not read during this analysis and the corresponding reasons.</p>
          */
         public Builder excludedMaterials(java.util.List<String> excludedMaterials) {
             this.excludedMaterials = excludedMaterials;
@@ -319,6 +332,14 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
+         * <p>The independent brand impression, saved after a successful analysis.</p>
+         */
+        public Builder impression(BrandKnowledgeProfile impression) {
+            this.impression = impression;
+            return this;
+        }
+
+        /**
          * <p>The list of core brand keywords.</p>
          */
         public Builder keywords(java.util.List<String> keywords) {
@@ -330,7 +351,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
          * <p>The brand name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Example Technology</p>
+         * <p>Sample Technology</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -338,7 +359,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The one-sentence positioning of the brand.</p>
+         * <p>The one-sentence positioning statement of the brand.</p>
          * 
          * <strong>example:</strong>
          * <p>Software service provider for small and medium-sized enterprises</p>
@@ -360,7 +381,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The list of recommended questions for GEO monitoring.</p>
+         * <p>The list of suggested questions for GEO monitoring.</p>
          */
         public Builder questions(java.util.List<BrandKnowledgeQuestion> questions) {
             this.questions = questions;
@@ -406,7 +427,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The list of web page IDs where body text was not read during the analysis.</p>
+         * <p>The list of web page IDs from which the main content was not read during the analysis.</p>
          */
         public Builder unreadPageIds(java.util.List<String> unreadPageIds) {
             this.unreadPageIds = unreadPageIds;
@@ -414,7 +435,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The tone used in content creation.</p>
+         * <p>The writing tone used for content creation.</p>
          * 
          * <strong>example:</strong>
          * <p>Pragmatic and clear</p>

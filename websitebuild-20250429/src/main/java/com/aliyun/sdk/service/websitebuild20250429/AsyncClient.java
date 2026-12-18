@@ -701,6 +701,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetAppTokenServiceResponse> getAppTokenService(GetAppTokenServiceRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Queries the AutoTranslate configuration of a website. Returns the translation switch, source language, list of target languages, frontend switcher display mode, translation billing pre-check information, and the catalog of 105 supported languages from the backend single source of truth. The caller must be the account that owns the application instance corresponding to the BizId.</p>
+     * 
+     * @param request the request parameters of GetAppTranslateConfig  GetAppTranslateConfigRequest
+     * @return GetAppTranslateConfigResponse
+     */
+    CompletableFuture<GetAppTranslateConfigResponse> getAppTranslateConfig(GetAppTranslateConfigRequest request);
+
+    /**
      * @param request the request parameters of GetAppWebsiteRequirementAnalysisForPartner  GetAppWebsiteRequirementAnalysisForPartnerRequest
      * @return GetAppWebsiteRequirementAnalysisForPartnerResponse
      */
@@ -1652,6 +1661,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateAppSupabaseSecretResponse
      */
     CompletableFuture<UpdateAppSupabaseSecretResponse> updateAppSupabaseSecret(UpdateAppSupabaseSecretRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.</p>
+     * 
+     * @param request the request parameters of UpdateAppTranslateConfig  UpdateAppTranslateConfigRequest
+     * @return UpdateAppTranslateConfigResponse
+     */
+    CompletableFuture<UpdateAppTranslateConfigResponse> updateAppTranslateConfig(UpdateAppTranslateConfigRequest request);
 
     /**
      * @param request the request parameters of UpdateMiniAppBinding  UpdateMiniAppBindingRequest
