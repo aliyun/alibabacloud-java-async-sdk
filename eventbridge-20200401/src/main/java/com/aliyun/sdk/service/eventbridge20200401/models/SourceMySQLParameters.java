@@ -210,7 +210,10 @@ public class SourceMySQLParameters extends TeaModel {
         } 
 
         /**
-         * DatabaseName.
+         * <p>The name of the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>database1</p>
          */
         public Builder databaseName(String databaseName) {
             this.databaseName = databaseName;
@@ -218,7 +221,10 @@ public class SourceMySQLParameters extends TeaModel {
         }
 
         /**
-         * HostName.
+         * <p>The hostname or IP address of the database server.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rm-bp1vxxx.mysql.rds.aliyuncs.com</p>
          */
         public Builder hostName(String hostName) {
             this.hostName = hostName;
@@ -226,7 +232,10 @@ public class SourceMySQLParameters extends TeaModel {
         }
 
         /**
-         * IncludeSchemaChanges.
+         * <p>Specifies whether database structure schema evolution is included.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder includeSchemaChanges(String includeSchemaChanges) {
             this.includeSchemaChanges = includeSchemaChanges;
@@ -234,7 +243,10 @@ public class SourceMySQLParameters extends TeaModel {
         }
 
         /**
-         * NetworkType.
+         * <p>The network type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PrivateNetwork</p>
          */
         public Builder networkType(String networkType) {
             this.networkType = networkType;
@@ -242,7 +254,10 @@ public class SourceMySQLParameters extends TeaModel {
         }
 
         /**
-         * Password.
+         * <p>The password of the database user.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>admin</p>
          */
         public Builder password(String password) {
             this.password = password;
@@ -250,7 +265,10 @@ public class SourceMySQLParameters extends TeaModel {
         }
 
         /**
-         * Port.
+         * <p>The port of the database server.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>80</p>
          */
         public Builder port(Integer port) {
             this.port = port;
@@ -258,7 +276,10 @@ public class SourceMySQLParameters extends TeaModel {
         }
 
         /**
-         * RegionId.
+         * <p>The ID of the region where the data source is located.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;
@@ -266,7 +287,10 @@ public class SourceMySQLParameters extends TeaModel {
         }
 
         /**
-         * SecurityGroupId.
+         * <p>The ID of the security group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sg-a1b2c3d4e5f6g7h8i9j0</p>
          */
         public Builder securityGroupId(String securityGroupId) {
             this.securityGroupId = securityGroupId;
@@ -274,7 +298,10 @@ public class SourceMySQLParameters extends TeaModel {
         }
 
         /**
-         * SnapshotMode.
+         * <p>The snapshot mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>when_needed</p>
          */
         public Builder snapshotMode(String snapshotMode) {
             this.snapshotMode = snapshotMode;
@@ -282,7 +309,10 @@ public class SourceMySQLParameters extends TeaModel {
         }
 
         /**
-         * TableNames.
+         * <p>The names of the tables to synchronize. Separate multiple table names with commas.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>database1.table1</p>
          */
         public Builder tableNames(String tableNames) {
             this.tableNames = tableNames;
@@ -290,7 +320,10 @@ public class SourceMySQLParameters extends TeaModel {
         }
 
         /**
-         * User.
+         * <p>The database username.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example_user</p>
          */
         public Builder user(String user) {
             this.user = user;
@@ -298,7 +331,10 @@ public class SourceMySQLParameters extends TeaModel {
         }
 
         /**
-         * VSwitchIds.
+         * <p>The vSwitch IDs. Separate multiple IDs with commas.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[vsw-a1b2c3d4e5f6g7h8i9j0k]</p>
          */
         public Builder vSwitchIds(String vSwitchIds) {
             this.vSwitchIds = vSwitchIds;
@@ -306,7 +342,10 @@ public class SourceMySQLParameters extends TeaModel {
         }
 
         /**
-         * VpcId.
+         * <p>The ID of the virtual private cloud (VPC).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vpc-a1b2c3d4e5f6g7h8i9j0k</p>
          */
         public Builder vpcId(String vpcId) {
             this.vpcId = vpcId;

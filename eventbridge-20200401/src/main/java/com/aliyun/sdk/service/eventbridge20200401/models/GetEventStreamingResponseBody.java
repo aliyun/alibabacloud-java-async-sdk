@@ -106,7 +106,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. A value of Success indicates success. Any other value indicates an error code. For more information, see Error codes.</p>
+         * <p>The API return code. A value of Success indicates that the call is successful. Other values indicate error codes. For more information, see Error codes.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -147,7 +147,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful. A value of true indicates success.</p>
+         * <p>Indicates whether the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -242,7 +242,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The delay time.</p>
+             * <p>The latency.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -348,7 +348,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum number of events that the window can accommodate. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when the condition of any window is met.</p>
+             * <p>The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -359,7 +359,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum time range in seconds for events that the window can accommodate. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when the condition of any window is met.</p>
+             * <p>The maximum time window in seconds for batching events. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -595,7 +595,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the security group to which the dead-letter queue instance belongs.</p>
+             * <p>The ID of the security group of the instance where the dead-letter queue resides.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-2vcgdxz7o1n9zapp****</p>
@@ -606,7 +606,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the vSwitch where the dead-letter queue resides.</p>
+             * <p>The IDs of the vSwitches where the dead-letter queue resides.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-m5ev8asdc6h12345****</p>
@@ -911,7 +911,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The throttling value.</p>
+             * <p>The throttling limit.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -996,7 +996,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             /**
              * <p>The transformation type. Valid values:</p>
              * <ul>
-             * <li>CONSTANT: Fixed value.</li>
+             * <li>CONSTANT: The fixed value.</li>
              * <li>JSONPATH: Extracted from the upstream based on the path.</li>
              * </ul>
              * 
@@ -1012,7 +1012,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -1117,7 +1117,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -1222,7 +1222,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -1327,7 +1327,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -1432,7 +1432,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -1440,7 +1440,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group ID.</p>
+             * <p>The ID of the security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-mw43*****</p>
@@ -1510,7 +1510,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>[Required] The ARN of the KMS resource that stores the SSL private key, used to locate the KMS instance that stores the client private key. Format example: \&quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\&quot;. You can view the ARN information of the corresponding key in the KMS console.</p>
+             * <p>[Required] The Alibaba Cloud Resource Name (ARN) of the KMS resource that stores the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx&quot;. To obtain the ARN, view the ARN information of the corresponding key in the KMS console.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;KmsArn&quot;</p>
@@ -1521,7 +1521,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>[KMS KV mode] The key name in the KMS secret. When the secret stored in KMS is a key-value pair (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \&quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}\&quot;, enter \&quot;ssl_keystore_key\&quot;. If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</p>
+             * <p>[KMS KV mode] The key name in the KMS secret. When the secret stored in KMS is a key-value pair structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is &quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}&quot;, set this parameter to &quot;ssl_keystore_key&quot;. If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;KmsSecretValueKey&quot;</p>
@@ -1618,7 +1618,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -1626,7 +1626,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch IDs of the Kafka source.</p>
+             * <p>The vSwitch IDs of the Kafka event source.</p>
              * 
              * <strong>example:</strong>
              * <p>vbr-8vb835n3zf9shwl****mp</p>
@@ -1723,7 +1723,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -1828,7 +1828,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -2140,11 +2140,11 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Kafka acknowledgment mode for writes. Valid values:</p>
+             * <p>The Kafka write acknowledgment mode. Valid values:</p>
              * <ul>
-             * <li>acks=0: No response from the server is required. This mode provides high performance but carries a high risk of data loss.</li>
-             * <li>acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and carries a medium risk of data loss. Data loss may occur if the primary node goes down.</li>
-             * <li>acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data loss occurs only if both the primary and secondary nodes go down.</li>
+             * <li>acks=0: No response from the server is required. This provides high performance but carries a high risk of data loss.</li>
+             * <li>acks=1: A response is returned after the primary node successfully writes the data. This provides moderate performance and carries a moderate risk of data loss. Data may be lost if the primary node fails.</li>
+             * <li>acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes fail.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2178,10 +2178,10 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The target topic policy for message routing. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. Two configuration modes are supported:</p>
+             * <p>The policy for the target topic to which messages are routed. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. The following two configuration modes are supported:</p>
              * <ol>
-             * <li><strong>Static constant mode</strong>: Specify a fixed topic name string (example: &quot;order_created&quot;). All messages are routed to this topic.</li>
-             * <li><strong>Dynamic extraction mode</strong>: Specify a standard JSONPath expression (example: &quot;$.user.id&quot; or &quot;$.metadata.category&quot;). The system parses the upstream message body and extracts the value of the matched field as the target topic name.</li>
+             * <li><strong>Static constant mode</strong>: Enter a fixed topic name string (for example, &quot;order_created&quot;). All messages are sent to this topic.</li>
+             * <li><strong>Dynamic extraction mode</strong>: Enter a standard JSONPath expression (for example, &quot;$.user.id&quot; or &quot;$.metadata.category&quot;). The system parses the upstream message body and extracts the value of the matching field as the target topic name.</li>
              * </ol>
              */
             public Builder dynamicTopic(DynamicTopic dynamicTopic) {
@@ -2214,7 +2214,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SASL authentication mechanism of Kafka.</p>
+             * <p>The SASL authentication mechanism of the Kafka event source.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SaslMechanism&quot;</p>
@@ -2225,7 +2225,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The password for Kafka SASL authentication.</p>
+             * <p>The SASL authentication password of the Kafka event source.</p>
              * 
              * <strong>example:</strong>
              * <p>yourPassword</p>
@@ -2236,7 +2236,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The username for Kafka SASL authentication.</p>
+             * <p>The SASL authentication username of the Kafka event source.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SaslUser&quot;</p>
@@ -2247,7 +2247,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group ID.</p>
+             * <p>The ID of the security group.</p>
              */
             public Builder securityGroupId(SecurityGroupId securityGroupId) {
                 this.securityGroupId = securityGroupId;
@@ -2255,7 +2255,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security protocol type of Kafka. Valid values:</p>
+             * <p>The security protocol type of the Kafka event source. Valid values:</p>
              * <ul>
              * <li>SASL_SSL</li>
              * <li>PLAINTEXT</li>
@@ -2271,7 +2271,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>[Required for encrypted private keys] The Kafka client private key password required when the client private key is encrypted and protected (that is, the PEM file contains the \&quot;Proc-Type: 4,ENCRYPTED\&quot; or \&quot;ENCRYPTED\&quot; tag). Leave it empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.</p>
+             * <p>[Required for encrypted private keys] The password for the Kafka client private key. This password is required when the client private key is encrypted and protected with a password (that is, the PEM file contains the &quot;Proc-Type: 4,ENCRYPTED&quot; or &quot;ENCRYPTED&quot; tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is not related to Kafka authentication.</p>
              * 
              * <strong>example:</strong>
              * <p>yourPassword</p>
@@ -2282,7 +2282,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>[Required for mutual authentication] The Kafka client certificate chain required when the Kafka server enables mutual SSL authentication (ssl.client.auth=required). Format requirement: Base64-encoded PEM format, containing the client certificate and the complete certificate chain (client certificate first, intermediate CA certificate second, and root CA certificate optional). Note: Ensure that each PEM file content starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot;, and Base64-encode the concatenated content.</p>
+             * <p>[Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirement: Base64-encoded PEM format, containing the client certificate and the complete certificate chain (the client certificate first, followed by the intermediate CA certificate, and the root CA certificate is optional). Note: Ensure that each PEM file content starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot;, and Base64-encode the concatenated content.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SslKeystoreCertificateChain&quot;</p>
@@ -2293,7 +2293,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>[Required for mutual authentication] The SSL private key configuration object. When mutual SSL authentication is enabled on the Kafka server, the client private key must be provided. The key only supports the KMS mode: specify the Key Management Service (KMS) resource that stores the private key through KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}</p>
+             * <p>[Required for bidirectional authentication] The SSL private key configuration object. When bidirectional SSL authentication is enabled on the Kafka server, the client private key must be provided. The key only supports the KMS pattern: specify the EPS resource that stores the private key through KmsArn. The system retrieves the private key content from KMS only in memory for higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}.</p>
              */
             public Builder sslKeystoreKey(SslKeystoreKey sslKeystoreKey) {
                 this.sslKeystoreKey = sslKeystoreKey;
@@ -2301,7 +2301,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>[Required for SSL scenarios] The Kafka server trust certificate. Used to authenticate the validity of the SSL certificate of the Kafka broker to prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, which usually contains the CA certificate of the Kafka server or the server certificate itself. Example: Perform Base64 encoding on the content of the PEM file of the CA certificate (ensure that it starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot;). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.</p>
+             * <p>[Required for SSL scenarios] The Kafka server trust certificate. Used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, typically containing the CA certificate or the server certificate of the Kafka server. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure that the beginning and end are &quot;-----BEGIN CERTIFICATE-----&quot; and &quot;-----END CERTIFICATE-----&quot; respectively). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued it.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SslTruststoreCertificates&quot;</p>
@@ -2323,7 +2323,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch IDs of the Kafka source.</p>
+             * <p>The vSwitch IDs of the Kafka event source.</p>
              */
             public Builder vSwitchIds(VSwitchIds vSwitchIds) {
                 this.vSwitchIds = vSwitchIds;
@@ -2433,7 +2433,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -2538,7 +2538,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -2643,7 +2643,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -2651,7 +2651,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the topic in the ApsaraMQ for RabbitMQ instance.</p>
+             * <p>The name of the topic in the RabbitMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>Mytopic</p>
@@ -2885,7 +2885,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group ID.</p>
+             * <p>The ID of the security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-2ze5bmpw6adn0q******</p>
@@ -2896,7 +2896,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic of the ApsaraMQ for RocketMQ instance.</p>
+             * <p>The topic of the RocketMQ instance.</p>
              */
             public Builder topic(Topic topic) {
                 this.topic = topic;
@@ -2904,7 +2904,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-uf62oqt1twuevrt******</p>
@@ -3000,7 +3000,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The connector name.</p>
+             * <p>The name of the connector.</p>
              * 
              * <strong>example:</strong>
              * <p>mongo-sink</p>
@@ -3094,7 +3094,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The properties file parsed from the current ZIP package.</p>
+             * <p>Parses the properties file in the current ZIP package.</p>
              */
             public Builder connectorParameters(ConnectorParameters connectorParameters) {
                 this.connectorParameters = connectorParameters;
@@ -3166,7 +3166,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The instance ID of the Message Queue for Apache Kafka (MSMQ) instance for messages.</p>
+             * <p>The instance ID of the MSMQ for Apache Kafka.</p>
              * 
              * <strong>example:</strong>
              * <p>90be1f96-4229-4535-bb76-34b4f6fb****</p>
@@ -3263,7 +3263,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -3271,7 +3271,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the property.</p>
+             * <p>The property name.</p>
              * 
              * <strong>example:</strong>
              * <p>content</p>
@@ -3368,7 +3368,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -3376,7 +3376,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the DashVector property.</p>
+             * <p>The DashVector property type.</p>
              * 
              * <strong>example:</strong>
              * <p>STRING</p>
@@ -3481,7 +3481,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the property.</p>
+             * <p>The property value.</p>
              * 
              * <strong>example:</strong>
              * <p>$.data.content</p>
@@ -3564,7 +3564,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the property.</p>
+             * <p>The property name.</p>
              */
             public Builder name(Name name) {
                 this.name = name;
@@ -3572,7 +3572,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the DashVector property.</p>
+             * <p>The DashVector property type.</p>
              */
             public Builder type(Type type) {
                 this.type = type;
@@ -3580,7 +3580,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the property.</p>
+             * <p>The property value.</p>
              */
             public Builder value(DashVectorSchemaParametersValue value) {
                 this.value = value;
@@ -3683,8 +3683,8 @@ public class GetEventStreamingResponseBody extends TeaModel {
 
             /**
              * <ul>
-             * <li>If Form is set to CONSTANT: the constant value.</li>
-             * <li>If Form is set to JSONPATH: the content extracted by using JSONPath.</li>
+             * <li>If Form is CONSTANT: the constant value.</li>
+             * <li>If Form is JSONPATH: the content extracted by JSONPath.</li>
              * </ul>
              * <p>Note: The Value field cannot exceed 10,240 characters.</p>
              * 
@@ -3792,8 +3792,8 @@ public class GetEventStreamingResponseBody extends TeaModel {
 
             /**
              * <ul>
-             * <li>If Form is set to JSONPATH: the content extracted by using JSONPath.</li>
-             * <li>If Form is set to TEMPLATE: the template variable.</li>
+             * <li>If Form is JSONPATH: the content extracted by JSONPath.</li>
+             * <li>If Form is TEMPLATE: the template variable.</li>
              * </ul>
              * <p>Note: The Value field cannot exceed 10,240 characters.</p>
              * 
@@ -3900,7 +3900,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The content extracted by using JSONPath.</p>
+             * <p>The content extracted by JSONPath.</p>
              * <p>Note: The Value field cannot exceed 10,240 characters.</p>
              * 
              * <strong>example:</strong>
@@ -4084,7 +4084,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The schema field definitions for the table entries when inserting data into DashVector. The result of the event content transformation must be in JSON format.</p>
+             * <p>The schema field definitions for the table entries when inserting data into DashVector. The result after event content transformation must be in JSON format.</p>
              */
             public Builder dashVectorSchemaParameters(java.util.List<DashVectorSchemaParameters> dashVectorSchemaParameters) {
                 this.dashVectorSchemaParameters = dashVectorSchemaParameters;
@@ -4133,7 +4133,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The primary key ID used when inserting or deleting a record. If this field is not specified, a random primary key ID is used.</p>
+             * <p>The primary key ID used when inserting or deleting records. If this field is not specified, a random primary key ID is used.</p>
              */
             public Builder primaryKeyId(PrimaryKeyId primaryKeyId) {
                 this.primaryKeyId = primaryKeyId;
@@ -4235,7 +4235,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -4243,7 +4243,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The content template of the record for the BLOB type.</p>
+             * <p>The template of the record content. This parameter takes effect when the topic type is BLOB.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -4342,7 +4342,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -4447,7 +4447,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -4552,7 +4552,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -4665,7 +4665,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The content schema of the topic for the TUPLE type.</p>
+             * <p>The schema of the topic content. This parameter takes effect when the topic type is TUPLE.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;k1&quot;:&quot;value1&quot;,&quot;k2&quot;:&quot;value2&quot;}</p>
@@ -4762,7 +4762,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -4896,7 +4896,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The content template of the record for the BLOB type.</p>
+             * <p>The template of the record content. This parameter takes effect when the topic type is BLOB.</p>
              */
             public Builder body(SinkDataHubParametersBody body) {
                 this.body = body;
@@ -4928,7 +4928,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The content schema of the topic for the TUPLE type.</p>
+             * <p>The schema of the topic content. This parameter takes effect when the topic type is TUPLE.</p>
              */
             public Builder topicSchema(TopicSchema topicSchema) {
                 this.topicSchema = topicSchema;
@@ -5034,7 +5034,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -5042,7 +5042,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The BE public HTTP endpoint.</p>
+             * <p>The BE public HTTP protocol endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;BeHttpEndpoint&quot;</p>
@@ -5139,7 +5139,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -5246,7 +5246,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -5351,7 +5351,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -5456,7 +5456,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -5464,7 +5464,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network.</p>
+             * <p>The network type.</p>
              * 
              * <strong>example:</strong>
              * <p>PublicNetwork</p>
@@ -5561,7 +5561,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -5666,7 +5666,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -5771,7 +5771,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -5876,7 +5876,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -5981,7 +5981,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -6086,7 +6086,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -6094,7 +6094,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitches.</p>
+             * <p>The vSwitch IDs.</p>
              * 
              * <strong>example:</strong>
              * <p>vbr-8vb835n3zf9shwl****mp</p>
@@ -6191,7 +6191,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -6399,7 +6399,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The BE public HTTP endpoint.</p>
+             * <p>The BE public HTTP protocol endpoint.</p>
              */
             public Builder beHttpEndpoint(BeHttpEndpoint beHttpEndpoint) {
                 this.beHttpEndpoint = beHttpEndpoint;
@@ -6431,7 +6431,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network.</p>
+             * <p>The network type.</p>
              */
             public Builder networkType(SinkDorisParametersNetworkType networkType) {
                 this.networkType = networkType;
@@ -6479,7 +6479,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitches.</p>
+             * <p>The vSwitch IDs.</p>
              */
             public Builder vSwitchIds(SinkDorisParametersVSwitchIds vSwitchIds) {
                 this.vSwitchIds = vSwitchIds;
@@ -6569,10 +6569,10 @@ public class GetEventStreamingResponseBody extends TeaModel {
             /**
              * <p>The transformation format. Valid values:</p>
              * <ul>
-             * <li>ORIGINAL: Complete event.</li>
-             * <li>JSONPATH: Partial event.</li>
-             * <li>CONSTANT: Constant.</li>
-             * <li>TEMPLATE: Template.
+             * <li>ORIGINAL: The complete event.</li>
+             * <li>JSONPATH: The partial event.</li>
+             * <li>CONSTANT: The constant.</li>
+             * <li>TEMPLATE: The template.
              * For more information, see <a href="https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation">https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation</a>.</li>
              * </ul>
              * 
@@ -6703,7 +6703,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The concurrency for event delivery. The minimum value is 1.</p>
+             * <p>The delivery concurrency. Minimum value: 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -6788,10 +6788,10 @@ public class GetEventStreamingResponseBody extends TeaModel {
             /**
              * <p>The transformation format. Valid values:</p>
              * <ul>
-             * <li>ORIGINAL: Complete event.</li>
-             * <li>JSONPATH: Partial event.</li>
-             * <li>CONSTANT: Constant.</li>
-             * <li>TEMPLATE: Template.</li>
+             * <li>ORIGINAL: The complete event.</li>
+             * <li>JSONPATH: The partial event.</li>
+             * <li>CONSTANT: The constant.</li>
+             * <li>TEMPLATE: The template.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -7375,7 +7375,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The body sent to the function.</p>
+             * <p>The body content sent to the function.</p>
              */
             public Builder body(SinkFcParametersBody body) {
                 this.body = body;
@@ -7383,7 +7383,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The concurrency for event delivery. The minimum value is 1.</p>
+             * <p>The delivery concurrency. Minimum value: 1.</p>
              */
             public Builder concurrency(Concurrency concurrency) {
                 this.concurrency = concurrency;
@@ -7391,7 +7391,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The transformation rule for the event content format.</p>
+             * <p>The format transformation rule for the event content.</p>
              */
             public Builder dataFormat(DataFormat dataFormat) {
                 this.dataFormat = dataFormat;
@@ -7511,9 +7511,9 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <ul>
              * <li>JSONPATH: partial event.</li>
              * <li>CONSTANT: constant.</li>
-             * <li>TEMPLATE: template.
-             * For more information, see <a href="https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation">https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation</a>.</li>
+             * <li>TEMPLATE: template.</li>
              * </ul>
+             * <p>For more information, see <a href="https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation">Event transformation</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>CONSTANT</p>
@@ -7527,7 +7527,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -7632,7 +7632,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -7737,7 +7737,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -7842,7 +7842,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -8072,11 +8072,11 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Kafka write acknowledgment mode. Valid values:</p>
+             * <p>The acknowledgment mode for writing to Kafka. Valid values:</p>
              * <ul>
              * <li>acks=0: No response from the server is required. Performance is high, but the risk of data loss is high.</li>
-             * <li>acks=1: A response is returned after the primary node writes the data. Performance is medium, and the risk of data loss is medium. Data may be lost if the primary node goes down.</li>
-             * <li>acks=all: A response is returned after the primary node writes the data and the secondary nodes synchronize the data. Performance is low, but data is secure. Data is lost only when both the primary and secondary nodes go down.</li>
+             * <li>acks=1: A response is returned after the leader node writes the data successfully. Performance is medium, and the risk of data loss is medium. Data may be lost if the leader node goes down.</li>
+             * <li>acks=all: A response is returned only after the leader node writes the data successfully and the follower nodes synchronize the data. Performance is low, but data security is high. Data is lost only if both the leader and follower nodes go down.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -8162,7 +8162,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             /**
              * <p>The transformation type. Valid values:</p>
              * <ul>
-             * <li>CONSTANT: Fixed value.</li>
+             * <li>CONSTANT: The fixed value.</li>
              * <li>JSONPATH: Extracted from the upstream based on the path.</li>
              * </ul>
              * 
@@ -8178,7 +8178,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -8271,10 +8271,10 @@ public class GetEventStreamingResponseBody extends TeaModel {
             /**
              * <p>The transformation format. Valid values:</p>
              * <ul>
-             * <li>ORIGINAL: Complete event.</li>
-             * <li>JSONPATH: Partial event.</li>
-             * <li>CONSTANT: Constant.</li>
-             * <li>TEMPLATE: Template.</li>
+             * <li>ORIGINAL: The complete event.</li>
+             * <li>JSONPATH: The partial event.</li>
+             * <li>CONSTANT: The constant.</li>
+             * <li>TEMPLATE: The template.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -8869,11 +8869,11 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Kafka write acknowledgment mode. Valid values:</p>
+             * <p>The acknowledgment mode for writing to Kafka. Valid values:</p>
              * <ul>
              * <li>acks=0: No response from the server is required. Performance is high, but the risk of data loss is high.</li>
-             * <li>acks=1: A response is returned after the primary node writes the data. Performance is medium, and the risk of data loss is medium. Data may be lost if the primary node goes down.</li>
-             * <li>acks=all: A response is returned after the primary node writes the data and the secondary nodes synchronize the data. Performance is low, but data is secure. Data is lost only when both the primary and secondary nodes go down.</li>
+             * <li>acks=1: A response is returned after the leader node writes the data successfully. Performance is medium, and the risk of data loss is medium. Data may be lost if the leader node goes down.</li>
+             * <li>acks=all: A response is returned only after the leader node writes the data successfully and the follower nodes synchronize the data. Performance is low, but data security is high. Data is lost only if both the leader and follower nodes go down.</li>
              * </ul>
              */
             public Builder acks(Acks acks) {
@@ -8893,10 +8893,10 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The target topic policy for message routing. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. Two configuration modes are supported:</p>
+             * <p>The policy for the target topic to which messages are routed. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. The following two configuration modes are supported:</p>
              * <ol>
-             * <li><strong>Static constant mode</strong>: Specify a fixed topic name string (example: &quot;order_created&quot;). All messages are routed to this topic.</li>
-             * <li><strong>Dynamic extraction mode</strong>: Specify a standard JSONPath expression (example: &quot;$.user.id&quot; or &quot;$.metadata.category&quot;). The system parses the upstream message body and extracts the value of the matched field as the target topic name.</li>
+             * <li><strong>Static constant mode</strong>: Enter a fixed topic name string (for example, &quot;order_created&quot;). All messages are sent to this topic.</li>
+             * <li><strong>Dynamic extraction mode</strong>: Enter a standard JSONPath expression (for example, &quot;$.user.id&quot; or &quot;$.metadata.category&quot;). The system parses the upstream message body and extracts the value of the matching field as the target topic name.</li>
              * </ol>
              */
             public Builder dynamicTopic(SinkKafkaParametersDynamicTopic dynamicTopic) {
@@ -9549,7 +9549,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -9557,7 +9557,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the message ID.</p>
+             * <p>The message ID value.</p>
              * 
              * <strong>example:</strong>
              * <p>12345</p>
@@ -9662,7 +9662,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The content of the properties.</p>
+             * <p>The property content.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;env&quot;: &quot;prod&quot;}</p>
@@ -9767,7 +9767,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the routing key.</p>
+             * <p>The routing key value.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Form&quot;: &quot;CONSTANT&quot;, &quot;Value&quot;: &quot;my-routing-key&quot;}</p>
@@ -10049,7 +10049,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the exchange in RabbitMQ.</p>
+             * <p>The exchange name in RabbitMQ.</p>
              * 
              * <strong>example:</strong>
              * <p>my-exchange</p>
@@ -10098,7 +10098,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the queue in RabbitMQ. This parameter takes effect only when TargetType is set to Queue.</p>
+             * <p>The queue name in RabbitMQ. This parameter takes effect only when TargetType is set to Queue.</p>
              * 
              * <strong>example:</strong>
              * <p>my-queue</p>
@@ -10109,7 +10109,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The routing key of the message.</p>
+             * <p>The message routing key.</p>
              */
             public Builder routingKey(RoutingKey routingKey) {
                 this.routingKey = routingKey;
@@ -10117,7 +10117,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group ID.</p>
+             * <p>The ID of the security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-uf6of9452b2pba82c ****</p>
@@ -10150,7 +10150,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-uf6of9452b2pba82c ****</p>
@@ -10161,7 +10161,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the RabbitMQ virtual host.</p>
+             * <p>The RabbitMQ virtual host name.</p>
              * 
              * <strong>example:</strong>
              * <p>vhost1</p>
@@ -10172,7 +10172,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the virtual private cloud (VPC).</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-uf6of9452b2pba82c ****</p>
@@ -10489,7 +10489,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID of ApsaraMQ for RabbitMQ.</p>
+             * <p>The instance ID of the ApsaraMQ for RabbitMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>e5c9b727-e06c-4d7e-84d5-f8ce644e****</p>
@@ -10913,7 +10913,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The routing rule of the message.</p>
+             * <p>The routing rule for the message.</p>
              * 
              * <strong>example:</strong>
              * <p>housekeeping</p>
@@ -11119,7 +11119,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -11296,7 +11296,8 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.</p>
+             * <p>The Exchange mode.
+             * This parameter is required only when the TargetType parameter is set to Exchange.</p>
              */
             public Builder exchange(Exchange exchange) {
                 this.exchange = exchange;
@@ -11320,7 +11321,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The filter properties.</p>
+             * <p>The filtering properties.</p>
              */
             public Builder properties(SinkRabbitMQParametersProperties properties) {
                 this.properties = properties;
@@ -11328,7 +11329,8 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The queue mode. This parameter is required only when the TargetType parameter is set to Queue.</p>
+             * <p>The Queue mode.
+             * This parameter is required only when the TargetType parameter is set to Queue.</p>
              */
             public Builder queueName(SinkRabbitMQParametersQueueName queueName) {
                 this.queueName = queueName;
@@ -11336,7 +11338,8 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The routing rule of the message. This parameter is required only when the TargetType parameter is set to Exchange.</p>
+             * <p>The routing rule for the message.
+             * This parameter is required only when the TargetType parameter is set to Exchange.</p>
              */
             public Builder routingKey(SinkRabbitMQParametersRoutingKey routingKey) {
                 this.routingKey = routingKey;
@@ -11446,7 +11449,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -11551,7 +11554,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -11656,7 +11659,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -11664,7 +11667,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the topic in the MSMQ message queue for RocketMQ instance.</p>
+             * <p>The name of the topic in the Message Queue for Apache RocketMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>Mytopic</p>
@@ -11802,8 +11805,8 @@ public class GetEventStreamingResponseBody extends TeaModel {
             /**
              * <p>The instance type. Valid values:</p>
              * <ul>
-             * <li>Cloud_4: ApsaraMQ for RocketMQ 4.0 instance.</li>
-             * <li>Cloud_5: ApsaraMQ for RocketMQ 5.0 instance.</li>
+             * <li>Cloud_4: Alibaba Cloud RocketMQ 4.0 instance.</li>
+             * <li>Cloud_5: Alibaba Cloud RocketMQ 5.0 instance.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -11815,7 +11818,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic of the MSMQ message queue for RocketMQ instance.</p>
+             * <p>The topic of the Message Queue for Apache RocketMQ instance.</p>
              */
             public Builder topic(SinkRocketMQCheckpointParametersTopic topic) {
                 this.topic = topic;
@@ -12016,7 +12019,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -12026,8 +12029,10 @@ public class GetEventStreamingResponseBody extends TeaModel {
             /**
              * <p>The delivery order type. Valid values:</p>
              * <ul>
-             * <li><strong>Orderly</strong>: Orderly delivery.</li>
-             * <li><strong>Concurrently</strong>: Concurrent delivery.</li>
+             * <li><p><strong>Orderly:</strong> Orderly delivery.</p>
+             * </li>
+             * <li><p><strong>Concurrently:</strong> Concurrent delivery.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -12125,7 +12130,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -12238,7 +12243,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID of the Message Queue for Apache RocketMQ instance.</p>
+             * <p>The instance ID of ApsaraMQ for RocketMQ.</p>
              * 
              * <strong>example:</strong>
              * <p>MQ_INST_164901546557****_BAAN****</p>
@@ -12335,7 +12340,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -12440,7 +12445,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -12550,7 +12555,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -12762,7 +12767,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -12978,7 +12983,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -12986,7 +12991,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group ID.</p>
+             * <p>The ID of the security group.</p>
              * 
              * <strong>example:</strong>
              * <p>b4bf375515f6440f942e3a20c33d****</p>
@@ -13083,7 +13088,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -13303,7 +13308,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic name of the Message Queue for Apache RocketMQ instance.</p>
+             * <p>The topic name of the ApsaraMQ for RocketMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>Mytopic</p>
@@ -13400,7 +13405,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -13408,7 +13413,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vbr-8vb835n3zf9shwl****mp</p>
@@ -13505,7 +13510,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -13773,7 +13778,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message delivery order type. This parameter is optional. Default value: Concurrently.</p>
+             * <p>The delivery order type of the message. This parameter is optional. Default value: Concurrently.</p>
              */
             public Builder deliveryOrderType(DeliveryOrderType deliveryOrderType) {
                 this.deliveryOrderType = deliveryOrderType;
@@ -13789,7 +13794,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The target service type is Message Queue for Apache RocketMQ.</p>
+             * <p>The destination service type is ApsaraMQ for RocketMQ.</p>
              */
             public Builder instanceId(SinkRocketMQParametersInstanceId instanceId) {
                 this.instanceId = instanceId;
@@ -13826,7 +13831,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The filter properties.</p>
+             * <p>The filtering properties.</p>
              */
             public Builder keys(Keys keys) {
                 this.keys = keys;
@@ -13846,7 +13851,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The filter properties.</p>
+             * <p>The filtering properties.</p>
              */
             public Builder properties(SinkRocketMQParametersProperties properties) {
                 this.properties = properties;
@@ -13854,7 +13859,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group ID.</p>
+             * <p>The ID of the security group.</p>
              */
             public Builder securityGroupId(SinkRocketMQParametersSecurityGroupId securityGroupId) {
                 this.securityGroupId = securityGroupId;
@@ -13876,7 +13881,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The filter properties.</p>
+             * <p>The filtering properties.</p>
              */
             public Builder tags(Tags tags) {
                 this.tags = tags;
@@ -13884,7 +13889,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic of the Message Queue for Apache RocketMQ instance.</p>
+             * <p>The topic of the ApsaraMQ for RocketMQ instance.</p>
              */
             public Builder topic(SinkRocketMQParametersTopic topic) {
                 this.topic = topic;
@@ -13892,7 +13897,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The ID of the vSwitch.</p>
              */
             public Builder vSwitchIds(SinkRocketMQParametersVSwitchIds vSwitchIds) {
                 this.vSwitchIds = vSwitchIds;
@@ -14101,7 +14106,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -14206,7 +14211,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -14311,7 +14316,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -14416,7 +14421,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -14521,7 +14526,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -14529,7 +14534,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the role. To grant authorization to the event bus EventBridge to use this role to read SLS log content, you must meet the following conditions: when creating the role for the service in the Resource Access Management (RAM) console, select Alibaba Cloud Service and set the trusted service to event bus.</p>
+             * <p>The name of the role. When you grant authorization to the EventBridge event bus to use this role to read Simple Log Service logs, make sure that you select Alibaba Cloud Service as the trusted entity and the event bus as the trusted service when you create the role in the Resource Access Management (RAM) console.</p>
              * 
              * <strong>example:</strong>
              * <p>testRole</p>
@@ -14626,7 +14631,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The template style.</p>
              * 
              * <strong>example:</strong>
-             * <p>The template string, if any</p>
+             * <p>Template string (if any)</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -14634,7 +14639,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic of the log, which corresponds to the reserved SLS field &quot;topic&quot;.</p>
+             * <p>The topic of the log. This corresponds to the reserved Simple Log Service (SLS) field &quot;topic&quot;.</p>
              * 
              * <strong>example:</strong>
              * <p>testTopic</p>
@@ -14769,7 +14774,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The content sent to SLS.</p>
+             * <p>The content sent to Simple Log Service.</p>
              */
             public Builder body(SinkSLSParametersBody body) {
                 this.body = body;
@@ -14777,7 +14782,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom key-value pairs of the log. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.</p>
+             * <p>The custom key-values of the log. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.</p>
              */
             public Builder contentSchema(ContentSchema contentSchema) {
                 this.contentSchema = contentSchema;
@@ -14785,7 +14790,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data format for SLS. You can use the default format or specify key-value pairs. Valid values:</p>
+             * <p>The data format for Simple Log Service. You can use the default format or specify a key-value format. Valid values:</p>
              * <ul>
              * <li>JSON</li>
              * <li>KeyValue</li>
@@ -14813,7 +14818,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the role. To grant authorization to the event bus EventBridge to use this role to read SLS log content, you must meet the following conditions: when creating the role for the service in the Resource Access Management (RAM) console, select Alibaba Cloud Service and set the trusted service to event bus.</p>
+             * <p>The name of the role. When you grant authorization to the EventBridge event bus to use this role to read Simple Log Service logs, make sure that you select Alibaba Cloud Service as the trusted entity and the event bus as the trusted service when you create the role in the Resource Access Management (RAM) console.</p>
              */
             public Builder roleName(SinkSLSParametersRoleName roleName) {
                 this.roleName = roleName;
@@ -14821,7 +14826,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic of the log, which corresponds to the reserved SLS field &quot;topic&quot;.</p>
+             * <p>The topic of the log. This corresponds to the reserved Simple Log Service (SLS) field &quot;topic&quot;.</p>
              */
             public Builder topic(SinkSLSParametersTopic topic) {
                 this.topic = topic;
@@ -14844,6 +14849,9 @@ public class GetEventStreamingResponseBody extends TeaModel {
     public static class Sink extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SinkAgentCoreKnowledgeBaseParameters")
         private SinkAgentCoreKnowledgeBaseParameters sinkAgentCoreKnowledgeBaseParameters;
+
+        @com.aliyun.core.annotation.NameInMap("SinkAgentMQKnowledgeBaseParameters")
+        private SinkAgentMQKnowledgeBaseParameters sinkAgentMQKnowledgeBaseParameters;
 
         @com.aliyun.core.annotation.NameInMap("SinkAgentRunParameters")
         private SinkAgentRunParameters sinkAgentRunParameters;
@@ -14893,6 +14901,9 @@ public class GetEventStreamingResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SinkKnowledgeBaseParameters")
         private SinkKnowledgeBaseParameters sinkKnowledgeBaseParameters;
 
+        @com.aliyun.core.annotation.NameInMap("SinkLingqueKnowledgeBaseParameters")
+        private SinkLingqueKnowledgeBaseParameters sinkLingqueKnowledgeBaseParameters;
+
         @com.aliyun.core.annotation.NameInMap("SinkMNSParameters")
         private SinkMNSParameters sinkMNSParameters;
 
@@ -14925,6 +14936,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
 
         private Sink(Builder builder) {
             this.sinkAgentCoreKnowledgeBaseParameters = builder.sinkAgentCoreKnowledgeBaseParameters;
+            this.sinkAgentMQKnowledgeBaseParameters = builder.sinkAgentMQKnowledgeBaseParameters;
             this.sinkAgentRunParameters = builder.sinkAgentRunParameters;
             this.sinkApacheKafkaParameters = builder.sinkApacheKafkaParameters;
             this.sinkApacheRocketMQCheckpointParameters = builder.sinkApacheRocketMQCheckpointParameters;
@@ -14941,6 +14953,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             this.sinkHttpsParameters = builder.sinkHttpsParameters;
             this.sinkKafkaParameters = builder.sinkKafkaParameters;
             this.sinkKnowledgeBaseParameters = builder.sinkKnowledgeBaseParameters;
+            this.sinkLingqueKnowledgeBaseParameters = builder.sinkLingqueKnowledgeBaseParameters;
             this.sinkMNSParameters = builder.sinkMNSParameters;
             this.sinkMQTTParameters = builder.sinkMQTTParameters;
             this.sinkOSSParameters = builder.sinkOSSParameters;
@@ -14966,6 +14979,13 @@ public class GetEventStreamingResponseBody extends TeaModel {
          */
         public SinkAgentCoreKnowledgeBaseParameters getSinkAgentCoreKnowledgeBaseParameters() {
             return this.sinkAgentCoreKnowledgeBaseParameters;
+        }
+
+        /**
+         * @return sinkAgentMQKnowledgeBaseParameters
+         */
+        public SinkAgentMQKnowledgeBaseParameters getSinkAgentMQKnowledgeBaseParameters() {
+            return this.sinkAgentMQKnowledgeBaseParameters;
         }
 
         /**
@@ -15081,6 +15101,13 @@ public class GetEventStreamingResponseBody extends TeaModel {
         }
 
         /**
+         * @return sinkLingqueKnowledgeBaseParameters
+         */
+        public SinkLingqueKnowledgeBaseParameters getSinkLingqueKnowledgeBaseParameters() {
+            return this.sinkLingqueKnowledgeBaseParameters;
+        }
+
+        /**
          * @return sinkMNSParameters
          */
         public SinkMNSParameters getSinkMNSParameters() {
@@ -15152,6 +15179,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
 
         public static final class Builder {
             private SinkAgentCoreKnowledgeBaseParameters sinkAgentCoreKnowledgeBaseParameters; 
+            private SinkAgentMQKnowledgeBaseParameters sinkAgentMQKnowledgeBaseParameters; 
             private SinkAgentRunParameters sinkAgentRunParameters; 
             private SinkApacheKafkaParameters sinkApacheKafkaParameters; 
             private SinkApacheRocketMQCheckpointParameters sinkApacheRocketMQCheckpointParameters; 
@@ -15168,6 +15196,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             private SinkHttpsParameters sinkHttpsParameters; 
             private SinkKafkaParameters sinkKafkaParameters; 
             private SinkKnowledgeBaseParameters sinkKnowledgeBaseParameters; 
+            private SinkLingqueKnowledgeBaseParameters sinkLingqueKnowledgeBaseParameters; 
             private SinkMNSParameters sinkMNSParameters; 
             private SinkMQTTParameters sinkMQTTParameters; 
             private SinkOSSParameters sinkOSSParameters; 
@@ -15184,6 +15213,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
 
             private Builder(Sink model) {
                 this.sinkAgentCoreKnowledgeBaseParameters = model.sinkAgentCoreKnowledgeBaseParameters;
+                this.sinkAgentMQKnowledgeBaseParameters = model.sinkAgentMQKnowledgeBaseParameters;
                 this.sinkAgentRunParameters = model.sinkAgentRunParameters;
                 this.sinkApacheKafkaParameters = model.sinkApacheKafkaParameters;
                 this.sinkApacheRocketMQCheckpointParameters = model.sinkApacheRocketMQCheckpointParameters;
@@ -15200,6 +15230,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
                 this.sinkHttpsParameters = model.sinkHttpsParameters;
                 this.sinkKafkaParameters = model.sinkKafkaParameters;
                 this.sinkKnowledgeBaseParameters = model.sinkKnowledgeBaseParameters;
+                this.sinkLingqueKnowledgeBaseParameters = model.sinkLingqueKnowledgeBaseParameters;
                 this.sinkMNSParameters = model.sinkMNSParameters;
                 this.sinkMQTTParameters = model.sinkMQTTParameters;
                 this.sinkOSSParameters = model.sinkOSSParameters;
@@ -15220,6 +15251,17 @@ public class GetEventStreamingResponseBody extends TeaModel {
              */
             public Builder sinkAgentCoreKnowledgeBaseParameters(SinkAgentCoreKnowledgeBaseParameters sinkAgentCoreKnowledgeBaseParameters) {
                 this.sinkAgentCoreKnowledgeBaseParameters = sinkAgentCoreKnowledgeBaseParameters;
+                return this;
+            }
+
+            /**
+             * <p>The destination parameters for delivering event streams to an AgentMQ knowledge base. If you select this destination, you must specify Catalog, Namespace, KnowledgeBaseName, KnowledgeBaseId, and RoleName.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Catalog&quot;:&quot;my_catalog&quot;,&quot;Namespace&quot;:&quot;my_namespace&quot;,&quot;KnowledgeBaseName&quot;:&quot;my-knowledge-base&quot;,&quot;KnowledgeBaseId&quot;:&quot;kb-0123456789abcdef&quot;,&quot;RoleName&quot;:&quot;EventBridgeInvokeAgentMQRole&quot;}</p>
+             */
+            public Builder sinkAgentMQKnowledgeBaseParameters(SinkAgentMQKnowledgeBaseParameters sinkAgentMQKnowledgeBaseParameters) {
+                this.sinkAgentMQKnowledgeBaseParameters = sinkAgentMQKnowledgeBaseParameters;
                 return this;
             }
 
@@ -15256,7 +15298,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Model Studio sink parameters.</p>
+             * <p>The Model Studio delivery parameters.</p>
              */
             public Builder sinkBaiLianParameters(SinkBaiLianParameters sinkBaiLianParameters) {
                 this.sinkBaiLianParameters = sinkBaiLianParameters;
@@ -15264,7 +15306,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom Kafka sink connector parameters.</p>
+             * <p>The Kafka sink connector parameters.</p>
              */
             public Builder sinkCustomizedKafkaConnectorParameters(SinkCustomizedKafkaConnectorParameters sinkCustomizedKafkaConnectorParameters) {
                 this.sinkCustomizedKafkaConnectorParameters = sinkCustomizedKafkaConnectorParameters;
@@ -15288,7 +15330,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DataHub sink parameters.</p>
+             * <p>The DataHub parameters.</p>
              */
             public Builder sinkDataHubParameters(SinkDataHubParameters sinkDataHubParameters) {
                 this.sinkDataHubParameters = sinkDataHubParameters;
@@ -15296,7 +15338,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DataWorks trigger sink parameters.</p>
+             * <p>The DataWorks trigger delivery parameters.</p>
              */
             public Builder sinkDataWorksTriggerParameters(SinkDataWorksTriggerParameters sinkDataWorksTriggerParameters) {
                 this.sinkDataWorksTriggerParameters = sinkDataWorksTriggerParameters;
@@ -15312,7 +15354,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Function Compute sink.</p>
+             * <p>The function target.</p>
              */
             public Builder sinkFcParameters(SinkFcParameters sinkFcParameters) {
                 this.sinkFcParameters = sinkFcParameters;
@@ -15320,7 +15362,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The FnF sink parameters.</p>
+             * <p>The FnF parameters.</p>
              */
             public Builder sinkFnfParameters(SinkFnfParameters sinkFnfParameters) {
                 this.sinkFnfParameters = sinkFnfParameters;
@@ -15336,7 +15378,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Kafka sink parameters.</p>
+             * <p>The sink parameters for ApsaraMQ for Kafka.</p>
              */
             public Builder sinkKafkaParameters(SinkKafkaParameters sinkKafkaParameters) {
                 this.sinkKafkaParameters = sinkKafkaParameters;
@@ -15348,6 +15390,17 @@ public class GetEventStreamingResponseBody extends TeaModel {
              */
             public Builder sinkKnowledgeBaseParameters(SinkKnowledgeBaseParameters sinkKnowledgeBaseParameters) {
                 this.sinkKnowledgeBaseParameters = sinkKnowledgeBaseParameters;
+                return this;
+            }
+
+            /**
+             * <p>The destination parameters for delivering event streams to a Lingque knowledge base. Specify these parameters only when the sink type is Lingque knowledge base.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;AgentKey&quot;:&quot;xxxxxxxxxxxxxxxx&quot;,&quot;CategoryId&quot;:1234567,&quot;RoleName&quot;:&quot;AliyunEventBridgeDefaultRole&quot;}</p>
+             */
+            public Builder sinkLingqueKnowledgeBaseParameters(SinkLingqueKnowledgeBaseParameters sinkLingqueKnowledgeBaseParameters) {
+                this.sinkLingqueKnowledgeBaseParameters = sinkLingqueKnowledgeBaseParameters;
                 return this;
             }
 
@@ -15368,7 +15421,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Object Storage Service (OSS) sink parameters.</p>
+             * <p>The OSS delivery parameters.</p>
              */
             public Builder sinkOSSParameters(SinkOSSParameters sinkOSSParameters) {
                 this.sinkOSSParameters = sinkOSSParameters;
@@ -15384,7 +15437,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metadata sink parameters for messages in the MSMQ RabbitMQ edition.</p>
+             * <p>The Message Queue for RabbitMQ metadata delivery parameters.</p>
              */
             public Builder sinkRabbitMQMetaParameters(SinkRabbitMQMetaParameters sinkRabbitMQMetaParameters) {
                 this.sinkRabbitMQMetaParameters = sinkRabbitMQMetaParameters;
@@ -15392,7 +15445,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message synchronization sink parameters for the MSMQ RabbitMQ edition.</p>
+             * <p>The Message Queue for RabbitMQ message synchronization delivery parameters.</p>
              */
             public Builder sinkRabbitMQMsgSyncParameters(SinkRabbitMQMsgSyncParameters sinkRabbitMQMsgSyncParameters) {
                 this.sinkRabbitMQMsgSyncParameters = sinkRabbitMQMsgSyncParameters;
@@ -15416,7 +15469,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sink parameters for Message Queue for Apache RocketMQ.</p>
+             * <p>The destination parameters for ApsaraMQ for RocketMQ.</p>
              */
             public Builder sinkRocketMQParameters(SinkRocketMQParameters sinkRocketMQParameters) {
                 this.sinkRocketMQParameters = sinkRocketMQParameters;
@@ -15491,7 +15544,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>[Required] The ARN of the KMS resource that stores the SSL private key, used to locate the KMS instance that stores the client private key. Format example: \&quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\&quot;. You can view the ARN information of the corresponding key in the KMS console.</p>
+             * <p>[Required] The Alibaba Cloud Resource Name (ARN) of the KMS resource that stores the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx&quot;. To obtain the ARN, view the ARN information of the corresponding key in the KMS console.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;KmsArn&quot;</p>
@@ -15502,7 +15555,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>[KMS KV mode] The key name in the KMS secret. When the secret stored in KMS is a key-value pair (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \&quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}\&quot;, enter \&quot;ssl_keystore_key\&quot;. If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</p>
+             * <p>[KMS KV mode] The key name in the KMS secret. When the secret stored in KMS is a key-value pair structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is &quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}&quot;, set this parameter to &quot;ssl_keystore_key&quot;. If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;KmsSecretValueKey&quot;</p>
@@ -15789,7 +15842,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network type of the Kafka source.</p>
+             * <p>The network type of the Kafka event source.</p>
              * 
              * <strong>example:</strong>
              * <p>PrivateNetwork</p>
@@ -15815,7 +15868,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SASL authentication mechanism of Kafka.</p>
+             * <p>The SASL authentication mechanism of the Kafka event source.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SaslMechanism&quot;</p>
@@ -15826,7 +15879,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The password for Kafka SASL authentication.</p>
+             * <p>The SASL authentication password of the Kafka event source.</p>
              * 
              * <strong>example:</strong>
              * <p>yourPassword</p>
@@ -15837,7 +15890,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The username for Kafka SASL authentication.</p>
+             * <p>The SASL authentication username of the Kafka event source.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SaslUser&quot;</p>
@@ -15848,7 +15901,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group ID of the Kafka source.</p>
+             * <p>The security group ID of the Kafka event source.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp1iv19sp1msc7zot4****</p>
@@ -15859,7 +15912,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security protocol type of Kafka. Valid values:</p>
+             * <p>The security protocol type of the Kafka event source. Valid values:</p>
              * <ul>
              * <li>SASL_SSL</li>
              * <li>PLAINTEXT</li>
@@ -15875,7 +15928,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>[Required for encrypted private keys] The Kafka client private key password required when the client private key is encrypted and protected (that is, the PEM file contains the \&quot;Proc-Type: 4,ENCRYPTED\&quot; or \&quot;ENCRYPTED\&quot; tag). Leave it empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.</p>
+             * <p>[Required for encrypted private keys] The password for the Kafka client private key. This password is required when the client private key is encrypted and protected with a password (that is, the PEM file contains the &quot;Proc-Type: 4,ENCRYPTED&quot; or &quot;ENCRYPTED&quot; tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is not related to Kafka authentication.</p>
              * 
              * <strong>example:</strong>
              * <p>yourPassword</p>
@@ -15886,7 +15939,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>[Required for mutual authentication] The Kafka client certificate chain required when the Kafka server enables mutual SSL authentication (ssl.client.auth=required). Format requirement: Base64-encoded PEM format, containing the client certificate and the complete certificate chain (client certificate first, intermediate CA certificate second, and root CA certificate optional). Note: Ensure that each PEM file content starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot;, and Base64-encode the concatenated content.</p>
+             * <p>[Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirement: Base64-encoded PEM format, containing the client certificate and the complete certificate chain (the client certificate first, followed by the intermediate CA certificate, and the root CA certificate is optional). Note: Ensure that each PEM file content starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot;, and Base64-encode the concatenated content.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SslKeystoreCertificateChain&quot;</p>
@@ -15897,7 +15950,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>[Required for bidirectional authentication] The SSL private key configuration object required when the Kafka server enables bidirectional SSL authentication. Only the KMS pattern is supported for keys: specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system obtains the private key content from KMS only in memory, which provides higher security. Configuration example: {\&quot;KmsArn\&quot;: \&quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx\&quot;, \&quot;KmsSecretValueKey\&quot;: \&quot;keystore_private_key\&quot;}.</p>
+             * <p>[Required for bidirectional authentication] The SSL private key configuration object. The client private key is required when bidirectional SSL authentication is enabled on the Kafka server. Only the KMS pattern is supported for keys: specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}.</p>
              */
             public Builder sslKeystoreKey(SourceApacheKafkaParametersSslKeystoreKey sslKeystoreKey) {
                 this.sslKeystoreKey = sslKeystoreKey;
@@ -15905,7 +15958,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>[Required for SSL scenarios] The Kafka server trust certificate used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirement: PEM format with Base64 encoding, which usually contains the CA certificate of the Kafka server or the server certificate itself. Example: Perform Base64 encoding on the PEM file content of the CA certificate, ensuring that it starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot;. If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the signing certificate.</p>
+             * <p>[Required for SSL] The Kafka server trust certificate used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirement: Base64 encoding PEM format, which usually contains the CA certificate or the server certificate of the Kafka server. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure that it starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot;). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SslTruststoreCertificates&quot;</p>
@@ -15927,7 +15980,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch IDs of the Kafka source.</p>
+             * <p>The vSwitch IDs of the Kafka event source.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp179l3llg3jjxwrq72****</p>
@@ -15954,7 +16007,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC ID of the Kafka source.</p>
+             * <p>The VPC ID of the Kafka event source.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-8vblalsi0vbhizr77****</p>
@@ -16139,7 +16192,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID of the RocketMQ instance.</p>
+             * <p>The RocketMQ instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>MQ_INST_164901546557****_BAAN****</p>
@@ -16194,7 +16247,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group ID.</p>
+             * <p>The ID of the security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-mw43*****</p>
@@ -16205,7 +16258,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic list.</p>
+             * <p>The list of topics.</p>
              */
             public Builder topics(java.util.List<String> topics) {
                 this.topics = topics;
@@ -16213,7 +16266,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-dwaafds****</p>
@@ -16309,7 +16362,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The connector name.</p>
+             * <p>The name of the connector.</p>
              * 
              * <strong>example:</strong>
              * <p>test-name</p>
@@ -16392,7 +16445,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The download URL of the OSS ZIP package.</p>
+             * <p>The download URL of the Object Storage Service ZIP package.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;<a href="https://examplebucket.oss-cn-hangzhou.aliyuncs.com/testDoc/Old_Homebrew/2024-06-26%2022%3A34%3A08/opt/homebrew/homebrew/Library/Homebrew/test/support/fixtures/cask/AppWithBinary.zip?OSSAccessKeyId=ri&Expires=1725539627&Signature=rb8q3OpV2i3gZJ">https://examplebucket.oss-cn-hangzhou.aliyuncs.com/testDoc/Old_Homebrew/2024-06-26%2022%3A34%3A08/opt/homebrew/homebrew/Library/Homebrew/test/support/fixtures/cask/AppWithBinary.zip?OSSAccessKeyId=ri&amp;Expires=1725539627&amp;Signature=rb8q3OpV2i3gZJ</a>&quot;</p>
@@ -16942,7 +16995,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID.</p>
+             * <p>The ID of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>i-bp1fbtrnqmjvgq66****</p>
@@ -16986,7 +17039,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group ID.</p>
+             * <p>The ID of the security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-2vcgdxz7o1n9zapp****</p>
@@ -16997,7 +17050,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic name.</p>
+             * <p>The name of the topic.</p>
              * 
              * <strong>example:</strong>
              * <p>topic_empower_1642473600414</p>
@@ -17008,7 +17061,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-wz9qqeovkwjxlu9uc****</p>
@@ -17019,12 +17072,12 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encoding and decoding parameter. Valid values:</p>
-             * <ul>
-             * <li>JSON: Decodes bytes into a UTF-8 character string and parses it as JSON.</li>
-             * <li>Text: Decodes bytes into a UTF-8 character string and directly places it into the payload.</li>
-             * <li>Binary: Encodes bytes into a string using Base64 encoding and places it into the payload.</li>
-             * </ul>
+             * <p>The enumeration values for encoding and decoding parameters. There are three enumeration values, named as follows:</p>
+             * <ol>
+             * <li>JSON: Existing logic. Decodes bytes into character strings by using UTF-8 and parses them as JSON.</li>
+             * <li>Text: Decodes bytes into character strings by using UTF-8 and directly places them into the payload.</li>
+             * <li>Binary: Encodes bytes into character strings by using Base64 encoding and places them into the payload.</li>
+             * </ol>
              * 
              * <strong>example:</strong>
              * <p>Text</p>
@@ -17304,7 +17357,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID.</p>
+             * <p>The ID of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>i-2ze06wqdwk0uq14k****</p>
@@ -17337,7 +17390,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group ID.</p>
+             * <p>The ID of the security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp1iv19sp1msc7zot4****</p>
@@ -17348,7 +17401,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic name.</p>
+             * <p>The name of the topic.</p>
              * 
              * <strong>example:</strong>
              * <p>TOPIC-cainiao-pcs-wms-instock-noPrealertPrintLabel</p>
@@ -17359,7 +17412,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp179l3llg3jjxwrq72****</p>
@@ -17505,7 +17558,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the OSS bucket.</p>
+             * <p>The name of the Object Storage Service bucket.</p>
              * 
              * <strong>example:</strong>
              * <p>bucket_abc</p>
@@ -17516,8 +17569,8 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. The default value is the line break 
-             * .</p>
+             * <p>The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. By default, the newline character 
+             *  is used as the delimiter.</p>
              * 
              * <strong>example:</strong>
              * <p>\n</p>
@@ -17528,10 +17581,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The whitelist of file extensions.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>[\&quot;txt\&quot;, \&quot;md\&quot;]</p>
+             * <p>The whitelist of file name extensions.</p>
              */
             public Builder fileExtensions(java.util.List<String> fileExtensions) {
                 this.fileExtensions = fileExtensions;
@@ -17552,8 +17602,8 @@ public class GetEventStreamingResponseBody extends TeaModel {
             /**
              * <p>The data loading mode. Valid values:</p>
              * <ul>
-             * <li>single: Single document loading.</li>
-             * <li>element: Chunk loading.
+             * <li>single: loads a single document.</li>
+             * <li>element: loads data in chunks.
              * Default value: single.</li>
              * </ul>
              * 
@@ -17577,7 +17627,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the role that grants authorization to the event bus EventBridge to read OSS files. The role must have at least read-only permissions on OSS.</p>
+             * <p>The name of the role used to grant the event bus EventBridge the authorization to read Object Storage Service files. The role must have at least read-only permissions on Object Storage Service.</p>
              * 
              * <strong>example:</strong>
              * <p>eventbridge_oss_role</p>
@@ -17805,7 +17855,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
              * <p>The network type. Valid values:</p>
              * <ul>
              * <li>PublicNetwork: Internet.</li>
-             * <li>PrivateNetwork: VPC.</li>
+             * <li>PrivateNetwork: virtual private cloud.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -17839,7 +17889,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group ID.</p>
+             * <p>The ID of the security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-2ze65razphjfz3******</p>
@@ -17861,7 +17911,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-uf65zhil5oukof5******</p>
@@ -18156,7 +18206,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The instance ID of the ApsaraMQ for RabbitMQ instance.</p>
+             * <p>The instance ID of the ApsaraMQ for RabbitMQ.</p>
              * 
              * <strong>example:</strong>
              * <p>i-f8z9a9mcgwri1c1i****</p>
@@ -18701,7 +18751,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message filtering type.</p>
+             * <p>The message filter type.</p>
              * 
              * <strong>example:</strong>
              * <p>Tag</p>
@@ -18712,7 +18762,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The group ID of the ApsaraMQ for RocketMQ instance.</p>
+             * <p>The group ID of the ApsaraMQ for RocketMQ.</p>
              * 
              * <strong>example:</strong>
              * <p>GID_group1</p>
@@ -18734,7 +18784,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID of the ApsaraMQ for RocketMQ instance.</p>
+             * <p>The instance ID of the ApsaraMQ for RocketMQ.</p>
              * 
              * <strong>example:</strong>
              * <p>i-f8zbher64dlm58pl****</p>
@@ -18848,9 +18898,9 @@ public class GetEventStreamingResponseBody extends TeaModel {
             /**
              * <p>The consumption offset of the message. Valid values:</p>
              * <ul>
-             * <li>CONSUME_FROM_LAST_OFFSET: Starts consumption from the latest offset.</li>
-             * <li>CONSUME_FROM_FIRST_OFFSET: Starts consumption from the earliest offset.</li>
-             * <li>CONSUME_FROM_TIMESTAMP: Starts consumption from the offset at a specified point in time.</li>
+             * <li>CONSUME_FROM_LAST_OFFSET: Consumes messages from the latest offset.</li>
+             * <li>CONSUME_FROM_FIRST_OFFSET: Consumes messages from the earliest offset.</li>
+             * <li>CONSUME_FROM_TIMESTAMP: Consumes messages from the offset at a specified point in time.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -18862,7 +18912,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of ApsaraMQ for RocketMQ.</p>
+             * <p>The region ID of the ApsaraMQ for RocketMQ.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -18873,7 +18923,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group ID.</p>
+             * <p>The ID of the security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-m5edtu24f12345****</p>
@@ -18917,7 +18967,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-m5ev8asdc6h12345****</p>
@@ -19037,7 +19087,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The start consumption checkpoint. You can select the earliest or latest checkpoint, which corresponds to begin or end. You can also specify a time to start consumption in seconds.</p>
+             * <p>The initial consumption checkpoint. You can set this parameter to begin to consume from the earliest checkpoint, end to consume from the latest checkpoint, or a specific timestamp in seconds to consume from the specified time.</p>
              * 
              * <strong>example:</strong>
              * <p>begin</p>
@@ -19081,7 +19131,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the role. When granting authorization to EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and for the trusted service, you must select event bus.</p>
+             * <p>The name of the role. When you grant the event bus EventBridge the authorization to use this role to read Simple Log Service logs, the following conditions must be met: when you create the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.</p>
              * 
              * <strong>example:</strong>
              * <p>testRole</p>
@@ -19119,6 +19169,9 @@ public class GetEventStreamingResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("SourceDTSParameters")
         private SourceDTSParameters sourceDTSParameters;
+
+        @com.aliyun.core.annotation.NameInMap("SourceDingTalkDocsParameters")
+        private SourceDingTalkDocsParameters sourceDingTalkDocsParameters;
 
         @com.aliyun.core.annotation.NameInMap("SourceEventBusParameters")
         private SourceEventBusParameters sourceEventBusParameters;
@@ -19177,6 +19230,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             this.sourceCustomizedKafkaConnectorParameters = builder.sourceCustomizedKafkaConnectorParameters;
             this.sourceCustomizedKafkaParameters = builder.sourceCustomizedKafkaParameters;
             this.sourceDTSParameters = builder.sourceDTSParameters;
+            this.sourceDingTalkDocsParameters = builder.sourceDingTalkDocsParameters;
             this.sourceEventBusParameters = builder.sourceEventBusParameters;
             this.sourceFeiShuDocsParameters = builder.sourceFeiShuDocsParameters;
             this.sourceJDBCParameters = builder.sourceJDBCParameters;
@@ -19237,6 +19291,13 @@ public class GetEventStreamingResponseBody extends TeaModel {
          */
         public SourceDTSParameters getSourceDTSParameters() {
             return this.sourceDTSParameters;
+        }
+
+        /**
+         * @return sourceDingTalkDocsParameters
+         */
+        public SourceDingTalkDocsParameters getSourceDingTalkDocsParameters() {
+            return this.sourceDingTalkDocsParameters;
         }
 
         /**
@@ -19364,6 +19425,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             private SourceCustomizedKafkaConnectorParameters sourceCustomizedKafkaConnectorParameters; 
             private SourceCustomizedKafkaParameters sourceCustomizedKafkaParameters; 
             private SourceDTSParameters sourceDTSParameters; 
+            private SourceDingTalkDocsParameters sourceDingTalkDocsParameters; 
             private SourceEventBusParameters sourceEventBusParameters; 
             private SourceFeiShuDocsParameters sourceFeiShuDocsParameters; 
             private SourceJDBCParameters sourceJDBCParameters; 
@@ -19391,6 +19453,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
                 this.sourceCustomizedKafkaConnectorParameters = model.sourceCustomizedKafkaConnectorParameters;
                 this.sourceCustomizedKafkaParameters = model.sourceCustomizedKafkaParameters;
                 this.sourceDTSParameters = model.sourceDTSParameters;
+                this.sourceDingTalkDocsParameters = model.sourceDingTalkDocsParameters;
                 this.sourceEventBusParameters = model.sourceEventBusParameters;
                 this.sourceFeiShuDocsParameters = model.sourceFeiShuDocsParameters;
                 this.sourceJDBCParameters = model.sourceJDBCParameters;
@@ -19427,7 +19490,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom Apache Kafka connector event source parameters.</p>
+             * <p>The custom Apache Kafka connector event source.</p>
              */
             public Builder sourceCustomizedKafkaConnectorParameters(SourceCustomizedKafkaConnectorParameters sourceCustomizedKafkaConnectorParameters) {
                 this.sourceCustomizedKafkaConnectorParameters = sourceCustomizedKafkaConnectorParameters;
@@ -19435,7 +19498,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom Kafka event source parameters.</p>
+             * <p>The custom Kafka event source.</p>
              */
             public Builder sourceCustomizedKafkaParameters(SourceCustomizedKafkaParameters sourceCustomizedKafkaParameters) {
                 this.sourceCustomizedKafkaParameters = sourceCustomizedKafkaParameters;
@@ -19443,7 +19506,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source DTS parameters.</p>
+             * <p>The DTS event source.</p>
              */
             public Builder sourceDTSParameters(SourceDTSParameters sourceDTSParameters) {
                 this.sourceDTSParameters = sourceDTSParameters;
@@ -19451,7 +19514,18 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source event bus parameters.</p>
+             * <p>The configuration parameters when the event stream source is a DingTalk knowledge base. This parameter is required only when the Source type is DingTalk knowledge base.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;AppKey&quot;:&quot;dingxxxxxxxxxxxx&quot;,&quot;WorkspaceName&quot;:&quot;产品文档中心&quot;,&quot;LoadMode&quot;:&quot;single&quot;}</p>
+             */
+            public Builder sourceDingTalkDocsParameters(SourceDingTalkDocsParameters sourceDingTalkDocsParameters) {
+                this.sourceDingTalkDocsParameters = sourceDingTalkDocsParameters;
+                return this;
+            }
+
+            /**
+             * <p>The event bus event source.</p>
              */
             public Builder sourceEventBusParameters(SourceEventBusParameters sourceEventBusParameters) {
                 this.sourceEventBusParameters = sourceEventBusParameters;
@@ -19499,7 +19573,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source MySQL parameters.</p>
+             * <p>The MySQL event source.</p>
              */
             public Builder sourceMySQLParameters(SourceMySQLParameters sourceMySQLParameters) {
                 this.sourceMySQLParameters = sourceMySQLParameters;
@@ -19507,7 +19581,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source OSS event source parameters.</p>
+             * <p>The Object Storage Service event source.</p>
              */
             public Builder sourceOSSParameters(SourceOSSParameters sourceOSSParameters) {
                 this.sourceOSSParameters = sourceOSSParameters;
@@ -19515,7 +19589,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source open-source RabbitMQ parameters.</p>
+             * <p>The open-source RabbitMQ event source.</p>
              */
             public Builder sourceOpenSourceRabbitMQParameters(SourceOpenSourceRabbitMQParameters sourceOpenSourceRabbitMQParameters) {
                 this.sourceOpenSourceRabbitMQParameters = sourceOpenSourceRabbitMQParameters;
@@ -19531,7 +19605,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source Prometheus event source parameters.</p>
+             * <p>The Prometheus event source.</p>
              */
             public Builder sourcePrometheusParameters(SourcePrometheusParameters sourcePrometheusParameters) {
                 this.sourcePrometheusParameters = sourcePrometheusParameters;
@@ -19579,7 +19653,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source Simple Log Service (SLS) parameters.</p>
+             * <p>The Simple Log Service event source.</p>
              */
             public Builder sourceSLSParameters(SourceSLSParameters sourceSLSParameters) {
                 this.sourceSLSParameters = sourceSLSParameters;
@@ -20102,7 +20176,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event filtering rules. If you do not specify this parameter, all events are matched.</p>
+             * <p>The event filtering rule. If you do not specify this parameter, all events are matched.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -20129,7 +20203,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The common JSON configurations for the event provider. This parameter and Source are mutually exclusive.</p>
+             * <p>The common JSON Configurations for the event provider. Specify either this parameter or Source.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;key&quot;:&quot;value&quot;}</p>
@@ -20140,7 +20214,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group ID.</p>
+             * <p>The ID of the resource group.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-acfmxazb4ph6aiy****</p>
@@ -20175,7 +20249,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the retrieved event stream.</p>
+             * <p>The status of the event stream.</p>
              * 
              * <strong>example:</strong>
              * <p>RUNNING</p>
@@ -20186,7 +20260,7 @@ public class GetEventStreamingResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The transform configurations.</p>
+             * <p>The configurations for transforms.</p>
              */
             public Builder transforms(java.util.List<Transforms> transforms) {
                 this.transforms = transforms;

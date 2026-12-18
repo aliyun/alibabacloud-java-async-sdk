@@ -343,7 +343,7 @@ public class ListTargetsResponseBody extends TeaModel {
              * <p>The value of the event target parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;key\&quot;=\&quot;value\&quot;}</p>
+             * <p>{&quot;key&quot;=&quot;value&quot;}</p>
              */
             public Builder value(String value) {
                 this.value = value;

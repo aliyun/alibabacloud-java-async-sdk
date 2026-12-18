@@ -1,3 +1,6 @@
+2026-12-18 Version: 7.0.21
+- Generated java-async 2020-04-01 for eventbridge.
+
 2026-11-17 Version: 7.0.20
 - Generated java-async 2020-04-01 for eventbridge.
 

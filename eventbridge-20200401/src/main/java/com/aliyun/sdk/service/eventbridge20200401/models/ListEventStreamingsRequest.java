@@ -152,7 +152,7 @@ public class ListEventStreamingsRequest extends Request {
         }
 
         /**
-         * <p>Specifies the maximum number of entries to return per request. You can use this parameter with NextToken to paginate results. <notice>The maximum number of entries returned per request cannot exceed 100.</notice></p>
+         * <p>Specifies the maximum number of items to return per request. You can use this parameter together with NextToken to implement pagination. <notice>The maximum number of items returned per request cannot exceed 100.</notice></p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -176,7 +176,7 @@ public class ListEventStreamingsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. If you specify Limit and more results are available, this token is returned.</p>
+         * <p>The token returned when you specify Limit and more results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -209,7 +209,7 @@ public class ListEventStreamingsRequest extends Request {
         }
 
         /**
-         * <p>The tags used to filter results.</p>
+         * <p>The tags used for filtering.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.putBodyParameter("Tags", tags);

@@ -109,7 +109,7 @@ public class GetRuleResponseBody extends TeaModel {
          * <p>The response code. Valid values:</p>
          * <ul>
          * <li><strong>Success</strong>: The request is successful.</li>
-         * <li><strong>Other values</strong>: The error code. For more information, see Error codes.</li>
+         * <li><strong>Other values</strong>: error codes. For more information, see Error codes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -121,7 +121,7 @@ public class GetRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned result.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -151,7 +151,7 @@ public class GetRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful.</p>
+         * <p>Indicates whether the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -349,7 +349,7 @@ public class GetRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch IDs.</p>
+             * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-m5e****</p>
@@ -492,7 +492,7 @@ public class GetRuleResponseBody extends TeaModel {
              * <p>The value of the event target parameter.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;key\&quot;=\&quot;value\&quot;}</p>
+             * <p>{&quot;key&quot;=&quot;value&quot;}</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -680,6 +680,11 @@ public class GetRuleResponseBody extends TeaModel {
 
             /**
              * <p>The detailed information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{
+             *   &quot;Error&quot;: &quot;create vpc resource failed: &quot;
+             * }</p>
              */
             public Builder detailMap(java.util.Map<String, ?> detailMap) {
                 this.detailMap = detailMap;
@@ -698,10 +703,10 @@ public class GetRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fault tolerance strategy. Valid values:</p>
+             * <p>The fault tolerance policy. Valid values:</p>
              * <ul>
-             * <li><strong>ALL</strong>: Allows fault tolerance. When an exception occurs, the execution is not blocked. If the retry strategy is exhausted, the message is delivered to the dead-letter queue or discarded based on the configuration.</li>
-             * <li><strong>NONE</strong>: Disables fault tolerance. When an exception occurs and the retry strategy is exhausted, the execution is blocked.</li>
+             * <li><strong>ALL</strong>: allows fault tolerance. Exceptions are tolerated and do not block execution. If the retry limit is exceeded, the message is delivered to the dead-letter queue or discarded based on the configuration.</li>
+             * <li><strong>NONE</strong>: disables fault tolerance. Exceptions are not tolerated. If an exception occurs and the retry limit is exceeded, the execution is blocked.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -732,10 +737,10 @@ public class GetRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The push retry policy. Valid values:</p>
+             * <p>The push retry strategy. Valid values:</p>
              * <ul>
-             * <li><strong>BACKOFF_RETRY</strong>: The backoff retry policy. The system retries three times. The interval between two consecutive retries is a random value between 10 seconds and 20 seconds.</li>
-             * <li><strong>EXPONENTIAL_DECAY_RETRY</strong>: The exponential decay retry. The system retries 176 times. The interval between two consecutive retries exponentially increments up to 512 seconds. The total retry time is one day. The specific intervals are 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, and 512 seconds (167 intervals of 512 seconds).</li>
+             * <li><strong>BACKOFF_RETRY</strong>: backoff retry. The system retries three times, and the retry interval is a random value between 10 and 20 seconds.</li>
+             * <li><strong>EXPONENTIAL_DECAY_RETRY</strong>: exponential decay retry. The system retries 176 times. The retry interval exponentially increases to 512 seconds, and the total retry time is one day. The specific retry intervals are 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 512...512 seconds (167 times of 512 seconds).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -747,7 +752,7 @@ public class GetRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The push selector.</p>
+             * <p>The publish selector.</p>
              * 
              * <strong>example:</strong>
              * <p>PARAM_TRANSFORMER</p>
@@ -939,14 +944,14 @@ public class GetRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event pattern in JSON format. The following rules apply:</p>
+             * <p>The event pattern in JSON format. The following modes are supported:</p>
              * <ul>
-             * <li><strong>stringEqual mode</strong>: A maximum of five expressions are allowed for each field (map structure).</li>
-             * <li><strong>stringExpression mode</strong>: A maximum of five expressions are allowed for each field (map structure).</li>
+             * <li><strong>stringEqual mode</strong>: Each field supports up to 5 expressions (map structure).</li>
+             * <li><strong>stringExpression mode</strong>: Each field supports up to 5 expressions (map structure).</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;source\&quot;:[\&quot;acs.oss\&quot;],\&quot;type\&quot;:[\&quot;oss:BucketQueried:GetBucketStat\&quot;]}</p>
+             * <p>{&quot;source&quot;:[&quot;acs.oss&quot;],&quot;type&quot;:[&quot;oss:BucketQueried:GetBucketStat&quot;]}</p>
              */
             public Builder filterPattern(String filterPattern) {
                 this.filterPattern = filterPattern;

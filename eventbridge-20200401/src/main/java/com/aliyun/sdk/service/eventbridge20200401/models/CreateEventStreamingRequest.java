@@ -239,7 +239,7 @@ public class CreateEventStreamingRequest extends Request {
         }
 
         /**
-         * <p>The common JSON Configurations for event providers. This parameter is mutually exclusive with Source.</p>
+         * <p>The common JSON Configurations for the event provider. This parameter is mutually exclusive with Source.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;key&quot;:&quot;value&quot;}</p>
@@ -251,7 +251,7 @@ public class CreateEventStreamingRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group. If you do not specify this parameter, the created event stream belongs to the default resource group of the account.</p>
+         * <p>The resource group ID. If you do not specify this parameter, the created event stream belongs to the default resource group of the account.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmxazb4ph6aiy****</p>
@@ -273,7 +273,7 @@ public class CreateEventStreamingRequest extends Request {
         }
 
         /**
-         * <p>The event target. You must select one and only one sink.</p>
+         * <p>The event target. You must select one and only one Sink type to configure.</p>
          */
         public Builder sink(Sink sink) {
             String sinkShrink = shrink(sink, "Sink", "json");
@@ -283,7 +283,7 @@ public class CreateEventStreamingRequest extends Request {
         }
 
         /**
-         * <p>The event provider. You must specify exactly one source.</p>
+         * <p>The event provider. You must select exactly one source type and configure its parameters.</p>
          */
         public Builder source(Source source) {
             String sourceShrink = shrink(source, "Source", "json");
@@ -293,7 +293,7 @@ public class CreateEventStreamingRequest extends Request {
         }
 
         /**
-         * <p>The list of tags. Up to 20 tags are supported.</p>
+         * <p>The list of tags. You can specify up to 20 tags.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.putBodyParameter("Tags", tags);
@@ -371,7 +371,7 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>The maximum number of events that the window can hold. When this threshold is reached, the data in the window is pushed downstream. If multiple windows exist, the push is triggered when any of the windows reaches the threshold.</p>
+             * <p>The maximum number of events that the window can accommodate. When this threshold is reached, the data in the window is pushed downstream. If multiple windows are configured, the push is triggered when any of the windows reaches the threshold.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -382,7 +382,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The maximum time window in seconds for batching events. When this threshold is reached, the data in the window is pushed downstream. If multiple windows exist, the push is triggered when any of the windows reaches the threshold.</p>
+             * <p>The maximum time range in seconds for events that the window can accommodate. When this threshold is reached, the data in the window is pushed downstream. If multiple windows are configured, the push is triggered when any of the windows reaches the threshold.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -607,7 +607,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The network configuration. Default value: Default. For VPC networks, the value is PublicNetwork.</p>
+             * <p>The network configuration. Default value: Default. For a VPC network, the value is PublicNetwork.</p>
              * 
              * <strong>example:</strong>
              * <p>Default</p>
@@ -618,7 +618,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp1iv19sp1msc7zot4****</p>
@@ -629,7 +629,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The list of vSwitch IDs.</p>
+             * <p>The list of vSwitch IDs for the Kafka source.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp179l3llg3jjxwrq72****</p>
@@ -640,7 +640,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-8vblalsi0vbhizr77****</p>
@@ -900,7 +900,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable the dead-letter queue. By default, the dead-letter queue is disabled, and messages that exceed the retry strategy are discarded.</p>
+             * <p>Specifies whether to enable the dead-letter queue. By default, the dead-letter queue is disabled, and messages that exceed the retry policy are discarded.</p>
              */
             public Builder deadLetterQueue(DeadLetterQueue deadLetterQueue) {
                 this.deadLetterQueue = deadLetterQueue;
@@ -923,7 +923,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of concurrent tasks.</p>
+             * <p>The concurrency.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -934,7 +934,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The retry strategy used when event delivery fails.</p>
+             * <p>The retry strategy used when event pushing fails.</p>
              */
             public Builder retryStrategy(RetryStrategy retryStrategy) {
                 this.retryStrategy = retryStrategy;
@@ -942,7 +942,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The throttling limit.</p>
+             * <p>The throttling value.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1025,11 +1025,9 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>The transformation type. Valid values:</p>
-             * <ul>
-             * <li>CONSTANT: fixed value</li>
-             * <li>JSONPATH: value extracted from the upstream message based on the path</li>
-             * </ul>
+             * <p>The transformation type.
+             * CONSTANT: Fixed value.
+             * JSONPATH: Extracted from upstream based on the path.</p>
              * 
              * <strong>example:</strong>
              * <p>CONSTANT</p>
@@ -1471,7 +1469,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-mw43*****</p>
@@ -1541,7 +1539,7 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>[Required] ARN of the KMS resource that stores the SSL private key. Used to locate the KMS instance that stores the client private key. Format example: \&quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\&quot;. How to obtain: View the ARN information of the corresponding key in the KMS console.</p>
+             * <p>[Required] The Alibaba Cloud Resource Name (ARN) of the KMS resource that stores the SSL private key. This ARN is used to locate the KMS instance that stores the client private key. Format example: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx&quot;. To obtain the ARN, view the ARN information of the corresponding key in the KMS console.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;KmsArn&quot;</p>
@@ -1552,7 +1550,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>[KMS KV mode] Key name in the KMS secret. When the secret stored in KMS is a key-value (KV) pair, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \&quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}\&quot;, enter \&quot;ssl_keystore_key\&quot;. If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</p>
+             * <p>[KMS KV mode] The key name in the KMS secret. When the secret stored in KMS uses a key-value pair (KV) structure, specify this parameter to indicate the key that corresponds to the SSL private key. Example: If the KMS secret is &quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}&quot;, enter &quot;ssl_keystore_key&quot;. If the KMS secret uses the plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;KmsSecretValueKey&quot;</p>
@@ -1657,7 +1655,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The list of vSwitch IDs.</p>
+             * <p>The list of vSwitch IDs for the Kafka source.</p>
              * 
              * <strong>example:</strong>
              * <p>vbr-8vb835n3zf9shwl****mp</p>
@@ -1867,7 +1865,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>i-2ze7u5i17mbqtx1p****</p>
@@ -2173,9 +2171,9 @@ public class CreateEventStreamingRequest extends Request {
             /**
              * <p>The Kafka write acknowledgment mode. Valid values:</p>
              * <ul>
-             * <li>acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.</li>
-             * <li>acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.</li>
-             * <li>acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.</li>
+             * <li>acks=0: No response from the server is required. Performance is high, but the risk of data loss is high.</li>
+             * <li>acks=1: A response is returned after the primary node writes the data successfully. Performance and risk of data loss are medium. Data may be lost if the primary node goes down.</li>
+             * <li>acks=all: A response is returned only after the primary node writes the data successfully and the secondary nodes synchronize the data. Performance is low, but data is secure. Data is lost only if both the primary and secondary nodes go down.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2187,7 +2185,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The initial connection endpoints of the Kafka cluster.</p>
+             * <p>The initial endpoints for the Kafka cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;Bootstraps&quot;</p>
@@ -2209,8 +2207,8 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>Specifies the target topic routing policy for messages. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. The following two configuration modes are supported:
-             *     1. <strong>Static constant mode</strong>: Enter a fixed topic name string (for example, &quot;order_created&quot;). All messages are sent to this topic.
+             * <p>The target topic policy for message routing. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. The following two configuration modes are supported:
+             *     1. <strong>Static constant mode</strong>: Directly enter a fixed topic name string (for example, &quot;order_created&quot;). All messages are sent to this topic.
              *     2. <strong>Dynamic extraction mode</strong>: Enter a standard JSONPath expression (for example, &quot;$.user.id&quot; or &quot;$.metadata.category&quot;). The system parses the upstream message body and extracts the value of the matched field as the target topic name.</p>
              */
             public Builder dynamicTopic(DynamicTopic dynamicTopic) {
@@ -2243,7 +2241,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The Kafka SASL authentication mechanism.</p>
+             * <p>The SASL authentication mechanism of Kafka.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SaslMechanism&quot;</p>
@@ -2254,7 +2252,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The password for Kafka SASL authentication.</p>
+             * <p>The SASL password of Kafka.</p>
              * 
              * <strong>example:</strong>
              * <p>yourPassword</p>
@@ -2265,7 +2263,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The username for Kafka SASL authentication.</p>
+             * <p>The SASL username of Kafka.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SaslUser&quot;</p>
@@ -2276,7 +2274,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              */
             public Builder securityGroupId(SecurityGroupId securityGroupId) {
                 this.securityGroupId = securityGroupId;
@@ -2284,7 +2282,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The Kafka security protocol type. Valid values:</p>
+             * <p>The security protocol type of Kafka. Valid values:</p>
              * <ul>
              * <li>SASL_SSL</li>
              * <li>PLAINTEXT</li>
@@ -2300,7 +2298,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>[Required for encrypted private keys] Kafka client private key password. This password is required when the client private key is encrypted (that is, the PEM file contains the \&quot;Proc-Type: 4,ENCRYPTED\&quot; or \&quot;ENCRYPTED\&quot; tag). Leave it empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is unrelated to Kafka authentication.</p>
+             * <p>[Required for encrypted private keys] The password for the Kafka client private key. This password is required when the client private key is encrypted and protected by a password (that is, the PEM file contains the &quot;Proc-Type: 4,ENCRYPTED&quot; or &quot;ENCRYPTED&quot; marker). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is not related to Kafka authentication.</p>
              * 
              * <strong>example:</strong>
              * <p>yourPassword</p>
@@ -2311,7 +2309,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>[Required for mutual authentication] Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirements: Base64-encoded PEM format, containing the client certificate and the complete certificate chain (client certificate first, intermediate CA certificates next, and root CA certificate optional). Note: Ensure that each PEM file content starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot; before concatenating and Base64 encoding.</p>
+             * <p>[Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain. The client certificate must be placed first, followed by intermediate CA certificates. The root CA certificate is optional. Note: Ensure that the content of each PEM file starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot; before you concatenate and encode them in Base64.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SslKeystoreCertificateChain&quot;</p>
@@ -2322,7 +2320,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>[Required for mutual authentication] SSL private key configuration object. When mutual SSL authentication is enabled on the Kafka server, you must provide the client private key. The key only supports the KMS mode: specify the KMS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}.</p>
+             * <p>[Required for bidirectional authentication] The SSL private key configuration object. When bidirectional SSL authentication is enabled on the Kafka server, you must provide the client private key. The key only supports the KMS pattern: specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}.</p>
              */
             public Builder sslKeystoreKey(SslKeystoreKey sslKeystoreKey) {
                 this.sslKeystoreKey = sslKeystoreKey;
@@ -2330,7 +2328,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>[Required for SSL scenarios] Kafka server trust certificate. Used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: Base64-encoded PEM format, which typically contains the CA certificate or the server certificate of the Kafka server. Example: Perform Base64 encoding on the content of the CA certificate PEM file, ensuring that it starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot;. If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.</p>
+             * <p>[Required for SSL scenarios] The Kafka server trust certificate. It is used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirement: PEM format with Base64 encoding, which typically includes the CA certificate or the server certificate of the Kafka server. Example: Perform Base64 encoding on the content of the CA certificate PEM file (ensure that it starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot;). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SslTruststoreCertificates&quot;</p>
@@ -2352,7 +2350,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The list of vSwitch IDs.</p>
+             * <p>The list of vSwitch IDs for the Kafka source.</p>
              */
             public Builder vSwitchIds(VSwitchIds vSwitchIds) {
                 this.vSwitchIds = vSwitchIds;
@@ -2368,7 +2366,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              */
             public Builder vpcId(VpcId vpcId) {
                 this.vpcId = vpcId;
@@ -2854,7 +2852,7 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>The timestamp of the consumption position.</p>
+             * <p>The timestamp of the consumption checkpoint.</p>
              */
             public Builder consumeTimestamp(ConsumeTimestamp consumeTimestamp) {
                 this.consumeTimestamp = consumeTimestamp;
@@ -2914,7 +2912,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp1iv19sp1msc7zot4****</p>
@@ -2933,7 +2931,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The vSwitch IDs.</p>
+             * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;VSwitchId&quot;</p>
@@ -2944,7 +2942,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-8vblalsi0vbhizr77****</p>
@@ -3029,7 +3027,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The connector name.</p>
+             * <p>The name of the connector.</p>
              * 
              * <strong>example:</strong>
              * <p>mongo-sink</p>
@@ -3123,7 +3121,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The properties file parsed from the current ZIP package.</p>
+             * <p>Parses the properties file in the current ZIP package.</p>
              */
             public Builder connectorParameters(ConnectorParameters connectorParameters) {
                 this.connectorParameters = connectorParameters;
@@ -3195,7 +3193,7 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the ApsaraMQ for Kafka instance.</p>
+             * <p>The instance ID of Message Queue for Apache Kafka.</p>
              * 
              * <strong>example:</strong>
              * <p>90be1f96-4229-4535-bb76-34b4f6fb2b71</p>
@@ -3712,8 +3710,8 @@ public class CreateEventStreamingRequest extends Request {
 
             /**
              * <ul>
-             * <li>If Form is CONSTANT: the constant value.</li>
-             * <li>If Form is JSONPATH: the content extracted by using JSONPath.<blockquote>
+             * <li>When Form is set to CONSTANT: the constant value.</li>
+             * <li>When Form is set to JSONPATH: the content extracted by using JSONPath.<blockquote>
              * <p>The Value field cannot exceed 10,240 characters.</p>
              * </blockquote>
              * </li>
@@ -3823,8 +3821,8 @@ public class CreateEventStreamingRequest extends Request {
 
             /**
              * <ul>
-             * <li>If Form is JSONPATH: the content extracted by using JSONPath.</li>
-             * <li>If Form is TEMPLATE: the template variable.<blockquote>
+             * <li>When Form is set to JSONPATH: the content extracted by using JSONPath.</li>
+             * <li>When Form is set to TEMPLATE: the template variable.<blockquote>
              * <p>The Value field cannot exceed 10,240 characters.</p>
              * </blockquote>
              * </li>
@@ -4119,7 +4117,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The schema field definition for the record when inserting data into DashVector. The result after event content transformation must be in JSON format.</p>
+             * <p>The schema field definition of the table item when inserting data into DashVector. The result after event content transformation must be in JSON format.</p>
              */
             public Builder dashVectorSchemaParameters(java.util.List<DashVectorSchemaParameters> dashVectorSchemaParameters) {
                 this.dashVectorSchemaParameters = dashVectorSchemaParameters;
@@ -4170,7 +4168,7 @@ public class CreateEventStreamingRequest extends Request {
             /**
              * <p>The primary key ID used when inserting or deleting records.</p>
              * <blockquote>
-             * <p>If you do not specify this field, a random primary key ID is used.</p>
+             * <p>If this field is left empty, a random primary key ID is used.</p>
              * </blockquote>
              */
             public Builder primaryKeyId(PrimaryKeyId primaryKeyId) {
@@ -4388,7 +4386,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The DataHub project name.</p>
+             * <p>The name of the DataHub project.</p>
              * 
              * <strong>example:</strong>
              * <p>demo-project</p>
@@ -4598,7 +4596,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The DataHub topic name.</p>
+             * <p>The name of the DataHub topic.</p>
              * 
              * <strong>example:</strong>
              * <p>demo-topic</p>
@@ -4942,7 +4940,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The DataHub project name.</p>
+             * <p>The name of the DataHub project.</p>
              */
             public Builder project(Project project) {
                 this.project = project;
@@ -4950,7 +4948,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The task role name.</p>
+             * <p>The name of the task role.</p>
              */
             public Builder roleName(RoleName roleName) {
                 this.roleName = roleName;
@@ -4958,7 +4956,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The DataHub topic name.</p>
+             * <p>The name of the DataHub topic.</p>
              */
             public Builder topic(SinkDataHubParametersTopic topic) {
                 this.topic = topic;
@@ -5502,7 +5500,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The network.</p>
+             * <p>The network type.</p>
              * 
              * <strong>example:</strong>
              * <p>PublicNetwork</p>
@@ -6132,7 +6130,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The vSwitches.</p>
+             * <p>The vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vbr-8vb835n3zf9shwl****mp</p>
@@ -6237,7 +6235,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>i-2ze7u5i17mbqtx1p****</p>
@@ -6469,7 +6467,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The network.</p>
+             * <p>The network type.</p>
              */
             public Builder networkType(SinkDorisParametersNetworkType networkType) {
                 this.networkType = networkType;
@@ -6517,7 +6515,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The vSwitches.</p>
+             * <p>The vSwitch.</p>
              */
             public Builder vSwitchIds(SinkDorisParametersVSwitchIds vSwitchIds) {
                 this.vSwitchIds = vSwitchIds;
@@ -6525,7 +6523,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              */
             public Builder vpcId(SinkDorisParametersVpcId vpcId) {
                 this.vpcId = vpcId;
@@ -6940,10 +6938,10 @@ public class CreateEventStreamingRequest extends Request {
             /**
              * <p>The transformation format. Valid values:</p>
              * <ul>
-             * <li>ORIGINAL: Complete event.</li>
-             * <li>JSONPATH: Partial event.</li>
-             * <li>CONSTANT: Constant.</li>
-             * <li>TEMPLATE: Template.</li>
+             * <li>ORIGINAL: complete event</li>
+             * <li>JSONPATH: partial event</li>
+             * <li>CONSTANT: constant</li>
+             * <li>TEMPLATE: template</li>
              * </ul>
              * <p>For more information, see <a href="https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation">https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation</a>.</p>
              * 
@@ -7074,7 +7072,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The delivery concurrency. Minimum value: 1.</p>
+             * <p>The delivery concurrency. The minimum value is 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -7746,7 +7744,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The delivery concurrency. Minimum value: 1.</p>
+             * <p>The delivery concurrency. The minimum value is 1.</p>
              */
             public Builder concurrency(Concurrency concurrency) {
                 this.concurrency = concurrency;
@@ -8088,10 +8086,10 @@ public class CreateEventStreamingRequest extends Request {
             /**
              * <p>The transformation format. Valid values:</p>
              * <ul>
-             * <li>ORIGINAL: Complete event.</li>
-             * <li>JSONPATH: Partial event.</li>
-             * <li>CONSTANT: Constant.</li>
-             * <li>TEMPLATE: Template.</li>
+             * <li>ORIGINAL: complete event</li>
+             * <li>JSONPATH: partial event</li>
+             * <li>CONSTANT: constant</li>
+             * <li>TEMPLATE: template</li>
              * </ul>
              * <p>For more information, see <a href="https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation">https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation</a>.</p>
              * 
@@ -8115,7 +8113,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The execution input information.</p>
+             * <p>The input for the execution.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -8332,7 +8330,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The execution input information.</p>
+             * <p>The input for the execution.</p>
              */
             public Builder input(Input input) {
                 this.input = input;
@@ -8444,9 +8442,9 @@ public class CreateEventStreamingRequest extends Request {
             /**
              * <p>The Kafka write acknowledgment mode. Valid values:</p>
              * <ul>
-             * <li>acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.</li>
-             * <li>acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.</li>
-             * <li>acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.</li>
+             * <li>acks=0: No response from the server is required. Performance is high, but the risk of data loss is high.</li>
+             * <li>acks=1: A response is returned after the primary node writes the data successfully. Performance and risk of data loss are medium. Data may be lost if the primary node goes down.</li>
+             * <li>acks=all: A response is returned only after the primary node writes the data successfully and the secondary nodes synchronize the data. Performance is low, but data is secure. Data is lost only if both the primary and secondary nodes go down.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -8530,11 +8528,9 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>The transformation type. Valid values:</p>
-             * <ul>
-             * <li>CONSTANT: fixed value</li>
-             * <li>JSONPATH: value extracted from the upstream message based on the path</li>
-             * </ul>
+             * <p>The transformation type.
+             * CONSTANT: Fixed value.
+             * JSONPATH: Extracted from upstream based on the path.</p>
              * 
              * <strong>example:</strong>
              * <p>CONSTANT</p>
@@ -9233,9 +9229,9 @@ public class CreateEventStreamingRequest extends Request {
             /**
              * <p>The Kafka write acknowledgment mode. Valid values:</p>
              * <ul>
-             * <li>acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.</li>
-             * <li>acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.</li>
-             * <li>acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.</li>
+             * <li>acks=0: No response from the server is required. Performance is high, but the risk of data loss is high.</li>
+             * <li>acks=1: A response is returned after the primary node writes the data successfully. Performance and risk of data loss are medium. Data may be lost if the primary node goes down.</li>
+             * <li>acks=all: A response is returned only after the primary node writes the data successfully and the secondary nodes synchronize the data. Performance is low, but data is secure. Data is lost only if both the primary and secondary nodes go down.</li>
              * </ul>
              */
             public Builder acks(Acks acks) {
@@ -9255,8 +9251,8 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>Specifies the target topic routing policy for messages. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. The following two configuration modes are supported:
-             *     1. <strong>Static constant mode</strong>: Enter a fixed topic name string (for example, &quot;order_created&quot;). All messages are sent to this topic.
+             * <p>The target topic policy for message routing. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. The following two configuration modes are supported:
+             *     1. <strong>Static constant mode</strong>: Directly enter a fixed topic name string (for example, &quot;order_created&quot;). All messages are sent to this topic.
              *     2. <strong>Dynamic extraction mode</strong>: Enter a standard JSONPath expression (for example, &quot;$.user.id&quot; or &quot;$.metadata.category&quot;). The system parses the upstream message body and extracts the value of the matched field as the target topic name.</p>
              */
             public Builder dynamicTopic(SinkKafkaParametersDynamicTopic dynamicTopic) {
@@ -9273,7 +9269,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the Message Queue for Apache Kafka instance.</p>
+             * <p>The target service type is ApsaraMQ for Kafka.</p>
              */
             public Builder instanceId(InstanceId instanceId) {
                 this.instanceId = instanceId;
@@ -9506,7 +9502,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether Base64 encoding is enabled.</p>
+             * <p>Specifies whether to enable Base64 encoding.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -9611,7 +9607,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The name of the Message Service (MNS) queue.</p>
+             * <p>The name of the MNS queue.</p>
              * 
              * <strong>example:</strong>
              * <p>MyQueue</p>
@@ -10133,8 +10129,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The routing rule of the message.
-             * This parameter is required only when the TargetType parameter is set to Exchange.</p>
+             * <p>The routing rule for messages. This parameter is required only when the TargetType parameter is set to Exchange.</p>
              * 
              * <strong>example:</strong>
              * <p>housekeeping</p>
@@ -10416,8 +10411,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The exchange mode.
-             * This parameter is required only when the TargetType parameter is set to Exchange.</p>
+             * <p>The exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;Exchange&quot;</p>
@@ -10466,7 +10460,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The name of the queue.</p>
+             * <p>The queue name.</p>
              * 
              * <strong>example:</strong>
              * <p>queue_api_1642474203601</p>
@@ -10477,8 +10471,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The routing rule of the message.
-             * This parameter is required only when the TargetType parameter is set to Exchange.</p>
+             * <p>The routing rule for messages. This parameter is required only when the TargetType parameter is set to Exchange.</p>
              */
             public Builder routingKey(RoutingKey routingKey) {
                 this.routingKey = routingKey;
@@ -10486,7 +10479,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp1iv19sp1msc7zot4****</p>
@@ -10497,7 +10490,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The destination type.</p>
+             * <p>The target type.</p>
              * 
              * <strong>example:</strong>
              * <p>Exchange</p>
@@ -10519,7 +10512,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The list of vSwitch IDs.</p>
+             * <p>The list of vSwitch IDs for the Kafka source.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp179l3llg3jjxwrq72****</p>
@@ -10541,7 +10534,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-8vblalsi0vbhizr77****</p>
@@ -10646,7 +10639,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The authentication type.</p>
+             * <p>The authentication method.</p>
              * 
              * <strong>example:</strong>
              * <p>BASIC_AUTH</p>
@@ -10845,7 +10838,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The HTTP request header template style. Specify this parameter when Form is set to TEMPLATE. The result after event content transformation must be in JSON format.</p>
+             * <p>The HTTP request header template style. Specify this parameter when Form is set to TEMPLATE. The result of the event content transformation must be in JSON format.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -10859,9 +10852,9 @@ public class CreateEventStreamingRequest extends Request {
 
             /**
              * <ul>
-             * <li>If Form is CONSTANT: the constant value.</li>
-             * <li>If Form is JSONPATH: the content extracted by using JSONPath.</li>
-             * <li>If Form is TEMPLATE: the template variable.</li>
+             * <li>CONSTANT: the constant value.</li>
+             * <li>JSONPATH: the content extracted by using JSONPath.</li>
+             * <li>TEMPLATE: the template variable.</li>
              * </ul>
              * <p>Note: The Value field cannot exceed 10,240 characters.</p>
              * 
@@ -11178,7 +11171,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-mw43*****</p>
@@ -11190,6 +11183,676 @@ public class CreateEventStreamingRequest extends Request {
 
             public SinkPrometheusParametersSecurityGroupId build() {
                 return new SinkPrometheusParametersSecurityGroupId(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateEventStreamingRequest} extends {@link TeaModel}
+     *
+     * <p>CreateEventStreamingRequest</p>
+     */
+    public static class TlsCaCertId extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Form")
+        private String form;
+
+        @com.aliyun.core.annotation.NameInMap("Template")
+        private String template;
+
+        @com.aliyun.core.annotation.NameInMap("Value")
+        private String value;
+
+        private TlsCaCertId(Builder builder) {
+            this.form = builder.form;
+            this.template = builder.template;
+            this.value = builder.value;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static TlsCaCertId create() {
+            return builder().build();
+        }
+
+        /**
+         * @return form
+         */
+        public String getForm() {
+            return this.form;
+        }
+
+        /**
+         * @return template
+         */
+        public String getTemplate() {
+            return this.template;
+        }
+
+        /**
+         * @return value
+         */
+        public String getValue() {
+            return this.value;
+        }
+
+        public static final class Builder {
+            private String form; 
+            private String template; 
+            private String value; 
+
+            private Builder() {
+            } 
+
+            private Builder(TlsCaCertId model) {
+                this.form = model.form;
+                this.template = model.template;
+                this.value = model.value;
+            } 
+
+            /**
+             * <p>The generation method of the parameter value. Valid values:</p>
+             * <ul>
+             * <li>CONSTANT: a constant.</li>
+             * <li>JSONPATH: a value extracted from the event content.</li>
+             * <li>TEMPLATE: a template.
+             * Default value: CONSTANT.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>CONSTANT</p>
+             */
+            public Builder form(String form) {
+                this.form = form;
+                return this;
+            }
+
+            /**
+             * <p>The template content. Specify this parameter when Form is set to TEMPLATE.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>${tlsCaCertId}</p>
+             */
+            public Builder template(String template) {
+                this.template = template;
+                return this;
+            }
+
+            /**
+             * <p>The parameter value. Specify the ID of the CA certificate in CAS.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567-cn-hangzhou</p>
+             */
+            public Builder value(String value) {
+                this.value = value;
+                return this;
+            }
+
+            public TlsCaCertId build() {
+                return new TlsCaCertId(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateEventStreamingRequest} extends {@link TeaModel}
+     *
+     * <p>CreateEventStreamingRequest</p>
+     */
+    public static class TlsClientCertId extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Form")
+        private String form;
+
+        @com.aliyun.core.annotation.NameInMap("Template")
+        private String template;
+
+        @com.aliyun.core.annotation.NameInMap("Value")
+        private String value;
+
+        private TlsClientCertId(Builder builder) {
+            this.form = builder.form;
+            this.template = builder.template;
+            this.value = builder.value;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static TlsClientCertId create() {
+            return builder().build();
+        }
+
+        /**
+         * @return form
+         */
+        public String getForm() {
+            return this.form;
+        }
+
+        /**
+         * @return template
+         */
+        public String getTemplate() {
+            return this.template;
+        }
+
+        /**
+         * @return value
+         */
+        public String getValue() {
+            return this.value;
+        }
+
+        public static final class Builder {
+            private String form; 
+            private String template; 
+            private String value; 
+
+            private Builder() {
+            } 
+
+            private Builder(TlsClientCertId model) {
+                this.form = model.form;
+                this.template = model.template;
+                this.value = model.value;
+            } 
+
+            /**
+             * <p>The generation method of the parameter value. Valid values:</p>
+             * <ul>
+             * <li>CONSTANT: a constant.</li>
+             * <li>JSONPATH: a value extracted from the event content.</li>
+             * <li>TEMPLATE: a template.
+             * Default value: CONSTANT.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>CONSTANT</p>
+             */
+            public Builder form(String form) {
+                this.form = form;
+                return this;
+            }
+
+            /**
+             * <p>The template content. Specify this parameter when Form is set to TEMPLATE.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>${tlsClientCertId}</p>
+             */
+            public Builder template(String template) {
+                this.template = template;
+                return this;
+            }
+
+            /**
+             * <p>The parameter value. Specify the ID of the client certificate in CAS.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>7654321-cn-hangzhou</p>
+             */
+            public Builder value(String value) {
+                this.value = value;
+                return this;
+            }
+
+            public TlsClientCertId build() {
+                return new TlsClientCertId(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateEventStreamingRequest} extends {@link TeaModel}
+     *
+     * <p>CreateEventStreamingRequest</p>
+     */
+    public static class TlsEnabled extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Form")
+        private String form;
+
+        @com.aliyun.core.annotation.NameInMap("Template")
+        private String template;
+
+        @com.aliyun.core.annotation.NameInMap("Value")
+        private String value;
+
+        private TlsEnabled(Builder builder) {
+            this.form = builder.form;
+            this.template = builder.template;
+            this.value = builder.value;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static TlsEnabled create() {
+            return builder().build();
+        }
+
+        /**
+         * @return form
+         */
+        public String getForm() {
+            return this.form;
+        }
+
+        /**
+         * @return template
+         */
+        public String getTemplate() {
+            return this.template;
+        }
+
+        /**
+         * @return value
+         */
+        public String getValue() {
+            return this.value;
+        }
+
+        public static final class Builder {
+            private String form; 
+            private String template; 
+            private String value; 
+
+            private Builder() {
+            } 
+
+            private Builder(TlsEnabled model) {
+                this.form = model.form;
+                this.template = model.template;
+                this.value = model.value;
+            } 
+
+            /**
+             * <p>The generation method of the parameter value. Valid values:</p>
+             * <ul>
+             * <li>CONSTANT: a constant.</li>
+             * <li>JSONPATH: a value extracted from the event content.</li>
+             * <li>TEMPLATE: a template.
+             * Default value: CONSTANT.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>CONSTANT</p>
+             */
+            public Builder form(String form) {
+                this.form = form;
+                return this;
+            }
+
+            /**
+             * <p>The template content. Specify this parameter when Form is set to TEMPLATE.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>${tlsEnabled}</p>
+             */
+            public Builder template(String template) {
+                this.template = template;
+                return this;
+            }
+
+            /**
+             * <p>The parameter value. Specify whether to enable TLS. Valid values:</p>
+             * <ul>
+             * <li>true: enables TLS.</li>
+             * <li>false: disables TLS.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder value(String value) {
+                this.value = value;
+                return this;
+            }
+
+            public TlsEnabled build() {
+                return new TlsEnabled(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateEventStreamingRequest} extends {@link TeaModel}
+     *
+     * <p>CreateEventStreamingRequest</p>
+     */
+    public static class TlsProtocols extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Form")
+        private String form;
+
+        @com.aliyun.core.annotation.NameInMap("Template")
+        private String template;
+
+        @com.aliyun.core.annotation.NameInMap("Value")
+        private String value;
+
+        private TlsProtocols(Builder builder) {
+            this.form = builder.form;
+            this.template = builder.template;
+            this.value = builder.value;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static TlsProtocols create() {
+            return builder().build();
+        }
+
+        /**
+         * @return form
+         */
+        public String getForm() {
+            return this.form;
+        }
+
+        /**
+         * @return template
+         */
+        public String getTemplate() {
+            return this.template;
+        }
+
+        /**
+         * @return value
+         */
+        public String getValue() {
+            return this.value;
+        }
+
+        public static final class Builder {
+            private String form; 
+            private String template; 
+            private String value; 
+
+            private Builder() {
+            } 
+
+            private Builder(TlsProtocols model) {
+                this.form = model.form;
+                this.template = model.template;
+                this.value = model.value;
+            } 
+
+            /**
+             * <p>The generation method of the parameter value. Valid values:</p>
+             * <ul>
+             * <li>CONSTANT: a constant.</li>
+             * <li>JSONPATH: a value extracted from the event content.</li>
+             * <li>TEMPLATE: a template.
+             * Default value: CONSTANT.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>CONSTANT</p>
+             */
+            public Builder form(String form) {
+                this.form = form;
+                return this;
+            }
+
+            /**
+             * <p>The template content. Specify this parameter when Form is set to TEMPLATE.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>${tlsProtocols}</p>
+             */
+            public Builder template(String template) {
+                this.template = template;
+                return this;
+            }
+
+            /**
+             * <p>The parameter value. Specify the allowed TLS protocol versions, separated by commas (,).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TLSv1.2,TLSv1.3</p>
+             */
+            public Builder value(String value) {
+                this.value = value;
+                return this;
+            }
+
+            public TlsProtocols build() {
+                return new TlsProtocols(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateEventStreamingRequest} extends {@link TeaModel}
+     *
+     * <p>CreateEventStreamingRequest</p>
+     */
+    public static class TlsRoleName extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Form")
+        private String form;
+
+        @com.aliyun.core.annotation.NameInMap("Template")
+        private String template;
+
+        @com.aliyun.core.annotation.NameInMap("Value")
+        private String value;
+
+        private TlsRoleName(Builder builder) {
+            this.form = builder.form;
+            this.template = builder.template;
+            this.value = builder.value;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static TlsRoleName create() {
+            return builder().build();
+        }
+
+        /**
+         * @return form
+         */
+        public String getForm() {
+            return this.form;
+        }
+
+        /**
+         * @return template
+         */
+        public String getTemplate() {
+            return this.template;
+        }
+
+        /**
+         * @return value
+         */
+        public String getValue() {
+            return this.value;
+        }
+
+        public static final class Builder {
+            private String form; 
+            private String template; 
+            private String value; 
+
+            private Builder() {
+            } 
+
+            private Builder(TlsRoleName model) {
+                this.form = model.form;
+                this.template = model.template;
+                this.value = model.value;
+            } 
+
+            /**
+             * <p>The generation method of the parameter value. Valid values:</p>
+             * <ul>
+             * <li>CONSTANT: a constant.</li>
+             * <li>JSONPATH: a value extracted from the event content.</li>
+             * <li>TEMPLATE: a template.
+             * Default value: CONSTANT.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>CONSTANT</p>
+             */
+            public Builder form(String form) {
+                this.form = form;
+                return this;
+            }
+
+            /**
+             * <p>The template content. Specify this parameter when Form is set to TEMPLATE.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>${tlsRoleName}</p>
+             */
+            public Builder template(String template) {
+                this.template = template;
+                return this;
+            }
+
+            /**
+             * <p>The parameter value. Specify the RAM role name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AliyunEventBridgeAccessingCASRole</p>
+             */
+            public Builder value(String value) {
+                this.value = value;
+                return this;
+            }
+
+            public TlsRoleName build() {
+                return new TlsRoleName(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateEventStreamingRequest} extends {@link TeaModel}
+     *
+     * <p>CreateEventStreamingRequest</p>
+     */
+    public static class TlsVerifyHostname extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Form")
+        private String form;
+
+        @com.aliyun.core.annotation.NameInMap("Template")
+        private String template;
+
+        @com.aliyun.core.annotation.NameInMap("Value")
+        private String value;
+
+        private TlsVerifyHostname(Builder builder) {
+            this.form = builder.form;
+            this.template = builder.template;
+            this.value = builder.value;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static TlsVerifyHostname create() {
+            return builder().build();
+        }
+
+        /**
+         * @return form
+         */
+        public String getForm() {
+            return this.form;
+        }
+
+        /**
+         * @return template
+         */
+        public String getTemplate() {
+            return this.template;
+        }
+
+        /**
+         * @return value
+         */
+        public String getValue() {
+            return this.value;
+        }
+
+        public static final class Builder {
+            private String form; 
+            private String template; 
+            private String value; 
+
+            private Builder() {
+            } 
+
+            private Builder(TlsVerifyHostname model) {
+                this.form = model.form;
+                this.template = model.template;
+                this.value = model.value;
+            } 
+
+            /**
+             * <p>The generation method of the parameter value. Valid values:</p>
+             * <ul>
+             * <li>CONSTANT: a constant.</li>
+             * <li>JSONPATH: a value extracted from the event content.</li>
+             * <li>TEMPLATE: a template.
+             * Default value: CONSTANT.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>CONSTANT</p>
+             */
+            public Builder form(String form) {
+                this.form = form;
+                return this;
+            }
+
+            /**
+             * <p>The template content. Specify this parameter when Form is set to TEMPLATE.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>${tlsVerifyHostname}</p>
+             */
+            public Builder template(String template) {
+                this.template = template;
+                return this;
+            }
+
+            /**
+             * <p>The parameter value. Specify whether to verify the hostname in the server certificate. Valid values: true and false.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder value(String value) {
+                this.value = value;
+                return this;
+            }
+
+            public TlsVerifyHostname build() {
+                return new TlsVerifyHostname(this);
             } 
 
         } 
@@ -11490,7 +12153,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The vSwitch IDs.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-dwaafds****</p>
@@ -11595,7 +12258,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>i-2ze7u5i17mbqtx1p****</p>
@@ -11637,6 +12300,24 @@ public class CreateEventStreamingRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("SecurityGroupId")
         private SinkPrometheusParametersSecurityGroupId securityGroupId;
 
+        @com.aliyun.core.annotation.NameInMap("TlsCaCertId")
+        private TlsCaCertId tlsCaCertId;
+
+        @com.aliyun.core.annotation.NameInMap("TlsClientCertId")
+        private TlsClientCertId tlsClientCertId;
+
+        @com.aliyun.core.annotation.NameInMap("TlsEnabled")
+        private TlsEnabled tlsEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("TlsProtocols")
+        private TlsProtocols tlsProtocols;
+
+        @com.aliyun.core.annotation.NameInMap("TlsRoleName")
+        private TlsRoleName tlsRoleName;
+
+        @com.aliyun.core.annotation.NameInMap("TlsVerifyHostname")
+        private TlsVerifyHostname tlsVerifyHostname;
+
         @com.aliyun.core.annotation.NameInMap("URL")
         private URL URL;
 
@@ -11656,6 +12337,12 @@ public class CreateEventStreamingRequest extends Request {
             this.networkType = builder.networkType;
             this.password = builder.password;
             this.securityGroupId = builder.securityGroupId;
+            this.tlsCaCertId = builder.tlsCaCertId;
+            this.tlsClientCertId = builder.tlsClientCertId;
+            this.tlsEnabled = builder.tlsEnabled;
+            this.tlsProtocols = builder.tlsProtocols;
+            this.tlsRoleName = builder.tlsRoleName;
+            this.tlsVerifyHostname = builder.tlsVerifyHostname;
             this.URL = builder.URL;
             this.username = builder.username;
             this.vSwitchId = builder.vSwitchId;
@@ -11713,6 +12400,48 @@ public class CreateEventStreamingRequest extends Request {
         }
 
         /**
+         * @return tlsCaCertId
+         */
+        public TlsCaCertId getTlsCaCertId() {
+            return this.tlsCaCertId;
+        }
+
+        /**
+         * @return tlsClientCertId
+         */
+        public TlsClientCertId getTlsClientCertId() {
+            return this.tlsClientCertId;
+        }
+
+        /**
+         * @return tlsEnabled
+         */
+        public TlsEnabled getTlsEnabled() {
+            return this.tlsEnabled;
+        }
+
+        /**
+         * @return tlsProtocols
+         */
+        public TlsProtocols getTlsProtocols() {
+            return this.tlsProtocols;
+        }
+
+        /**
+         * @return tlsRoleName
+         */
+        public TlsRoleName getTlsRoleName() {
+            return this.tlsRoleName;
+        }
+
+        /**
+         * @return tlsVerifyHostname
+         */
+        public TlsVerifyHostname getTlsVerifyHostname() {
+            return this.tlsVerifyHostname;
+        }
+
+        /**
          * @return URL
          */
         public URL getURL() {
@@ -11747,6 +12476,12 @@ public class CreateEventStreamingRequest extends Request {
             private SinkPrometheusParametersNetworkType networkType; 
             private SinkPrometheusParametersPassword password; 
             private SinkPrometheusParametersSecurityGroupId securityGroupId; 
+            private TlsCaCertId tlsCaCertId; 
+            private TlsClientCertId tlsClientCertId; 
+            private TlsEnabled tlsEnabled; 
+            private TlsProtocols tlsProtocols; 
+            private TlsRoleName tlsRoleName; 
+            private TlsVerifyHostname tlsVerifyHostname; 
             private URL URL; 
             private Username username; 
             private VSwitchId vSwitchId; 
@@ -11762,6 +12497,12 @@ public class CreateEventStreamingRequest extends Request {
                 this.networkType = model.networkType;
                 this.password = model.password;
                 this.securityGroupId = model.securityGroupId;
+                this.tlsCaCertId = model.tlsCaCertId;
+                this.tlsClientCertId = model.tlsClientCertId;
+                this.tlsEnabled = model.tlsEnabled;
+                this.tlsProtocols = model.tlsProtocols;
+                this.tlsRoleName = model.tlsRoleName;
+                this.tlsVerifyHostname = model.tlsVerifyHostname;
                 this.URL = model.URL;
                 this.username = model.username;
                 this.vSwitchId = model.vSwitchId;
@@ -11769,7 +12510,7 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>The authentication type.</p>
+             * <p>The authentication method.</p>
              */
             public Builder authorizationType(AuthorizationType authorizationType) {
                 this.authorizationType = authorizationType;
@@ -11809,10 +12550,81 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              */
             public Builder securityGroupId(SinkPrometheusParametersSecurityGroupId securityGroupId) {
                 this.securityGroupId = securityGroupId;
+                return this;
+            }
+
+            /**
+             * <p>[Required when TLS is enabled] The CA trust certificate ID, which is the ID of the CA certificate uploaded in Certificate Management Service (CAS). It is used to verify the validity of the Prometheus server certificate and prevent man-in-the-middle attacks.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Value&quot;:&quot;1234567-cn-hangzhou&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+             */
+            public Builder tlsCaCertId(TlsCaCertId tlsCaCertId) {
+                this.tlsCaCertId = tlsCaCertId;
+                return this;
+            }
+
+            /**
+             * <p>[Required for mutual authentication] The client certificate ID, which is the ID of the client certificate uploaded in CAS. After you configure this parameter, mutual TLS (mTLS) authentication is enabled, and the Prometheus server verifies the client identity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Value&quot;:&quot;7654321-cn-hangzhou&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+             */
+            public Builder tlsClientCertId(TlsClientCertId tlsClientCertId) {
+                this.tlsClientCertId = tlsClientCertId;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to enable custom TLS configuration. Valid values:</p>
+             * <ul>
+             * <li>true: enables custom TLS configuration.</li>
+             * <li>false: disables custom TLS configuration.
+             * After you enable this feature, you can configure one-way or mutual TLS (mTLS) authentication by using TlsCaCertId and TlsClientCertId.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Value&quot;:&quot;true&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+             */
+            public Builder tlsEnabled(TlsEnabled tlsEnabled) {
+                this.tlsEnabled = tlsEnabled;
+                return this;
+            }
+
+            /**
+             * <p>The allowed TLS TLS versions. Separate multiple versions with commas (,). If you do not specify this parameter, the default server TLS versions are used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Value&quot;:&quot;TLSv1.2,TLSv1.3&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+             */
+            public Builder tlsProtocols(TlsProtocols tlsProtocols) {
+                this.tlsProtocols = tlsProtocols;
+                return this;
+            }
+
+            /**
+             * <p>The RAM role name. This role grants authorization to the event bus EventBridge to read the certificate content in CAS. You must create a role in the Resource Access Management (RAM) console and set the trusted service to the event bus in Settings.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Value&quot;:&quot;AliyunEventBridgeAccessingCASRole&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+             */
+            public Builder tlsRoleName(TlsRoleName tlsRoleName) {
+                this.tlsRoleName = tlsRoleName;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to verify the hostname in the server certificate. Valid values: true (verify) and false (do not verify). Default value: true.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Value&quot;:&quot;true&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+             */
+            public Builder tlsVerifyHostname(TlsVerifyHostname tlsVerifyHostname) {
+                this.tlsVerifyHostname = tlsVerifyHostname;
                 return this;
             }
 
@@ -11833,7 +12645,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The vSwitch IDs.</p>
              */
             public Builder vSwitchId(VSwitchId vSwitchId) {
                 this.vSwitchId = vSwitchId;
@@ -11841,7 +12653,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              */
             public Builder vpcId(SinkPrometheusParametersVpcId vpcId) {
                 this.vpcId = vpcId;
@@ -12050,7 +12862,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The name of the exchange in the Message Queue (MSMQ) for RabbitMQ instance.</p>
+             * <p>The name of the exchange in the ApsaraMQ for RabbitMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>a_exchange</p>
@@ -12155,7 +12967,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The instance ID of the Message Queue (MSMQ) for RabbitMQ instance.</p>
+             * <p>The instance ID of the ApsaraMQ for RabbitMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>a5ff91ad4f3f24947887fe184fc2****</p>
@@ -12684,7 +13496,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The routing rule of the message.</p>
+             * <p>The routing rule for messages.</p>
              * 
              * <strong>example:</strong>
              * <p>housekeeping</p>
@@ -12789,7 +13601,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-mw43*****</p>
@@ -12894,7 +13706,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The destination type. Valid values:</p>
+             * <p>The target type. Valid values:</p>
              * <ul>
              * <li>Exchange: Exchange mode.</li>
              * <li>Queue: Queue mode.</li>
@@ -13003,7 +13815,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The list of vSwitch IDs.</p>
+             * <p>The list of vSwitch IDs for the Kafka source.</p>
              * 
              * <strong>example:</strong>
              * <p>vbr-8vb835n3zf9shwl****mp</p>
@@ -13108,7 +13920,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The name of the vhost in the Message Queue (MSMQ) for RabbitMQ instance.</p>
+             * <p>The name of the vhost in the ApsaraMQ for RabbitMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>rabbit-host</p>
@@ -13213,7 +14025,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>i-2ze7u5i17mbqtx1p****</p>
@@ -13434,8 +14246,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The exchange mode.
-             * This parameter is required only when the TargetType parameter is set to Exchange.</p>
+             * <p>The exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.</p>
              */
             public Builder exchange(Exchange exchange) {
                 this.exchange = exchange;
@@ -13443,7 +14254,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The destination service type is Message Queue (MSMQ) for RabbitMQ.</p>
+             * <p>The target service type is ApsaraMQ for RabbitMQ.</p>
              */
             public Builder instanceId(SinkRabbitMQParametersInstanceId instanceId) {
                 this.instanceId = instanceId;
@@ -13475,8 +14286,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The queue mode.
-             * This parameter is required only when the TargetType parameter is set to Queue.</p>
+             * <p>The queue mode. This parameter is required only when the TargetType parameter is set to Queue.</p>
              */
             public Builder queueName(SinkRabbitMQParametersQueueName queueName) {
                 this.queueName = queueName;
@@ -13484,8 +14294,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The routing rule of the message.
-             * This parameter is required only when the TargetType parameter is set to Exchange.</p>
+             * <p>The routing rule for messages. This parameter is required only when the TargetType parameter is set to Exchange.</p>
              */
             public Builder routingKey(SinkRabbitMQParametersRoutingKey routingKey) {
                 this.routingKey = routingKey;
@@ -13493,7 +14302,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              */
             public Builder securityGroupId(SinkRabbitMQParametersSecurityGroupId securityGroupId) {
                 this.securityGroupId = securityGroupId;
@@ -13501,7 +14310,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The destination type.</p>
+             * <p>The target type.</p>
              */
             public Builder targetType(TargetType targetType) {
                 this.targetType = targetType;
@@ -13509,7 +14318,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The list of vSwitch IDs.</p>
+             * <p>The list of vSwitch IDs for the Kafka source.</p>
              */
             public Builder vSwitchIds(SinkRabbitMQParametersVSwitchIds vSwitchIds) {
                 this.vSwitchIds = vSwitchIds;
@@ -13517,7 +14326,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The name of the vhost in the Message Queue (MSMQ) for RabbitMQ instance.</p>
+             * <p>The name of the vhost in the ApsaraMQ for RabbitMQ instance.</p>
              */
             public Builder virtualHostName(VirtualHostName virtualHostName) {
                 this.virtualHostName = virtualHostName;
@@ -13525,7 +14334,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              */
             public Builder vpcId(SinkRabbitMQParametersVpcId vpcId) {
                 this.vpcId = vpcId;
@@ -13946,7 +14755,7 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>The timestamp of the consumption position.</p>
+             * <p>The timestamp of the consumption checkpoint.</p>
              */
             public Builder consumeTimestamp(SinkRocketMQCheckpointParametersConsumeTimestamp consumeTimestamp) {
                 this.consumeTimestamp = consumeTimestamp;
@@ -14403,7 +15212,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The instance ID of the ApsaraMQ for RocketMQ instance.</p>
+             * <p>The instance ID of the MSMQ for RocketMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>MQ_INST_164901546557****_BAAN****</p>
@@ -14615,9 +15424,9 @@ public class CreateEventStreamingRequest extends Request {
             /**
              * <p>The instance type. Valid values:</p>
              * <ul>
-             * <li>Cloud_4: ApsaraMQ for RocketMQ 4.0 instance (default)</li>
-             * <li>Cloud_5: ApsaraMQ for RocketMQ 5.0 instance</li>
-             * <li>SelfBuilt: Self-managed Apache RocketMQ cluster</li>
+             * <li>Cloud_4: Alibaba Cloud RocketMQ 4.0 instance (default).</li>
+             * <li>Cloud_5: Alibaba Cloud RocketMQ 5.0 instance.</li>
+             * <li>SelfBuilt: Self-managed Apache RocketMQ cluster.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -15151,7 +15960,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>b4bf375515f6440f942e3a20c33d****</p>
@@ -15468,7 +16277,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The name of the topic in the ApsaraMQ for RocketMQ instance.</p>
+             * <p>The topic name of the MSMQ for RocketMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>Mytopic</p>
@@ -15573,7 +16382,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The vSwitch IDs.</p>
              * 
              * <strong>example:</strong>
              * <p>vbr-8vb835n3zf9shwl****mp</p>
@@ -15678,7 +16487,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vbr-8vb835n3zf9shwlvb****</p>
@@ -15954,7 +16763,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The target service type is ApsaraMQ for RocketMQ.</p>
+             * <p>The target service type is MSMQ for RocketMQ.</p>
              */
             public Builder instanceId(SinkRocketMQParametersInstanceId instanceId) {
                 this.instanceId = instanceId;
@@ -16014,7 +16823,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              */
             public Builder securityGroupId(SinkRocketMQParametersSecurityGroupId securityGroupId) {
                 this.securityGroupId = securityGroupId;
@@ -16038,7 +16847,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The topic of the ApsaraMQ for RocketMQ instance.</p>
+             * <p>The topic of the MSMQ for RocketMQ instance.</p>
              */
             public Builder topic(SinkRocketMQParametersTopic topic) {
                 this.topic = topic;
@@ -16046,7 +16855,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
+             * <p>The vSwitch IDs.</p>
              */
             public Builder vSwitchIds(SinkRocketMQParametersVSwitchIds vSwitchIds) {
                 this.vSwitchIds = vSwitchIds;
@@ -16054,7 +16863,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              */
             public Builder vpcId(SinkRocketMQParametersVpcId vpcId) {
                 this.vpcId = vpcId;
@@ -16473,7 +17282,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The SLS Logstore.</p>
+             * <p>The Simple Log Service Logstore.</p>
              * 
              * <strong>example:</strong>
              * <p>test-logstore</p>
@@ -16578,7 +17387,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The SLS project.</p>
+             * <p>The Simple Log Service project.</p>
              * 
              * <strong>example:</strong>
              * <p>test-project</p>
@@ -16683,7 +17492,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>To grant authorization to the event bus EventBridge to use this role to read SLS log content, you must meet the following conditions: when you create the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and select the event bus as the trusted service.</p>
+             * <p>When granting authorization to the event bus EventBridge to use this role to read Simple Log Service logs, the following conditions must be met: When you create the role in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service as the trusted entity and event bus as the trusted service.</p>
              * 
              * <strong>example:</strong>
              * <p>testRole</p>
@@ -16788,7 +17597,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The topic of the log, which corresponds to the reserved SLS field &quot;<strong>topic</strong>&quot;.</p>
+             * <p>The topic to which the logs belong, which corresponds to the <strong>topic</strong> reserved field in Simple Log Service.</p>
              * 
              * <strong>example:</strong>
              * <p>testTopic</p>
@@ -16923,7 +17732,7 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>The content sent to SLS.</p>
+             * <p>The content sent to Simple Log Service.</p>
              */
             public Builder body(SinkSLSParametersBody body) {
                 this.body = body;
@@ -16931,7 +17740,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The custom key-value pairs of the log. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.</p>
+             * <p>The key-value pairs of custom logs. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.</p>
              */
             public Builder contentSchema(ContentSchema contentSchema) {
                 this.contentSchema = contentSchema;
@@ -16939,7 +17748,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The data format of SLS. Valid values:</p>
+             * <p>The data format in Simple Log Service. You can select the default format or configure specific key-value pairs. Valid values:</p>
              * <ul>
              * <li>JSON</li>
              * <li>KeyValue</li>
@@ -16951,7 +17760,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The SLS Logstore.</p>
+             * <p>The Simple Log Service Logstore.</p>
              */
             public Builder logStore(LogStore logStore) {
                 this.logStore = logStore;
@@ -16959,7 +17768,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The SLS project.</p>
+             * <p>The Simple Log Service project.</p>
              */
             public Builder project(SinkSLSParametersProject project) {
                 this.project = project;
@@ -16967,7 +17776,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>To grant authorization to the event bus EventBridge to use this role to read SLS log content, you must meet the following conditions: when you create the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and select the event bus as the trusted service.</p>
+             * <p>When granting authorization to the event bus EventBridge to use this role to read Simple Log Service logs, the following conditions must be met: When you create the role in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service as the trusted entity and event bus as the trusted service.</p>
              */
             public Builder roleName(SinkSLSParametersRoleName roleName) {
                 this.roleName = roleName;
@@ -16975,7 +17784,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The topic of the log, which corresponds to the reserved SLS field &quot;<strong>topic</strong>&quot;.</p>
+             * <p>The topic to which the logs belong, which corresponds to the <strong>topic</strong> reserved field in Simple Log Service.</p>
              */
             public Builder topic(SinkSLSParametersTopic topic) {
                 this.topic = topic;
@@ -16998,6 +17807,9 @@ public class CreateEventStreamingRequest extends Request {
     public static class Sink extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SinkAgentCoreKnowledgeBaseParameters")
         private SinkAgentCoreKnowledgeBaseParameters sinkAgentCoreKnowledgeBaseParameters;
+
+        @com.aliyun.core.annotation.NameInMap("SinkAgentMQKnowledgeBaseParameters")
+        private SinkAgentMQKnowledgeBaseParameters sinkAgentMQKnowledgeBaseParameters;
 
         @com.aliyun.core.annotation.NameInMap("SinkAgentRunParameters")
         private SinkAgentRunParameters sinkAgentRunParameters;
@@ -17050,6 +17862,9 @@ public class CreateEventStreamingRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("SinkKnowledgeBaseParameters")
         private SinkKnowledgeBaseParameters sinkKnowledgeBaseParameters;
 
+        @com.aliyun.core.annotation.NameInMap("SinkLingqueKnowledgeBaseParameters")
+        private SinkLingqueKnowledgeBaseParameters sinkLingqueKnowledgeBaseParameters;
+
         @com.aliyun.core.annotation.NameInMap("SinkMNSParameters")
         private SinkMNSParameters sinkMNSParameters;
 
@@ -17085,6 +17900,7 @@ public class CreateEventStreamingRequest extends Request {
 
         private Sink(Builder builder) {
             this.sinkAgentCoreKnowledgeBaseParameters = builder.sinkAgentCoreKnowledgeBaseParameters;
+            this.sinkAgentMQKnowledgeBaseParameters = builder.sinkAgentMQKnowledgeBaseParameters;
             this.sinkAgentRunParameters = builder.sinkAgentRunParameters;
             this.sinkApacheKafkaParameters = builder.sinkApacheKafkaParameters;
             this.sinkApacheRocketMQCheckpointParameters = builder.sinkApacheRocketMQCheckpointParameters;
@@ -17102,6 +17918,7 @@ public class CreateEventStreamingRequest extends Request {
             this.sinkHttpsParameters = builder.sinkHttpsParameters;
             this.sinkKafkaParameters = builder.sinkKafkaParameters;
             this.sinkKnowledgeBaseParameters = builder.sinkKnowledgeBaseParameters;
+            this.sinkLingqueKnowledgeBaseParameters = builder.sinkLingqueKnowledgeBaseParameters;
             this.sinkMNSParameters = builder.sinkMNSParameters;
             this.sinkMQTTParameters = builder.sinkMQTTParameters;
             this.sinkOSSParameters = builder.sinkOSSParameters;
@@ -17128,6 +17945,13 @@ public class CreateEventStreamingRequest extends Request {
          */
         public SinkAgentCoreKnowledgeBaseParameters getSinkAgentCoreKnowledgeBaseParameters() {
             return this.sinkAgentCoreKnowledgeBaseParameters;
+        }
+
+        /**
+         * @return sinkAgentMQKnowledgeBaseParameters
+         */
+        public SinkAgentMQKnowledgeBaseParameters getSinkAgentMQKnowledgeBaseParameters() {
+            return this.sinkAgentMQKnowledgeBaseParameters;
         }
 
         /**
@@ -17250,6 +18074,13 @@ public class CreateEventStreamingRequest extends Request {
         }
 
         /**
+         * @return sinkLingqueKnowledgeBaseParameters
+         */
+        public SinkLingqueKnowledgeBaseParameters getSinkLingqueKnowledgeBaseParameters() {
+            return this.sinkLingqueKnowledgeBaseParameters;
+        }
+
+        /**
          * @return sinkMNSParameters
          */
         public SinkMNSParameters getSinkMNSParameters() {
@@ -17328,6 +18159,7 @@ public class CreateEventStreamingRequest extends Request {
 
         public static final class Builder {
             private SinkAgentCoreKnowledgeBaseParameters sinkAgentCoreKnowledgeBaseParameters; 
+            private SinkAgentMQKnowledgeBaseParameters sinkAgentMQKnowledgeBaseParameters; 
             private SinkAgentRunParameters sinkAgentRunParameters; 
             private SinkApacheKafkaParameters sinkApacheKafkaParameters; 
             private SinkApacheRocketMQCheckpointParameters sinkApacheRocketMQCheckpointParameters; 
@@ -17345,6 +18177,7 @@ public class CreateEventStreamingRequest extends Request {
             private SinkHttpsParameters sinkHttpsParameters; 
             private SinkKafkaParameters sinkKafkaParameters; 
             private SinkKnowledgeBaseParameters sinkKnowledgeBaseParameters; 
+            private SinkLingqueKnowledgeBaseParameters sinkLingqueKnowledgeBaseParameters; 
             private SinkMNSParameters sinkMNSParameters; 
             private SinkMQTTParameters sinkMQTTParameters; 
             private SinkOSSParameters sinkOSSParameters; 
@@ -17362,6 +18195,7 @@ public class CreateEventStreamingRequest extends Request {
 
             private Builder(Sink model) {
                 this.sinkAgentCoreKnowledgeBaseParameters = model.sinkAgentCoreKnowledgeBaseParameters;
+                this.sinkAgentMQKnowledgeBaseParameters = model.sinkAgentMQKnowledgeBaseParameters;
                 this.sinkAgentRunParameters = model.sinkAgentRunParameters;
                 this.sinkApacheKafkaParameters = model.sinkApacheKafkaParameters;
                 this.sinkApacheRocketMQCheckpointParameters = model.sinkApacheRocketMQCheckpointParameters;
@@ -17379,6 +18213,7 @@ public class CreateEventStreamingRequest extends Request {
                 this.sinkHttpsParameters = model.sinkHttpsParameters;
                 this.sinkKafkaParameters = model.sinkKafkaParameters;
                 this.sinkKnowledgeBaseParameters = model.sinkKnowledgeBaseParameters;
+                this.sinkLingqueKnowledgeBaseParameters = model.sinkLingqueKnowledgeBaseParameters;
                 this.sinkMNSParameters = model.sinkMNSParameters;
                 this.sinkMQTTParameters = model.sinkMQTTParameters;
                 this.sinkOSSParameters = model.sinkOSSParameters;
@@ -17393,10 +18228,21 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>The configuration for the AgentCore knowledge base destination. WorkspaceId, KnowledgeBaseId, and RoleName are required. RoleName is the name of the RAM role used to obtain temporary credentials for the user role.</p>
+             * <p>The destination configuration for the AgentCore knowledge base. You must specify WorkspaceId, KnowledgeBaseId, and RoleName. RoleName is the name of the RAM role used to obtain temporary credentials for the user role.</p>
              */
             public Builder sinkAgentCoreKnowledgeBaseParameters(SinkAgentCoreKnowledgeBaseParameters sinkAgentCoreKnowledgeBaseParameters) {
                 this.sinkAgentCoreKnowledgeBaseParameters = sinkAgentCoreKnowledgeBaseParameters;
+                return this;
+            }
+
+            /**
+             * <p>The destination parameters for delivering event streams to an AgentMQ knowledge base. When you select this destination, you must also provide Catalog, Namespace, KnowledgeBaseName, KnowledgeBaseId, and RoleName.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Catalog&quot;:&quot;my_catalog&quot;,&quot;Namespace&quot;:&quot;my_namespace&quot;,&quot;KnowledgeBaseName&quot;:&quot;my-knowledge-base&quot;,&quot;KnowledgeBaseId&quot;:&quot;kb-0123456789abcdef&quot;,&quot;RoleName&quot;:&quot;EventBridgeInvokeAgentMQRole&quot;}</p>
+             */
+            public Builder sinkAgentMQKnowledgeBaseParameters(SinkAgentMQKnowledgeBaseParameters sinkAgentMQKnowledgeBaseParameters) {
+                this.sinkAgentMQKnowledgeBaseParameters = sinkAgentMQKnowledgeBaseParameters;
                 return this;
             }
 
@@ -17513,7 +18359,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The delivery parameters for HTTPS.</p>
+             * <p>The HTTPS delivery parameters.</p>
              */
             public Builder sinkHttpsParameters(SinkHttpsParameters sinkHttpsParameters) {
                 this.sinkHttpsParameters = sinkHttpsParameters;
@@ -17521,7 +18367,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The Sink Kafka parameters.</p>
+             * <p>The sink Kafka parameters.</p>
              */
             public Builder sinkKafkaParameters(SinkKafkaParameters sinkKafkaParameters) {
                 this.sinkKafkaParameters = sinkKafkaParameters;
@@ -17529,7 +18375,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The delivery parameters for the knowledge base.</p>
+             * <p>The knowledge base delivery parameters.</p>
              */
             public Builder sinkKnowledgeBaseParameters(SinkKnowledgeBaseParameters sinkKnowledgeBaseParameters) {
                 this.sinkKnowledgeBaseParameters = sinkKnowledgeBaseParameters;
@@ -17537,7 +18383,18 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The MNS event target.</p>
+             * <p>The destination parameters for delivering event streams to a Lingque knowledge base. Specify this parameter only when the sink type is Lingque knowledge base.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;AgentKey&quot;:&quot;xxxxxxxxxxxxxxxx&quot;,&quot;CategoryId&quot;:1234567,&quot;RoleName&quot;:&quot;AliyunEventBridgeDefaultRole&quot;}</p>
+             */
+            public Builder sinkLingqueKnowledgeBaseParameters(SinkLingqueKnowledgeBaseParameters sinkLingqueKnowledgeBaseParameters) {
+                this.sinkLingqueKnowledgeBaseParameters = sinkLingqueKnowledgeBaseParameters;
+                return this;
+            }
+
+            /**
+             * <p>The Message Service (MNS) event target.</p>
              */
             public Builder sinkMNSParameters(SinkMNSParameters sinkMNSParameters) {
                 this.sinkMNSParameters = sinkMNSParameters;
@@ -17545,7 +18402,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The delivery parameters for MQTT.</p>
+             * <p>The MQTT delivery parameters.</p>
              */
             public Builder sinkMQTTParameters(SinkMQTTParameters sinkMQTTParameters) {
                 this.sinkMQTTParameters = sinkMQTTParameters;
@@ -17561,7 +18418,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The parameters for the self-managed RabbitMQ destination.</p>
+             * <p>The parameters for the self-managed RabbitMQ sink.</p>
              */
             public Builder sinkOpenSourceRabbitMQParameters(SinkOpenSourceRabbitMQParameters sinkOpenSourceRabbitMQParameters) {
                 this.sinkOpenSourceRabbitMQParameters = sinkOpenSourceRabbitMQParameters;
@@ -17593,7 +18450,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The parameters for the RabbitMQ sink.</p>
+             * <p>The parameters of the ApsaraMQ for RabbitMQ sink.</p>
              */
             public Builder sinkRabbitMQParameters(SinkRabbitMQParameters sinkRabbitMQParameters) {
                 this.sinkRabbitMQParameters = sinkRabbitMQParameters;
@@ -17609,7 +18466,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The sink parameters for ApsaraMQ for RocketMQ.</p>
+             * <p>The MSMQ for RocketMQ sink parameters.</p>
              */
             public Builder sinkRocketMQParameters(SinkRocketMQParameters sinkRocketMQParameters) {
                 this.sinkRocketMQParameters = sinkRocketMQParameters;
@@ -17617,7 +18474,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The parameters of the Simple Log Service (SLS) sink.</p>
+             * <p>The parameters for the Simple Log Service (SLS) target.</p>
              */
             public Builder sinkSLSParameters(SinkSLSParameters sinkSLSParameters) {
                 this.sinkSLSParameters = sinkSLSParameters;
@@ -17684,7 +18541,7 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>[Required] ARN of the KMS resource that stores the SSL private key. Used to locate the KMS instance that stores the client private key. Format example: \&quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\&quot;. How to obtain: View the ARN information of the corresponding key in the KMS console.</p>
+             * <p>[Required] The Alibaba Cloud Resource Name (ARN) of the KMS resource that stores the SSL private key. This ARN is used to locate the KMS instance that stores the client private key. Format example: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx&quot;. To obtain the ARN, view the ARN information of the corresponding key in the KMS console.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;KmsArn&quot;</p>
@@ -17695,7 +18552,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>[KMS KV mode] Key name in the KMS secret. When the secret stored in KMS is a key-value (KV) pair, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \&quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}\&quot;, enter \&quot;ssl_keystore_key\&quot;. If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</p>
+             * <p>[KMS KV mode] The key name in the KMS secret. When the secret stored in KMS uses a key-value pair (KV) structure, specify this parameter to indicate the key that corresponds to the SSL private key. Example: If the KMS secret is &quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}&quot;, enter &quot;ssl_keystore_key&quot;. If the KMS secret uses the plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;KmsSecretValueKey&quot;</p>
@@ -17982,7 +18839,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The Kafka network type.</p>
+             * <p>The network type of Kafka.</p>
              * 
              * <strong>example:</strong>
              * <p>PrivateNetwork</p>
@@ -18008,7 +18865,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The Kafka SASL authentication mechanism.</p>
+             * <p>The SASL authentication mechanism of Kafka.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SaslMechanism&quot;</p>
@@ -18019,7 +18876,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The password for Kafka SASL authentication.</p>
+             * <p>The SASL password of Kafka.</p>
              * 
              * <strong>example:</strong>
              * <p>yourPassword</p>
@@ -18030,7 +18887,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The username for Kafka SASL authentication.</p>
+             * <p>The SASL username of Kafka.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SaslUser&quot;</p>
@@ -18052,7 +18909,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The Kafka security protocol type. Valid values:</p>
+             * <p>The security protocol type of Kafka. Valid values:</p>
              * <ul>
              * <li>SASL_SSL</li>
              * <li>PLAINTEXT</li>
@@ -18068,7 +18925,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>[Required for encrypted private keys] Kafka client private key password. This password is required when the client private key is encrypted (that is, the PEM file contains the \&quot;Proc-Type: 4,ENCRYPTED\&quot; or \&quot;ENCRYPTED\&quot; tag). Leave it empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is unrelated to Kafka authentication.</p>
+             * <p>[Required for encrypted private keys] The password for the Kafka client private key. This password is required when the client private key is encrypted and protected by a password (that is, the PEM file contains the &quot;Proc-Type: 4,ENCRYPTED&quot; or &quot;ENCRYPTED&quot; marker). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is not related to Kafka authentication.</p>
              * 
              * <strong>example:</strong>
              * <p>yourPassword</p>
@@ -18079,7 +18936,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>[Required for mutual authentication] Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirements: Base64-encoded PEM format, containing the client certificate and the complete certificate chain (client certificate first, intermediate CA certificates next, and root CA certificate optional). Note: Ensure that each PEM file content starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot; before concatenating and Base64 encoding.</p>
+             * <p>[Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain. The client certificate must be placed first, followed by intermediate CA certificates. The root CA certificate is optional. Note: Ensure that the content of each PEM file starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot; before you concatenate and encode them in Base64.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SslKeystoreCertificateChain&quot;</p>
@@ -18090,7 +18947,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>[Required for bidirectional authentication] SSL private key configuration object. The client private key is required when bidirectional SSL authentication is enabled on the Kafka server. Only KMS pattern is supported for the key: specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}.</p>
+             * <p>[Required for bidirectional authentication] The SSL private key configuration object. When bidirectional SSL authentication is enabled on the Kafka server, you must provide the client private key. Only the KMS pattern is supported for keys. You can specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}.</p>
              */
             public Builder sslKeystoreKey(SourceApacheKafkaParametersSslKeystoreKey sslKeystoreKey) {
                 this.sslKeystoreKey = sslKeystoreKey;
@@ -18098,7 +18955,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>[Required for SSL] Kafka server trust certificate. Used to authenticate the validity of the Kafka broker\&quot;s SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, typically containing the Kafka server\&quot;s CA certificate or the server certificate itself. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure it starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot;). If Kafka uses a self-signed certificate, provide the CA certificate that issued it.</p>
+             * <p>[Required for SSL scenarios] The trusted certificate for the Kafka server. This certificate is used to authenticate the validity of the SSL certificate of the Kafka broker and prevent man-in-the-middle attacks. Format requirements: Base64 encoding in PEM format, which typically includes the CA certificate of the Kafka server or the server certificate itself. Example: Encode the content of the CA certificate PEM file in Base64. Ensure that the content starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot;. If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;SslTruststoreCertificates&quot;</p>
@@ -18120,7 +18977,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The list of vSwitch IDs.</p>
+             * <p>The list of vSwitch IDs for the Kafka source.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp179l3llg3jjxwrq72****</p>
@@ -18363,7 +19220,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp1iv19sp1msc7zot4****</p>
@@ -18382,7 +19239,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The vSwitch IDs.</p>
+             * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;VSwitchId&quot;</p>
@@ -18393,7 +19250,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-8vblalsi0vbhizr77****</p>
@@ -18478,7 +19335,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The connector name.</p>
+             * <p>The name of the connector.</p>
              * 
              * <strong>example:</strong>
              * <p>test-name</p>
@@ -18915,7 +19772,7 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>The event bus name.</p>
+             * <p>The name of the event bus.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;EventBusName&quot;</p>
@@ -18926,7 +19783,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The event rule name.</p>
+             * <p>The name of the event rule.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;EventRuleName&quot;</p>
@@ -19100,7 +19957,7 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the consumer group that subscribes to the topic.</p>
+             * <p>The group ID of the consumer that subscribes to the topic.</p>
              * 
              * <strong>example:</strong>
              * <p>DEFAULT_GROUP</p>
@@ -19122,7 +19979,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The network configuration. Default value: Default. For VPC networks, the value is PublicNetwork.</p>
+             * <p>The network configuration. Default value: Default. For a VPC network, the value is PublicNetwork.</p>
              * 
              * <strong>example:</strong>
              * <p>Default</p>
@@ -19155,7 +20012,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp1iv19sp1msc7zot4****</p>
@@ -19166,7 +20023,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The name of the topic.</p>
+             * <p>The topic name.</p>
              * 
              * <strong>example:</strong>
              * <p>popvip_center_robot_order</p>
@@ -19177,7 +20034,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The vSwitch IDs.</p>
+             * <p>The vSwitch ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp179l3llg3jjxwrq72****</p>
@@ -19204,7 +20061,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-8vblalsi0vbhizr77****</p>
@@ -19298,7 +20155,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The name of the queue.</p>
+             * <p>The queue name.</p>
              * 
              * <strong>example:</strong>
              * <p>queue_api_1642474203601</p>
@@ -19506,7 +20363,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp1iv19sp1msc7zot4****</p>
@@ -19528,7 +20385,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The list of vSwitch IDs.</p>
+             * <p>The list of vSwitch IDs for the Kafka source.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp179l3llg3jjxwrq72****</p>
@@ -19539,7 +20396,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-8vblalsi0vbhizr77****</p>
@@ -19674,7 +20531,7 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>The name of the Object Storage Service (OSS) bucket.</p>
+             * <p>The name of the OSS bucket.</p>
              * 
              * <strong>example:</strong>
              * <p>bucket_abc</p>
@@ -19685,7 +20542,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. By default, the newline character (
+             * <p>The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. By default, the line feed (
              * ) is used as the delimiter.</p>
              * 
              * <strong>example:</strong>
@@ -19719,7 +20576,12 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The data loading mode. A value of single indicates single-document loading, and a value of element indicates chunk loading. Valid values: single and element. Default value: single.</p>
+             * <p>The data loading mode. Valid values:</p>
+             * <ul>
+             * <li>single: Single-document loading.</li>
+             * <li>element: Chunk loading.
+             * Default value: single.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>single</p>
@@ -19741,7 +20603,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The name of the role that grants authorization to the EventBridge event bus to read OSS files. The role must have at least read-only permissions on OSS.</p>
+             * <p>The name of the role that provides authorization for the event bus EventBridge to read OSS files. The role must have at least read-only permissions on OSS.</p>
              * 
              * <strong>example:</strong>
              * <p>eventbridge_oss_role</p>
@@ -19988,7 +20850,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The name of the queue.</p>
+             * <p>The queue name.</p>
              * 
              * <strong>example:</strong>
              * <p>queue_api_1642474203601</p>
@@ -19999,7 +20861,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp1iv19sp1msc7zot4****</p>
@@ -20021,7 +20883,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The list of vSwitch IDs.</p>
+             * <p>The list of vSwitch IDs for the Kafka source.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp179l3llg3jjxwrq72****</p>
@@ -20032,7 +20894,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The name of the vhost for the ApsaraMQ for RabbitMQ instance.</p>
+             * <p>The name of the message vhost for the MSMQ RabbitMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>eb-connect</p>
@@ -20043,7 +20905,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-8vblalsi0vbhizr77****</p>
@@ -20220,7 +21082,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>To grant authorization for the event bus EventBridge to use this role to read SLS logs, the following conditions must be met: when you create the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select Event Bus as the trusted service.</p>
+             * <p>When you grant authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when you create the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select the event bus as the trusted service.</p>
              * 
              * <strong>example:</strong>
              * <p>eventbridge_oss_role</p>
@@ -20368,7 +21230,7 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>The instance ID of the Message Queue for RabbitMQ instance.</p>
+             * <p>The instance ID of the MSMQ message queue RabbitMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>gtm-cn-k2c2yfg****</p>
@@ -20390,7 +21252,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The name of the queue in the Message Queue for RabbitMQ instance.</p>
+             * <p>The name of the queue in the MSMQ message queue RabbitMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>demo</p>
@@ -20412,7 +21274,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group.</p>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-bp1iv19sp1msc7zot4****</p>
@@ -20423,7 +21285,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The list of vSwitch IDs.</p>
+             * <p>The list of vSwitch IDs for the Kafka source.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-bp179l3llg3jjxwrq72****</p>
@@ -20434,7 +21296,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The name of the vhost in the Message Queue for RabbitMQ instance.</p>
+             * <p>The name of the vhost in the MSMQ message queue RabbitMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>eb-connect</p>
@@ -20445,7 +21307,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-8vblalsi0vbhizr77****</p>
@@ -20963,7 +21825,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The group ID of Message Queue for RocketMQ.</p>
+             * <p>The group ID of the MSMQ message queue RocketMQ instance.</p>
              * 
              * <strong>example:</strong>
              * <p>GID_group1</p>
@@ -20985,7 +21847,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The region to which the Message Queue for RocketMQ instance belongs.</p>
+             * <p>The region to which the MSMQ message queue RocketMQ instance belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>default_C56C36026****</p>
@@ -21035,9 +21897,9 @@ public class CreateEventStreamingRequest extends Request {
             /**
              * <p>The instance type. Valid values:</p>
              * <ul>
-             * <li>Cloud_4: ApsaraMQ for RocketMQ 4.0 instance (default)</li>
-             * <li>Cloud_5: ApsaraMQ for RocketMQ 5.0 instance</li>
-             * <li>SelfBuilt: Self-managed Apache RocketMQ cluster</li>
+             * <li>Cloud_4: Alibaba Cloud RocketMQ 4.0 instance (default).</li>
+             * <li>Cloud_5: Alibaba Cloud RocketMQ 5.0 instance.</li>
+             * <li>SelfBuilt: Self-managed Apache RocketMQ cluster.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -21099,9 +21961,9 @@ public class CreateEventStreamingRequest extends Request {
             /**
              * <p>The consumption offset of the message. Valid values:</p>
              * <ul>
-             * <li>CONSUME_FROM_LAST_OFFSET: Consumes messages from the latest offset.</li>
-             * <li>CONSUME_FROM_FIRST_OFFSET: Consumes messages from the earliest offset.</li>
-             * <li>CONSUME_FROM_TIMESTAMP: Consumes messages from the offset at a specified timestamp.</li>
+             * <li>CONSUME_FROM_LAST_OFFSET: Consumes from the latest offset.</li>
+             * <li>CONSUME_FROM_FIRST_OFFSET: Consumes from the earliest offset.</li>
+             * <li>CONSUME_FROM_TIMESTAMP: Consumes from the offset at a specified point in time.</li>
              * </ul>
              * <p>Default value: CONSUME_FROM_LAST_OFFSET.</p>
              * 
@@ -21125,7 +21987,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The security group for the cross-border task.</p>
+             * <p>The security group of the cross-border task.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-m5edtu24f12345****</p>
@@ -21147,7 +22009,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The timestamp. This parameter is valid only when the Offset parameter is set to CONSUME_FROM_TIMESTAMP.</p>
+             * <p>The timestamp. This parameter takes effect only when the Offset parameter is set to CONSUME_FROM_TIMESTAMP.</p>
              * 
              * <strong>example:</strong>
              * <p>1670656652009</p>
@@ -21169,7 +22031,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The vSwitch IDs for the cross-border task.</p>
+             * <p>The vSwitch IDs of the cross-border task.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-m5ev8asdc6h12345****</p>
@@ -21180,7 +22042,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The VPC ID for the cross-border task.</p>
+             * <p>The VPC ID of the cross-border task.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-m5e3sv4b12345****</p>
@@ -21276,7 +22138,7 @@ public class CreateEventStreamingRequest extends Request {
             } 
 
             /**
-             * <p>The start consumption checkpoint. You can specify the earliest checkpoint (begin), the latest checkpoint (end), or a specific timestamp in seconds.</p>
+             * <p>The starting consumption checkpoint. You can set this parameter to begin or end to consume from the earliest or latest checkpoint. You can also specify a time in seconds to start consumption.</p>
              * 
              * <strong>example:</strong>
              * <p>end</p>
@@ -21287,7 +22149,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The SLS Logstore.</p>
+             * <p>The Simple Log Service Logstore.</p>
              * 
              * <strong>example:</strong>
              * <p>sas-log</p>
@@ -21298,7 +22160,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The SLS project.</p>
+             * <p>The Simple Log Service project.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -21309,7 +22171,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>To grant authorization for the event bus EventBridge to use this role to read SLS logs, the following conditions must be met: when you create the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select Event Bus as the trusted service.</p>
+             * <p>When you grant authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when you create the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select the event bus as the trusted service.</p>
              * 
              * <strong>example:</strong>
              * <p>testRole</p>
@@ -21347,6 +22209,9 @@ public class CreateEventStreamingRequest extends Request {
 
         @com.aliyun.core.annotation.NameInMap("SourceDTSParameters")
         private SourceDTSParameters sourceDTSParameters;
+
+        @com.aliyun.core.annotation.NameInMap("SourceDingTalkDocsParameters")
+        private SourceDingTalkDocsParameters sourceDingTalkDocsParameters;
 
         @com.aliyun.core.annotation.NameInMap("SourceEventBusParameters")
         private SourceEventBusParameters sourceEventBusParameters;
@@ -21405,6 +22270,7 @@ public class CreateEventStreamingRequest extends Request {
             this.sourceCustomizedKafkaConnectorParameters = builder.sourceCustomizedKafkaConnectorParameters;
             this.sourceCustomizedKafkaParameters = builder.sourceCustomizedKafkaParameters;
             this.sourceDTSParameters = builder.sourceDTSParameters;
+            this.sourceDingTalkDocsParameters = builder.sourceDingTalkDocsParameters;
             this.sourceEventBusParameters = builder.sourceEventBusParameters;
             this.sourceFeiShuDocsParameters = builder.sourceFeiShuDocsParameters;
             this.sourceJDBCParameters = builder.sourceJDBCParameters;
@@ -21465,6 +22331,13 @@ public class CreateEventStreamingRequest extends Request {
          */
         public SourceDTSParameters getSourceDTSParameters() {
             return this.sourceDTSParameters;
+        }
+
+        /**
+         * @return sourceDingTalkDocsParameters
+         */
+        public SourceDingTalkDocsParameters getSourceDingTalkDocsParameters() {
+            return this.sourceDingTalkDocsParameters;
         }
 
         /**
@@ -21592,6 +22465,7 @@ public class CreateEventStreamingRequest extends Request {
             private SourceCustomizedKafkaConnectorParameters sourceCustomizedKafkaConnectorParameters; 
             private SourceCustomizedKafkaParameters sourceCustomizedKafkaParameters; 
             private SourceDTSParameters sourceDTSParameters; 
+            private SourceDingTalkDocsParameters sourceDingTalkDocsParameters; 
             private SourceEventBusParameters sourceEventBusParameters; 
             private SourceFeiShuDocsParameters sourceFeiShuDocsParameters; 
             private SourceJDBCParameters sourceJDBCParameters; 
@@ -21619,6 +22493,7 @@ public class CreateEventStreamingRequest extends Request {
                 this.sourceCustomizedKafkaConnectorParameters = model.sourceCustomizedKafkaConnectorParameters;
                 this.sourceCustomizedKafkaParameters = model.sourceCustomizedKafkaParameters;
                 this.sourceDTSParameters = model.sourceDTSParameters;
+                this.sourceDingTalkDocsParameters = model.sourceDingTalkDocsParameters;
                 this.sourceEventBusParameters = model.sourceEventBusParameters;
                 this.sourceFeiShuDocsParameters = model.sourceFeiShuDocsParameters;
                 this.sourceJDBCParameters = model.sourceJDBCParameters;
@@ -21647,7 +22522,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ApsaraMQ for RocketMQ checkpoint source.</p>
+             * <p>The source RocketMQ Checkpoint source.</p>
              */
             public Builder sourceApacheRocketMQCheckpointParameters(SourceApacheRocketMQCheckpointParameters sourceApacheRocketMQCheckpointParameters) {
                 this.sourceApacheRocketMQCheckpointParameters = sourceApacheRocketMQCheckpointParameters;
@@ -21671,10 +22546,21 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The DTS event source.</p>
+             * <p>The Source DTS event source.</p>
              */
             public Builder sourceDTSParameters(SourceDTSParameters sourceDTSParameters) {
                 this.sourceDTSParameters = sourceDTSParameters;
+                return this;
+            }
+
+            /**
+             * <p>The configuration parameters when the event stream source is a DingTalk knowledge base. These parameters are passed only when the Source type is DingTalk knowledge base.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;AppKey&quot;:&quot;dingxxxxxxxxxxxx&quot;,&quot;WorkspaceName&quot;:&quot;产品文档中心&quot;,&quot;LoadMode&quot;:&quot;single&quot;}</p>
+             */
+            public Builder sourceDingTalkDocsParameters(SourceDingTalkDocsParameters sourceDingTalkDocsParameters) {
+                this.sourceDingTalkDocsParameters = sourceDingTalkDocsParameters;
                 return this;
             }
 
@@ -21703,7 +22589,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ApsaraMQ for Kafka source.</p>
+             * <p>The source Kafka source.</p>
              */
             public Builder sourceKafkaParameters(SourceKafkaParameters sourceKafkaParameters) {
                 this.sourceKafkaParameters = sourceKafkaParameters;
@@ -21711,7 +22597,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The parameters for the Message Service (MNS) source.</p>
+             * <p>The source MNS parameters.</p>
              */
             public Builder sourceMNSParameters(SourceMNSParameters sourceMNSParameters) {
                 this.sourceMNSParameters = sourceMNSParameters;
@@ -21719,7 +22605,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The MQTT event source.</p>
+             * <p>The Source MQTT event source.</p>
              */
             public Builder sourceMQTTParameters(SourceMQTTParameters sourceMQTTParameters) {
                 this.sourceMQTTParameters = sourceMQTTParameters;
@@ -21759,7 +22645,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The Prometheus event source.</p>
+             * <p>The Source Prometheus event source.</p>
              */
             public Builder sourcePrometheusParameters(SourcePrometheusParameters sourcePrometheusParameters) {
                 this.sourcePrometheusParameters = sourcePrometheusParameters;
@@ -21767,7 +22653,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ApsaraMQ for RabbitMQ metadata source parameters.</p>
+             * <p>The MSMQ RabbitMQ message metadata source parameters.</p>
              */
             public Builder sourceRabbitMQMetaParameters(SourceRabbitMQMetaParameters sourceRabbitMQMetaParameters) {
                 this.sourceRabbitMQMetaParameters = sourceRabbitMQMetaParameters;
@@ -21775,7 +22661,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ApsaraMQ for RabbitMQ message synchronization source parameters.</p>
+             * <p>The MSMQ RabbitMQ message synchronization source parameters.</p>
              */
             public Builder sourceRabbitMQMsgSyncParameters(SourceRabbitMQMsgSyncParameters sourceRabbitMQMsgSyncParameters) {
                 this.sourceRabbitMQMsgSyncParameters = sourceRabbitMQMsgSyncParameters;
@@ -21783,7 +22669,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ApsaraMQ for RabbitMQ source.</p>
+             * <p>The source RabbitMQ source.</p>
              */
             public Builder sourceRabbitMQParameters(SourceRabbitMQParameters sourceRabbitMQParameters) {
                 this.sourceRabbitMQParameters = sourceRabbitMQParameters;
@@ -21791,7 +22677,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ApsaraMQ for RocketMQ checkpoint source.</p>
+             * <p>The source RocketMQ Checkpoint source.</p>
              */
             public Builder sourceRocketMQCheckpointParameters(SourceRocketMQCheckpointParameters sourceRocketMQCheckpointParameters) {
                 this.sourceRocketMQCheckpointParameters = sourceRocketMQCheckpointParameters;
@@ -21799,7 +22685,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The ApsaraMQ for RocketMQ source.</p>
+             * <p>The source RocketMQ source.</p>
              */
             public Builder sourceRocketMQParameters(SourceRocketMQParameters sourceRocketMQParameters) {
                 this.sourceRocketMQParameters = sourceRocketMQParameters;
@@ -21807,7 +22693,7 @@ public class CreateEventStreamingRequest extends Request {
             }
 
             /**
-             * <p>The SLS event source.</p>
+             * <p>The Source SLS event source.</p>
              */
             public Builder sourceSLSParameters(SourceSLSParameters sourceSLSParameters) {
                 this.sourceSLSParameters = sourceSLSParameters;

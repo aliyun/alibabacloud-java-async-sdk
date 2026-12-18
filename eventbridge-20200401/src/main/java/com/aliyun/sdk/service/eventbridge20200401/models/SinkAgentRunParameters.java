@@ -106,7 +106,7 @@ public class SinkAgentRunParameters extends TeaModel {
         } 
 
         /**
-         * <p>The name of the AgentRun agent runtime. You can obtain it from the Alibaba Cloud AgentRun console.</p>
+         * <p>The name of the AgentRun agent runtime. Obtain it from the Alibaba Cloud AgentRun console.</p>
          * 
          * <strong>example:</strong>
          * <p>agent-demo-example</p>
@@ -118,6 +118,9 @@ public class SinkAgentRunParameters extends TeaModel {
 
         /**
          * <p>The triplet configuration for the Body parameter template. It defines the data transformation method and supports two modes: ORIGINAL (pass-through) and TEMPLATE (template replacement).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Value&quot;:&quot;$&quot;,&quot;Form&quot;:&quot;ORIGINAL&quot;}</p>
          */
         public Builder body(SinkAgentRunParametersBody body) {
             this.body = body;
@@ -125,7 +128,7 @@ public class SinkAgentRunParameters extends TeaModel {
         }
 
         /**
-         * <p>The endpoint name of the AgentRun agent runtime, which is used to construct the invocation URL.</p>
+         * <p>The name of the AgentRun agent runtime endpoint, which is used to construct the call URL.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -147,7 +150,7 @@ public class SinkAgentRunParameters extends TeaModel {
         }
 
         /**
-         * <p>The HTTP request timeout period in milliseconds. Default value: 30000.</p>
+         * <p>The HTTP request timeout in milliseconds. Default value: 30000.</p>
          * 
          * <strong>example:</strong>
          * <p>30000</p>
@@ -229,7 +232,7 @@ public class SinkAgentRunParameters extends TeaModel {
             } 
 
             /**
-             * <p>The transformation format. Default value: CONSTANT. Valid values: ORIGINAL, TEMPLATE. Example: <code>ORIGINAL</code>.</p>
+             * <p>The transformation format. Default value: CONSTANT. Valid values: ORIGINAL and TEMPLATE. Example value: <code>ORIGINAL</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>ORIGINAL</p>
@@ -240,7 +243,7 @@ public class SinkAgentRunParameters extends TeaModel {
             }
 
             /**
-             * <p>The template pattern. This parameter is required only when Form is set to TEMPLATE. It supports ${variable} placeholder replacement. Example: <code>The value of ${key} is ${value}!</code>.</p>
+             * <p>The template style. This parameter is required only when Form is set to TEMPLATE. It supports ${variable} placeholder replacement. Example value: <code>The value of ${key} is ${value}!</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>The value of ${key} is ${value}!</p>
@@ -251,7 +254,7 @@ public class SinkAgentRunParameters extends TeaModel {
             }
 
             /**
-             * <p>The parameter value. In ORIGINAL mode, the value is $. In TEMPLATE mode, the value is a key-value mapping in JSON format, where the value is a JSONPath expression or a constant. Example: <code>$</code>.</p>
+             * <p>The parameter value. In ORIGINAL mode, the value is $. In TEMPLATE mode, the value is a JSON key-value map where the value is a JSONPath expression or a constant. Example value: <code>$</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>$</p>

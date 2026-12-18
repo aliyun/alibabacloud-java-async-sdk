@@ -158,7 +158,7 @@ public class SinkBaiLianParameters extends TeaModel {
         } 
 
         /**
-         * After.
+         * <p>The post-processing logic executed after the main operation is completed.</p>
          */
         public Builder after(After after) {
             this.after = after;
@@ -166,7 +166,10 @@ public class SinkBaiLianParameters extends TeaModel {
         }
 
         /**
-         * ApplicationType.
+         * <p>The type of the Model Studio application to be invoked.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>KnowledgeBase</p>
          */
         public Builder applicationType(String applicationType) {
             this.applicationType = applicationType;
@@ -174,7 +177,7 @@ public class SinkBaiLianParameters extends TeaModel {
         }
 
         /**
-         * Before.
+         * <p>The pre-processing logic executed before the event is sent to the target.</p>
          */
         public Builder before(Before before) {
             this.before = before;
@@ -182,7 +185,10 @@ public class SinkBaiLianParameters extends TeaModel {
         }
 
         /**
-         * Context.
+         * <p>The context information of the application, which must be a JSON object.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;k1&quot;:&quot;v1&quot;}</p>
          */
         public Builder context(Object context) {
             this.context = context;
@@ -190,7 +196,10 @@ public class SinkBaiLianParameters extends TeaModel {
         }
 
         /**
-         * Extend.
+         * <p>The additional key-value pairs passed to the event target, which must be a valid JSON object.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;k1&quot;:&quot;v1&quot;}</p>
          */
         public Builder extend(Object extend) {
             this.extend = extend;
@@ -198,7 +207,7 @@ public class SinkBaiLianParameters extends TeaModel {
         }
 
         /**
-         * Offset.
+         * <p>The offset for reading the event from a stream or queue, which is used for stateful processing.</p>
          */
         public Builder offset(Offset offset) {
             this.offset = offset;
@@ -206,7 +215,7 @@ public class SinkBaiLianParameters extends TeaModel {
         }
 
         /**
-         * Op.
+         * <p>The operation to be performed by the Model Studio application.</p>
          */
         public Builder op(Op op) {
             this.op = op;
@@ -214,7 +223,7 @@ public class SinkBaiLianParameters extends TeaModel {
         }
 
         /**
-         * Partition.
+         * <p>The partition key of the event, which is used to route the event to a specific partition of the target service to ensure ordered processing.</p>
          */
         public Builder partition(Partition partition) {
             this.partition = partition;
@@ -222,7 +231,10 @@ public class SinkBaiLianParameters extends TeaModel {
         }
 
         /**
-         * WorkspaceId.
+         * <p>The unique ID of the Model Studio workspace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>llm-a1b2c3d4e5f6g7h8</p>
          */
         public Builder workspaceId(String workspaceId) {
             this.workspaceId = workspaceId;
@@ -301,7 +313,10 @@ public class SinkBaiLianParameters extends TeaModel {
             } 
 
             /**
-             * Form.
+             * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CONSTANT</p>
              */
             public Builder form(String form) {
                 this.form = form;
@@ -309,7 +324,10 @@ public class SinkBaiLianParameters extends TeaModel {
             }
 
             /**
-             * Template.
+             * <p>The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>The value of ${key} is ${value}!</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -317,7 +335,10 @@ public class SinkBaiLianParameters extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -397,7 +418,10 @@ public class SinkBaiLianParameters extends TeaModel {
             } 
 
             /**
-             * Form.
+             * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CONSTANT</p>
              */
             public Builder form(String form) {
                 this.form = form;
@@ -405,7 +429,10 @@ public class SinkBaiLianParameters extends TeaModel {
             }
 
             /**
-             * Template.
+             * <p>The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>The value of ${key} is ${value}!</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -413,7 +440,10 @@ public class SinkBaiLianParameters extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -493,7 +523,10 @@ public class SinkBaiLianParameters extends TeaModel {
             } 
 
             /**
-             * Form.
+             * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CONSTANT</p>
              */
             public Builder form(String form) {
                 this.form = form;
@@ -501,7 +534,10 @@ public class SinkBaiLianParameters extends TeaModel {
             }
 
             /**
-             * Template.
+             * <p>The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>The value of ${key} is ${value}!</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -509,7 +545,10 @@ public class SinkBaiLianParameters extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -589,7 +628,10 @@ public class SinkBaiLianParameters extends TeaModel {
             } 
 
             /**
-             * Form.
+             * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CONSTANT</p>
              */
             public Builder form(String form) {
                 this.form = form;
@@ -597,7 +639,10 @@ public class SinkBaiLianParameters extends TeaModel {
             }
 
             /**
-             * Template.
+             * <p>The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>The value of ${key} is ${value}!</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -605,7 +650,10 @@ public class SinkBaiLianParameters extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -685,7 +733,10 @@ public class SinkBaiLianParameters extends TeaModel {
             } 
 
             /**
-             * Form.
+             * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CONSTANT</p>
              */
             public Builder form(String form) {
                 this.form = form;
@@ -693,7 +744,10 @@ public class SinkBaiLianParameters extends TeaModel {
             }
 
             /**
-             * Template.
+             * <p>The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>${partition}</p>
              */
             public Builder template(String template) {
                 this.template = template;
@@ -701,7 +755,10 @@ public class SinkBaiLianParameters extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example</p>
              */
             public Builder value(String value) {
                 this.value = value;

@@ -217,10 +217,10 @@ public class UpdateAgentRequest extends Request {
         }
 
         /**
-         * <p>The prompt content, such as \&quot;You are an IoT data analytics assistant...\&quot;.</p>
+         * <p>The prompt content, such as &quot;You are an IoT data analytics assistant...&quot;.</p>
          * 
          * <strong>example:</strong>
-         * <p>Switzerland freezes Maduro\&quot;s assets in Switzerland</p>
+         * <p>Switzerland freezes Maduro&quot;s assets in Switzerland</p>
          */
         public Builder prompt(String prompt) {
             this.putBodyParameter("Prompt", prompt);

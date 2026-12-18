@@ -579,7 +579,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this API operation to query all rules of an event bus.</p>
+     * <p>Queries all rules of an event bus.</p>
      * 
      * @param request the request parameters of ListRules  ListRulesRequest
      * @return ListRulesResponse
@@ -813,7 +813,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the basic information, event source, event filter pattern, or event target of an event stream.</p>
+     * <p>Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.</p>
      * 
      * @param request the request parameters of UpdateEventStreaming  UpdateEventStreamingRequest
      * @return UpdateEventStreamingResponse
