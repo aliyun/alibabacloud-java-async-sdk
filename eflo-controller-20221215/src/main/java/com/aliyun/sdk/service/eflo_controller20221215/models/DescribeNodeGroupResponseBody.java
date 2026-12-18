@@ -50,6 +50,9 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("NetworkInterface")
     private java.util.List<NetworkInterface> networkInterface;
 
+    @com.aliyun.core.annotation.NameInMap("NetworkOptions")
+    private NetworkOptions networkOptions;
+
     @com.aliyun.core.annotation.NameInMap("NodeCount")
     private String nodeCount;
 
@@ -92,6 +95,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         this.loginType = builder.loginType;
         this.machineType = builder.machineType;
         this.networkInterface = builder.networkInterface;
+        this.networkOptions = builder.networkOptions;
         this.nodeCount = builder.nodeCount;
         this.nodeGroupDescription = builder.nodeGroupDescription;
         this.nodeGroupId = builder.nodeGroupId;
@@ -194,6 +198,13 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
     }
 
     /**
+     * @return networkOptions
+     */
+    public NetworkOptions getNetworkOptions() {
+        return this.networkOptions;
+    }
+
+    /**
      * @return nodeCount
      */
     public String getNodeCount() {
@@ -275,6 +286,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         private String loginType; 
         private String machineType; 
         private java.util.List<NetworkInterface> networkInterface; 
+        private NetworkOptions networkOptions; 
         private String nodeCount; 
         private String nodeGroupDescription; 
         private String nodeGroupId; 
@@ -301,6 +313,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
             this.loginType = model.loginType;
             this.machineType = model.machineType;
             this.networkInterface = model.networkInterface;
+            this.networkOptions = model.networkOptions;
             this.nodeCount = model.nodeCount;
             this.nodeGroupDescription = model.nodeGroupDescription;
             this.nodeGroupId = model.nodeGroupId;
@@ -325,7 +338,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cluster ID.</p>
+         * <p>The ID of the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>i111987311754895199538</p>
@@ -336,7 +349,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cluster name.</p>
+         * <p>The name of the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>aliyun-basic-cluster</p>
@@ -347,7 +360,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation time. The time is in ISO 8601 format.</p>
+         * <p>The creation time. The time follows the ISO 8601 standard.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-07-07T17:19:42.980000</p>
@@ -369,7 +382,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The image ID.</p>
+         * <p>The ID of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>i190720111752146430748</p>
@@ -380,7 +393,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The image name.</p>
+         * <p>The name of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>Alinux3_x86_5.10.134-16.3_NV_RunC_D3_E3C7_570.133.20_V1.0_250428</p>
@@ -438,6 +451,14 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The network attribute configurations.</p>
+         */
+        public Builder networkOptions(NetworkOptions networkOptions) {
+            this.networkOptions = networkOptions;
+            return this;
+        }
+
+        /**
          * <p>The number of nodes.</p>
          * 
          * <strong>example:</strong>
@@ -449,7 +470,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The node group description.</p>
+         * <p>The description of the node group.</p>
          * 
          * <strong>example:</strong>
          * <p>lingjun alinux node group</p>
@@ -460,7 +481,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The node group ID.</p>
+         * <p>The ID of the node group.</p>
          * 
          * <strong>example:</strong>
          * <p>i120982301752461697971</p>
@@ -471,7 +492,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The node group name.</p>
+         * <p>The name of the node group.</p>
          * 
          * <strong>example:</strong>
          * <p>test-ack</p>
@@ -482,7 +503,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the RAM role for the node. You can call the ListRoles operation of the RAM API to query the RAM roles that you have created.</p>
+         * <p>The name of the node RAM role. You can call the ListRoles operation of Resource Access Management (RAM) to query the node RAM roles that you have created.</p>
          * 
          * <strong>example:</strong>
          * <p>xianwen-test-ram-role</p>
@@ -512,7 +533,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The update time. The time is in ISO 8601 format.</p>
+         * <p>The update time. The time follows the ISO 8601 standard.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-08-20T11:18:11.164000</p>
@@ -523,7 +544,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The user-defined script.</p>
+         * <p>The custom user data script.</p>
          * 
          * <strong>example:</strong>
          * <p>#!/bin/bash
@@ -536,7 +557,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether GPU virtualization splitting is supported.</p>
+         * <p>Specifies whether GPU virtualization and splitting are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>False</p>
@@ -618,7 +639,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The communication mode of the elastic network interface (ENI). Valid values: Standard: uses the TCP communication mode. HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.</p>
+             * <p>The communication mode of the network interface. Valid values: Standard: uses the TCP communication mode. HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.</p>
              * 
              * <strong>example:</strong>
              * <p>Standard</p>
@@ -629,7 +650,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of elastic network interfaces (ENIs). Currently, only Primary is supported, which indicates the primary network interface controller (NIC).</p>
+             * <p>The type of the elastic network interface (ENI). Valid value: Primary: primary ENI.</p>
              * 
              * <strong>example:</strong>
              * <p>Primary</p>
@@ -640,7 +661,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of queues for the RDMA network interface. If you want to attach multiple RDMA network interfaces to the instance, we recommend that you manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the planned number of network interfaces. Make sure that the total QueuePairNumber of all network interfaces does not exceed the maximum value allowed by the instance type. Call the DescribeNodeType operation to view the upper limit of the instance type.</p>
+             * <p>The number of queue pairs for the RDMA network interface. If you want to attach multiple RDMA network interfaces to the instance, we recommend that you manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the planned number of network interfaces. Ensure that the total number of queue pairs for all network interfaces does not exceed the maximum value allowed for the instance type. Call the DescribeNodeType operation to view the upper limit of the instance type.</p>
              * 
              * <strong>example:</strong>
              * <p>120</p>
@@ -652,6 +673,63 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
 
             public NetworkInterface build() {
                 return new NetworkInterface(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeNodeGroupResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeNodeGroupResponseBody</p>
+     */
+    public static class NetworkOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("EnableJumboFrame")
+        private Boolean enableJumboFrame;
+
+        private NetworkOptions(Builder builder) {
+            this.enableJumboFrame = builder.enableJumboFrame;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static NetworkOptions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return enableJumboFrame
+         */
+        public Boolean getEnableJumboFrame() {
+            return this.enableJumboFrame;
+        }
+
+        public static final class Builder {
+            private Boolean enableJumboFrame; 
+
+            private Builder() {
+            } 
+
+            private Builder(NetworkOptions model) {
+                this.enableJumboFrame = model.enableJumboFrame;
+            } 
+
+            /**
+             * <p>Specifies whether jumbo frames are enabled for the current group. If the machine type supports jumbo frames, the value is determined based on whether jumbo frames are enabled for the group. If jumbo frames are not configured for the group, the cluster configuration is returned. If the machine type does not support jumbo frames, false is returned.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder enableJumboFrame(Boolean enableJumboFrame) {
+                this.enableJumboFrame = enableJumboFrame;
+                return this;
+            }
+
+            public NetworkOptions build() {
+                return new NetworkOptions(this);
             } 
 
         } 
@@ -749,7 +827,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The cloud disk category.</p>
+             * <p>The category of the cloud disk.</p>
              * 
              * <strong>example:</strong>
              * <p>system</p>
@@ -762,15 +840,15 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
             /**
              * <p>Specifies whether the system cloud disk is encrypted. Valid values:</p>
              * <ul>
-             * <li>true: The disk is encrypted.</li>
-             * <li>false: The disk is not encrypted.</li>
+             * <li>true: The system cloud disk is encrypted.</li>
+             * <li>false: The system cloud disk is not encrypted.</li>
              * </ul>
              * <p>Default value: false.</p>
              * <blockquote>
-             * <p>Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk is encrypted by using the key of the account that receives the shared image.</p>
+             * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk. This ensures that the created cloud disk uses the key of the recipient account.</p>
              * </blockquote>
              * <blockquote>
-             * <p>System cloud disk encryption during instance creation is not supported in China (Hong Kong) Zone D and Singapore Zone A.</p>
+             * <p>System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -783,7 +861,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
 
             /**
              * <p>The KMS key ID corresponding to the system cloud disk.</p>
-             * <p>If the Encrypted parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+             * <p>If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
              * <ul>
              * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.</li>
              * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
@@ -800,10 +878,10 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The performance level of the ESSD used as the system cloud disk. Valid values:</p>
+             * <p>The performance level settings when an ESSD is used as the system cloud disk. Valid values:</p>
              * <ul>
-             * <li>PL0: A single disk can deliver up to 10,000 random read/write IOPS.</li>
-             * <li>PL1: A single disk can deliver up to 50,000 random read/write IOPS.</li>
+             * <li>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</li>
+             * <li>PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -817,7 +895,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
             /**
              * <p>The size of the system cloud disk. Unit: GiB. Valid values:</p>
              * <ul>
-             * <li>Basic cloud disk: 20 to 500.</li>
+             * <li>Ultra disk: 20 to 500.</li>
              * <li>ESSD:<ul>
              * <li>PL0: 1 to 2048.</li>
              * <li>PL1: 20 to 2048.</li>
@@ -828,7 +906,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
              * <li>ESSD AutoPL: 1 to 2048.</li>
              * <li>Other cloud disk types: 20 to 2048.</li>
              * </ul>
-             * <p>Default value: the larger value between 20 and the size of the image specified by the ImageId parameter.</p>
+             * <p>Default value: the maximum value between 20 and the size of the image specified by the ImageId parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>

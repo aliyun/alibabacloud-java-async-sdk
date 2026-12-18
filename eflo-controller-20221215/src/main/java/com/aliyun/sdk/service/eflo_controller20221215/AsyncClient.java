@@ -177,7 +177,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a super node.</p>
+     * <p>Queries the details of supernodes.</p>
      * 
      * @param request the request parameters of DescribeNode  DescribeNodeRequest
      * @return DescribeNodeResponse
@@ -479,6 +479,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UntagResourcesResponse
      */
     CompletableFuture<UntagResourcesResponse> untagResources(UntagResourcesRequest request);
+
+    /**
+     * @param request the request parameters of UpdateNodeAttribute  UpdateNodeAttributeRequest
+     * @return UpdateNodeAttributeResponse
+     */
+    CompletableFuture<UpdateNodeAttributeResponse> updateNodeAttribute(UpdateNodeAttributeRequest request);
 
     /**
      * <b>description</b> :

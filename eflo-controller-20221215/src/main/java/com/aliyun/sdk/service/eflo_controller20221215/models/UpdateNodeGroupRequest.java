@@ -38,6 +38,10 @@ public class UpdateNodeGroupRequest extends Request {
     private String loginPassword;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("NetworkOptions")
+    private NetworkOptions networkOptions;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("NewNodeGroupName")
     private String newNodeGroupName;
 
@@ -65,6 +69,7 @@ public class UpdateNodeGroupRequest extends Request {
         this.imageId = builder.imageId;
         this.keyPairName = builder.keyPairName;
         this.loginPassword = builder.loginPassword;
+        this.networkOptions = builder.networkOptions;
         this.newNodeGroupName = builder.newNodeGroupName;
         this.nodeGroupId = builder.nodeGroupId;
         this.ramRoleName = builder.ramRoleName;
@@ -121,6 +126,13 @@ public class UpdateNodeGroupRequest extends Request {
     }
 
     /**
+     * @return networkOptions
+     */
+    public NetworkOptions getNetworkOptions() {
+        return this.networkOptions;
+    }
+
+    /**
      * @return newNodeGroupName
      */
     public String getNewNodeGroupName() {
@@ -161,6 +173,7 @@ public class UpdateNodeGroupRequest extends Request {
         private String imageId; 
         private String keyPairName; 
         private String loginPassword; 
+        private NetworkOptions networkOptions; 
         private String newNodeGroupName; 
         private String nodeGroupId; 
         private String ramRoleName; 
@@ -178,6 +191,7 @@ public class UpdateNodeGroupRequest extends Request {
             this.imageId = request.imageId;
             this.keyPairName = request.keyPairName;
             this.loginPassword = request.loginPassword;
+            this.networkOptions = request.networkOptions;
             this.newNodeGroupName = request.newNodeGroupName;
             this.nodeGroupId = request.nodeGroupId;
             this.ramRoleName = request.ramRoleName;
@@ -207,7 +221,7 @@ public class UpdateNodeGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the default image for the node group. If you do not specify this parameter, the image remains unchanged.</p>
+         * <p>The default image ID of the node group. If you do not specify this parameter, the image ID remains unchanged.</p>
          * 
          * <strong>example:</strong>
          * <p>i1232142432432</p>
@@ -243,6 +257,16 @@ public class UpdateNodeGroupRequest extends Request {
         }
 
         /**
+         * <p>The network property settings.</p>
+         */
+        public Builder networkOptions(NetworkOptions networkOptions) {
+            String networkOptionsShrink = shrink(networkOptions, "NetworkOptions", "json");
+            this.putBodyParameter("NetworkOptions", networkOptionsShrink);
+            this.networkOptions = networkOptions;
+            return this;
+        }
+
+        /**
          * <p>The name of the node group.</p>
          * 
          * <strong>example:</strong>
@@ -267,7 +291,7 @@ public class UpdateNodeGroupRequest extends Request {
         }
 
         /**
-         * <p>The name of the RAM role for the node. You can call the ListRoles operation of Resource Access Management (RAM) to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service.
+         * <p>The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the role must be Lingjun Intelligent Computing.
          * <warning>Submitting an empty string &quot;&quot; clears the RAM role of the node group.</warning></p>
          * 
          * <strong>example:</strong>
@@ -280,7 +304,7 @@ public class UpdateNodeGroupRequest extends Request {
         }
 
         /**
-         * <p>The configuration of the system cloud disk.</p>
+         * <p>The system cloud disk configuration.</p>
          */
         public Builder systemDisk(SystemDisk systemDisk) {
             String systemDiskShrink = shrink(systemDisk, "SystemDisk", "json");
@@ -308,6 +332,63 @@ public class UpdateNodeGroupRequest extends Request {
 
     } 
 
+    /**
+     * 
+     * {@link UpdateNodeGroupRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateNodeGroupRequest</p>
+     */
+    public static class NetworkOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("EnableJumboFrame")
+        private Boolean enableJumboFrame;
+
+        private NetworkOptions(Builder builder) {
+            this.enableJumboFrame = builder.enableJumboFrame;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static NetworkOptions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return enableJumboFrame
+         */
+        public Boolean getEnableJumboFrame() {
+            return this.enableJumboFrame;
+        }
+
+        public static final class Builder {
+            private Boolean enableJumboFrame; 
+
+            private Builder() {
+            } 
+
+            private Builder(NetworkOptions model) {
+                this.enableJumboFrame = model.enableJumboFrame;
+            } 
+
+            /**
+             * <p>The group-level jumbo frame settings. If the instance type supports jumbo frames, you can enable or disable jumbo frames. If the instance type does not support jumbo frames, explicitly passing true or false is rejected and a 400 InvalidParameter error is returned. You can call ListMachineNetworkInfo to check whether the instance type supports jumbo frames. The modification takes effect only on nodes that are added to the group later. Existing nodes are not affected.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder enableJumboFrame(Boolean enableJumboFrame) {
+                this.enableJumboFrame = enableJumboFrame;
+                return this;
+            }
+
+            public NetworkOptions build() {
+                return new NetworkOptions(this);
+            } 
+
+        } 
+
+    }
     /**
      * 
      * {@link UpdateNodeGroupRequest} extends {@link TeaModel}
@@ -411,17 +492,17 @@ public class UpdateNodeGroupRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the system cloud disk is encrypted. Valid values:</p>
+             * <p>Specifies whether to encrypt the system cloud disk. Valid values:</p>
              * <ul>
-             * <li>true: Encrypted.</li>
-             * <li>false: Not encrypted.</li>
+             * <li>true: Encrypts the system cloud disk.</li>
+             * <li>false: Does not encrypt the system cloud disk.</li>
              * </ul>
              * <p>Default value: false.</p>
              * <blockquote>
-             * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk uses the recipient&quot;s own key.</p>
+             * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the recipient account.</p>
              * </blockquote>
              * <blockquote>
-             * <p>Encrypting the system cloud disk during instance creation is not supported in Hong Kong (China) Zone D or Singapore Zone A.</p>
+             * <p>System cloud disk encryption during instance creation is not active in Hong Kong (China) Zone D and Singapore Zone A.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -433,12 +514,12 @@ public class UpdateNodeGroupRequest extends Request {
             }
 
             /**
-             * <p>The KMS key ID for the system cloud disk.</p>
-             * <p>If the Encrypted Settings is true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+             * <p>The KMS key ID corresponding to the system cloud disk.</p>
+             * <p>If the Encrypted Settings is set to true but KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
              * <ul>
-             * <li>If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
+             * <li>If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.</li>
              * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
-             * <li>If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.</li>
+             * <li>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
              * <li>In other cases, the service key is used by default.</li>
              * </ul>
              * 
@@ -451,7 +532,7 @@ public class UpdateNodeGroupRequest extends Request {
             }
 
             /**
-             * <p>The performance level of the cloud disk.</p>
+             * <p>The performance level.</p>
              * 
              * <strong>example:</strong>
              * <p>PL1</p>
@@ -462,7 +543,7 @@ public class UpdateNodeGroupRequest extends Request {
             }
 
             /**
-             * <p>The size of the cloud disk.</p>
+             * <p>The size of the disk.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>

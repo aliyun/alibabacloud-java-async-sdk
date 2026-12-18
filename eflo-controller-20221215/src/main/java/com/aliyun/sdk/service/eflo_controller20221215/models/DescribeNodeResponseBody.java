@@ -53,6 +53,9 @@ public class DescribeNodeResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("MachineType")
     private String machineType;
 
+    @com.aliyun.core.annotation.NameInMap("NetworkOptions")
+    private NetworkOptions networkOptions;
+
     @com.aliyun.core.annotation.NameInMap("Networks")
     private java.util.List<Networks> networks;
 
@@ -102,6 +105,7 @@ public class DescribeNodeResponseBody extends TeaModel {
         this.imageId = builder.imageId;
         this.imageName = builder.imageName;
         this.machineType = builder.machineType;
+        this.networkOptions = builder.networkOptions;
         this.networks = builder.networks;
         this.nodeGroupId = builder.nodeGroupId;
         this.nodeGroupName = builder.nodeGroupName;
@@ -213,6 +217,13 @@ public class DescribeNodeResponseBody extends TeaModel {
     }
 
     /**
+     * @return networkOptions
+     */
+    public NetworkOptions getNetworkOptions() {
+        return this.networkOptions;
+    }
+
+    /**
      * @return networks
      */
     public java.util.List<Networks> getNetworks() {
@@ -309,6 +320,7 @@ public class DescribeNodeResponseBody extends TeaModel {
         private String imageId; 
         private String imageName; 
         private String machineType; 
+        private NetworkOptions networkOptions; 
         private java.util.List<Networks> networks; 
         private String nodeGroupId; 
         private String nodeGroupName; 
@@ -338,6 +350,7 @@ public class DescribeNodeResponseBody extends TeaModel {
             this.imageId = model.imageId;
             this.imageName = model.imageName;
             this.machineType = model.machineType;
+            this.networkOptions = model.networkOptions;
             this.networks = model.networks;
             this.nodeGroupId = model.nodeGroupId;
             this.nodeGroupName = model.nodeGroupName;
@@ -375,7 +388,7 @@ public class DescribeNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.</p>
+         * <p>The creation time. The time follows the ISO 8601 standard. The Z in the example indicates UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-09-30T03:35:53Z</p>
@@ -386,7 +399,7 @@ public class DescribeNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The disk information.</p>
+         * <p>The list of disk information.</p>
          */
         public Builder disks(java.util.List<Disks> disks) {
             this.disks = disks;
@@ -394,7 +407,7 @@ public class DescribeNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The expiration time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.</p>
+         * <p>The expiration time. The time follows the ISO 8601 standard. The Z in the example indicates UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-06-23T16:00:00Z</p>
@@ -482,6 +495,14 @@ public class DescribeNodeResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The network property configuration.</p>
+         */
+        public Builder networkOptions(NetworkOptions networkOptions) {
+            this.networkOptions = networkOptions;
+            return this;
+        }
+
+        /**
          * <p>The network information.</p>
          */
         public Builder networks(java.util.List<Networks> networks) {
@@ -542,22 +563,7 @@ public class DescribeNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The operating state of the node. Valid values:</p>
-         * <ul>
-         * <li>Extending: scaling out</li>
-         * <li>UnusedNodeStopped: unused node stopped</li>
-         * <li>UnusedNodeStopping: stopping unused node</li>
-         * <li>Unused: unused</li>
-         * <li>Using: in use</li>
-         * <li>ReleaseLocking: pending release</li>
-         * <li>Operating: operating</li>
-         * <li>ClusterNodeStopped: cluster node stopped</li>
-         * <li>Cutting: scaling in</li>
-         * <li>UnusedNodeRecovering: recovering unused node</li>
-         * <li>ClusterNodeStopping: stopping cluster node</li>
-         * <li>ClusterNodeRecovering: recovering cluster node</li>
-         * <li>Replacing: replacing</li>
-         * </ul>
+         * <p>The operating state of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>Using</p>
@@ -601,7 +607,7 @@ public class DescribeNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the machine.</p>
+         * <p>The unique machine identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>sag42ckf4jx</p>
@@ -761,7 +767,7 @@ public class DescribeNodeResponseBody extends TeaModel {
             /**
              * <p>The disk category. Valid values:</p>
              * <ul>
-             * <li>cloud_essd: ESSD.</li>
+             * <li>cloud_essd: ESSD cloud disk.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -791,10 +797,10 @@ public class DescribeNodeResponseBody extends TeaModel {
              * </ul>
              * <p>Default value: false.</p>
              * <blockquote>
-             * <p>Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must set the request parameter Encrypted to true for the cloud disk to ensure that the created cloud disk uses the key of the sharer.</notice></p>
+             * <p>Notice: When you create a cloud disk from an encrypted snapshot and use a shared encrypted image, you must specify the Encrypted request parameter as true for the cloud disk. This ensures that the created cloud disk uses the key of the user who receives the shared image.</p>
              * </blockquote>
              * <blockquote>
-             * <p>System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D or Singapore Zone A.</p>
+             * <p>System cloud disk encryption during instance creation is not supported in active zones such as Hong Kong (China) Zone D and Singapore Zone A.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -806,12 +812,12 @@ public class DescribeNodeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The KMS key ID of the system cloud disk.</p>
-             * <p>If Encrypted is specified as true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+             * <p>The KMS key ID for the system cloud disk.</p>
+             * <p>If the Encrypted Settings parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
              * <ul>
-             * <li>If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
+             * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
              * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
-             * <li>If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.</li>
+             * <li>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
              * <li>In other cases, the service key is used by default.</li>
              * </ul>
              * 
@@ -824,7 +830,7 @@ public class DescribeNodeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The performance level of the ESSD when it is used as the system cloud disk. Valid values:</p>
+             * <p>When you create an ESSD (standard SSD) cloud disk as the system cloud disk, set the performance level of the cloud disk. Valid values:</p>
              * <ul>
              * <li>PL0: A single disk can deliver up to 10,000 random read/write IOPS.</li>
              * <li>PL1: A single disk can deliver up to 50,000 random read/write IOPS.</li>
@@ -866,6 +872,63 @@ public class DescribeNodeResponseBody extends TeaModel {
 
             public Disks build() {
                 return new Disks(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeNodeResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeNodeResponseBody</p>
+     */
+    public static class NetworkOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("EnableJumboFrame")
+        private Boolean enableJumboFrame;
+
+        private NetworkOptions(Builder builder) {
+            this.enableJumboFrame = builder.enableJumboFrame;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static NetworkOptions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return enableJumboFrame
+         */
+        public Boolean getEnableJumboFrame() {
+            return this.enableJumboFrame;
+        }
+
+        public static final class Builder {
+            private Boolean enableJumboFrame; 
+
+            private Builder() {
+            } 
+
+            private Builder(NetworkOptions model) {
+                this.enableJumboFrame = model.enableJumboFrame;
+            } 
+
+            /**
+             * <p>Indicates whether jumbo frames are enabled for the node. If the instance type supports jumbo frames, true or false is returned. If the instance type does not support jumbo frames, false is returned. You can call UpdateNodeAttribute to modify the jumbo frame settings of the node. When jumbo frames are enabled, the MTU of the node changes to 8500. When jumbo frames are disabled, the MTU reverts to 1500. Currently, only specific instance types support jumbo frames. You can call ListMachineNetworkInfo to query supported instance types.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder enableJumboFrame(Boolean enableJumboFrame) {
+                this.enableJumboFrame = enableJumboFrame;
+                return this;
+            }
+
+            public NetworkOptions build() {
+                return new NetworkOptions(this);
             } 
 
         } 
@@ -976,7 +1039,7 @@ public class DescribeNodeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The NIC port information.</p>
+             * <p>The network interface port information.</p>
              * 
              * <strong>example:</strong>
              * <p>Bond0</p>
@@ -987,7 +1050,7 @@ public class DescribeNodeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The machine IP address.</p>
+             * <p>The IP address of the machine.</p>
              * 
              * <strong>example:</strong>
              * <p>47.254.235.44</p>

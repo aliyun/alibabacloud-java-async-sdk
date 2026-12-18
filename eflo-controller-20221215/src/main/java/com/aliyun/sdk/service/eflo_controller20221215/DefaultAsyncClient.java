@@ -461,7 +461,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a super node.</p>
+     * <p>Queries the details of supernodes.</p>
      * 
      * @param request the request parameters of DescribeNode  DescribeNodeRequest
      * @return DescribeNodeResponse
@@ -1263,6 +1263,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UntagResourcesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateNodeAttribute  UpdateNodeAttributeRequest
+     * @return UpdateNodeAttributeResponse
+     */
+    @Override
+    public CompletableFuture<UpdateNodeAttributeResponse> updateNodeAttribute(UpdateNodeAttributeRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UpdateNodeAttribute").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateNodeAttributeResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateNodeAttributeResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
