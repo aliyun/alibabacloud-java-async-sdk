@@ -111,11 +111,11 @@ public class GetAddonRequest extends Request {
         }
 
         /**
-         * <p>The query parameter.</p>
+         * <p>The name of the component. Call ListAddons to query available components and use the name value from the returned records. The example only indicates the name format. Replace it with the actual queried name when you make the call.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>security-actiontrail</p>
+         * <p>apm-java-batch</p>
          */
         public Builder addonName(String addonName) {
             this.putPathParameter("addonName", addonName);
@@ -124,7 +124,7 @@ public class GetAddonRequest extends Request {
         }
 
         /**
-         * <p>The language environment. Default value: zh. Valid values: zh, en.</p>
+         * <p>The locale. Default value: zh. Valid values: zh, en.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>

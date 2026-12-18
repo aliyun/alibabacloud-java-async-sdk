@@ -67,7 +67,7 @@ public class ListAddonsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of available integration components.</p>
+         * <p>The list of available add-ons.</p>
          */
         public Builder addons(java.util.List<Addons> addons) {
             this.addons = addons;
@@ -157,7 +157,7 @@ public class ListAddonsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the dashboard.</p>
+             * <p>The dashboard description.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -168,7 +168,7 @@ public class ListAddonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the dashboard.</p>
+             * <p>The dashboard name.</p>
              * 
              * <strong>example:</strong>
              * <p>rum_view_link_rum_api</p>
@@ -382,6 +382,129 @@ public class ListAddonsResponseBody extends TeaModel {
      *
      * <p>ListAddonsResponseBody</p>
      */
+    public static class BindEntity extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("entityGroupMode")
+        private Boolean entityGroupMode;
+
+        @com.aliyun.core.annotation.NameInMap("entityType")
+        private String entityType;
+
+        @com.aliyun.core.annotation.NameInMap("singleEntityMode")
+        private Boolean singleEntityMode;
+
+        @com.aliyun.core.annotation.NameInMap("vpcIdFieldKey")
+        private String vpcIdFieldKey;
+
+        private BindEntity(Builder builder) {
+            this.entityGroupMode = builder.entityGroupMode;
+            this.entityType = builder.entityType;
+            this.singleEntityMode = builder.singleEntityMode;
+            this.vpcIdFieldKey = builder.vpcIdFieldKey;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static BindEntity create() {
+            return builder().build();
+        }
+
+        /**
+         * @return entityGroupMode
+         */
+        public Boolean getEntityGroupMode() {
+            return this.entityGroupMode;
+        }
+
+        /**
+         * @return entityType
+         */
+        public String getEntityType() {
+            return this.entityType;
+        }
+
+        /**
+         * @return singleEntityMode
+         */
+        public Boolean getSingleEntityMode() {
+            return this.singleEntityMode;
+        }
+
+        /**
+         * @return vpcIdFieldKey
+         */
+        public String getVpcIdFieldKey() {
+            return this.vpcIdFieldKey;
+        }
+
+        public static final class Builder {
+            private Boolean entityGroupMode; 
+            private String entityType; 
+            private Boolean singleEntityMode; 
+            private String vpcIdFieldKey; 
+
+            private Builder() {
+            } 
+
+            private Builder(BindEntity model) {
+                this.entityGroupMode = model.entityGroupMode;
+                this.entityType = model.entityType;
+                this.singleEntityMode = model.singleEntityMode;
+                this.vpcIdFieldKey = model.vpcIdFieldKey;
+            } 
+
+            /**
+             * <p>If this parameter is set to true, the integration is performed by entity group, and the policy associated with the EntityGroup is written. If the entity type is not configured, it does not represent a specific Alibaba Cloud service.</p>
+             */
+            public Builder entityGroupMode(Boolean entityGroupMode) {
+                this.entityGroupMode = entityGroupMode;
+                return this;
+            }
+
+            /**
+             * <p>The type of the bound entity. In the Cloud environment, this is used to categorize the add-on into an Alibaba Cloud service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>acs.ecs.instance</p>
+             */
+            public Builder entityType(String entityType) {
+                this.entityType = entityType;
+                return this;
+            }
+
+            /**
+             * <p>If this parameter is set to true, the integration is performed by single entity. If vpcIdFieldKey is specified, the entity is integrated into the policy corresponding to the VPC of the entity. Otherwise, the entity is integrated into the default policy of the Alibaba Cloud service.</p>
+             */
+            public Builder singleEntityMode(Boolean singleEntityMode) {
+                this.singleEntityMode = singleEntityMode;
+                return this;
+            }
+
+            /**
+             * <p>The name of the field that represents the VPC ID on the entity. After this field is specified, a single entity is integrated into the policy associated with this VPC.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vpcId</p>
+             */
+            public Builder vpcIdFieldKey(String vpcIdFieldKey) {
+                this.vpcIdFieldKey = vpcIdFieldKey;
+                return this;
+            }
+
+            public BindEntity build() {
+                return new BindEntity(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListAddonsResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListAddonsResponseBody</p>
+     */
     public static class MetricCheckRule extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("promQL")
         private java.util.List<String> promQL;
@@ -520,7 +643,7 @@ public class ListAddonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the icon.</p>
+             * <p>The icon URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://xxxxxxx">http://xxxxxxx</a></p>
@@ -569,6 +692,9 @@ public class ListAddonsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("alertDefaultStatus")
         private String alertDefaultStatus;
 
+        @com.aliyun.core.annotation.NameInMap("bindEntity")
+        private BindEntity bindEntity;
+
         @com.aliyun.core.annotation.NameInMap("defaultInstall")
         private Boolean defaultInstall;
 
@@ -589,6 +715,7 @@ public class ListAddonsResponseBody extends TeaModel {
 
         private Policies(Builder builder) {
             this.alertDefaultStatus = builder.alertDefaultStatus;
+            this.bindEntity = builder.bindEntity;
             this.defaultInstall = builder.defaultInstall;
             this.enableServiceAccount = builder.enableServiceAccount;
             this.metricCheckRule = builder.metricCheckRule;
@@ -610,6 +737,13 @@ public class ListAddonsResponseBody extends TeaModel {
          */
         public String getAlertDefaultStatus() {
             return this.alertDefaultStatus;
+        }
+
+        /**
+         * @return bindEntity
+         */
+        public BindEntity getBindEntity() {
+            return this.bindEntity;
         }
 
         /**
@@ -656,6 +790,7 @@ public class ListAddonsResponseBody extends TeaModel {
 
         public static final class Builder {
             private String alertDefaultStatus; 
+            private BindEntity bindEntity; 
             private Boolean defaultInstall; 
             private Boolean enableServiceAccount; 
             private MetricCheckRule metricCheckRule; 
@@ -668,6 +803,7 @@ public class ListAddonsResponseBody extends TeaModel {
 
             private Builder(Policies model) {
                 this.alertDefaultStatus = model.alertDefaultStatus;
+                this.bindEntity = model.bindEntity;
                 this.defaultInstall = model.defaultInstall;
                 this.enableServiceAccount = model.enableServiceAccount;
                 this.metricCheckRule = model.metricCheckRule;
@@ -688,7 +824,15 @@ public class ListAddonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the add-on is installed by default.</p>
+             * <p>The policy for binding entities in this environment. This is used to determine the Alibaba Cloud service corresponding to the add-on, and whether to integrate by entity group or single entity.</p>
+             */
+            public Builder bindEntity(BindEntity bindEntity) {
+                this.bindEntity = bindEntity;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to install the add-on by default.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -710,7 +854,7 @@ public class ListAddonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metric check rule.</p>
+             * <p>The metric check rules.</p>
              */
             public Builder metricCheckRule(MetricCheckRule metricCheckRule) {
                 this.metricCheckRule = metricCheckRule;
@@ -718,7 +862,7 @@ public class ListAddonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to trigger the pod restart process immediately after the plug-in is installed during integration.</p>
+             * <p>Specifies whether to initiate a pod restart guide immediately after the plug-in is installed during integration.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -893,7 +1037,7 @@ public class ListAddonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of dependencies for the integration component.</p>
+             * <p>The list of dependencies for the add-on.</p>
              */
             public Builder dependencies(Dependencies dependencies) {
                 this.dependencies = dependencies;
@@ -1179,7 +1323,7 @@ public class ListAddonsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alias of the integration component.</p>
+             * <p>The alias of the add-on.</p>
              * 
              * <strong>example:</strong>
              * <p>resume_vector_alias</p>
@@ -1190,7 +1334,7 @@ public class ListAddonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of categories for the integration component.</p>
+             * <p>The list of tags for the add-on.</p>
              */
             public Builder categories(java.util.List<String> categories) {
                 this.categories = categories;
@@ -1225,7 +1369,7 @@ public class ListAddonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the icon.</p>
+             * <p>The icon URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://xxxxxxx">http://xxxxxxx</a></p>
@@ -1255,7 +1399,7 @@ public class ListAddonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the latest release. The time follows the ISO 8601 standard and includes a UTC identifier or time zone offset.</p>
+             * <p>The latest creation time. The time follows the ISO 8601 standard and includes a UTC identifier or time zone offset.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-09-03T03:15:56Z</p>
@@ -1266,7 +1410,7 @@ public class ListAddonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the integration component.</p>
+             * <p>The name of the add-on.</p>
              * 
              * <strong>example:</strong>
              * <p>rum_api_dashboard_explorer_link_metric_set</p>
@@ -1288,7 +1432,7 @@ public class ListAddonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The component scenario.</p>
+             * <p>The add-on scenario.</p>
              * 
              * <strong>example:</strong>
              * <p>middleware</p>
@@ -1299,7 +1443,7 @@ public class ListAddonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The component version.</p>
+             * <p>The add-on version.</p>
              * 
              * <strong>example:</strong>
              * <p>1.2.32</p>
@@ -1310,7 +1454,7 @@ public class ListAddonsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display weight of the integration component.</p>
+             * <p>The display weight of the add-on.</p>
              * 
              * <strong>example:</strong>
              * <p>99</p>

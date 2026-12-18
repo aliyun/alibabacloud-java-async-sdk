@@ -138,7 +138,7 @@ public class ListAddonsRequest extends Request {
         }
 
         /**
-         * <p>The locale. Valid values: zh and en. Default value: zh.</p>
+         * <p>The language. Valid values: zh and en. Default value: zh.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>
@@ -162,7 +162,7 @@ public class ListAddonsRequest extends Request {
         }
 
         /**
-         * <p>The category filter.</p>
+         * <p>The tag filter.</p>
          * 
          * <strong>example:</strong>
          * <p>database</p>
@@ -174,7 +174,7 @@ public class ListAddonsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to use regular expression matching for the query field. Default value: false.</p>
+         * <p>Specifies whether to use regular expression matching for query fields. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -186,7 +186,7 @@ public class ListAddonsRequest extends Request {
         }
 
         /**
-         * <p>The search keyword. You can search by add-on name, description, or keyword.</p>
+         * <p>The add-on name, description, or keyword used for the query.</p>
          * 
          * <strong>example:</strong>
          * <p>105095</p>
