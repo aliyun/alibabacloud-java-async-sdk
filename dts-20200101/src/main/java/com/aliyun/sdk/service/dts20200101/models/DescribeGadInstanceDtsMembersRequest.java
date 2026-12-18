@@ -101,7 +101,7 @@ public class DescribeGadInstanceDtsMembersRequest extends Request {
         } 
 
         /**
-         * <p>The instance ID of the active-active instance group.</p>
+         * <p>The instance ID of the GAD instance group.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-bp1i99e8l7913****</p>

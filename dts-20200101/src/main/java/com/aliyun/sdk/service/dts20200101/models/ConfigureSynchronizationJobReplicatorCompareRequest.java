@@ -158,7 +158,7 @@ public class ConfigureSynchronizationJobReplicatorCompareRequest extends Request
         } 
 
         /**
-         * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.</p>
+         * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will soon be deprecated.</p>
          * 
          * <strong>example:</strong>
          * <p>12323344****</p>
@@ -170,7 +170,7 @@ public class ConfigureSynchronizationJobReplicatorCompareRequest extends Request
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>Ensures the idempotence of the request. You can generate the value from your client and make sure that the value is unique across different requests. The <strong>ClientToken</strong> value can contain only ASCII characters and cannot exceed 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>0c593ea1-3bea-11e9-b96b-88e9fe63****</p>
@@ -191,7 +191,7 @@ public class ConfigureSynchronizationJobReplicatorCompareRequest extends Request
         }
 
         /**
-         * <p>The region ID. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
+         * <p>The region ID. Specify this parameter to indicate the region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -217,8 +217,8 @@ public class ConfigureSynchronizationJobReplicatorCompareRequest extends Request
         /**
          * <p>The synchronization direction. Valid values:</p>
          * <ul>
-         * <li><strong>Forward</strong>: forward synchronization.</li>
-         * <li><strong>Reverse</strong>: reverse synchronization.</li>
+         * <li><strong>Forward</strong>: Forward.</li>
+         * <li><strong>Reverse</strong>: Reverse.</li>
          * </ul>
          * <blockquote>
          * <ul>
@@ -239,7 +239,7 @@ public class ConfigureSynchronizationJobReplicatorCompareRequest extends Request
         }
 
         /**
-         * <p>The ID of the data synchronization instance. You can call the <a href="https://help.aliyun.com/document_detail/49454.html">DescribeSynchronizationJobs</a> operation to query the instance ID.</p>
+         * <p>Instance ID of the data synchronization instance. You can query instance ID by calling the <a href="https://help.aliyun.com/document_detail/49454.html">DescribeSynchronizationJobs</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -252,10 +252,10 @@ public class ConfigureSynchronizationJobReplicatorCompareRequest extends Request
         }
 
         /**
-         * <p>Specifies whether to enable the full-image matching switch. Valid values:</p>
+         * <p>The full-image matching switch. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: enabled.</li>
-         * <li><strong>false</strong>: disabled.</li>
+         * <li><strong>true</strong>: Enabled.</li>
+         * <li><strong>false</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

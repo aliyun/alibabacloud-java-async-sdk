@@ -211,7 +211,7 @@ public class DescribeSynchronizationJobStatusListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of synchronization job statuses.</p>
+         * <p>The status list of synchronization jobs.</p>
          */
         public Builder synchronizationJobListStatusList(java.util.List<SynchronizationJobListStatusList> synchronizationJobListStatusList) {
             this.synchronizationJobListStatusList = synchronizationJobListStatusList;
@@ -303,7 +303,7 @@ public class DescribeSynchronizationJobStatusListResponseBody extends TeaModel {
             /**
              * <p>The timestamp when the latest data record is synchronized. The value is a UNIX timestamp.</p>
              * <blockquote>
-             * <p>You can use a search engine to find a UNIX timestamp conversion tool.</p>
+             * <p>You can use a search engine to obtain a UNIX timestamp converter.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -315,18 +315,18 @@ public class DescribeSynchronizationJobStatusListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The synchronization status of the synchronization instance in the specified direction. Valid values:</p>
+             * <p>The synchronization status of the instance in the specified direction. Valid values:</p>
              * <ul>
-             * <li><strong>NotStarted</strong>: Not started.</li>
-             * <li><strong>Prechecking</strong>: Prechecking.</li>
-             * <li><strong>PrecheckFailed</strong>: Precheck failed.</li>
-             * <li><strong>Initializing</strong>: Initial synchronization.</li>
-             * <li><strong>InitializeFailed</strong>: Initial synchronization failed.</li>
-             * <li><strong>Synchronizing</strong>: Synchronizing.</li>
-             * <li><strong>Failed</strong>: Failed.</li>
-             * <li><strong>Suspending</strong>: Suspending.</li>
-             * <li><strong>Modifying</strong>: Modifying synchronization objects.</li>
-             * <li><strong>Finished</strong>: Finished.</li>
+             * <li><strong>NotStarted</strong>: not started</li>
+             * <li><strong>Prechecking</strong>: prechecking</li>
+             * <li><strong>PrecheckFailed</strong>: precheck failed</li>
+             * <li><strong>Initializing</strong>: initial synchronization</li>
+             * <li><strong>InitializeFailed</strong>: initial synchronization failed</li>
+             * <li><strong>Synchronizing</strong>: synchronizing</li>
+             * <li><strong>Failed</strong>: failed</li>
+             * <li><strong>Suspending</strong>: paused</li>
+             * <li><strong>Modifying</strong>: modifying synchronization objects</li>
+             * <li><strong>Finished</strong>: completed</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -340,8 +340,8 @@ public class DescribeSynchronizationJobStatusListResponseBody extends TeaModel {
             /**
              * <p>The synchronization direction. Valid values:</p>
              * <ul>
-             * <li><strong>Forward</strong>: Forward.</li>
-             * <li><strong>Reverse</strong>: Reverse.</li>
+             * <li><strong>Forward</strong>: forward</li>
+             * <li><strong>Reverse</strong>: reverse</li>
              * </ul>
              * 
              * <strong>example:</strong>

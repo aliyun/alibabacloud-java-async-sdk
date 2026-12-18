@@ -274,7 +274,7 @@ public class WhiteIpListRequest extends Request {
          * <p>The Alibaba Cloud account ID of the destination.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>1234567890123456</p>
          */
         public Builder destAliyunUid(String destAliyunUid) {
             this.putQueryParameter("DestAliyunUid", destAliyunUid);
@@ -286,7 +286,7 @@ public class WhiteIpListRequest extends Request {
          * <p>The ID of the primary vSwitch for the destination VPC NAT gateway.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>vsw-example1234567890</p>
          */
         public Builder destPrimaryVswId(String destPrimaryVswId) {
             this.putQueryParameter("DestPrimaryVswId", destPrimaryVswId);
@@ -310,7 +310,7 @@ public class WhiteIpListRequest extends Request {
          * <p>The ID of the secondary vSwitch for the destination VPC NAT gateway.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>vsw-example1234567890</p>
          */
         public Builder destSecondaryVswId(String destSecondaryVswId) {
             this.putQueryParameter("DestSecondaryVswId", destSecondaryVswId);
@@ -322,7 +322,7 @@ public class WhiteIpListRequest extends Request {
          * <p>The ID of the destination VPC.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>vpc-example1234567890</p>
          */
         public Builder destVpcId(String destVpcId) {
             this.putQueryParameter("DestVpcId", destVpcId);
@@ -331,14 +331,14 @@ public class WhiteIpListRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the destination instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
+         * <p>The region ID of the destination instance. For more details, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
          * <blockquote>
          * <ul>
-         * <li>If the destination instance is a self-managed database or a third-party cloud database that has a public IP address, you can specify <strong>cn-hangzhou</strong> or the ID of the region that is geographically closest to the database.</li>
+         * <li>If the destination instance is a self-managed database or a third-party ApsaraDB that has a public IP address, you can set this parameter to <strong>cn-hangzhou</strong> or the ID of the area that is geographically closest to the database.</li>
          * </ul>
          * </blockquote>
          * <ul>
-         * <li>This parameter is required when the DTS task is a data migration or data synchronization task.</li>
+         * <li>This parameter is required when the DTS task is a migration or synchronization task.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -351,9 +351,9 @@ public class WhiteIpListRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the source instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
+         * <p>The region ID of the source instance. For more details, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
          * <blockquote>
-         * <p>If the source instance is a self-managed database or a third-party cloud database that has a public IP address, you can specify <strong>cn-hangzhou</strong> or the ID of the region that is geographically closest to the database.</p>
+         * <p>If the source instance is a self-managed database or a third-party ApsaraDB that has a public IP address, you can set this parameter to <strong>cn-hangzhou</strong> or the ID of the area that is geographically closest to the database.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -406,7 +406,7 @@ public class WhiteIpListRequest extends Request {
          * <p>The ID of the primary vSwitch for the source VPC NAT gateway.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>vsw-example1234567890</p>
          */
         public Builder srcPrimaryVswId(String srcPrimaryVswId) {
             this.putQueryParameter("SrcPrimaryVswId", srcPrimaryVswId);
@@ -430,7 +430,7 @@ public class WhiteIpListRequest extends Request {
          * <p>The ID of the secondary vSwitch for the source VPC NAT gateway.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>vsw-example1234567890</p>
          */
         public Builder srcSecondaryVswId(String srcSecondaryVswId) {
             this.putQueryParameter("SrcSecondaryVswId", srcSecondaryVswId);
@@ -442,7 +442,7 @@ public class WhiteIpListRequest extends Request {
          * <p>The ID of the source VPC.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>vpc-example1234567890</p>
          */
         public Builder srcVpcId(String srcVpcId) {
             this.putQueryParameter("SrcVpcId", srcVpcId);
@@ -451,10 +451,10 @@ public class WhiteIpListRequest extends Request {
         }
 
         /**
-         * <p>The connection method of the self-managed database or third-party cloud database. Valid values:</p>
+         * <p>The connection method of the self-managed database or third-party ApsaraDB. Valid values:</p>
          * <ul>
-         * <li><strong>internet</strong>: connected over the Internet.</li>
-         * <li><strong>vpc</strong>: connected over an Express Connect circuit, a VPN gateway, or a Smart Access Gateway (SAG).</li>
+         * <li><strong>internet</strong>: Internet.</li>
+         * <li><strong>vpc</strong>: Express Connect, VPN gateway, or Smart Access Gateway.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -468,10 +468,10 @@ public class WhiteIpListRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the task is a zero-ETL task. Valid values:</p>
+         * <p>Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes.</li>
-         * <li><strong>false</strong>: no.</li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>

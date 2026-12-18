@@ -282,9 +282,9 @@ public class CreateGadInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic error message, which is used to replace the %s placeholder in the error message of the ErrMessage response parameter.</p>
+         * <p>The dynamic error message, which is used to replace the %s placeholder in the error message returned in the ErrMessage parameter.</p>
          * <blockquote>
-         * <p>If ErrMessage returns The Value of Input Parameter %s is not valid and DynamicMessage returns JobId, the JobId request parameter is invalid.</p>
+         * <p>If the ErrMessage parameter returns &quot;The Value of Input Parameter %s is not valid&quot; and the DynamicMessage parameter returns &quot;JobId&quot;, the JobId request parameter is invalid.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -296,7 +296,7 @@ public class CreateGadInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned when the call fails.</p>
+         * <p>The error code returned if the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>InternalError</p>
@@ -307,7 +307,7 @@ public class CreateGadInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned when the call fails.</p>
+         * <p>The error message returned if the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The request processing has failed due to some unknown error.</p>
@@ -395,7 +395,7 @@ public class CreateGadInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-aek3d****4mxya</p>
@@ -417,10 +417,10 @@ public class CreateGadInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
+         * <li><strong>false</strong>: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>

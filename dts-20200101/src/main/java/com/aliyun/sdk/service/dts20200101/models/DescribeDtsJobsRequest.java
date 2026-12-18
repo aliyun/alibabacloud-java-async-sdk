@@ -395,7 +395,7 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>The type of the source database instance.</p>
+         * <p>The type of the destination database instance.</p>
          * 
          * <strong>example:</strong>
          * <p>RDS</p>
@@ -407,10 +407,10 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>The environment label of the DTS instance. Valid values:</p>
+         * <p>The environment tag of the DTS instance. Valid values:</p>
          * <ul>
-         * <li><strong>normal</strong>: normal</li>
-         * <li><strong>online</strong>: online</li>
+         * <li><strong>normal</strong>: Normal.</li>
+         * <li><strong>online</strong>: Online.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -440,8 +440,13 @@ public class DescribeDtsJobsRequest extends Request {
         /**
          * <p>The ID of the data migration, data synchronization, or change tracking task.</p>
          * <blockquote>
-         * <p>Separate multiple task IDs with commas (,). Make sure that the <strong>JobType</strong> parameter is set as expected.</p>
+         * <ul>
+         * <li>Separate multiple task IDs with commas (,). Make sure that the <strong>JobType</strong> parameter is set as expected.</li>
+         * </ul>
          * </blockquote>
+         * <ul>
+         * <li>This parameter does not fully support exact filtering by DtsJobId. To query the details of a single task by DtsJobId, call the <a href="https://help.aliyun.com/document_detail/208925.html">DescribeDtsJobDetail</a> operation.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>qa110wq5r93hb49</p>
@@ -453,9 +458,9 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>The DTS task ID.</p>
+         * <p>The ID of the DTS task.</p>
          * <blockquote>
-         * <p>In most cases, you do not need to set this parameter.</p>
+         * <p>Generally, you do not need to specify this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -468,7 +473,7 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the source or destination database instance that corresponds to the <strong>InstanceType</strong> request parameter.</p>
+         * <p>The ID of the source or destination database instance corresponding to the <strong>InstanceType</strong> request parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-bp1966yuut4w3****</p>
@@ -494,9 +499,9 @@ public class DescribeDtsJobsRequest extends Request {
         /**
          * <p>The task type of the DTS instance. Valid values:</p>
          * <ul>
-         * <li><strong>MIGRATION</strong>: data migration (default).</li>
-         * <li><strong>SYNC</strong>: data synchronization.</li>
-         * <li><strong>SUBSCRIBE</strong>: change tracking.</li>
+         * <li><strong>MIGRATION</strong>: Data migration (default).</li>
+         * <li><strong>SYNC</strong>: Data synchronization.</li>
+         * <li><strong>SUBSCRIBE</strong>: Change tracking.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -509,14 +514,14 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>The sort criterion when the response contains multiple DTS instances. Valid values:</p>
+         * <p>Specifies the sorting basis for the instances when the response contains multiple DTS instances. Valid values:</p>
          * <ul>
-         * <li><strong>CreateTime</strong>: sorts by task creation time.</li>
-         * <li><strong>FinishTime</strong>: sorts by task completion time.</li>
-         * <li><strong>duLimit</strong> (dedicated cluster tasks): sorts by the upper limit of DU usage for DTS tasks. This value is supported only for dedicated clusters.</li>
+         * <li><strong>CreateTime</strong>: Sorts by the creation time of the tasks.</li>
+         * <li><strong>FinishTime</strong>: Sorts by the completion time of the tasks.</li>
+         * <li><strong>duLimit</strong> (dedicated cluster tasks): Sorts by the upper limit of DUs used by the DTS tasks. This value is supported only for dedicated clusters.</li>
          * </ul>
          * <blockquote>
-         * <p>You can also specify <strong>OrderDirection</strong> to set the sort order to ascending or descending.</p>
+         * <p>You can also specify the <strong>OrderDirection</strong> parameter to set the sort order to ascending or descending.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -529,10 +534,10 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>The sort order of instances. Valid values:</p>
+         * <p>Specifies the sort order of the instances. Valid values:</p>
          * <ul>
-         * <li><strong>ASC</strong>: ascending order. This is the default value.</li>
-         * <li><strong>DESC</strong>: descending order.</li>
+         * <li><strong>ASC</strong>: Ascending order.</li>
+         * <li><strong>DESC</strong>: Descending order (default).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -554,7 +559,7 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: <strong>1</strong>.</p>
+         * <p>The page number. The value must be greater than <strong>0</strong> and cannot exceed the maximum value of the Integer data type. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -566,7 +571,7 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>The number of records per page. Valid values: <strong>10</strong>, <strong>20</strong>, and <strong>30</strong>. Default value: <strong>20</strong>. Maximum value: <strong>30</strong>.</p>
+         * <p>The number of entries per page. Valid values: <strong>10</strong>, <strong>20</strong>, and <strong>30</strong>. Default value: <strong>20</strong>. Maximum value: <strong>30</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -580,7 +585,7 @@ public class DescribeDtsJobsRequest extends Request {
         /**
          * <p>The specific content of the query condition.</p>
          * <blockquote>
-         * <p>Specify <strong>Type</strong> in advance to define the query condition.</p>
+         * <p>You must specify the <strong>Type</strong> parameter in advance to define the query condition.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -593,7 +598,7 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>The region in which the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">List of supported regions</a>.</p>
+         * <p>The region where the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -605,10 +610,10 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>Deprecated parameter.</p>
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated.</p>
          * 
          * <strong>example:</strong>
-         * <p>无</p>
+         * <p>None</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
@@ -617,7 +622,7 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmzawhxxc****</p>
@@ -629,7 +634,7 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>The type of the destination database instance.</p>
+         * <p>The type of the source database instance.</p>
          * 
          * <strong>example:</strong>
          * <p>RDS</p>
@@ -641,56 +646,56 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>The instance status of the DTS instance. Valid values:</p>
-         * <p>Data migration task statuses:</p>
+         * <p>The status of the DTS instance. Valid values:</p>
+         * <p>Status of a data migration task:</p>
          * <ul>
-         * <li><strong>NotStarted</strong>: not started.</li>
-         * <li><strong>Prechecking</strong>: running a precheck.</li>
-         * <li><strong>PrecheckFailed</strong>: precheck failed.</li>
-         * <li><strong>PreCheckPass</strong>: precheck passed.</li>
-         * <li><strong>NotConfigured</strong>: not configured.</li>
-         * <li><strong>Migrating</strong>: migrating.</li>
-         * <li><strong>Suspending</strong>: paused.</li>
-         * <li><strong>MigrationFailed</strong>: migration failed.</li>
-         * <li><strong>Finished</strong>: completed.</li>
-         * <li><strong>Retrying</strong>: retrying.</li>
-         * <li><strong>Upgrade</strong>: upgrading.</li>
-         * <li><strong>Locked</strong>: locked.</li>
-         * <li><strong>Downgrade</strong>: downgrading.</li>
+         * <li><strong>NotStarted</strong>: Not started.</li>
+         * <li><strong>Prechecking</strong>: Prechecking.</li>
+         * <li><strong>PrecheckFailed</strong>: Precheck failed.</li>
+         * <li><strong>PreCheckPass</strong>: Precheck passed.</li>
+         * <li><strong>NotConfigured</strong>: Not configured.</li>
+         * <li><strong>Migrating</strong>: Migrating.</li>
+         * <li><strong>Suspending</strong>: Suspending.</li>
+         * <li><strong>MigrationFailed</strong>: Migration failed.</li>
+         * <li><strong>Finished</strong>: Completed.</li>
+         * <li><strong>Retrying</strong>: Retrying.</li>
+         * <li><strong>Upgrade</strong>: Upgrading.</li>
+         * <li><strong>Locked</strong>: Locked.</li>
+         * <li><strong>Downgrade</strong>: Downgrading.</li>
          * </ul>
-         * <p>Data synchronization task statuses:</p>
+         * <p>Status of a data synchronization task:</p>
          * <ul>
-         * <li><strong>NotStarted</strong>: not started.</li>
-         * <li><strong>Prechecking</strong>: running a precheck.</li>
-         * <li><strong>PrecheckFailed</strong>: precheck failed.</li>
-         * <li><strong>PreCheckPass</strong>: precheck passed.</li>
-         * <li><strong>NotConfigured</strong>: not configured.</li>
-         * <li><strong>Initializing</strong>: performing initial synchronization.</li>
-         * <li><strong>InitializeFailed</strong>: initial synchronization failed.</li>
-         * <li><strong>Synchronizing</strong>: synchronizing.</li>
-         * <li><strong>Failed</strong>: synchronization failed.</li>
-         * <li><strong>Suspending</strong>: paused.</li>
-         * <li><strong>Modifying</strong>: modifying synchronization objects.</li>
-         * <li><strong>Finished</strong>: completed.</li>
-         * <li><strong>Retrying</strong>: retrying.</li>
-         * <li><strong>Upgrade</strong>: upgrading.</li>
-         * <li><strong>Locked</strong>: locked.</li>
-         * <li><strong>Downgrade</strong>: downgrading.</li>
+         * <li><strong>NotStarted</strong>: Not started.</li>
+         * <li><strong>Prechecking</strong>: Prechecking.</li>
+         * <li><strong>PrecheckFailed</strong>: Precheck failed.</li>
+         * <li><strong>PreCheckPass</strong>: Precheck passed.</li>
+         * <li><strong>NotConfigured</strong>: Not configured.</li>
+         * <li><strong>Initializing</strong>: Initial synchronization in progress.</li>
+         * <li><strong>InitializeFailed</strong>: Initial synchronization failed.</li>
+         * <li><strong>Synchronizing</strong>: Synchronizing.</li>
+         * <li><strong>Failed</strong>: Synchronization failed.</li>
+         * <li><strong>Suspending</strong>: Suspending.</li>
+         * <li><strong>Modifying</strong>: Modifying synchronization objects.</li>
+         * <li><strong>Finished</strong>: Completed.</li>
+         * <li><strong>Retrying</strong>: Retrying.</li>
+         * <li><strong>Upgrade</strong>: Upgrading.</li>
+         * <li><strong>Locked</strong>: Locked.</li>
+         * <li><strong>Downgrade</strong>: Downgrading.</li>
          * </ul>
-         * <p>Change tracking task statuses:</p>
+         * <p>Status of a change tracking task:</p>
          * <ul>
-         * <li><strong>NotConfigured</strong>: not configured.</li>
-         * <li><strong>NotStarted</strong>: not started.</li>
-         * <li><strong>Prechecking</strong>: running a precheck.</li>
-         * <li><strong>PrecheckFailed</strong>: precheck failed.</li>
-         * <li><strong>PreCheckPass</strong>: precheck passed.</li>
-         * <li><strong>Starting</strong>: starting.</li>
-         * <li><strong>Normal</strong>: normal.</li>
-         * <li><strong>Retrying</strong>: retrying.</li>
-         * <li><strong>Abnormal</strong>: abnormal.</li>
-         * <li><strong>Upgrade</strong>: upgrading.</li>
-         * <li><strong>Locked</strong>: locked.</li>
-         * <li><strong>Downgrade</strong>: downgrading.</li>
+         * <li><strong>NotConfigured</strong>: Not configured.</li>
+         * <li><strong>NotStarted</strong>: Not started.</li>
+         * <li><strong>Prechecking</strong>: Prechecking.</li>
+         * <li><strong>PrecheckFailed</strong>: Precheck failed.</li>
+         * <li><strong>PreCheckPass</strong>: Precheck passed.</li>
+         * <li><strong>Starting</strong>: Starting.</li>
+         * <li><strong>Normal</strong>: Normal.</li>
+         * <li><strong>Retrying</strong>: Retrying.</li>
+         * <li><strong>Abnormal</strong>: Abnormal.</li>
+         * <li><strong>Upgrade</strong>: Upgrading.</li>
+         * <li><strong>Locked</strong>: Locked.</li>
+         * <li><strong>Downgrade</strong>: Downgrading.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -703,13 +708,13 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>The tag-based search condition in JSON format.</p>
+         * <p>The tag search condition in JSON format.</p>
          * <blockquote>
-         * <p>You can call the <strong>ListTagResources</strong> operation to query tag keys and values.</p>
+         * <p>You can call the <strong>ListTagResources</strong> operation to query the keys and values of tags.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>[     {         \&quot;key\&quot;: \&quot;testK\&quot;,         \&quot;value\&quot;: \&quot;testV\&quot;     }  ]</p>
+         * <p>[     {         &quot;key&quot;: &quot;testK&quot;,         &quot;value&quot;: &quot;testV&quot;     }  ]</p>
          */
         public Builder tags(String tags) {
             this.putQueryParameter("Tags", tags);
@@ -718,15 +723,15 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>The conditional query parameter. Valid values:</p>
+         * <p>Specifies the query condition. Valid values:</p>
          * <ul>
          * <li><strong>instance</strong>: queries by DTS instance ID.</li>
          * <li><strong>name</strong>: queries by DTS instance name. Fuzzy match is supported.</li>
-         * <li><strong>srcRds</strong>: queries by the ID of the source instance (ApsaraDB RDS).</li>
-         * <li><strong>rds</strong>: queries by the ID of the destination instance (ApsaraDB RDS).</li>
+         * <li><strong>srcRds</strong>: queries by the ID of the source RDS instance.</li>
+         * <li><strong>rds</strong>: queries by the ID of the destination RDS instance.</li>
          * </ul>
          * <blockquote>
-         * <p>Specify the <strong>Params</strong> parameter to provide the specific content of the query condition.</p>
+         * <p>You must specify the <strong>Params</strong> parameter to define the specific content of the query condition.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -739,10 +744,10 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to exclude task objects from the response (not return the <strong>DbObject</strong> parameter). Valid values:</p>
+         * <p>Specifies whether to exclude task objects from the response parameters (the <strong>DbObject</strong> parameter is not returned). Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: excludes <strong>DbObject</strong> from the response.</li>
-         * <li><strong>false</strong>: includes <strong>DbObject</strong> in the response, which can improve the response speed.</li>
+         * <li><strong>true</strong>: Yes. The <strong>DbObject</strong> parameter is not included in the response.</li>
+         * <li><strong>false</strong>: No. The <strong>DbObject</strong> parameter is included in the response, which can improve the response speed of the operation.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -755,7 +760,7 @@ public class DescribeDtsJobsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:</p>
+         * <p>Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:</p>
          * <ul>
          * <li><strong>false</strong>: No.</li>
          * <li><strong>true</strong>: Yes.</li>

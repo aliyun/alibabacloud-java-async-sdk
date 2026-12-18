@@ -134,7 +134,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>You can preconfigure settings in the console as needed and then preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</p>
+     * <p>You can preconfigure settings in the console as needed and preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</p>
      * </blockquote>
      * 
      * @param request the request parameters of ConfigureSubscription  ConfigureSubscriptionRequest
@@ -201,7 +201,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <p>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/49446.html">CreateSynchronizationJob</a> operation to create a data synchronization instance.</p>
      * <blockquote>
      * <ul>
-     * <li>After this operation is called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to start the instance.</li>
+     * <li>After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to start the instance.</li>
      * </ul>
      * </blockquote>
      * <ul>
@@ -355,9 +355,9 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of the cloud database DTS product.
+     * <li>Before you invoke this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of the Data Transmission Service (DTS) database.
      * &lt;props=&quot;intl&quot;&gt;</li>
-     * <li>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/product/data-transmission-service/pricing">pricing</a> of the cloud database DTS product.</li>
+     * <li>Before you invoke this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/product/data-transmission-service/pricing">pricing</a> of the Data Transmission Service (DTS) database.</li>
      * <li>For nodes in a dedicated cluster, you must configure the node before you purchase the instance. You can invoke the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to configure the node.</li>
      * </ul>
      * 
@@ -419,11 +419,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Data Transmission Service (DTS) currently supports the following monitoring metrics: <strong>latency</strong>, <strong>migration status</strong>, and <strong>full run duration</strong>:</p>
+     * <p>DTS currently supports the following monitoring metrics: <strong>latency</strong>, <strong>migration status</strong>, and <strong>full migration duration</strong>:</p>
      * <ul>
-     * <li><strong>Latency</strong>: Monitors the latency of incremental data migration. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds.</li>
-     * <li><strong>Migration status</strong>: Monitors the status of the task. An alert is triggered when the task status is <strong>Abnormal</strong> or <strong>Recovered</strong>.</li>
-     * <li><strong>Full run duration</strong>: Monitors the duration of the full run. An alert is triggered when the duration exceeds the specified threshold in hours.</li>
+     * <li><strong>Latency</strong>: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.</li>
+     * <li><strong>Migration status</strong>: Monitors the status of the task. If the task status is <strong>Abnormal</strong> or <strong>Recovered</strong>, the alert rule is triggered.</li>
+     * <li><strong>Full migration duration</strong>: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateJobMonitorRule  CreateJobMonitorRuleRequest
@@ -936,7 +936,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This operation has a limit on the number of calls. Calls that exceed the limit are rejected.</p>
+     * <p>This API operation has a limit on the number of calls. Calls that exceed the limit are rejected.</p>
      * <ul>
      * <li>The cumulative call threshold for a single region is 200 calls per second.</li>
      * <li>The call threshold for a single account in a single region is 20 calls per second.</li>
@@ -997,10 +997,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This operation has limits on the number of calls. Calls that exceed the limits are rejected.</p>
+     * <p>This operation is subject to rate limits. Calls that exceed the limits are rejected.</p>
      * <ul>
-     * <li>The cumulative threshold for calls allowed in a single region is 160 calls per second.</li>
-     * <li>The threshold for calls allowed per account in a single region is 40 calls per second.</li>
+     * <li>The overall rate limit for a single region is 160 calls per second.</li>
+     * <li>The rate limit for a single account in a single region is 40 calls per second.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeDtsJobDetail  DescribeDtsJobDetailRequest
@@ -1022,10 +1022,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This operation has rate limits. Calls that exceed the limits are rejected.</p>
+     * <p>This operation has a limit on the number of calls. Calls that exceed the limit are rejected.</p>
      * <ul>
-     * <li>The cumulative threshold for calls in a single region is 200 calls per second.</li>
-     * <li>The threshold for calls by a single account in a single region is 20 calls per second.</li>
+     * <li>The cumulative threshold for a single region is 200 calls per second.</li>
+     * <li>The threshold for a single account in a single region is 20 calls per second.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeDtsJobs  DescribeDtsJobsRequest
@@ -1220,6 +1220,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<DescribeJobMonitorRuleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DescribeJobPerformance  DescribeJobPerformanceRequest
+     * @return DescribeJobPerformanceResponse
+     */
+    @Override
+    public CompletableFuture<DescribeJobPerformanceResponse> describeJobPerformance(DescribeJobPerformanceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeJobPerformance").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeJobPerformanceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeJobPerformanceResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1950,7 +1968,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>You can preconfigure settings in the console as needed and preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</p>
+     * <p>You can preconfigure settings in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</p>
      * </blockquote>
      * 
      * @param request the request parameters of ModifySubscription  ModifySubscriptionRequest
@@ -2086,7 +2104,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>After you clear the configuration of a data synchronization task, the original synchronization task is released. To start the task again, you must call the <strong>ConfigureSynchronizationJob</strong> operation to reconfigure the synchronization task.</p>
+     * <p>After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the <strong>ConfigureSynchronizationJob</strong> operation to reconfigure the synchronization task.</p>
      * </blockquote>
      * 
      * @param request the request parameters of ResetSynchronizationJob  ResetSynchronizationJobRequest
@@ -2537,7 +2555,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>If the source of a DTS instance is Redis 6.0 and incremental data updates exist, do not perform an upgrade. Otherwise, the DTS instance may fail and cannot be recovered. You must reconfigure the instance after a failure.</li>
+     * <li>If the source of the DTS instance is Redis 6.0 and incremental data updates exist, do not perform the upgrade operation. Otherwise, the DTS instance may fail and cannot be recovered. If the instance fails, you must reconfigure it.</li>
      * </ul>
      * 
      * @param request the request parameters of TransferInstanceClass  TransferInstanceClassRequest
@@ -2559,13 +2577,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS).
-     * &lt;props=&quot;intl&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS).</p>
+     * <p>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS) before you call this operation.
+     * &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS) before you call this operation.</p>
      * <ul>
-     * <li>To prevent resource waste, confirm the billing method change before you proceed.</li>
-     * <li>Data migration instances support only the pay-as-you-go billing method and do not require billing method changes.
+     * <li>To avoid resource waste, confirm the operation before you change the billing method of an instance.</li>
+     * <li>Data migration instances support only the pay-as-you-go billing method and do not require a billing method change.
      * &lt;props=&quot;china&quot;&gt;</li>
-     * <li>Serverless instances do not support billing method changes.</li>
+     * <li>You cannot change the billing method of serverless instances.</li>
      * </ul>
      * 
      * @param request the request parameters of TransferPayType  TransferPayTypeRequest
@@ -2639,8 +2657,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;If the <strong>source or destination instance</strong> is a <strong>self-managed database</strong> or a <strong>third-party cloud database</strong>, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see <a href="https://help.aliyun.com/document_detail/84900.html">IP address whitelist required when you migrate, synchronize, or subscribe to a local database</a>.
-     * &lt;props=&quot;intl&quot;&gt;If the <strong>source or destination instance</strong> is a <strong>self-managed database</strong> or a <strong>third-party cloud database</strong>, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see <a href="https://help.aliyun.com/document_detail/176627.html">Add the CIDR blocks of DTS servers to the IP address whitelist of a self-managed database</a>.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;If the <strong>source or destination instance</strong> is a <strong>self-managed database</strong> or a <strong>third-party ApsaraDB</strong>, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see <a href="https://help.aliyun.com/document_detail/84900.html">IP whitelists to add for migration, synchronization, or to subscribe to a self-managed database</a>.
+     * &lt;props=&quot;intl&quot;&gt;If the <strong>source or destination instance</strong> is a <strong>self-managed database</strong> or a <strong>third-party ApsaraDB</strong>, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see <a href="https://help.aliyun.com/document_detail/176627.html">Add the CIDR blocks of DTS servers to the IP whitelist of a self-managed database</a>.</p>
      * <blockquote>
      * <p>If the <strong>source or destination database</strong> is an <strong>Alibaba Cloud database instance</strong> (such as ApsaraDB RDS or MongoDB) or a <strong>self-managed database on an ECS instance</strong>, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you configure the source or destination instance information and click <strong>Authorize Whitelist and Proceed to Next Step</strong>. You do not need to manually add the IP addresses.</p>
      * </blockquote>

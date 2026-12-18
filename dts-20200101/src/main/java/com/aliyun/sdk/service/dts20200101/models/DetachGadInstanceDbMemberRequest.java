@@ -160,7 +160,7 @@ public class DetachGadInstanceDbMemberRequest extends Request {
         }
 
         /**
-         * <p>The instance ID of the secondary role.</p>
+         * <p>The instance ID of the secondary instance.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-sdfghjk****</p>

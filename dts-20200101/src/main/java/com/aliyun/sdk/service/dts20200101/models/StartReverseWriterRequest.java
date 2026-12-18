@@ -142,7 +142,7 @@ public class StartReverseWriterRequest extends Request {
          * <p>The resource group ID. This is a global parameter and does not need to be passed in for this operation.</p>
          * 
          * <strong>example:</strong>
-         * <p>资源组ID，全局参数，当前API无需传入。</p>
+         * <p>The ID of the resource group. This is a global parameter and does not need to be specified for the current API.</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("ResourceGroupId", resourceGroupId);

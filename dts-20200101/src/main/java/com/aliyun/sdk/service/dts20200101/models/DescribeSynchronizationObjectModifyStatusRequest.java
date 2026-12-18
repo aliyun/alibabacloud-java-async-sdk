@@ -130,7 +130,7 @@ public class DescribeSynchronizationObjectModifyStatusRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be discontinued.</p>
+         * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.</p>
          * 
          * <strong>example:</strong>
          * <p>12323344****</p>
@@ -142,7 +142,7 @@ public class DescribeSynchronizationObjectModifyStatusRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. <strong>ClientToken</strong> can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>Ensures the idempotence of the request. You can generate the value on your client. Make sure that the value is unique across different requests. <strong>ClientToken</strong> supports only ASCII characters and can be up to 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>0c593ea1-3bea-11e9-b96b-88e9fe63****</p>
@@ -175,7 +175,7 @@ public class DescribeSynchronizationObjectModifyStatusRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmzawhxxc****</p>
@@ -187,7 +187,7 @@ public class DescribeSynchronizationObjectModifyStatusRequest extends Request {
         }
 
         /**
-         * <p>The task ID, which is returned when you call the <a href="https://help.aliyun.com/document_detail/49451.html">ModifySynchronizationObject</a> operation to modify synchronization objects.</p>
+         * <p>The task ID. This value is returned when you call the <a href="https://help.aliyun.com/document_detail/49451.html">ModifySynchronizationObject</a> operation to modify synchronization objects.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

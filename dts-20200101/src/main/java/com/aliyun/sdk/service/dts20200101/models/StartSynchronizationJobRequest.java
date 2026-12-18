@@ -130,7 +130,7 @@ public class StartSynchronizationJobRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.</p>
+         * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.</p>
          * 
          * <strong>example:</strong>
          * <p>1689726061829****</p>

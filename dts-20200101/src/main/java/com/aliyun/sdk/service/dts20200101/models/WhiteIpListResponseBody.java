@@ -171,7 +171,7 @@ public class WhiteIpListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The IP address whitelist adapted for the destination VPC NAT gateway.</p>
+         * <p>The IP whitelist for the destination VPC NAT gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>
@@ -259,7 +259,7 @@ public class WhiteIpListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The IP address whitelist adapted for the source VPC NAT gateway.</p>
+         * <p>The IP whitelist for the source VPC NAT gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>127.0.0.1</p>
@@ -270,10 +270,10 @@ public class WhiteIpListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
+         * <li><strong>false</strong>: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -171,14 +171,14 @@ public class ModifySubscriptionRequest extends Request {
         } 
 
         /**
-         * <p>The modified objects for change tracking, in the format of a JSON string. For detailed definitions, see <a href="https://help.aliyun.com/document_detail/209545.html">Description of migration, synchronization, or change tracking objects</a>.</p>
+         * <p>The modified subscription objects. The value is a JSON string. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects to migrate, synchronize, or track</a>.</p>
          * <blockquote>
          * <ul>
-         * <li>The original DbList is overwritten by the newly passed DbList. Make sure that the newly passed DbList contains all the objects that you want to track. Otherwise, tracked objects may be lost. Proceed with caution.</li>
+         * <li>The original DbList is overwritten by the new DbList. Make sure that the new DbList contains all the objects that you want to track. Otherwise, subscription objects may be lost. Proceed with caution.</li>
          * </ul>
          * </blockquote>
          * <ul>
-         * <li>To query the original objects for change tracking, call the <a href="https://help.aliyun.com/document_detail/208925.html">DescribeDtsJobDetail</a> operation.</li>
+         * <li>To query the original subscription objects, you can call the <a href="https://help.aliyun.com/document_detail/208925.html">DescribeDtsJobDetail</a> operation.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -215,7 +215,10 @@ public class ModifySubscriptionRequest extends Request {
         }
 
         /**
-         * ModifyType.
+         * <p>The modification type. A value of update_dbList indicates that the subscription objects are modified. A value of update_reserved indicates that the extended configuration of the change tracking task is updated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>update_dbList</p>
          */
         public Builder modifyType(String modifyType) {
             this.putQueryParameter("ModifyType", modifyType);
@@ -236,7 +239,10 @@ public class ModifySubscriptionRequest extends Request {
         }
 
         /**
-         * Reserved.
+         * <p>The extended configuration of the change tracking task. The value is a JSON object string. This parameter is used to update the extended configuration when ModifyType is set to update_reserved.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;publicSbeSwitch&quot;:&quot;off&quot;}</p>
          */
         public Builder reserved(String reserved) {
             this.putQueryParameter("Reserved", reserved);
@@ -257,10 +263,10 @@ public class ModifySubscriptionRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the modified task tracks DDL data. Valid values:</p>
+         * <p>Specifies whether the modified task tracks DDL statements. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes.</li>
-         * <li><strong>false</strong>: no.</li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -273,10 +279,10 @@ public class ModifySubscriptionRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the modified task tracks DML data. Valid values:</p>
+         * <p>Specifies whether the modified task tracks DML statements. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes.</li>
-         * <li><strong>false</strong>: no.</li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>

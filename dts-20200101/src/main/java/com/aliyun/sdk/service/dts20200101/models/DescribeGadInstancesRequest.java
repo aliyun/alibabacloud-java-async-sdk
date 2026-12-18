@@ -171,7 +171,7 @@ public class DescribeGadInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The list of database engine types. Separate multiple types with commas (,).</p>
+         * <p>The database engine types. Separate multiple types with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>MySQL,PostgreSQL,SQLServer</p>
@@ -195,7 +195,10 @@ public class DescribeGadInstancesRequest extends Request {
         }
 
         /**
-         * MasterDbInstanceId.
+         * <p>The ID of the primary database instance. This parameter is used to filter global active instances by the primary instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rm-example1234567890</p>
          */
         public Builder masterDbInstanceId(String masterDbInstanceId) {
             this.putQueryParameter("MasterDbInstanceId", masterDbInstanceId);

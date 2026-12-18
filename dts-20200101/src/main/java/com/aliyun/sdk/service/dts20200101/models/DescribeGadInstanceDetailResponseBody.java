@@ -347,7 +347,7 @@ public class DescribeGadInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic error code. This parameter will be deprecated soon.</p>
+         * <p>The dynamic error code. This parameter will be deprecated.</p>
          * 
          * <strong>example:</strong>
          * <p>403</p>
@@ -369,7 +369,7 @@ public class DescribeGadInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned when an error occurs during the call.</p>
+         * <p>The error code returned if the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>InternalError</p>
@@ -380,7 +380,7 @@ public class DescribeGadInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned when an error occurs during the call.</p>
+         * <p>The error message returned if the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The request processing has failed due to some unknown error.</p>
@@ -402,7 +402,7 @@ public class DescribeGadInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the global active instance group.</p>
+         * <p>The ID of the GAD instance group.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-bp162d4tp0500****</p>
@@ -413,7 +413,7 @@ public class DescribeGadInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the global active instance group.</p>
+         * <p>The name of the GAD instance group.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -424,7 +424,7 @@ public class DescribeGadInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The GAD instance type.</p>
+         * <p>The type of the GAD instance.</p>
          * 
          * <strong>example:</strong>
          * <p>RDS</p>
@@ -468,10 +468,10 @@ public class DescribeGadInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The architecture type of the primary MongoDB instance. This parameter is specific to MongoDB. Valid values:</p>
+         * <p>The architecture type of the primary MongoDB database. This parameter is specific to MongoDB. Valid values:</p>
          * <ul>
-         * <li>1: replica set</li>
-         * <li>2: sharded cluster</li>
+         * <li>1: Replica set.</li>
+         * <li>2: Sharded cluster.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -483,7 +483,7 @@ public class DescribeGadInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The region ID. You can specify this parameter to indicate the region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
+         * <p>The region ID of the instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -494,7 +494,7 @@ public class DescribeGadInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>C166D79D-436B-45F0-B5A5-25E1959F****</p>
@@ -505,7 +505,7 @@ public class DescribeGadInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmzawhxxc****</p>
@@ -524,7 +524,7 @@ public class DescribeGadInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the global active instance group.</p>
+         * <p>The status of the GAD instance group.</p>
          * 
          * <strong>example:</strong>
          * <p>Finished</p>
@@ -535,7 +535,7 @@ public class DescribeGadInstanceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

@@ -131,7 +131,7 @@ public class DeleteConsumerGroupRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter because this parameter is about to be deprecated.</p>
+         * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will soon be deprecated.</p>
          * 
          * <strong>example:</strong>
          * <p>12323344****</p>
@@ -165,7 +165,7 @@ public class DeleteConsumerGroupRequest extends Request {
         }
 
         /**
-         * <p>The region ID. Specify this parameter to indicate the region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
+         * <p>The region ID. You can set this parameter to specify the region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -177,7 +177,7 @@ public class DeleteConsumerGroupRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmzawhxxc****</p>

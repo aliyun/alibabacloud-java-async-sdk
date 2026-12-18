@@ -237,7 +237,14 @@ public class PreCheckCreateGadOrderRequest extends Request {
         }
 
         /**
-         * MasterEngineArchType.
+         * <p>The architecture type of the primary database. Valid values:</p>
+         * <ul>
+         * <li>1: replica set</li>
+         * <li>2: sharded cluster</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder masterEngineArchType(String masterEngineArchType) {
             this.putQueryParameter("MasterEngineArchType", masterEngineArchType);
@@ -246,7 +253,10 @@ public class PreCheckCreateGadOrderRequest extends Request {
         }
 
         /**
-         * MasterShardAccountName.
+         * <p>The shard account of the primary database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dts_shard_user</p>
          */
         public Builder masterShardAccountName(String masterShardAccountName) {
             this.putQueryParameter("MasterShardAccountName", masterShardAccountName);
@@ -255,7 +265,10 @@ public class PreCheckCreateGadOrderRequest extends Request {
         }
 
         /**
-         * MasterShardAccountPassword.
+         * <p>The password of the shard account for the primary database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DtsShard****2026</p>
          */
         public Builder masterShardAccountPassword(String masterShardAccountPassword) {
             this.putQueryParameter("MasterShardAccountPassword", masterShardAccountPassword);
@@ -285,7 +298,7 @@ public class PreCheckCreateGadOrderRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfntftbiobqyky</p>

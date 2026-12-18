@@ -161,7 +161,7 @@ public class CreateConsumerGroupRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated.</p>
+         * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.</p>
          * 
          * <strong>example:</strong>
          * <p>12323344****</p>
@@ -177,7 +177,7 @@ public class CreateConsumerGroupRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Test consumer group</p>
+         * <p>Test subscription group</p>
          */
         public Builder consumerGroupName(String consumerGroupName) {
             this.putQueryParameter("ConsumerGroupName", consumerGroupName);
@@ -204,7 +204,7 @@ public class CreateConsumerGroupRequest extends Request {
 
         /**
          * <p>The username of the consumer group.</p>
-         * <p>The username can contain uppercase letters, lowercase letters, digits, and underscores (_).
+         * <p>The username can contain uppercase letters, lowercase letters, digits, and underscores.
          * The username can be up to 16 characters in length.</p>
          * <p>This parameter is required.</p>
          * 

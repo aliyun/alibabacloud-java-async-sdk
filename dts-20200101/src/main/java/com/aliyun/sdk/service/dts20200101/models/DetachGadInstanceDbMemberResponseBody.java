@@ -210,10 +210,10 @@ public class DetachGadInstanceDbMemberResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The time when the task was created, in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2021-06-28 17:34:53.0</p>
+         * <p>1609459200000</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -221,7 +221,7 @@ public class DetachGadInstanceDbMemberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic error code associated with this request.</p>
+         * <p>The dynamic error code associated with the request.</p>
          * 
          * <strong>example:</strong>
          * <p>403</p>
@@ -232,13 +232,13 @@ public class DetachGadInstanceDbMemberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic error message used to replace the <strong>%s</strong> placeholder in the <strong>ErrMessage</strong> response parameter.</p>
+         * <p>The dynamic error message, which is used to replace <strong>%s</strong> in the <strong>ErrMessage</strong> response parameter.</p>
          * <blockquote>
-         * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the request parameter <strong>DtsJobId</strong> is invalid.</p>
+         * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the specified <strong>DtsJobId</strong> request parameter is invalid.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>DtsJobId</p>
          */
         public Builder dynamicMessage(String dynamicMessage) {
             this.dynamicMessage = dynamicMessage;
@@ -246,7 +246,7 @@ public class DetachGadInstanceDbMemberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned if the call failed.</p>
+         * <p>The error code returned if the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>InternalError</p>
@@ -257,7 +257,7 @@ public class DetachGadInstanceDbMemberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the call failed.</p>
+         * <p>The error message returned if the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The request processing has failed due to some unknown error.</p>
@@ -279,7 +279,7 @@ public class DetachGadInstanceDbMemberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The instance ID of the active geo-redundancy instance group.</p>
+         * <p>The instance ID of the global active geo-redundancy instance group.</p>
          * 
          * <strong>example:</strong>
          * <p>gad-bp1i99e8l7913****</p>
@@ -290,7 +290,7 @@ public class DetachGadInstanceDbMemberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the active geo-redundancy instance group.</p>
+         * <p>The name of the global active geo-redundancy instance group.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -334,7 +334,7 @@ public class DetachGadInstanceDbMemberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The instance ID of the secondary role.</p>
+         * <p>The instance ID of the secondary instance.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-bp1i99e8l7913****</p>
@@ -345,9 +345,9 @@ public class DetachGadInstanceDbMemberResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
          * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 

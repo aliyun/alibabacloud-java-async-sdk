@@ -210,7 +210,7 @@ public class DescribeSubscriptionInstanceAlertResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The threshold for triggering a latency alert. Unit: seconds. The value must be an integer. Recommended value: 10.</p>
+         * <p>The threshold for triggering a latency alert. Unit: seconds. The value must be an integer. The recommended value is 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

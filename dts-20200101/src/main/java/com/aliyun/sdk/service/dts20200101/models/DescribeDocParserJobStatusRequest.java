@@ -113,7 +113,10 @@ public class DescribeDocParserJobStatusRequest extends Request {
         }
 
         /**
-         * RagInstanceId.
+         * <p>The ID of the RAGFlow instance used to process the document.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dts-example-rag</p>
          */
         public Builder ragInstanceId(String ragInstanceId) {
             this.putQueryParameter("RagInstanceId", ragInstanceId);

@@ -610,7 +610,7 @@ public class ConfigureSubscriptionRequest extends Request {
         }
 
         /**
-         * <p>The objects to be tracked. The value is a JSON string. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Specify the objects to be migrated, synchronized, or tracked</a>.</p>
+         * <p>The objects to track, in JSON format. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for data migration, synchronization, and change tracking</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -623,7 +623,7 @@ public class ConfigureSubscriptionRequest extends Request {
         }
 
         /**
-         * <p>The ID of the dedicated DTS cluster. This parameter is used to schedule the change tracking task to a specified dedicated DTS cluster.</p>
+         * <p>The ID of the DTS dedicated cluster. This parameter is used to schedule the change tracking task to a specified DTS dedicated cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>dtscluster_atyl3b5214uk***</p>
@@ -654,11 +654,11 @@ public class ConfigureSubscriptionRequest extends Request {
          * <p>The mobile phone numbers of the contacts to receive latency alerts. Separate multiple mobile phone numbers with commas (,).</p>
          * <blockquote>
          * <ul>
-         * <li>This parameter is supported only on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.</li>
+         * <li>This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.</li>
          * </ul>
          * </blockquote>
          * <ul>
-         * <li>The international site does not support mobile phone alerts. You can only <a href="https://help.aliyun.com/document_detail/175876.html">configure alert rules for DTS tasks by using CloudMonitor</a>.</li>
+         * <li>The Alibaba Cloud International site does not support SMS alerts. You can only <a href="https://help.aliyun.com/document_detail/175876.html">configure alert rules for DTS tasks by using CloudMonitor</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -671,9 +671,9 @@ public class ConfigureSubscriptionRequest extends Request {
         }
 
         /**
-         * <p>The threshold for triggering a latency alert. The value must be an integer in seconds. You can set the threshold based on your business requirements. Set the threshold to 10 seconds or more to avoid latency fluctuations caused by network or database loads.</p>
+         * <p>The threshold that triggers latency alerts. The value must be an integer in seconds. Set the threshold based on your business requirements. Set the threshold to 10 seconds or more to prevent false alerts caused by latency fluctuations due to network or database loads.</p>
          * <blockquote>
-         * <p>This parameter is required when <strong>DelayNotice</strong> is set to <strong>true</strong>.</p>
+         * <p>This parameter is required if the <strong>DelayNotice</strong> parameter is set to <strong>true</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -688,8 +688,8 @@ public class ConfigureSubscriptionRequest extends Request {
         /**
          * <p>The environment tag of the DTS instance. Valid values:</p>
          * <ul>
-         * <li><strong>normal</strong>: <strong>Normal</strong>.</li>
-         * <li><strong>online</strong>: <strong>Online</strong>.</li>
+         * <li><strong>normal</strong>: Normal</li>
+         * <li><strong>online</strong>: Online</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -728,7 +728,7 @@ public class ConfigureSubscriptionRequest extends Request {
         /**
          * <p>The name of the change tracking task.</p>
          * <blockquote>
-         * <p>Specify a name that reflects the business purpose to facilitate subsequent identification. The name does not need to be unique.</p>
+         * <p>Specify a descriptive name that reflects the business purpose for easier identification. The name does not need to be unique.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -761,11 +761,11 @@ public class ConfigureSubscriptionRequest extends Request {
          * <p>The mobile phone numbers of the contacts to receive exception alerts. Separate multiple mobile phone numbers with commas (,).</p>
          * <blockquote>
          * <ul>
-         * <li>This parameter is supported only on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.</li>
+         * <li>This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.</li>
          * </ul>
          * </blockquote>
          * <ul>
-         * <li>The international site does not support mobile phone alerts. You can only <a href="https://help.aliyun.com/document_detail/175876.html">configure alert rules for DTS tasks by using CloudMonitor</a>.</li>
+         * <li>The Alibaba Cloud International site does not support SMS alerts. You can only <a href="https://help.aliyun.com/document_detail/175876.html">configure alert rules for DTS tasks by using CloudMonitor</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -823,7 +823,7 @@ public class ConfigureSubscriptionRequest extends Request {
         }
 
         /**
-         * <p>The reserved parameters of DTS. The value is a JSON string. You can specify this parameter to supplement the information about the source and destination databases, such as the data storage format of the destination Kafka database and the CEN instance ID. For more information, see the metric description in <a href="https://help.aliyun.com/document_detail/176470.html">Reserve metric description</a>.</p>
+         * <p>The reserved parameters of DTS, in JSON format. You can specify this parameter to supplement the information about the source and destination databases, such as the data storage format of the destination Kafka database and the CEN instance ID. For more information, see the <a href="https://help.aliyun.com/document_detail/176470.html">Reserve metric description</a> metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>{      &quot;srcInstanceId&quot;: &quot;cen-9kqshqum*******&quot;  }</p>
@@ -847,7 +847,7 @@ public class ConfigureSubscriptionRequest extends Request {
         }
 
         /**
-         * <p>The name of the database to be tracked.</p>
+         * <p>The name of the database to track.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestdata</p>
@@ -859,9 +859,9 @@ public class ConfigureSubscriptionRequest extends Request {
         }
 
         /**
-         * <p>The type of the source database. Valid values: <strong>MySQL</strong>, <strong>PostgreSQL</strong>, and <strong>Oracle</strong>.</p>
+         * <p>The engine type of the source database. Valid values: <strong>MySQL</strong>, <strong>PostgreSQL</strong>, and <strong>Oracle</strong>.</p>
          * <blockquote>
-         * <p>If the source database is a self-managed database, this parameter is required.</p>
+         * <p>This parameter is required if the source database is a self-managed database.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -876,7 +876,7 @@ public class ConfigureSubscriptionRequest extends Request {
         /**
          * <p>The endpoint of the source database.</p>
          * <blockquote>
-         * <p>This parameter is available and required only when the source database is a self-managed database.</p>
+         * <p>This parameter is available and required only if the source database is a self-managed database.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -891,7 +891,7 @@ public class ConfigureSubscriptionRequest extends Request {
         /**
          * <p>The source instance ID.</p>
          * <blockquote>
-         * <p>This parameter is active and required only when the instance type of the source database is ApsaraDB RDS for MySQL, PolarDB-X 1.0, or PolarDB for MySQL.</p>
+         * <p>This parameter is active and required only if the instance type of the source database is ApsaraDB RDS for MySQL, PolarDB-X 1.0, or PolarDB for MySQL.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -910,7 +910,7 @@ public class ConfigureSubscriptionRequest extends Request {
          * <li><strong>PolarDB</strong>: PolarDB for MySQL.</li>
          * <li><strong>DRDS</strong>: PolarDB-X 1.0.</li>
          * <li><strong>LocalInstance</strong>: A self-managed database with a public IP address.</li>
-         * <li><strong>ECS</strong>: A self-managed database hosted on Elastic Compute Service (ECS).</li>
+         * <li><strong>ECS</strong>: A self-managed database hosted on an ECS instance.</li>
          * <li><strong>Express</strong>: A self-managed database connected over an Express Connect circuit.</li>
          * <li><strong>CEN</strong>: A self-managed database connected over a Cloud Enterprise Network (CEN) instance.</li>
          * <li><strong>dg</strong>: A self-managed database connected over a database gateway.</li>
@@ -928,7 +928,7 @@ public class ConfigureSubscriptionRequest extends Request {
         /**
          * <p>The system ID (SID) of the Oracle database.</p>
          * <blockquote>
-         * <p>This parameter is available and required only when the source database is a self-managed Oracle database and the Oracle database is not a Real Application Cluster (RAC) instance.</p>
+         * <p>This parameter is available and required only if the source database is a self-managed Oracle database and the Oracle database is not a Real Application Cluster (RAC) instance.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -943,7 +943,7 @@ public class ConfigureSubscriptionRequest extends Request {
         /**
          * <p>The Alibaba Cloud account ID to which the source instance belongs.</p>
          * <blockquote>
-         * <p>This parameter is available and required only when you configure a change tracking task across Alibaba Cloud accounts.</p>
+         * <p>This parameter is available and required only when you configure change tracking across Alibaba Cloud accounts.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -956,7 +956,7 @@ public class ConfigureSubscriptionRequest extends Request {
         }
 
         /**
-         * <p>The password of the database account of the source instance.</p>
+         * <p>The password of the database account for the source instance.</p>
          * 
          * <strong>example:</strong>
          * <p>Test123456</p>
@@ -970,7 +970,7 @@ public class ConfigureSubscriptionRequest extends Request {
         /**
          * <p>The service port number of the source database.</p>
          * <blockquote>
-         * <p>This parameter is available and required only when the source database is a self-managed database.</p>
+         * <p>This parameter is available and required only if the source database is a self-managed database.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -998,7 +998,7 @@ public class ConfigureSubscriptionRequest extends Request {
         }
 
         /**
-         * <p>The RAM role that is authorized to access the source instance. If the source instance and the change tracking task belong to different Alibaba Cloud accounts, you must specify this parameter to authorize the Alibaba Cloud account that owns the change tracking task to access the source instance.</p>
+         * <p>The authorized RAM role of the source instance. If the source instance and the change tracking task belong to different Alibaba Cloud accounts, you must specify this parameter to authorize the Alibaba Cloud account that owns the change tracking task to access the source instance.</p>
          * <blockquote>
          * <p>For more information about the required permissions and authorization methods, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</p>
          * </blockquote>
@@ -1015,7 +1015,7 @@ public class ConfigureSubscriptionRequest extends Request {
         /**
          * <p>The database account of the source instance.</p>
          * <blockquote>
-         * <p>The required permissions vary based on the database to be tracked. For more information, see the permissions required for the database account in <a href="https://help.aliyun.com/document_detail/212653.html">Prepare the database accounts for change tracking</a>.</p>
+         * <p>The required permissions vary based on the database to track. For more information, see the &quot;Permissions&quot; section in <a href="https://help.aliyun.com/document_detail/212653.html">Prepare the database accounts for change tracking</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1034,7 +1034,7 @@ public class ConfigureSubscriptionRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/ca-cert.pem">https://dts-example.oss-cn-hangzhou.aliyuncs.com/ca-cert.pem</a></p>
          */
         public Builder srcCaCertificateOssUrl(String srcCaCertificateOssUrl) {
             this.putQueryParameter("SrcCaCertificateOssUrl", srcCaCertificateOssUrl);
@@ -1049,7 +1049,7 @@ public class ConfigureSubscriptionRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>DtsCert****2026</p>
          */
         public Builder srcCaCertificatePassword(String srcCaCertificatePassword) {
             this.putQueryParameter("SrcCaCertificatePassword", srcCaCertificatePassword);
@@ -1064,7 +1064,7 @@ public class ConfigureSubscriptionRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-cert.pem">https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-cert.pem</a></p>
          */
         public Builder srcClientCertOssUrl(String srcClientCertOssUrl) {
             this.putQueryParameter("SrcClientCertOssUrl", srcClientCertOssUrl);
@@ -1079,7 +1079,7 @@ public class ConfigureSubscriptionRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-key.pem">https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-key.pem</a></p>
          */
         public Builder srcClientKeyOssUrl(String srcClientKeyOssUrl) {
             this.putQueryParameter("SrcClientKeyOssUrl", srcClientKeyOssUrl);
@@ -1094,7 +1094,7 @@ public class ConfigureSubscriptionRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>DtsCert****2026</p>
          */
         public Builder srcClientPassword(String srcClientPassword) {
             this.putQueryParameter("SrcClientPassword", srcClientPassword);
@@ -1103,7 +1103,7 @@ public class ConfigureSubscriptionRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to track DDL statements. Valid values:</p>
+         * <p>Specifies whether to track data definition language (DDL) operations. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Yes. This is the default value.</li>
          * <li><strong>false</strong>: No.</li>
@@ -1119,7 +1119,7 @@ public class ConfigureSubscriptionRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to track DML statements. Valid values:</p>
+         * <p>Specifies whether to track data manipulation language (DML) operations. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Yes. This is the default value.</li>
          * <li><strong>false</strong>: No.</li>
@@ -1138,11 +1138,11 @@ public class ConfigureSubscriptionRequest extends Request {
          * <p>The network type of the change tracking task. Set the value to <strong>vpc</strong>, which specifies a virtual private cloud (VPC).</p>
          * <blockquote>
          * <ul>
-         * <li>If you specify this parameter, the change tracking task is defined as a new version. You must also correctly set the <strong>SubscriptionInstanceVPCId</strong> and <strong>SubscriptionInstanceVSwitchID</strong> parameters. If you do not specify this parameter, the change tracking task is defined as a legacy version.</li>
+         * <li>If you specify this parameter, the change tracking task is defined as a new-version task. You must also correctly set the <strong>SubscriptionInstanceVPCId</strong> and <strong>SubscriptionInstanceVSwitchID</strong> parameters. If you do not specify this parameter, the change tracking task is defined as a legacy task.</li>
          * </ul>
          * </blockquote>
          * <ul>
-         * <li>Legacy change tracking tasks support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, and PolarDB-X 1.0 instances. New change tracking tasks support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, PolarDB for MySQL clusters, and Oracle databases.</li>
+         * <li>Legacy change tracking tasks support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, and PolarDB-X 1.0 instances. New-version change tracking tasks support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, PolarDB for MySQL clusters, and Oracle databases.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -1156,9 +1156,9 @@ public class ConfigureSubscriptionRequest extends Request {
         }
 
         /**
-         * <p>The VPC ID of the change tracking instance.</p>
+         * <p>The ID of the VPC where the change tracking instance resides.</p>
          * <blockquote>
-         * <p>This parameter is available and required only when <strong>SubscriptionInstanceNetworkType</strong> is set to <strong>vpc</strong>.</p>
+         * <p>This parameter is available and required only if the <strong>SubscriptionInstanceNetworkType</strong> parameter is set to <strong>vpc</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1171,9 +1171,9 @@ public class ConfigureSubscriptionRequest extends Request {
         }
 
         /**
-         * <p>The vSwitch ID of the change tracking instance.</p>
+         * <p>The ID of the vSwitch where the change tracking instance resides.</p>
          * <blockquote>
-         * <p>This parameter is available and required only when <strong>SubscriptionInstanceNetworkType</strong> is set to <strong>vpc</strong>.</p>
+         * <p>This parameter is available and required only if the <strong>SubscriptionInstanceNetworkType</strong> parameter is set to <strong>vpc</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -171,7 +171,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
         } 
 
         /**
-         * <p>The initial full data synchronization status.</p>
+         * <p>The status of initial full data synchronization.</p>
          */
         public Builder dataInitializationStatus(DataInitializationStatus dataInitializationStatus) {
             this.dataInitializationStatus = dataInitializationStatus;
@@ -179,9 +179,9 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
         }
 
         /**
-         * <p>The incremental data synchronization status.</p>
+         * <p>The status of incremental data synchronization.</p>
          * <blockquote>
-         * <p>This parameter set and its response parameters will be discontinued.</p>
+         * <p>This parameter collection and its included response parameters will be deprecated soon.</p>
          * </blockquote>
          */
         public Builder dataSynchronizationStatus(DataSynchronizationStatus dataSynchronizationStatus) {
@@ -190,7 +190,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
         }
 
         /**
-         * <p>The error code returned when the call failed.</p>
+         * <p>The error code returned if the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>InternalError</p>
@@ -201,7 +201,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
         }
 
         /**
-         * <p>The error message returned when the call failed.</p>
+         * <p>The error message returned if the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The request processing has failed due to some unknown error.</p>
@@ -212,7 +212,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
         }
 
         /**
-         * <p>The error message returned when the task to modify synchronization objects failed.</p>
+         * <p>The error message returned if the task that modifies synchronization objects fails.</p>
          * 
          * <strong>example:</strong>
          * <p>DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [<a href="https://yq.aliyun.com/articles/499178%5D">https://yq.aliyun.com/articles/499178]</a>.</p>
@@ -231,7 +231,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>B38C644B-4395-4F6F-86E3-592F26BE****</p>
@@ -242,14 +242,14 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
         }
 
         /**
-         * <p>The status of the synchronization object change. Valid values:</p>
+         * <p>The status of the synchronization object modification. Valid values:</p>
          * <ul>
-         * <li><strong>NotStarted</strong>: not started.</li>
-         * <li><strong>Prechecking</strong>: running the precheck.</li>
-         * <li><strong>PrecheckFailed</strong>: the precheck failed.</li>
-         * <li><strong>Migrating</strong>: synchronizing.</li>
-         * <li><strong>Failed</strong>: synchronization failed.</li>
-         * <li><strong>Finished</strong>: synchronization completed.</li>
+         * <li><strong>NotStarted</strong>: The task is not started.</li>
+         * <li><strong>Prechecking</strong>: The precheck is in progress.</li>
+         * <li><strong>PrecheckFailed</strong>: The precheck failed.</li>
+         * <li><strong>Migrating</strong>: The synchronization is in progress.</li>
+         * <li><strong>Failed</strong>: The synchronization failed.</li>
+         * <li><strong>Finished</strong>: The synchronization is completed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -261,7 +261,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
         }
 
         /**
-         * <p>The initial schema synchronization status.</p>
+         * <p>The status of initial schema synchronization.</p>
          */
         public Builder structureInitializationStatus(StructureInitializationStatus structureInitializationStatus) {
             this.structureInitializationStatus = structureInitializationStatus;
@@ -269,7 +269,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -364,7 +364,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             } 
 
             /**
-             * <p>The error message returned when initial full data synchronization failed.</p>
+             * <p>The error message returned if initial full data synchronization fails.</p>
              * 
              * <strong>example:</strong>
              * <p>DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [<a href="https://yq.aliyun.com/articles/499178%5D">https://yq.aliyun.com/articles/499178]</a>.</p>
@@ -375,7 +375,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             }
 
             /**
-             * <p>The progress of initial full data synchronization, in percentage.</p>
+             * <p>The progress of initial full data synchronization. Unit: %.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -397,7 +397,13 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             }
 
             /**
-             * <p>The status of the synchronization object change. Valid values: -<strong>notstarted</strong>: not started. -<strong>migrating</strong>: synchronizing. -<strong>failed</strong>: synchronization failed. -<strong>finaciallocked</strong>: financial lock.</p>
+             * <p>The status of the synchronization object modification. Valid values:</p>
+             * <ul>
+             * <li><strong>notstarted</strong>: The task is not started.</li>
+             * <li><strong>migrating</strong>: The synchronization is in progress.</li>
+             * <li><strong>failed</strong>: The synchronization failed.</li>
+             * <li><strong>finaciallocked</strong>: Financial lock due to overdue payment.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>Finished</p>
@@ -493,7 +499,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             } 
 
             /**
-             * <p>The synchronization latency of incremental data synchronization, in seconds.</p>
+             * <p>The latency of incremental data synchronization. Unit: seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -504,7 +510,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             }
 
             /**
-             * <p>The error message returned when incremental data synchronization failed.</p>
+             * <p>The error message returned if incremental data synchronization fails.</p>
              * 
              * <strong>example:</strong>
              * <p>DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [<a href="https://yq.aliyun.com/articles/499178%5D">https://yq.aliyun.com/articles/499178]</a>.</p>
@@ -515,7 +521,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             }
 
             /**
-             * <p>The progress of incremental data synchronization, in percentage.</p>
+             * <p>The progress of incremental data synchronization. Unit: %.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -526,14 +532,14 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             }
 
             /**
-             * <p>The status of the synchronization object change. Valid values:</p>
+             * <p>The status of the synchronization object modification. Valid values:</p>
              * <ul>
-             * <li><strong>NotStarted</strong>: not started.</li>
-             * <li><strong>Prechecking</strong>: running the precheck.</li>
-             * <li><strong>PrecheckFailed</strong>: the precheck failed.</li>
-             * <li><strong>Migrating</strong>: synchronizing.</li>
-             * <li><strong>Failed</strong>: synchronization failed.</li>
-             * <li><strong>Finished</strong>: synchronization completed.</li>
+             * <li><strong>NotStarted</strong>: The task is not started.</li>
+             * <li><strong>Prechecking</strong>: The precheck is in progress.</li>
+             * <li><strong>PrecheckFailed</strong>: The precheck failed.</li>
+             * <li><strong>Migrating</strong>: The synchronization is in progress.</li>
+             * <li><strong>Failed</strong>: The synchronization failed.</li>
+             * <li><strong>Finished</strong>: The synchronization is completed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -632,8 +638,8 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             /**
              * <p>The check result. Valid values:</p>
              * <ul>
-             * <li>Success: The precheck item was passed.</li>
-             * <li>Failed: The precheck item was not passed.</li>
+             * <li>Success: The item passed the check.</li>
+             * <li>Failed: The item failed the check.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -645,7 +651,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             }
 
             /**
-             * <p>The error message returned when the precheck item was not passed.</p>
+             * <p>The error message returned if the precheck fails.</p>
              * 
              * <strong>example:</strong>
              * <p>DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [<a href="https://yq.aliyun.com/articles/499178%5D">https://yq.aliyun.com/articles/499178]</a>.</p>
@@ -667,9 +673,9 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             }
 
             /**
-             * <p>The method to fix the precheck failure.</p>
+             * <p>The troubleshooting method for a failed precheck.</p>
              * <blockquote>
-             * <p>This parameter is returned only when the value of the <strong>CheckStatus</strong> parameter is Failed.</p>
+             * <p>This parameter is returned only when the <strong>CheckStatus</strong> parameter is set to Failed.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -753,7 +759,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             } 
 
             /**
-             * <p>The execution details of each precheck item.</p>
+             * <p>The execution status of each precheck item.</p>
              */
             public Builder detail(java.util.List<Detail> detail) {
                 this.detail = detail;
@@ -761,7 +767,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             }
 
             /**
-             * <p>The precheck progress, in percentage.</p>
+             * <p>The precheck progress. Unit: %.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -868,7 +874,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             } 
 
             /**
-             * <p>The error message returned when initial schema synchronization failed.</p>
+             * <p>The error message returned if initial schema synchronization fails.</p>
              * 
              * <strong>example:</strong>
              * <p>DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [<a href="https://yq.aliyun.com/articles/499178%5D">https://yq.aliyun.com/articles/499178]</a>.</p>
@@ -879,7 +885,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             }
 
             /**
-             * <p>The progress of initial schema synchronization, in percentage.</p>
+             * <p>The progress of initial schema synchronization. Unit: %.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -890,7 +896,7 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             }
 
             /**
-             * <p>The number of tables for which initial schema synchronization has been completed.</p>
+             * <p>The number of tables for which initial schema synchronization is completed.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -901,7 +907,13 @@ public class DescribeSynchronizationObjectModifyStatusResponseBody extends TeaMo
             }
 
             /**
-             * <p>The initial schema synchronization status. Valid values: NotStarted: not started. Migrating: initializing. Failed: initialization failed. Finished: initialization completed.</p>
+             * <p>The status of initial schema synchronization. Valid values:</p>
+             * <ul>
+             * <li>NotStarted: The task is not started.</li>
+             * <li>Migrating: The initial schema synchronization is in progress.</li>
+             * <li>Failed: The initial schema synchronization failed.</li>
+             * <li>Finished: The initial schema synchronization is completed.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>Finished</p>

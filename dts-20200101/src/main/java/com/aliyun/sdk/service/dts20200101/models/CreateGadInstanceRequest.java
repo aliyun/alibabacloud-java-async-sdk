@@ -264,7 +264,7 @@ public class CreateGadInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-aek3d****4mxya</p>
