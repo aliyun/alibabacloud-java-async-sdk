@@ -32,8 +32,14 @@ public class PaiDashboardImportMount extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("MountPath")
     private String mountPath;
 
+    @com.aliyun.core.annotation.NameInMap("RoleArn")
+    private String roleArn;
+
     @com.aliyun.core.annotation.NameInMap("SourceSubPath")
     private String sourceSubPath;
+
+    @com.aliyun.core.annotation.NameInMap("Uri")
+    private String uri;
 
     private PaiDashboardImportMount(Builder builder) {
         this.dataSourceId = builder.dataSourceId;
@@ -41,7 +47,9 @@ public class PaiDashboardImportMount extends TeaModel {
         this.dataSourceVersion = builder.dataSourceVersion;
         this.id = builder.id;
         this.mountPath = builder.mountPath;
+        this.roleArn = builder.roleArn;
         this.sourceSubPath = builder.sourceSubPath;
+        this.uri = builder.uri;
     }
 
     public static Builder builder() {
@@ -92,10 +100,24 @@ public class PaiDashboardImportMount extends TeaModel {
     }
 
     /**
+     * @return roleArn
+     */
+    public String getRoleArn() {
+        return this.roleArn;
+    }
+
+    /**
      * @return sourceSubPath
      */
     public String getSourceSubPath() {
         return this.sourceSubPath;
+    }
+
+    /**
+     * @return uri
+     */
+    public String getUri() {
+        return this.uri;
     }
 
     public static final class Builder {
@@ -104,7 +126,9 @@ public class PaiDashboardImportMount extends TeaModel {
         private String dataSourceVersion; 
         private String id; 
         private String mountPath; 
+        private String roleArn; 
         private String sourceSubPath; 
+        private String uri; 
 
         private Builder() {
         } 
@@ -115,7 +139,9 @@ public class PaiDashboardImportMount extends TeaModel {
             this.dataSourceVersion = model.dataSourceVersion;
             this.id = model.id;
             this.mountPath = model.mountPath;
+            this.roleArn = model.roleArn;
             this.sourceSubPath = model.sourceSubPath;
+            this.uri = model.uri;
         } 
 
         /**
@@ -130,7 +156,7 @@ public class PaiDashboardImportMount extends TeaModel {
         }
 
         /**
-         * <p>The dataset type.</p>
+         * <p>The storage type.</p>
          * 
          * <strong>example:</strong>
          * <p>nas</p>
@@ -152,7 +178,7 @@ public class PaiDashboardImportMount extends TeaModel {
         }
 
         /**
-         * <p>The container mount ID.</p>
+         * <p>The container mount identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>a1b2c3d4e5f6</p>
@@ -163,13 +189,24 @@ public class PaiDashboardImportMount extends TeaModel {
         }
 
         /**
-         * <p>The platform-assigned read-only container path.</p>
+         * <p>The read-only container path assigned by the platform.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/imports/a1b2c3d4e5f6</p>
          */
         public Builder mountPath(String mountPath) {
             this.mountPath = mountPath;
+            return this;
+        }
+
+        /**
+         * <p>The RAM role ARN used for OSS mounting.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>acs:ram::1234567890123456:role/oss-readonly</p>
+         */
+        public Builder roleArn(String roleArn) {
+            this.roleArn = roleArn;
             return this;
         }
 
@@ -181,6 +218,17 @@ public class PaiDashboardImportMount extends TeaModel {
          */
         public Builder sourceSubPath(String sourceSubPath) {
             this.sourceSubPath = sourceSubPath;
+            return this;
+        }
+
+        /**
+         * <p>The direct mount URI of the read-only import directory.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oss://example-bucket.oss-cn-hangzhou-internal.aliyuncs.com/logs/</p>
+         */
+        public Builder uri(String uri) {
+            this.uri = uri;
             return this;
         }
 

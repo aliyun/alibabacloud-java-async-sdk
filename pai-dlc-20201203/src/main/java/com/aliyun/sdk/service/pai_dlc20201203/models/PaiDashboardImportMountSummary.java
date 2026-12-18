@@ -80,7 +80,7 @@ public class PaiDashboardImportMountSummary extends TeaModel {
         } 
 
         /**
-         * <p>The number of read-only mounts.</p>
+         * <p>The read-only mount count.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -102,7 +102,7 @@ public class PaiDashboardImportMountSummary extends TeaModel {
         }
 
         /**
-         * <p>The types of mounted datasets.</p>
+         * <p>The mounted storage types.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;nas&quot;]</p>

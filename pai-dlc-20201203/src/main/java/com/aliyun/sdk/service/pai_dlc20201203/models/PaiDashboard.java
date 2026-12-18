@@ -50,6 +50,9 @@ public class PaiDashboard extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("NasPath")
     private String nasPath;
 
+    @com.aliyun.core.annotation.NameInMap("NasUri")
+    private String nasUri;
+
     @com.aliyun.core.annotation.NameInMap("PodResources")
     private PaiDashboardPodResources podResources;
 
@@ -138,6 +141,7 @@ public class PaiDashboard extends TeaModel {
         this.importStatus = builder.importStatus;
         this.nasDataSourceId = builder.nasDataSourceId;
         this.nasPath = builder.nasPath;
+        this.nasUri = builder.nasUri;
         this.podResources = builder.podResources;
         this.priority = builder.priority;
         this.privateIp = builder.privateIp;
@@ -252,6 +256,13 @@ public class PaiDashboard extends TeaModel {
      */
     public String getNasPath() {
         return this.nasPath;
+    }
+
+    /**
+     * @return nasUri
+     */
+    public String getNasUri() {
+        return this.nasUri;
     }
 
     /**
@@ -441,6 +452,7 @@ public class PaiDashboard extends TeaModel {
         private String importStatus; 
         private String nasDataSourceId; 
         private String nasPath; 
+        private String nasUri; 
         private PaiDashboardPodResources podResources; 
         private Integer priority; 
         private String privateIp; 
@@ -482,6 +494,7 @@ public class PaiDashboard extends TeaModel {
             this.importStatus = model.importStatus;
             this.nasDataSourceId = model.nasDataSourceId;
             this.nasPath = model.nasPath;
+            this.nasUri = model.nasUri;
             this.podResources = model.podResources;
             this.priority = model.priority;
             this.privateIp = model.privateIp;
@@ -532,7 +545,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to request to enable public network write access. This does not mean that the public network ingress is ready.</p>
+         * <p>Specifies whether to request enabling public network write access. This does not mean that the public network endpoint is ready.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -543,7 +556,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The reason for the failure of the instance operation or resource preparation. This parameter is returned only when a failure occurs.</p>
+         * <p>The reason for the instance operation or resource preparation failure. This is returned only when a failure occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>Insufficient quota</p>
@@ -554,10 +567,10 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The server-side import path whitelist. Only the GetPaiDashboard operation returns the whitelist details. An empty array disables path import.</p>
+         * <p>The server-side import path whitelist. Whitelist details are returned only by GetPaiDashboard. An empty array disables path import.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;experiments/2026&quot;]</p>
+         * <p>[&quot;/mnt/imports/a1b2c3d4e5f6/experiments/2026&quot;]</p>
          */
         public Builder importAllowlist(java.util.List<String> importAllowlist) {
             this.importAllowlist = importAllowlist;
@@ -565,7 +578,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The reason why the import configuration is not completed or has been rolled back.</p>
+         * <p>The reason why the import configuration is incomplete or rolled back.</p>
          * 
          * <strong>example:</strong>
          * <p>The imported dataset version is not published yet.</p>
@@ -576,7 +589,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The summary of import mounts, including the count, dataset type, and publish status.</p>
+         * <p>The import mount summary, including the count, storage type, and publish status.</p>
          */
         public Builder importMountSummary(PaiDashboardImportMountSummary importMountSummary) {
             this.importMountSummary = importMountSummary;
@@ -584,7 +597,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The read-only mounts and container paths. Only the GetPaiDashboard operation returns the mount details.</p>
+         * <p>The read-only mounts and container paths. Mount details are returned only by GetPaiDashboard.</p>
          */
         public Builder importMounts(java.util.List<PaiDashboardImportMount> importMounts) {
             this.importMounts = importMounts;
@@ -592,7 +605,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The status of the import configuration. A value of Published indicates that the configuration has been published to the workload.</p>
+         * <p>The import configuration status. A value of Published indicates that the configuration has been published to the workload.</p>
          * 
          * <strong>example:</strong>
          * <p>Published</p>
@@ -603,7 +616,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The ID of the Network Attached Storage (NAS) data source used for persistence within the workspace.</p>
+         * <p>The ID of the NAS data source used for persistence in the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>d-nasexample</p>
@@ -625,6 +638,17 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
+         * <p>The direct mount URI for the home directory. This is returned by GetPaiDashboard when URI direct mounting is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>nas://0b7974854d.cn-hangzhou/training/</p>
+         */
+        public Builder nasUri(String nasUri) {
+            this.nasUri = nasUri;
+            return this;
+        }
+
+        /**
          * <p>The resource configuration for a single pod.</p>
          * 
          * <strong>example:</strong>
@@ -636,7 +660,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The priority of the quota queue for the Dashboard. Valid values: 1 to 9. If not specified, the default value is 9.</p>
+         * <p>The quota queue priority of the Dashboard. Valid values: 1 to 9. Default value: 9.</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -647,7 +671,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The private IP address of the network interface for the current instance in the user VPC. This IP address may change when the pod is rebuilt.</p>
+         * <p>The private IP address of the current instance in the user VPC. This may change when the pod is rebuilt.</p>
          * 
          * <strong>example:</strong>
          * <p>192.0.2.10</p>
@@ -669,7 +693,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The ID of the configured NAT gateway or public Network Load Balancer (NLB).</p>
+         * <p>The ID of the configured NAT gateway or public NLB.</p>
          * 
          * <strong>example:</strong>
          * <p>ngw-bp1example</p>
@@ -691,7 +715,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The verified public network forwarding endpoint, which can be a NAT public IP address or an NLB domain name. This parameter is used for troubleshooting.</p>
+         * <p>The verified public network forwarding endpoint, which can be the public IP address of the NAT gateway or the NLB domain name. This is used for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>sdk.example.com</p>
@@ -702,7 +726,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The effective public network access port, including the result of automatic allocation.</p>
+         * <p>The effective public network access port, including the automatically allocated port.</p>
          * 
          * <strong>example:</strong>
          * <p>32097</p>
@@ -713,7 +737,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The supplementary description of the public network write status, which can be used to troubleshoot the cause of the unready state.</p>
+         * <p>The supplementary description of the public network write status, which can be used to troubleshoot the cause of the not-ready state.</p>
          * 
          * <strong>example:</strong>
          * <p>Listener is being prepared</p>
@@ -735,7 +759,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The full HTTPS URL for public network access. This parameter is returned only when the public network listener, certificate, source restriction, and routing are all ready.</p>
+         * <p>The full HTTPS URL for public network access. This is returned only when the public network listener, certificate, source restrictions, and routing are all ready.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://sdk.example.com:32097/">https://sdk.example.com:32097/</a></p>
@@ -746,7 +770,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The public port requested in the configuration. A value of 0 indicates automatic allocation.</p>
+         * <p>The requested public port in the configuration. A value of 0 indicates automatic allocation.</p>
          * 
          * <strong>example:</strong>
          * <p>32097</p>
@@ -834,7 +858,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The private DNS write URL for the Dashboard SDK. This parameter is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.</p>
+         * <p>The private DNS write URL for the Dashboard SDK. This is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://pdb0123456789abc-sdk.pai.internal:8197">http://pdb0123456789abc-sdk.pai.internal:8197</a></p>
@@ -856,7 +880,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The full HTTPS URL for VPC SDK write operations.</p>
+         * <p>The full HTTPS URL for VPC SDK write access.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://sdk-internal.example.com/">https://sdk-internal.example.com/</a></p>
@@ -867,7 +891,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The backend port of the Platform for AI (PAI) web proxy, which is not exposed to the training client.</p>
+         * <p>The backend port of the PAI web proxy, which is not exposed to training clients.</p>
          * 
          * <strong>example:</strong>
          * <p>8196</p>
@@ -878,7 +902,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The web URL that requires Platform for AI (PAI) logon and workspace authorization.</p>
+         * <p>The web URL that requires PAI logon and workspace authorization.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://dashboard.example.com/">https://dashboard.example.com/</a></p>

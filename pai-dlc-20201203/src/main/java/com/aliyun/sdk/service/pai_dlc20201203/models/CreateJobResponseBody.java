@@ -67,7 +67,7 @@ public class CreateJobResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the job created by this request.</p>
+         * <p>The ID of the job created by this call.</p>
          * 
          * <strong>example:</strong>
          * <p>dlc7*******</p>
@@ -78,7 +78,7 @@ public class CreateJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request, which is used for diagnostics and troubleshooting.</p>
+         * <p>The ID of the request, which can be used for troubleshooting and support.</p>
          * 
          * <strong>example:</strong>
          * <p>473469C7-AA6F-4DC5-B3DB-xxxxxxx</p>

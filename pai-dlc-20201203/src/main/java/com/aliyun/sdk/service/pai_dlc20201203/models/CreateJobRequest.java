@@ -85,6 +85,10 @@ public class CreateJobRequest extends Request {
     private Integer priority;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("ProfileSpec")
+    private ProfileSpec profileSpec;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("ResourceId")
     private String resourceId;
 
@@ -147,6 +151,7 @@ public class CreateJobRequest extends Request {
         this.jobType = builder.jobType;
         this.options = builder.options;
         this.priority = builder.priority;
+        this.profileSpec = builder.profileSpec;
         this.resourceId = builder.resourceId;
         this.schedulingStrategy = builder.schedulingStrategy;
         this.settings = builder.settings;
@@ -286,6 +291,13 @@ public class CreateJobRequest extends Request {
     }
 
     /**
+     * @return profileSpec
+     */
+    public ProfileSpec getProfileSpec() {
+        return this.profileSpec;
+    }
+
+    /**
      * @return resourceId
      */
     public String getResourceId() {
@@ -379,6 +391,7 @@ public class CreateJobRequest extends Request {
         private String jobType; 
         private String options; 
         private Integer priority; 
+        private ProfileSpec profileSpec; 
         private String resourceId; 
         private String schedulingStrategy; 
         private JobSettings settings; 
@@ -413,6 +426,7 @@ public class CreateJobRequest extends Request {
             this.jobType = request.jobType;
             this.options = request.options;
             this.priority = request.priority;
+            this.profileSpec = request.profileSpec;
             this.resourceId = request.resourceId;
             this.schedulingStrategy = request.schedulingStrategy;
             this.settings = request.settings;
@@ -429,8 +443,8 @@ public class CreateJobRequest extends Request {
         /**
          * <p>The visibility of the job. Valid values:</p>
          * <ul>
-         * <li>PUBLIC: Visible to all users in the workspace.</li>
-         * <li>PRIVATE: Visible only to you and administrators in the workspace.</li>
+         * <li>PUBLIC: The job is visible to all users in the workspace.</li>
+         * <li>PRIVATE: The job is visible only to you and administrators in the workspace.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -443,7 +457,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The code source used by this job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to the local directory of the container.</p>
+         * <p>The code source used by this job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to a local directory in the container.</p>
          */
         public Builder codeSource(CodeSource codeSource) {
             this.putBodyParameter("CodeSource", codeSource);
@@ -479,7 +493,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>This parameter is not supported. Ignore this parameter.</p>
+         * <p>This parameter is not supported and can be ignored.</p>
          * 
          * <strong>example:</strong>
          * <p>“”</p>
@@ -491,7 +505,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The description of the task.</p>
+         * <p>The description of the job.</p>
          * 
          * <strong>example:</strong>
          * <p>This is a training job</p>
@@ -503,7 +517,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The name of the job. The naming conventions are as follows:</p>
+         * <p>The name of the job. The name must meet the following requirements:</p>
          * <ul>
          * <li>The name can be up to 256 characters in length.</li>
          * <li>The name can contain digits, letters, underscores (_), periods (.), and hyphens (-).</li>
@@ -529,7 +543,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>This parameter is not supported. Ignore this parameter.</p>
+         * <p>This parameter is not supported and can be ignored.</p>
          */
         public Builder elasticSpec(JobElasticSpec elasticSpec) {
             this.putBodyParameter("ElasticSpec", elasticSpec);
@@ -594,7 +608,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The additional configuration for this node. You can use this parameter to adjust the behavior of mounted data sources. For example, if the node mounts an OSS data source, you can set this parameter to <code>fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16</code> to overwrite the default parameter settings of JindoFS.</p>
+         * <p>The additional parameter settings for the node. You can use this parameter to adjust the behavior of mounted data sources. For example, if the node mounts an OSS data source, you can set this parameter to <code>fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16</code> to overwrite the default JindoFS parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>key1=value1,key2=value2</p>
@@ -608,8 +622,8 @@ public class CreateJobRequest extends Request {
         /**
          * <p>The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.</p>
          * <ul>
-         * <li>1: the lowest priority.</li>
-         * <li>9: the highest priority.</li>
+         * <li>1: The lowest priority.</li>
+         * <li>9: The highest priority.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -622,10 +636,19 @@ public class CreateJobRequest extends Request {
         }
 
         /**
+         * <p>Enables GPU profiling. If an empty object is passed, the default continuous collection configuration is used.</p>
+         */
+        public Builder profileSpec(ProfileSpec profileSpec) {
+            this.putBodyParameter("ProfileSpec", profileSpec);
+            this.profileSpec = profileSpec;
+            return this;
+        }
+
+        /**
          * <p>The ID of the resource group. This parameter is optional.</p>
          * <ul>
          * <li>If this parameter is left empty, the job is submitted to the public resource group.</li>
-         * <li>If the current workspace is attached to a resource quota, you can specify the corresponding resource quota ID here. For details on how to query the resource quota ID, see <a href="https://help.aliyun.com/document_detail/2651299.html">Manage resource quotas</a>.</li>
+         * <li>If a resource quota is bound to the current workspace, you can specify the corresponding resource quota ID here. For more information about how to query the resource quota ID, see <a href="https://help.aliyun.com/document_detail/2651299.html">Manage resource quotas</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -661,8 +684,8 @@ public class CreateJobRequest extends Request {
         /**
          * <p>The success policy for distributed multi-node jobs. Currently, only multi-node TensorFlow jobs are supported. Valid values:</p>
          * <ul>
-         * <li>ChiefWorker: the entire job is considered successful as long as the chief pod ends successfully.</li>
-         * <li>AllWorkers (default): the entire job is considered successful only when all worker pods succeed.</li>
+         * <li>ChiefWorker: The job is considered successful when the chief pod finishes successfully.</li>
+         * <li>AllWorkers: The job is considered successful only when all worker pods finish successfully. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -675,7 +698,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The ID of the task template.</p>
+         * <p>The ID of the job template.</p>
          * 
          * <strong>example:</strong>
          * <p>tplabc1234567</p>
@@ -687,7 +710,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The version of the task template.</p>
+         * <p>The version of the job template.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -733,7 +756,7 @@ public class CreateJobRequest extends Request {
         }
 
         /**
-         * <p>The user VPC configuration.</p>
+         * <p>The VPC configuration of the user.</p>
          */
         public Builder userVpc(UserVpc userVpc) {
             this.putBodyParameter("UserVpc", userVpc);
@@ -885,7 +908,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the MountPath configured in access code source is a shared cloud storage path. If this parameter is set to true, the system enables code clone optimization. In multi-node job scenarios, the clone operation is performed on only one node, and other nodes can directly access access code through the shared cloud storage path.</p>
+             * <p>Specifies whether the MountPath configured in CodeSource is a shared cloud storage path. If the value is true, the backend enables code clone optimization. In multi-node job scenarios, the clone operation is executed on only one node, and other nodes can directly access the code through the shared cloud storage path.</p>
              */
             public Builder isSharedMountPath(Boolean isSharedMountPath) {
                 this.isSharedMountPath = isSharedMountPath;
@@ -998,7 +1021,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.</p>
+             * <p>The visibility of the environment variable. Valid values: public and private.</p>
              * 
              * <strong>example:</strong>
              * <p>public</p>
@@ -1194,7 +1217,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The dataset version.</p>
+             * <p>The version of the dataset.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>
@@ -1205,7 +1228,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable the cache service for this data source. This parameter takes effect only when the cluster supports it and a resource group is configured.</p>
+             * <p>Specifies whether to enable the cache service for this data source. This parameter takes effect only when the cluster supports the cache service and a resource group is configured.</p>
              */
             public Builder enableCache(Boolean enableCache) {
                 this.enableCache = enableCache;
@@ -1213,10 +1236,10 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The permissions when the dataset is mounted. Valid values:</p>
+             * <p>The access permissions when the dataset is mounted. Valid values:</p>
              * <ul>
-             * <li>RO: read-only mount.</li>
-             * <li>RW: read/write mount.</li>
+             * <li>RO: Read-only.</li>
+             * <li>RW: Read and write.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1228,7 +1251,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The path to be mounted for this job. This parameter is optional. By default, the mount path in the data source is used.</p>
+             * <p>The path to be mounted for this job. This parameter is optional. By default, the mount path in the data source configuration is used.</p>
              * 
              * <strong>example:</strong>
              * <p>/root/data</p>
@@ -1239,7 +1262,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The custom dataset mount property. Currently, only OSS is supported.</p>
+             * <p>The mount property of the custom dataset. Currently, only OSS is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -1254,7 +1277,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication is enabled.</p>
+             * <p>The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication are enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:ram::1872xxxxxxxxx:role/account-pai-prod</p>
@@ -1265,10 +1288,10 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The role chain, which is a JSON-formatted string. Example: [{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::cloud product resource account UID:role/xxxtodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;cloud product resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::cloud product service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::end user UID:role/use-bmcpfs-access-ap-role&quot;,&quot;assumeRoleFor&quot;:&quot;end user UID&quot;}]</p>
+             * <p>The role chain. The value is a JSON-formatted string. Example: [{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::Cloud service resource account UID:role/xxxtodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;Cloud service resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::Cloud service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::End user UID:role/use-bmcpfs-access-ap-role&quot;,&quot;assumeRoleFor&quot;:&quot;End user UID&quot;}]</p>
              * 
              * <strong>example:</strong>
-             * <p>[{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::cloud product resource account UID:role/xxxtodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;cloud product resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::cloud product service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::end user UID:role/use-bmcpfs-access-ap-role&quot;,&quot;assumeRoleFor&quot;:&quot;end user UID&quot;}]</p>
+             * <p>[{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::Cloud service resource account UID:role/xxxtodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;Cloud service resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::Cloud service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::End user UID:role/use-bmcpfs-access-ap-role&quot;,&quot;assumeRoleFor&quot;:&quot;End user UID&quot;}]</p>
              */
             public Builder roleChain(String roleChain) {
                 this.roleChain = roleChain;
@@ -1276,7 +1299,7 @@ public class CreateJobRequest extends Request {
             }
 
             /**
-             * <p>The path of the data source.</p>
+             * <p>The URI of the data source.</p>
              * 
              * <strong>example:</strong>
              * <p>oss://bucket.oss-cn-hangzhou-internal.aliyuncs.com/path/</p>
@@ -1288,6 +1311,244 @@ public class CreateJobRequest extends Request {
 
             public DataSources build() {
                 return new DataSources(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateJobRequest} extends {@link TeaModel}
+     *
+     * <p>CreateJobRequest</p>
+     */
+    public static class Params extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Key")
+        private String key;
+
+        @com.aliyun.core.annotation.NameInMap("Value")
+        private String value;
+
+        private Params(Builder builder) {
+            this.key = builder.key;
+            this.value = builder.value;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Params create() {
+            return builder().build();
+        }
+
+        /**
+         * @return key
+         */
+        public String getKey() {
+            return this.key;
+        }
+
+        /**
+         * @return value
+         */
+        public String getValue() {
+            return this.value;
+        }
+
+        public static final class Builder {
+            private String key; 
+            private String value; 
+
+            private Builder() {
+            } 
+
+            private Builder(Params model) {
+                this.key = model.key;
+                this.value = model.value;
+            } 
+
+            /**
+             * <p>The name of the module parameter. The name must be unique within the same module.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>backend</p>
+             */
+            public Builder key(String key) {
+                this.key = key;
+                return this;
+            }
+
+            /**
+             * <p>The value of the module parameter that corresponds to the key. The value constraints for the collection configuration are validated by DLC Service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>NonCupti</p>
+             */
+            public Builder value(String value) {
+                this.value = value;
+                return this;
+            }
+
+            public Params build() {
+                return new Params(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateJobRequest} extends {@link TeaModel}
+     *
+     * <p>CreateJobRequest</p>
+     */
+    public static class Modules extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Name")
+        private String name;
+
+        @com.aliyun.core.annotation.NameInMap("Params")
+        private java.util.List<Params> params;
+
+        private Modules(Builder builder) {
+            this.name = builder.name;
+            this.params = builder.params;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Modules create() {
+            return builder().build();
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        /**
+         * @return params
+         */
+        public java.util.List<Params> getParams() {
+            return this.params;
+        }
+
+        public static final class Builder {
+            private String name; 
+            private java.util.List<Params> params; 
+
+            private Builder() {
+            } 
+
+            private Builder(Modules model) {
+                this.name = model.name;
+                this.params = model.params;
+            } 
+
+            /**
+             * <p>The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>gpu-kernel</p>
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The list of module parameters. You can configure module parameters for gpu-kernel.</p>
+             */
+            public Builder params(java.util.List<Params> params) {
+                this.params = params;
+                return this;
+            }
+
+            public Modules build() {
+                return new Modules(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateJobRequest} extends {@link TeaModel}
+     *
+     * <p>CreateJobRequest</p>
+     */
+    public static class ProfileSpec extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Modules")
+        private java.util.List<Modules> modules;
+
+        @com.aliyun.core.annotation.NameInMap("WindowSeconds")
+        @com.aliyun.core.annotation.Validation(maximum = 300, minimum = 5)
+        private Integer windowSeconds;
+
+        private ProfileSpec(Builder builder) {
+            this.modules = builder.modules;
+            this.windowSeconds = builder.windowSeconds;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ProfileSpec create() {
+            return builder().build();
+        }
+
+        /**
+         * @return modules
+         */
+        public java.util.List<Modules> getModules() {
+            return this.modules;
+        }
+
+        /**
+         * @return windowSeconds
+         */
+        public Integer getWindowSeconds() {
+            return this.windowSeconds;
+        }
+
+        public static final class Builder {
+            private java.util.List<Modules> modules; 
+            private Integer windowSeconds; 
+
+            private Builder() {
+            } 
+
+            private Builder(ProfileSpec model) {
+                this.modules = model.modules;
+                this.windowSeconds = model.windowSeconds;
+            } 
+
+            /**
+             * <p>The list of collection modules. If omitted, cpu-stack and gpu-kernel are used. When specifying a module, you must provide Name. When specifying parameters, you must provide both Key and Value.</p>
+             */
+            public Builder modules(java.util.List<Modules> modules) {
+                this.modules = modules;
+                return this;
+            }
+
+            /**
+             * <p>The capture window for Continuous, in seconds. Valid values: 5 to 300. Default value: 30.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>30</p>
+             */
+            public Builder windowSeconds(Integer windowSeconds) {
+                this.windowSeconds = windowSeconds;
+                return this;
+            }
+
+            public ProfileSpec build() {
+                return new ProfileSpec(this);
             } 
 
         } 
@@ -1387,8 +1648,8 @@ public class CreateJobRequest extends Request {
             /**
              * <p>The default routing. Valid values:</p>
              * <ul>
-             * <li>eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.</li>
-             * <li>eth1: uses elastic network interfaces (ENIs) to access external networks through the private gateway. For more information about the configuration method, see <a href="https://help.aliyun.com/document_detail/2525343.html">Configure a DSW instance to access the Internet through a dedicated public gateway</a>.</li>
+             * <li>eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.</li>
+             * <li>eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway. For more information about the configuration method, see <a href="https://help.aliyun.com/document_detail/2525343.html">Configure a DSW instance to access the Internet through a dedicated public gateway</a>.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1403,7 +1664,7 @@ public class CreateJobRequest extends Request {
              * <p>The extended CIDR blocks.</p>
              * <ul>
              * <li>If the vSwitch ID is empty, this parameter is optional and the system automatically retrieves all CIDR blocks under the VPC.</li>
-             * <li>If the vSwitch ID is not empty, this parameter is required. Specify all CIDR blocks under the VPC.</li>
+             * <li>If the vSwitch ID is not empty, this parameter is required. We recommend that you specify all CIDR blocks under the VPC.</li>
              * </ul>
              */
             public Builder extendedCIDRs(java.util.List<String> extendedCIDRs) {
