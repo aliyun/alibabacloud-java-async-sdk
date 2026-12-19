@@ -166,7 +166,7 @@ public class QueryInspirationConsumeRecordsRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query. The time is a UNIX timestamp in seconds.</p>
+         * <p>The end time of the query. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1762999521</p>
@@ -190,7 +190,7 @@ public class QueryInspirationConsumeRecordsRequest extends Request {
         }
 
         /**
-         * <p>The sort order. Valid values: ASC and DESC.</p>
+         * <p>The sort order. Valid values: ASC, DESC.</p>
          * 
          * <strong>example:</strong>
          * <p>DESC</p>
@@ -229,7 +229,7 @@ public class QueryInspirationConsumeRecordsRequest extends Request {
          * <p>The scenario name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Bailingniao-Personnel Authentication</p>
+         * <p>Skylark-Personnel authentication</p>
          */
         public Builder sceneName(String sceneName) {
             this.putQueryParameter("SceneName", sceneName);

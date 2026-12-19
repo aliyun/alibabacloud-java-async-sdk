@@ -50,6 +50,10 @@ public class PushResourceMeasureRequest extends Request {
     private String resourceCode;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("UsageKey")
+    private String usageKey;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UseTime")
     private String useTime;
 
@@ -67,6 +71,7 @@ public class PushResourceMeasureRequest extends Request {
         this.measureData = builder.measureData;
         this.metaData = builder.metaData;
         this.resourceCode = builder.resourceCode;
+        this.usageKey = builder.usageKey;
         this.useTime = builder.useTime;
         this.useType = builder.useType;
     }
@@ -141,6 +146,13 @@ public class PushResourceMeasureRequest extends Request {
     }
 
     /**
+     * @return usageKey
+     */
+    public String getUsageKey() {
+        return this.usageKey;
+    }
+
+    /**
      * @return useTime
      */
     public String getUseTime() {
@@ -163,6 +175,7 @@ public class PushResourceMeasureRequest extends Request {
         private String measureData; 
         private String metaData; 
         private String resourceCode; 
+        private String usageKey; 
         private String useTime; 
         private String useType; 
 
@@ -180,6 +193,7 @@ public class PushResourceMeasureRequest extends Request {
             this.measureData = request.measureData;
             this.metaData = request.metaData;
             this.resourceCode = request.resourceCode;
+            this.usageKey = request.usageKey;
             this.useTime = request.useTime;
             this.useType = request.useType;
         } 
@@ -230,7 +244,7 @@ public class PushResourceMeasureRequest extends Request {
         }
 
         /**
-         * <p>The business ID associated with this push, such as the session ID, task ID, or file ID.</p>
+         * <p>The business ID associated with the current push, such as a session ID, task ID, or file ID.</p>
          * 
          * <strong>example:</strong>
          * <p>WS20250801154628000001</p>
@@ -242,7 +256,7 @@ public class PushResourceMeasureRequest extends Request {
         }
 
         /**
-         * <p>The metering data. The value must be a JSON string and is used to flexibly push multiple metrics such as model call counts and token usage.</p>
+         * <p>The metering data used to flexibly push multiple metrics such as the number of model invocations and token usage. The value must be a JSON string.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;MD5&quot;:&quot;8ba46100bd898461f0f589704f2fad25&quot;,&quot;driver&quot;:&quot;vhd&quot;,&quot;flag&quot;:&quot;769&quot;,&quot;imds_support&quot;:&quot;v1&quot;,&quot;io_optimized&quot;:true,&quot;nvme_supported&quot;:false,&quot;uefi_preferred&quot;:false}</p>
@@ -274,6 +288,18 @@ public class PushResourceMeasureRequest extends Request {
         public Builder resourceCode(String resourceCode) {
             this.putQueryParameter("ResourceCode", resourceCode);
             this.resourceCode = resourceCode;
+            return this;
+        }
+
+        /**
+         * <p>The optional idempotency key for the metering event. This key must be reused for retries of the same business operation. Legacy callers can leave this parameter empty.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>iv1:baas:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
+         */
+        public Builder usageKey(String usageKey) {
+            this.putQueryParameter("UsageKey", usageKey);
+            this.usageKey = usageKey;
             return this;
         }
 

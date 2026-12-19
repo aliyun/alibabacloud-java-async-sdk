@@ -184,7 +184,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The detailed cause of the access denial.</p>
+         * <p>The detailed reason why access is denied.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -195,7 +195,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether retries are allowed.</p>
+         * <p>Specifies whether retries are allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>False</p>
@@ -247,7 +247,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the deletion is successful.</p>
+         * <p>Indicates whether the deletion was successful.</p>
          */
         public Builder module(Module module) {
             this.module = module;
@@ -317,6 +317,9 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AmountStr")
         private String amountStr;
 
+        @com.aliyun.core.annotation.NameInMap("AttributionType")
+        private String attributionType;
+
         @com.aliyun.core.annotation.NameInMap("ConsumeTime")
         private String consumeTime;
 
@@ -332,14 +335,23 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SceneName")
         private String sceneName;
 
+        @com.aliyun.core.annotation.NameInMap("SiteId")
+        private String siteId;
+
+        @com.aliyun.core.annotation.NameInMap("SourceEventId")
+        private String sourceEventId;
+
         private Data(Builder builder) {
             this.amount = builder.amount;
             this.amountStr = builder.amountStr;
+            this.attributionType = builder.attributionType;
             this.consumeTime = builder.consumeTime;
             this.consumeType = builder.consumeType;
             this.metaData = builder.metaData;
             this.recordKey = builder.recordKey;
             this.sceneName = builder.sceneName;
+            this.siteId = builder.siteId;
+            this.sourceEventId = builder.sourceEventId;
         }
 
         public static Builder builder() {
@@ -362,6 +374,13 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
          */
         public String getAmountStr() {
             return this.amountStr;
+        }
+
+        /**
+         * @return attributionType
+         */
+        public String getAttributionType() {
+            return this.attributionType;
         }
 
         /**
@@ -399,14 +418,31 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
             return this.sceneName;
         }
 
+        /**
+         * @return siteId
+         */
+        public String getSiteId() {
+            return this.siteId;
+        }
+
+        /**
+         * @return sourceEventId
+         */
+        public String getSourceEventId() {
+            return this.sourceEventId;
+        }
+
         public static final class Builder {
             private Long amount; 
             private String amountStr; 
+            private String attributionType; 
             private String consumeTime; 
             private String consumeType; 
             private String metaData; 
             private String recordKey; 
             private String sceneName; 
+            private String siteId; 
+            private String sourceEventId; 
 
             private Builder() {
             } 
@@ -414,15 +450,18 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
             private Builder(Data model) {
                 this.amount = model.amount;
                 this.amountStr = model.amountStr;
+                this.attributionType = model.attributionType;
                 this.consumeTime = model.consumeTime;
                 this.consumeType = model.consumeType;
                 this.metaData = model.metaData;
                 this.recordKey = model.recordKey;
                 this.sceneName = model.sceneName;
+                this.siteId = model.siteId;
+                this.sourceEventId = model.sourceEventId;
             } 
 
             /**
-             * <p>The number of consumed inspiration points.</p>
+             * <p>The amount of consumed inspiration credits.</p>
              * 
              * <strong>example:</strong>
              * <p>120</p>
@@ -433,13 +472,24 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The exact number of consumed inspiration points. The value is a string that supports decimal display.</p>
+             * <p>The exact amount of consumed inspiration credits. The value is a string that supports decimal display.</p>
              * 
              * <strong>example:</strong>
              * <p>120</p>
              */
             public Builder amountStr(String amountStr) {
                 this.amountStr = amountStr;
+                return this;
+            }
+
+            /**
+             * <p>The attribution type. A value of SITE indicates a site, ACCOUNT indicates public consumption of the account, and UNRESOLVED indicates to be verified. This parameter may be empty for legacy records.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SITE</p>
+             */
+            public Builder attributionType(String attributionType) {
+                this.attributionType = attributionType;
                 return this;
             }
 
@@ -458,7 +508,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
              * <p>The consumption type.</p>
              * 
              * <strong>example:</strong>
-             * <p>1 round of conversation</p>
+             * <p>1 conversation turn</p>
              */
             public Builder consumeType(String consumeType) {
                 this.consumeType = consumeType;
@@ -495,6 +545,28 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
              */
             public Builder sceneName(String sceneName) {
                 this.sceneName = sceneName;
+                return this;
+            }
+
+            /**
+             * <p>The verified site instance ID. This parameter is returned only for site consumption.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>WS202612180000000001</p>
+             */
+            public Builder siteId(String siteId) {
+                this.siteId = siteId;
+                return this;
+            }
+
+            /**
+             * <p>The metering event ID under the same primary payment account. This parameter may be empty for legacy records.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>iv1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</p>
+             */
+            public Builder sourceEventId(String sourceEventId) {
+                this.sourceEventId = sourceEventId;
                 return this;
             }
 
@@ -610,7 +682,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of consumed inspiration points.</p>
+             * <p>The amount of consumed inspiration credits.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -621,7 +693,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The exact number of consumed inspiration points. The value is a string that supports decimal display.</p>
+             * <p>The exact amount of consumed inspiration credits. The value is a string that supports decimal display.</p>
              * 
              * <strong>example:</strong>
              * <p>120</p>
@@ -646,7 +718,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
              * <p>The consumption type.</p>
              * 
              * <strong>example:</strong>
-             * <p>1 round of conversation</p>
+             * <p>1 conversation turn</p>
              */
             public Builder consumeType(String consumeType) {
                 this.consumeType = consumeType;
@@ -886,7 +958,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, <strong>ResultLimit</strong> is <strong>true</strong>. Narrow the time range and search again. Otherwise, <strong>ResultLimit</strong> is <strong>false</strong>.</p>
+             * <p>In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, <strong>ResultLimit</strong> is <strong>true</strong>. In this case, narrow the time range and search again. Otherwise, <strong>ResultLimit</strong> is <strong>false</strong>.</p>
              */
             public Builder resultLimit(Boolean resultLimit) {
                 this.resultLimit = resultLimit;
