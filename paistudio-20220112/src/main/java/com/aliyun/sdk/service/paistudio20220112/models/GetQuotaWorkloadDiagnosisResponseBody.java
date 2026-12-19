@@ -235,15 +235,157 @@ public class GetQuotaWorkloadDiagnosisResponseBody extends TeaModel {
      *
      * <p>GetQuotaWorkloadDiagnosisResponseBody</p>
      */
+    public static class DiagnosisSchedulingDiagnosis extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AvailableNodeNames")
+        private java.util.List<String> availableNodeNames;
+
+        @com.aliyun.core.annotation.NameInMap("SchedulableNum")
+        private Integer schedulableNum;
+
+        @com.aliyun.core.annotation.NameInMap("TaskNum")
+        private Integer taskNum;
+
+        @com.aliyun.core.annotation.NameInMap("TotalNodes")
+        private java.util.List<NodeSnapshot> totalNodes;
+
+        @com.aliyun.core.annotation.NameInMap("UnschedulableNodes")
+        private java.util.List<UnschedulableNodeDetail> unschedulableNodes;
+
+        private DiagnosisSchedulingDiagnosis(Builder builder) {
+            this.availableNodeNames = builder.availableNodeNames;
+            this.schedulableNum = builder.schedulableNum;
+            this.taskNum = builder.taskNum;
+            this.totalNodes = builder.totalNodes;
+            this.unschedulableNodes = builder.unschedulableNodes;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static DiagnosisSchedulingDiagnosis create() {
+            return builder().build();
+        }
+
+        /**
+         * @return availableNodeNames
+         */
+        public java.util.List<String> getAvailableNodeNames() {
+            return this.availableNodeNames;
+        }
+
+        /**
+         * @return schedulableNum
+         */
+        public Integer getSchedulableNum() {
+            return this.schedulableNum;
+        }
+
+        /**
+         * @return taskNum
+         */
+        public Integer getTaskNum() {
+            return this.taskNum;
+        }
+
+        /**
+         * @return totalNodes
+         */
+        public java.util.List<NodeSnapshot> getTotalNodes() {
+            return this.totalNodes;
+        }
+
+        /**
+         * @return unschedulableNodes
+         */
+        public java.util.List<UnschedulableNodeDetail> getUnschedulableNodes() {
+            return this.unschedulableNodes;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> availableNodeNames; 
+            private Integer schedulableNum; 
+            private Integer taskNum; 
+            private java.util.List<NodeSnapshot> totalNodes; 
+            private java.util.List<UnschedulableNodeDetail> unschedulableNodes; 
+
+            private Builder() {
+            } 
+
+            private Builder(DiagnosisSchedulingDiagnosis model) {
+                this.availableNodeNames = model.availableNodeNames;
+                this.schedulableNum = model.schedulableNum;
+                this.taskNum = model.taskNum;
+                this.totalNodes = model.totalNodes;
+                this.unschedulableNodes = model.unschedulableNodes;
+            } 
+
+            /**
+             * AvailableNodeNames.
+             */
+            public Builder availableNodeNames(java.util.List<String> availableNodeNames) {
+                this.availableNodeNames = availableNodeNames;
+                return this;
+            }
+
+            /**
+             * SchedulableNum.
+             */
+            public Builder schedulableNum(Integer schedulableNum) {
+                this.schedulableNum = schedulableNum;
+                return this;
+            }
+
+            /**
+             * TaskNum.
+             */
+            public Builder taskNum(Integer taskNum) {
+                this.taskNum = taskNum;
+                return this;
+            }
+
+            /**
+             * TotalNodes.
+             */
+            public Builder totalNodes(java.util.List<NodeSnapshot> totalNodes) {
+                this.totalNodes = totalNodes;
+                return this;
+            }
+
+            /**
+             * UnschedulableNodes.
+             */
+            public Builder unschedulableNodes(java.util.List<UnschedulableNodeDetail> unschedulableNodes) {
+                this.unschedulableNodes = unschedulableNodes;
+                return this;
+            }
+
+            public DiagnosisSchedulingDiagnosis build() {
+                return new DiagnosisSchedulingDiagnosis(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetQuotaWorkloadDiagnosisResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetQuotaWorkloadDiagnosisResponseBody</p>
+     */
     public static class Diagnosis extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ResourceDiagnosis")
         private ResourceDiagnosis resourceDiagnosis;
+
+        @com.aliyun.core.annotation.NameInMap("SchedulingDiagnosis")
+        private DiagnosisSchedulingDiagnosis schedulingDiagnosis;
 
         @com.aliyun.core.annotation.NameInMap("WorkloadId")
         private String workloadId;
 
         private Diagnosis(Builder builder) {
             this.resourceDiagnosis = builder.resourceDiagnosis;
+            this.schedulingDiagnosis = builder.schedulingDiagnosis;
             this.workloadId = builder.workloadId;
         }
 
@@ -263,6 +405,13 @@ public class GetQuotaWorkloadDiagnosisResponseBody extends TeaModel {
         }
 
         /**
+         * @return schedulingDiagnosis
+         */
+        public DiagnosisSchedulingDiagnosis getSchedulingDiagnosis() {
+            return this.schedulingDiagnosis;
+        }
+
+        /**
          * @return workloadId
          */
         public String getWorkloadId() {
@@ -271,6 +420,7 @@ public class GetQuotaWorkloadDiagnosisResponseBody extends TeaModel {
 
         public static final class Builder {
             private ResourceDiagnosis resourceDiagnosis; 
+            private DiagnosisSchedulingDiagnosis schedulingDiagnosis; 
             private String workloadId; 
 
             private Builder() {
@@ -278,6 +428,7 @@ public class GetQuotaWorkloadDiagnosisResponseBody extends TeaModel {
 
             private Builder(Diagnosis model) {
                 this.resourceDiagnosis = model.resourceDiagnosis;
+                this.schedulingDiagnosis = model.schedulingDiagnosis;
                 this.workloadId = model.workloadId;
             } 
 
@@ -286,6 +437,14 @@ public class GetQuotaWorkloadDiagnosisResponseBody extends TeaModel {
              */
             public Builder resourceDiagnosis(ResourceDiagnosis resourceDiagnosis) {
                 this.resourceDiagnosis = resourceDiagnosis;
+                return this;
+            }
+
+            /**
+             * <p>The scheduling diagnostic information.</p>
+             */
+            public Builder schedulingDiagnosis(DiagnosisSchedulingDiagnosis schedulingDiagnosis) {
+                this.schedulingDiagnosis = schedulingDiagnosis;
                 return this;
             }
 

@@ -73,7 +73,7 @@ public class GetQuotaWorkloadDiagnosisRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the resource quota.</p>
+         * <p>The resource quota ID.</p>
          * 
          * <strong>example:</strong>
          * <p>quotad2kd8ljpsno</p>

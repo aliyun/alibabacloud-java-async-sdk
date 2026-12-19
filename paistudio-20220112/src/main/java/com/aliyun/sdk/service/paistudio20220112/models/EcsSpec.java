@@ -321,7 +321,7 @@ public class EcsSpec extends TeaModel {
         }
 
         /**
-         * <p>The number of Elastic RDMA Interface (ERI) network interface controllers.</p>
+         * <p>The number of ERIs.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -343,7 +343,7 @@ public class EcsSpec extends TeaModel {
         }
 
         /**
-         * <p>The GPU computing unit specifications.</p>
+         * <p>The GPU compute unit specification.</p>
          * 
          * <strong>example:</strong>
          * <p>A100</p>
@@ -365,7 +365,10 @@ public class EcsSpec extends TeaModel {
         }
 
         /**
-         * GpuType.
+         * <p>The GPU model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A100</p>
          */
         public Builder gpuType(String gpuType) {
             this.gpuType = gpuType;
@@ -406,7 +409,7 @@ public class EcsSpec extends TeaModel {
         }
 
         /**
-         * <p>The memory resources.</p>
+         * <p>The amount of memory resources.</p>
          * 
          * <strong>example:</strong>
          * <p>92</p>
@@ -472,7 +475,10 @@ public class EcsSpec extends TeaModel {
         }
 
         /**
-         * SupportRDMA.
+         * <p>Specifies whether RDMA is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>False</p>
          */
         public Builder supportRDMA(Boolean supportRDMA) {
             this.supportRDMA = supportRDMA;
@@ -480,7 +486,7 @@ public class EcsSpec extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether setting the network interface controller index is supported.</p>
+         * <p>Specifies whether the network card index can be set.</p>
          * 
          * <strong>example:</strong>
          * <p>False</p>

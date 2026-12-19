@@ -47,6 +47,12 @@ public class QuotaConfig extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("IsEncryptedResource")
     private Boolean isEncryptedResource;
 
+    @com.aliyun.core.annotation.NameInMap("NodeBindingModes")
+    private java.util.List<String> nodeBindingModes;
+
+    @com.aliyun.core.annotation.NameInMap("NonBlockingScheduleConfig")
+    private NonBlockingScheduleConfig nonBlockingScheduleConfig;
+
     @com.aliyun.core.annotation.NameInMap("OversoldUsageConfig")
     private OversoldUsageConfig oversoldUsageConfig;
 
@@ -88,6 +94,8 @@ public class QuotaConfig extends TeaModel {
         this.enableSubQuotaPreemption = builder.enableSubQuotaPreemption;
         this.eniCacheConfig = builder.eniCacheConfig;
         this.isEncryptedResource = builder.isEncryptedResource;
+        this.nodeBindingModes = builder.nodeBindingModes;
+        this.nonBlockingScheduleConfig = builder.nonBlockingScheduleConfig;
         this.oversoldUsageConfig = builder.oversoldUsageConfig;
         this.resourceSpecs = builder.resourceSpecs;
         this.sandboxCacheConfig = builder.sandboxCacheConfig;
@@ -183,6 +191,20 @@ public class QuotaConfig extends TeaModel {
     }
 
     /**
+     * @return nodeBindingModes
+     */
+    public java.util.List<String> getNodeBindingModes() {
+        return this.nodeBindingModes;
+    }
+
+    /**
+     * @return nonBlockingScheduleConfig
+     */
+    public NonBlockingScheduleConfig getNonBlockingScheduleConfig() {
+        return this.nonBlockingScheduleConfig;
+    }
+
+    /**
      * @return oversoldUsageConfig
      */
     public OversoldUsageConfig getOversoldUsageConfig() {
@@ -263,6 +285,8 @@ public class QuotaConfig extends TeaModel {
         private Boolean enableSubQuotaPreemption; 
         private EniCacheConfig eniCacheConfig; 
         private Boolean isEncryptedResource; 
+        private java.util.List<String> nodeBindingModes; 
+        private NonBlockingScheduleConfig nonBlockingScheduleConfig; 
         private OversoldUsageConfig oversoldUsageConfig; 
         private java.util.List<WorkspaceSpecs> resourceSpecs; 
         private SandboxCacheConfig sandboxCacheConfig; 
@@ -288,6 +312,8 @@ public class QuotaConfig extends TeaModel {
             this.enableSubQuotaPreemption = model.enableSubQuotaPreemption;
             this.eniCacheConfig = model.eniCacheConfig;
             this.isEncryptedResource = model.isEncryptedResource;
+            this.nodeBindingModes = model.nodeBindingModes;
+            this.nonBlockingScheduleConfig = model.nonBlockingScheduleConfig;
             this.oversoldUsageConfig = model.oversoldUsageConfig;
             this.resourceSpecs = model.resourceSpecs;
             this.sandboxCacheConfig = model.sandboxCacheConfig;
@@ -392,6 +418,22 @@ public class QuotaConfig extends TeaModel {
          */
         public Builder isEncryptedResource(Boolean isEncryptedResource) {
             this.isEncryptedResource = isEncryptedResource;
+            return this;
+        }
+
+        /**
+         * NodeBindingModes.
+         */
+        public Builder nodeBindingModes(java.util.List<String> nodeBindingModes) {
+            this.nodeBindingModes = nodeBindingModes;
+            return this;
+        }
+
+        /**
+         * NonBlockingScheduleConfig.
+         */
+        public Builder nonBlockingScheduleConfig(NonBlockingScheduleConfig nonBlockingScheduleConfig) {
+            this.nonBlockingScheduleConfig = nonBlockingScheduleConfig;
             return this;
         }
 

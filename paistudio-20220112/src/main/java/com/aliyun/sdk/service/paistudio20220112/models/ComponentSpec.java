@@ -169,8 +169,11 @@ public class ComponentSpec extends TeaModel {
         }
 
         /**
-         * <p>The command used for submit the job.</p>
+         * <p>The command used to submit the job.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>python -m training_utils.launch</p>
          */
         public Builder command(String command) {
             this.command = command;
@@ -178,7 +181,7 @@ public class ComponentSpec extends TeaModel {
         }
 
         /**
-         * <p>The hype parameter used by the algorithm.</p>
+         * <p>The list of hyperparameter settings.</p>
          */
         public Builder hyperParameters(java.util.List<HyperParameterDefinition> hyperParameters) {
             this.hyperParameters = hyperParameters;
@@ -186,7 +189,7 @@ public class ComponentSpec extends TeaModel {
         }
 
         /**
-         * <p>The docker image used by the job of this algorithm.</p>
+         * <p>The Docker image used to run the algorithm job.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -198,7 +201,7 @@ public class ComponentSpec extends TeaModel {
         }
 
         /**
-         * <p>The input for the algorithm.</p>
+         * <p>The list of input data channel configurations.</p>
          */
         public Builder inputChannels(java.util.List<Channel> inputChannels) {
             this.inputChannels = inputChannels;
@@ -206,7 +209,7 @@ public class ComponentSpec extends TeaModel {
         }
 
         /**
-         * <p>Job type of the training job while running the algorithm.</p>
+         * <p>The type of training job used when running the algorithm.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -218,7 +221,7 @@ public class ComponentSpec extends TeaModel {
         }
 
         /**
-         * <p>The output metrics of the algorithm.</p>
+         * <p>The list of metric definitions.</p>
          */
         public Builder metricDefinitions(java.util.List<MetricDefinition> metricDefinitions) {
             this.metricDefinitions = metricDefinitions;
@@ -226,7 +229,7 @@ public class ComponentSpec extends TeaModel {
         }
 
         /**
-         * <p>The outputs of the algorithm.</p>
+         * <p>The list of output data channel configurations.</p>
          */
         public Builder outputChannels(java.util.List<Channel> outputChannels) {
             this.outputChannels = outputChannels;
@@ -234,7 +237,7 @@ public class ComponentSpec extends TeaModel {
         }
 
         /**
-         * <p>Resource requirements.</p>
+         * <p>The list of resource requirement configurations.</p>
          */
         public Builder resourceRequirements(java.util.List<ConditionExpression> resourceRequirements) {
             this.resourceRequirements = resourceRequirements;
