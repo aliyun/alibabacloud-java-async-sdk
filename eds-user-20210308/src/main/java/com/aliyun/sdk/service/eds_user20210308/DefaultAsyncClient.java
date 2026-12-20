@@ -1106,6 +1106,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of PrepareMcpAuthorization  PrepareMcpAuthorizationRequest
+     * @return PrepareMcpAuthorizationResponse
+     */
+    @Override
+    public CompletableFuture<PrepareMcpAuthorizationResponse> prepareMcpAuthorization(PrepareMcpAuthorizationRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("PrepareMcpAuthorization").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(PrepareMcpAuthorizationResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<PrepareMcpAuthorizationResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of QuerySyncStatusByAliUid  QuerySyncStatusByAliUidRequest
      * @return QuerySyncStatusByAliUidResponse
      */

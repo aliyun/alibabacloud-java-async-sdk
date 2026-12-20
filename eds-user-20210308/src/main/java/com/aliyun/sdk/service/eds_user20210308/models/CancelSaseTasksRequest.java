@@ -85,7 +85,7 @@ public class CancelSaseTasksRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the SASE tasks to cancel.</p>
+         * <p>The list of SASE task IDs to cancel.</p>
          */
         public Builder taskIds(java.util.List<String> taskIds) {
             this.putQueryParameter("TaskIds", taskIds);

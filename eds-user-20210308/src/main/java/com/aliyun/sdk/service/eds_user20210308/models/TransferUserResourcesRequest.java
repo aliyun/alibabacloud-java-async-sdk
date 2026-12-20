@@ -99,7 +99,7 @@ public class TransferUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the user from whom resources are transferred.</p>
+         * <p>The identifier of the user transferring the resources.</p>
          * 
          * <strong>example:</strong>
          * <p>4e7ca1b29d80****</p>
@@ -111,7 +111,7 @@ public class TransferUserResourcesRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the user who accepts the resources.</p>
+         * <p>The identifier of the user accepting the resources.</p>
          * 
          * <strong>example:</strong>
          * <p>4e7ca1b29d80****i2r</p>

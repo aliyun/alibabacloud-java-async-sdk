@@ -402,6 +402,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<OperateThirdAppSecretsResponse> operateThirdAppSecrets(OperateThirdAppSecretsRequest request);
 
     /**
+     * @param request the request parameters of PrepareMcpAuthorization  PrepareMcpAuthorizationRequest
+     * @return PrepareMcpAuthorizationResponse
+     */
+    CompletableFuture<PrepareMcpAuthorizationResponse> prepareMcpAuthorization(PrepareMcpAuthorizationRequest request);
+
+    /**
      * @param request the request parameters of QuerySyncStatusByAliUid  QuerySyncStatusByAliUidRequest
      * @return QuerySyncStatusByAliUidResponse
      */
