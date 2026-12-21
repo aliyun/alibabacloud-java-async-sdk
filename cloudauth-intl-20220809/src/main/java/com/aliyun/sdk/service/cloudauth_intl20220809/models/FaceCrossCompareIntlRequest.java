@@ -226,8 +226,8 @@ public class FaceCrossCompareIntlRequest extends Request {
         /**
          * <p>The comparison mode. Valid values:</p>
          * <ul>
-         * <li>0: chained comparison (default). A to B and B to C.</li>
-         * <li>1: circular comparison. A to B, B to C, and C to A.</li>
+         * <li>0: chained comparison (default). Compares A with B, and B with C.</li>
+         * <li>1: circular comparison. Compares A with B, B with C, and C with A.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -240,12 +240,10 @@ public class FaceCrossCompareIntlRequest extends Request {
         }
 
         /**
-         * <p>The face matching threshold. This parameter is reserved for the system and does not support custom values.</p>
+         * <p>The face matching threshold. This parameter is reserved for the system and cannot be customized.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>0.5</p>
          */
         public Builder faceVerifyThreshold(String faceVerifyThreshold) {
             this.putQueryParameter("FaceVerifyThreshold", faceVerifyThreshold);
@@ -254,7 +252,7 @@ public class FaceCrossCompareIntlRequest extends Request {
         }
 
         /**
-         * <p>The custom unique business identifier used for subsequent troubleshooting. It supports a combination of up to 32 letters and digits. Make sure that the value is unique.</p>
+         * <p>The custom unique business identifier used for subsequent troubleshooting. The value can be up to 32 characters in length and contain only letters and digits. Make sure that the value is unique.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -267,7 +265,7 @@ public class FaceCrossCompareIntlRequest extends Request {
         }
 
         /**
-         * <p>The product solution to integrate. Valid values:
+         * <p>The product solution to be integrated. Valid values:
          * FACE_CROSS_COMPARE.</p>
          * <p>This parameter is required.</p>
          * 
@@ -293,7 +291,7 @@ public class FaceCrossCompareIntlRequest extends Request {
         }
 
         /**
-         * <p>The Base64-encoded facial photo.</p>
+         * <p>The Base64-encoded portrait photo.</p>
          * 
          * <strong>example:</strong>
          * <p>base64</p>
@@ -305,7 +303,7 @@ public class FaceCrossCompareIntlRequest extends Request {
         }
 
         /**
-         * <p>The URL of the facial image. The URL must be a publicly accessible HTTP or HTTPS link.</p>
+         * <p>The URL of the portrait image. The URL must be a publicly accessible HTTP or HTTPS link.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://www.xxx.com/1.jpg">https://www.xxx.com/1.jpg</a></p>
@@ -317,7 +315,7 @@ public class FaceCrossCompareIntlRequest extends Request {
         }
 
         /**
-         * <p>The Base64-encoded facial photo.</p>
+         * <p>The Base64-encoded portrait photo.</p>
          * 
          * <strong>example:</strong>
          * <p>base64</p>
@@ -329,7 +327,7 @@ public class FaceCrossCompareIntlRequest extends Request {
         }
 
         /**
-         * <p>The URL of the facial image. The URL must be a publicly accessible HTTP or HTTPS link.</p>
+         * <p>The URL of the portrait image. The URL must be a publicly accessible HTTP or HTTPS link.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://www.xxx.com/1.jpg">https://www.xxx.com/1.jpg</a></p>
@@ -341,7 +339,7 @@ public class FaceCrossCompareIntlRequest extends Request {
         }
 
         /**
-         * <p>The Base64-encoded facial photo.</p>
+         * <p>The Base64-encoded portrait photo.</p>
          * 
          * <strong>example:</strong>
          * <p>base64</p>
@@ -353,7 +351,7 @@ public class FaceCrossCompareIntlRequest extends Request {
         }
 
         /**
-         * <p>The URL of the facial image. The URL must be a publicly accessible HTTP or HTTPS link.</p>
+         * <p>The URL of the portrait image. The URL must be a publicly accessible HTTP or HTTPS link.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://www.xxx.com/1.jpg">https://www.xxx.com/1.jpg</a></p>

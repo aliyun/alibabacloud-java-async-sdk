@@ -93,7 +93,10 @@ public class AddressVerifyProResponseBody extends TeaModel {
         } 
 
         /**
-         * Code.
+         * <p>The return code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Success</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -101,7 +104,10 @@ public class AddressVerifyProResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The return message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -109,7 +115,10 @@ public class AddressVerifyProResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>Id of the request</p>
+         * 
+         * <strong>example:</strong>
+         * <p>01A1E751-1CB0-5133-AD39-3AC838F30784</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -117,7 +126,13 @@ public class AddressVerifyProResponseBody extends TeaModel {
         }
 
         /**
-         * Result.
+         * <p>The return result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;TransactionId&quot;: &quot;hksb7ba1b28130d24e015d694361****&quot;,
+         *     &quot;BizCode&quot;: &quot;1&quot;
+         *   }</p>
          */
         public Builder result(Result result) {
             this.result = result;
@@ -183,7 +198,15 @@ public class AddressVerifyProResponseBody extends TeaModel {
             } 
 
             /**
-             * BizCode.
+             * <p>The verification result. Valid values:</p>
+             * <ul>
+             * <li>1: Passed.</li>
+             * <li>2: Failed (the device is located in a prohibited area). </li>
+             * <li>3: Unable to determine.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder bizCode(String bizCode) {
                 this.bizCode = bizCode;
@@ -191,7 +214,10 @@ public class AddressVerifyProResponseBody extends TeaModel {
             }
 
             /**
-             * TransactionId.
+             * <p>The unique identifier of the authentication request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>hksb7ba1b28130d24e015d694361****</p>
              */
             public Builder transactionId(String transactionId) {
                 this.transactionId = transactionId;

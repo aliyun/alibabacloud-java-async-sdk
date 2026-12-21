@@ -104,7 +104,7 @@ public class InitializeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The return message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -126,7 +126,7 @@ public class InitializeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response result.</p>
+         * <p>The return result.</p>
          */
         public Builder result(Result result) {
             this.result = result;
@@ -221,7 +221,7 @@ public class InitializeResponseBody extends TeaModel {
              * <p>The client configuration.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>eyJ6aW1JZCI6ImVkNDZkOWQxZDM************</p>
              */
             public Builder clientCfg(String clientCfg) {
                 this.clientCfg = clientCfg;
@@ -231,7 +231,7 @@ public class InitializeResponseBody extends TeaModel {
             /**
              * <p>The standard encryption protocol for authentication.</p>
              * <blockquote>
-             * <p>This field is required for H5 web access when iframe embedded integration is selected.</p>
+             * <p>This field is required for H5 web access when using embedded iframe integration.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

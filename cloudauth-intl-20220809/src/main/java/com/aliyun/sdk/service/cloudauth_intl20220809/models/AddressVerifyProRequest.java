@@ -110,7 +110,10 @@ public class AddressVerifyProRequest extends Request {
         }
 
         /**
-         * AllowedCountry.
+         * <p>The list of allowed countries and regions. Only PHL (Philippines) is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PHL</p>
          */
         public Builder allowedCountry(String allowedCountry) {
             this.putBodyParameter("AllowedCountry", allowedCountry);
@@ -119,7 +122,10 @@ public class AddressVerifyProRequest extends Request {
         }
 
         /**
-         * DeviceToken.
+         * <p>The device token collected by the client SDK.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Tk9SSUQuMS*****************ZDNmNWY5NzQxOW1o</p>
          */
         public Builder deviceToken(String deviceToken) {
             this.putBodyParameter("DeviceToken", deviceToken);
@@ -128,7 +134,10 @@ public class AddressVerifyProRequest extends Request {
         }
 
         /**
-         * ProductCode.
+         * <p>The product solution to be integrated. Valid values: ADD_VERIFY_PRO.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ADD_VERIFY_PRO</p>
          */
         public Builder productCode(String productCode) {
             this.putBodyParameter("ProductCode", productCode);

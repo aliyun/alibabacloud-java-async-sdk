@@ -104,7 +104,7 @@ public class FaceCrossCompareIntlResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The return message.</p>
+         * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -126,7 +126,7 @@ public class FaceCrossCompareIntlResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The return result.</p>
+         * <p>The returned result.</p>
          */
         public Builder result(Result result) {
             this.result = result;
@@ -231,7 +231,7 @@ public class FaceCrossCompareIntlResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The comparison score between A and B. Valid values: 0 to 1.</p>
+             * <p>The comparison score of A against B. Valid values: 0 to 1.</p>
              * 
              * <strong>example:</strong>
              * <p>0.9999999999999999</p>
@@ -242,7 +242,7 @@ public class FaceCrossCompareIntlResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The comparison score between B and C. Valid values: 0 to 1.</p>
+             * <p>The comparison score of B against C. Valid values: 0 to 1.</p>
              * 
              * <strong>example:</strong>
              * <p>0.9999999999999999</p>
@@ -253,7 +253,7 @@ public class FaceCrossCompareIntlResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The comparison score between C and A. Valid values: 0 to 1.</p>
+             * <p>The comparison score of C against A. Valid values: 0 to 1.</p>
              * 
              * <strong>example:</strong>
              * <p>0.9999999999999999</p>

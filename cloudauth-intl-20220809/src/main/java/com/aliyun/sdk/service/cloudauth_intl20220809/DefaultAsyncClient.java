@@ -83,7 +83,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>基于设备相关信息判断当前设备是否位于允许的国家</p>
+     * <p>Determines whether the current device is located in an allowed country based on device-related information.</p>
      * 
      * @param request the request parameters of AddressVerifyPro  AddressVerifyProRequest
      * @return AddressVerifyProResponse
@@ -219,7 +219,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Uses AI technology to detect whether credential documents, such as electronic utility bills and credit card statements, are forged, and extracts key information from the documents.</p>
+     * <p>Uses AI technology to detect whether credentials, such as electronic utility and credit card bills, are forged, and extracts key information from the credentials.</p>
      * 
      * @param request the request parameters of CredentialRecognitionIntl  CredentialRecognitionIntlRequest
      * @return CredentialRecognitionIntlResponse
@@ -240,7 +240,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Initializes the credential recognition OCR process and retrieves a transaction ID.</p>
+     * <p>Initializes the credential recognition OCR operation to obtain a transactionId.</p>
      * 
      * @param request the request parameters of CredentialSubmitIntl  CredentialSubmitIntlRequest
      * @return CredentialSubmitIntlResponse
@@ -261,7 +261,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Accepts face images and uses algorithms to detect deepfake risks. Covers risk scenarios such as AIGC-generated faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.</p>
+     * <p>Detects deepfake risks in facial images by using algorithms. It covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.</p>
      * 
      * @param request the request parameters of DeepfakeDetectIntl  DeepfakeDetectIntlRequest
      * @return DeepfakeDetectIntlResponse
