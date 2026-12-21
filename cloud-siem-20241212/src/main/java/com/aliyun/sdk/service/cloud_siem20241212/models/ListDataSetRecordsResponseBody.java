@@ -140,7 +140,7 @@ public class ListDataSetRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of results to return per query when you use the NextToken parameter. Valid values: 1 to 100. Default value: 50.</p>
+         * <p>The maximum number of results to return for each query when the NextToken parameter is used. Valid values: 1 to 100. Default value: 50.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>

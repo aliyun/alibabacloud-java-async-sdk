@@ -103,7 +103,7 @@ public class CreateDataSetRecordRequest extends Request {
         } 
 
         /**
-         * <p>An optional request token. This operation checks for duplicate records based on the primary key of the dataset.</p>
+         * <p>The optional request token. This operation detects duplicate records based on the primary key of the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>tf-t0-3-create-record</p>
@@ -128,7 +128,7 @@ public class CreateDataSetRecordRequest extends Request {
         }
 
         /**
-         * <p>The JSON object string, which must contain the primary key field of the dataset and its value.</p>
+         * <p>The JSON object string that must contain the primary key field of the dataset and its value.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

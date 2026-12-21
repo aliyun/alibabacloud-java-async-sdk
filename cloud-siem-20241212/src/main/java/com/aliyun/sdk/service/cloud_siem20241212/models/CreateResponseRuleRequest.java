@@ -46,6 +46,10 @@ public class CreateResponseRuleRequest extends Request {
     private String responseExecutionCondition;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("ResponseExecutionMode")
+    private String responseExecutionMode;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("ResponseRuleName")
     private String responseRuleName;
 
@@ -78,6 +82,7 @@ public class CreateResponseRuleRequest extends Request {
         this.responseActionConfig = builder.responseActionConfig;
         this.responseActionType = builder.responseActionType;
         this.responseExecutionCondition = builder.responseExecutionCondition;
+        this.responseExecutionMode = builder.responseExecutionMode;
         this.responseRuleName = builder.responseRuleName;
         this.responseRulePriority = builder.responseRulePriority;
         this.responseRuleRemark = builder.responseRuleRemark;
@@ -149,6 +154,13 @@ public class CreateResponseRuleRequest extends Request {
     }
 
     /**
+     * @return responseExecutionMode
+     */
+    public String getResponseExecutionMode() {
+        return this.responseExecutionMode;
+    }
+
+    /**
      * @return responseRuleName
      */
     public String getResponseRuleName() {
@@ -198,6 +210,7 @@ public class CreateResponseRuleRequest extends Request {
         private String responseActionConfig; 
         private String responseActionType; 
         private String responseExecutionCondition; 
+        private String responseExecutionMode; 
         private String responseRuleName; 
         private String responseRulePriority; 
         private String responseRuleRemark; 
@@ -218,6 +231,7 @@ public class CreateResponseRuleRequest extends Request {
             this.responseActionConfig = request.responseActionConfig;
             this.responseActionType = request.responseActionType;
             this.responseExecutionCondition = request.responseExecutionCondition;
+            this.responseExecutionMode = request.responseExecutionMode;
             this.responseRuleName = request.responseRuleName;
             this.responseRulePriority = request.responseRulePriority;
             this.responseRuleRemark = request.responseRuleRemark;
@@ -323,6 +337,18 @@ public class CreateResponseRuleRequest extends Request {
         public Builder responseExecutionCondition(String responseExecutionCondition) {
             this.putBodyParameter("ResponseExecutionCondition", responseExecutionCondition);
             this.responseExecutionCondition = responseExecutionCondition;
+            return this;
+        }
+
+        /**
+         * <p>The execution mode of the response rule. EXECUTE (default) indicates formal execution, where the configured action is performed when a match occurs after the rule is enabled. WATCH indicates observation only, where match results are recorded without performing any action.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WATCH</p>
+         */
+        public Builder responseExecutionMode(String responseExecutionMode) {
+            this.putBodyParameter("ResponseExecutionMode", responseExecutionMode);
+            this.responseExecutionMode = responseExecutionMode;
             return this;
         }
 

@@ -102,7 +102,7 @@ public class GetCopilotTurnResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The Security Operations agent conversation turn.</p>
+         * <p>The security operations agent conversation turn.</p>
          */
         public Builder turn(Turn turn) {
             this.turn = turn;
@@ -296,7 +296,7 @@ public class GetCopilotTurnResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Security Operations agent conversation ID.</p>
+             * <p>The security operations agent conversation ID.</p>
              * 
              * <strong>example:</strong>
              * <p>54b6c969-4b75-47be-9f43-71f88aeb****</p>
@@ -307,7 +307,7 @@ public class GetCopilotTurnResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The time is in ISO 8601 format and includes a time zone offset.</p>
+             * <p>The creation time in ISO 8601 format, including the time zone offset.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-08-12T10:17:46.398+08:00</p>
@@ -373,7 +373,7 @@ public class GetCopilotTurnResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether retries are allowed.</p>
+             * <p>Indicates whether a retry is allowed.</p>
              */
             public Builder retryAllowed(Boolean retryAllowed) {
                 this.retryAllowed = retryAllowed;

@@ -40,12 +40,24 @@ public class ListResponseRulesRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("ReadOnly")
+    private Boolean readOnly;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("RegionId")
     private String regionId;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("ResponseActionType")
     private String responseActionType;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("ResponseExecutionMode")
+    private String responseExecutionMode;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("ResponseRuleId")
+    private Long responseRuleId;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("ResponseRuleName")
@@ -78,8 +90,11 @@ public class ListResponseRulesRequest extends Request {
         this.nextToken = builder.nextToken;
         this.pageNumber = builder.pageNumber;
         this.pageSize = builder.pageSize;
+        this.readOnly = builder.readOnly;
         this.regionId = builder.regionId;
         this.responseActionType = builder.responseActionType;
+        this.responseExecutionMode = builder.responseExecutionMode;
+        this.responseRuleId = builder.responseRuleId;
         this.responseRuleName = builder.responseRuleName;
         this.responseRuleStatus = builder.responseRuleStatus;
         this.responseRuleType = builder.responseRuleType;
@@ -137,6 +152,13 @@ public class ListResponseRulesRequest extends Request {
     }
 
     /**
+     * @return readOnly
+     */
+    public Boolean getReadOnly() {
+        return this.readOnly;
+    }
+
+    /**
      * @return regionId
      */
     public String getRegionId() {
@@ -148,6 +170,20 @@ public class ListResponseRulesRequest extends Request {
      */
     public String getResponseActionType() {
         return this.responseActionType;
+    }
+
+    /**
+     * @return responseExecutionMode
+     */
+    public String getResponseExecutionMode() {
+        return this.responseExecutionMode;
+    }
+
+    /**
+     * @return responseRuleId
+     */
+    public Long getResponseRuleId() {
+        return this.responseRuleId;
     }
 
     /**
@@ -198,8 +234,11 @@ public class ListResponseRulesRequest extends Request {
         private String nextToken; 
         private Integer pageNumber; 
         private Integer pageSize; 
+        private Boolean readOnly; 
         private String regionId; 
         private String responseActionType; 
+        private String responseExecutionMode; 
+        private Long responseRuleId; 
         private String responseRuleName; 
         private Integer responseRuleStatus; 
         private String responseRuleType; 
@@ -218,8 +257,11 @@ public class ListResponseRulesRequest extends Request {
             this.nextToken = request.nextToken;
             this.pageNumber = request.pageNumber;
             this.pageSize = request.pageSize;
+            this.readOnly = request.readOnly;
             this.regionId = request.regionId;
             this.responseActionType = request.responseActionType;
+            this.responseExecutionMode = request.responseExecutionMode;
+            this.responseRuleId = request.responseRuleId;
             this.responseRuleName = request.responseRuleName;
             this.responseRuleStatus = request.responseRuleStatus;
             this.responseRuleType = request.responseRuleType;
@@ -296,6 +338,18 @@ public class ListResponseRulesRequest extends Request {
         }
 
         /**
+         * <p>Specifies whether to query only saved response rules. A value of true indicates a read-only query that does not trigger the initialization of preset rules. A value of false indicates a regular query. Default value: false. If you specify ResponseRuleId, you must set this parameter to true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder readOnly(Boolean readOnly) {
+            this.putBodyParameter("ReadOnly", readOnly);
+            this.readOnly = readOnly;
+            return this;
+        }
+
+        /**
          * <p>The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
          * <ul>
          * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
@@ -328,6 +382,30 @@ public class ListResponseRulesRequest extends Request {
         public Builder responseActionType(String responseActionType) {
             this.putBodyParameter("ResponseActionType", responseActionType);
             this.responseActionType = responseActionType;
+            return this;
+        }
+
+        /**
+         * <p>Filters response rules by execution mode. EXECUTE indicates formal execution and includes legacy rules that do not have an execution mode configured. WATCH indicates observation only. If this parameter is not specified, response rules are not filtered by execution mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WATCH</p>
+         */
+        public Builder responseExecutionMode(String responseExecutionMode) {
+            this.putBodyParameter("ResponseExecutionMode", responseExecutionMode);
+            this.responseExecutionMode = responseExecutionMode;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the auto-response rule to query. The value must be a positive integer. If you specify this parameter, you must also set the ReadOnly Settings to true. If you do not specify this parameter, a paged query is performed based on other filter conditions by using paging.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>403235</p>
+         */
+        public Builder responseRuleId(Long responseRuleId) {
+            this.putBodyParameter("ResponseRuleId", responseRuleId);
+            this.responseRuleId = responseRuleId;
             return this;
         }
 

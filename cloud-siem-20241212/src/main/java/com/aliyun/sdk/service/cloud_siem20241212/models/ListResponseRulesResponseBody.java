@@ -220,6 +220,9 @@ public class ListResponseRulesResponseBody extends TeaModel {
      * <p>ListResponseRulesResponseBody</p>
      */
     public static class ResponseRules extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("ContentHash")
+        private String contentHash;
+
         @com.aliyun.core.annotation.NameInMap("CreateTime")
         private Long createTime;
 
@@ -231,6 +234,9 @@ public class ListResponseRulesResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("ResponseExecutionCondition")
         private String responseExecutionCondition;
+
+        @com.aliyun.core.annotation.NameInMap("ResponseExecutionMode")
+        private String responseExecutionMode;
 
         @com.aliyun.core.annotation.NameInMap("ResponseRuleId")
         private String responseRuleId;
@@ -257,10 +263,12 @@ public class ListResponseRulesResponseBody extends TeaModel {
         private Long updateTime;
 
         private ResponseRules(Builder builder) {
+            this.contentHash = builder.contentHash;
             this.createTime = builder.createTime;
             this.responseActionConfig = builder.responseActionConfig;
             this.responseActionType = builder.responseActionType;
             this.responseExecutionCondition = builder.responseExecutionCondition;
+            this.responseExecutionMode = builder.responseExecutionMode;
             this.responseRuleId = builder.responseRuleId;
             this.responseRuleName = builder.responseRuleName;
             this.responseRulePriority = builder.responseRulePriority;
@@ -277,6 +285,13 @@ public class ListResponseRulesResponseBody extends TeaModel {
 
         public static ResponseRules create() {
             return builder().build();
+        }
+
+        /**
+         * @return contentHash
+         */
+        public String getContentHash() {
+            return this.contentHash;
         }
 
         /**
@@ -305,6 +320,13 @@ public class ListResponseRulesResponseBody extends TeaModel {
          */
         public String getResponseExecutionCondition() {
             return this.responseExecutionCondition;
+        }
+
+        /**
+         * @return responseExecutionMode
+         */
+        public String getResponseExecutionMode() {
+            return this.responseExecutionMode;
         }
 
         /**
@@ -364,10 +386,12 @@ public class ListResponseRulesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String contentHash; 
             private Long createTime; 
             private String responseActionConfig; 
             private String responseActionType; 
             private String responseExecutionCondition; 
+            private String responseExecutionMode; 
             private String responseRuleId; 
             private String responseRuleName; 
             private Integer responseRulePriority; 
@@ -381,10 +405,12 @@ public class ListResponseRulesResponseBody extends TeaModel {
             } 
 
             private Builder(ResponseRules model) {
+                this.contentHash = model.contentHash;
                 this.createTime = model.createTime;
                 this.responseActionConfig = model.responseActionConfig;
                 this.responseActionType = model.responseActionType;
                 this.responseExecutionCondition = model.responseExecutionCondition;
+                this.responseExecutionMode = model.responseExecutionMode;
                 this.responseRuleId = model.responseRuleId;
                 this.responseRuleName = model.responseRuleName;
                 this.responseRulePriority = model.responseRulePriority;
@@ -394,6 +420,17 @@ public class ListResponseRulesResponseBody extends TeaModel {
                 this.responseTriggerType = model.responseTriggerType;
                 this.updateTime = model.updateTime;
             } 
+
+            /**
+             * <p>The SHA-256 digest of the current version of the response rule, represented as a 64-character hexadecimal string. This value can be used to determine whether the rule configuration or status has changed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>f47ac10b58cc4372a5670e02b2c3d479d953f519dda84eddb5724607520171a3</p>
+             */
+            public Builder contentHash(String contentHash) {
+                this.contentHash = contentHash;
+                return this;
+            }
 
             /**
              * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
@@ -444,6 +481,17 @@ public class ListResponseRulesResponseBody extends TeaModel {
              */
             public Builder responseExecutionCondition(String responseExecutionCondition) {
                 this.responseExecutionCondition = responseExecutionCondition;
+                return this;
+            }
+
+            /**
+             * <p>The execution mode of the response rule. EXECUTE indicates formal execution, and configured actions are executed when a match occurs. WATCH indicates observation only, where match results are recorded but no actions are executed. Legacy rules without a configured execution mode return EXECUTE.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>WATCH</p>
+             */
+            public Builder responseExecutionMode(String responseExecutionMode) {
+                this.responseExecutionMode = responseExecutionMode;
                 return this;
             }
 

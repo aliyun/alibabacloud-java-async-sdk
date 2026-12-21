@@ -67,7 +67,7 @@ public class CreateDataConnectorResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the data connector.</p>
+         * <p>The ID of the collector.</p>
          * 
          * <strong>example:</strong>
          * <p>dc-xxxxx</p>

@@ -78,7 +78,7 @@ public class CreateDataSetRecordResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>B32A6AC4-9D33-4A2B-89D4-9116B51E7F50</p>
