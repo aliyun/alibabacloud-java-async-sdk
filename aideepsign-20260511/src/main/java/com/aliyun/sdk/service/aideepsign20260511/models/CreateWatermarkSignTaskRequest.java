@@ -39,6 +39,11 @@ public class CreateWatermarkSignTaskRequest extends Request {
     private String fileUrl;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IngredientFileUrl")
+    @com.aliyun.core.annotation.Validation(maxLength = 4096)
+    private String ingredientFileUrl;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Level")
     @com.aliyun.core.annotation.Validation(required = true)
     private String level;
@@ -79,6 +84,7 @@ public class CreateWatermarkSignTaskRequest extends Request {
         this.customAssertions = builder.customAssertions;
         this.fileType = builder.fileType;
         this.fileUrl = builder.fileUrl;
+        this.ingredientFileUrl = builder.ingredientFileUrl;
         this.level = builder.level;
         this.reserved = builder.reserved;
         this.softwareAgent = builder.softwareAgent;
@@ -135,6 +141,13 @@ public class CreateWatermarkSignTaskRequest extends Request {
      */
     public String getFileUrl() {
         return this.fileUrl;
+    }
+
+    /**
+     * @return ingredientFileUrl
+     */
+    public String getIngredientFileUrl() {
+        return this.ingredientFileUrl;
     }
 
     /**
@@ -199,6 +212,7 @@ public class CreateWatermarkSignTaskRequest extends Request {
         private String customAssertions; 
         private String fileType; 
         private String fileUrl; 
+        private String ingredientFileUrl; 
         private String level; 
         private String reserved; 
         private String softwareAgent; 
@@ -219,6 +233,7 @@ public class CreateWatermarkSignTaskRequest extends Request {
             this.customAssertions = request.customAssertions;
             this.fileType = request.fileType;
             this.fileUrl = request.fileUrl;
+            this.ingredientFileUrl = request.ingredientFileUrl;
             this.level = request.level;
             this.reserved = request.reserved;
             this.softwareAgent = request.softwareAgent;
@@ -230,7 +245,7 @@ public class CreateWatermarkSignTaskRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to allow overwriting when the target object already exists. Default value: false. If the default value is used and the target object exists, the creation is rejected. If you set this parameter to true, existing objects can be overwritten, which supports in-place signing where the target object key can be the same as the source object key.</p>
+         * <p>Optional. Specifies whether to allow overwriting when the target object already exists. Default value: false. If set to false, the creation is rejected when the target object exists. If set to true, existing objects can be overwritten, which supports in-place signing where the target object key can be the same as the source.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -245,7 +260,7 @@ public class CreateWatermarkSignTaskRequest extends Request {
          * <p>The idempotency parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>12xxx33</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -254,7 +269,7 @@ public class CreateWatermarkSignTaskRequest extends Request {
         }
 
         /**
-         * <p>The optional custom C2PA assertions. The value is a JSON array string. You can specify up to 64 assertions, and each assertion cannot exceed 4,096 bytes.</p>
+         * <p>Optional. The custom C2PA assertions in the JSON array string format. You can specify up to 64 assertions, and each assertion cannot exceed 4,096 bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;label&quot;:&quot;com.xxx.internal&quot;,&quot;data&quot;:{&quot;meta_id&quot;:&quot;emp001&quot;,&quot;generation&quot;:{&quot;modelVersion&quot;:&quot;2.1&quot;,&quot;count&quot;:3},&quot;tags&quot;:[&quot;AI-generated&quot;,&quot;E-commerce&quot;],&quot;enabled&quot;:true,&quot;optional&quot;:null}}]</p>
@@ -266,7 +281,12 @@ public class CreateWatermarkSignTaskRequest extends Request {
         }
 
         /**
-         * <p>The file type. Valid values: image, video, and audio. For audio files, watermarks are always processed through the EAS pipeline, the capacity is always 32 bits (auto_len is invalid), and the file name extension of the signed output is always .wav.</p>
+         * <p>The file type. Valid values:</p>
+         * <ul>
+         * <li>image: Image.</li>
+         * <li>video: Video.</li>
+         * <li>audio: Audio.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -279,7 +299,7 @@ public class CreateWatermarkSignTaskRequest extends Request {
         }
 
         /**
-         * <p>The URL of the file to be processed. You must specify either this parameter or ObjectKey. Images, videos, and audio files are supported. Only HTTP and HTTPS protocols are supported. The source file name extension is verified based on the intersection of the C2PA signing capabilities and the watermark level capabilities. For images, only .jpg, .jpeg, and .png are supported. For videos, only .mp4 is supported, and the video duration cannot exceed 10 minutes and the file size cannot exceed 100 MB. For audio files, only .flac, .m4a, .mp3, and .wav are supported.</p>
+         * <p>The URL of the file to be processed. The file can be an image, video, or audio file. Only HTTP and HTTPS protocols are supported. The source file extension is validated based on the intersection of C2PA signing capabilities and watermark level capabilities. For images, only .jpg, .jpeg, and .png are supported. For videos, only .mp4 is supported, with a duration of up to 10 minutes and a size of up to 100 MB. For audio, only .flac, .m4a, .mp3, and .wav are supported.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/images/photo.png?token=xxx">https://example.com/images/photo.png?token=xxx</a></p>
@@ -287,6 +307,18 @@ public class CreateWatermarkSignTaskRequest extends Request {
         public Builder fileUrl(String fileUrl) {
             this.putQueryParameter("FileUrl", fileUrl);
             this.fileUrl = fileUrl;
+            return this;
+        }
+
+        /**
+         * <p>Optional. The complete HTTP or HTTPS URL of the external C2PA ingredient that the service can directly download. If this parameter is omitted, left empty, or if the ingredient download fails or exceeds the size limit, the signing process continues without the external ingredient.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example.com/images/photo.png?token=xxx">https://example.com/images/photo.png?token=xxx</a></p>
+         */
+        public Builder ingredientFileUrl(String ingredientFileUrl) {
+            this.putQueryParameter("IngredientFileUrl", ingredientFileUrl);
+            this.ingredientFileUrl = ingredientFileUrl;
             return this;
         }
 
@@ -304,10 +336,18 @@ public class CreateWatermarkSignTaskRequest extends Request {
         }
 
         /**
-         * <p>The reserved parameter. It is used to pass extended parameters such as subkeys. Example: subkey:xxx. A subkey is used to isolate different customers under the same primary key and cannot contain commas.</p>
+         * <p>The extended parameters in the &quot;key:value&quot; string format. Supported keys:</p>
+         * <ul>
+         * <li>embed_frame_step (integer ≥ 1): The frame sampling interval. A value of N indicates that a watermark is embedded in one out of every N frames. Default value: 1, which means watermarks are embedded in all frames.</li>
+         * </ul>
+         * <p>Precautions:</p>
+         * <ol>
+         * <li>embed_frame_step is valid only for videos. If it is passed for non-video files, an InvalidParam error is returned.</li>
+         * <li>Unknown keys are ignored. If the key-value format is invalid, an InvalidParam error is returned. This parameter is not required for extraction.</li>
+         * </ol>
          * 
          * <strong>example:</strong>
-         * <p>&quot;&quot;</p>
+         * <p>&quot;embed_frame_step:2&quot;</p>
          */
         public Builder reserved(String reserved) {
             this.putQueryParameter("Reserved", reserved);
@@ -316,7 +356,7 @@ public class CreateWatermarkSignTaskRequest extends Request {
         }
 
         /**
-         * <p>The optional name of the software that generated the content. It is used for C2PA tracing. The current version does not support writing to the DigiCert manifest.</p>
+         * <p>Optional. The name of the software that generated the content, used for C2PA tracing.</p>
          * 
          * <strong>example:</strong>
          * <p>Adobe Photoshop 25.0</p>
@@ -328,7 +368,7 @@ public class CreateWatermarkSignTaskRequest extends Request {
         }
 
         /**
-         * <p>The optional content source type. It is used for C2PA tracing. The current version does not support writing to the DigiCert manifest.</p>
+         * <p>Optional. The content source type for C2PA tracing. Maximum length: 128 characters. It supports 19 short names and their corresponding complete HTTP URIs, and is case-sensitive. Examples: digitalCapture and trainedAlgorithmicMedia. The source declaration is written into the content credentials of the signature file. If this parameter is not specified, no additional declaration is made. The service will deny invalid values during the creation phase. For the complete enumeration and URIs, refer to the supplementary description of request parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>digitalCapture</p>
@@ -340,7 +380,7 @@ public class CreateWatermarkSignTaskRequest extends Request {
         }
 
         /**
-         * <p>The optional name of the user&quot;s OSS bucket to which the signing result is written. If this parameter is left empty, the result is written to an internal bucket of the service and returned through SignedFileUrl.</p>
+         * <p>Optional. The name of the user&quot;s OSS bucket to which the signing result is written. If this parameter is left empty, the result is written to an internal bucket of the service and returned through SignedFileUrl.</p>
          * 
          * <strong>example:</strong>
          * <p>test-bucket</p>
@@ -364,7 +404,7 @@ public class CreateWatermarkSignTaskRequest extends Request {
         }
 
         /**
-         * <p>The optional full object key of the signed output written to the user&quot;s bucket. This parameter must be provided together with TargetBucketName. The value must start with ai-deepsign-signed/ and must be a full object name including the file name extension, not a directory prefix. The server does not append the _signed suffix or a trailing slash.</p>
+         * <p>Optional. The complete object key of the signing result written to the user&quot;s bucket. This parameter must be provided together with TargetBucketName. It must start with ai-deepsign-signed/ and be a complete object name with an extension, not a directory prefix. The server does not append the _signed suffix or a trailing slash.</p>
          * 
          * <strong>example:</strong>
          * <p>ai-deepsign-signed/2026/photo.png</p>
@@ -376,7 +416,7 @@ public class CreateWatermarkSignTaskRequest extends Request {
         }
 
         /**
-         * <p>The watermark content. The service internally maps the content to an integer watermark ID and restores the original content when the watermark is extracted.</p>
+         * <p>The watermark content.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

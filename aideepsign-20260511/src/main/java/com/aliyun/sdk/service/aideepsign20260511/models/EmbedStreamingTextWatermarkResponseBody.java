@@ -171,7 +171,7 @@ public class EmbedStreamingTextWatermarkResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business error code. &quot;OK&quot; is returned if the request is successful.</p>
+         * <p>The business error code. A value of &quot;OK&quot; is returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -182,7 +182,7 @@ public class EmbedStreamingTextWatermarkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cumulative watermarked body text, Base64-encoded. Use this content to entirely replace the published text.</p>
+         * <p>The cumulative watermarked body text, encoded in Base64. Use this text to completely replace the published text.</p>
          * 
          * <strong>example:</strong>
          * <p>...</p>
@@ -248,7 +248,7 @@ public class EmbedStreamingTextWatermarkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cumulative watermarked reasoning text, Base64-encoded.</p>
+         * <p>The cumulative watermarked reasoning text, encoded in Base64.</p>
          * 
          * <strong>example:</strong>
          * <p>...</p>

@@ -86,7 +86,7 @@ public class GetImageDefectDetectionTaskResultRequest extends Request {
         }
 
         /**
-         * <p>The task ID returned by <code>CreateImageDefectDetectionTask</code>.</p>
+         * <p>The task ID returned by CreateImageDefectDetectionTask.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -74,10 +74,10 @@ public class GetWatermarkSignTaskResultRequest extends Request {
         } 
 
         /**
-         * <p>The idempotency parameter.</p>
+         * <p>The idempotency token.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>123xxx321</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -86,7 +86,7 @@ public class GetWatermarkSignTaskResultRequest extends Request {
         }
 
         /**
-         * <p>The ID of the merged task returned by the CreateWatermarkSignTask operation.</p>
+         * <p>The ID of the combined task returned by the CreateWatermarkSignTask operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

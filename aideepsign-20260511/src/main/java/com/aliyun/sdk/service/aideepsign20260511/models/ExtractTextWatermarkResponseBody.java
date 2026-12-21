@@ -35,12 +35,6 @@ public class ExtractTextWatermarkResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @com.aliyun.core.annotation.NameInMap("PointSummary")
-    private java.util.List<PointSummary> pointSummary;
-
-    @com.aliyun.core.annotation.NameInMap("PointsDetailJson")
-    private String pointsDetailJson;
-
     @com.aliyun.core.annotation.NameInMap("PossibleWatermarkProbability")
     private Double possibleWatermarkProbability;
 
@@ -63,8 +57,6 @@ public class ExtractTextWatermarkResponseBody extends TeaModel {
         this.extractionVersion = builder.extractionVersion;
         this.httpStatusCode = builder.httpStatusCode;
         this.message = builder.message;
-        this.pointSummary = builder.pointSummary;
-        this.pointsDetailJson = builder.pointsDetailJson;
         this.possibleWatermarkProbability = builder.possibleWatermarkProbability;
         this.requestId = builder.requestId;
         this.scope = builder.scope;
@@ -127,20 +119,6 @@ public class ExtractTextWatermarkResponseBody extends TeaModel {
     }
 
     /**
-     * @return pointSummary
-     */
-    public java.util.List<PointSummary> getPointSummary() {
-        return this.pointSummary;
-    }
-
-    /**
-     * @return pointsDetailJson
-     */
-    public String getPointsDetailJson() {
-        return this.pointsDetailJson;
-    }
-
-    /**
      * @return possibleWatermarkProbability
      */
     public Double getPossibleWatermarkProbability() {
@@ -182,8 +160,6 @@ public class ExtractTextWatermarkResponseBody extends TeaModel {
         private String extractionVersion; 
         private String httpStatusCode; 
         private String message; 
-        private java.util.List<PointSummary> pointSummary; 
-        private String pointsDetailJson; 
         private Double possibleWatermarkProbability; 
         private String requestId; 
         private String scope; 
@@ -200,8 +176,6 @@ public class ExtractTextWatermarkResponseBody extends TeaModel {
             this.extractionVersion = model.extractionVersion;
             this.httpStatusCode = model.httpStatusCode;
             this.message = model.message;
-            this.pointSummary = model.pointSummary;
-            this.pointsDetailJson = model.pointsDetailJson;
             this.possibleWatermarkProbability = model.possibleWatermarkProbability;
             this.requestId = model.requestId;
             this.scope = model.scope;
@@ -221,7 +195,7 @@ public class ExtractTextWatermarkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The decision code. Valid values: 100: A watermark with the specified key is detected. 10: Insufficient evidence to draw a conclusion.</p>
+         * <p>The decision code. A value of 100 indicates that a watermark with the specified key is detected. A value of 10 indicates insufficient evidence to draw a conclusion.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -276,26 +250,7 @@ public class ExtractTextWatermarkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The hierarchical hit statistics. Each element contains <code>Layer</code> (the watermark layer identifier), <code>Detected</code> (the number of candidate points in the layer), and <code>Matched</code> (the number of matched points in the layer).</p>
-         */
-        public Builder pointSummary(java.util.List<PointSummary> pointSummary) {
-            this.pointSummary = pointSummary;
-            return this;
-        }
-
-        /**
-         * <p>The hit point details in JSON format. This parameter is returned when <code>IncludePoints</code> is set to <code>true</code>. The size of the returned data may be large.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{...}</p>
-         */
-        public Builder pointsDetailJson(String pointsDetailJson) {
-            this.pointsDetailJson = pointsDetailJson;
-            return this;
-        }
-
-        /**
-         * <p>The probability of a suspected watermark. This parameter is returned only when the watermark is suspected.</p>
+         * <p>The probability of a possible watermark. This parameter is returned only when the decision code is 10.</p>
          * 
          * <strong>example:</strong>
          * <p>0.42</p>
@@ -355,109 +310,4 @@ public class ExtractTextWatermarkResponseBody extends TeaModel {
 
     } 
 
-    /**
-     * 
-     * {@link ExtractTextWatermarkResponseBody} extends {@link TeaModel}
-     *
-     * <p>ExtractTextWatermarkResponseBody</p>
-     */
-    public static class PointSummary extends TeaModel {
-        @com.aliyun.core.annotation.NameInMap("Detected")
-        private Integer detected;
-
-        @com.aliyun.core.annotation.NameInMap("Layer")
-        private String layer;
-
-        @com.aliyun.core.annotation.NameInMap("Matched")
-        private Integer matched;
-
-        private PointSummary(Builder builder) {
-            this.detected = builder.detected;
-            this.layer = builder.layer;
-            this.matched = builder.matched;
-        }
-
-        public static Builder builder() {
-            return new Builder();
-        }
-
-        public static PointSummary create() {
-            return builder().build();
-        }
-
-        /**
-         * @return detected
-         */
-        public Integer getDetected() {
-            return this.detected;
-        }
-
-        /**
-         * @return layer
-         */
-        public String getLayer() {
-            return this.layer;
-        }
-
-        /**
-         * @return matched
-         */
-        public Integer getMatched() {
-            return this.matched;
-        }
-
-        public static final class Builder {
-            private Integer detected; 
-            private String layer; 
-            private Integer matched; 
-
-            private Builder() {
-            } 
-
-            private Builder(PointSummary model) {
-                this.detected = model.detected;
-                this.layer = model.layer;
-                this.matched = model.matched;
-            } 
-
-            /**
-             * <p>The number of candidate points in the layer.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>485</p>
-             */
-            public Builder detected(Integer detected) {
-                this.detected = detected;
-                return this;
-            }
-
-            /**
-             * <p>The watermark layer identifier.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>content_formal</p>
-             */
-            public Builder layer(String layer) {
-                this.layer = layer;
-                return this;
-            }
-
-            /**
-             * <p>The number of matched points in the layer.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>485</p>
-             */
-            public Builder matched(Integer matched) {
-                this.matched = matched;
-                return this;
-            }
-
-            public PointSummary build() {
-                return new PointSummary(this);
-            } 
-
-        } 
-
-    }
 }

@@ -37,7 +37,6 @@ public class CreateWatermarkEmbedTaskRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Reserved")
-    @Deprecated
     private String reserved;
 
     @com.aliyun.core.annotation.Query
@@ -133,7 +132,7 @@ public class CreateWatermarkEmbedTaskRequest extends Request {
         } 
 
         /**
-         * <p>The reserved idempotency field, which is currently not supported. Passing this field does not cause an error, but it does not take effect for idempotency.</p>
+         * <p>The reserved idempotency field. This field is not supported yet. Passing this field does not cause an error, but it does not produce an idempotency effect.</p>
          * 
          * <strong>example:</strong>
          * <p>5A2CFF0E-5718-45B5-9D4D-70B3FF3898</p>
@@ -145,7 +144,7 @@ public class CreateWatermarkEmbedTaskRequest extends Request {
         }
 
         /**
-         * <p>The file type. Valid values: image, video, and audio. The value must match the actual file type. When the input is an audio file, the output is always in WAV format.</p>
+         * <p>The file type. Valid values: image, video, and audio. The value must match the actual file type. When the input is audio, the output is always in WAV format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -158,7 +157,7 @@ public class CreateWatermarkEmbedTaskRequest extends Request {
         }
 
         /**
-         * <p>The URL of the file to be processed. The URL must be publicly accessible. Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1). For more information, see the request description.</p>
+         * <p>The URL must be publicly accessible. <strong>Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1).</strong> For more information, see the request description.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/demo.mp4">https://example.com/demo.mp4</a></p>
@@ -183,10 +182,19 @@ public class CreateWatermarkEmbedTaskRequest extends Request {
         }
 
         /**
-         * <p>The reserved field, which currently has no valid values. Do not pass this field when calling the operation.</p>
+         * <p>The extended parameters in the &quot;key:value&quot; string format.
+         * Supported keys:</p>
+         * <ul>
+         * <li>embed_frame_step (integer ≥ 1): the frame sampling interval. A value of N indicates that a watermark is embedded in one out of every N frames. The default value is 1, which means watermarks are embedded in all frames.</li>
+         * </ul>
+         * <p>Precautions:</p>
+         * <ol>
+         * <li>embed_frame_step is valid only for videos. If this key is passed for non-video files, an InvalidParam error is reported.</li>
+         * <li>Unknown keys are ignored. If the key-value format is invalid, an InvalidParam error is reported. This parameter is not required for extraction.</li>
+         * </ol>
          * 
          * <strong>example:</strong>
-         * <p>&quot;&quot;</p>
+         * <p>&quot;embed_frame_step:2&quot;</p>
          */
         public Builder reserved(String reserved) {
             this.putQueryParameter("Reserved", reserved);
@@ -195,7 +203,7 @@ public class CreateWatermarkEmbedTaskRequest extends Request {
         }
 
         /**
-         * <p>The content of the watermark. This text can be restored from the embedded output by calling the extraction operation.</p>
+         * <p>The watermark content. The embedded output can be used by the extraction operation to restore this text.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

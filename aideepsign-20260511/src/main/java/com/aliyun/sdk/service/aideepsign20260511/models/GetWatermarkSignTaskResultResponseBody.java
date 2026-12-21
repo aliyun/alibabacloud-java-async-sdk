@@ -219,7 +219,7 @@ public class GetWatermarkSignTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message of the task. The return condition is the same as that of ErrorCode.</p>
+         * <p>The error message of the task. This parameter is returned under the same conditions as ErrorCode.</p>
          * 
          * <strong>example:</strong>
          * <p>the certificate service is temporarily unavailable</p>
@@ -285,7 +285,11 @@ public class GetWatermarkSignTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current processing stage. Valid values: WATERMARK (invisible watermark embedding) and SIGNING (C2PA signing).</p>
+         * <p>The current processing stage. Valid values:</p>
+         * <ul>
+         * <li>WATERMARK: The invisible watermark embedding stage.</li>
+         * <li>SIGNING: The C2PA signing stage.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>SIGNING</p>
@@ -296,7 +300,13 @@ public class GetWatermarkSignTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task status. Valid values: PROCESSING (processing), SUCCEEDED (succeeded), FAILED (failed), and CANCELED (canceled). SUCCEEDED, FAILED, and CANCELED are final states.</p>
+         * <p>The status of the task. Valid values:</p>
+         * <ul>
+         * <li>PROCESSING: The task is being processed.</li>
+         * <li>SUCCEEDED: The task succeeded. This is a terminal state.</li>
+         * <li>FAILED: The task failed. This is a terminal state.</li>
+         * <li>CANCELED: The task is canceled. This is a terminal state.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>SUCCEEDED</p>
@@ -307,7 +317,7 @@ public class GetWatermarkSignTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful.</p>
+         * <p>Indicates whether the request succeeded.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -318,7 +328,7 @@ public class GetWatermarkSignTaskResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the merged task.</p>
+         * <p>The ID of the combined task.</p>
          * 
          * <strong>example:</strong>
          * <p>f47ac10b-58cc-4372-a567-0e02b2c3d479</p>

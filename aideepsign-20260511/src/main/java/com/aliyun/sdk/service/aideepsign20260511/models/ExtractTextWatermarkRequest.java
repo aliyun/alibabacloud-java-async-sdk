@@ -22,10 +22,6 @@ public class ExtractTextWatermarkRequest extends Request {
     private Boolean fromStart;
 
     @com.aliyun.core.annotation.Query
-    @com.aliyun.core.annotation.NameInMap("IncludePoints")
-    private Boolean includePoints;
-
-    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Text")
     @com.aliyun.core.annotation.Validation(required = true)
     private String text;
@@ -33,7 +29,6 @@ public class ExtractTextWatermarkRequest extends Request {
     private ExtractTextWatermarkRequest(Builder builder) {
         super(builder);
         this.fromStart = builder.fromStart;
-        this.includePoints = builder.includePoints;
         this.text = builder.text;
     }
 
@@ -58,13 +53,6 @@ public class ExtractTextWatermarkRequest extends Request {
     }
 
     /**
-     * @return includePoints
-     */
-    public Boolean getIncludePoints() {
-        return this.includePoints;
-    }
-
-    /**
      * @return text
      */
     public String getText() {
@@ -73,7 +61,6 @@ public class ExtractTextWatermarkRequest extends Request {
 
     public static final class Builder extends Request.Builder<ExtractTextWatermarkRequest, Builder> {
         private Boolean fromStart; 
-        private Boolean includePoints; 
         private String text; 
 
         private Builder() {
@@ -83,7 +70,6 @@ public class ExtractTextWatermarkRequest extends Request {
         private Builder(ExtractTextWatermarkRequest request) {
             super(request);
             this.fromStart = request.fromStart;
-            this.includePoints = request.includePoints;
             this.text = request.text;
         } 
 
@@ -100,19 +86,7 @@ public class ExtractTextWatermarkRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return the hit point details in PointsDetailJson.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
-         */
-        public Builder includePoints(Boolean includePoints) {
-            this.putQueryParameter("IncludePoints", includePoints);
-            this.includePoints = includePoints;
-            return this;
-        }
-
-        /**
-         * <p>The Base64-encoded UTF-8 text to be detected. The size limit is 260 KiB based on the decoded raw UTF-8 byte count.</p>
+         * <p>The Base64-encoded UTF-8 text to be detected. The maximum size is 260 KiB based on the decoded raw UTF-8 byte count.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
