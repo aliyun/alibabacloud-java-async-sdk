@@ -251,9 +251,6 @@ public class DescribePolicyGroupsRequest extends Request {
 
         /**
          * <p>The IDs of the cloud desktop policies.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>system-all-enabled-policy</p>
          */
         public Builder policyGroupId(java.util.List<String> policyGroupId) {
             this.putQueryParameter("PolicyGroupId", policyGroupId);

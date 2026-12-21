@@ -1446,7 +1446,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The cloud computer must be in the <strong>Running</strong> or <strong>Stopped</strong> state.</p>
+     * <p>The cloud desktop must be in the <strong>Running</strong> or <strong>Stopped</strong> state.</p>
      * 
      * @param request the request parameters of CreateSnapshot  CreateSnapshotRequest
      * @return CreateSnapshotResponse
@@ -5085,8 +5085,12 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <ul>
      * <li>Before you call this operation, make sure that you fully understand the billing methods of cloud desktops. For more information, see <a href="https://help.aliyun.com/document_detail/188395.html">Billing overview</a>.</li>
-     * <li>When you call this operation, make sure that the target cloud desktop is in the Running or Stopped state and has no overdue payments.</li>
-     * <li>After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the Upgrade/Downgrade state and does not support other operations, such as starting, stopping, or changing configurations.
+     * <li>Before you call this operation, make sure that the target cloud desktop has no overdue payments and meets the following status requirements:<ul>
+     * <li>When you change the billing method from pay-as-you-go or monthly duration package to subscription (unlimited duration), the cloud desktop must be in the Running state. If the cloud desktop is stopped or in hibernation, start or wake it up first, and then change the billing method after it enters the Running state.</li>
+     * <li>When you change the billing method from subscription or monthly duration package to pay-as-you-go, the cloud desktop can be in the Running or Stopped state.</li>
+     * </ul>
+     * </li>
+     * <li>After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the specification change state and does not support other operations, such as starting, stopping, or changing configurations.
      * &lt;props=&quot;china&quot;&gt;When you change the billing method from subscription to pay-as-you-go, a refund quota limit applies. For more information, see <a href="https://help.aliyun.com/document_detail/439964.html">Change the billing method from subscription to pay-as-you-go</a>.</li>
      * </ul>
      * 

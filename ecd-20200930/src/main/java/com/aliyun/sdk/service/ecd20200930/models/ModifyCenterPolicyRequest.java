@@ -42,6 +42,18 @@ public class ModifyCenterPolicyRequest extends Request {
     private java.util.List<AppScreenshotBuckets> appScreenshotBuckets;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AppScreenshotNoticeColor")
+    private String appScreenshotNoticeColor;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AppScreenshotNoticeEn")
+    private String appScreenshotNoticeEn;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AppScreenshotNoticeZh")
+    private String appScreenshotNoticeZh;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("AuthorizeAccessPolicyRule")
     private java.util.List<AuthorizeAccessPolicyRule> authorizeAccessPolicyRule;
 
@@ -285,6 +297,10 @@ public class ModifyCenterPolicyRequest extends Request {
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("MemorySingleRateLimit")
     private Integer memorySingleRateLimit;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("MindCenterConfig")
+    private String mindCenterConfig;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("MobileRestart")
@@ -622,6 +638,9 @@ public class ModifyCenterPolicyRequest extends Request {
         this.adminKeyboardOnWindows = builder.adminKeyboardOnWindows;
         this.appContentProtection = builder.appContentProtection;
         this.appScreenshotBuckets = builder.appScreenshotBuckets;
+        this.appScreenshotNoticeColor = builder.appScreenshotNoticeColor;
+        this.appScreenshotNoticeEn = builder.appScreenshotNoticeEn;
+        this.appScreenshotNoticeZh = builder.appScreenshotNoticeZh;
         this.authorizeAccessPolicyRule = builder.authorizeAccessPolicyRule;
         this.authorizeSecurityPolicyRule = builder.authorizeSecurityPolicyRule;
         this.autoReconnect = builder.autoReconnect;
@@ -683,6 +702,7 @@ public class ModifyCenterPolicyRequest extends Request {
         this.memoryRateLimit = builder.memoryRateLimit;
         this.memorySampleDuration = builder.memorySampleDuration;
         this.memorySingleRateLimit = builder.memorySingleRateLimit;
+        this.mindCenterConfig = builder.mindCenterConfig;
         this.mobileRestart = builder.mobileRestart;
         this.mobileSafeMenu = builder.mobileSafeMenu;
         this.mobileShutdown = builder.mobileShutdown;
@@ -819,6 +839,27 @@ public class ModifyCenterPolicyRequest extends Request {
      */
     public java.util.List<AppScreenshotBuckets> getAppScreenshotBuckets() {
         return this.appScreenshotBuckets;
+    }
+
+    /**
+     * @return appScreenshotNoticeColor
+     */
+    public String getAppScreenshotNoticeColor() {
+        return this.appScreenshotNoticeColor;
+    }
+
+    /**
+     * @return appScreenshotNoticeEn
+     */
+    public String getAppScreenshotNoticeEn() {
+        return this.appScreenshotNoticeEn;
+    }
+
+    /**
+     * @return appScreenshotNoticeZh
+     */
+    public String getAppScreenshotNoticeZh() {
+        return this.appScreenshotNoticeZh;
     }
 
     /**
@@ -1246,6 +1287,13 @@ public class ModifyCenterPolicyRequest extends Request {
      */
     public Integer getMemorySingleRateLimit() {
         return this.memorySingleRateLimit;
+    }
+
+    /**
+     * @return mindCenterConfig
+     */
+    public String getMindCenterConfig() {
+        return this.mindCenterConfig;
     }
 
     /**
@@ -1822,6 +1870,9 @@ public class ModifyCenterPolicyRequest extends Request {
         private String adminKeyboardOnWindows; 
         private String appContentProtection; 
         private java.util.List<AppScreenshotBuckets> appScreenshotBuckets; 
+        private String appScreenshotNoticeColor; 
+        private String appScreenshotNoticeEn; 
+        private String appScreenshotNoticeZh; 
         private java.util.List<AuthorizeAccessPolicyRule> authorizeAccessPolicyRule; 
         private java.util.List<AuthorizeSecurityPolicyRule> authorizeSecurityPolicyRule; 
         private String autoReconnect; 
@@ -1883,6 +1934,7 @@ public class ModifyCenterPolicyRequest extends Request {
         private Integer memoryRateLimit; 
         private Integer memorySampleDuration; 
         private Integer memorySingleRateLimit; 
+        private String mindCenterConfig; 
         private String mobileRestart; 
         private String mobileSafeMenu; 
         private String mobileShutdown; 
@@ -1977,6 +2029,9 @@ public class ModifyCenterPolicyRequest extends Request {
             this.adminKeyboardOnWindows = request.adminKeyboardOnWindows;
             this.appContentProtection = request.appContentProtection;
             this.appScreenshotBuckets = request.appScreenshotBuckets;
+            this.appScreenshotNoticeColor = request.appScreenshotNoticeColor;
+            this.appScreenshotNoticeEn = request.appScreenshotNoticeEn;
+            this.appScreenshotNoticeZh = request.appScreenshotNoticeZh;
             this.authorizeAccessPolicyRule = request.authorizeAccessPolicyRule;
             this.authorizeSecurityPolicyRule = request.authorizeSecurityPolicyRule;
             this.autoReconnect = request.autoReconnect;
@@ -2038,6 +2093,7 @@ public class ModifyCenterPolicyRequest extends Request {
             this.memoryRateLimit = request.memoryRateLimit;
             this.memorySampleDuration = request.memorySampleDuration;
             this.memorySingleRateLimit = request.memorySingleRateLimit;
+            this.mindCenterConfig = request.mindCenterConfig;
             this.mobileRestart = request.mobileRestart;
             this.mobileSafeMenu = request.mobileSafeMenu;
             this.mobileShutdown = request.mobileShutdown;
@@ -2206,6 +2262,42 @@ public class ModifyCenterPolicyRequest extends Request {
         }
 
         /**
+         * <p>The color of the mobile screenshot reminder text in hexadecimal format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>#000000</p>
+         */
+        public Builder appScreenshotNoticeColor(String appScreenshotNoticeColor) {
+            this.putQueryParameter("AppScreenshotNoticeColor", appScreenshotNoticeColor);
+            this.appScreenshotNoticeColor = appScreenshotNoticeColor;
+            return this;
+        }
+
+        /**
+         * <p>The mobile screenshot reminder text (English).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.</p>
+         */
+        public Builder appScreenshotNoticeEn(String appScreenshotNoticeEn) {
+            this.putQueryParameter("AppScreenshotNoticeEn", appScreenshotNoticeEn);
+            this.appScreenshotNoticeEn = appScreenshotNoticeEn;
+            return this;
+        }
+
+        /**
+         * <p>The mobile screenshot reminder text (Chinese).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>禁止对云电脑进行截屏、录屏。您的截屏/录屏动作及截屏/录屏的内容已实时上报管理员并纳入审计，违规行为将按公司相关规定予以处罚</p>
+         */
+        public Builder appScreenshotNoticeZh(String appScreenshotNoticeZh) {
+            this.putQueryParameter("AppScreenshotNoticeZh", appScreenshotNoticeZh);
+            this.appScreenshotNoticeZh = appScreenshotNoticeZh;
+            return this;
+        }
+
+        /**
          * <p>The list of client IP address whitelists to add.</p>
          */
         public Builder authorizeAccessPolicyRule(java.util.List<AuthorizeAccessPolicyRule> authorizeAccessPolicyRule) {
@@ -2358,7 +2450,7 @@ public class ModifyCenterPolicyRequest extends Request {
          * <p>The effective scope of the clipboard.</p>
          * 
          * <strong>example:</strong>
-         * <p>GLOBAL</p>
+         * <p>global</p>
          */
         public Builder clipboardScope(String clipboardScope) {
             this.putQueryParameter("ClipboardScope", clipboardScope);
@@ -2970,6 +3062,18 @@ public class ModifyCenterPolicyRequest extends Request {
         public Builder memorySingleRateLimit(Integer memorySingleRateLimit) {
             this.putQueryParameter("MemorySingleRateLimit", memorySingleRateLimit);
             this.memorySingleRateLimit = memorySingleRateLimit;
+            return this;
+        }
+
+        /**
+         * <p>The MindCenter policy configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;items&quot;:[&quot;English&quot;,1],&quot;enabled&quot;:true}</p>
+         */
+        public Builder mindCenterConfig(String mindCenterConfig) {
+            this.putQueryParameter("MindCenterConfig", mindCenterConfig);
+            this.mindCenterConfig = mindCenterConfig;
             return this;
         }
 

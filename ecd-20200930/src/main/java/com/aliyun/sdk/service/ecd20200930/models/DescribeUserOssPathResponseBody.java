@@ -67,7 +67,7 @@ public class DescribeUserOssPathResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The OSS path associated with the current user by Elastic Desktop Service.</p>
+         * <p>The OSS path associated with the current user by Wuying Workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://example-bucket</p>

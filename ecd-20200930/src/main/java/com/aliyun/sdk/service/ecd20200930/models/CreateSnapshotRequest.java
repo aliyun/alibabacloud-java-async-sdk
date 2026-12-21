@@ -33,6 +33,10 @@ public class CreateSnapshotRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RetentionDays")
+    private Integer retentionDays;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SnapshotName")
     @com.aliyun.core.annotation.Validation(required = true, maxLength = 128, minLength = 2)
     private String snapshotName;
@@ -47,6 +51,7 @@ public class CreateSnapshotRequest extends Request {
         this.description = builder.description;
         this.desktopId = builder.desktopId;
         this.regionId = builder.regionId;
+        this.retentionDays = builder.retentionDays;
         this.snapshotName = builder.snapshotName;
         this.sourceDiskType = builder.sourceDiskType;
     }
@@ -86,6 +91,13 @@ public class CreateSnapshotRequest extends Request {
     }
 
     /**
+     * @return retentionDays
+     */
+    public Integer getRetentionDays() {
+        return this.retentionDays;
+    }
+
+    /**
      * @return snapshotName
      */
     public String getSnapshotName() {
@@ -103,6 +115,7 @@ public class CreateSnapshotRequest extends Request {
         private String description; 
         private String desktopId; 
         private String regionId; 
+        private Integer retentionDays; 
         private String snapshotName; 
         private String sourceDiskType; 
 
@@ -115,6 +128,7 @@ public class CreateSnapshotRequest extends Request {
             this.description = request.description;
             this.desktopId = request.desktopId;
             this.regionId = request.regionId;
+            this.retentionDays = request.retentionDays;
             this.snapshotName = request.snapshotName;
             this.sourceDiskType = request.sourceDiskType;
         } 
@@ -132,7 +146,7 @@ public class CreateSnapshotRequest extends Request {
         }
 
         /**
-         * <p>The ID of the cloud computer.</p>
+         * <p>The ID of the cloud desktop.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -145,7 +159,7 @@ public class CreateSnapshotRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> operation to query the list of regions supported by Elastic Desktop Service.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -158,7 +172,19 @@ public class CreateSnapshotRequest extends Request {
         }
 
         /**
-         * <p>The name of the snapshot. The name must be 2 to 127 characters in length. The name must start with a letter. The name can contain letters, digits, underscores (_), and hyphens (-). The name cannot start with <code>auto</code> because snapshots whose names start with auto are recognized as automatic snapshots.</p>
+         * <p>The number of days for which the snapshot is retained. Valid values: 1 to 180. If you do not specify this parameter, the original retention behavior applies.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7</p>
+         */
+        public Builder retentionDays(Integer retentionDays) {
+            this.putQueryParameter("RetentionDays", retentionDays);
+            this.retentionDays = retentionDays;
+            return this;
+        }
+
+        /**
+         * <p>The display name of the snapshot. The name must be 2 to 127 characters in length and start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-). To prevent name conflicts with automatic snapshots, the name cannot start with <code>auto</code>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -172,22 +198,6 @@ public class CreateSnapshotRequest extends Request {
 
         /**
          * <p>The type of the disk for which you want to create a snapshot.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li><p>system: system disk</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- -->
-         * </li>
-         * <li><p>data: data disk</p>
-         * <!-- -->
-         * 
-         * <!-- -->
-         * 
-         * <!-- --></li>
-         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

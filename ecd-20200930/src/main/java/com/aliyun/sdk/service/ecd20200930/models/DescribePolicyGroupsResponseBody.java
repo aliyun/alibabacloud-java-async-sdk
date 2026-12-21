@@ -1436,6 +1436,15 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AppScreenshotBuckets")
         private java.util.List<AppScreenshotBuckets> appScreenshotBuckets;
 
+        @com.aliyun.core.annotation.NameInMap("AppScreenshotNoticeColor")
+        private String appScreenshotNoticeColor;
+
+        @com.aliyun.core.annotation.NameInMap("AppScreenshotNoticeEn")
+        private String appScreenshotNoticeEn;
+
+        @com.aliyun.core.annotation.NameInMap("AppScreenshotNoticeZh")
+        private String appScreenshotNoticeZh;
+
         @com.aliyun.core.annotation.NameInMap("AuthorizeAccessPolicyRules")
         private java.util.List<AuthorizeAccessPolicyRules> authorizeAccessPolicyRules;
 
@@ -1639,6 +1648,9 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("MemorySingleRateLimit")
         private Integer memorySingleRateLimit;
+
+        @com.aliyun.core.annotation.NameInMap("MindCenterConfig")
+        private String mindCenterConfig;
 
         @com.aliyun.core.annotation.NameInMap("MobileRestart")
         private String mobileRestart;
@@ -1893,6 +1905,9 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
             this.adminKeyboardOnWindows = builder.adminKeyboardOnWindows;
             this.appContentProtection = builder.appContentProtection;
             this.appScreenshotBuckets = builder.appScreenshotBuckets;
+            this.appScreenshotNoticeColor = builder.appScreenshotNoticeColor;
+            this.appScreenshotNoticeEn = builder.appScreenshotNoticeEn;
+            this.appScreenshotNoticeZh = builder.appScreenshotNoticeZh;
             this.authorizeAccessPolicyRules = builder.authorizeAccessPolicyRules;
             this.authorizeSecurityPolicyRules = builder.authorizeSecurityPolicyRules;
             this.autoReconnect = builder.autoReconnect;
@@ -1961,6 +1976,7 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
             this.memoryRateLimit = builder.memoryRateLimit;
             this.memorySampleDuration = builder.memorySampleDuration;
             this.memorySingleRateLimit = builder.memorySingleRateLimit;
+            this.mindCenterConfig = builder.mindCenterConfig;
             this.mobileRestart = builder.mobileRestart;
             this.mobileSafeMenu = builder.mobileSafeMenu;
             this.mobileShutdown = builder.mobileShutdown;
@@ -2093,6 +2109,27 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
          */
         public java.util.List<AppScreenshotBuckets> getAppScreenshotBuckets() {
             return this.appScreenshotBuckets;
+        }
+
+        /**
+         * @return appScreenshotNoticeColor
+         */
+        public String getAppScreenshotNoticeColor() {
+            return this.appScreenshotNoticeColor;
+        }
+
+        /**
+         * @return appScreenshotNoticeEn
+         */
+        public String getAppScreenshotNoticeEn() {
+            return this.appScreenshotNoticeEn;
+        }
+
+        /**
+         * @return appScreenshotNoticeZh
+         */
+        public String getAppScreenshotNoticeZh() {
+            return this.appScreenshotNoticeZh;
         }
 
         /**
@@ -2569,6 +2606,13 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
          */
         public Integer getMemorySingleRateLimit() {
             return this.memorySingleRateLimit;
+        }
+
+        /**
+         * @return mindCenterConfig
+         */
+        public String getMindCenterConfig() {
+            return this.mindCenterConfig;
         }
 
         /**
@@ -3152,6 +3196,9 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
             private String adminKeyboardOnWindows; 
             private String appContentProtection; 
             private java.util.List<AppScreenshotBuckets> appScreenshotBuckets; 
+            private String appScreenshotNoticeColor; 
+            private String appScreenshotNoticeEn; 
+            private String appScreenshotNoticeZh; 
             private java.util.List<AuthorizeAccessPolicyRules> authorizeAccessPolicyRules; 
             private java.util.List<AuthorizeSecurityPolicyRules> authorizeSecurityPolicyRules; 
             private String autoReconnect; 
@@ -3220,6 +3267,7 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
             private Integer memoryRateLimit; 
             private Integer memorySampleDuration; 
             private Integer memorySingleRateLimit; 
+            private String mindCenterConfig; 
             private String mobileRestart; 
             private String mobileSafeMenu; 
             private String mobileShutdown; 
@@ -3313,6 +3361,9 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
                 this.adminKeyboardOnWindows = model.adminKeyboardOnWindows;
                 this.appContentProtection = model.appContentProtection;
                 this.appScreenshotBuckets = model.appScreenshotBuckets;
+                this.appScreenshotNoticeColor = model.appScreenshotNoticeColor;
+                this.appScreenshotNoticeEn = model.appScreenshotNoticeEn;
+                this.appScreenshotNoticeZh = model.appScreenshotNoticeZh;
                 this.authorizeAccessPolicyRules = model.authorizeAccessPolicyRules;
                 this.authorizeSecurityPolicyRules = model.authorizeSecurityPolicyRules;
                 this.autoReconnect = model.autoReconnect;
@@ -3381,6 +3432,7 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
                 this.memoryRateLimit = model.memoryRateLimit;
                 this.memorySampleDuration = model.memorySampleDuration;
                 this.memorySingleRateLimit = model.memorySingleRateLimit;
+                this.mindCenterConfig = model.mindCenterConfig;
                 this.mobileRestart = model.mobileRestart;
                 this.mobileSafeMenu = model.mobileSafeMenu;
                 this.mobileShutdown = model.mobileShutdown;
@@ -3540,6 +3592,39 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
              */
             public Builder appScreenshotBuckets(java.util.List<AppScreenshotBuckets> appScreenshotBuckets) {
                 this.appScreenshotBuckets = appScreenshotBuckets;
+                return this;
+            }
+
+            /**
+             * <p>The color of the mobile screenshot reminder text in hexadecimal format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>#000000</p>
+             */
+            public Builder appScreenshotNoticeColor(String appScreenshotNoticeColor) {
+                this.appScreenshotNoticeColor = appScreenshotNoticeColor;
+                return this;
+            }
+
+            /**
+             * <p>The mobile screenshot reminder text in English.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.</p>
+             */
+            public Builder appScreenshotNoticeEn(String appScreenshotNoticeEn) {
+                this.appScreenshotNoticeEn = appScreenshotNoticeEn;
+                return this;
+            }
+
+            /**
+             * <p>The mobile screenshot reminder text in Chinese.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Taking screenshots or recording the screen of cloud computers is prohibited. Your screenshot and screen recording activities, along with the captured content, are reported to the administrator in real time and recorded for auditing. Violations will be penalized according to company policies</p>
+             */
+            public Builder appScreenshotNoticeZh(String appScreenshotNoticeZh) {
+                this.appScreenshotNoticeZh = appScreenshotNoticeZh;
                 return this;
             }
 
@@ -4344,6 +4429,17 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
              */
             public Builder memorySingleRateLimit(Integer memorySingleRateLimit) {
                 this.memorySingleRateLimit = memorySingleRateLimit;
+                return this;
+            }
+
+            /**
+             * <p>The MindCenter policy configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;items&quot;:[&quot;English&quot;,1],&quot;enabled&quot;:true}</p>
+             */
+            public Builder mindCenterConfig(String mindCenterConfig) {
+                this.mindCenterConfig = mindCenterConfig;
                 return this;
             }
 
