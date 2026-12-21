@@ -578,6 +578,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListCallbackResponse> listCallback(ListCallbackRequest request);
 
     /**
+     * @param request the request parameters of ListGuardAccess  ListGuardAccessRequest
+     * @return ListGuardAccessResponse
+     */
+    CompletableFuture<ListGuardAccessResponse> listGuardAccess(ListGuardAccessRequest request);
+
+    /**
      * @param request the request parameters of ListImageLib  ListImageLibRequest
      * @return ListImageLibResponse
      */
