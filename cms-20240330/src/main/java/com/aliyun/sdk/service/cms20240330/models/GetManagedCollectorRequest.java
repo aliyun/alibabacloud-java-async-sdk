@@ -89,7 +89,7 @@ public class GetManagedCollectorRequest extends Request {
         } 
 
         /**
-         * <p>The name of the workspace. The workspace must exist under the current account and in the requested region. For the default workspace, use default.</p>
+         * <p>The name of the workspace. The workspace must exist in the current account and the requested region. Set this parameter to default to use the default workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class GetManagedCollectorRequest extends Request {
         }
 
         /**
-         * <p>The instance identity of the managed collector. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.</p>
+         * <p>The instance identity of the managed Collector. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class GetManagedCollectorRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return the effective native YAML. If you set this parameter to true, collector.configYaml is returned. Default value: false, which indicates that the configuration body is not returned.</p>
+         * <p>Specifies whether to return the effective native YAML configuration. If set to true, the collector.configYaml field is returned. Default value: false, which indicates that the configuration body is not returned.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

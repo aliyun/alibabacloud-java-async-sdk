@@ -75,7 +75,7 @@ public class DeleteManagedCollectorRequest extends Request {
         } 
 
         /**
-         * <p>The name of the workspace. The workspace must exist in the current account and the requested region. Set this parameter to default for the default workspace.</p>
+         * <p>The name of the workspace. The workspace must exist under the current account and in the requested region. Use default for the default workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

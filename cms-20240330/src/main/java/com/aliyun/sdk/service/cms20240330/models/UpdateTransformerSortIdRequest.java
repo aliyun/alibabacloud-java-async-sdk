@@ -124,7 +124,7 @@ public class UpdateTransformerSortIdRequest extends Request {
         }
 
         /**
-         * <p>The execution sort order.</p>
+         * <p>The execution sort ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

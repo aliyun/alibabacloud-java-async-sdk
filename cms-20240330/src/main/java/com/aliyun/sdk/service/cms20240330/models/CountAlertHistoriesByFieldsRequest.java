@@ -292,7 +292,7 @@ public class CountAlertHistoriesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the alert rule used to filter the alert history.</p>
+         * <p>The ID of the alert rule used to filter alert history records.</p>
          * 
          * <strong>example:</strong>
          * <p>rule-abc123</p>
@@ -304,7 +304,7 @@ public class CountAlertHistoriesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>The business source, such as CI--CloudInsight.</p>
+         * <p>The business source, such as CI for CloudInsight.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs</p>
@@ -339,7 +339,7 @@ public class CountAlertHistoriesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier of the alert object.</p>
+         * <p>The unique identifier of the alerted object.</p>
          * 
          * <strong>example:</strong>
          * <p>i-bp1234567890abcdef</p>
@@ -361,7 +361,7 @@ public class CountAlertHistoriesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>The latest alert level of the alert record.</p>
+         * <p>The latest alert level of the alert history records.</p>
          * 
          * <strong>example:</strong>
          * <p>WARNING</p>
@@ -373,7 +373,7 @@ public class CountAlertHistoriesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>The maximum alert level of the alert record.</p>
+         * <p>The maximum alert level of the alert history records.</p>
          * 
          * <strong>example:</strong>
          * <p>CRITICAL</p>
@@ -385,7 +385,7 @@ public class CountAlertHistoriesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>Filters the alert rule list. Only rules that contain at least one notification recipient specified in notifyTargets are included in the result list.</p>
+         * <p>The notification filter used to filter the alert rule list. Only rules that contain at least one Notification Recipient specified in notifyTargets are included in the result list.</p>
          */
         public Builder notificationFilter(AlertRuleNotificationFilter notificationFilter) {
             String notificationFilterShrink = shrink(notificationFilter, "notificationFilter", "json");
@@ -395,11 +395,10 @@ public class CountAlertHistoriesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to filter the alert history by the global monitoring scope. Valid values:</p>
+         * <p>Specifies whether to filter alert history records based on the global monitoring scope. Valid values:</p>
          * <ul>
-         * <li>true: Counts only the alert history within the global monitoring scope and ignores observeResourceInstanceId.</li>
-         * <li>false: Filters by instance. You must also specify observeResourceInstanceId.
-         * You must explicitly specify this parameter when specifying an instance ID.</li>
+         * <li>true: Counts only alert history records within the global monitoring scope and ignores observeResourceInstanceId.</li>
+         * <li>false: Filters by instance. You must also specify observeResourceInstanceId. When you specify an instance ID, you must explicitly pass this parameter.</li>
          * </ul>
          */
         public Builder observeResourceGlobalScope(Boolean observeResourceGlobalScope) {
@@ -409,7 +408,7 @@ public class CountAlertHistoriesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the resource instances used to filter the alert history. Separate multiple IDs with commas (,). When you specify this parameter, you must explicitly specify observeResourceGlobalScope. If observeResourceGlobalScope is set to false, the alert history is filtered by instance. If observeResourceGlobalScope is set to true, this parameter is ignored.</p>
+         * <p>The IDs of the resource instances used to filter alert history records. Separate multiple IDs with commas (,). When you specify this parameter, you must explicitly specify observeResourceGlobalScope. If observeResourceGlobalScope is set to false, the records are filtered by instance. If observeResourceGlobalScope is set to true, this parameter is ignored.</p>
          * 
          * <strong>example:</strong>
          * <p>demoapp123@demo</p>
@@ -421,7 +420,7 @@ public class CountAlertHistoriesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>The observable resource type used to filter the alert history. For example, apm.service indicates the application monitoring service.</p>
+         * <p>The type of the observable resource used to filter alert history records. For example, apm.service indicates the application monitoring service.</p>
          * 
          * <strong>example:</strong>
          * <p>apm.service</p>
@@ -433,7 +432,7 @@ public class CountAlertHistoriesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is 30 days ago.</p>
+         * <p>The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is 30 days ago.</p>
          * 
          * <strong>example:</strong>
          * <p>1739866071668</p>
@@ -445,7 +444,7 @@ public class CountAlertHistoriesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is the current time.</p>
+         * <p>The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is the current time.</p>
          * 
          * <strong>example:</strong>
          * <p>1739866071668</p>
@@ -457,7 +456,7 @@ public class CountAlertHistoriesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>The status used to filter the alert history.</p>
+         * <p>The status used to filter alert history records.</p>
          * 
          * <strong>example:</strong>
          * <p>ALARM</p>

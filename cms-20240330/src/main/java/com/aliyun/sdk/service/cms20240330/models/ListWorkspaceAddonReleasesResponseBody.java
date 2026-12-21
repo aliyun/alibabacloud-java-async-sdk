@@ -192,7 +192,7 @@ public class ListWorkspaceAddonReleasesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.</p>
+             * <p>The Alibaba Cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.</p>
              * 
              * <strong>example:</strong>
              * <p>acs.ecs.instance</p>
@@ -203,7 +203,7 @@ public class ListWorkspaceAddonReleasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Search Processing Language (SPL) query for this entity type. Filter conditions are retained in this statement.</p>
+             * <p>The SPL query for this entity type. Filter conditions are retained in this statement.</p>
              * 
              * <strong>example:</strong>
              * <p>.entity with(type=&quot;acs.ecs.instance&quot;)</p>
@@ -716,7 +716,7 @@ public class ListWorkspaceAddonReleasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The internal network access endpoint of the storage instance.</p>
+             * <p>The internal access endpoint of the storage instance.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://cn-hangzhou-intranet.arms.aliyuncs.com">https://cn-hangzhou-intranet.arms.aliyuncs.com</a></p>
@@ -738,7 +738,7 @@ public class ListWorkspaceAddonReleasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual project to which data is written.</p>
+             * <p>The project to which data is actually written.</p>
              * 
              * <strong>example:</strong>
              * <p>cms-project</p>
@@ -1154,7 +1154,7 @@ public class ListWorkspaceAddonReleasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the integration policy used to install this release.</p>
+             * <p>The ID of the access policy used to install this release.</p>
              * 
              * <strong>example:</strong>
              * <p>env-0123456789abcdef</p>
@@ -1198,7 +1198,7 @@ public class ListWorkspaceAddonReleasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The installation result. Ready indicates that the release is ready. NotReady indicates that the release is not ready.</p>
+             * <p>The installation result. A value of Ready indicates that the release is ready. A value of NotReady indicates that the release is not ready.</p>
              * 
              * <strong>example:</strong>
              * <p>Ready</p>

@@ -71,6 +71,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateAlertActionResponse> createAlertAction(CreateAlertActionRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>This operation creates an event integration.</p>
+     * 
+     * @param request the request parameters of CreateAlertEventIntegrationPolicy  CreateAlertEventIntegrationPolicyRequest
+     * @return CreateAlertEventIntegrationPolicyResponse
+     */
+    CompletableFuture<CreateAlertEventIntegrationPolicyResponse> createAlertEventIntegrationPolicy(CreateAlertEventIntegrationPolicyRequest request);
+
+    /**
      * @param request the request parameters of CreateAlertNotifyTemplate  CreateAlertNotifyTemplateRequest
      * @return CreateAlertNotifyTemplateResponse
      */
@@ -429,7 +438,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a data pipeline from a specified workspace.</p>
+     * <p>Deletes a data pipeline in a specified workspace.</p>
      * 
      * @param request the request parameters of DeleteDataPipeline  DeleteDataPipelineRequest
      * @return DeleteDataPipelineResponse
@@ -468,7 +477,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.</p>
+     * <p>Deletes an architecture document by cognitive dimension and document name, and refreshes the profile summary for the dimension.</p>
      * 
      * @param request the request parameters of DeleteEntityPortrait  DeleteEntityPortraitRequest
      * @return DeleteEntityPortraitResponse
@@ -498,7 +507,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</p>
+     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.</p>
      * 
      * @param request the request parameters of DeleteManagedCollector  DeleteManagedCollectorRequest
      * @return DeleteManagedCollectorResponse
@@ -919,7 +928,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</p>
+     * <p>Reads the cognitive profile of an entity. The results provide the architecture source text, extraction progress, and summary by dimension. Inspection source text is not included in the profile sections.</p>
      * 
      * @param request the request parameters of GetEntityPortrait  GetEntityPortraitRequest
      * @return GetEntityPortraitResponse
@@ -928,7 +937,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
+     * <p>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
      * 
      * @param request the request parameters of GetEntityPortraitGraph  GetEntityPortraitGraphRequest
      * @return GetEntityPortraitGraphResponse
@@ -937,7 +946,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.</p>
+     * <p>Checks whether an entity portrait is initialized and tracks the refresh progress of facts, documents, and dimensions.</p>
      * 
      * @param request the request parameters of GetEntityPortraitStatus  GetEntityPortraitStatusRequest
      * @return GetEntityPortraitStatusResponse
@@ -991,7 +1000,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</p>
+     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.</p>
      * 
      * @param request the request parameters of GetManagedCollector  GetManagedCollectorRequest
      * @return GetManagedCollectorResponse
@@ -1418,6 +1427,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListIntegrationPolicyPodMonitorsResponse> listIntegrationPolicyPodMonitors(ListIntegrationPolicyPodMonitorsRequest request);
 
     /**
+     * @param request the request parameters of ListIntegrationPolicyResources  ListIntegrationPolicyResourcesRequest
+     * @return ListIntegrationPolicyResourcesResponse
+     */
+    CompletableFuture<ListIntegrationPolicyResourcesResponse> listIntegrationPolicyResources(ListIntegrationPolicyResourcesRequest request);
+
+    /**
      * @param request the request parameters of ListIntegrationPolicyServiceMonitors  ListIntegrationPolicyServiceMonitorsRequest
      * @return ListIntegrationPolicyServiceMonitorsResponse
      */
@@ -1444,7 +1459,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</p>
+     * <p>Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.</p>
      * 
      * @param request the request parameters of ListManagedCollectorRuntimeVersions  ListManagedCollectorRuntimeVersionsRequest
      * @return ListManagedCollectorRuntimeVersionsResponse
@@ -1453,7 +1468,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.</p>
+     * <p>Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.</p>
      * 
      * @param request the request parameters of ListManagedCollectors  ListManagedCollectorsRequest
      * @return ListManagedCollectorsResponse
@@ -1618,7 +1633,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Compiles candidate configurations and queries read-only samples grouped by dataset within a specified time window.</p>
+     * <p>Compiles the candidate configuration and queries read-only samples grouped by dataset within a specified time window.</p>
      * 
      * @param request the request parameters of PreviewDataPipeline  PreviewDataPipelineRequest
      * @return PreviewDataPipelineResponse
@@ -1651,7 +1666,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</p>
+     * <p>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the cognitive dimension and time range.</p>
      * 
      * @param request the request parameters of QueryEntityPortrait  QueryEntityPortraitRequest
      * @return QueryEntityPortraitResponse
@@ -1660,7 +1675,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.</p>
+     * <p>Answers a question based on an entity portrait and returns the facts, portraits, and behavioral directives cited in the answer.</p>
      * 
      * @param request the request parameters of ReflectEntityPortrait  ReflectEntityPortraitRequest
      * @return ReflectEntityPortraitResponse
@@ -1814,7 +1829,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Updates the specified data pipeline with the full candidate configuration.</p>
+     * <p>Modifies the specified data pipeline by using a full candidate configuration.</p>
      * 
      * @param request the request parameters of UpdateDataPipeline  UpdateDataPipelineRequest
      * @return UpdateDataPipelineResponse
@@ -1860,7 +1875,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
+     * <p>Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
      * 
      * @param request the request parameters of UpdateManagedCollector  UpdateManagedCollectorRequest
      * @return UpdateManagedCollectorResponse
@@ -1998,7 +2013,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.</p>
+     * <p>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before this call returns, and summary refresh starts immediately.</p>
      * 
      * @param request the request parameters of WriteEntityPortrait  WriteEntityPortraitRequest
      * @return WriteEntityPortraitResponse

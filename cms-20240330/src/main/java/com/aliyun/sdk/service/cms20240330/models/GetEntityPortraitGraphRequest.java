@@ -186,7 +186,7 @@ public class GetEntityPortraitGraphRequest extends Request {
         }
 
         /**
-         * <p>Filters facts by a specific cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</p>
+         * <p>Filters facts within a specific cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</p>
          * 
          * <strong>example:</strong>
          * <p>infrastructure</p>
@@ -222,7 +222,7 @@ public class GetEntityPortraitGraphRequest extends Request {
         }
 
         /**
-         * <p>The text used to filter facts.</p>
+         * <p>Filters facts by text.</p>
          * 
          * <strong>example:</strong>
          * <p>Node pool</p>

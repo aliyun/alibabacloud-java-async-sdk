@@ -146,7 +146,7 @@ public class DeleteEntityPortraitRequest extends Request {
         }
 
         /**
-         * <p>The entity ID.</p>
+         * <p>The entity identifier.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

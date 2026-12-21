@@ -106,7 +106,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of results per page.</p>
+         * <p>The maximum number of items per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -117,7 +117,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The next page token.</p>
+         * <p>The token for the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwfQ==</p>
@@ -482,7 +482,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The built-in sensitive data types.</p>
+             * <p>The built-in sensitive types.</p>
              */
             public Builder types(java.util.List<String> types) {
                 this.types = types;
@@ -1112,7 +1112,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+             * <p>The LicenseKey of the target workspace. Specify this parameter together with userId. If omitted, the system configures the credentials for the same account.</p>
              * 
              * <strong>example:</strong>
              * <p>target-license-key</p>
@@ -1123,7 +1123,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
+             * <p>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing</p>
@@ -1134,7 +1134,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.</p>
+             * <p>The UID of the target account. Specify this parameter and licenseKey when exporting data across accounts. Omit this parameter when exporting data within the same account.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123456</p>
@@ -1394,7 +1394,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective scope of pipeline processing.</p>
+             * <p>The effective scope of the pipeline processing.</p>
              */
             public Builder scope(Scope scope) {
                 this.scope = scope;
@@ -1503,7 +1503,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configuration of the processor.</p>
+             * <p>The processor configuration.</p>
              */
             public Builder config(Config config) {
                 this.config = config;
@@ -1936,7 +1936,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The built-in sensitive data types.</p>
+             * <p>The built-in sensitive types.</p>
              */
             public Builder types(java.util.List<String> types) {
                 this.types = types;
@@ -2566,7 +2566,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+             * <p>The LicenseKey of the target workspace. Specify this parameter together with userId. If omitted, the system configures the credentials for the same account.</p>
              * 
              * <strong>example:</strong>
              * <p>target-license-key</p>
@@ -2577,7 +2577,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
+             * <p>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing</p>
@@ -2588,7 +2588,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.</p>
+             * <p>The UID of the target account. Specify this parameter and licenseKey when exporting data across accounts. Omit this parameter when exporting data within the same account.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123456</p>
@@ -2957,7 +2957,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The configuration of the processor.</p>
+             * <p>The processor configuration.</p>
              */
             public Builder config(ProcessorsConfig config) {
                 this.config = config;
@@ -3301,7 +3301,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start point for reading.</p>
+             * <p>The read start point.</p>
              * 
              * <strong>example:</strong>
              * <p>latest</p>
@@ -3312,7 +3312,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time range for backfilling.</p>
+             * <p>The backfill time range.</p>
              */
             public Builder timeRange(TimeRange timeRange) {
                 this.timeRange = timeRange;
@@ -3611,7 +3611,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.</p>
+             * <p>The creation time in UTC that follows the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.</p>
              * <p>This parameter is required.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
              * 
@@ -3730,7 +3730,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.</p>
+             * <p>The update time in UTC that follows the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.</p>
              * <p>This parameter is required.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
              * 

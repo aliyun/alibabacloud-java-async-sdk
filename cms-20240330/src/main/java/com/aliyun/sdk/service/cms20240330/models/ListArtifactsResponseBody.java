@@ -101,7 +101,7 @@ public class ListArtifactsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of results used in this paging query.</p>
+         * <p>The maximum number of results used in this paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -226,7 +226,7 @@ public class ListArtifactsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time of the current artifact entry.</p>
+             * <p>The last modified time of the current artifact entry.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-04-30T16:03:54Z</p>

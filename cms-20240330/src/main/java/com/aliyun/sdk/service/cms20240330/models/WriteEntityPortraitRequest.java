@@ -231,7 +231,7 @@ public class WriteEntityPortraitRequest extends Request {
         }
 
         /**
-         * <p>The entity identifier.</p>
+         * <p>The entity ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -270,7 +270,7 @@ public class WriteEntityPortraitRequest extends Request {
         }
 
         /**
-         * <p>The stable name of the architecture document within the dimension. This parameter is required for arch and a 422 error is returned if it is missing. This parameter is ignored when inspection is passed.</p>
+         * <p>The stable name of the architecture document within the dimension. This parameter is required for arch and returns a 422 error if missing. This parameter is ignored when inspection is passed.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-plan</p>
@@ -295,7 +295,7 @@ public class WriteEntityPortraitRequest extends Request {
         }
 
         /**
-         * <p>The inspection time in UTC. This parameter is used only for inspection. If not specified, the current server time is used. This parameter is ignored when arch is passed.</p>
+         * <p>The inspection occurrence time in UTC. This parameter is used only for inspection. If not specified, the current server time is used. This parameter is ignored when arch is passed.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T06:00:00Z</p>
@@ -319,7 +319,7 @@ public class WriteEntityPortraitRequest extends Request {
         }
 
         /**
-         * <p>Retained for compatibility. Architecture fact extraction is always completed before the call returns, and summary refresh starts immediately. This field no longer delays these two steps. Default value: false. When a 200 status code is returned, the summary is usually not yet completed.</p>
+         * <p>Retained for compatibility. Architecture fact extraction is always completed before this call returns, and summary refresh starts immediately. This field no longer delays these two steps. Default value: false. When a 200 status code is returned, the summary is usually not yet fully written.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -331,7 +331,7 @@ public class WriteEntityPortraitRequest extends Request {
         }
 
         /**
-         * <p>The architecture document title. This parameter is used only for arch and is ignored when inspection is passed.</p>
+         * <p>The title of the architecture document. This parameter is used only for arch and is ignored when inspection is passed.</p>
          * 
          * <strong>example:</strong>
          * <p>Production cluster VPC planning</p>

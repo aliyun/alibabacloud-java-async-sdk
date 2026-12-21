@@ -101,7 +101,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The actual page size used. If omitted or set to 0, the default value 20 is used. The maximum value is 100.</p>
+         * <p>The actual page size used. If omitted or set to 0, the default value is 20. The maximum value is 100.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -112,7 +112,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token. Do not specify this parameter in the first request. For subsequent requests, use the nextToken value returned from the previous response. Make sure that the account, region, workspace, and filter conditions remain the same. An empty response indicates that no more pages exist. The example only demonstrates the encoding format. Do not manually construct the token for actual requests.</p>
+         * <p>The pagination token. Do not specify this parameter in the first request. For subsequent requests, use the pagination token returned from the previous response, and keep the account, region, workspace, and filter conditions unchanged. An empty response indicates that no more pages exist. The example only demonstrates the encoding format. Do not construct the token in actual requests.</p>
          * 
          * <strong>example:</strong>
          * <p>MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDptYy0wMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZg</p>
@@ -123,7 +123,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. This ID is used to locate server-side requests and troubleshoot issues.</p>
+         * <p>The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -205,7 +205,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The private OTLP access address of the instance, which can be a private IP address or a domain name. The client uses this value and the protocol ports in ports to establish a connection. The actual address is subject to the value returned by the instance.</p>
+             * <p>The private OTLP access address of the instance, which can be a private IP address or a domain name. The client uses this return value and the protocol ports in ports to connect. The actual address is subject to the value returned by the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>10.0.1.10</p>
@@ -216,7 +216,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mapping from enabled OTLP protocols to TCP port numbers. The grpc protocol corresponds to port 4317, and the http protocol corresponds to port 4318.</p>
+             * <p>The mapping from enabled OTLP protocols to TCP port numbers. The grpc protocol corresponds to 4317, and the http protocol corresponds to 4318.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;grpc&quot;:4317,&quot;http&quot;:4318}</p>
@@ -227,7 +227,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The server name used by the client to validate the TLS certificate of the receiver. This is used in conjunction with the private access address.</p>
+             * <p>The server name used by the client to verify the TLS certificate of the receiver. This is used in conjunction with the private access address.</p>
              * 
              * <strong>example:</strong>
              * <p>collector.example.com</p>
@@ -310,7 +310,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The reason for the result or the desensitized diagnostic information. This field can be empty if no diagnostic reason is available.</p>
+             * <p>The reason for the result or the desensitized diagnostic information. This field can be empty if there is no diagnostic reason.</p>
              * 
              * <strong>example:</strong>
              * <p>ConfigurationRestored</p>
@@ -321,7 +321,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The result of the latest runtime configuration change. Valid values: Pending, Succeeded, and Failed. If the instance has rolled back to the previous version and continues to run, the result of the failed change remains Failed.</p>
+             * <p>The result of the latest runtime configuration change. Valid values: Pending (processing), Succeeded (successful), and Failed (failed). If the instance has rolled back to the previous version and continues to run, the result of the failed change remains Failed.</p>
              * 
              * <strong>example:</strong>
              * <p>Succeeded</p>
@@ -332,7 +332,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance revision number, which indicates the revision of instance changes accepted by the control plane. When updating the instance, pass the current value obtained from a query to expectedVersion.</p>
+             * <p>The instance revision number, which indicates the instance change revision accepted by the control plane. When updating the instance, pass the current value obtained from the query to expectedVersion.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -454,7 +454,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The set of enabled OTLP receiving protocols. Valid values include grpc and http, which correspond to ports 4317 and 4318, respectively.</p>
+             * <p>The set of enabled OTLP receiving protocols. The set can include grpc and http, which correspond to ports 4317 and 4318, respectively.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;grpc&quot;, &quot;http&quot;]</p>
@@ -465,7 +465,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource profile for running the Collector. Currently, only standard is supported. If omitted, the platform standard profile is used.</p>
+             * <p>The resource profile for running the collector. Currently, standard is supported. If omitted, the platform standard profile is used.</p>
              * 
              * <strong>example:</strong>
              * <p>standard</p>
@@ -476,7 +476,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the security group in the customer VPC. It must belong to the specified vpcId and have appropriate network rules configured based on the receiving protocols and access sources.</p>
+             * <p>The ID of the security group in the customer VPC. The security group must belong to the specified vpcId and have appropriate network rules configured based on the receiving protocols and access sources.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-uf6abcdefghijklmnopqr</p>
@@ -498,7 +498,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the vSwitch in the customer VPC. This vSwitch is used to allocate network interface addresses for accessing the customer network. It must belong to the specified vpcId.</p>
+             * <p>The ID of the vSwitch in the customer VPC, which is used to allocate the ENI address for accessing the customer network. The vSwitch must belong to the specified vpcId.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-uf6abcdefghijklmnopqr</p>
@@ -509,7 +509,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the virtual private cloud (VPC). The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the region of the instance.</p>
+             * <p>The ID of the virtual private cloud (VPC). The VPC must be the same as that of the vSwitch and security group, and the region must match the instance region.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-uf6abcdefghijklmnopqr</p>
@@ -605,7 +605,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The self-monitoring delivery status. Valid values: Disabled, Pending, Active, and Failed. The time of the latest successful delivery is separately indicated by lastDeliveredAt.</p>
+             * <p>The self-monitoring delivery status. Valid values: Disabled (not enabled), Pending (processing), Active (ready), and Failed (failed). The time of the latest successful delivery is separately indicated by lastDeliveredAt.</p>
              * 
              * <strong>example:</strong>
              * <p>Active</p>
@@ -627,7 +627,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.</p>
+             * <p>The desensitized reason why the self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.</p>
              * 
              * <strong>example:</strong>
              * <p>WaitingForLogSample</p>
@@ -638,7 +638,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual value returned prevails.</p>
+             * <p>The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual return value prevails.</p>
              * 
              * <strong>example:</strong>
              * <p>managed-collector-logs-0123456789abcdef</p>
@@ -734,7 +734,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The self-monitoring delivery status. Valid values: Disabled, Pending, Active, and Failed. The time of the latest successful delivery is separately indicated by lastDeliveredAt.</p>
+             * <p>The self-monitoring delivery status. Valid values: Disabled (not enabled), Pending (processing), Active (ready), and Failed (failed). The time of the latest successful delivery is separately indicated by lastDeliveredAt.</p>
              * 
              * <strong>example:</strong>
              * <p>Active</p>
@@ -756,7 +756,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.</p>
+             * <p>The desensitized reason why the self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.</p>
              * 
              * <strong>example:</strong>
              * <p>WaitingForLogSample</p>
@@ -767,7 +767,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual value returned prevails.</p>
+             * <p>The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual return value prevails.</p>
              * 
              * <strong>example:</strong>
              * <p>managed-collector-logs-0123456789abcdef</p>
@@ -876,7 +876,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether to deliver Collector self-monitoring logs and metrics to the specified customer SLS project. A value of true indicates that the delivery is enabled. A value of false indicates that the delivery is disabled.</p>
+             * <p>Specifies whether to deliver collector self-monitoring logs and metrics to the specified customer SLS project. A value of true indicates that the delivery is enabled. A value of false indicates that the delivery is disabled.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -895,7 +895,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The target storage, status, success time, and diagnostic reason for the delivery of monitoring metrics for self-monitoring.</p>
+             * <p>The target storage, status, success time, and diagnostic reason for the delivery of self-monitoring metrics.</p>
              */
             public Builder metrics(Metrics metrics) {
                 this.metrics = metrics;
@@ -914,7 +914,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the target SLS project for self-monitoring. This must match the actual region of the specified project.</p>
+             * <p>The region ID of the target SLS project for self-monitoring. This must be consistent with the actual region of the specified project.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-shanghai</p>
@@ -1140,7 +1140,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the current active configuration references and enables the platform ARMS trace exporter. A value of true indicates that the exporter is enabled. A value of false indicates that the exporter is disabled. This value does not indicate whether the target workspace has successfully received and stored the data.</p>
+             * <p>Indicates whether the current effective configuration references and enables the platform ARMS trace exporter. A value of true indicates that the exporter is enabled. A value of false indicates that the exporter is disabled. This value does not indicate whether the target workspace has successfully received and stored the data.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1151,7 +1151,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identity of the managed Collector instance. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.</p>
+             * <p>The instance identity of the managed collector. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.</p>
              * 
              * <strong>example:</strong>
              * <p>mc-0123456789abcdef0123456789abcdef</p>
@@ -1162,7 +1162,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The open-source version number of the Collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.</p>
+             * <p>The open-source version number of the collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.</p>
              * 
              * <strong>example:</strong>
              * <p>0.165.0</p>
@@ -1173,7 +1173,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The active native YAML configuration provided by the customer. This is returned only by the GetManagedCollector operation when includeConfig is set to true and an active configuration exists. List queries do not return the configuration content.</p>
+             * <p>The effective native customer YAML. This is returned only by the GetManagedCollector operation when includeConfig is set to true and an effective configuration exists. List queries do not return the configuration content.</p>
              * 
              * <strong>example:</strong>
              * <p>receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n</p>
@@ -1184,7 +1184,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The private access address, protocol ports, and TLS server name provided by the instance to the customer VPC.</p>
+             * <p>The private access endpoint, protocol ports, and TLS server name provided by the instance to the customer VPC.</p>
              */
             public Builder endpoint(Endpoint endpoint) {
                 this.endpoint = endpoint;
@@ -1192,7 +1192,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The accepted revision, processing result, and desensitized reason for the latest runtime configuration change.</p>
+             * <p>The accepted revision, processing result, and desensitized reason of the latest runtime configuration change.</p>
              */
             public Builder lastChange(LastChange lastChange) {
                 this.lastChange = lastChange;
@@ -1200,7 +1200,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the managed Collector instance.</p>
+             * <p>The name of the managed collector instance.</p>
              * 
              * <strong>example:</strong>
              * <p>production-otel-collector</p>
@@ -1230,7 +1230,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance revision number, which indicates the revision of instance changes accepted by the control plane. When updating the instance, pass the current value obtained from a query to expectedVersion.</p>
+             * <p>The instance revision number, which indicates the instance change revision accepted by the control plane. When updating the instance, pass the current value obtained from the query to expectedVersion.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1241,7 +1241,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Instance status of the instance. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. Instance status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</p>
+             * <p>The instance status. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. The status returned after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</p>
              * 
              * <strong>example:</strong>
              * <p>Running</p>
@@ -1252,7 +1252,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration or result of delivering Collector self-monitoring logs and metrics to the customer Simple Log Service (SLS) project.</p>
+             * <p>The configuration or result of delivering collector self-monitoring logs and metrics to the customer Simple Log Service (SLS) project.</p>
              */
             public Builder telemetry(Telemetry telemetry) {
                 this.telemetry = telemetry;
@@ -1260,7 +1260,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the virtual private cloud (VPC). The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the region of the instance.</p>
+             * <p>The ID of the virtual private cloud (VPC). The VPC must be the same as that of the vSwitch and security group, and the region must match the instance region.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-uf6abcdefghijklmnopqr</p>
@@ -1271,7 +1271,7 @@ public class ListManagedCollectorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the workspace. The workspace must exist in the current account and the requested region. To use the default workspace, set this parameter to default.</p>
+             * <p>The name of the workspace. The workspace must exist within the current account and the requested region. To use the default workspace, set this parameter to default.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>

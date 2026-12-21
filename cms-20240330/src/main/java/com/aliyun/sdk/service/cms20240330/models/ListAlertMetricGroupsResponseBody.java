@@ -307,7 +307,7 @@ public class ListAlertMetricGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The unique ID of the alert metric group. You can use a period (.) as a separator to distinguish the hierarchical structure.</p>
+             * <p>The unique ID of the alert metric group. You can use a period (.) as a separator to distinguish the structure.</p>
              * 
              * <strong>example:</strong>
              * <p>group-ecs</p>
@@ -354,7 +354,7 @@ public class ListAlertMetricGroupsResponseBody extends TeaModel {
              * <p>The Chinese display name.</p>
              * 
              * <strong>example:</strong>
-             * <p>ECS instance monitoring</p>
+             * <p>ECS实例监控</p>
              */
             public Builder displayNameCn(String displayNameCn) {
                 this.displayNameCn = displayNameCn;
@@ -392,7 +392,7 @@ public class ListAlertMetricGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The shared parameters for the group, which are automatically inherited by all metrics. Only read-only text parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.</p>
+             * <p>The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.</p>
              */
             public Builder params(java.util.List<AlertRuleAlertMetricParamDef> params) {
                 this.params = params;

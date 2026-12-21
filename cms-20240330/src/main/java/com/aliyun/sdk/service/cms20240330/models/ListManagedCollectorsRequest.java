@@ -130,7 +130,7 @@ public class ListManagedCollectorsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the workspace. The workspace must exist in the current account and the requested region. To use the default workspace, set this parameter to default.</p>
+         * <p>The name of the workspace. The workspace must exist within the current account and the requested region. To use the default workspace, set this parameter to default.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class ListManagedCollectorsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of instances to return per page. Default value: 20. A value of 0 indicates the default value. A value greater than 100 is treated as 100.</p>
+         * <p>The maximum number of instances to return on the current page. Default value: 20. A value of 0 specifies the default value. A value greater than 100 is processed as 100.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -155,7 +155,7 @@ public class ListManagedCollectorsRequest extends Request {
         }
 
         /**
-         * <p>Filters instances by name. If you omit this parameter, instances are not filtered by name.</p>
+         * <p>Filters instances by name. If this parameter is omitted, instances are not filtered by name.</p>
          * 
          * <strong>example:</strong>
          * <p>production-otel-collector</p>
@@ -167,7 +167,7 @@ public class ListManagedCollectorsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Do not specify this parameter in the first request. For subsequent requests, use the nextToken value returned from the previous response. Make sure that the account, region, workspace, and filter conditions remain the same. An empty response indicates that no more pages exist. The example only demonstrates the encoding format. Do not manually construct the token for actual requests.</p>
+         * <p>The pagination token. Do not specify this parameter in the first request. For subsequent requests, use the pagination token returned from the previous response, and keep the account, region, workspace, and filter conditions unchanged. An empty response indicates that no more pages exist. The example only demonstrates the encoding format. Do not construct the token in actual requests.</p>
          * 
          * <strong>example:</strong>
          * <p>MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDptYy0wMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZg</p>
@@ -179,7 +179,7 @@ public class ListManagedCollectorsRequest extends Request {
         }
 
         /**
-         * <p>The instance status. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. A status returned after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</p>
+         * <p>The instance status. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. The status returned after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</p>
          * 
          * <strong>example:</strong>
          * <p>Running</p>
@@ -191,7 +191,7 @@ public class ListManagedCollectorsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the virtual private cloud (VPC). The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the region of the instance.</p>
+         * <p>The ID of the virtual private cloud (VPC). The VPC must be the same as that of the vSwitch and security group, and the region must match the instance region.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-uf6abcdefghijklmnopqr</p>

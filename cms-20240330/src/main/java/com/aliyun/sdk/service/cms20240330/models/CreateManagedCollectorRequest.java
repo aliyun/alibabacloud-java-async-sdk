@@ -130,7 +130,7 @@ public class CreateManagedCollectorRequest extends Request {
         } 
 
         /**
-         * <p>The workspace name. The workspace must already exist under the current account and in the requested region. Set this parameter to default for the default workspace.</p>
+         * <p>The name of the workspace. It must be an existing workspace under the current account and in the requested region. Use default for the default workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class CreateManagedCollectorRequest extends Request {
         }
 
         /**
-         * <p>The idempotency token. This parameter is required for create and update requests that are not dry runs. The token must be 1 to 64 characters in length and can contain only printable ASCII characters. Use the same token when you retry the same request, and use a new token for different configuration changes.</p>
+         * <p>The idempotency token. It is required for create and update requests that are not dry runs. The length must be 1 to 64 visible ASCII characters. Use the original value when retrying the same request, and use a new value for different configuration changes.</p>
          * 
          * <strong>example:</strong>
          * <p>collector-create-20261210-001</p>
@@ -157,8 +157,8 @@ public class CreateManagedCollectorRequest extends Request {
         /**
          * <p>Specifies whether to perform only a control plane dry run. Valid values:</p>
          * <ul>
-         * <li>true: Only the dry run result is returned. The instance is not created or updated.</li>
-         * <li>false: The actual changes are processed.
+         * <li>true: Returns only the dry run result without creating or updating the instance.</li>
+         * <li>false: Processes the actual changes.
          * Default value: false.</li>
          * </ul>
          * 
@@ -193,7 +193,7 @@ public class CreateManagedCollectorRequest extends Request {
         }
 
         /**
-         * <p>The configuration or result of delivering Collector self-monitoring logs and metrics to a customer Simple Log Service (SLS) project.</p>
+         * <p>The configuration or result of delivering Collector self-monitoring logs and metrics to the customer Simple Log Service (SLS) project.</p>
          */
         public Builder telemetry(Telemetry telemetry) {
             this.putBodyParameter("telemetry", telemetry);
@@ -313,7 +313,7 @@ public class CreateManagedCollectorRequest extends Request {
             } 
 
             /**
-             * <p>The set of enabled OTLP receiver protocols. Valid values include grpc and http, which correspond to ports 4317 and 4318, respectively.</p>
+             * <p>The set of enabled OTLP receiving protocols. It can include grpc and http, which correspond to ports 4317 and 4318, respectively.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;grpc&quot;, &quot;http&quot;]</p>
@@ -324,7 +324,7 @@ public class CreateManagedCollectorRequest extends Request {
             }
 
             /**
-             * <p>The resource specifications for running the Collector. Currently, only standard is supported. If this parameter is omitted, the platform standard specifications are used.</p>
+             * <p>The resource specifications for running the Collector. Currently, standard is supported. If omitted, the platform standard specifications are used.</p>
              * 
              * <strong>example:</strong>
              * <p>standard</p>
@@ -335,7 +335,7 @@ public class CreateManagedCollectorRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group in the customer VPC. The security group must belong to the specified vpcId. Configure appropriate network rules based on the receiver protocols and access sources.</p>
+             * <p>The ID of the security group in the customer VPC. It must belong to the specified vpcId, and the corresponding network rules must be configured based on the receiving protocols and access sources.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-uf6abcdefghijklmnopqr</p>
@@ -357,7 +357,7 @@ public class CreateManagedCollectorRequest extends Request {
             }
 
             /**
-             * <p>The ID of the vSwitch in the customer VPC. The vSwitch is used to allocate the IP address of the elastic network interface (ENI) that connects to the customer network. The vSwitch must belong to the specified vpcId.</p>
+             * <p>The ID of the vSwitch in the customer VPC, which is used to allocate the elastic network interface (ENI) address for accessing the customer network. It must belong to the specified vpcId.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-uf6abcdefghijklmnopqr</p>
@@ -368,7 +368,7 @@ public class CreateManagedCollectorRequest extends Request {
             }
 
             /**
-             * <p>The ID of the customer VPC. The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the instance region.</p>
+             * <p>The ID of the customer VPC. It must belong to the same VPC as the vSwitch and security group, and the region must match the instance region.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-uf6abcdefghijklmnopqr</p>
@@ -451,7 +451,7 @@ public class CreateManagedCollectorRequest extends Request {
             } 
 
             /**
-             * <p>The open source version number of the Collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When you switch versions, you must also submit a complete configYaml that matches the target version.</p>
+             * <p>The open-source version number of the Collector. Valid values are returned by ListManagedCollectorRuntimeVersions in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.</p>
              * 
              * <strong>example:</strong>
              * <p>0.165.0</p>
@@ -462,7 +462,7 @@ public class CreateManagedCollectorRequest extends Request {
             }
 
             /**
-             * <p>The complete native YAML string used by this version of the Collector. The UTF-8 encoded string cannot exceed 256 KiB in size. The OTLP receiver protocol must be consistent with the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.</p>
+             * <p>The complete native YAML string used by this version of the Collector. The UTF-8 encoded size must not exceed 256 KiB. The OTLP receiver protocol must match the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.</p>
              * 
              * <strong>example:</strong>
              * <p>receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n</p>
@@ -473,7 +473,7 @@ public class CreateManagedCollectorRequest extends Request {
             }
 
             /**
-             * <p>The customer VPC, vSwitch, security group, OTLP receiver protocols, and TLS credential references used by the instance.</p>
+             * <p>The customer VPC, vSwitch, security group, OTLP receiving protocols, and TLS credential references used by the instance.</p>
              */
             public Builder network(Network network) {
                 this.network = network;
@@ -579,7 +579,7 @@ public class CreateManagedCollectorRequest extends Request {
             }
 
             /**
-             * <p>The region ID of the destination SLS project for self-monitoring. The region ID must be the same as the actual region of the specified project.</p>
+             * <p>The region ID of the destination SLS project for self-monitoring. It must match the actual region of the specified project.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-shanghai</p>

@@ -102,7 +102,7 @@ public class ListDataPipelinesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results per page.</p>
+         * <p>The maximum number of items per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -114,7 +114,7 @@ public class ListDataPipelinesRequest extends Request {
         }
 
         /**
-         * <p>The next page token.</p>
+         * <p>The token for the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjEwfQ==</p>

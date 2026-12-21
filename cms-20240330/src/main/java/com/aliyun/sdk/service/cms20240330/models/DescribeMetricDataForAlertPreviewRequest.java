@@ -434,7 +434,7 @@ public class DescribeMetricDataForAlertPreviewRequest extends Request {
         }
 
         /**
-         * <p>The playback threshold.</p>
+         * <p>The replay threshold.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>

@@ -253,7 +253,7 @@ public class UpdateDataPipelineRequest extends Request {
         }
 
         /**
-         * <p>The output destination.</p>
+         * <p>The output destinations.</p>
          */
         public Builder sinks(java.util.List<Sinks> sinks) {
             this.putBodyParameter("sinks", sinks);
@@ -810,7 +810,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The match type.</p>
+             * <p>The matching method.</p>
              * 
              * <strong>example:</strong>
              * <p>EXACT</p>
@@ -888,7 +888,7 @@ public class UpdateDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The match type.</p>
+             * <p>The matching method.</p>
              * 
              * <strong>example:</strong>
              * <p>EXACT</p>
@@ -969,7 +969,7 @@ public class UpdateDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The match type.</p>
+             * <p>The matching method.</p>
              * 
              * <strong>example:</strong>
              * <p>GLOB</p>
@@ -1068,7 +1068,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The scope of the metric name.</p>
+             * <p>The scope of metric names.</p>
              */
             public Builder metricName(MetricName metricName) {
                 this.metricName = metricName;
@@ -1226,7 +1226,7 @@ public class UpdateDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+             * <p>The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.</p>
              * 
              * <strong>example:</strong>
              * <p>target-license-key</p>
@@ -1237,7 +1237,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</p>
+             * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing</p>
@@ -1248,7 +1248,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+             * <p>The UID of the target account for cross-account export. Specify this parameter along with the licenseKey parameter. Omit this parameter for same-account export.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123456</p>
@@ -1508,7 +1508,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The scope of pipeline processing.</p>
+             * <p>The effective scope of pipeline processing.</p>
              */
             public Builder scope(Scope scope) {
                 this.scope = scope;
@@ -2264,7 +2264,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The match type.</p>
+             * <p>The matching method.</p>
              * 
              * <strong>example:</strong>
              * <p>GLOB</p>
@@ -2342,7 +2342,7 @@ public class UpdateDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The match type.</p>
+             * <p>The matching method.</p>
              * 
              * <strong>example:</strong>
              * <p>EXACT</p>
@@ -2423,7 +2423,7 @@ public class UpdateDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The match type.</p>
+             * <p>The matching method.</p>
              * 
              * <strong>example:</strong>
              * <p>EXACT</p>
@@ -2522,7 +2522,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The scope of the metric name.</p>
+             * <p>The scope of metric names.</p>
              */
             public Builder metricName(ScopeMetricName metricName) {
                 this.metricName = metricName;
@@ -2680,7 +2680,7 @@ public class UpdateDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+             * <p>The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.</p>
              * 
              * <strong>example:</strong>
              * <p>target-license-key</p>
@@ -2691,7 +2691,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</p>
+             * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing</p>
@@ -2702,7 +2702,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+             * <p>The UID of the target account for cross-account export. Specify this parameter along with the licenseKey parameter. Omit this parameter for same-account export.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123456</p>
@@ -3415,7 +3415,7 @@ public class UpdateDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The read start point.</p>
+             * <p>The start position.</p>
              * 
              * <strong>example:</strong>
              * <p>latest</p>

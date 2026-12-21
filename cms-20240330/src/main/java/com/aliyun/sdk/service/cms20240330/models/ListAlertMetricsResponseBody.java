@@ -114,7 +114,7 @@ public class ListAlertMetricsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of results to return.</p>
+         * <p>The maximum number of results returned.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -610,10 +610,10 @@ public class ListAlertMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended properties related to business scenarios:</p>
+             * <p>Contains extended properties related to business scenarios:</p>
              * <ul>
-             * <li>previewPromContent: Used to generate preview charts. The PromQL for the preview chart can differ from the PromQL executed by the actual rule.</li>
-             * <li>previewPromLabel: Used to generate label filter options in the preview chart.</li>
+             * <li>previewPromContent: used to generate preview charts. The PromQL for the preview chart can differ from the PromQL executed by the actual rule.</li>
+             * <li>previewPromLabel: used to generate label filter options in the preview chart.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -644,10 +644,7 @@ public class ListAlertMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text type parameters can be defined at the group level.</p>
-             * <ul>
-             * <li>If a parameter value references other parameters, the referenced parameters must be defined first.</li>
-             * </ul>
+             * <p>The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text type parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.</p>
              */
             public Builder params(java.util.List<AlertRuleAlertMetricParamDef> params) {
                 this.params = params;

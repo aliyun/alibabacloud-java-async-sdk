@@ -17,6 +17,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>ListArtifactsRequest</p>
  */
 public class ListArtifactsRequest extends Request {
+    @com.aliyun.core.annotation.Host
+    @com.aliyun.core.annotation.NameInMap("RegionId")
+    private String regionId;
+
     @com.aliyun.core.annotation.Path
     @com.aliyun.core.annotation.NameInMap("name")
     @com.aliyun.core.annotation.Validation(required = true)
@@ -37,6 +41,7 @@ public class ListArtifactsRequest extends Request {
 
     private ListArtifactsRequest(Builder builder) {
         super(builder);
+        this.regionId = builder.regionId;
         this.name = builder.name;
         this.artifactPath = builder.artifactPath;
         this.maxResults = builder.maxResults;
@@ -54,6 +59,13 @@ public class ListArtifactsRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return regionId
+     */
+    public String getRegionId() {
+        return this.regionId;
     }
 
     /**
@@ -85,6 +97,7 @@ public class ListArtifactsRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ListArtifactsRequest, Builder> {
+        private String regionId; 
         private String name; 
         private String artifactPath; 
         private Integer maxResults; 
@@ -96,6 +109,7 @@ public class ListArtifactsRequest extends Request {
 
         private Builder(ListArtifactsRequest request) {
             super(request);
+            this.regionId = request.regionId;
             this.name = request.name;
             this.artifactPath = request.artifactPath;
             this.maxResults = request.maxResults;
@@ -103,7 +117,16 @@ public class ListArtifactsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the digital worker whose artifacts you want to list.</p>
+         * RegionId.
+         */
+        public Builder regionId(String regionId) {
+            this.putHostParameter("RegionId", regionId);
+            this.regionId = regionId;
+            return this;
+        }
+
+        /**
+         * <p>The name of the digital worker for which to query artifacts.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -141,7 +164,7 @@ public class ListArtifactsRequest extends Request {
         }
 
         /**
-         * <p>The token used to query the next page. Use the nextToken value from the previous response.</p>
+         * <p>The token used to query the next page. Use the <code>nextToken</code> value from the previous response.</p>
          * 
          * <strong>example:</strong>
          * <p>agents/1234567890123456/de-report-demo/home/starops/missions/mission-report-demo/artifacts/summary.md</p>

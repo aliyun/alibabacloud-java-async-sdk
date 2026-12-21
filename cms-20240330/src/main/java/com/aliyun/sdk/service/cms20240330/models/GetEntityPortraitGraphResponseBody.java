@@ -117,7 +117,7 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of nodes actually returned in the current request.</p>
+         * <p>The actual maximum number of nodes returned in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -131,7 +131,7 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
          * <p>The fact nodes.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;id&quot;:&quot;mem_01&quot;,&quot;label&quot;:&quot;world&quot;,&quot;text&quot;:&quot;节点池使用按量付费弹性节点。&quot;,&quot;factType&quot;:&quot;world&quot;,&quot;context&quot;:&quot;节点池使用按量付费弹性节点。&quot;,&quot;entities&quot;:&quot;nodepool&quot;,&quot;tags&quot;:[&quot;infrastructure&quot;],&quot;occurredStart&quot;:&quot;2026-12-01T06:00:00Z&quot;,&quot;mentionedAt&quot;:&quot;2026-12-01T06:00:00Z&quot;}]</p>
+         * <p>[{&quot;id&quot;:&quot;mem_01&quot;,&quot;label&quot;:&quot;world&quot;,&quot;text&quot;:&quot;The node pool uses pay-as-you-go elastic nodes.&quot;,&quot;factType&quot;:&quot;world&quot;,&quot;context&quot;:&quot;The node pool uses pay-as-you-go elastic nodes.&quot;,&quot;entities&quot;:&quot;nodepool&quot;,&quot;tags&quot;:[&quot;infrastructure&quot;],&quot;occurredStart&quot;:&quot;2026-12-01T06:00:00Z&quot;,&quot;mentionedAt&quot;:&quot;2026-12-01T06:00:00Z&quot;}]</p>
          */
         public Builder nodes(java.util.List<Nodes> nodes) {
             this.nodes = nodes;
@@ -537,7 +537,7 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the fact was written. This value is null if the write time is not available.</p>
+             * <p>The time when the fact was written in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ). This value is null if the write time is not available.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-01T06:00:00Z</p>
@@ -559,7 +559,7 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event date of the fact. This value is null if the event date is not available.</p>
+             * <p>The event date of the fact in the YYYY-MM-DD HH:mm format. This value is null if the event date is not available.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-01 06:00</p>
@@ -603,7 +603,7 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the fact was mentioned. This value is null if the mentioned time is not available.</p>
+             * <p>The time when the fact was mentioned. This value is null if the mention time is not available.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-01T06:00:00Z</p>

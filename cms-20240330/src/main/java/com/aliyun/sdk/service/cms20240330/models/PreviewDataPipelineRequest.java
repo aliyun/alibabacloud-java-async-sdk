@@ -568,7 +568,7 @@ public class PreviewDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The length of the retained prefix.</p>
+             * <p>The length of the prefix to retain.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -579,7 +579,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The length of the retained suffix.</p>
+             * <p>The length of the suffix to retain.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -620,7 +620,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The built-in sensitive types.</p>
+             * <p>The built-in sensitive data types.</p>
              */
             public Builder types(java.util.List<String> types) {
                 this.types = types;
@@ -1250,7 +1250,7 @@ public class PreviewDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+             * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
              * 
              * <strong>example:</strong>
              * <p>target-license-key</p>
@@ -2022,7 +2022,7 @@ public class PreviewDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The length of the retained prefix.</p>
+             * <p>The length of the prefix to retain.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -2033,7 +2033,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The length of the retained suffix.</p>
+             * <p>The length of the suffix to retain.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -2074,7 +2074,7 @@ public class PreviewDataPipelineRequest extends Request {
             }
 
             /**
-             * <p>The built-in sensitive types.</p>
+             * <p>The built-in sensitive data types.</p>
              */
             public Builder types(java.util.List<String> types) {
                 this.types = types;
@@ -2704,7 +2704,7 @@ public class PreviewDataPipelineRequest extends Request {
             } 
 
             /**
-             * <p>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+             * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
              * 
              * <strong>example:</strong>
              * <p>target-license-key</p>
