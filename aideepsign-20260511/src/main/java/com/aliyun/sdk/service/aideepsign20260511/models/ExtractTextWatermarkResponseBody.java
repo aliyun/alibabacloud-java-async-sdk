@@ -184,7 +184,7 @@ public class ExtractTextWatermarkResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the request is successful. &quot;OK&quot; is returned if the request is successful.</p>
+         * <p>Indicates whether the request is successful. The value OK is returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>

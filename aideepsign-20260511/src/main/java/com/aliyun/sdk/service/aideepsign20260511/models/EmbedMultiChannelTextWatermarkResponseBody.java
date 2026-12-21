@@ -184,7 +184,7 @@ public class EmbedMultiChannelTextWatermarkResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business error code. A value of &quot;OK&quot; is returned if the request is successful.</p>
+         * <p>The business error code. &quot;OK&quot; is returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -195,7 +195,7 @@ public class EmbedMultiChannelTextWatermarkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The watermarked content channel. The text is Base64-encoded UTF-8 and must be decoded before publishing.</p>
+         * <p>The watermarked content channel. The value is Base64-encoded UTF-8 text and must be decoded before publishing.</p>
          * 
          * <strong>example:</strong>
          * <p>5paH5q2j...</p>
@@ -239,7 +239,7 @@ public class EmbedMultiChannelTextWatermarkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request-level description or error cause. For extraction operations, this provides the determination description upon success.</p>
+         * <p>The request-level description or error cause. For extraction operations, this provides the determination description when the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -261,7 +261,7 @@ public class EmbedMultiChannelTextWatermarkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The watermarked reasoning channel. The text is Base64-encoded UTF-8.</p>
+         * <p>The watermarked reasoning channel. The value is Base64-encoded UTF-8 text.</p>
          * 
          * <strong>example:</strong>
          * <p>5oCn6YeP...</p>
@@ -294,7 +294,7 @@ public class EmbedMultiChannelTextWatermarkResponseBody extends TeaModel {
         }
 
         /**
-         * <p><strong>Indicates whether the request was successful</strong>.</p>
+         * <p><strong>Indicates whether the request is successful</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

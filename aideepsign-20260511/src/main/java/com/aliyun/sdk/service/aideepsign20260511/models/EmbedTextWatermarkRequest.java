@@ -22,9 +22,15 @@ public class EmbedTextWatermarkRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String content;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Subkey")
+    @com.aliyun.core.annotation.Validation(maxLength = 128)
+    private String subkey;
+
     private EmbedTextWatermarkRequest(Builder builder) {
         super(builder);
         this.content = builder.content;
+        this.subkey = builder.subkey;
     }
 
     public static Builder builder() {
@@ -47,8 +53,16 @@ public class EmbedTextWatermarkRequest extends Request {
         return this.content;
     }
 
+    /**
+     * @return subkey
+     */
+    public String getSubkey() {
+        return this.subkey;
+    }
+
     public static final class Builder extends Request.Builder<EmbedTextWatermarkRequest, Builder> {
         private String content; 
+        private String subkey; 
 
         private Builder() {
             super();
@@ -57,10 +71,11 @@ public class EmbedTextWatermarkRequest extends Request {
         private Builder(EmbedTextWatermarkRequest request) {
             super(request);
             this.content = request.content;
+            this.subkey = request.subkey;
         } 
 
         /**
-         * <p>The Base64-encoded UTF-8 text. The maximum size is 64 KiB based on the decoded raw UTF-8 bytes.</p>
+         * <p>The Base64-encoded UTF-8 text. The maximum size of the decoded raw UTF-8 bytes is 64 KiB.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -69,6 +84,18 @@ public class EmbedTextWatermarkRequest extends Request {
         public Builder content(String content) {
             this.putQueryParameter("Content", content);
             this.content = content;
+            return this;
+        }
+
+        /**
+         * <p>The optional custom key, which must be 4 to 128 characters in length and can contain only letters, digits, and hyphens. Underscores are not allowed. If this parameter is not specified, the server automatically assigns a key based on the tenant. The same key must be used for embedding and extraction to ensure successful detection.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-team-key-01</p>
+         */
+        public Builder subkey(String subkey) {
+            this.putQueryParameter("Subkey", subkey);
+            this.subkey = subkey;
             return this;
         }
 

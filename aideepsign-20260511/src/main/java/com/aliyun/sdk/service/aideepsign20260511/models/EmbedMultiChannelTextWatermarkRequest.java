@@ -29,11 +29,17 @@ public class EmbedMultiChannelTextWatermarkRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ReasoningContent")
     private String reasoningContent;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Subkey")
+    @com.aliyun.core.annotation.Validation(maxLength = 128)
+    private String subkey;
+
     private EmbedMultiChannelTextWatermarkRequest(Builder builder) {
         super(builder);
         this.content = builder.content;
         this.prompt = builder.prompt;
         this.reasoningContent = builder.reasoningContent;
+        this.subkey = builder.subkey;
     }
 
     public static Builder builder() {
@@ -70,10 +76,18 @@ public class EmbedMultiChannelTextWatermarkRequest extends Request {
         return this.reasoningContent;
     }
 
+    /**
+     * @return subkey
+     */
+    public String getSubkey() {
+        return this.subkey;
+    }
+
     public static final class Builder extends Request.Builder<EmbedMultiChannelTextWatermarkRequest, Builder> {
         private String content; 
         private String prompt; 
         private String reasoningContent; 
+        private String subkey; 
 
         private Builder() {
             super();
@@ -84,6 +98,7 @@ public class EmbedMultiChannelTextWatermarkRequest extends Request {
             this.content = request.content;
             this.prompt = request.prompt;
             this.reasoningContent = request.reasoningContent;
+            this.subkey = request.subkey;
         } 
 
         /**
@@ -119,6 +134,18 @@ public class EmbedMultiChannelTextWatermarkRequest extends Request {
         public Builder reasoningContent(String reasoningContent) {
             this.putQueryParameter("ReasoningContent", reasoningContent);
             this.reasoningContent = reasoningContent;
+            return this;
+        }
+
+        /**
+         * <p>The optional custom key, which must be 4 to 128 characters in length and can contain letters, digits, and hyphens (-). Underscores are not allowed. If this parameter is not specified, the server automatically assigns a key based on the tenant. The same key must be used for embedding and extraction to successfully detect the watermark.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-team-key-01</p>
+         */
+        public Builder subkey(String subkey) {
+            this.putQueryParameter("Subkey", subkey);
+            this.subkey = subkey;
             return this;
         }
 
