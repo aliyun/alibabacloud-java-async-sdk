@@ -308,7 +308,7 @@ public class UpdateFileProtectClientEventRequest extends Request {
         }
 
         /**
-         * <p>The timestamp of the end time.</p>
+         * <p>The end time. The value is a UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1650470399999</p>
@@ -329,7 +329,7 @@ public class UpdateFileProtectClientEventRequest extends Request {
         }
 
         /**
-         * <p>The file path.</p>
+         * <p>The path of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>/etc/pam****</p>
@@ -428,7 +428,7 @@ public class UpdateFileProtectClientEventRequest extends Request {
         }
 
         /**
-         * <p>The process path.</p>
+         * <p>The path of the process.</p>
          * 
          * <strong>example:</strong>
          * <p>/root/1111/****</p>
@@ -440,7 +440,8 @@ public class UpdateFileProtectClientEventRequest extends Request {
         }
 
         /**
-         * <p>The remark. This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.</p>
+         * <p>The remark.</p>
+         * <p>This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.</p>
          */
         public Builder remark(java.util.List<String> remark) {
             this.putQueryParameter("Remark", remark);

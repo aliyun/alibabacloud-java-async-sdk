@@ -67,7 +67,10 @@ public class DataEndpointsValue extends TeaModel {
         } 
 
         /**
-         * ShareEndpoint.
+         * <p>The shared public network access endpoint domain name, which is used to call the service API of the management center over the Internet.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>tds.cn-hangzhou.aliyuncs.com</p>
          */
         public Builder shareEndpoint(String shareEndpoint) {
             this.shareEndpoint = shareEndpoint;
@@ -75,7 +78,10 @@ public class DataEndpointsValue extends TeaModel {
         }
 
         /**
-         * VpcEndpoint.
+         * <p>The VPC internal network access endpoint domain name, which is used to call the service API of the management center from the VPC internal network. This endpoint is paired with the ShareEndpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vpc-endpoint.example.com</p>
          */
         public Builder vpcEndpoint(String vpcEndpoint) {
             this.vpcEndpoint = vpcEndpoint;

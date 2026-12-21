@@ -88,7 +88,7 @@ public class ModifySasContainerWebDefenseRuleRequest extends Request {
         } 
 
         /**
-         * <p>The list of defense paths for the rule.</p>
+         * <p>The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns an HTTP 400 error with the error code -101.</p>
          */
         public Builder pathConfDTOList(java.util.List<PathConfDTOList> pathConfDTOList) {
             this.putQueryParameter("PathConfDTOList", pathConfDTOList);

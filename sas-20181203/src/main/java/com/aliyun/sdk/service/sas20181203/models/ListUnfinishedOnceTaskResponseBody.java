@@ -75,7 +75,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>F5CF78A7-30AA-59DB-847F-13EE3AE7****</p>
@@ -324,7 +324,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cluster ID.</p>
+             * <p>The ID of the cluster.</p>
              * 
              * <strong>example:</strong>
              * <p>a765ba1435e7f9446065370e9a41****</p>
@@ -335,7 +335,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cluster name. This parameter is required to query the instance list of a specific cluster under the service.</p>
+             * <p>The parameter required to query the list of instances in a cluster under the service.</p>
              * 
              * <strong>example:</strong>
              * <p>ACK-test-****</p>
@@ -368,7 +368,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node instance ID.</p>
+             * <p>The instance ID of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>i-0xi5mxvtmfw9****</p>
@@ -379,7 +379,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node IP address.</p>
+             * <p>The IP address of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>172.18.XXX.XXX</p>
@@ -390,7 +390,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node name.</p>
+             * <p>The name of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>pztest****</p>
@@ -401,7 +401,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The image pod information.</p>
+             * <p>The pod information of the image.</p>
              * 
              * <strong>example:</strong>
              * <p>expoit-law-****</p>
@@ -412,7 +412,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region where the server image resides.</p>
+             * <p>The region where the server image is located.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -423,7 +423,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The image repository ID.</p>
+             * <p>The ID of the image repository.</p>
              * 
              * <strong>example:</strong>
              * <p>crr-r88w2vryp8m****</p>
@@ -434,7 +434,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The image repository name.</p>
+             * <p>The name of the image repository.</p>
              * 
              * <strong>example:</strong>
              * <p>testyyy</p>
@@ -445,7 +445,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The image namespace.</p>
+             * <p>The namespace of the image.</p>
              * 
              * <strong>example:</strong>
              * <p>bitn***</p>
@@ -730,7 +730,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the task is completed.</p>
+             * <p>Indicates whether the task is completed. Valid values:</p>
              * <ul>
              * <li><strong>0</strong>: Not completed.</li>
              * <li><strong>1</strong>: Completed.</li>
@@ -756,7 +756,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The export progress percentage (%).</p>
+             * <p>The export progress in percentage.</p>
              * 
              * <strong>example:</strong>
              * <p>75</p>
@@ -839,7 +839,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scan object type. Valid values:</p>
+             * <p>The scanned object type. Valid values:</p>
              * <ul>
              * <li><strong>IMAGE_REPO</strong>: Image repository.</li>
              * <li><strong>IMAGE</strong>: Image.</li>
@@ -865,7 +865,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The image scan information.</p>
+             * <p>The information related to the image scan.</p>
              */
             public Builder taskImageInfo(TaskImageInfo taskImageInfo) {
                 this.taskImageInfo = taskImageInfo;
@@ -895,7 +895,7 @@ public class ListUnfinishedOnceTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total count. This parameter takes effect during paged query with paging.</p>
+             * <p>The total count. This parameter takes effect during paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>

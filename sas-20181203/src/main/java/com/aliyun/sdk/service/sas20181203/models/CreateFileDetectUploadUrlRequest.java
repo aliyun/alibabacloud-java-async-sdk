@@ -104,9 +104,6 @@ public class CreateFileDetectUploadUrlRequest extends Request {
          * <blockquote>
          * <p><strong>HashKeyList</strong> and <strong>HashKeyContextList</strong> cannot be empty at the same time.</p>
          * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>CreateFileDetectUploadUrl</p>
          */
         public Builder hashKeyList(java.util.List<String> hashKeyList) {
             this.putQueryParameter("HashKeyList", hashKeyList);

@@ -87,7 +87,10 @@ public class DescribeRegionsRequest extends Request {
         } 
 
         /**
-         * AliUid.
+         * <p>The Alibaba Cloud account UID, which is typically injected by the gateway based on the caller identity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder aliUid(Long aliUid) {
             this.putQueryParameter("AliUid", aliUid);
@@ -96,7 +99,10 @@ public class DescribeRegionsRequest extends Request {
         }
 
         /**
-         * BizType.
+         * <p>The business type, which is used to determine whether a special region uses a special management center. This takes effect when the supported business types configured for the special region include this value or <strong>default</strong>. If you do not specify this parameter, the default value is <strong>default</strong>. The valid values are driven by server-side configurations.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
          */
         public Builder bizType(String bizType) {
             this.putQueryParameter("BizType", bizType);
@@ -105,7 +111,10 @@ public class DescribeRegionsRequest extends Request {
         }
 
         /**
-         * QueryRegion.
+         * <p>Specifies the ID of the region to query. If you specify this parameter, only the endpoint information for the specified region is returned. If the region is not configured, an empty list is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder queryRegion(String queryRegion) {
             this.putQueryParameter("QueryRegion", queryRegion);

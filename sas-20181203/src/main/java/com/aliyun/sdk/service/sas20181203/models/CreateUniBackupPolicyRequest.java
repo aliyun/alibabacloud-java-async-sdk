@@ -221,7 +221,7 @@ public class CreateUniBackupPolicyRequest extends Request {
         } 
 
         /**
-         * <p>The username of the database account.</p>
+         * <p>The name of the database account.</p>
          * 
          * <strong>example:</strong>
          * <p>admin</p>
@@ -247,8 +247,8 @@ public class CreateUniBackupPolicyRequest extends Request {
         /**
          * <p>Specifies whether the database is manually added by the user. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The database is manually added.</li>
-         * <li><strong>false</strong>: The database is not manually added.</li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -282,9 +282,9 @@ public class CreateUniBackupPolicyRequest extends Request {
          * <p>The full backup policy. The value is in JSON format and contains the following fields:</p>
          * <ul>
          * <li><strong>start</strong>: the start time of the backup.</li>
-         * <li><strong>interval</strong>: the interval between backups.</li>
+         * <li><strong>interval</strong>: the interval.</li>
          * <li><strong>type</strong>: the unit of the interval.</li>
-         * <li><strong>days</strong>: the days of the week on which backups are performed.</li>
+         * <li><strong>days</strong>: the days of the week on which the backup is executed.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -302,9 +302,9 @@ public class CreateUniBackupPolicyRequest extends Request {
          * <p>The incremental backup policy. The value is in JSON format and contains the following fields:</p>
          * <ul>
          * <li><strong>start</strong>: the start time of the backup.</li>
-         * <li><strong>interval</strong>: the interval between backups.</li>
+         * <li><strong>interval</strong>: the interval.</li>
          * <li><strong>type</strong>: the unit of the interval.</li>
-         * <li><strong>days</strong>: the days of the week on which backups are performed.</li>
+         * <li><strong>days</strong>: the days of the week on which the backup is executed.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -348,7 +348,7 @@ public class CreateUniBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The number of days for which backup data is retained.</p>
+         * <p>The number of days for which backups are retained.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -361,7 +361,7 @@ public class CreateUniBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The network bandwidth throttling for backup network bandwidth. Unit: bytes.</p>
+         * <p>The network bandwidth limit for backups. Unit: bytes.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -374,7 +374,7 @@ public class CreateUniBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The region in which the server protected by the backup policy resides.</p>
+         * <p>The region where the server protected by the backup policy resides.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

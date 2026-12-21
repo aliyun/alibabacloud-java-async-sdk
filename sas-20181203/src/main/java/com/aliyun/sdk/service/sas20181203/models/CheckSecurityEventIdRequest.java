@@ -78,9 +78,6 @@ public class CheckSecurityEventIdRequest extends Request {
          * <blockquote>
          * <p>Call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to retrieve this parameter.</p>
          * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;1234567&quot;,&quot;98765432&quot;]</p>
          */
         public Builder securityEventIds(java.util.List<String> securityEventIds) {
             this.putQueryParameter("SecurityEventIds", securityEventIds);

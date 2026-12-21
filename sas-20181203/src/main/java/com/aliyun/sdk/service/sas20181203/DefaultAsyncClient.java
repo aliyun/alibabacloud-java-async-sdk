@@ -394,7 +394,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, call GetCurrentVersionPublish to check account eligibility. You can call this operation only if the returned BigCustomer value is true, which indicates that the account has key account eligibility.</p>
+     * <p>Before calling this operation, call GetCurrentVersionPublish to check the account qualification. You can call this operation only if the returned BigCustomer value is true, which indicates that the account is qualified as a key customer.</p>
      * 
      * @param request the request parameters of AddPublishBatch  AddPublishBatchRequest
      * @return AddPublishBatchResponse
@@ -1132,7 +1132,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, make sure that your current Security Center edition supports container runtime scanning. Call <a href="~~DescribeVersionConfig~~">DescribeVersionConfig</a> and verify that the response parameter IsNewContainerVersion is true, which indicates that container runtime scanning is available. If the value is false, upgrade your Security Center edition before calling this operation.</p>
+     * <p>Before you call this operation, make sure that your Security Center edition supports container runtime scanning. Call the <a href="~~DescribeVersionConfig~~">DescribeVersionConfig</a> operation and check whether the IsNewContainerVersion response parameter is set to true. A value of true indicates that you are authorized to perform container runtime scanning. If the value is false, upgrade your Security Center edition before you call this operation.</p>
      * 
      * @param request the request parameters of CreateContainerScanTaskByAppName  CreateContainerScanTaskByAppNameRequest
      * @return CreateContainerScanTaskByAppNameResponse
@@ -1769,13 +1769,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation to create an OSS bucket malicious file scan task, complete the following prerequisites in order:</p>
+     * <p>Before calling this operation to create a malicious file detection task for an Object Storage Service (OSS) bucket, complete the following prerequisites in sequence:</p>
      * <ol>
-     * <li>The OSS malicious file detection feature is activated for the Security Center instance.</li>
+     * <li>The malicious file detection feature for OSS is enabled for your Security Center instance.</li>
      * <li>The service-linked role AliyunServiceRoleForSas is created.</li>
      * <li>The OSS bucket to be scanned is created.</li>
      * <li>The RefreshOssBucketScanInfo operation is called to synchronize the OSS bucket information to Security Center.
-     * After completing the preceding steps, you can call this operation to create a scan task.</li>
+     * After completing these steps, you can call this operation to create a detection task.</li>
      * </ol>
      * 
      * @param request the request parameters of CreateOssBucketScanTask  CreateOssBucketScanTaskRequest
@@ -1983,9 +1983,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, choose one of the following paths:</p>
+     * <p>Before you call this operation, you can choose one of the following paths:</p>
      * <ul>
-     * <li>If DatabaseAddByUser is not set to true, install the Security Center agent on the ECS instance first, call StartDiscoverDatabaseTask to initiate database discovery, and then call DescribeUniBackupDatabase to confirm that the target database has been discovered.</li>
+     * <li>If DatabaseAddByUser is not set to true, you must first install the Security Center agent on the ECS instance, call StartDiscoverDatabaseTask to initiate database discovery, and then call DescribeUniBackupDatabase to confirm that the target database has been discovered.</li>
      * <li>If DatabaseAddByUser is set to true, you can manually register the database.</li>
      * </ul>
      * 
@@ -4699,7 +4699,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>调用前需确保当前账号已开通容器服务 ACK 且目标集群已接入云安全中心；未开通 ACK 时本接口返回 AckFailure。</p>
+     * <p>Before you call this operation, ensure that Container Service for Kubernetes (ACK) is activated for the current account and the target cluster is connected to Security Center. If ACK is not activated, this operation returns AckFailure.</p>
      * 
      * @param request the request parameters of DescribeContainerServiceK8sClusterKritisStatus  DescribeContainerServiceK8sClusterKritisStatusRequest
      * @return DescribeContainerServiceK8sClusterKritisStatusResponse
@@ -5086,7 +5086,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>DomainName 需为已接入云安全中心的域名资产，可通过 DescribeDomainList 查询当前账号的域名资产；资产列表中不存在的域名无法查询到详情。</p>
+     * <p>The DomainName parameter must specify a domain name asset that is added to Security Center. You can invoke the DescribeDomainList operation to query the domain name assets of the current account. You cannot query the details of a domain name that does not exist in the asset list. Security Center automatically discovers domain name assets from services such as Alibaba Cloud DNS (Alidns), Content Delivery Network (CDN), and Web Application Firewall (WAF). Security Center does not provide an API operation to directly create domain name assets. If the DescribeDomainList operation returns an empty result, you must first create a domain name in one of the preceding services, wait for automatic synchronization by Security Center, and then invoke this operation.</p>
      * 
      * @param request the request parameters of DescribeDomainDetail  DescribeDomainDetailRequest
      * @return DescribeDomainDetailResponse
@@ -7492,9 +7492,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The ID of the request.</p>
-     * 
      * @param request the request parameters of DescribeSasAssetStatisticsColumn  DescribeSasAssetStatisticsColumnRequest
      * @return DescribeSasAssetStatisticsColumnResponse
      */
@@ -9547,12 +9544,12 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><code>ReportId</code> is a required parameter used to specify the task ID of the CSPM AI report to be exported.</li>
-     * <li><code>ExportType</code> is an optional parameter. The default value is <code>PDF</code>. The current version only supports exporting to PDF format.</li>
-     * <li><code>Force</code> is an optional Boolean parameter. The default value is <code>false</code>. If set to <code>true</code>, the report is forcibly regenerated even if it has been successfully exported before.</li>
-     * <li><code>IdempotentKey</code> is an optional parameter used to ensure the idempotence of the request and prevent duplicate submissions of the same request from causing the same operation to be executed multiple times.</li>
-     * <li>When the report is being exported, the <code>DownloadUrl</code> in the response is <code>null</code> until the export is complete and the download link is provided.</li>
-     * <li>When an existing export record is successfully reused, the previous download link and its validity period are directly returned.</li>
+     * <li><code>ReportId</code> is a required parameter that specifies the task ID of the CSPM AI report to be exported.</li>
+     * <li><code>ExportType</code> is an optional parameter. The default value is <code>PDF</code>. The current version supports only the PDF format.</li>
+     * <li><code>Force</code> is an optional Boolean parameter. The default value is <code>false</code>. If you set this parameter to <code>true</code>, the report is forcibly regenerated even if it was successfully exported before.</li>
+     * <li><code>IdempotentKey</code> is an optional parameter used to ensure the idempotence of the request and prevent duplicate submissions of the same request from triggering multiple executions of the same operation.</li>
+     * <li>When the report is being exported, the <code>DownloadUrl</code> in the response is <code>null</code>. The download link is provided only after the export is complete.</li>
+     * <li>If an existing export record is successfully reused, the previous download link and its validity period are directly returned.</li>
      * </ul>
      * 
      * @param request the request parameters of ExportCspmAiReport  ExportCspmAiReportRequest
@@ -9730,7 +9727,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>调用前需已开通容器服务 ACK 并存在可用的 ACK 集群，可通过 DescribeContainerServiceK8sClusters 查询 ACK 集群的 ClusterId。</p>
+     * <p>Before you call this operation, you must activate Container Service for Kubernetes (ACK) and have an available ACK cluster. You can call the DescribeContainerServiceK8sClusters operation to query the ClusterId of the ACK cluster.</p>
      * 
      * @param request the request parameters of GenerateClusterScannerWebhookYaml  GenerateClusterScannerWebhookYamlRequest
      * @return GenerateClusterScannerWebhookYamlResponse
@@ -12566,7 +12563,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>调用前需完成以下准备：(1) 通过 CreateHybridProxyCluster 创建混合云代理集群，或通过 DescribeHybridProxyClusterList 查询已有集群，得到 ClusterName；(2) 确认目标机器已安装云安全中心客户端，并通过 DescribeCloudCenterInstances 获取机器 UUID 列表；(3) 通过 DescribeInstallCode 获取客户端安装码。</p>
+     * <p>Before you call this operation, complete the following preparations: (1) Create a hybrid cloud proxy cluster by calling CreateHybridProxyCluster, or query existing clusters by calling DescribeHybridProxyClusterList to obtain the ClusterName. (2) Ensure that the Security Center agent is installed on the target machines, and obtain the UUID list of the machines by calling DescribeCloudCenterInstances. (3) Obtain the client installation code by calling DescribeInstallCode.</p>
      * 
      * @param request the request parameters of InstallHybridProxy  InstallHybridProxyRequest
      * @return InstallHybridProxyResponse
@@ -15146,8 +15143,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory, and ensure that the accounts specified in AccountIds exist in the resource directory. You can call ListAccountsInResourceDirectory to query the IDs of member accounts.
-     * Only the management account or delegated administrator account of a resource directory can call EnableServiceAccessResourceDirectory. Otherwise, the ManageOnly error is returned. The accounts specified in AccountIds must be added to the monitored account list of the resource directory. Otherwise, the AccountIdNotInResourceDirectory error is returned.</p>
+     * <p>Before you call this operation, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory. Make sure that the accounts specified in AccountIds exist in the resource directory. You can call ListAccountsInResourceDirectory to query the IDs of member accounts.
+     * Only the management account or a delegated administrator account of the resource directory can call EnableServiceAccessResourceDirectory. Otherwise, the ManageOnly error is returned. The accounts specified in AccountIds must be added to the monitored account list of the resource directory. Otherwise, the AccountIdNotInResourceDirectory error is returned.</p>
      * 
      * @param request the request parameters of MarkMonitorAccounts  MarkMonitorAccountsRequest
      * @return MarkMonitorAccountsResponse
@@ -15168,7 +15165,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>An HTTP 200 status code only indicates that the request was accepted and does not mean that the records were actually modified. Call DescribeAccesskeyLeakList to query and verify the operation results.</p>
+     * <p>An HTTP 200 status code only indicates that the request is accepted and does not mean that the records are actually modified. Call DescribeAccesskeyLeakList to query and verify the operation results.</p>
      * 
      * @param request the request parameters of ModifyAccessKeyLeakDeal  ModifyAccessKeyLeakDealRequest
      * @return ModifyAccessKeyLeakDealResponse
@@ -16882,7 +16879,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. Defense rules are created by the system after you purchase the Ultimate Edition for containers (SAS_CONTAINER_EDITION). This operation only enables or disables existing rules. The RuleId parameter must be an existing rule ID. If it is not provided, the ILLEGAL_PARAM error is returned. Valid values for the Status parameter: on (enabled) and off (disabled).</p>
+     * <p>Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. Defense rules are created by the system after you purchase the Container Ultimate Edition (SAS_CONTAINER_EDITION). This operation only enables or disables existing rules. The RuleId parameter must be the ID of an existing rule. If it is not provided, ILLEGAL_PARAM is returned. Valid values for the Status parameter: on (enabled) and off (disabled). Before you invoke this operation, you can invoke the DescribeVersionConfig operation and check the Version field to confirm that you have purchased the Container Ultimate Edition. A value of 7 indicates the Container Ultimate Edition (SAS_CONTAINER_EDITION). If you have not purchased this edition, activate it first. Otherwise, the backend purchase verification fails. You can also check the IsNewContainerVersion field in the DescribeVersionConfig response to confirm that the container file defense module is activated. If it is not activated, this operation returns fault code -103.</p>
      * 
      * @param request the request parameters of OperateSwitchStatus  OperateSwitchStatusRequest
      * @return OperateSwitchStatusResponse
@@ -17845,7 +17842,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>调用前需已通过 AddIdcProbe 创建 IDC 探针配置；可通过 DescribeIdcProbeList 查询已有的探针配置列表。</p>
+     * <p>Before calling this operation, you must create an IDC probe configuration by calling AddIdcProbe. You can call DescribeIdcProbeList to query existing probe configurations.</p>
      * 
      * @param request the request parameters of StartIdcProbeScan  StartIdcProbeScanRequest
      * @return StartIdcProbeScanResponse
@@ -18063,7 +18060,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. The accounts specified in AccountIds must exist in the resource directory. You can call ListAccountsInResourceDirectory to query the accounts. Before using this operation for the first time, you must call EnableServiceAccessResourceDirectory to enable the multi-account management feature.</p>
+     * <p>You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center. The accounts specified in AccountIds must already exist in the resource directory. You can call the ListAccountsInResourceDirectory operation to query the accounts. Before you use this operation for the first time, you must call the EnableServiceAccessResourceDirectory operation to enable the multi-account management feature.</p>
      * 
      * @param request the request parameters of UnMarkMonitorAccounts  UnMarkMonitorAccountsRequest
      * @return UnMarkMonitorAccountsResponse

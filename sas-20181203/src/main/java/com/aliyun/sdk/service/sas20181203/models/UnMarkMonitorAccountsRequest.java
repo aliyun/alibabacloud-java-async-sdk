@@ -60,9 +60,9 @@ public class UnMarkMonitorAccountsRequest extends Request {
         } 
 
         /**
-         * <p>The IDs of the member accounts.</p>
+         * <p>The list of IDs of member accounts.</p>
          * <blockquote>
-         * <p>You can invoke the <a href="~~ListAccountsInResourceDirectory~~">ListAccountsInResourceDirectory</a> operation to obtain the IDs of the member accounts.</p>
+         * <p>You can invoke the <a href="~~ListAccountsInResourceDirectory~~">ListAccountsInResourceDirectory</a> operation to obtain the IDs of member accounts.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

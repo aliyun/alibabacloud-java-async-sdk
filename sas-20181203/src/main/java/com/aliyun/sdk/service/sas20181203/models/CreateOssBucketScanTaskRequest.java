@@ -213,7 +213,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The list of bucket names. The specified buckets must already exist in OSS and must have been synchronized to Security Center by calling the RefreshOssBucketScanInfo operation. You can call the ListOssBucket operation to obtain the list of managed buckets.</p>
+         * <p>The list of bucket names. The specified buckets must exist in OSS and must be synchronized to Security Center by calling the RefreshOssBucketScanInfo operation. You can call the ListOssBucket operation to obtain the list of managed buckets.</p>
          * <p>This parameter is required.</p>
          */
         public Builder bucketNameList(java.util.List<String> bucketNameList) {
@@ -223,7 +223,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of files to decompress. The minimum value is 1 and the maximum value is 1000. When the maximum number of decompressed files is exceeded, the decompression operation stops immediately. The scanning of files that have already been decompressed is not affected.</p>
+         * <p>The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds the maximum value, the decompression operation stops, but the detection of the decompressed files is not affected.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -235,7 +235,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of decompression layers when multiple levels of nested compressed files exist. The minimum value is 1 and the maximum value is 5. When the maximum number of decompression layers is exceeded, the decompression operation stops immediately. The scanning of files that have already been decompressed is not affected.</p>
+         * <p>The maximum number of decompression layers for nested compressed files. Minimum value: 1. Maximum value: 5. If the number of layers exceeds the maximum value, the decompression operation stops, but the detection of the decompressed files is not affected.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -256,7 +256,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The list of file suffixes to exclude from scanning.</p>
+         * <p>The list of file name extensions to exclude from detection.</p>
          */
         public Builder excludeKeySuffixList(java.util.List<String> excludeKeySuffixList) {
             this.putQueryParameter("ExcludeKeySuffixList", excludeKeySuffixList);
@@ -265,7 +265,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The prefix list of files.</p>
+         * <p>The file prefix list.</p>
          */
         public Builder keyPrefixList(java.util.List<String> keyPrefixList) {
             this.putQueryParameter("KeyPrefixList", keyPrefixList);
@@ -274,7 +274,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The list of file suffixes.</p>
+         * <p>The list of file name extensions.</p>
          */
         public Builder keySuffixList(java.util.List<String> keySuffixList) {
             this.putQueryParameter("KeySuffixList", keySuffixList);
@@ -283,7 +283,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * <p>Specifies that only files whose last modification time is after the specified timestamp are scanned. Unit: milliseconds.</p>
+         * <p>The start time used to filter files whose last modification time is later than the specified timestamp. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1724301769834</p>
@@ -295,11 +295,11 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The scan mode. Valid values:</p>
+         * <p>The detection mode. Valid values:</p>
          * <ul>
-         * <li><p><strong>1</strong>: Full file scan.</p>
+         * <li><p><strong>1</strong>: full file detection</p>
          * </li>
-         * <li><p><strong>2</strong>: Incremental file scan.</p>
+         * <li><p><strong>2</strong>: incremental file detection</p>
          * </li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -316,8 +316,8 @@ public class CreateOssBucketScanTaskRequest extends Request {
         /**
          * <p>The business source. Valid values:</p>
          * <ul>
-         * <li><strong>OSS</strong>: OSS.</li>
-         * <li><strong>NAS</strong>: NAS.</li>
+         * <li><strong>OSS</strong>: OSS</li>
+         * <li><strong>NAS</strong>: NAS</li>
          * </ul>
          * 
          * <strong>example:</strong>

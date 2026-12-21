@@ -59,7 +59,11 @@ public class GetSasContainerWebDefenseRuleApplicationRequest extends Request {
         } 
 
         /**
-         * <p>The rule ID. You can call the <a href="~~ListSasContainerWebDefenseRule~~">ListSasContainerWebDefenseRule</a> operation to obtain this parameter. This parameter is required. If it is not provided, the API returns HTTP 400 with error code -101.</p>
+         * <p>The rule ID.</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~ListSasContainerWebDefenseRule~~">ListSasContainerWebDefenseRule</a> operation to obtain this parameter.
+         * This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>400599</p>

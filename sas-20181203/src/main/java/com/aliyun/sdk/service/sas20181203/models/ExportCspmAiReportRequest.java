@@ -88,7 +88,7 @@ public class ExportCspmAiReportRequest extends Request {
         } 
 
         /**
-         * <p><strong>Specifies whether to forcibly re-export.</strong> Default value: <code>false</code>.</p>
+         * <p>Specifies whether to forcibly re-export the report. Default value: <code>false</code>.</p>
          */
         public Builder force(Boolean force) {
             this.putQueryParameter("Force", force);
@@ -97,7 +97,7 @@ public class ExportCspmAiReportRequest extends Request {
         }
 
         /**
-         * <p><strong>The idempotency key.</strong></p>
+         * <p>The idempotency key.</p>
          * 
          * <strong>example:</strong>
          * <p>export-rpt-202605190001-001</p>
@@ -109,7 +109,7 @@ public class ExportCspmAiReportRequest extends Request {
         }
 
         /**
-         * <p><strong>The CSPM AI report task ID.</strong></p>
+         * <p>The task ID of the CSPM AI report.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

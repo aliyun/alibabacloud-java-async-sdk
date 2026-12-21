@@ -88,7 +88,7 @@ public class GetCheckAiAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The list of analysis types. If this parameter is not specified or is empty, all types are returned.</p>
+         * <p>The list of analysis types. If this parameter is not specified or is left empty, all types are returned.</p>
          */
         public Builder types(java.util.List<String> types) {
             this.putQueryParameter("Types", types);

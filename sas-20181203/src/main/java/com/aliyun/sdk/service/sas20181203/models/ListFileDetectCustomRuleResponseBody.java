@@ -180,11 +180,11 @@ public class ListFileDetectCustomRuleResponseBody extends TeaModel {
             /**
              * <p>The type of the matching item. Valid values:</p>
              * <ul>
-             * <li><p><strong>MD5</strong>: The MD5 hash of the file.</p>
+             * <li><p><strong>MD5</strong>: file MD5 hash</p>
              * </li>
-             * <li><p><strong>SHA256</strong>: The SHA-256 hash of the file.</p>
+             * <li><p><strong>SHA256</strong>: file SHA-256 hash</p>
              * </li>
-             * <li><p><strong>PATH</strong>: The file path.</p>
+             * <li><p><strong>PATH</strong>: file path</p>
              * </li>
              * </ul>
              * 
@@ -210,15 +210,15 @@ public class ListFileDetectCustomRuleResponseBody extends TeaModel {
             /**
              * <p>The matching operator. Valid values:</p>
              * <ul>
-             * <li><p><strong>str_equal</strong>: Equal to.</p>
+             * <li><p><strong>str_equal</strong>: string equal</p>
              * </li>
-             * <li><p><strong>str_not_equal</strong>: Not equal to.</p>
+             * <li><p><strong>str_not_equal</strong>: string not equal</p>
              * </li>
-             * <li><p><strong>contains</strong>: Contains.</p>
+             * <li><p><strong>contains</strong>: contains</p>
              * </li>
-             * <li><p><strong>not_contains</strong>: Does not contain.</p>
+             * <li><p><strong>not_contains</strong>: not contains</p>
              * </li>
-             * <li><p><strong>regex</strong>: Regular expression match.</p>
+             * <li><p><strong>regex</strong>: regular expression match</p>
              * </li>
              * </ul>
              * 
@@ -409,7 +409,7 @@ public class ListFileDetectCustomRuleResponseBody extends TeaModel {
             /**
              * <p>The selected asset scope. Valid values:</p>
              * <ul>
-             * <li><strong>all_bucket</strong>: All buckets.</li>
+             * <li><strong>all_bucket</strong>: all buckets</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -421,7 +421,7 @@ public class ListFileDetectCustomRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of buckets where the rule takes effect.</p>
+             * <p>The list of buckets to which the rule applies.</p>
              */
             public Builder bucketList(java.util.List<String> bucketList) {
                 this.bucketList = bucketList;
@@ -486,9 +486,12 @@ public class ListFileDetectCustomRuleResponseBody extends TeaModel {
             /**
              * <p>The risk level. Valid values:</p>
              * <ul>
-             * <li><strong>high</strong>: High-risk.</li>
-             * <li><strong>medium</strong>: Medium-risk.</li>
-             * <li><strong>low</strong>: Low-risk.</li>
+             * <li><p><strong>high</strong>: high risk</p>
+             * </li>
+             * <li><p><strong>medium</strong>: medium risk</p>
+             * </li>
+             * <li><p><strong>low</strong>: low risk</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -510,8 +513,8 @@ public class ListFileDetectCustomRuleResponseBody extends TeaModel {
             /**
              * <p>The product type for which the rule takes effect. Valid values:</p>
              * <ul>
-             * <li><strong>OSS</strong>: Object Storage Service (OSS).</li>
-             * <li><strong>NAS</strong>: File Storage NAS.
+             * <li><strong>OSS</strong>: Object Storage Service (OSS)</li>
+             * <li><strong>NAS</strong>: File Storage NAS
              * This parameter may be empty for historical rules.</li>
              * </ul>
              * 
@@ -524,11 +527,11 @@ public class ListFileDetectCustomRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the rule. Valid values:</p>
+             * <p>The rule status. Valid values:</p>
              * <ul>
-             * <li><p><strong>0</strong>: Disabled.</p>
+             * <li><p><strong>0</strong>: disabled</p>
              * </li>
-             * <li><p><strong>1</strong>: Enabled.</p>
+             * <li><p><strong>1</strong>: enabled</p>
              * </li>
              * </ul>
              * 
@@ -637,7 +640,7 @@ public class ListFileDetectCustomRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current page number of the returned result.</p>
+             * <p>The current page number.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -648,7 +651,7 @@ public class ListFileDetectCustomRuleResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries returned per page in a paging query.</p>
+             * <p>The maximum number of entries returned per page during paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

@@ -67,7 +67,7 @@ public class DescribeContainerServiceK8sClusterKritisStatusResponseBody extends 
         } 
 
         /**
-         * <p>The Kritis status information of the Container Service for Kubernetes cluster.</p>
+         * <p>The Kritis status information of the ACK cluster.</p>
          */
         public Builder kritisStatus(KritisStatus kritisStatus) {
             this.kritisStatus = kritisStatus;

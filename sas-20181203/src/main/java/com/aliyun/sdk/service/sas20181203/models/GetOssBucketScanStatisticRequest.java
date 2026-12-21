@@ -84,8 +84,8 @@ public class GetOssBucketScanStatisticRequest extends Request {
         /**
          * <p>The data source. Valid values:</p>
          * <ul>
-         * <li><strong>API</strong>: API-based scan.</li>
-         * <li><strong>OSS</strong>: OSS-based scan.</li>
+         * <li><strong>API</strong>: API detection.</li>
+         * <li><strong>OSS</strong>: OSS detection.</li>
          * </ul>
          * 
          * <strong>example:</strong>

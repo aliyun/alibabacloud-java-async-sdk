@@ -87,7 +87,7 @@ public class CreateContainerScanTaskByAppNameRequest extends Request {
         } 
 
         /**
-         * <p>The container application names.</p>
+         * <p>The names of the container applications.</p>
          * 
          * <strong>example:</strong>
          * <p>app-centos-01</p>

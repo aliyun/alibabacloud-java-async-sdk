@@ -35,6 +35,10 @@ public class ListObjectScanEventRequest extends Request {
     private Integer currentPage;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DeepAnalyzeStatus")
+    private String deepAnalyzeStatus;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("EventId")
     private Long eventId;
 
@@ -89,6 +93,7 @@ public class ListObjectScanEventRequest extends Request {
         this.batchType = builder.batchType;
         this.bucketName = builder.bucketName;
         this.currentPage = builder.currentPage;
+        this.deepAnalyzeStatus = builder.deepAnalyzeStatus;
         this.eventId = builder.eventId;
         this.eventName = builder.eventName;
         this.lang = builder.lang;
@@ -142,6 +147,13 @@ public class ListObjectScanEventRequest extends Request {
      */
     public Integer getCurrentPage() {
         return this.currentPage;
+    }
+
+    /**
+     * @return deepAnalyzeStatus
+     */
+    public String getDeepAnalyzeStatus() {
+        return this.deepAnalyzeStatus;
     }
 
     /**
@@ -233,6 +245,7 @@ public class ListObjectScanEventRequest extends Request {
         private String batchType; 
         private String bucketName; 
         private Integer currentPage; 
+        private String deepAnalyzeStatus; 
         private Long eventId; 
         private String eventName; 
         private String lang; 
@@ -256,6 +269,7 @@ public class ListObjectScanEventRequest extends Request {
             this.batchType = request.batchType;
             this.bucketName = request.bucketName;
             this.currentPage = request.currentPage;
+            this.deepAnalyzeStatus = request.deepAnalyzeStatus;
             this.eventId = request.eventId;
             this.eventName = request.eventName;
             this.lang = request.lang;
@@ -271,10 +285,10 @@ public class ListObjectScanEventRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether the alert was detected by AI. Valid values:</p>
+         * <p>Specifies whether AI detection is used. Valid values:</p>
          * <ul>
-         * <li>true: The alert was detected by AI.</li>
-         * <li>false: The alert was not detected by AI.</li>
+         * <li>true: yes</li>
+         * <li>false: no</li>
          * </ul>
          */
         public Builder aiDetect(Boolean aiDetect) {
@@ -284,11 +298,11 @@ public class ListObjectScanEventRequest extends Request {
         }
 
         /**
-         * <p>The batch operation type. Valid values:</p>
+         * <p>The type of batch operation. Valid values:</p>
          * <ul>
-         * <li><p><strong>sha256</strong>: same file content.</p>
+         * <li><p><strong>sha256</strong>: same file content</p>
          * </li>
-         * <li><p><strong>eventName</strong>: same alerting type.</p>
+         * <li><p><strong>eventName</strong>: same alerting type</p>
          * </li>
          * </ul>
          * 
@@ -302,7 +316,7 @@ public class ListObjectScanEventRequest extends Request {
         }
 
         /**
-         * <p>The bucket name.</p>
+         * <p>The name of the bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>ltrbuck****</p>
@@ -327,6 +341,18 @@ public class ListObjectScanEventRequest extends Request {
         }
 
         /**
+         * <p>The deep analysis status of the file, subject to the Chinese report. Valid values: NONE (no accepted analysis), ANALYZING (analysis in progress), ANALYSIS_FAILED (analysis failed), EXPORTING (report generation in progress), EXPORT_FAILED (report generation failed), and READY (the report is ready). If this parameter is not specified, no filter is applied. To filter for reports analyzed by the agent, set this parameter to READY.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>READY</p>
+         */
+        public Builder deepAnalyzeStatus(String deepAnalyzeStatus) {
+            this.putQueryParameter("DeepAnalyzeStatus", deepAnalyzeStatus);
+            this.deepAnalyzeStatus = deepAnalyzeStatus;
+            return this;
+        }
+
+        /**
          * <p>The event ID.</p>
          * 
          * <strong>example:</strong>
@@ -339,7 +365,7 @@ public class ListObjectScanEventRequest extends Request {
         }
 
         /**
-         * <p>The alert name.</p>
+         * <p>The name of the alert.</p>
          * 
          * <strong>example:</strong>
          * <p>WebShell</p>
@@ -353,8 +379,8 @@ public class ListObjectScanEventRequest extends Request {
         /**
          * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -367,7 +393,7 @@ public class ListObjectScanEventRequest extends Request {
         }
 
         /**
-         * <p>The MD5 hash of the file.</p>
+         * <p>The MD5 hash value of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>0552c44e243abdea1729d4507bce****</p>
@@ -404,11 +430,11 @@ public class ListObjectScanEventRequest extends Request {
         }
 
         /**
-         * <p>If the file is a sub-file within a compressed archive, <strong>ParentEventId</strong> specifies the event ID of the alert for the compressed archive itself.</p>
-         * <p>To retrieve and query alert events for sub-files within a compressed archive:</p>
+         * <p>If the file is a subfile in a compressed package, <strong>ParentEventId</strong> indicates the event ID of the alert for the compressed package itself.</p>
+         * <p>Procedure to obtain and query alert events for subfiles in a compressed package:</p>
          * <ol>
-         * <li>Call this operation and check the <strong>HasSubEvent</strong> response parameter. If the value is <strong>true</strong>, the corresponding <strong>EventId</strong> is the event ID of the alert for the compressed archive itself.</li>
-         * <li>Call this operation again and pass the <strong>EventId</strong> value to <strong>ParentEventId</strong> to view the alert events for the sub-files within the compressed archive.</li>
+         * <li>Call this operation first and check the <strong>HasSubEvent</strong> response parameter. If the value is <strong>true</strong>, the corresponding <strong>EventId</strong> is the event ID of the alert for the compressed package itself.</li>
+         * <li>Call this operation again and pass the <strong>EventId</strong> value to <strong>ParentEventId</strong> to view the alert events for the subfiles in the compressed package.</li>
          * </ol>
          * 
          * <strong>example:</strong>
@@ -423,11 +449,11 @@ public class ListObjectScanEventRequest extends Request {
         /**
          * <p>The risk level. Valid values:</p>
          * <ul>
-         * <li><p><strong>high</strong>: High risk.</p>
+         * <li><p><strong>high</strong>: high risk</p>
          * </li>
-         * <li><p><strong>medium</strong>: Medium risk.</p>
+         * <li><p><strong>medium</strong>: medium risk</p>
          * </li>
-         * <li><p><strong>low</strong>: Low risk.</p>
+         * <li><p><strong>low</strong>: low risk</p>
          * </li>
          * </ul>
          * 
@@ -443,8 +469,8 @@ public class ListObjectScanEventRequest extends Request {
         /**
          * <p>The data source. Valid values:</p>
          * <ul>
-         * <li><strong>API</strong>: API-based detection.</li>
-         * <li><strong>OSS</strong>: OSS-based detection.</li>
+         * <li><strong>API</strong>: API detection</li>
+         * <li><strong>OSS</strong>: OSS detection</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -457,13 +483,13 @@ public class ListObjectScanEventRequest extends Request {
         }
 
         /**
-         * <p>The event status. Valid values:</p>
+         * <p>The status of the event. Valid values:</p>
          * <ul>
-         * <li>0: Unhandled. </li>
-         * <li>1: Manually handled.</li>
-         * <li>2: Whitelisted.</li>
-         * <li>3: Ignored.</li>
-         * <li>4: Access blocked.</li>
+         * <li>0: unhandled </li>
+         * <li>1: manually handled</li>
+         * <li>2: whitelisted</li>
+         * <li>3: ignored</li>
+         * <li>4: access denied</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -476,7 +502,7 @@ public class ListObjectScanEventRequest extends Request {
         }
 
         /**
-         * <p>The end time of the time range during which the anomalous event occurred.</p>
+         * <p>The end time of the anomalous event. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1683862286000</p>
@@ -488,7 +514,7 @@ public class ListObjectScanEventRequest extends Request {
         }
 
         /**
-         * <p>The start time of the time range during which the anomalous event occurred.</p>
+         * <p>The start time of the anomalous event. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1683603086000</p>

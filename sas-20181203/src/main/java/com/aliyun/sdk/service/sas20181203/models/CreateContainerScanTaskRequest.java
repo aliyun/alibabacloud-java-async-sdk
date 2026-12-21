@@ -89,7 +89,7 @@ public class CreateContainerScanTaskRequest extends Request {
         /**
          * <p>The ID of the container cluster.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/182997.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/182997.html">DescribeGroupedContainerInstances</a> operation to obtain the value of this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -102,8 +102,8 @@ public class CreateContainerScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The container IDs.</p>
-         * <p>This parameter is required. A scan task cannot be created if no container ID is provided.</p>
+         * <p>The IDs of the containers.</p>
+         * <p>This parameter is actually required. If you do not specify container IDs, the scan task cannot be created.</p>
          * 
          * <strong>example:</strong>
          * <p>c927cf190e886696db53cda0efb57145394ccf0bf9f525353fa5c22a26e4****</p>
@@ -115,7 +115,7 @@ public class CreateContainerScanTaskRequest extends Request {
         }
 
         /**
-         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
