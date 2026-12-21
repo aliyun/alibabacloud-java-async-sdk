@@ -136,7 +136,7 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>50F8D79E-DE60-533E-892A-96D6C633D114</p>
@@ -147,7 +147,7 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of application groups that meet the query conditions. If a sort field is specified, TotalCount still returns the total number of matched groups.</p>
+         * <p>The total number of application groups that meet the query conditions. If a sort field is specified, TotalCount still returns the total number of matched application groups.</p>
          * 
          * <strong>example:</strong>
          * <p>39</p>
@@ -191,6 +191,9 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CustomHeader")
         private String customHeader;
 
+        @com.aliyun.core.annotation.NameInMap("DubboEnable")
+        private Boolean dubboEnable;
+
         @com.aliyun.core.annotation.NameInMap("MonitorCpuMax")
         private Long monitorCpuMax;
 
@@ -215,6 +218,9 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("RuleGroupId")
         private String ruleGroupId;
 
+        @com.aliyun.core.annotation.NameInMap("URLCheckTimeout")
+        private Long URLCheckTimeout;
+
         @com.aliyun.core.annotation.NameInMap("WhitelistAISwitch")
         private Boolean whitelistAISwitch;
 
@@ -226,6 +232,7 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
             this.closeWeak = builder.closeWeak;
             this.closeWeakEnable = builder.closeWeakEnable;
             this.customHeader = builder.customHeader;
+            this.dubboEnable = builder.dubboEnable;
             this.monitorCpuMax = builder.monitorCpuMax;
             this.monitorEnable = builder.monitorEnable;
             this.monitorJvmMemoryAvailableMin = builder.monitorJvmMemoryAvailableMin;
@@ -234,6 +241,7 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
             this.protectionMode = builder.protectionMode;
             this.protectionSwitch = builder.protectionSwitch;
             this.ruleGroupId = builder.ruleGroupId;
+            this.URLCheckTimeout = builder.URLCheckTimeout;
             this.whitelistAISwitch = builder.whitelistAISwitch;
         }
 
@@ -295,6 +303,13 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
         }
 
         /**
+         * @return dubboEnable
+         */
+        public Boolean getDubboEnable() {
+            return this.dubboEnable;
+        }
+
+        /**
          * @return monitorCpuMax
          */
         public Long getMonitorCpuMax() {
@@ -351,6 +366,13 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
         }
 
         /**
+         * @return URLCheckTimeout
+         */
+        public Long getURLCheckTimeout() {
+            return this.URLCheckTimeout;
+        }
+
+        /**
          * @return whitelistAISwitch
          */
         public Boolean getWhitelistAISwitch() {
@@ -365,6 +387,7 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
             private Boolean closeWeak; 
             private String closeWeakEnable; 
             private String customHeader; 
+            private Boolean dubboEnable; 
             private Long monitorCpuMax; 
             private Boolean monitorEnable; 
             private Long monitorJvmMemoryAvailableMin; 
@@ -373,6 +396,7 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
             private String protectionMode; 
             private Boolean protectionSwitch; 
             private String ruleGroupId; 
+            private Long URLCheckTimeout; 
             private Boolean whitelistAISwitch; 
 
             private Builder() {
@@ -386,6 +410,7 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
                 this.closeWeak = model.closeWeak;
                 this.closeWeakEnable = model.closeWeakEnable;
                 this.customHeader = model.customHeader;
+                this.dubboEnable = model.dubboEnable;
                 this.monitorCpuMax = model.monitorCpuMax;
                 this.monitorEnable = model.monitorEnable;
                 this.monitorJvmMemoryAvailableMin = model.monitorJvmMemoryAvailableMin;
@@ -394,6 +419,7 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
                 this.protectionMode = model.protectionMode;
                 this.protectionSwitch = model.protectionSwitch;
                 this.ruleGroupId = model.ruleGroupId;
+                this.URLCheckTimeout = model.URLCheckTimeout;
                 this.whitelistAISwitch = model.whitelistAISwitch;
             } 
 
@@ -488,7 +514,19 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum CPU usage percentage in the host or container environment.</p>
+             * <p>Specifies whether to enable the Java RASP probe to detect the Dubbo protocol. This parameter applies only to Java applications. Valid values:</p>
+             * <ul>
+             * <li>true: Enabled.</li>
+             * <li>false: Disabled.</li>
+             * </ul>
+             */
+            public Builder dubboEnable(Boolean dubboEnable) {
+                this.dubboEnable = dubboEnable;
+                return this;
+            }
+
+            /**
+             * <p>The maximum CPU usage ratio in the host or container environment.</p>
              * 
              * <strong>example:</strong>
              * <p>95</p>
@@ -499,7 +537,7 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The runtime circuit breaker configuration switch. Valid values:</p>
+             * <p>The runtime circuit breaking configuration switch. Valid values:</p>
              * <ul>
              * <li>true: Enabled.</li>
              * <li>false: Disabled.</li>
@@ -514,7 +552,7 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lower limit of the remaining JVM heap memory that triggers the runtime circuit breaker. Unit: MB.</p>
+             * <p>The lower limit of the remaining JVM heap memory that triggers runtime circuit breaking. Unit: MB.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -525,7 +563,7 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum JVM memory usage percentage to monitor. The value is an integer representing a percentage. For example, 95 indicates 95%.</p>
+             * <p>The maximum percentage of JVM memory usage to monitor. The value is an integer percentage. For example, 95 indicates 95%.</p>
              * 
              * <strong>example:</strong>
              * <p>98</p>
@@ -550,8 +588,8 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
             /**
              * <p>The protection pattern. Valid values:</p>
              * <ul>
-             * <li>monitor: monitoring</li>
-             * <li>block: blocking</li>
+             * <li>monitor: Monitoring.</li>
+             * <li>block: Blocking.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -589,7 +627,18 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The intelligent whitelist switch. After this feature is enabled, the large language model can automatically generate intelligent whitelists for alerts generated by the application group to assist in protection. Valid values:</p>
+             * <p>The URL request timeout period. Unit: milliseconds. Default value: 200.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>200</p>
+             */
+            public Builder URLCheckTimeout(Long URLCheckTimeout) {
+                this.URLCheckTimeout = URLCheckTimeout;
+                return this;
+            }
+
+            /**
+             * <p>The intelligent whitelisting switch. After this feature is enabled, the large language model can automatically generate intelligent whitelists for alerts generated by the application group to assist in protection. Valid values:</p>
              * <ul>
              * <li>true: Enabled.</li>
              * <li>false: Disabled.</li>
@@ -729,7 +778,7 @@ public class DescribeSasApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The note.</p>
+             * <p>The remark.</p>
              * 
              * <strong>example:</strong>
              * <p>PHP application protection</p>

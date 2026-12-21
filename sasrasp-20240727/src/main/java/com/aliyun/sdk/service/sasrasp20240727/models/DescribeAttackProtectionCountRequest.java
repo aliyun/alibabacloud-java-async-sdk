@@ -89,7 +89,7 @@ public class DescribeAttackProtectionCountRequest extends Request {
         } 
 
         /**
-         * <p>The type of agent to query.</p>
+         * <p>The type of agent to retrieve.</p>
          * 
          * <strong>example:</strong>
          * <p>sas</p>
@@ -101,11 +101,11 @@ public class DescribeAttackProtectionCountRequest extends Request {
         }
 
         /**
-         * <p>The end time, in milliseconds (UNIX timestamp).</p>
+         * <p>The end time of the query, specified as a UNIX timestamp in seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>1767456000000</p>
+         * <p>1796016150</p>
          */
         public Builder endTimestamp(Integer endTimestamp) {
             this.putQueryParameter("EndTimestamp", endTimestamp);
@@ -114,11 +114,11 @@ public class DescribeAttackProtectionCountRequest extends Request {
         }
 
         /**
-         * <p>The start time, in milliseconds (UNIX timestamp).</p>
+         * <p>The start time of the query, specified as a UNIX timestamp in seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>1739289981765</p>
+         * <p>1796012550</p>
          */
         public Builder startTimestamp(Integer startTimestamp) {
             this.putQueryParameter("StartTimestamp", startTimestamp);

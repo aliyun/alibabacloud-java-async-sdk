@@ -117,7 +117,7 @@ public class DescribeSasEcsAttachMsgRequest extends Request {
         }
 
         /**
-         * <p>The language of the response. Valid values:</p>
+         * <p>The language of the returned information. Valid values:</p>
          * <ul>
          * <li>zh: Chinese.</li>
          * <li>en: English.</li>
@@ -134,7 +134,7 @@ public class DescribeSasEcsAttachMsgRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. Pages start from page 1.</p>
+         * <p>The page number to query. Pages start from 1.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

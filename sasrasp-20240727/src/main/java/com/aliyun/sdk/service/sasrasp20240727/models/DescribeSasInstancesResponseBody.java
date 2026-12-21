@@ -400,10 +400,10 @@ public class DescribeSasInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether circuit breaking for protection is triggered. Valid values:</p>
+             * <p>Specifies whether protection circuit breaking is triggered. Valid values:</p>
              * <ul>
-             * <li>true: Triggered.</li>
-             * <li>false: Not triggered.</li>
+             * <li>true: Circuit breaking is triggered.</li>
+             * <li>false: Circuit breaking is not triggered.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -498,7 +498,7 @@ public class DescribeSasInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The process identifier of the instance.</p>
+             * <p>The process ID of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>12345</p>

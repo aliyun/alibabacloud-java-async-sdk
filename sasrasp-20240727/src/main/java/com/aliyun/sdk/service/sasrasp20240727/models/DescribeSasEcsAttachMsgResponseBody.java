@@ -224,7 +224,7 @@ public class DescribeSasEcsAttachMsgResponseBody extends TeaModel {
              * <ul>
              * <li>0: Success.</li>
              * <li>-1: Dynamic injection exception.</li>
-             * <li>-2: No RASP instance exists for the specified PID.</li>
+             * <li>-2: No RASP instance exists for the corresponding PID.</li>
              * <li>-11: Dynamic installation timeout.</li>
              * </ul>
              * 
@@ -259,7 +259,7 @@ public class DescribeSasEcsAttachMsgResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message generated during the RASP onboarding process.</p>
+             * <p>The exception information during the RASP onboarding process.</p>
              * 
              * <strong>example:</strong>
              * <p>Manually onboarded</p>

@@ -178,7 +178,7 @@ public class DescribeAttackProtectionCountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of monitored high-risk events.</p>
+         * <p>The number of monitored high-risk alerts.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -189,7 +189,7 @@ public class DescribeAttackProtectionCountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of monitored low-risk events.</p>
+         * <p>The number of monitored low-risk alerts.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -200,7 +200,7 @@ public class DescribeAttackProtectionCountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of monitored medium-risk events.</p>
+         * <p>The number of monitored medium-risk alerts.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -211,7 +211,7 @@ public class DescribeAttackProtectionCountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>400E8C8C-ADD3-5F25-9038-BDC057841D20</p>
