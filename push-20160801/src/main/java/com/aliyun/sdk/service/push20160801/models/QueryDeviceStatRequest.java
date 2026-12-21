@@ -158,7 +158,7 @@ public class QueryDeviceStatRequest extends Request {
         /**
          * <p>The end time of the query. The time format follows the ISO8601 standard and uses UTC time, in the format YYYY-MM-DDThh:mm:ssZ.</p>
          * <blockquote>
-         * <p>The statistics end date is the end time\&quot;s day.</p>
+         * <p>The statistics end date is the end time&quot;s day.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -193,7 +193,7 @@ public class QueryDeviceStatRequest extends Request {
         /**
          * <p>The start time of the query. The time format follows the ISO8601 standard and uses UTC time, in the format YYYY-MM-DDThh:mm:ssZ.</p>
          * <blockquote>
-         * <p>The statistics start date is 00:00 UTC+8 on the start time\&quot;s day.</p>
+         * <p>The statistics start date is 00:00 UTC+8 on the start time&quot;s day.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

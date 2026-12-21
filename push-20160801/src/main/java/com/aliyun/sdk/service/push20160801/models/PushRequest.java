@@ -3674,7 +3674,7 @@ public class PushRequest extends Request {
         }
 
         /**
-         * <p>The relevance score for summary highlighting. Valid values: floating-point numbers in the range of [0,1\].</p>
+         * <p>The relevance score for summary highlighting. Valid values: floating-point numbers in the range of [0,1].</p>
          * 
          * <strong>example:</strong>
          * <p>0.01</p>
@@ -3728,7 +3728,7 @@ public class PushRequest extends Request {
          * <p>The subtitle of the iOS notification (iOS 10 and later).</p>
          * 
          * <strong>example:</strong>
-         * <p>su\&quot;b</p>
+         * <p>su&quot;b</p>
          */
         public Builder iOSSubtitle(String iOSSubtitle) {
             this.putQueryParameter("iOSSubtitle", iOSSubtitle);

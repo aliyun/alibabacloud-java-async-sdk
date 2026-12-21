@@ -297,6 +297,9 @@ public class QueryDeviceInfoResponseBody extends TeaModel {
 
             /**
              * <p>The device brand.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HUAWEI</p>
              */
             public Builder brand(String brand) {
                 this.brand = brand;
@@ -349,6 +352,9 @@ public class QueryDeviceInfoResponseBody extends TeaModel {
 
             /**
              * <p>The device model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>VOG-AL00</p>
              */
             public Builder model(String model) {
                 this.model = model;
