@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class CreateUserInvitationCodeRequest extends Request {
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("AdDomain")
+    private String adDomain;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("EndUserId")
     private String endUserId;
 
@@ -31,15 +35,21 @@ public class CreateUserInvitationCodeRequest extends Request {
     private String terminalGroupId;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("UserType")
+    private String userType;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("ValidityMinutes")
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer validityMinutes;
 
     private CreateUserInvitationCodeRequest(Builder builder) {
         super(builder);
+        this.adDomain = builder.adDomain;
         this.endUserId = builder.endUserId;
         this.endUserIds = builder.endUserIds;
         this.terminalGroupId = builder.terminalGroupId;
+        this.userType = builder.userType;
         this.validityMinutes = builder.validityMinutes;
     }
 
@@ -54,6 +64,13 @@ public class CreateUserInvitationCodeRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return adDomain
+     */
+    public String getAdDomain() {
+        return this.adDomain;
     }
 
     /**
@@ -78,6 +95,13 @@ public class CreateUserInvitationCodeRequest extends Request {
     }
 
     /**
+     * @return userType
+     */
+    public String getUserType() {
+        return this.userType;
+    }
+
+    /**
      * @return validityMinutes
      */
     public Integer getValidityMinutes() {
@@ -85,9 +109,11 @@ public class CreateUserInvitationCodeRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<CreateUserInvitationCodeRequest, Builder> {
+        private String adDomain; 
         private String endUserId; 
         private java.util.List<String> endUserIds; 
         private String terminalGroupId; 
+        private String userType; 
         private Integer validityMinutes; 
 
         private Builder() {
@@ -96,11 +122,25 @@ public class CreateUserInvitationCodeRequest extends Request {
 
         private Builder(CreateUserInvitationCodeRequest request) {
             super(request);
+            this.adDomain = request.adDomain;
             this.endUserId = request.endUserId;
             this.endUserIds = request.endUserIds;
             this.terminalGroupId = request.terminalGroupId;
+            this.userType = request.userType;
             this.validityMinutes = request.validityMinutes;
         } 
+
+        /**
+         * <p>UserType 为 AD 时必填，指定账号所属的企业 AD 域名；SIMPLE 用户不传。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>corp.example.com</p>
+         */
+        public Builder adDomain(String adDomain) {
+            this.putBodyParameter("AdDomain", adDomain);
+            this.adDomain = adDomain;
+            return this;
+        }
 
         /**
          * <p>The logon identifier (EndUserId) of a single user, used for compatibility with single-user creation. You must specify either this parameter or EndUserIds, but not both. If neither is specified, PARAMETER_MISSING is returned. If both are specified, PARAM_ERROR is returned.</p>
@@ -133,6 +173,18 @@ public class CreateUserInvitationCodeRequest extends Request {
         public Builder terminalGroupId(String terminalGroupId) {
             this.putBodyParameter("TerminalGroupId", terminalGroupId);
             this.terminalGroupId = terminalGroupId;
+            return this;
+        }
+
+        /**
+         * <p>用户类型，取值 SIMPLE（便捷账号，默认）或 AD（企业 AD 域账号）。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AD</p>
+         */
+        public Builder userType(String userType) {
+            this.putBodyParameter("UserType", userType);
+            this.userType = userType;
             return this;
         }
 

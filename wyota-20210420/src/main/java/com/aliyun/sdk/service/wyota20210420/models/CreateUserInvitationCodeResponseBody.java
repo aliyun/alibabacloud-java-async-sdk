@@ -191,6 +191,9 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
      * <p>CreateUserInvitationCodeResponseBody</p>
      */
     public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AdDomain")
+        private String adDomain;
+
         @com.aliyun.core.annotation.NameInMap("BindTime")
         private String bindTime;
 
@@ -224,6 +227,9 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("UserName")
         private String userName;
 
+        @com.aliyun.core.annotation.NameInMap("UserType")
+        private String userType;
+
         @com.aliyun.core.annotation.NameInMap("Uuid")
         private String uuid;
 
@@ -231,6 +237,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         private Integer validityMinutes;
 
         private Data(Builder builder) {
+            this.adDomain = builder.adDomain;
             this.bindTime = builder.bindTime;
             this.endUserId = builder.endUserId;
             this.expireTime = builder.expireTime;
@@ -242,6 +249,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
             this.terminalGroupId = builder.terminalGroupId;
             this.terminalGroupName = builder.terminalGroupName;
             this.userName = builder.userName;
+            this.userType = builder.userType;
             this.uuid = builder.uuid;
             this.validityMinutes = builder.validityMinutes;
         }
@@ -252,6 +260,13 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
 
         public static Data create() {
             return builder().build();
+        }
+
+        /**
+         * @return adDomain
+         */
+        public String getAdDomain() {
+            return this.adDomain;
         }
 
         /**
@@ -332,6 +347,13 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         }
 
         /**
+         * @return userType
+         */
+        public String getUserType() {
+            return this.userType;
+        }
+
+        /**
          * @return uuid
          */
         public String getUuid() {
@@ -346,6 +368,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String adDomain; 
             private String bindTime; 
             private String endUserId; 
             private String expireTime; 
@@ -357,6 +380,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
             private String terminalGroupId; 
             private String terminalGroupName; 
             private String userName; 
+            private String userType; 
             private String uuid; 
             private Integer validityMinutes; 
 
@@ -364,6 +388,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
             } 
 
             private Builder(Data model) {
+                this.adDomain = model.adDomain;
                 this.bindTime = model.bindTime;
                 this.endUserId = model.endUserId;
                 this.expireTime = model.expireTime;
@@ -375,9 +400,21 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
                 this.terminalGroupId = model.terminalGroupId;
                 this.terminalGroupName = model.terminalGroupName;
                 this.userName = model.userName;
+                this.userType = model.userType;
                 this.uuid = model.uuid;
                 this.validityMinutes = model.validityMinutes;
             } 
+
+            /**
+             * <p>企业 AD 域名；便捷账号为空。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>corp.example.com</p>
+             */
+            public Builder adDomain(String adDomain) {
+                this.adDomain = adDomain;
+                return this;
+            }
 
             /**
              * <p>The binding time when the terminal uses the code to complete management. This field is empty for a newly created code because it is not yet bound to a terminal.</p>
@@ -494,6 +531,17 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
              */
             public Builder userName(String userName) {
                 this.userName = userName;
+                return this;
+            }
+
+            /**
+             * <p>账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AD</p>
+             */
+            public Builder userType(String userType) {
+                this.userType = userType;
                 return this;
             }
 

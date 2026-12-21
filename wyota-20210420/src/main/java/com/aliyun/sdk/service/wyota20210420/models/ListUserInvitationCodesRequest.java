@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ListUserInvitationCodesRequest extends Request {
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("AdDomain")
+    private String adDomain;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("EndUserId")
     private String endUserId;
 
@@ -49,8 +53,13 @@ public class ListUserInvitationCodesRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("UserName")
     private String userName;
 
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("UserType")
+    private String userType;
+
     private ListUserInvitationCodesRequest(Builder builder) {
         super(builder);
+        this.adDomain = builder.adDomain;
         this.endUserId = builder.endUserId;
         this.invitationCode = builder.invitationCode;
         this.pageNumber = builder.pageNumber;
@@ -59,6 +68,7 @@ public class ListUserInvitationCodesRequest extends Request {
         this.status = builder.status;
         this.terminalGroupId = builder.terminalGroupId;
         this.userName = builder.userName;
+        this.userType = builder.userType;
     }
 
     public static Builder builder() {
@@ -72,6 +82,13 @@ public class ListUserInvitationCodesRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return adDomain
+     */
+    public String getAdDomain() {
+        return this.adDomain;
     }
 
     /**
@@ -130,7 +147,15 @@ public class ListUserInvitationCodesRequest extends Request {
         return this.userName;
     }
 
+    /**
+     * @return userType
+     */
+    public String getUserType() {
+        return this.userType;
+    }
+
     public static final class Builder extends Request.Builder<ListUserInvitationCodesRequest, Builder> {
+        private String adDomain; 
         private String endUserId; 
         private String invitationCode; 
         private Integer pageNumber; 
@@ -139,6 +164,7 @@ public class ListUserInvitationCodesRequest extends Request {
         private String status; 
         private String terminalGroupId; 
         private String userName; 
+        private String userType; 
 
         private Builder() {
             super();
@@ -146,6 +172,7 @@ public class ListUserInvitationCodesRequest extends Request {
 
         private Builder(ListUserInvitationCodesRequest request) {
             super(request);
+            this.adDomain = request.adDomain;
             this.endUserId = request.endUserId;
             this.invitationCode = request.invitationCode;
             this.pageNumber = request.pageNumber;
@@ -154,7 +181,20 @@ public class ListUserInvitationCodesRequest extends Request {
             this.status = request.status;
             this.terminalGroupId = request.terminalGroupId;
             this.userName = request.userName;
+            this.userType = request.userType;
         } 
+
+        /**
+         * <p>按企业 AD 域名筛选（仅 AD 账号适用）；不传则不过滤。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>corp.example.com</p>
+         */
+        public Builder adDomain(String adDomain) {
+            this.putBodyParameter("AdDomain", adDomain);
+            this.adDomain = adDomain;
+            return this;
+        }
 
         /**
          * <p>The user logon name. Queries all matching records of the user by exact match of the logon name.</p>
@@ -249,6 +289,18 @@ public class ListUserInvitationCodesRequest extends Request {
         public Builder userName(String userName) {
             this.putBodyParameter("UserName", userName);
             this.userName = userName;
+            return this;
+        }
+
+        /**
+         * <p>按账号类型筛选，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）；不传则不过滤。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AD</p>
+         */
+        public Builder userType(String userType) {
+            this.putBodyParameter("UserType", userType);
+            this.userType = userType;
             return this;
         }
 
