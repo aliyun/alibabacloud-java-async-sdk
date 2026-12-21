@@ -260,7 +260,7 @@ public class DescribeSQLLogRecordsRequest extends Request {
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</p>
+         * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</p>
          * 
          * <strong>example:</strong>
          * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -272,7 +272,7 @@ public class DescribeSQLLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the ID.</p>
+         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -285,7 +285,7 @@ public class DescribeSQLLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The database name. By default, all databases are queried. You can also enter a specific database name to query. You can enter only one database name at a time.</p>
+         * <p>The name of the database. By default, all databases are queried. You can also enter a database name to query a specific database. You can enter only one database name at a time.</p>
          * 
          * <strong>example:</strong>
          * <p>Database</p>
@@ -299,7 +299,7 @@ public class DescribeSQLLogRecordsRequest extends Request {
         /**
          * <p>The end time of the query. The end time must be later than the start time, and the interval between the start time and the end time must be less than or equal to 7 days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
          * <blockquote>
-         * <p>If DAS Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, you can query data within the hot storage duration. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activation information of the Enterprise Edition.</p>
+         * <p>If DAS Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, you can query data within the hot storage duration. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -319,7 +319,7 @@ public class DescribeSQLLogRecordsRequest extends Request {
          * <li><strong>Stream</strong>: returns a list of SQL records. This is the default value.</li>
          * </ul>
          * <blockquote>
-         * <p>If this parameter is set to <strong>File</strong>, only ApsaraDB RDS for MySQL instances with Premium Local SSDs and ApsaraDB RDS for SQL Server instances are supported, and up to 1 million log entries are recorded.</p>
+         * <p>When this parameter is set to <strong>File</strong>, only MySQL instances with Premium Local SSDs and SQL Server instances are supported, and up to 1 million log entries are recorded.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -350,7 +350,7 @@ public class DescribeSQLLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Valid values: any integer greater than 0 and up to the maximum value of the Integer type.</p>
+         * <p>The page number. Valid values: any integer greater than 0 and less than or equal to the maximum value of the Integer data type.</p>
          * <p>Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
@@ -385,7 +385,7 @@ public class DescribeSQLLogRecordsRequest extends Request {
          * </li>
          * </ul>
          * <blockquote>
-         * <p>After you enter keywords, the system matches the keywords against the <strong>Database</strong>, <strong>User</strong>, and <strong>QueryKeywords</strong> parameters simultaneously. The logical relationship among these three request parameters is <strong>AND</strong>.</p>
+         * <p>After you enter keywords, the system matches the keywords based on the <strong>Database</strong>, <strong>User</strong>, and <strong>QueryKeywords</strong> parameters at the same time. The logical relationship among these three request parameters is <strong>AND</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -428,9 +428,9 @@ public class DescribeSQLLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query. You can query data within 7 days from the current date. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
+         * <p>The start time of the query. You can query data within the last 7 days from the current date. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
          * <blockquote>
-         * <p>If DAS Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, you can query data within the hot storage duration. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activation information of the Enterprise Edition.</p>
+         * <p>If DAS Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, you can query data within the hot storage duration. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -444,7 +444,7 @@ public class DescribeSQLLogRecordsRequest extends Request {
         }
 
         /**
-         * <p>The username. By default, all users are queried. You can also enter a specific username to query. You can enter only one username at a time.</p>
+         * <p>The name of the user. By default, all users are queried. You can also enter a username to query a specific user. You can enter only one username at a time.</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>

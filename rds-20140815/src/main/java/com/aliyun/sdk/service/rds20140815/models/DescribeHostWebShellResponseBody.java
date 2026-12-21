@@ -70,7 +70,7 @@ public class DescribeHostWebShellResponseBody extends TeaModel {
          * <p>The WebShell logon URL.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p><a href="https://example.com/webshell?ticket=sample">https://example.com/webshell?ticket=sample</a></p>
          */
         public Builder loginUrl(String loginUrl) {
             this.loginUrl = loginUrl;

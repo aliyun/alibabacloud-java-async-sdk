@@ -93,7 +93,7 @@ public class DescribeModifyPGHbaConfigLogResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The instance ID.</p>
+         * <p>The ID of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>pgm-bp1lymyn1v3i****</p>
@@ -123,7 +123,7 @@ public class DescribeModifyPGHbaConfigLogResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6D797E6B-E157-510C-A27F-6F9E6DA40633</p>

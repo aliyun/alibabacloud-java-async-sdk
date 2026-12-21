@@ -343,7 +343,7 @@ public class DescribeDBProxyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of proxy instances that are enabled.</p>
+         * <p>The number of enabled proxy instances.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -354,7 +354,7 @@ public class DescribeDBProxyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>This parameter is supported only by ApsaraDB RDS for PostgreSQL. The actual specifications of the proxy instance.</p>
+         * <p>This parameter is supported only by ApsaraDB RDS for PostgreSQL. It indicates the actual specifications of the proxy instance.</p>
          * <p>Format: <code>CPU cores/Memory</code>.</p>
          * <p>Example: 4/8 indicates 4 CPU cores and 8 GB of memory.</p>
          * 
@@ -386,12 +386,12 @@ public class DescribeDBProxyResponseBody extends TeaModel {
         /**
          * <p>The type of the proxy service. Valid values:</p>
          * <ul>
-         * <li>1: Shared proxy.</li>
-         * <li>2: Dedicated proxy.</li>
-         * <li>3: General-purpose database proxy.</li>
+         * <li>1: shared database proxy</li>
+         * <li>2: dedicated database proxy</li>
+         * <li>3: general-purpose database proxy</li>
          * </ul>
          * <blockquote>
-         * <p>ApsaraDB RDS for PostgreSQL does not support shared proxies.</p>
+         * <p>ApsaraDB RDS for PostgreSQL does not support shared database proxies.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -424,9 +424,9 @@ public class DescribeDBProxyResponseBody extends TeaModel {
         /**
          * <p>The connection keep-alive status. Valid values:</p>
          * <ul>
-         * <li><strong>Enabled</strong>: Enabled.</li>
-         * <li><strong>Disabled</strong>: Disabled.</li>
-         * <li><strong>Unsupported</strong>: The instance does not support connection keep-alive.</li>
+         * <li><strong>Enabled</strong>: The feature is enabled.</li>
+         * <li><strong>Disabled</strong>: The feature is disabled.</li>
+         * <li><strong>Unsupported</strong>: The instance does not support the connection keep-alive feature.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -440,8 +440,8 @@ public class DescribeDBProxyResponseBody extends TeaModel {
         /**
          * <p>The status of the database proxy feature. Valid values:</p>
          * <ul>
-         * <li>Shutdown: Disabled.</li>
-         * <li>Startup: Enabled.</li>
+         * <li>Shutdown: The feature is disabled.</li>
+         * <li>Startup: The feature is enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -461,7 +461,7 @@ public class DescribeDBProxyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>909A69EE-71C8-4417-A0B9-FF085407E1E3</p>

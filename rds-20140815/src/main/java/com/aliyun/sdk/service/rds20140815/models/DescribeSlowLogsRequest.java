@@ -204,7 +204,7 @@ public class DescribeSlowLogsRequest extends Request {
         } 
 
         /**
-         * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.</p>
+         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -229,9 +229,9 @@ public class DescribeSlowLogsRequest extends Request {
         }
 
         /**
-         * <p>The end date of the query. The end date cannot be earlier than the start date, and the interval between the start date and the end date cannot exceed 31 days. Format: <i>yyyy-MM-dd</i>Z (UTC).</p>
+         * <p>The end date of the query. The end date cannot be earlier than the start date, and the interval between the start date and the end date cannot exceed 31 days. Format: <i>yyyy-MM-dd</i>Z (UTC time).</p>
          * <blockquote>
-         * <p>If the end date is the same as the start date, the query starts from 08:00 on the start date by default, and slow query log statistics for up to 24 hours are queried.</p>
+         * <p>If the end date is the same as the start date, the query starts from 08:00 on the start date by default, and slow query log statistics for a maximum of 24 hours are queried.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -263,7 +263,7 @@ public class DescribeSlowLogsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Valid values: any positive integer up to the maximum value of the Integer type.</p>
+         * <p>The page number. Valid values: greater than 0 and less than or equal to the maximum value of the Integer type.</p>
          * <p>Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
@@ -308,10 +308,10 @@ public class DescribeSlowLogsRequest extends Request {
         /**
          * <p>The sorting criterion. Valid values:</p>
          * <ul>
-         * <li><strong>TotalExecutionCounts</strong>: total number of executions</li>
-         * <li><strong>TotalQueryTimes</strong>: total execution time</li>
-         * <li><strong>TotalLogicalReads</strong>: total number of logical reads</li>
-         * <li><strong>TotalPhysicalReads</strong>: total number of physical reads</li>
+         * <li><strong>TotalExecutionCounts</strong>: Most total executions.</li>
+         * <li><strong>TotalQueryTimes</strong>: Most total execution time.</li>
+         * <li><strong>TotalLogicalReads</strong>: Most total logical reads.</li>
+         * <li><strong>TotalPhysicalReads</strong>: Most total physical reads.</li>
          * </ul>
          * <blockquote>
          * <p>This parameter is supported only for ApsaraDB RDS for SQL Server 2008 R2 instances.</p>
@@ -327,7 +327,7 @@ public class DescribeSlowLogsRequest extends Request {
         }
 
         /**
-         * <p>The start date of the query. Format: <i>yyyy-MM-dd</i>Z (UTC).</p>
+         * <p>The start date of the query. Format: <i>yyyy-MM-dd</i>Z (UTC time).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

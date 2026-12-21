@@ -160,7 +160,7 @@ public class DescribeADInfoResponseBody extends TeaModel {
          * <p>The cause of the exception.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>Directory connection failed</p>
          */
         public Builder abnormalReason(String abnormalReason) {
             this.abnormalReason = abnormalReason;
@@ -179,7 +179,7 @@ public class DescribeADInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The username for the AD domain.</p>
+         * <p>The username of the AD domain.</p>
          * 
          * <strong>example:</strong>
          * <p>test_01</p>

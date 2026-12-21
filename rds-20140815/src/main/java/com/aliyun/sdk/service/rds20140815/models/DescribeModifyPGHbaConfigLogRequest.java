@@ -172,7 +172,7 @@ public class DescribeModifyPGHbaConfigLogRequest extends Request {
         } 
 
         /**
-         * <p>The reserved parameter. You do not need to configure this parameter.</p>
+         * <p>A reserved parameter. No configuration is required.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -184,7 +184,7 @@ public class DescribeModifyPGHbaConfigLogRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. You can call DescribeDBInstances to obtain the instance ID.</p>
+         * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -227,7 +227,7 @@ public class DescribeModifyPGHbaConfigLogRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy****</p>

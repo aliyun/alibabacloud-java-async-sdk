@@ -27,8 +27,11 @@ public class DescribeAuditStoragePriceRequest extends Request {
     private Float assumedStorageGB;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CommodityCode")
+    private String commodityCode;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DBInstanceId")
-    @com.aliyun.core.annotation.Validation(required = true)
     private String DBInstanceId;
 
     @com.aliyun.core.annotation.Query
@@ -40,6 +43,7 @@ public class DescribeAuditStoragePriceRequest extends Request {
         super(builder);
         this.regionId = builder.regionId;
         this.assumedStorageGB = builder.assumedStorageGB;
+        this.commodityCode = builder.commodityCode;
         this.DBInstanceId = builder.DBInstanceId;
         this.estimateHours = builder.estimateHours;
     }
@@ -72,6 +76,13 @@ public class DescribeAuditStoragePriceRequest extends Request {
     }
 
     /**
+     * @return commodityCode
+     */
+    public String getCommodityCode() {
+        return this.commodityCode;
+    }
+
+    /**
      * @return DBInstanceId
      */
     public String getDBInstanceId() {
@@ -88,6 +99,7 @@ public class DescribeAuditStoragePriceRequest extends Request {
     public static final class Builder extends Request.Builder<DescribeAuditStoragePriceRequest, Builder> {
         private String regionId; 
         private Float assumedStorageGB; 
+        private String commodityCode; 
         private String DBInstanceId; 
         private Integer estimateHours; 
 
@@ -99,6 +111,7 @@ public class DescribeAuditStoragePriceRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.assumedStorageGB = request.assumedStorageGB;
+            this.commodityCode = request.commodityCode;
             this.DBInstanceId = request.DBInstanceId;
             this.estimateHours = request.estimateHours;
         } 
@@ -125,8 +138,19 @@ public class DescribeAuditStoragePriceRequest extends Request {
         }
 
         /**
-         * <p>The instance ID. It must be an ApsaraDB RDS for MySQL instance that is owned by or authorized for the current caller. The region is determined by the access domain name. Example: rm-example.</p>
-         * <p>This parameter is required.</p>
+         * <p>The commodity code of the ApsaraDB RDS instance to be purchased. This parameter and DBInstanceId are mutually exclusive. For the China site, supported values include rds, bards, rords, rds_rordspre_public_cn, and rds_serverless_public_cn. For the international site, the corresponding _intl commodities are supported. Use the actual commodity from the buy page. The account site is determined by the gateway identity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>bards</p>
+         */
+        public Builder commodityCode(String commodityCode) {
+            this.putQueryParameter("CommodityCode", commodityCode);
+            this.commodityCode = commodityCode;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the instance. The instance must be an ApsaraDB RDS for MySQL instance that is owned by or authorized for the current caller. The region is determined by the access domain name. Example: rm-example.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-example</p>
