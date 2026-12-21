@@ -22,6 +22,10 @@ public class CreateAuditRuleRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AggConfig")
+    private String aggConfig;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Category")
     private Integer category;
 
@@ -102,6 +106,7 @@ public class CreateAuditRuleRequest extends Request {
     private CreateAuditRuleRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
+        this.aggConfig = builder.aggConfig;
         this.category = builder.category;
         this.content = builder.content;
         this.contentCategory = builder.contentCategory;
@@ -141,6 +146,13 @@ public class CreateAuditRuleRequest extends Request {
      */
     public String getRegionId() {
         return this.regionId;
+    }
+
+    /**
+     * @return aggConfig
+     */
+    public String getAggConfig() {
+        return this.aggConfig;
     }
 
     /**
@@ -278,6 +290,7 @@ public class CreateAuditRuleRequest extends Request {
 
     public static final class Builder extends Request.Builder<CreateAuditRuleRequest, Builder> {
         private String regionId; 
+        private String aggConfig; 
         private Integer category; 
         private String content; 
         private Integer contentCategory; 
@@ -305,6 +318,7 @@ public class CreateAuditRuleRequest extends Request {
         private Builder(CreateAuditRuleRequest request) {
             super(request);
             this.regionId = request.regionId;
+            this.aggConfig = request.aggConfig;
             this.category = request.category;
             this.content = request.content;
             this.contentCategory = request.contentCategory;
@@ -336,10 +350,22 @@ public class CreateAuditRuleRequest extends Request {
         }
 
         /**
+         * <p>The aggregation configuration of the custom audit rule, which is a JSON character string.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;field&quot;:&quot;count&quot;,&quot;function&quot;:&quot;SUM&quot;,&quot;period&quot;:&quot;HOUR&quot;,&quot;operator&quot;:&quot;&gt;&quot;,&quot;value&quot;:100}</p>
+         */
+        public Builder aggConfig(String aggConfig) {
+            this.putQueryParameter("AggConfig", aggConfig);
+            this.aggConfig = aggConfig;
+            return this;
+        }
+
+        /**
          * <p>The type of the content in the sensitive data detection rule. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Keyword.</li>
-         * <li><strong>2</strong>: Regular expression.</li>
+         * <li><strong>0</strong>: keyword</li>
+         * <li><strong>2</strong>: regular expression</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -352,7 +378,7 @@ public class CreateAuditRuleRequest extends Request {
         }
 
         /**
-         * <p>The content of the sensitive data detection rule. Regular expressions or keywords are supported to match fields or text of sensitive data.</p>
+         * <p>The content of the sensitive data detection rule. Regular expressions or keywords are supported and used to match fields or text of sensitive data.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -367,11 +393,11 @@ public class CreateAuditRuleRequest extends Request {
         /**
          * <p>The content type. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: SQL injection exploitation attempt.</li>
-         * <li><strong>2</strong>: SQL injection bypass attempt.</li>
-         * <li><strong>3</strong>: Stored procedure abuse.</li>
-         * <li><strong>4</strong>: Buffer overflow.</li>
-         * <li><strong>5</strong>: Error-based SQL injection.</li>
+         * <li><strong>1</strong>: SQL injection exploitation attempt</li>
+         * <li><strong>2</strong>: SQL injection bypass attempt</li>
+         * <li><strong>3</strong>: stored procedure abuse</li>
+         * <li><strong>4</strong>: buffer overflow</li>
+         * <li><strong>5</strong>: error-based SQL injection</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -387,7 +413,7 @@ public class CreateAuditRuleRequest extends Request {
          * <p>The description of the rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>Multiple access attempts to unauthorized resources: The current threshold is set to 10 times</p>
+         * <p>Multiple access attempts to unauthorized resources: the current threshold is set to 10</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -398,8 +424,8 @@ public class CreateAuditRuleRequest extends Request {
         /**
          * <p>The language of the data asset. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -414,8 +440,8 @@ public class CreateAuditRuleRequest extends Request {
         /**
          * <p>The match type. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Rule match.</li>
-         * <li><strong>2</strong>: Dictionary match.</li>
+         * <li><strong>1</strong>: rule match</li>
+         * <li><strong>2</strong>: dictionary match</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -428,7 +454,7 @@ public class CreateAuditRuleRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the models corresponding to the sensitive data audit.</p>
+         * <p>The IDs of the models for sensitive data auditing.</p>
          * 
          * <strong>example:</strong>
          * <p>1452</p>
@@ -453,7 +479,7 @@ public class CreateAuditRuleRequest extends Request {
         }
 
         /**
-         * <p>The name of the product to which the column data in the data asset table belongs. Valid values: <strong>MaxCompute</strong>, <strong>OSS</strong>, <strong>ADS</strong>, <strong>OTS</strong>, and <strong>RDS</strong>.</p>
+         * <p>The name of the product to which the column data in the data asset table belongs. Valid values: <strong>MaxCompute</strong>, <strong>OSS</strong>, <strong>ADS</strong>, <strong>OTS</strong>, and <strong>RDS</strong></p>
          * 
          * <strong>example:</strong>
          * <p>MaxCompute</p>
@@ -485,13 +511,13 @@ public class CreateAuditRuleRequest extends Request {
         }
 
         /**
-         * <p>The ID of the sensitivity level for the sensitive data detection rule. Valid values:</p>
+         * <p>The sensitivity level ID of the sensitive data detection rule. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: N/A: No sensitive data is detected.</li>
-         * <li><strong>2</strong>: S1: Level 1 sensitive data.</li>
-         * <li><strong>3</strong>: S2: Level 2 sensitive data.</li>
-         * <li><strong>4</strong>: S3: Level 3 sensitive data.</li>
-         * <li><strong>5</strong>: S4: Level 4 sensitive data.</li>
+         * <li><strong>1</strong>: N/A: no sensitive data detected</li>
+         * <li><strong>2</strong>: S1: level 1 sensitive data</li>
+         * <li><strong>3</strong>: S2: level 2 sensitive data</li>
+         * <li><strong>4</strong>: S3: level 3 sensitive data</li>
+         * <li><strong>5</strong>: S4: level 4 sensitive data</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -506,10 +532,10 @@ public class CreateAuditRuleRequest extends Request {
         /**
          * <p>The feature type of the rule. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Data detection rule.</li>
-         * <li><strong>2</strong>: Audit policy.</li>
-         * <li><strong>3</strong>: Outlier detection rule.</li>
-         * <li><strong>99</strong>: Custom rule.</li>
+         * <li><strong>1</strong>: data detection rule.</li>
+         * <li><strong>2</strong>: audit rule.</li>
+         * <li><strong>3</strong>: outlier detection rule.</li>
+         * <li><strong>99</strong>: custom rule.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -522,7 +548,7 @@ public class CreateAuditRuleRequest extends Request {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong></p>
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated.</p>
          * 
          * <strong>example:</strong>
          * <p>106.11.XX.XX</p>
@@ -548,8 +574,8 @@ public class CreateAuditRuleRequest extends Request {
         /**
          * <p>Specifies whether to enable or disable the detection feature of the sensitive data detection rule. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Disabled.  </li>
-         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>0</strong>: disabled  </li>
+         * <li><strong>1</strong>: enabled</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -564,9 +590,9 @@ public class CreateAuditRuleRequest extends Request {
         /**
          * <p>The type of assets supported by the rule. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: All assets.</li>
-         * <li><strong>1</strong>: Structured assets.</li>
-         * <li><strong>2</strong>: Unstructured assets.</li>
+         * <li><strong>0</strong>: all assets</li>
+         * <li><strong>1</strong>: structured assets</li>
+         * <li><strong>2</strong>: unstructured assets</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -579,7 +605,7 @@ public class CreateAuditRuleRequest extends Request {
         }
 
         /**
-         * <p>The code of the target product. Valid values: <strong>MaxCompute</strong>, <strong>OSS</strong>, <strong>ADS</strong>, <strong>OTS</strong>, and <strong>RDS</strong>.</p>
+         * <p>The code of the target product. Valid values: <strong>MaxCompute</strong>, <strong>OSS</strong>, <strong>ADS</strong>, <strong>OTS</strong>, and <strong>RDS</strong></p>
          * 
          * <strong>example:</strong>
          * <p>MaxCompute</p>
@@ -591,7 +617,7 @@ public class CreateAuditRuleRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the templates corresponding to the sensitive data audit.</p>
+         * <p>The IDs of the templates for sensitive data auditing.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -605,9 +631,9 @@ public class CreateAuditRuleRequest extends Request {
         /**
          * <p>The risk level. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Low-risk.</li>
-         * <li><strong>2</strong>: Medium-risk.</li>
-         * <li><strong>3</strong>: High-risk.</li>
+         * <li><strong>1</strong>: low risk</li>
+         * <li><strong>2</strong>: medium risk</li>
+         * <li><strong>3</strong>: high risk</li>
          * </ul>
          * 
          * <strong>example:</strong>

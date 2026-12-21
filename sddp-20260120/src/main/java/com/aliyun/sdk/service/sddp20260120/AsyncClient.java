@@ -38,6 +38,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>You can include multiple assets in a single request and specify the features to configure for each asset. Before enabling a feature, the service verifies whether the asset exists, whether the feature is supported, and the available authorization quota. If you need to manually connect to a database, specify the account, password, and database name based on the asset type.
+     * After the request passes the verification, the service processes the authorization asynchronously. A returned <code>RequestId</code> indicates that the request is accepted. You can call <code>ListDataAssets</code> to query the feature status of the assets.</p>
+     * 
+     * @param request the request parameters of CreateDataAsset  CreateDataAssetRequest
+     * @return CreateDataAssetResponse
+     */
+    CompletableFuture<CreateDataAssetResponse> createDataAsset(CreateDataAssetRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Creates a column encryption rule for specified databases, tables, and columns under the same instance. Before you invoke this operation, check the instance status, supported algorithms, keys, target columns, and accounts. SubRuleList is a list of targets grouped by table, and Columns is a comma-separated character string of column names. Accounts in UserList are granted the fullAccess plaintext access permissions. A successful request only indicates that the request is accepted. You must invoke ListDataMaskingColumns and ListDataAssetAccounts to confirm the column status, account access permissions, and expiration time.
      * The parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained by querying the current account when you invoke this operation.
      * Use the service registration endpoint of the region where the target asset is located and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.
@@ -158,10 +168,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for instances with column encryption, and supports conditions such as product, detect template, and database, table, and column. The scope of instance-level status filtering differs from column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing instances that are partially encrypted.
-     * When exact filtering by EngineType is required, you should read all candidate pages completely through paging and then filter by the returned values. Some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. For precise positioning, verify the complete instance identity returned.
-     * The parameter examples are for format illustration only. When you invoke the API, replace them with the region, resource identities, and configuration values obtained from the current account.
-     * Use the service registration endpoint of the region where the target asset is located, and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.</p>
+     * <p>Performs a paged query for column encryption instances and supports conditions such as product, detection template, database, table, and column. The scope of instance-level status filtering differs from that of column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing partially encrypted instances.
+     * When exact filtering by EngineType is required, you must use paging to read all candidates and filter by the returned values because some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. Verify the complete instance identity returned for exact positioning.
+     * Parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained from the current account when you invoke the operation.
+     * Use the service registration endpoint of the region where the target asset is located and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.</p>
      * 
      * @param request the request parameters of ListDataMaskingInstances  ListDataMaskingInstancesRequest
      * @return ListDataMaskingInstancesResponse

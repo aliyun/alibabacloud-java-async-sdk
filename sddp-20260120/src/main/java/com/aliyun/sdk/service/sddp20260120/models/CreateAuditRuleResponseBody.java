@@ -78,7 +78,7 @@ public class CreateAuditRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use this ID to locate and troubleshoot request issues.</p>
+         * <p>The request ID, which is used to locate and troubleshoot request issues.</p>
          * 
          * <strong>example:</strong>
          * <p>769FB3C1-F4C9-4******</p>
