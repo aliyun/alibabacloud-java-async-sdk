@@ -191,7 +191,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This operation has no status restrictions on KVCacheStore. If a KVCacheStore is in the Creating state, an empty list is returned.</p>
+     * <p>This operation has no status restrictions on KVCacheStore. If the KVCacheStore is in the Creating state, an empty list is returned.</p>
      * <ul>
      * <li>A KVCacheStore can be mounted to multiple VSCs. Multiple mount records may be returned for each KVCacheStore.</li>
      * <li>This operation supports batch queries. You can query up to 100 KVCacheStores in a single call.</li>

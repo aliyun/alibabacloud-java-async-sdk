@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ListKVCacheStoreAttachInfoRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("InstanceId")
+    private String instanceId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("KvcsIds")
     @com.aliyun.core.annotation.Validation(required = true)
     private java.util.List<String> kvcsIds;
@@ -49,6 +53,7 @@ public class ListKVCacheStoreAttachInfoRequest extends Request {
 
     private ListKVCacheStoreAttachInfoRequest(Builder builder) {
         super(builder);
+        this.instanceId = builder.instanceId;
         this.kvcsIds = builder.kvcsIds;
         this.maxResults = builder.maxResults;
         this.nextToken = builder.nextToken;
@@ -69,6 +74,13 @@ public class ListKVCacheStoreAttachInfoRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return instanceId
+     */
+    public String getInstanceId() {
+        return this.instanceId;
     }
 
     /**
@@ -121,6 +133,7 @@ public class ListKVCacheStoreAttachInfoRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ListKVCacheStoreAttachInfoRequest, Builder> {
+        private String instanceId; 
         private java.util.List<String> kvcsIds; 
         private Long maxResults; 
         private String nextToken; 
@@ -135,6 +148,7 @@ public class ListKVCacheStoreAttachInfoRequest extends Request {
 
         private Builder(ListKVCacheStoreAttachInfoRequest request) {
             super(request);
+            this.instanceId = request.instanceId;
             this.kvcsIds = request.kvcsIds;
             this.maxResults = request.maxResults;
             this.nextToken = request.nextToken;
@@ -145,7 +159,19 @@ public class ListKVCacheStoreAttachInfoRequest extends Request {
         } 
 
         /**
-         * <p>The list of KvcsIds of the KVCacheStores to query. You can specify up to 100 KvcsIds.</p>
+         * <p>The compute instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>i-dhag651dsda</p>
+         */
+        public Builder instanceId(String instanceId) {
+            this.putQueryParameter("InstanceId", instanceId);
+            this.instanceId = instanceId;
+            return this;
+        }
+
+        /**
+         * <p>The list of KVCacheStore KvcsIds to query. You can specify up to 100 IDs.</p>
          * <p>This parameter is required.</p>
          */
         public Builder kvcsIds(java.util.List<String> kvcsIds) {
@@ -168,7 +194,7 @@ public class ListKVCacheStoreAttachInfoRequest extends Request {
         }
 
         /**
-         * <p>The query token. Set the value to the NextToken value returned from the previous call. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response is invalid.</p>
+         * <p>The query token. Set the value to the NextToken value returned in the last call to this operation. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response is invalid.</p>
          * 
          * <strong>example:</strong>
          * <p>your-client-token</p>
@@ -180,7 +206,7 @@ public class ListKVCacheStoreAttachInfoRequest extends Request {
         }
 
         /**
-         * <p>The page number for paging. This parameter is used together with PageSize for a paged query. If the specified page number exceeds the total number of pages, the last page is returned.</p>
+         * <p>The page number for paging. This parameter is used together with PageSize. If the specified page number exceeds the total number of pages, the last page is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -192,7 +218,7 @@ public class ListKVCacheStoreAttachInfoRequest extends Request {
         }
 
         /**
-         * <p>The settings for the number of entries per page for paging in a paged query.</p>
+         * <p>The settings for the number of entries per page in paging.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -204,7 +230,7 @@ public class ListKVCacheStoreAttachInfoRequest extends Request {
         }
 
         /**
-         * <p>The region ID, such as cn-hangzhou.</p>
+         * <p>The region ID. Example: cn-hangzhou.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -217,7 +243,7 @@ public class ListKVCacheStoreAttachInfoRequest extends Request {
         }
 
         /**
-         * <p>The ID of the compute-side VSC. If you specify this parameter, the mount records are filtered by the specified VSC.</p>
+         * <p>The compute-side VSC ID. If you specify this parameter, the mount records are filtered by the specified VSC.</p>
          * 
          * <strong>example:</strong>
          * <p>vsc-dhag651dsda</p>
