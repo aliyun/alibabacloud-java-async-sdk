@@ -99,7 +99,7 @@ public class ListCrossCloudDeploymentEnvironmentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API request was successful.</p>
+         * <p>Indicates whether the API request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -353,7 +353,7 @@ public class ListCrossCloudDeploymentEnvironmentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of records that meet the query conditions.</p>
+             * <p>The total number of matching records.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

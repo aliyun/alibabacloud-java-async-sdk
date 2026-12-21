@@ -144,7 +144,7 @@ public class GetAgentSessionConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Used only for display. The candidate value is used when the runtime does not provide a name.</p>
+             * <p>Used only for display. The candidate value is used if the runtime does not provide a name.</p>
              * 
              * <strong>example:</strong>
              * <p>Plan</p>
@@ -155,7 +155,7 @@ public class GetAgentSessionConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Pass this value to the corresponding Mode or ReasoningEffort field when configuring.</p>
+             * <p>Pass this value to the corresponding Mode or ReasoningEffort field during configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>plan</p>
@@ -264,7 +264,7 @@ public class GetAgentSessionConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>mode indicates the execution mode, and thought_level indicates the reasoning effort. Used only for display grouping.</p>
+             * <p>The value <code>mode</code> indicates execution mode, and <code>thought_level</code> indicates reasoning effort. This field is used only to group options for display.</p>
              * 
              * <strong>example:</strong>
              * <p>mode</p>
@@ -275,7 +275,7 @@ public class GetAgentSessionConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Consistent with the corresponding active field in the same response.</p>
+             * <p>Matches the corresponding active setting in the same response.</p>
              * 
              * <strong>example:</strong>
              * <p>plan</p>
@@ -297,7 +297,7 @@ public class GetAgentSessionConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returned in runtime order. The server still validates the values during actual configuration.</p>
+             * <p>Options are returned in runtime order. The server validates the value when you apply a setting.</p>
              */
             public Builder options(java.util.List<Options> options) {
                 this.options = options;
@@ -401,7 +401,7 @@ public class GetAgentSessionConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The execution modes and reasoning effort levels that the current runtime reports and the API supports. The options vary by model. The response omits any option without a complete set of values and omits this field if no options remain. Use the latest response to refresh the options. To list available models, call <code>ListAgentModels</code>.</p>
+             * <p>The execution modes and reasoning effort levels reported by the current runtime and supported by the API. These options vary by model. If no complete options are available for a category, the corresponding item is omitted. If all items are absent, this field is omitted. Use the latest response to refresh these options each time. To list available models, call <code>ListAgentModels</code>.</p>
              */
             public Builder configOptions(java.util.List<ConfigOptions> configOptions) {
                 this.configOptions = configOptions;
@@ -409,7 +409,7 @@ public class GetAgentSessionConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Omitted when the runtime does not provide this value.</p>
+             * <p>Omitted if the runtime does not provide this value.</p>
              * 
              * <strong>example:</strong>
              * <p>plan</p>
@@ -431,7 +431,7 @@ public class GetAgentSessionConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Omitted when the runtime does not provide this value.</p>
+             * <p>Omitted if the runtime does not provide this value.</p>
              * 
              * <strong>example:</strong>
              * <p>medium</p>
@@ -527,7 +527,7 @@ public class GetAgentSessionConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The request ID of the caller.</p>
+             * <p>The ID of the caller request.</p>
              * 
              * <strong>example:</strong>
              * <p>session-config-001</p>
@@ -549,7 +549,7 @@ public class GetAgentSessionConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current configuration of the session.</p>
+             * <p>The current session configuration.</p>
              */
             public Builder result(Result result) {
                 this.result = result;
@@ -557,7 +557,7 @@ public class GetAgentSessionConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UNIX timestamp in milliseconds.</p>
+             * <p>The Unix timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1789549200000</p>

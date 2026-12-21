@@ -88,7 +88,7 @@ public class ListCrossCloudExportPipelineRunItemsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>req-cross-cloud</p>
@@ -257,7 +257,7 @@ public class ListCrossCloudExportPipelineRunItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error code returned when the operation fails.</p>
+             * <p>The error code returned when a failure occurs.</p>
              * 
              * <strong>example:</strong>
              * <p>DeploymentFailed</p>
@@ -268,7 +268,7 @@ public class ListCrossCloudExportPipelineRunItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned when the operation fails.</p>
+             * <p>The error message returned when a failure occurs.</p>
              * 
              * <strong>example:</strong>
              * <p>Deployment failed</p>
@@ -312,7 +312,7 @@ public class ListCrossCloudExportPipelineRunItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source publish version read for the current packaging. This parameter can be empty for offline items.</p>
+             * <p>The source release version read when the package was created. This field can be empty for offline items.</p>
              * 
              * <strong>example:</strong>
              * <p>7</p>
@@ -432,7 +432,7 @@ public class ListCrossCloudExportPipelineRunItemsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The page number. Pages start from 1.</p>
+             * <p>The page number, starting from 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -454,7 +454,7 @@ public class ListCrossCloudExportPipelineRunItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The deployment items that are actually packaged from the source.</p>
+             * <p>The release items that were packaged at the source.</p>
              */
             public Builder pipelineRunItems(java.util.List<PipelineRunItems> pipelineRunItems) {
                 this.pipelineRunItems = pipelineRunItems;
@@ -462,7 +462,7 @@ public class ListCrossCloudExportPipelineRunItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The request ID.</p>
+             * <p>The ID of the request.</p>
              * 
              * <strong>example:</strong>
              * <p>req-cross-cloud</p>
@@ -473,7 +473,7 @@ public class ListCrossCloudExportPipelineRunItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of records that meet the conditions.</p>
+             * <p>The total number of matching records.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

@@ -130,7 +130,7 @@ public class ListCrossCloudDeploymentCandidatesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the cross-cloud deployment environment.</p>
+         * <p>The cross-cloud deployment environment ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class ListCrossCloudDeploymentCandidatesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from 1.</p>
+         * <p>The page number, starting from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -167,7 +167,7 @@ public class ListCrossCloudDeploymentCandidatesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the source workspace.</p>
+         * <p>The source workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -73,7 +73,7 @@ public class ListAgentModelsRequest extends Request {
         } 
 
         /**
-         * <p>The maximum number of results per page. If omitted or set to 0, the default value 50 is used. If the value exceeds 100, 100 is used. A negative value returns a parameter error.</p>
+         * <p>The maximum number of results per page. If this parameter is omitted or set to 0, the default value 50 is used. If the value exceeds 100, the value 100 is used. A negative value returns a parameter error.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -85,7 +85,7 @@ public class ListAgentModelsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Omit this parameter for the first request. For subsequent requests, use the NextToken returned from the previous page. If the token becomes invalid due to directory changes, query again from the first page.</p>
+         * <p>The pagination token. Omit this parameter in the first request. To retrieve the next page, use the <code>NextToken</code> from the previous response. If a change to the directory invalidates the token, start again from the first page.</p>
          * 
          * <strong>example:</strong>
          * <p>cXdlbjMuOC1tYXg</p>

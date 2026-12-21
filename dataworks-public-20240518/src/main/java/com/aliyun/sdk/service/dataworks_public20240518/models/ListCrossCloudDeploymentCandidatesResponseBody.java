@@ -227,7 +227,7 @@ public class ListCrossCloudDeploymentCandidatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source publish baseline version at the time of the query.</p>
+             * <p>The source release baseline version at the time of the query.</p>
              * 
              * <strong>example:</strong>
              * <p>7</p>
@@ -344,7 +344,7 @@ public class ListCrossCloudDeploymentCandidatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number. Pages start from 1.</p>
+             * <p>The page number, starting from 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

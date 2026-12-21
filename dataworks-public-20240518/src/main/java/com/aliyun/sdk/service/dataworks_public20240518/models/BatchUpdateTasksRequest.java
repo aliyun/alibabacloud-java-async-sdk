@@ -108,7 +108,7 @@ public class BatchUpdateTasksRequest extends Request {
         }
 
         /**
-         * <p>The list of nodes to update. You can specify up to 50 nodes at a time. For each node, specify the node ID and the fields to be updated.</p>
+         * <p>The list of tasks to update. You can specify up to 50 items at a time. For each item, specify the task ID and the fields to update.</p>
          */
         public Builder tasks(java.util.List<Tasks> tasks) {
             String tasksShrink = shrink(tasks, "Tasks", "json");
@@ -247,7 +247,7 @@ public class BatchUpdateTasksRequest extends Request {
             } 
 
             /**
-             * <p>The CU consumption configured for node execution.</p>
+             * <p>The compute unit (CU) consumption configured for task execution.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -258,7 +258,7 @@ public class BatchUpdateTasksRequest extends Request {
             }
 
             /**
-             * <p>The ID of the image configured for node execution.</p>
+             * <p>The ID of the image configured for task execution.</p>
              * 
              * <strong>example:</strong>
              * <p>i-xxxxxx</p>
@@ -269,7 +269,7 @@ public class BatchUpdateTasksRequest extends Request {
             }
 
             /**
-             * <p>The identifier of the scheduling resource group configured for node execution.</p>
+             * <p>The identifier of the scheduling resource group configured for task execution.</p>
              * 
              * <strong>example:</strong>
              * <p>S_res_group_524258031846018_1684XXXXXXXXX</p>
@@ -461,7 +461,7 @@ public class BatchUpdateTasksRequest extends Request {
             } 
 
             /**
-             * <p>The cron expression. This parameter takes effect only when Type is set to Scheduler.</p>
+             * <p>The cron expression. This parameter takes effect when Type is set to Scheduler.</p>
              * 
              * <strong>example:</strong>
              * <p>00 00 00 * * ?</p>
@@ -472,7 +472,7 @@ public class BatchUpdateTasksRequest extends Request {
             }
 
             /**
-             * <p>The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is <code>yyyy-mm-dd hh:mm:ss</code>.</p>
+             * <p>The time when the periodic trigger expires. This parameter takes effect when <code>Type</code> is set to <code>Scheduler</code>. The format is <code>yyyy-mm-dd hh:mm:ss</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>9999-01-01 00:00:00</p>
@@ -483,11 +483,11 @@ public class BatchUpdateTasksRequest extends Request {
             }
 
             /**
-             * <p>The execution mode when triggered. This parameter takes effect only when type is set to Scheduler. Valid values:</p>
+             * <p>The execution mode when the task is triggered. This parameter takes effect when <code>Type</code> is set to <code>Scheduler</code>. Valid values:</p>
              * <ul>
-             * <li>Pause: Pauses the task.</li>
-             * <li>Skip: Performs a dry run.</li>
-             * <li>Normal: Runs the task normally.</li>
+             * <li><code>Pause</code>: Pauses execution.</li>
+             * <li><code>Skip</code>: Runs in dry-run mode.</li>
+             * <li><code>Normal</code>: Runs normally.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -499,7 +499,7 @@ public class BatchUpdateTasksRequest extends Request {
             }
 
             /**
-             * <p>The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is <code>yyyy-mm-dd hh:mm:ss</code>.</p>
+             * <p>The effective time of the periodic trigger. This parameter takes effect when Type is set to Scheduler. The format is <code>yyyy-mm-dd hh:mm:ss</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>1970-01-01 00:00:00</p>
@@ -512,8 +512,8 @@ public class BatchUpdateTasksRequest extends Request {
             /**
              * <p>The trigger type. Valid values:</p>
              * <ul>
-             * <li><code>Scheduler</code>: triggered by a scheduling cycle</li>
-             * <li><code>Manual</code>: triggered manually</li>
+             * <li><code>Scheduler</code>: Triggered on a recurring schedule.</li>
+             * <li><code>Manual</code>: Triggered manually.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -747,10 +747,10 @@ public class BatchUpdateTasksRequest extends Request {
             }
 
             /**
-             * <p>The workspace environment. Valid values:</p>
+             * <p>The project environment. Valid values:</p>
              * <ul>
-             * <li><code>Prod</code>: production</li>
-             * <li><code>Dev</code>: development</li>
+             * <li><code>Prod</code>: Production.</li>
+             * <li><code>Dev</code>: Development.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -762,7 +762,7 @@ public class BatchUpdateTasksRequest extends Request {
             }
 
             /**
-             * <p>The ID of the node to update. You can obtain the ID from the <code>PagingInfo.Tasks[].Id</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks">ListTasks</a> operation.</p>
+             * <p>The ID of the task to update. You can obtain it from the <code>PagingInfo.Tasks[].Id</code> field in the response to the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks">ListTasks</a> operation.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -785,7 +785,7 @@ public class BatchUpdateTasksRequest extends Request {
             }
 
             /**
-             * <p>The account ID of the node owner.</p>
+             * <p>The account ID of the task owner.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -807,11 +807,11 @@ public class BatchUpdateTasksRequest extends Request {
             }
 
             /**
-             * <p>The configuration that specifies whether a node can be rerun. Valid values:</p>
+             * <p>The rerun policy for the task. Valid values:</p>
              * <ul>
-             * <li>AllDenied: The node cannot be rerun regardless of success or failure.</li>
-             * <li>FailureAllowed: The node can be rerun only if it fails.</li>
-             * <li>AllAllowed: The node can be rerun regardless of success or failure.</li>
+             * <li><code>AllDenied</code>: Reruns are disabled for failed and successful tasks.</li>
+             * <li><code>FailureAllowed</code>: Reruns are allowed only for failed tasks.</li>
+             * <li><code>AllAllowed</code>: Reruns are allowed for both failed and successful tasks.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -823,7 +823,7 @@ public class BatchUpdateTasksRequest extends Request {
             }
 
             /**
-             * <p>The number of retries. This parameter takes effect only when the node is configured to be rerunnable.</p>
+             * <p>The number of retries. This parameter takes effect when the task is configured to allow reruns.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -842,7 +842,7 @@ public class BatchUpdateTasksRequest extends Request {
             }
 
             /**
-             * <p>The list of node tags.</p>
+             * <p>The list of task tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
@@ -850,7 +850,7 @@ public class BatchUpdateTasksRequest extends Request {
             }
 
             /**
-             * <p>The timeout period for node execution, in seconds. The scheduling system uses this configuration in whole hours. The specified number of seconds is rounded down to the nearest hour.</p>
+             * <p>The task execution timeout in seconds. The scheduling system rounds the specified duration down to a whole number of hours.</p>
              * 
              * <strong>example:</strong>
              * <p>3600</p>
@@ -861,7 +861,7 @@ public class BatchUpdateTasksRequest extends Request {
             }
 
             /**
-             * <p>The trigger mode of the node.</p>
+             * <p>The task trigger method.</p>
              */
             public Builder trigger(Trigger trigger) {
                 this.trigger = trigger;

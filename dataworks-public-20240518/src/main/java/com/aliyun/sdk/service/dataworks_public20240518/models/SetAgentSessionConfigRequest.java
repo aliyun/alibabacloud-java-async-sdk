@@ -209,7 +209,7 @@ public class SetAgentSessionConfigRequest extends Request {
             } 
 
             /**
-             * <p>Optional. The target execution mode. Valid values: plan, default, auto-edit, auto, and yolo. The actual valid values depend on the modes allowed for the current session.</p>
+             * <p>Optional. Specify <code>plan</code>, <code>default</code>, <code>auto-edit</code>, <code>auto</code>, or <code>yolo</code>, subject to the modes allowed by the current session.</p>
              * 
              * <strong>example:</strong>
              * <p>plan</p>
@@ -220,7 +220,7 @@ public class SetAgentSessionConfigRequest extends Request {
             }
 
             /**
-             * <p>The ID of the target model. Specify a model ID supported by the current session.</p>
+             * <p>The ID of a model supported by the current session.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen3.8-max</p>
@@ -231,7 +231,7 @@ public class SetAgentSessionConfigRequest extends Request {
             }
 
             /**
-             * <p>Optional. The target reasoning effort. You can call ListAgentModels to query the reasoning effort levels supported by the target model. If you set this parameter to default, the default value of the model is used.</p>
+             * <p>Optional. Call <code>ListAgentModels</code> to see the reasoning effort levels supported by the target model. Use <code>default</code> to apply the model&quot;s default level.</p>
              * 
              * <strong>example:</strong>
              * <p>medium</p>

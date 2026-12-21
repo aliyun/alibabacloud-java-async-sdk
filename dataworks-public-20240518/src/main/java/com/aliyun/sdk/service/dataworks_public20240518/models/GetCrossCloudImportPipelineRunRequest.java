@@ -101,7 +101,7 @@ public class GetCrossCloudImportPipelineRunRequest extends Request {
         }
 
         /**
-         * <p>The ID of the import pipeline run in the destination workspace.</p>
+         * <p>The ID of the import process in the destination workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

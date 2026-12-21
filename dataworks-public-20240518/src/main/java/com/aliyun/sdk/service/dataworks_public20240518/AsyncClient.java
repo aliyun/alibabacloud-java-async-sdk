@@ -157,7 +157,19 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation requires DataWorks Basic Edition or a higher edition.</p>
+     * <h2>请求说明</h2>
+     * <ul>
+     * <li><strong>Filter</strong> 参数是必需的，且必须为 JSON 格式字符串，至少包含 <code>table</code> 字段来指定要查询的表名。</li>
+     * </ul>
+     * 
+     * @param request the request parameters of BatchGetDataSourceTables  BatchGetDataSourceTablesRequest
+     * @return BatchGetDataSourceTablesResponse
+     */
+    CompletableFuture<BatchGetDataSourceTablesResponse> batchGetDataSourceTables(BatchGetDataSourceTablesRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
      * 
      * @param request the request parameters of BatchUpdateTasks  BatchUpdateTasksRequest
      * @return BatchUpdateTasksResponse
@@ -472,6 +484,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateDataSourceSharedRuleResponse
      */
     CompletableFuture<CreateDataSourceSharedRuleResponse> createDataSourceSharedRule(CreateDataSourceSharedRuleRequest request);
+
+    /**
+     * @param request the request parameters of CreateDataSourceTable  CreateDataSourceTableRequest
+     * @return CreateDataSourceTableResponse
+     */
+    CompletableFuture<CreateDataSourceTableResponse> createDataSourceTable(CreateDataSourceTableRequest request);
 
     /**
      * @param request the request parameters of CreateDataset  CreateDatasetRequest
@@ -1440,6 +1458,27 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Before using a custom extension, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the <code>dataworks:DisableProjectExtension</code> operation permission is also required.
+     * <strong>Confirm the impact scope before disabling.</strong> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.</p>
+     * <ol>
+     * <li>Call ListEnabledExtensionsForProject to query the target workspace and events, and record the <code>ExtensionCode</code> of the extension to be disabled.</li>
+     * <li>Pass in <code>ProjectId</code> and <code>ExtensionCode</code>. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.</li>
+     * <li>After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned <code>Extensions</code> no longer contains the target <code>ExtensionCode</code>. If multiple events are bound, check them separately.
+     * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
+     * <strong>Common issues and solutions</strong></li>
+     * </ol>
+     * <ul>
+     * <li>If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.</li>
+     * <li>If the request times out, query the result by using the same workspace and event first to avoid repeated operations.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of DisableProjectExtension  DisableProjectExtensionRequest
+     * @return DisableProjectExtensionResponse
+     */
+    CompletableFuture<DisableProjectExtensionResponse> disableProjectExtension(DisableProjectExtensionRequest request);
+
+    /**
+     * <b>description</b> :
      * <ol>
      * <li>DataWorks Basic Edition or a higher edition is required.</li>
      * <li><strong>Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.</strong></li>
@@ -1513,6 +1552,27 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return EnableProcessDefinitionResponse
      */
     CompletableFuture<EnableProcessDefinitionResponse> enableProcessDefinition(EnableProcessDefinitionRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Before you use a custom extension program, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the <code>dataworks:EnableProjectExtension</code> permission.</p>
+     * <ol>
+     * <li>Call ListExtensions to obtain the <code>ExtensionCode</code> of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.</li>
+     * <li>Specify <code>ProjectId</code> and <code>ExtensionCode</code>. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.</li>
+     * <li>After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as <code>commit-file</code>. If file type restrictions are configured, also specify <code>FileType</code>. Even if the request is successful, check whether the returned <code>Extensions</code> for the event contains the target <code>ExtensionCode</code>.
+     * An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
+     * You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+     * <strong>FAQ and troubleshooting</strong></li>
+     * </ol>
+     * <ul>
+     * <li>If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.</li>
+     * <li>If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of EnableProjectExtension  EnableProjectExtensionRequest
+     * @return EnableProjectExtensionResponse
+     */
+    CompletableFuture<EnableProjectExtensionResponse> enableProjectExtension(EnableProjectExtensionRequest request);
 
     /**
      * <b>description</b> :
@@ -1609,7 +1669,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.</p>
+     * <p>Retrieves the active model, execution mode, and reasoning effort of a ready session. If a session was created asynchronously, you can query it after the initial runtime binding is complete. The query does not load history or start an instance.</p>
      * 
      * @param request the request parameters of GetAgentSessionConfig  GetAgentSessionConfigRequest
      * @return GetAgentSessionConfigResponse
@@ -1843,7 +1903,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
      * 
      * @param request the request parameters of GetDIJob  GetDIJobRequest
      * @return GetDIJobResponse
@@ -1989,6 +2049,22 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetDeploymentPackageResponse
      */
     CompletableFuture<GetDeploymentPackageResponse> getDeploymentPackage(GetDeploymentPackageRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated.
+     * You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
+     * Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+     * <strong>FAQ and troubleshooting</strong></p>
+     * <ul>
+     * <li>If MissingExtensionCode is returned, check whether ExtensionCode is passed.</li>
+     * <li>If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of GetExtension  GetExtensionRequest
+     * @return GetExtensionResponse
+     */
+    CompletableFuture<GetExtensionResponse> getExtension(GetExtensionRequest request);
 
     /**
      * @param request the request parameters of GetFile  GetFileRequest
@@ -2541,7 +2617,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.</p>
+     * <p>Returns the available models, the platform-recommended default model, the default Fast flag from the governance directory, and reasoning capabilities for the current caller, tenant, and region. Use <code>NextToken</code> to retrieve the next page. The response omits <code>NextToken</code> on the last page.</p>
      * 
      * @param request the request parameters of ListAgentModels  ListAgentModelsRequest
      * @return ListAgentModelsResponse
@@ -2852,7 +2928,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Requires DataWorks Enterprise Edition or later.</p>
+     * <p>DataWorks Enterprise Edition or later is required.</p>
      * 
      * @param request the request parameters of ListDataAssetTags  ListDataAssetTagsRequest
      * @return ListDataAssetTagsResponse
@@ -2861,7 +2937,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</p>
+     * <p>You must purchase DataWorks Enterprise Edition or higher to use this feature.</p>
      * 
      * @param request the request parameters of ListDataAssets  ListDataAssetsRequest
      * @return ListDataAssetsResponse
@@ -2966,6 +3042,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <h2>请求说明</h2>
+     * <p>通过提供DataWorks工作空间ID、数据源ID以及资源组唯一标识等参数，可以查询到相关的数据集成同步表信息。支持通过过滤条件（如数据库名、schema名或表名）进一步筛选结果。默认情况下，每页显示10条记录。</p>
+     * 
+     * @param request the request parameters of ListDataSourceTables  ListDataSourceTablesRequest
+     * @return ListDataSourceTablesResponse
+     */
+    CompletableFuture<ListDataSourceTablesResponse> listDataSourceTables(ListDataSourceTablesRequest request);
+
+    /**
+     * <b>description</b> :
      * <ol>
      * <li>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</li>
      * <li>You must have at least one of the following roles in the DataWorks workspace:</li>
@@ -3041,6 +3127,24 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+     * The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</p>
+     * <ul>
+     * <li>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.</li>
+     * <li>This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.</li>
+     * <li>After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+     * <strong>FAQ and troubleshooting</strong></li>
+     * <li>If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.</li>
+     * <li>If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of ListEnabledExtensionsForProject  ListEnabledExtensionsForProjectRequest
+     * @return ListEnabledExtensionsForProjectResponse
+     */
+    CompletableFuture<ListEnabledExtensionsForProjectResponse> listEnabledExtensionsForProject(ListEnabledExtensionsForProjectRequest request);
+
+    /**
+     * <b>description</b> :
      * <ol>
      * <li>DataWorks Professional Edition or a higher edition is required.</li>
      * </ol>
@@ -3049,6 +3153,24 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListEntitiesInMetaCollectionResponse
      */
     CompletableFuture<ListEntitiesInMetaCollectionResponse> listEntitiesInMetaCollection(ListEntitiesInMetaCollectionRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+     * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.</p>
+     * <ul>
+     * <li>Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.</li>
+     * <li>Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.</li>
+     * <li>To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+     * <strong>FAQ and troubleshooting</strong></li>
+     * <li>If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.</li>
+     * <li>If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of ListExtensions  ListExtensionsRequest
+     * @return ListExtensionsResponse
+     */
+    CompletableFuture<ListExtensionsResponse> listExtensions(ListExtensionsRequest request);
 
     /**
      * <b>description</b> :
@@ -4074,7 +4196,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.</p>
+     * <p>Updates the runtime configuration of a ready and idle session. Specify at least one of <code>ModelId</code>, <code>Mode</code>, or <code>ReasoningEffort</code>. An empty update returns <code>INVALID_SESSION_INITIAL_CONFIG</code>. A field that is omitted or contains only whitespace does not trigger an update to that setting. This operation updates only the runtime configuration and does not save session preferences. Existing settings may be reapplied when you send a subsequent prompt or resume the session. Therefore, this operation does not return the save warnings from the legacy model-setting operation. Updates to multiple fields may not be rolled back in full. If an update fails, returns <code>SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN</code>, or times out, call <code>GetAgentSessionConfig</code> to check the actual values. Then resubmit any fields whose updates did not take effect, as needed.</p>
      * 
      * @param request the request parameters of SetAgentSessionConfig  SetAgentSessionConfigRequest
      * @return SetAgentSessionConfigResponse
@@ -4083,7 +4205,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or later to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
      * 
      * @param request the request parameters of SetSuccessTaskInstances  SetSuccessTaskInstancesRequest
      * @return SetSuccessTaskInstancesResponse
@@ -4395,7 +4517,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This feature requires DataWorks Basic Edition or higher.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
      * 
      * @param request the request parameters of UpdateDIJob  UpdateDIJobRequest
      * @return UpdateDIJobResponse
