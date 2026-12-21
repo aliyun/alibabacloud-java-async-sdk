@@ -47,6 +47,9 @@ public class ChannelProperties extends TeaModel {
     @com.aliyun.core.annotation.Validation(maxLength = 1024)
     private String oppoChannelId;
 
+    @com.aliyun.core.annotation.NameInMap("oppoMsgTemplate")
+    private java.util.Map<String, ?> oppoMsgTemplate;
+
     @com.aliyun.core.annotation.NameInMap("oppoNotifyLevel")
     private String oppoNotifyLevel;
 
@@ -75,6 +78,9 @@ public class ChannelProperties extends TeaModel {
     @com.aliyun.core.annotation.Validation(maxLength = 1024)
     private String xiaomiChannelId;
 
+    @com.aliyun.core.annotation.NameInMap("xiaomiExtraProperties")
+    private java.util.Map<String, ?> xiaomiExtraProperties;
+
     private ChannelProperties(Builder builder) {
         this.channelActivity = builder.channelActivity;
         this.channelFcm = builder.channelFcm;
@@ -85,6 +91,7 @@ public class ChannelProperties extends TeaModel {
         this.mainActivity = builder.mainActivity;
         this.oppoCategory = builder.oppoCategory;
         this.oppoChannelId = builder.oppoChannelId;
+        this.oppoMsgTemplate = builder.oppoMsgTemplate;
         this.oppoNotifyLevel = builder.oppoNotifyLevel;
         this.useHuaweiMessage = builder.useHuaweiMessage;
         this.useHuaweiPlainMessage = builder.useHuaweiPlainMessage;
@@ -94,6 +101,7 @@ public class ChannelProperties extends TeaModel {
         this.vivoTemplateId = builder.vivoTemplateId;
         this.vivoTemplateParams = builder.vivoTemplateParams;
         this.xiaomiChannelId = builder.xiaomiChannelId;
+        this.xiaomiExtraProperties = builder.xiaomiExtraProperties;
     }
 
     public static Builder builder() {
@@ -172,6 +180,13 @@ public class ChannelProperties extends TeaModel {
     }
 
     /**
+     * @return oppoMsgTemplate
+     */
+    public java.util.Map<String, ?> getOppoMsgTemplate() {
+        return this.oppoMsgTemplate;
+    }
+
+    /**
      * @return oppoNotifyLevel
      */
     public String getOppoNotifyLevel() {
@@ -234,6 +249,13 @@ public class ChannelProperties extends TeaModel {
         return this.xiaomiChannelId;
     }
 
+    /**
+     * @return xiaomiExtraProperties
+     */
+    public java.util.Map<String, ?> getXiaomiExtraProperties() {
+        return this.xiaomiExtraProperties;
+    }
+
     public static final class Builder {
         private String channelActivity; 
         private String channelFcm; 
@@ -244,6 +266,7 @@ public class ChannelProperties extends TeaModel {
         private String mainActivity; 
         private String oppoCategory; 
         private String oppoChannelId; 
+        private java.util.Map<String, ?> oppoMsgTemplate; 
         private String oppoNotifyLevel; 
         private String useHuaweiMessage; 
         private String useHuaweiPlainMessage; 
@@ -253,6 +276,7 @@ public class ChannelProperties extends TeaModel {
         private String vivoTemplateId; 
         private java.util.Map<String, ?> vivoTemplateParams; 
         private String xiaomiChannelId; 
+        private java.util.Map<String, ?> xiaomiExtraProperties; 
 
         private Builder() {
         } 
@@ -267,6 +291,7 @@ public class ChannelProperties extends TeaModel {
             this.mainActivity = model.mainActivity;
             this.oppoCategory = model.oppoCategory;
             this.oppoChannelId = model.oppoChannelId;
+            this.oppoMsgTemplate = model.oppoMsgTemplate;
             this.oppoNotifyLevel = model.oppoNotifyLevel;
             this.useHuaweiMessage = model.useHuaweiMessage;
             this.useHuaweiPlainMessage = model.useHuaweiPlainMessage;
@@ -276,6 +301,7 @@ public class ChannelProperties extends TeaModel {
             this.vivoTemplateId = model.vivoTemplateId;
             this.vivoTemplateParams = model.vivoTemplateParams;
             this.xiaomiChannelId = model.xiaomiChannelId;
+            this.xiaomiExtraProperties = model.xiaomiExtraProperties;
         } 
 
         /**
@@ -351,6 +377,14 @@ public class ChannelProperties extends TeaModel {
         }
 
         /**
+         * oppoMsgTemplate.
+         */
+        public Builder oppoMsgTemplate(java.util.Map<String, ?> oppoMsgTemplate) {
+            this.oppoMsgTemplate = oppoMsgTemplate;
+            return this;
+        }
+
+        /**
          * oppoNotifyLevel.
          */
         public Builder oppoNotifyLevel(String oppoNotifyLevel) {
@@ -419,6 +453,14 @@ public class ChannelProperties extends TeaModel {
          */
         public Builder xiaomiChannelId(String xiaomiChannelId) {
             this.xiaomiChannelId = xiaomiChannelId;
+            return this;
+        }
+
+        /**
+         * xiaomiExtraProperties.
+         */
+        public Builder xiaomiExtraProperties(java.util.Map<String, ?> xiaomiExtraProperties) {
+            this.xiaomiExtraProperties = xiaomiExtraProperties;
             return this;
         }
 
