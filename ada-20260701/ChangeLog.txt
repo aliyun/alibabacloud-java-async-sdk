@@ -1,3 +1,6 @@
+2026-12-21 Version: 1.0.5
+- Generated java-async 2026-07-01 for Ada.
+
 2026-12-18 Version: 1.0.4
 - Generated java-async 2026-07-01 for Ada.
 

@@ -78,7 +78,7 @@ public class ExecuteDashboardQueriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identity of the request. It is used for Tracing Analysis and troubleshooting.</p>
+         * <p>The unique identity of this request, used for Tracing Analysis and troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>0A1B2C3D-4E5F-6789-ABCD-EF0123456789</p>
@@ -160,7 +160,7 @@ public class ExecuteDashboardQueriesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The query execution ID generated or reused for this submission. It is used to query the progress, read the results, or cancel the execution.</p>
+             * <p>The query execution ID generated or reused for this submission. This ID is used to query the progress, read the results, or cancel the execution.</p>
              * 
              * <strong>example:</strong>
              * <p>dqe_exampleOpaqueExecutionToken01</p>
@@ -182,7 +182,7 @@ public class ExecuteDashboardQueriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the submission receipt. Valid values: <code>QUEUED</code> (queued for execution) and <code>REUSED</code> (reuses an existing successful result, no waiting required).</p>
+             * <p>The status of the submission receipt. Valid values: QUEUED (queued for execution) and REUSED (reused an existing successful result, no waiting required).</p>
              * 
              * <strong>example:</strong>
              * <p>QUEUED</p>

@@ -115,7 +115,7 @@ public class UpdateDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The updated concurrency control version.</p>
+         * <p>The updated concurrency control version number.</p>
          * 
          * <strong>example:</strong>
          * <p>dash_0123456789abcdef0123456789abcdef.3</p>
@@ -387,7 +387,7 @@ public class UpdateDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The concurrency control version.</p>
+             * <p>The concurrency control version number.</p>
              * 
              * <strong>example:</strong>
              * <p>dash_0123456789abcdef0123456789abcdef.2</p>

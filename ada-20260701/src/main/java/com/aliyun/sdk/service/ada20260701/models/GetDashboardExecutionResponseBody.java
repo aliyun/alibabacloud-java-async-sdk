@@ -171,7 +171,7 @@ public class GetDashboardExecutionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>This field is returned only when the execution is submitted with <code>AutoPin=true</code> (strictly read-only computation). Valid values: <code>PENDING</code>, <code>PINNED</code>, <code>SUPERSEDED</code>, and <code>FAILED</code>.</p>
+         * <p>This parameter is returned only when the execution is submitted with <code>AutoPin=true</code> (strictly read-only computation). Valid values: <code>PENDING</code>, <code>PINNED</code>, <code>SUPERSEDED</code>, and <code>FAILED</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>PINNED</p>
@@ -182,7 +182,7 @@ public class GetDashboardExecutionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The latest time by which the execution is allowed to complete (UNIX timestamp, in milliseconds). If the execution is not completed within the timeout period, the status is <code>EXPIRED</code>.</p>
+         * <p>The latest time by which the execution must be completed. The value is a UNIX timestamp in milliseconds. If the execution is not completed within this time limit, the status is <code>EXPIRED</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>1795140540000</p>
@@ -193,7 +193,7 @@ public class GetDashboardExecutionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error details when the execution fails, is cancelled, or times out. This field is empty or not returned when no error occurs.</p>
+         * <p>The error details when the execution fails, is canceled, or times out. This parameter is empty or not returned if no error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Code&quot;:&quot;EXECUTION_EXPIRED&quot;,&quot;Message&quot;:&quot;Dashboard Result execution deadline exceeded; run again to create a new Result&quot;,&quot;Retryable&quot;:false}</p>
@@ -215,7 +215,7 @@ public class GetDashboardExecutionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the execution reaches a terminal state (UNIX timestamp, in milliseconds). This field is empty or not returned if the execution is not completed.</p>
+         * <p>The time when the execution reaches a terminal state. The value is a UNIX timestamp in milliseconds. This parameter is empty or not returned if the execution is not completed.</p>
          * 
          * <strong>example:</strong>
          * <p>1795140270000</p>
@@ -226,7 +226,7 @@ public class GetDashboardExecutionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the execution record is created (UNIX timestamp, in milliseconds).</p>
+         * <p>The time when the execution record was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1795140240000</p>
@@ -237,7 +237,7 @@ public class GetDashboardExecutionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The logical query ID corresponding to the execution.</p>
+         * <p>The ID of the logical query that corresponds to the execution.</p>
          * 
          * <strong>example:</strong>
          * <p>q_revenue_daily</p>
@@ -248,7 +248,7 @@ public class GetDashboardExecutionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identity of the request, which is used for Tracing Analysis and troubleshooting.</p>
+         * <p>The unique identity of the request. It is used for Tracing Analysis and troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>0A1B2C3D-4E5F-6789-ABCD-EF0123456789</p>
@@ -270,7 +270,7 @@ public class GetDashboardExecutionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dashboard version number specified when the execution is submitted.</p>
+         * <p>The dashboard version number specified when the execution was submitted.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -387,7 +387,7 @@ public class GetDashboardExecutionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the error is a retryable fault. A value of <code>true</code> indicates that the error is retryable. A value of <code>false</code> indicates that the query or configuration must be corrected.</p>
+             * <p>Indicates whether the error is a retryable fault. A value of <code>true</code> indicates that the error is retryable. A value of <code>false</code> indicates that you must modify the query or configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -398,7 +398,7 @@ public class GetDashboardExecutionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The raw error code from the upstream.</p>
+             * <p>The raw error code from the upstream service.</p>
              * 
              * <strong>example:</strong>
              * <p>CONNECTOR_QUERY_TIMEOUT</p>

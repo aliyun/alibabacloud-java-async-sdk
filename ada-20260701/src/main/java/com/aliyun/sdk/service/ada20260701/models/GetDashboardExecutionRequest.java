@@ -111,7 +111,7 @@ public class GetDashboardExecutionRequest extends Request {
         }
 
         /**
-         * <p>The query execution ID returned by <code>ExecuteDashboardQueries</code>.</p>
+         * <p>The ID of the query execution returned by <code>ExecuteDashboardQueries</code>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

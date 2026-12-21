@@ -314,7 +314,7 @@ public class GetDashboardResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The change origin.</p>
+         * <p>The source of the change.</p>
          * 
          * <strong>example:</strong>
          * <p>MANUAL</p>
@@ -336,7 +336,7 @@ public class GetDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The secure runtime payload compiled by the server, which is returned when <code>IncludeContent</code> is set to <code>true</code>. It includes the <code>htmlSource</code> object, validated insight snippets, and <code>contentHash</code>. For the specific structure, refer to the supplementary description of response parameters.</p>
+         * <p>The secure runtime payload compiled by the server, which is returned when IncludeContent=true. The payload includes the htmlSource object, validated insight snippets, and contentHash. For the specific structure, refer to the supplementary description of response parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;protocolVersion&quot;:1,&quot;contentHash&quot;:&quot;0123456789abcdef&quot;,&quot;htmlSource&quot;:{&quot;html&quot;:&quot;<!doctype html><html><head><title>Dashboard</title>&lt;script src=&quot;<a href="https://cdn.tailwindcss.com%5C%22%3E">https://cdn.tailwindcss.com\&quot;&gt;</a></script></head><body>&lt;main data-ada-node-id=&quot;root&quot;&gt;<h1>Revenue Overview Dashboard</h1></main></body></html>&quot;,&quot;queries&quot;:{&quot;q_revenue_daily&quot;:{&quot;queryId&quot;:&quot;q_revenue_daily&quot;,&quot;allowedFields&quot;:[&quot;dt&quot;,&quot;revenue&quot;]}}}}</p>
@@ -347,10 +347,10 @@ public class GetDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dashboard metadata object, including the current permission level and the concurrency control version number <code>Revision</code>.</p>
+         * <p>The dashboard metadata object, which includes the current permissions and the concurrency control version number Revision.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;DashboardId&quot;:&quot;dash_0123456789abcdef0123456789abcdef&quot;,&quot;Name&quot;:&quot;revenue-dashboard&quot;,&quot;Title&quot;:&quot;Revenue Overview Dashboard&quot;,&quot;Description&quot;:&quot;Displays daily revenue and order trends for core channels.&quot;,&quot;LatestVersion&quot;:&quot;2&quot;,&quot;PublishedVersion&quot;:&quot;1&quot;,&quot;Permission&quot;:&quot;OWNER&quot;,&quot;Revision&quot;:&quot;dash_0123456789abcdef0123456789abcdef.2&quot;,&quot;GmtCreate&quot;:1795140000000,&quot;GmtModified&quot;:1795140300000}</p>
+         * <p>{&quot;DashboardId&quot;:&quot;dash_0123456789abcdef0123456789abcdef&quot;,&quot;Name&quot;:&quot;revenue-dashboard&quot;,&quot;Title&quot;:&quot;Revenue Overview Dashboard&quot;,&quot;Description&quot;:&quot;Displays the daily revenue and order trends for core channels.&quot;,&quot;LatestVersion&quot;:&quot;2&quot;,&quot;PublishedVersion&quot;:&quot;1&quot;,&quot;Permission&quot;:&quot;OWNER&quot;,&quot;Revision&quot;:&quot;dash_0123456789abcdef0123456789abcdef.2&quot;,&quot;GmtCreate&quot;:1795140000000,&quot;GmtModified&quot;:1795140300000}</p>
          */
         public Builder dashboard(Dashboard dashboard) {
             this.dashboard = dashboard;
@@ -391,7 +391,7 @@ public class GetDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The version creation time.</p>
+         * <p>The time when the version was created.</p>
          * 
          * <strong>example:</strong>
          * <p>1795140000000</p>
@@ -424,7 +424,7 @@ public class GetDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current permission level.</p>
+         * <p>The current permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>OWNER</p>
@@ -490,7 +490,7 @@ public class GetDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The restored source version number.</p>
+         * <p>The source version number for the restoration.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -718,10 +718,10 @@ public class GetDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the dashboard. The maximum length is 2,000 characters. If not set, an empty string is returned.</p>
+             * <p>The description of the dashboard. It can be up to 2,000 characters in length. If not specified, an empty string is returned.</p>
              * 
              * <strong>example:</strong>
-             * <p>Displays daily revenue and order trends for core channels</p>
+             * <p>Displays the daily revenue and order trends for core channels</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -751,7 +751,7 @@ public class GetDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The latest saved version number of the dashboard. It monotonically increases starting from 1.</p>
+             * <p>The latest saved version number of the dashboard. The version number monotonically increases starting from 1.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -773,7 +773,7 @@ public class GetDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The permission level of the current caller for the dashboard. Valid values: <code>OWNER</code> (owner, including the override permission of the Alibaba Cloud account administrator), <code>EDIT</code> (editable), and <code>READ</code> (read-only).</p>
+             * <p>The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override rights of the primary account administrator), EDIT (editable), and READ (read-only).</p>
              * 
              * <strong>example:</strong>
              * <p>OWNER</p>
@@ -795,7 +795,7 @@ public class GetDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The concurrency control version number of the dashboard, which is an opaque string. You must pass this value as is to <code>ExpectedRevision</code> when performing subsequent write operations.</p>
+             * <p>The concurrency control version number of the dashboard, which is an opaque string. You must pass this value as is to the ExpectedRevision parameter in subsequent write operations.</p>
              * 
              * <strong>example:</strong>
              * <p>dash_0123456789abcdef0123456789abcdef.2</p>
@@ -806,7 +806,7 @@ public class GetDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display title of the dashboard, which is 1 to 128 characters in length.</p>
+             * <p>The display title of the dashboard. It must be 1 to 128 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>Revenue Overview Dashboard</p>

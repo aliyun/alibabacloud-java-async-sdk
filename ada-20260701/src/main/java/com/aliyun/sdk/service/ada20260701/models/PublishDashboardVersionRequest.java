@@ -126,7 +126,7 @@ public class PublishDashboardVersionRequest extends Request {
         }
 
         /**
-         * <p>The version number of the dashboard to publish externally. This value is a string representing a positive integer.</p>
+         * <p>The dashboard version number to publish. The value is a positive integer string.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,7 +139,7 @@ public class PublishDashboardVersionRequest extends Request {
         }
 
         /**
-         * <p>Pass the current Revision of the dashboard as-is for optimistic lock validation. Returns 409 Conflict.ResourceVersion if the value does not match.</p>
+         * <p>Pass the current Revision of the dashboard as is for optimistic locking validation. Returns 409 Conflict.ResourceVersion if the value does not match.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
