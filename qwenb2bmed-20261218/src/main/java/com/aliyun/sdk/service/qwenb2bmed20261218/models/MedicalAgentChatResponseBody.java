@@ -106,7 +106,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>可选的聚合音频帧列表。若返回音频，正常帧可含 type=audio、Base64 字符串 data 和布尔值 last，正常末帧的 data 可为空字符串。失败帧可含 type=error、code、requestId、last 和可选 message。各帧字段依类型而定。</p>
+         * <p>The optional list of audio frames in the response. This list can be empty or omitted when no audio is present.</p>
          */
         public Builder audioFrames(java.util.List<AudioFrames> audioFrames) {
             this.audioFrames = audioFrames;
@@ -114,7 +114,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>关联原请求及会话的标识。</p>
+         * <p>The information used to associate response frames with the original business request and session.</p>
          */
         public Builder communication(Communication communication) {
             this.communication = communication;
@@ -122,7 +122,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次应答的业务数据，正文位于 messages。</p>
+         * <p>The business data returned in this response, including messages and optional extension information.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -130,7 +130,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>业务调用失败时返回。先检查 HTTP 状态和 error 对象。SSE 已开始时，HTTP 状态可保持 200，收到 event:error 即按失败处理。</p>
+         * <p>The error details returned when a business call fails.</p>
          */
         public Builder error(Error error) {
             this.error = error;
@@ -138,7 +138,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>可选业务请求关联号；POP 请求号见 x-acs-request-id</p>
+         * <p>The optional business request correlation ID. For the POP request ID, see x-acs-request-id.</p>
          * 
          * <strong>example:</strong>
          * <p>med-agent-text-001</p>
@@ -259,7 +259,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>音频失败帧（type 为 error）的错误码，与该帧 error.code 一致。正常音频帧不返回此字段。</p>
+             * <p>The error code.</p>
              * 
              * <strong>example:</strong>
              * <p>SERVER_ERROR</p>
@@ -270,7 +270,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>音频帧的 Base64 数据。末帧的值可以为空字符串。</p>
+             * <p>The encoded audio data.</p>
              * 
              * <strong>example:</strong>
              * <p>AAEC</p>
@@ -281,7 +281,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>true 表示本路音频的最后一帧。</p>
+             * <p>Indicates whether it is the last audio frame.</p>
              */
             public Builder last(Boolean last) {
                 this.last = last;
@@ -289,10 +289,10 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>音频处理失败时按实际错误返回。</p>
+             * <p>The error description.</p>
              * 
              * <strong>example:</strong>
-             * <p>音频生成失败</p>
+             * <p>Audio generation failed</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -300,7 +300,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>业务请求关联号</p>
+             * <p>The business request correlation ID.</p>
              * 
              * <strong>example:</strong>
              * <p>med-agent-text-001</p>
@@ -311,7 +311,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>audio 表示音频，error 表示处理失败。</p>
+             * <p>The audio or error frame type.</p>
              * 
              * <strong>example:</strong>
              * <p>audio</p>
@@ -394,7 +394,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>存在时与业务请求 ID 相同</p>
+             * <p>The business request ID when present.</p>
              * 
              * <strong>example:</strong>
              * <p>med-agent-text-001</p>
@@ -405,7 +405,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>业务响应帧标识。一次完整 JSON 聚合时可为 0。SSE 按事件到达顺序处理，responseId 无需连续。</p>
+             * <p>The business response frame identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -416,7 +416,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>会话 ID</p>
+             * <p>The session ID.</p>
              * 
              * <strong>example:</strong>
              * <p>med-agent-text-001-session</p>
@@ -525,7 +525,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>原请求本轮 content 数组的索引，从 0 开始。文本块也占用索引。</p>
+             * <p>The original content block index.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -536,7 +536,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>上游提供时返回资源文件名。</p>
+             * <p>The resource file name.</p>
              * 
              * <strong>example:</strong>
              * <p>report.png</p>
@@ -547,7 +547,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>返回的输入资源标识，存在时可用于在业务记录中引用该资源。</p>
+             * <p>The resource ID after transfer.</p>
              * 
              * <strong>example:</strong>
              * <p>ws_123</p>
@@ -558,7 +558,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>资源类型，例如图片引用。</p>
+             * <p>The input resource type.</p>
              * 
              * <strong>example:</strong>
              * <p>image</p>
@@ -569,7 +569,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>返回的资源访问地址。客户端按实际返回值使用。</p>
+             * <p>The resource URL after transfer.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.com/report.png">https://example.com/report.png</a></p>
@@ -626,7 +626,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>可选的资源信息数组，通过 contentIndex 与请求中的内容块对应。未返回资源信息时可省略。</p>
+             * <p>The transfer results of the input resources for this round.</p>
              */
             public Builder inputResources(java.util.List<InputResources> inputResources) {
                 this.inputResources = inputResources;
@@ -706,7 +706,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>可选，结构随卡片类型变化。图文卡片可含资源列表。</p>
+             * <p>The card content.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;list&quot;:[{&quot;image_url&quot;:&quot;<a href="https://example.com/image.jpg%22,%22image_width%22:%22800%22,%22image_height%22:%22600%22%7D%5D%7D">https://example.com/image.jpg&quot;,&quot;image_width&quot;:&quot;800&quot;,&quot;image_height&quot;:&quot;600&quot;}]}</a></p>
@@ -717,7 +717,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>与正文中的卡片引用关联。相同标识代表同一卡片。</p>
+             * <p>The card reference identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>image_waterfall_1</p>
@@ -728,7 +728,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>按类型选择卡片展示组件。</p>
+             * <p>The card type.</p>
              * 
              * <strong>example:</strong>
              * <p>image_waterfall</p>
@@ -837,10 +837,10 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>状态栏进度消息可返回的标题。</p>
+             * <p>The status bar title.</p>
              * 
              * <strong>example:</strong>
-             * <p>问题分析中</p>
+             * <p>Analyzing the issue</p>
              */
             public Builder barTitle(String barTitle) {
                 this.barTitle = barTitle;
@@ -848,10 +848,10 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>结构由元数据类型决定。bar_thinking 可含 body、status；bar_ref_source_inline 可含 query_list、docs、status。检索词与资料数组可能为空，资料对象字段随来源变化。</p>
+             * <p>The metadata content.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;body&quot;:&quot;正在分析用户的问题。&quot;,&quot;status&quot;:&quot;processing&quot;}</p>
+             * <p>{&quot;body&quot;:&quot;Analyzing the user&quot;s issue.&quot;,&quot;status&quot;:&quot;processing&quot;}</p>
              */
             public Builder content(Object content) {
                 this.content = content;
@@ -859,7 +859,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>正文卡片列表，可为空或省略。正文中的 [(sourceSeq)] 与相同 sourceSeq 的卡片关联，卡片 type 和 content 按实际返回解析，不把普通资料列表自行当作卡片。</p>
+             * <p>The list of structured content associated with the body, such as image-text cards, returned by message type.</p>
              */
             public Builder multiLoad(java.util.List<MultiLoad> multiLoad) {
                 this.multiLoad = multiLoad;
@@ -867,7 +867,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>用于关联同一进度模块或正文卡片的可选标识，按实际值匹配状态更新。</p>
+             * <p>The source identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>bar_thinking_1</p>
@@ -878,7 +878,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>用于区分进度模块，例如实际返回的 bar_thinking 或 bar_ref_source_inline；不保证每轮都有这些模块。</p>
+             * <p>The metadata type.</p>
              * 
              * <strong>example:</strong>
              * <p>bar_thinking</p>
@@ -974,10 +974,10 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>消息正文，具体结构随 mimeType 变化。流式快照可能包含到当前为止的完整正文，收到新快照时更新原内容，避免重复拼接。</p>
+             * <p>The text or content of the corresponding message type.</p>
              * 
              * <strong>example:</strong>
-             * <p>血红蛋白用于携带氧气。解读报告时可结合报告上的参考范围。</p>
+             * <p>Hemoglobin is used to carry oxygen. When interpreting the report, refer to the reference ranges on the report</p>
              */
             public Builder content(Object content) {
                 this.content = content;
@@ -985,7 +985,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>可选的医疗进度或正文卡片信息，按所在消息的 mimeType 与实际返回类型解析。只需要正文时可忽略展示字段。</p>
+             * <p>The extension metadata associated with this message.</p>
              */
             public Builder metaData(MetaData metaData) {
                 this.metaData = metaData;
@@ -993,7 +993,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>该消息的内容类型，用于选择解析和展示方式。multi_load/iframe 表示正文；遇到应用不支持的类型，可跳过该消息。</p>
+             * <p>The message type.</p>
              * 
              * <strong>example:</strong>
              * <p>multi_load/iframe</p>
@@ -1004,7 +1004,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>当前消息的处理状态。complete 表示这条消息已完成；流式请求是否结束以 SSE 结束事件为准。</p>
+             * <p>The business message status.</p>
              * 
              * <strong>example:</strong>
              * <p>complete</p>
@@ -1087,7 +1087,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>可选业务调试信息，可为任意 JSON 值（含 null）。是否返回、返回时机和内容按实际执行结果，不保证每轮或结束事件必有；不用于判断业务完成。</p>
+             * <p>The optional business debug information.</p>
              * 
              * <strong>example:</strong>
              * <p>null</p>
@@ -1098,7 +1098,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>响应的可选补充信息。使用图片等资源时可读取 inputResources 中返回的对应资源信息。</p>
+             * <p>The business extension information, which may include inputResources.</p>
              */
             public Builder extraInfo(ExtraInfo extraInfo) {
                 this.extraInfo = extraInfo;
@@ -1106,7 +1106,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>当前响应中的消息列表。读取消息的 mimeType、status 和 content。完整正文可通过 mimeType=multi_load/iframe 且 status=complete 的消息取得。</p>
+             * <p>The list of messages returned in this business response or the current streaming response frame.</p>
              */
             public Builder messages(java.util.List<Messages> messages) {
                 this.messages = messages;
@@ -1186,7 +1186,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>服务返回字符串错误码。AUTHENTICATION_ERROR 表示鉴权失败，INVALID_REQUEST_ERROR 表示请求或会话状态无效，PERMISSION_ERROR 表示权限不足，QUOTA_EXCEED_ERROR 表示触及限额，SERVER_ERROR 表示服务异常。请按 code 判断，勿匹配 message 文案。</p>
+             * <p>The business error code for the client to identify the failure type.</p>
              * 
              * <strong>example:</strong>
              * <p>INVALID_REQUEST_ERROR</p>
@@ -1197,10 +1197,10 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>业务错误的说明文本。</p>
+             * <p>The descriptive text for the business error.</p>
              * 
              * <strong>example:</strong>
-             * <p>请求参数无效</p>
+             * <p>Invalid request parameters</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -1208,7 +1208,7 @@ public class MedicalAgentChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>失败调用的业务请求关联号，用于定位问题。</p>
+             * <p>The business request correlation ID of the failed call for troubleshooting.</p>
              * 
              * <strong>example:</strong>
              * <p>med-agent-text-001</p>

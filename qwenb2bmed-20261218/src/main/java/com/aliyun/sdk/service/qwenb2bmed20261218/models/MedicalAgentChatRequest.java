@@ -18,67 +18,25 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class MedicalAgentChatRequest extends Request {
     @com.aliyun.core.annotation.Body
-    @com.aliyun.core.annotation.NameInMap("appId")
-    private String appId;
-
-    @com.aliyun.core.annotation.Body
-    @com.aliyun.core.annotation.NameInMap("appScene")
-    private String appScene;
-
-    @com.aliyun.core.annotation.Body
-    @com.aliyun.core.annotation.NameInMap("historyOwner")
+    @com.aliyun.core.annotation.NameInMap("communication")
     @com.aliyun.core.annotation.Validation(required = true)
-    private String historyOwner;
+    private Communication communication;
 
     @com.aliyun.core.annotation.Body
-    @com.aliyun.core.annotation.NameInMap("requestId")
+    @com.aliyun.core.annotation.NameInMap("data")
     @com.aliyun.core.annotation.Validation(required = true)
-    private String requestId;
+    private Data data;
 
     @com.aliyun.core.annotation.Body
-    @com.aliyun.core.annotation.NameInMap("sessionId")
+    @com.aliyun.core.annotation.NameInMap("params")
     @com.aliyun.core.annotation.Validation(required = true)
-    private String sessionId;
-
-    @com.aliyun.core.annotation.Body
-    @com.aliyun.core.annotation.NameInMap("userInfo")
-    private UserInfo userInfo;
-
-    @com.aliyun.core.annotation.Body
-    @com.aliyun.core.annotation.NameInMap("messages")
-    @com.aliyun.core.annotation.Validation(required = true)
-    private java.util.List<Messages> messages;
-
-    @com.aliyun.core.annotation.Body
-    @com.aliyun.core.annotation.NameInMap("deepthink")
-    private String deepthink;
-
-    @com.aliyun.core.annotation.Body
-    @com.aliyun.core.annotation.NameInMap("directAgent")
-    @com.aliyun.core.annotation.Validation(required = true)
-    private String directAgent;
-
-    @com.aliyun.core.annotation.Body
-    @com.aliyun.core.annotation.NameInMap("outputAudio")
-    private Boolean outputAudio;
-
-    @com.aliyun.core.annotation.Body
-    @com.aliyun.core.annotation.NameInMap("responseStreaming")
-    private Boolean responseStreaming;
+    private Params params;
 
     private MedicalAgentChatRequest(Builder builder) {
         super(builder);
-        this.appId = builder.appId;
-        this.appScene = builder.appScene;
-        this.historyOwner = builder.historyOwner;
-        this.requestId = builder.requestId;
-        this.sessionId = builder.sessionId;
-        this.userInfo = builder.userInfo;
-        this.messages = builder.messages;
-        this.deepthink = builder.deepthink;
-        this.directAgent = builder.directAgent;
-        this.outputAudio = builder.outputAudio;
-        this.responseStreaming = builder.responseStreaming;
+        this.communication = builder.communication;
+        this.data = builder.data;
+        this.params = builder.params;
     }
 
     public static Builder builder() {
@@ -95,94 +53,30 @@ public class MedicalAgentChatRequest extends Request {
     }
 
     /**
-     * @return appId
+     * @return communication
      */
-    public String getAppId() {
-        return this.appId;
+    public Communication getCommunication() {
+        return this.communication;
     }
 
     /**
-     * @return appScene
+     * @return data
      */
-    public String getAppScene() {
-        return this.appScene;
+    public Data getData() {
+        return this.data;
     }
 
     /**
-     * @return historyOwner
+     * @return params
      */
-    public String getHistoryOwner() {
-        return this.historyOwner;
-    }
-
-    /**
-     * @return requestId
-     */
-    public String getRequestId() {
-        return this.requestId;
-    }
-
-    /**
-     * @return sessionId
-     */
-    public String getSessionId() {
-        return this.sessionId;
-    }
-
-    /**
-     * @return userInfo
-     */
-    public UserInfo getUserInfo() {
-        return this.userInfo;
-    }
-
-    /**
-     * @return messages
-     */
-    public java.util.List<Messages> getMessages() {
-        return this.messages;
-    }
-
-    /**
-     * @return deepthink
-     */
-    public String getDeepthink() {
-        return this.deepthink;
-    }
-
-    /**
-     * @return directAgent
-     */
-    public String getDirectAgent() {
-        return this.directAgent;
-    }
-
-    /**
-     * @return outputAudio
-     */
-    public Boolean getOutputAudio() {
-        return this.outputAudio;
-    }
-
-    /**
-     * @return responseStreaming
-     */
-    public Boolean getResponseStreaming() {
-        return this.responseStreaming;
+    public Params getParams() {
+        return this.params;
     }
 
     public static final class Builder extends Request.Builder<MedicalAgentChatRequest, Builder> {
-        private String appId; 
-        private String appScene; 
-        private String historyOwner; 
-        private String requestId; 
-        private String sessionId; 
-        private UserInfo userInfo; 
-        private java.util.List<Messages> messages; 
-        private String deepthink; 
-        private String directAgent; 
-        private Boolean outputAudio; 
-        private Boolean responseStreaming; 
+        private Communication communication; 
+        private Data data; 
+        private Params params; 
 
         private Builder() {
             super();
@@ -190,144 +84,38 @@ public class MedicalAgentChatRequest extends Request {
 
         private Builder(MedicalAgentChatRequest request) {
             super(request);
-            this.appId = request.appId;
-            this.appScene = request.appScene;
-            this.historyOwner = request.historyOwner;
-            this.requestId = request.requestId;
-            this.sessionId = request.sessionId;
-            this.userInfo = request.userInfo;
-            this.messages = request.messages;
-            this.deepthink = request.deepthink;
-            this.directAgent = request.directAgent;
-            this.outputAudio = request.outputAudio;
-            this.responseStreaming = request.responseStreaming;
+            this.communication = request.communication;
+            this.data = request.data;
+            this.params = request.params;
         } 
 
         /**
-         * <p>条件必填。凭据已绑定固定应用时可省略，填写时须与绑定值一致。未绑定时必填。若凭据限制了可用应用，请填写已获授权的应用标识，否则可自行命名。使用非空字符串，最长 256 个 UTF-16 代码单元，首尾不能有空白字符，不能含控制字符。</p>
-         * 
-         * <strong>example:</strong>
-         * <p>my-app</p>
-         */
-        public Builder appId(String appId) {
-            this.putBodyParameter("appId", appId);
-            this.appId = appId;
-            return this;
-        }
-
-        /**
-         * <p>可选字符串，省略不补值，原样传递；不作为鉴权身份。</p>
-         * 
-         * <strong>example:</strong>
-         * <p>medical-qa</p>
-         */
-        public Builder appScene(String appScene) {
-            this.putBodyParameter("appScene", appScene);
-            this.appScene = appScene;
-            return this;
-        }
-
-        /**
-         * <p>必填。GATEWAY 表示服务管理历史，CLIENT 表示您自行提供历史。同一会话保持一致。</p>
-         * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>GATEWAY</p>
-         */
-        public Builder historyOwner(String historyOwner) {
-            this.putBodyParameter("historyOwner", historyOwner);
-            this.historyOwner = historyOwner;
-            return this;
-        }
-
-        /**
-         * <p>必填。与请求头 X-Request-Id 使用同一个值。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。不能以 gw-ingress- 开头。</p>
-         * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>med-agent-text-001</p>
-         */
-        public Builder requestId(String requestId) {
-            this.putBodyParameter("requestId", requestId);
-            this.requestId = requestId;
-            return this;
-        }
-
-        /**
-         * <p>必填。首次调用自行生成，同一会话续聊时复用。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。</p>
-         * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>med-agent-text-001-session</p>
-         */
-        public Builder sessionId(String sessionId) {
-            this.putBodyParameter("sessionId", sessionId);
-            this.sessionId = sessionId;
-            return this;
-        }
-
-        /**
-         * <p>可选对象，省略用户身份保持匿名；显式提供时按凭据规则校验。</p>
-         */
-        public Builder userInfo(UserInfo userInfo) {
-            this.putBodyParameter("userInfo", userInfo);
-            this.userInfo = userInfo;
-            return this;
-        }
-
-        /**
-         * <p>必填。按对话顺序提供非空消息数组，每项包含 role 和 content，最后一条为本轮 user 消息。</p>
+         * <p>Required. Specify requestId, sessionId, and historyOwner. If the credential is not bound to a fixed application, you must also specify appId.</p>
          * <p>This parameter is required.</p>
          */
-        public Builder messages(java.util.List<Messages> messages) {
-            this.putBodyParameter("messages", messages);
-            this.messages = messages;
+        public Builder communication(Communication communication) {
+            this.putBodyParameter("communication", communication);
+            this.communication = communication;
             return this;
         }
 
         /**
-         * <p>可选。支持深度思考的医疗问答使用字符串 &quot;true&quot; 开启，&quot;false&quot; 关闭。</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
-         */
-        public Builder deepthink(String deepthink) {
-            this.putBodyParameter("deepthink", deepthink);
-            this.deepthink = deepthink;
-            return this;
-        }
-
-        /**
-         * <p>必填。医疗问答用 med_qa。体检报告解读用 medical_report，须已开通该能力，并在本轮提交文字问题和 PDF。</p>
+         * <p>Required. Pass an object that contains messages.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>med_qa</p>
          */
-        public Builder directAgent(String directAgent) {
-            this.putBodyParameter("directAgent", directAgent);
-            this.directAgent = directAgent;
+        public Builder data(Data data) {
+            this.putBodyParameter("data", data);
+            this.data = data;
             return this;
         }
 
         /**
-         * <p>可选。开通语音输出后，传布尔值 true 朗读回答。传 false 或省略时不请求音频。</p>
+         * <p>Required. Specify directAgent. Explicitly specify the Boolean value for responseStreaming.</p>
+         * <p>This parameter is required.</p>
          */
-        public Builder outputAudio(Boolean outputAudio) {
-            this.putBodyParameter("outputAudio", outputAudio);
-            this.outputAudio = outputAudio;
-            return this;
-        }
-
-        /**
-         * <p>建议显式填写 JSON 布尔值。false 返回完整 JSON，true 返回 SSE。省略时，若服务收到的 Accept 包含 text/event-stream 或 X-DashScope-SSE 为 enable，则返回 SSE，否则返回完整 JSON。</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
-         */
-        public Builder responseStreaming(Boolean responseStreaming) {
-            this.putBodyParameter("responseStreaming", responseStreaming);
-            this.responseStreaming = responseStreaming;
+        public Builder params(Params params) {
+            this.putBodyParameter("params", params);
+            this.params = params;
             return this;
         }
 
@@ -418,7 +206,7 @@ public class MedicalAgentChatRequest extends Request {
             } 
 
             /**
-             * <p>可选字符串，最多 256 个 UTF-16 代码单元；媒体请求实际填写时须非空白且不含控制字符。</p>
+             * <p>Optional string. The value can be up to 256 UTF-16 code units in length. For media requests, the value must be non-empty and cannot contain control characters.</p>
              * 
              * <strong>example:</strong>
              * <p>device-001</p>
@@ -429,7 +217,7 @@ public class MedicalAgentChatRequest extends Request {
             }
 
             /**
-             * <p>可选，非空且最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</p>
+             * <p>Optional. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.</p>
              * 
              * <strong>example:</strong>
              * <p>user-001</p>
@@ -440,7 +228,7 @@ public class MedicalAgentChatRequest extends Request {
             }
 
             /**
-             * <p>可选字符串，省略不补值。</p>
+             * <p>Optional string. If omitted, no default value is added.</p>
              * 
              * <strong>example:</strong>
              * <p>192.0.2.10</p>
@@ -451,10 +239,10 @@ public class MedicalAgentChatRequest extends Request {
             }
 
             /**
-             * <p>可选字符串，省略不补值。</p>
+             * <p>Optional string. If omitted, no default value is added.</p>
              * 
              * <strong>example:</strong>
-             * <p>示例用户</p>
+             * <p>Sample user</p>
              */
             public Builder userName(String userName) {
                 this.userName = userName;
@@ -463,6 +251,186 @@ public class MedicalAgentChatRequest extends Request {
 
             public UserInfo build() {
                 return new UserInfo(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link MedicalAgentChatRequest} extends {@link TeaModel}
+     *
+     * <p>MedicalAgentChatRequest</p>
+     */
+    public static class Communication extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("appId")
+        private String appId;
+
+        @com.aliyun.core.annotation.NameInMap("appScene")
+        private String appScene;
+
+        @com.aliyun.core.annotation.NameInMap("historyOwner")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String historyOwner;
+
+        @com.aliyun.core.annotation.NameInMap("requestId")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String requestId;
+
+        @com.aliyun.core.annotation.NameInMap("sessionId")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String sessionId;
+
+        @com.aliyun.core.annotation.NameInMap("userInfo")
+        private UserInfo userInfo;
+
+        private Communication(Builder builder) {
+            this.appId = builder.appId;
+            this.appScene = builder.appScene;
+            this.historyOwner = builder.historyOwner;
+            this.requestId = builder.requestId;
+            this.sessionId = builder.sessionId;
+            this.userInfo = builder.userInfo;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Communication create() {
+            return builder().build();
+        }
+
+        /**
+         * @return appId
+         */
+        public String getAppId() {
+            return this.appId;
+        }
+
+        /**
+         * @return appScene
+         */
+        public String getAppScene() {
+            return this.appScene;
+        }
+
+        /**
+         * @return historyOwner
+         */
+        public String getHistoryOwner() {
+            return this.historyOwner;
+        }
+
+        /**
+         * @return requestId
+         */
+        public String getRequestId() {
+            return this.requestId;
+        }
+
+        /**
+         * @return sessionId
+         */
+        public String getSessionId() {
+            return this.sessionId;
+        }
+
+        /**
+         * @return userInfo
+         */
+        public UserInfo getUserInfo() {
+            return this.userInfo;
+        }
+
+        public static final class Builder {
+            private String appId; 
+            private String appScene; 
+            private String historyOwner; 
+            private String requestId; 
+            private String sessionId; 
+            private UserInfo userInfo; 
+
+            private Builder() {
+            } 
+
+            private Builder(Communication model) {
+                this.appId = model.appId;
+                this.appScene = model.appScene;
+                this.historyOwner = model.historyOwner;
+                this.requestId = model.requestId;
+                this.sessionId = model.sessionId;
+                this.userInfo = model.userInfo;
+            } 
+
+            /**
+             * <p>Conditionally required. You can omit this parameter if the credential is bound to a fixed application. If you specify this parameter, the value must match the bound value. This parameter is required if the credential is not bound to an application. If the credential restricts available applications, specify an authorized application ID. Otherwise, you can customize the name. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>my-app</p>
+             */
+            public Builder appId(String appId) {
+                this.appId = appId;
+                return this;
+            }
+
+            /**
+             * <p>Optional string. If omitted, no default value is added and the parameter is passed as is. It is not used for authentication.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>medical-qa</p>
+             */
+            public Builder appScene(String appScene) {
+                this.appScene = appScene;
+                return this;
+            }
+
+            /**
+             * <p>Required. GATEWAY indicates that the service manages the history. CLIENT indicates that you provide the history. Ensure session persistence by keeping the value consistent within the same session.</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>GATEWAY</p>
+             */
+            public Builder historyOwner(String historyOwner) {
+                this.historyOwner = historyOwner;
+                return this;
+            }
+
+            /**
+             * <p>Required. Use the same value as the X-Request-Id request header. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed. The value cannot start with gw-ingress-.</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>med-agent-text-001</p>
+             */
+            public Builder requestId(String requestId) {
+                this.requestId = requestId;
+                return this;
+            }
+
+            /**
+             * <p>Required. Generate the value for the first call and reuse it for subsequent calls in the same session. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed.</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>med-agent-text-001-session</p>
+             */
+            public Builder sessionId(String sessionId) {
+                this.sessionId = sessionId;
+                return this;
+            }
+
+            /**
+             * <p>Optional object. If omitted, the user identity remains anonymous. If explicitly provided, it is validated against the credential rules.</p>
+             */
+            public Builder userInfo(UserInfo userInfo) {
+                this.userInfo = userInfo;
+                return this;
+            }
+
+            public Communication build() {
+                return new Communication(this);
             } 
 
         } 
@@ -523,11 +491,11 @@ public class MedicalAgentChatRequest extends Request {
             } 
 
             /**
-             * <p>必填。医疗问答可填文本或图文内容块。报告解读使用数组，同时提供非空文本块和 type 为 file_url 的文件块，PDF 地址填写在 fileUrl.url。</p>
+             * <p>Required. For medical Q&amp;A, you can specify a text or image-text content block. For report interpretation, use an array and provide both a non-empty text block and a file block with type set to file_url. Specify the PDF URL in fileUrl.url.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>体检报告中的血红蛋白这一项是什么意思？</p>
+             * <p>What does the hemoglobin item in the physical examination report mean?</p>
              */
             public Builder content(Object content) {
                 this.content = content;
@@ -535,7 +503,7 @@ public class MedicalAgentChatRequest extends Request {
             }
 
             /**
-             * <p>必填。本轮消息填 user，历史消息按对话顺序填写 user 或 assistant。</p>
+             * <p>Required. Set to user for the current message. For historical messages, set to user or assistant in conversational order.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -548,6 +516,190 @@ public class MedicalAgentChatRequest extends Request {
 
             public Messages build() {
                 return new Messages(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link MedicalAgentChatRequest} extends {@link TeaModel}
+     *
+     * <p>MedicalAgentChatRequest</p>
+     */
+    public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("messages")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private java.util.List<Messages> messages;
+
+        private Data(Builder builder) {
+            this.messages = builder.messages;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Data create() {
+            return builder().build();
+        }
+
+        /**
+         * @return messages
+         */
+        public java.util.List<Messages> getMessages() {
+            return this.messages;
+        }
+
+        public static final class Builder {
+            private java.util.List<Messages> messages; 
+
+            private Builder() {
+            } 
+
+            private Builder(Data model) {
+                this.messages = model.messages;
+            } 
+
+            /**
+             * <p>Required. Provide a non-empty array of messages in conversational order. Each item must include role and content. The last message must be the user message for the current turn.</p>
+             * <p>This parameter is required.</p>
+             */
+            public Builder messages(java.util.List<Messages> messages) {
+                this.messages = messages;
+                return this;
+            }
+
+            public Data build() {
+                return new Data(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link MedicalAgentChatRequest} extends {@link TeaModel}
+     *
+     * <p>MedicalAgentChatRequest</p>
+     */
+    public static class Params extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("deepthink")
+        private String deepthink;
+
+        @com.aliyun.core.annotation.NameInMap("directAgent")
+        @com.aliyun.core.annotation.Validation(required = true)
+        private String directAgent;
+
+        @com.aliyun.core.annotation.NameInMap("outputAudio")
+        private Boolean outputAudio;
+
+        @com.aliyun.core.annotation.NameInMap("responseStreaming")
+        private Boolean responseStreaming;
+
+        private Params(Builder builder) {
+            this.deepthink = builder.deepthink;
+            this.directAgent = builder.directAgent;
+            this.outputAudio = builder.outputAudio;
+            this.responseStreaming = builder.responseStreaming;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Params create() {
+            return builder().build();
+        }
+
+        /**
+         * @return deepthink
+         */
+        public String getDeepthink() {
+            return this.deepthink;
+        }
+
+        /**
+         * @return directAgent
+         */
+        public String getDirectAgent() {
+            return this.directAgent;
+        }
+
+        /**
+         * @return outputAudio
+         */
+        public Boolean getOutputAudio() {
+            return this.outputAudio;
+        }
+
+        /**
+         * @return responseStreaming
+         */
+        public Boolean getResponseStreaming() {
+            return this.responseStreaming;
+        }
+
+        public static final class Builder {
+            private String deepthink; 
+            private String directAgent; 
+            private Boolean outputAudio; 
+            private Boolean responseStreaming; 
+
+            private Builder() {
+            } 
+
+            private Builder(Params model) {
+                this.deepthink = model.deepthink;
+                this.directAgent = model.directAgent;
+                this.outputAudio = model.outputAudio;
+                this.responseStreaming = model.responseStreaming;
+            } 
+
+            /**
+             * <p>Optional. For medical Q&amp;A that supports deep thinking, set to the string &quot;true&quot; to enable it or &quot;false&quot; to disable it.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder deepthink(String deepthink) {
+                this.deepthink = deepthink;
+                return this;
+            }
+
+            /**
+             * <p>Required. Set to med_qa for medical Q&amp;A. Set to medical_report for physical examination report interpretation. You must have activated this capability and submitted a text question and a PDF file in the current turn.</p>
+             * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>med_qa</p>
+             */
+            public Builder directAgent(String directAgent) {
+                this.directAgent = directAgent;
+                return this;
+            }
+
+            /**
+             * <p>Optional. After you activate voice output, set to true to read the response aloud. Set to false or omit this parameter to skip audio requests.</p>
+             */
+            public Builder outputAudio(Boolean outputAudio) {
+                this.outputAudio = outputAudio;
+                return this;
+            }
+
+            /**
+             * <p>Explicitly specify a JSON Boolean value. Set to false to return a complete JSON response or true to return an SSE stream. If omitted, the service returns an SSE stream if the received Accept header includes text/event-stream or X-DashScope-SSE is set to enable. Otherwise, it returns a complete JSON response.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder responseStreaming(Boolean responseStreaming) {
+                this.responseStreaming = responseStreaming;
+                return this;
+            }
+
+            public Params build() {
+                return new Params(this);
             } 
 
         } 
