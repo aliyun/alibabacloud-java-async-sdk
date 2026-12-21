@@ -521,6 +521,288 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
      * <p>GetConsumerAccessOverviewResponseBody</p>
      */
     public static class ConsumerGroups extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("concurrency")
+        private Long concurrency;
+
+        @com.aliyun.core.annotation.NameInMap("consumerGroupId")
+        private String consumerGroupId;
+
+        @com.aliyun.core.annotation.NameInMap("name")
+        private String name;
+
+        private ConsumerGroups(Builder builder) {
+            this.concurrency = builder.concurrency;
+            this.consumerGroupId = builder.consumerGroupId;
+            this.name = builder.name;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ConsumerGroups create() {
+            return builder().build();
+        }
+
+        /**
+         * @return concurrency
+         */
+        public Long getConcurrency() {
+            return this.concurrency;
+        }
+
+        /**
+         * @return consumerGroupId
+         */
+        public String getConsumerGroupId() {
+            return this.consumerGroupId;
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        public static final class Builder {
+            private Long concurrency; 
+            private String consumerGroupId; 
+            private String name; 
+
+            private Builder() {
+            } 
+
+            private Builder(ConsumerGroups model) {
+                this.concurrency = model.concurrency;
+                this.consumerGroupId = model.consumerGroupId;
+                this.name = model.name;
+            } 
+
+            /**
+             * <p>The maximum number of concurrent requests on this model for each member of the group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>300</p>
+             */
+            public Builder concurrency(Long concurrency) {
+                this.concurrency = concurrency;
+                return this;
+            }
+
+            /**
+             * <p>The stable consumer group ID corresponding to the inherited rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>csg-example01</p>
+             */
+            public Builder consumerGroupId(String consumerGroupId) {
+                this.consumerGroupId = consumerGroupId;
+                return this;
+            }
+
+            /**
+             * <p>The current name of the consumer group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>team-apps</p>
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            public ConsumerGroups build() {
+                return new ConsumerGroups(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetConsumerAccessOverviewResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetConsumerAccessOverviewResponseBody</p>
+     */
+    public static class ModelConcurrencyLimits extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("consumerConcurrency")
+        private Long consumerConcurrency;
+
+        @com.aliyun.core.annotation.NameInMap("consumerGroups")
+        private java.util.List<ConsumerGroups> consumerGroups;
+
+        @com.aliyun.core.annotation.NameInMap("effectiveConcurrency")
+        private Long effectiveConcurrency;
+
+        @com.aliyun.core.annotation.NameInMap("globalConcurrency")
+        private Long globalConcurrency;
+
+        @com.aliyun.core.annotation.NameInMap("modelId")
+        private String modelId;
+
+        @com.aliyun.core.annotation.NameInMap("pending")
+        private Boolean pending;
+
+        private ModelConcurrencyLimits(Builder builder) {
+            this.consumerConcurrency = builder.consumerConcurrency;
+            this.consumerGroups = builder.consumerGroups;
+            this.effectiveConcurrency = builder.effectiveConcurrency;
+            this.globalConcurrency = builder.globalConcurrency;
+            this.modelId = builder.modelId;
+            this.pending = builder.pending;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ModelConcurrencyLimits create() {
+            return builder().build();
+        }
+
+        /**
+         * @return consumerConcurrency
+         */
+        public Long getConsumerConcurrency() {
+            return this.consumerConcurrency;
+        }
+
+        /**
+         * @return consumerGroups
+         */
+        public java.util.List<ConsumerGroups> getConsumerGroups() {
+            return this.consumerGroups;
+        }
+
+        /**
+         * @return effectiveConcurrency
+         */
+        public Long getEffectiveConcurrency() {
+            return this.effectiveConcurrency;
+        }
+
+        /**
+         * @return globalConcurrency
+         */
+        public Long getGlobalConcurrency() {
+            return this.globalConcurrency;
+        }
+
+        /**
+         * @return modelId
+         */
+        public String getModelId() {
+            return this.modelId;
+        }
+
+        /**
+         * @return pending
+         */
+        public Boolean getPending() {
+            return this.pending;
+        }
+
+        public static final class Builder {
+            private Long consumerConcurrency; 
+            private java.util.List<ConsumerGroups> consumerGroups; 
+            private Long effectiveConcurrency; 
+            private Long globalConcurrency; 
+            private String modelId; 
+            private Boolean pending; 
+
+            private Builder() {
+            } 
+
+            private Builder(ModelConcurrencyLimits model) {
+                this.consumerConcurrency = model.consumerConcurrency;
+                this.consumerGroups = model.consumerGroups;
+                this.effectiveConcurrency = model.effectiveConcurrency;
+                this.globalConcurrency = model.globalConcurrency;
+                this.modelId = model.modelId;
+                this.pending = model.pending;
+            } 
+
+            /**
+             * <p>The maximum number of concurrent requests for the current consumer to use this model. Returned only when a rule is configured for this consumer.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>300</p>
+             */
+            public Builder consumerConcurrency(Long consumerConcurrency) {
+                this.consumerConcurrency = consumerConcurrency;
+                return this;
+            }
+
+            /**
+             * <p>The groups to which the current consumer belongs and that have configured limits on this model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[{&quot;consumerGroupId&quot;:&quot;csg-example01&quot;,&quot;name&quot;:&quot;team-apps&quot;,&quot;concurrency&quot;:300}]</p>
+             */
+            public Builder consumerGroups(java.util.List<ConsumerGroups> consumerGroups) {
+                this.consumerGroups = consumerGroups;
+                return this;
+            }
+
+            /**
+             * <p>The lowest concurrency limit among the individual and effective group rules. The global model limit takes effect independently.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>300</p>
+             */
+            public Builder effectiveConcurrency(Long effectiveConcurrency) {
+                this.effectiveConcurrency = effectiveConcurrency;
+                return this;
+            }
+
+            /**
+             * <p>The maximum number of concurrent requests shared by all consumers for this model within the instance. Returned only when a global limit is configured for the model.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1800</p>
+             */
+            public Builder globalConcurrency(Long globalConcurrency) {
+                this.globalConcurrency = globalConcurrency;
+                return this;
+            }
+
+            /**
+             * <p>The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>msc-example01</p>
+             */
+            public Builder modelId(String modelId) {
+                this.modelId = modelId;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether the concurrency rules for this model are pending deployment. When true, only the model ID and this flag are returned, including cases where rules are cleared but not yet deployed. Omitted when deployment is confirmed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder pending(Boolean pending) {
+                this.pending = pending;
+                return this;
+            }
+
+            public ModelConcurrencyLimits build() {
+                return new ModelConcurrencyLimits(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetConsumerAccessOverviewResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetConsumerAccessOverviewResponseBody</p>
+     */
+    public static class ModelRpmLimitsConsumerGroups extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("consumerGroupId")
         private String consumerGroupId;
 
@@ -530,7 +812,7 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("rpm")
         private Long rpm;
 
-        private ConsumerGroups(Builder builder) {
+        private ModelRpmLimitsConsumerGroups(Builder builder) {
             this.consumerGroupId = builder.consumerGroupId;
             this.name = builder.name;
             this.rpm = builder.rpm;
@@ -540,7 +822,7 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
             return new Builder();
         }
 
-        public static ConsumerGroups create() {
+        public static ModelRpmLimitsConsumerGroups create() {
             return builder().build();
         }
 
@@ -573,7 +855,7 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
             private Builder() {
             } 
 
-            private Builder(ConsumerGroups model) {
+            private Builder(ModelRpmLimitsConsumerGroups model) {
                 this.consumerGroupId = model.consumerGroupId;
                 this.name = model.name;
                 this.rpm = model.rpm;
@@ -612,8 +894,8 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
                 return this;
             }
 
-            public ConsumerGroups build() {
-                return new ConsumerGroups(this);
+            public ModelRpmLimitsConsumerGroups build() {
+                return new ModelRpmLimitsConsumerGroups(this);
             } 
 
         } 
@@ -627,7 +909,7 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
      */
     public static class ModelRpmLimits extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("consumerGroups")
-        private java.util.List<ConsumerGroups> consumerGroups;
+        private java.util.List<ModelRpmLimitsConsumerGroups> consumerGroups;
 
         @com.aliyun.core.annotation.NameInMap("consumerRpm")
         private Long consumerRpm;
@@ -660,7 +942,7 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
         /**
          * @return consumerGroups
          */
-        public java.util.List<ConsumerGroups> getConsumerGroups() {
+        public java.util.List<ModelRpmLimitsConsumerGroups> getConsumerGroups() {
             return this.consumerGroups;
         }
 
@@ -693,7 +975,7 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
         }
 
         public static final class Builder {
-            private java.util.List<ConsumerGroups> consumerGroups; 
+            private java.util.List<ModelRpmLimitsConsumerGroups> consumerGroups; 
             private Long consumerRpm; 
             private Long effectiveRpm; 
             private Long globalRpm; 
@@ -716,7 +998,7 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
              * <strong>example:</strong>
              * <p>[{&quot;consumerGroupId&quot;:&quot;csg-example01&quot;,&quot;name&quot;:&quot;team-apps&quot;,&quot;rpm&quot;:300}]</p>
              */
-            public Builder consumerGroups(java.util.List<ConsumerGroups> consumerGroups) {
+            public Builder consumerGroups(java.util.List<ModelRpmLimitsConsumerGroups> consumerGroups) {
                 this.consumerGroups = consumerGroups;
                 return this;
             }
@@ -2255,6 +2537,9 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("impacts")
         private java.util.List<Impacts> impacts;
 
+        @com.aliyun.core.annotation.NameInMap("modelConcurrencyLimits")
+        private java.util.List<ModelConcurrencyLimits> modelConcurrencyLimits;
+
         @com.aliyun.core.annotation.NameInMap("modelRpmLimits")
         private java.util.List<ModelRpmLimits> modelRpmLimits;
 
@@ -2272,6 +2557,7 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
             this.gateway = builder.gateway;
             this.identityDescription = builder.identityDescription;
             this.impacts = builder.impacts;
+            this.modelConcurrencyLimits = builder.modelConcurrencyLimits;
             this.modelRpmLimits = builder.modelRpmLimits;
             this.modelTpmLimits = builder.modelTpmLimits;
             this.quotas = builder.quotas;
@@ -2315,6 +2601,13 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
         }
 
         /**
+         * @return modelConcurrencyLimits
+         */
+        public java.util.List<ModelConcurrencyLimits> getModelConcurrencyLimits() {
+            return this.modelConcurrencyLimits;
+        }
+
+        /**
          * @return modelRpmLimits
          */
         public java.util.List<ModelRpmLimits> getModelRpmLimits() {
@@ -2347,6 +2640,7 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
             private Gateway gateway; 
             private String identityDescription; 
             private java.util.List<Impacts> impacts; 
+            private java.util.List<ModelConcurrencyLimits> modelConcurrencyLimits; 
             private java.util.List<ModelRpmLimits> modelRpmLimits; 
             private java.util.List<ModelTpmLimits> modelTpmLimits; 
             private java.util.List<Quotas> quotas; 
@@ -2360,6 +2654,7 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
                 this.gateway = model.gateway;
                 this.identityDescription = model.identityDescription;
                 this.impacts = model.impacts;
+                this.modelConcurrencyLimits = model.modelConcurrencyLimits;
                 this.modelRpmLimits = model.modelRpmLimits;
                 this.modelTpmLimits = model.modelTpmLimits;
                 this.quotas = model.quotas;
@@ -2407,6 +2702,17 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
              */
             public Builder impacts(java.util.List<Impacts> impacts) {
                 this.impacts = impacts;
+                return this;
+            }
+
+            /**
+             * <p>The list of models in the target dedicated instance that have a configured global limit, consumer limit, or pending concurrency rules. Returned when includeModelConcurrency=true is requested. An empty array is returned if no matching models are found.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[{&quot;modelId&quot;:&quot;msc-example01&quot;,&quot;consumerConcurrency&quot;:300,&quot;globalConcurrency&quot;:1800}]</p>
+             */
+            public Builder modelConcurrencyLimits(java.util.List<ModelConcurrencyLimits> modelConcurrencyLimits) {
+                this.modelConcurrencyLimits = modelConcurrencyLimits;
                 return this;
             }
 

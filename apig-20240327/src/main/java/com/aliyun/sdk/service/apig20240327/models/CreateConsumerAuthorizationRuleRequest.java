@@ -150,7 +150,7 @@ public class CreateConsumerAuthorizationRuleRequest extends Request {
         }
 
         /**
-         * <p>The expiration mode. Valid values: LongTerm, ShortTerm.</p>
+         * <p>The expiration mode. Valid values: LongTerm and ShortTerm.</p>
          * 
          * <strong>example:</strong>
          * <p>LongTerm</p>
@@ -162,7 +162,7 @@ public class CreateConsumerAuthorizationRuleRequest extends Request {
         }
 
         /**
-         * <p>The expiration timestamp.</p>
+         * <p>The expiration time.</p>
          * 
          * <strong>example:</strong>
          * <p>1750852089975</p>

@@ -527,7 +527,7 @@ public class GetGatewayResponseBody extends TeaModel {
             /**
              * <p>The load balancing address type. Valid values:</p>
              * <ul>
-             * <li>Internet: Internet.</li>
+             * <li>Internet: Public network.</li>
              * <li>Intranet: Private network.</li>
              * </ul>
              * 
@@ -578,9 +578,9 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The load balancing provision mode of the gateway. Valid values:</p>
+             * <p>The load balancing provisioning pattern for the gateway. Valid values:</p>
              * <ul>
-             * <li>Managed: Managed by Cloud-native API Gateway.</li>
+             * <li>Managed: Managed by the cloud-native API gateway.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -617,8 +617,8 @@ public class GetGatewayResponseBody extends TeaModel {
             /**
              * <p>The load balancing type. Valid values:</p>
              * <ul>
-             * <li>NLB: Network Load Balancing.</li>
-             * <li>CLB: Classic load balancing.</li>
+             * <li>NLB: Network Load Balancer (NLB).</li>
+             * <li>CLB: Classic Load Balancer (CLB).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -783,8 +783,8 @@ public class GetGatewayResponseBody extends TeaModel {
             /**
              * <p>The access endpoint type of the gateway. Valid values:</p>
              * <ul>
-             * <li>Intranet: Private endpoint only.</li>
-             * <li>InternetAndIntranet: Public and private endpoints.</li>
+             * <li>Intranet: private endpoint only.</li>
+             * <li>InternetAndIntranet: public and private endpoints.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1108,7 +1108,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error code of the most recent error that occurred during the process to create or delete the private access. This field is not returned if no error message is available.</p>
+             * <p>The error code of the most recent fault that occurred during the creation or delete procedure of the private network access. This parameter is not returned if no error message is available.</p>
              * 
              * <strong>example:</strong>
              * <p>Forbidden.RAM</p>
@@ -1119,7 +1119,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the most recent error that occurred during the process to create or delete the private access. You can use this description together with the error code to locate the issue. This field is not returned if no error message is available.</p>
+             * <p>The description of the most recent fault that occurred during the creation or delete procedure of the private network access. You can use this description along with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.</p>
              * 
              * <strong>example:</strong>
              * <p>private ingress CheckProductOpen failed (Forbidden.RAM)</p>
@@ -1130,7 +1130,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format. This field is not returned if the status has not been obtained.</p>
+             * <p>The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format. This parameter is not returned if the status has not been obtained.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-02T10:00:00Z</p>
@@ -1141,7 +1141,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. The actual charges are subject to the bill.</p>
+             * <p>Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no charge prompt. Actual charges are subject to the bill.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1730,6 +1730,12 @@ public class GetGatewayResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("maintenancePeriod")
         private MaintenancePeriod maintenancePeriod;
 
+        @com.aliyun.core.annotation.NameInMap("modelCardDefaultCurrency")
+        private String modelCardDefaultCurrency;
+
+        @com.aliyun.core.annotation.NameInMap("modelCardDualCurrencyPricingEnabled")
+        private Boolean modelCardDualCurrencyPricingEnabled;
+
         @com.aliyun.core.annotation.NameInMap("name")
         private String name;
 
@@ -1801,6 +1807,8 @@ public class GetGatewayResponseBody extends TeaModel {
             this.isp = builder.isp;
             this.loadBalancers = builder.loadBalancers;
             this.maintenancePeriod = builder.maintenancePeriod;
+            this.modelCardDefaultCurrency = builder.modelCardDefaultCurrency;
+            this.modelCardDualCurrencyPricingEnabled = builder.modelCardDualCurrencyPricingEnabled;
             this.name = builder.name;
             this.networkAccessConfig = builder.networkAccessConfig;
             this.networkAccessMutationEnabled = builder.networkAccessMutationEnabled;
@@ -1919,6 +1927,20 @@ public class GetGatewayResponseBody extends TeaModel {
          */
         public MaintenancePeriod getMaintenancePeriod() {
             return this.maintenancePeriod;
+        }
+
+        /**
+         * @return modelCardDefaultCurrency
+         */
+        public String getModelCardDefaultCurrency() {
+            return this.modelCardDefaultCurrency;
+        }
+
+        /**
+         * @return modelCardDualCurrencyPricingEnabled
+         */
+        public Boolean getModelCardDualCurrencyPricingEnabled() {
+            return this.modelCardDualCurrencyPricingEnabled;
         }
 
         /**
@@ -2068,6 +2090,8 @@ public class GetGatewayResponseBody extends TeaModel {
             private String isp; 
             private java.util.List<LoadBalancers> loadBalancers; 
             private MaintenancePeriod maintenancePeriod; 
+            private String modelCardDefaultCurrency; 
+            private Boolean modelCardDualCurrencyPricingEnabled; 
             private String name; 
             private NetworkAccessConfig networkAccessConfig; 
             private Boolean networkAccessMutationEnabled; 
@@ -2105,6 +2129,8 @@ public class GetGatewayResponseBody extends TeaModel {
                 this.isp = model.isp;
                 this.loadBalancers = model.loadBalancers;
                 this.maintenancePeriod = model.maintenancePeriod;
+                this.modelCardDefaultCurrency = model.modelCardDefaultCurrency;
+                this.modelCardDualCurrencyPricingEnabled = model.modelCardDualCurrencyPricingEnabled;
                 this.name = model.name;
                 this.networkAccessConfig = model.networkAccessConfig;
                 this.networkAccessMutationEnabled = model.networkAccessMutationEnabled;
@@ -2167,7 +2193,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or an empty value indicates that the status is unknown. This field is for query and display purposes only.</p>
+             * <p>Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or a missing value indicates that the status is unknown. This parameter is for query and display purposes only.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -2199,10 +2225,8 @@ public class GetGatewayResponseBody extends TeaModel {
             /**
              * <p>The gateway instance edition. Valid values:</p>
              * <ul>
-             * <li><p>Professional: Professional instance.</p>
-             * </li>
-             * <li><p>Serverless: Serverless instance.</p>
-             * </li>
+             * <li>Professional: Professional instance.</li>
+             * <li>Serverless: Serverless instance.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2225,7 +2249,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The AI multi-tenant V2 running mode. Default value: ENTERPRISE. This parameter is allowed only for AI + MultiTenantServerless.</p>
+             * <p>The AI multi-tenant V2 running mode. Default value: ENTERPRISE. This parameter is supported only for AI + MultiTenantServerless.</p>
              * 
              * <strong>example:</strong>
              * <p>STANDARD</p>
@@ -2262,7 +2286,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of gateway ingress addresses.</p>
+             * <p>The list of ingress addresses for the gateway.</p>
              */
             public Builder loadBalancers(java.util.List<LoadBalancers> loadBalancers) {
                 this.loadBalancers = loadBalancers;
@@ -2278,6 +2302,25 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The default reference currency for new model cards. Valid values: CNY and USD. This parameter only affects cards created after the setting is applied. This parameter is not returned when the currency cannot be determined.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CNY</p>
+             */
+            public Builder modelCardDefaultCurrency(String modelCardDefaultCurrency) {
+                this.modelCardDefaultCurrency = modelCardDefaultCurrency;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether dual-currency model card pricing is enabled in the current region. When this parameter is set to true, the unit price for new cards is displayed in the reference currency of the instance, and the currency can be modified.</p>
+             */
+            public Builder modelCardDualCurrencyPricingEnabled(Boolean modelCardDualCurrencyPricingEnabled) {
+                this.modelCardDualCurrencyPricingEnabled = modelCardDualCurrencyPricingEnabled;
+                return this;
+            }
+
+            /**
              * <p>The name of the gateway.</p>
              * 
              * <strong>example:</strong>
@@ -2289,7 +2332,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This field is returned only when a private endpoint is configured for the gateway.</p>
+             * <p>The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This parameter is returned only when a private endpoint is configured for the gateway.</p>
              */
             public Builder networkAccessConfig(NetworkAccessConfig networkAccessConfig) {
                 this.networkAccessConfig = networkAccessConfig;
@@ -2297,7 +2340,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether new network access changes can be submitted for the current region and instance. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored by using the original identity.</p>
+             * <p>Indicates whether new network access changes can be submitted for the current region and instance. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored to their original state.</p>
              */
             public Builder networkAccessMutationEnabled(Boolean networkAccessMutationEnabled) {
                 this.networkAccessMutationEnabled = networkAccessMutationEnabled;
@@ -2305,7 +2348,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The summary of the current or most recent network access change. This field is not returned if no changes have been executed.</p>
+             * <p>The summary of the current or most recent network access change. This parameter is not returned if no changes have been performed.</p>
              */
             public Builder networkAccessOperation(GatewayNetworkAccessOperation networkAccessOperation) {
                 this.networkAccessOperation = networkAccessOperation;
@@ -2313,7 +2356,7 @@ public class GetGatewayResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The PrivateLink information of the gateway, including the endpoint ID, access domain name, connection status, and zone information.</p>
+             * <p>The private connection information of the gateway, including the endpoint ID, access domain name, connection status, and zone information.</p>
              */
             public Builder privateLink(PrivateLink privateLink) {
                 this.privateLink = privateLink;
@@ -2353,7 +2396,7 @@ public class GetGatewayResponseBody extends TeaModel {
             /**
              * <p>The gateway specifications. Valid values:</p>
              * <ul>
-             * <li>apigw.small.x1: Small.</li>
+             * <li>apigw.small.x1: Small specifications.</li>
              * </ul>
              * 
              * <strong>example:</strong>

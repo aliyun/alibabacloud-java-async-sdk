@@ -485,7 +485,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @deprecated OpenAPI CreateConsumerAuthorizationRule is deprecated  * @param request  the request parameters of CreateConsumerAuthorizationRule  CreateConsumerAuthorizationRuleRequest
+     * @deprecated OpenAPI CreateConsumerAuthorizationRule is deprecated  * @description **[Deprecated]** This operation is deprecated. To create consumer authorization rules, use CreateConsumerAuthorizationRules (POST /v1/authorization-rules) instead. Move the consumerId from the original path to the authorizationRules array element in the request body, and specify the resourceType and resourceIdentifier for each authorized resource. Even if you create only one rule, you must pass an array containing a single element. After the rules are created, read the list of authorization rule IDs from data.consumerAuthorizationRuleIds.
+     * 
+     * @param request the request parameters of CreateConsumerAuthorizationRule  CreateConsumerAuthorizationRuleRequest
      * @return CreateConsumerAuthorizationRuleResponse
      */
     @Deprecated
@@ -2038,7 +2040,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated  * @param request  the request parameters of GetConsumerAuthorizationRule  GetConsumerAuthorizationRuleRequest
+     * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated  * @description **[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.
+     * 
+     * @param request the request parameters of GetConsumerAuthorizationRule  GetConsumerAuthorizationRuleRequest
      * @return GetConsumerAuthorizationRuleResponse
      */
     @Deprecated
@@ -2553,6 +2557,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetModelApiResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetModelConcurrencyLimit  GetModelConcurrencyLimitRequest
+     * @return GetModelConcurrencyLimitResponse
+     */
+    @Override
+    public CompletableFuture<GetModelConcurrencyLimitResponse> getModelConcurrencyLimit(GetModelConcurrencyLimitRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetModelConcurrencyLimit").setMethod(HttpMethod.GET).setPathRegex("/v1/gateways/{gatewayId}/model-concurrency/{modelId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetModelConcurrencyLimitResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetModelConcurrencyLimitResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3151,7 +3173,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated  * @param request  the request parameters of ListConsumerAuthorizationRules  ListConsumerAuthorizationRulesRequest
+     * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated  * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
+     * 
+     * @param request the request parameters of ListConsumerAuthorizationRules  ListConsumerAuthorizationRulesRequest
      * @return ListConsumerAuthorizationRulesResponse
      */
     @Deprecated
@@ -5236,6 +5260,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpdateModelApiResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateModelConcurrencyLimit  UpdateModelConcurrencyLimitRequest
+     * @return UpdateModelConcurrencyLimitResponse
+     */
+    @Override
+    public CompletableFuture<UpdateModelConcurrencyLimitResponse> updateModelConcurrencyLimit(UpdateModelConcurrencyLimitRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UpdateModelConcurrencyLimit").setMethod(HttpMethod.PUT).setPathRegex("/v1/gateways/{gatewayId}/model-concurrency/{modelId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateModelConcurrencyLimitResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateModelConcurrencyLimitResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

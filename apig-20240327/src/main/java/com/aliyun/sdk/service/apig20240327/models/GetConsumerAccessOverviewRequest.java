@@ -28,6 +28,10 @@ public class GetConsumerAccessOverviewRequest extends Request {
     private String gatewayId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("includeModelConcurrency")
+    private Boolean includeModelConcurrency;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("includeModelRpm")
     private Boolean includeModelRpm;
 
@@ -39,6 +43,7 @@ public class GetConsumerAccessOverviewRequest extends Request {
         super(builder);
         this.consumerId = builder.consumerId;
         this.gatewayId = builder.gatewayId;
+        this.includeModelConcurrency = builder.includeModelConcurrency;
         this.includeModelRpm = builder.includeModelRpm;
         this.includeModelTpm = builder.includeModelTpm;
     }
@@ -71,6 +76,13 @@ public class GetConsumerAccessOverviewRequest extends Request {
     }
 
     /**
+     * @return includeModelConcurrency
+     */
+    public Boolean getIncludeModelConcurrency() {
+        return this.includeModelConcurrency;
+    }
+
+    /**
      * @return includeModelRpm
      */
     public Boolean getIncludeModelRpm() {
@@ -87,6 +99,7 @@ public class GetConsumerAccessOverviewRequest extends Request {
     public static final class Builder extends Request.Builder<GetConsumerAccessOverviewRequest, Builder> {
         private String consumerId; 
         private String gatewayId; 
+        private Boolean includeModelConcurrency; 
         private Boolean includeModelRpm; 
         private Boolean includeModelTpm; 
 
@@ -98,6 +111,7 @@ public class GetConsumerAccessOverviewRequest extends Request {
             super(request);
             this.consumerId = request.consumerId;
             this.gatewayId = request.gatewayId;
+            this.includeModelConcurrency = request.includeModelConcurrency;
             this.includeModelRpm = request.includeModelRpm;
             this.includeModelTpm = request.includeModelTpm;
         } 
@@ -125,6 +139,18 @@ public class GetConsumerAccessOverviewRequest extends Request {
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("gatewayId", gatewayId);
             this.gatewayId = gatewayId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to query the model concurrency limits. Default value: false. When set to true, modelConcurrencyLimits is returned for dedicated instances.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder includeModelConcurrency(Boolean includeModelConcurrency) {
+            this.putQueryParameter("includeModelConcurrency", includeModelConcurrency);
+            this.includeModelConcurrency = includeModelConcurrency;
             return this;
         }
 

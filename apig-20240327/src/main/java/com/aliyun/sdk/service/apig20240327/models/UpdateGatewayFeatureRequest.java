@@ -99,7 +99,7 @@ public class UpdateGatewayFeatureRequest extends Request {
         }
 
         /**
-         * <p>The name of the attribute parameter.</p>
+         * <p>The name of the feature parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>enable-gzip</p>
