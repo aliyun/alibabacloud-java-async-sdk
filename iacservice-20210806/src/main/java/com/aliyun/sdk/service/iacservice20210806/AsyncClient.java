@@ -513,6 +513,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
+     * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.</p>
+     * 
+     * @param request the request parameters of GetStackTriggerResult  GetStackTriggerResultRequest
+     * @return GetStackTriggerResultResponse
+     */
+    CompletableFuture<GetStackTriggerResultResponse> getStackTriggerResult(GetStackTriggerResultRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Per-user call frequency: 100 calls per second.</p>
      * 
      * @param request the request parameters of GetTask  GetTaskRequest
@@ -817,6 +827,16 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return SetEncryptionConfigResponse
      */
     CompletableFuture<SetEncryptionConfigResponse> setEncryptionConfig(SetEncryptionConfigRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+     * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.</p>
+     * 
+     * @param request the request parameters of TriggerStack  TriggerStackRequest
+     * @return TriggerStackResponse
+     */
+    CompletableFuture<TriggerStackResponse> triggerStack(TriggerStackRequest request);
 
     /**
      * @param request the request parameters of TriggerStackExecution  TriggerStackExecutionRequest

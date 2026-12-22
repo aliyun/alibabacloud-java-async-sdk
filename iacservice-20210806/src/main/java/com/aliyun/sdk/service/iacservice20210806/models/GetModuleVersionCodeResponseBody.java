@@ -67,7 +67,7 @@ public class GetModuleVersionCodeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The temporary download URL for the specified template version archive.</p>
+         * <p>The temporary download URL for the archive of the specified template version.</p>
          * 
          * <strong>example:</strong>
          * <p>http:xx</p>
