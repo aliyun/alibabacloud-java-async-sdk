@@ -223,9 +223,6 @@ public class ListTagResourcesRequest extends Request {
          * <li>If you specify the ResourceId.N parameter, you can add up to 50 cluster IDs at a time.</li>
          * </ul>
          * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;pc-***************&quot;]</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
             this.putQueryParameter("ResourceId", resourceId);

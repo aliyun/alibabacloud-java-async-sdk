@@ -215,9 +215,6 @@ public class DeleteDBNodesRequest extends Request {
          * <p>You can call the <a href="https://help.aliyun.com/document_detail/185342.html">DescribeDBClusters</a> operation to query the details of all clusters under your account, including the node IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;pi-************&quot;]</p>
          */
         public Builder DBNodeId(java.util.List<String> DBNodeId) {
             this.putQueryParameter("DBNodeId", DBNodeId);

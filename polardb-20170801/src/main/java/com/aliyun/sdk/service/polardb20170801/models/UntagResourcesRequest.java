@@ -230,9 +230,6 @@ public class UntagResourcesRequest extends Request {
         /**
          * <p>The ID of the cluster.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;pc-***************&quot;]</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
             this.putQueryParameter("ResourceId", resourceId);
@@ -273,9 +270,6 @@ public class UntagResourcesRequest extends Request {
 
         /**
          * <p>The tag key.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;type&quot;]</p>
          */
         public Builder tagKey(java.util.List<String> tagKey) {
             this.putQueryParameter("TagKey", tagKey);

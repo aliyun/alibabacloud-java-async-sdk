@@ -194,9 +194,6 @@ public class TagResourcesRequest extends Request {
         /**
          * <p>The ID of the target cluster.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;pc-***************&quot;]</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
             this.putQueryParameter("ResourceId", resourceId);
