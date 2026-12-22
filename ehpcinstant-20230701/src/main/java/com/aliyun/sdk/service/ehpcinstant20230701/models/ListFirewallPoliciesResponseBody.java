@@ -125,7 +125,7 @@ public class ListFirewallPoliciesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -147,7 +147,7 @@ public class ListFirewallPoliciesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries that meet the current request conditions. This parameter is optional and is not returned by default.</p>
+         * <p>The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

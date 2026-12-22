@@ -117,7 +117,7 @@ public class ListSchedulingPoliciesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -139,7 +139,7 @@ public class ListSchedulingPoliciesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of scheduling policies.</p>
+         * <p>The scheduling policies.</p>
          */
         public Builder schedulingPolicies(java.util.List<SchedulingPolicies> schedulingPolicies) {
             this.schedulingPolicies = schedulingPolicies;
@@ -147,7 +147,7 @@ public class ListSchedulingPoliciesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.</p>
+         * <p>The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -240,7 +240,7 @@ public class ListSchedulingPoliciesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the scheduling policy.</p>
+             * <p>The scheduling policy name.</p>
              * 
              * <strong>example:</strong>
              * <p>policy1</p>

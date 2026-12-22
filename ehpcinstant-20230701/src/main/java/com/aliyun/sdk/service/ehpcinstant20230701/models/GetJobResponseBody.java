@@ -1884,6 +1884,9 @@ public class GetJobResponseBody extends TeaModel {
      * <p>GetJobResponseBody</p>
      */
     public static class TaskSpec extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("DatasetIds")
+        private java.util.List<String> datasetIds;
+
         @com.aliyun.core.annotation.NameInMap("Resource")
         private Resource resource;
 
@@ -1897,6 +1900,7 @@ public class GetJobResponseBody extends TeaModel {
         private java.util.List<VolumeMount> volumeMount;
 
         private TaskSpec(Builder builder) {
+            this.datasetIds = builder.datasetIds;
             this.resource = builder.resource;
             this.retryPolicy = builder.retryPolicy;
             this.taskExecutor = builder.taskExecutor;
@@ -1909,6 +1913,13 @@ public class GetJobResponseBody extends TeaModel {
 
         public static TaskSpec create() {
             return builder().build();
+        }
+
+        /**
+         * @return datasetIds
+         */
+        public java.util.List<String> getDatasetIds() {
+            return this.datasetIds;
         }
 
         /**
@@ -1940,6 +1951,7 @@ public class GetJobResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private java.util.List<String> datasetIds; 
             private Resource resource; 
             private RetryPolicy retryPolicy; 
             private java.util.List<TaskExecutor> taskExecutor; 
@@ -1949,11 +1961,20 @@ public class GetJobResponseBody extends TeaModel {
             } 
 
             private Builder(TaskSpec model) {
+                this.datasetIds = model.datasetIds;
                 this.resource = model.resource;
                 this.retryPolicy = model.retryPolicy;
                 this.taskExecutor = model.taskExecutor;
                 this.volumeMount = model.volumeMount;
             } 
+
+            /**
+             * <p>The list of dataset IDs.</p>
+             */
+            public Builder datasetIds(java.util.List<String> datasetIds) {
+                this.datasetIds = datasetIds;
+                return this;
+            }
 
             /**
              * <p>The resource information.</p>

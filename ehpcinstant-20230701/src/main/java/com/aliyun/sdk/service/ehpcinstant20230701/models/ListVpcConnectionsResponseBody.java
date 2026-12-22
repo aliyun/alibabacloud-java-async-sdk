@@ -117,7 +117,7 @@ public class ListVpcConnectionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -139,7 +139,7 @@ public class ListVpcConnectionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.</p>
+         * <p>The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -456,7 +456,7 @@ public class ListVpcConnectionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the network connection was created.</p>
+             * <p>The creation time of the network connection.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-25 16:25:31</p>
@@ -467,7 +467,7 @@ public class ListVpcConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network connection description.</p>
+             * <p>The description of the network connection.</p>
              * 
              * <strong>example:</strong>
              * <p>connection1</p>
@@ -486,7 +486,7 @@ public class ListVpcConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network connection name.</p>
+             * <p>The name of the network connection.</p>
              * 
              * <strong>example:</strong>
              * <p>vpcconnection</p>
@@ -497,7 +497,7 @@ public class ListVpcConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network connection status.</p>
+             * <p>The status of the network connection.</p>
              * 
              * <strong>example:</strong>
              * <p>Available</p>
@@ -508,7 +508,7 @@ public class ListVpcConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the network connection was updated.</p>
+             * <p>The update time of the network connection.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-25 16:25:31</p>
@@ -527,7 +527,7 @@ public class ListVpcConnectionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network connection ID.</p>
+             * <p>The ID of the network connection.</p>
              * 
              * <strong>example:</strong>
              * <p>vc-xxx</p>

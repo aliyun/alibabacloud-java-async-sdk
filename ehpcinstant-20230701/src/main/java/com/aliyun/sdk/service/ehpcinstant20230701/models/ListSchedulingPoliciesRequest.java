@@ -73,7 +73,7 @@ public class ListSchedulingPoliciesRequest extends Request {
         } 
 
         /**
-         * <p>The page number.</p>
+         * <p>The page number for a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -85,7 +85,7 @@ public class ListSchedulingPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Maximum value: 100. Default value: 10.</p>
+         * <p>The number of entries to return on each page in a paging query. Maximum value: 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

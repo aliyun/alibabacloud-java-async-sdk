@@ -97,7 +97,7 @@ public class ListVpcConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Default value: 1.</p>
+         * <p>The current page number. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -109,7 +109,7 @@ public class ListVpcConnectionsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.</p>
+         * <p>The number of entries per page for a paging query. Valid values: 1 to 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

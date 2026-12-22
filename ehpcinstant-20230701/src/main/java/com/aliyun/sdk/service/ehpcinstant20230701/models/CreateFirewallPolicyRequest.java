@@ -99,7 +99,7 @@ public class CreateFirewallPolicyRequest extends Request {
         }
 
         /**
-         * <p>The array of firewall rules.</p>
+         * <p>The firewall rules.</p>
          */
         public Builder firewallRules(java.util.List<FirewallRules> firewallRules) {
             String firewallRulesShrink = shrink(firewallRules, "FirewallRules", "json");
@@ -109,7 +109,7 @@ public class CreateFirewallPolicyRequest extends Request {
         }
 
         /**
-         * <p>The firewall Policy Name.</p>
+         * <p>The firewall policy name.</p>
          * 
          * <strong>example:</strong>
          * <p>firewall1</p>
@@ -217,7 +217,7 @@ public class CreateFirewallPolicyRequest extends Request {
             }
 
             /**
-             * <p>The network layer or transport layer protocol.</p>
+             * <p>The network or transport layer protocol.</p>
              * 
              * <strong>example:</strong>
              * <p>TCP</p>
