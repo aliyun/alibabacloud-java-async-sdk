@@ -72,22 +72,7 @@ public final class DefaultAsyncClient implements AsyncClient {
             new TeaPair("cn-zhangjiakou-na62-a01", "emr.aliyuncs.com"),
             new TeaPair("cn-zhengzhou-nebula-1", "emr.aliyuncs.com"),
             new TeaPair("eu-west-1-oxs", "emr.aliyuncs.com"),
-            new TeaPair("rus-west-1-pop", "emr.aliyuncs.com"),
-            new TeaPair("us-east-1", "emr.us-east-1.aliyuncs.com"),
-            new TeaPair("me-east-1", "emr.me-east-1.aliyuncs.com"),
-            new TeaPair("me-central-1", "emr.me-central-1.aliyuncs.com"),
-            new TeaPair("eu-west-1", "emr.eu-west-1.aliyuncs.com"),
-            new TeaPair("eu-central-1", "emr.eu-central-1.aliyuncs.com"),
-            new TeaPair("cn-zhangjiakou", "emr.cn-zhangjiakou.aliyuncs.com"),
-            new TeaPair("cn-wulanchabu", "emr.cn-wulanchabu.aliyuncs.com"),
-            new TeaPair("cn-qingdao", "emr.cn-qingdao.aliyuncs.com"),
-            new TeaPair("cn-huhehaote", "emr.cn-huhehaote.aliyuncs.com"),
-            new TeaPair("cn-hongkong", "emr.cn-hongkong.aliyuncs.com"),
-            new TeaPair("cn-heyuan-acdr-1", "emr.cn-heyuan-acdr-1.aliyuncs.com"),
-            new TeaPair("cn-chengdu", "emr.cn-chengdu.aliyuncs.com"),
-            new TeaPair("ap-southeast-5", "emr.ap-southeast-5.aliyuncs.com"),
-            new TeaPair("ap-southeast-3", "emr.ap-southeast-3.aliyuncs.com"),
-            new TeaPair("ap-northeast-1", "emr.ap-northeast-1.aliyuncs.com")
+            new TeaPair("rus-west-1-pop", "emr.aliyuncs.com")
         );
         this.REQUEST = TeaRequest.create().setProduct(product).setEndpointRule(endpointRule).setEndpointMap(endpointMap).setVersion(version);
     }
@@ -174,7 +159,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to create multiple users at a time.</p>
+     * <p>Creates users in a batch.</p>
      * 
      * @param request the request parameters of CreateUsers  CreateUsersRequest
      * @return CreateUsersResponse
@@ -342,7 +327,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>查询应用详情。</p>
+     * <p>Queries the details of an application.</p>
      * 
      * @param request the request parameters of GetApplication  GetApplicationRequest
      * @return GetApplicationResponse
@@ -498,7 +483,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>List Doctor HBase Regions</p>
+     * <p>list Doctor HBaseRegions</p>
      * 
      * @param request the request parameters of GetDoctorHBaseRegion  GetDoctorHBaseRegionRequest
      * @return GetDoctorHBaseRegionResponse
@@ -687,7 +672,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>get specify component\&quot;s report analysis by EMR Doctor</p>
+     * <p>get specify component\&quot;s report analysis by emr doctor</p>
      * 
      * @param request the request parameters of GetDoctorReportComponentSummary  GetDoctorReportComponentSummaryRequest
      * @return GetDoctorReportComponentSummaryResponse
@@ -726,7 +711,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>获取节点组详情。</p>
+     * <p>Retrieves the details of a node group.</p>
      * 
      * @param request the request parameters of GetNodeGroup  GetNodeGroupRequest
      * @return GetNodeGroupResponse
@@ -819,7 +804,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>查询应用配置。</p>
+     * <p>Queries application configurations.</p>
      * 
      * @param request the request parameters of ListApplicationConfigs  ListApplicationConfigsRequest
      * @return ListApplicationConfigsResponse
@@ -1014,7 +999,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>list Doctor HDFSNodes</p>
+     * <p>Queries the analysis results for HDFS directories.</p>
      * 
      * @param request the request parameters of ListDoctorHDFSDirectories  ListDoctorHDFSDirectoriesRequest
      * @return ListDoctorHDFSDirectoriesResponse
@@ -1214,8 +1199,26 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ListOperations  ListOperationsRequest
+     * @return ListOperationsResponse
+     */
+    @Override
+    public CompletableFuture<ListOperationsResponse> listOperations(ListOperationsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ListOperations").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListOperationsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListOperationsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <p>查询主版本。</p>
+     * <p>Queries release versions.</p>
      * 
      * @param request the request parameters of ListReleaseVersions  ListReleaseVersionsRequest
      * @return ListReleaseVersionsResponse
@@ -1272,7 +1275,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries a user.</p>
+     * <p>Queries users.</p>
      * 
      * @param request the request parameters of ListUsers  ListUsersRequest
      * @return ListUsersResponse
@@ -1293,7 +1296,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to configure auto scaling policies.</p>
+     * <p>Configures an Auto Scaling policy.</p>
      * 
      * @param request the request parameters of PutAutoScalingPolicy  PutAutoScalingPolicyRequest
      * @return PutAutoScalingPolicyResponse
@@ -1386,7 +1389,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>RunCluster is an upgraded version of CreateCluster. RunCluster uses HTTPS POST requests and supports more parameters. Complex parameters, such as parameters of the object and array types, are in the JSON format and are more friendly for users who use CLI.</p>
+     * <p>RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.</p>
      * 
      * @param request the request parameters of RunCluster  RunClusterRequest
      * @return RunClusterResponse
@@ -1443,7 +1446,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>修改集群模板</p>
+     * <p>Modifies a cluster template.</p>
      * 
      * @param request the request parameters of UpdateApiTemplate  UpdateApiTemplateRequest
      * @return UpdateApiTemplateResponse
@@ -1499,6 +1502,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Make sure that you are familiar with the billing methods and <a href="https://help.aliyun.com/document_detail/447478.html">pricing</a> of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.</p>
+     * 
      * @param request the request parameters of UpdateClusterAutoRenew  UpdateClusterAutoRenewRequest
      * @return UpdateClusterAutoRenewResponse
      */

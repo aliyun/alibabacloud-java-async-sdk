@@ -204,7 +204,7 @@ public class ListInstanceTypesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of cluster.</p>
+         * <p>The cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c-b933c5aac8fe****</p>
@@ -216,7 +216,7 @@ public class ListInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>Cluster type.</p>
+         * <p>The cluster type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -229,7 +229,7 @@ public class ListInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>Deployment mode.</p>
+         * <p>The deployment mode.</p>
          * 
          * <strong>example:</strong>
          * <p>HA</p>
@@ -241,7 +241,7 @@ public class ListInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>Instance Type</p>
+         * <p>The instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.g6.xlarge</p>
@@ -253,7 +253,7 @@ public class ListInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>Whether to change the configuration.</p>
+         * <p>Specifies whether to change the specifications.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -265,7 +265,7 @@ public class ListInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>Node group ID.</p>
+         * <p>The node group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>G-F06C4B47966A****</p>
@@ -277,7 +277,7 @@ public class ListInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>Node group type.</p>
+         * <p>The node group type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -290,7 +290,7 @@ public class ListInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>Payment type.</p>
+         * <p>The billing method.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -303,7 +303,7 @@ public class ListInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region in which you want to create the instance.</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -316,10 +316,10 @@ public class ListInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>EMR distribution.</p>
+         * <p>The EMR release version.</p>
          * 
          * <strong>example:</strong>
-         * <p>EMR-5.8.0</p>
+         * <p>Released version EMR-5.8.0</p>
          */
         public Builder releaseVersion(String releaseVersion) {
             this.putQueryParameter("ReleaseVersion", releaseVersion);
@@ -328,7 +328,7 @@ public class ListInstanceTypesRequest extends Request {
         }
 
         /**
-         * <p>Availability Zone ID</p>
+         * <p>The zone ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

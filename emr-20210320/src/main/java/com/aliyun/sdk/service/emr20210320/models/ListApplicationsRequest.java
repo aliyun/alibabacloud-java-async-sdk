@@ -117,10 +117,10 @@ public class ListApplicationsRequest extends Request {
         } 
 
         /**
-         * <p>The application names.</p>
+         * <p>The list of application names.</p>
          * 
          * <strong>example:</strong>
-         * <p>c-b933c5aac8fe****</p>
+         * <p>[&quot;HDFS&quot;]</p>
          */
         public Builder applicationNames(java.util.List<String> applicationNames) {
             this.putQueryParameter("ApplicationNames", applicationNames);
@@ -142,7 +142,7 @@ public class ListApplicationsRequest extends Request {
         }
 
         /**
-         * <p>The total number of pages.</p>
+         * <p>The maximum number of results to return.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -154,7 +154,7 @@ public class ListApplicationsRequest extends Request {
         }
 
         /**
-         * <p>The page number of the next page returned.</p>
+         * <p>The next token.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

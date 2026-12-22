@@ -301,7 +301,10 @@ public class AckConfig extends TeaModel {
         } 
 
         /**
-         * <p>ack集群id</p>
+         * <p>The ACK cluster ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c82e6987e2961451182edacd74faf****</p>
          */
         public Builder ackInstanceId(String ackInstanceId) {
             this.ackInstanceId = ackInstanceId;
@@ -309,7 +312,7 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * CustomAnnotations.
+         * <p>annotations</p>
          */
         public Builder customAnnotations(java.util.List<Tag> customAnnotations) {
             this.customAnnotations = customAnnotations;
@@ -317,7 +320,7 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * CustomLabels.
+         * <p>label</p>
          */
         public Builder customLabels(java.util.List<Tag> customLabels) {
             this.customLabels = customLabels;
@@ -325,7 +328,10 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * DataDiskSize.
+         * <p>The cloud disk size.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder dataDiskSize(Integer dataDiskSize) {
             this.dataDiskSize = dataDiskSize;
@@ -333,7 +339,10 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * DataDiskStorageClass.
+         * <p>The storage class.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>alicloud-disk-essd</p>
          */
         public Builder dataDiskStorageClass(String dataDiskStorageClass) {
             this.dataDiskStorageClass = dataDiskStorageClass;
@@ -341,7 +350,10 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * <p>Pod的CPU限制值。</p>
+         * <p>The CPU limit for the pod.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder limitCpu(Float limitCpu) {
             this.limitCpu = limitCpu;
@@ -349,7 +361,10 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * <p>Pod的内存限制值。</p>
+         * <p>The memory limit for the pod.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
          */
         public Builder limitMemory(Float limitMemory) {
             this.limitMemory = limitMemory;
@@ -357,7 +372,7 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * MountHostCgroup.
+         * <p>Specifies whether to mount the host cgroup.</p>
          */
         public Builder mountHostCgroup(Boolean mountHostCgroup) {
             this.mountHostCgroup = mountHostCgroup;
@@ -365,7 +380,10 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * <p>ack 命名空间</p>
+         * <p>The ACK namespace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -373,7 +391,23 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * NodeAffinity.
+         * <p>The node affinity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>requiredDuringSchedulingIgnoredDuringExecution:
+         *   nodeSelectorTerms:</p>
+         * <ul>
+         * <li>matchExpressions:<ul>
+         * <li>key: disktype
+         * operator: In
+         * values:<ul>
+         * <li>ssd</li>
+         * <li>nvme</li>
+         * </ul>
+         * </li>
+         * </ul>
+         * </li>
+         * </ul>
          */
         public Builder nodeAffinity(String nodeAffinity) {
             this.nodeAffinity = nodeAffinity;
@@ -381,7 +415,7 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * <p>ack的节点标签限制</p>
+         * <p>The node selectors for ACK.</p>
          */
         public Builder nodeSelectors(java.util.List<Tag> nodeSelectors) {
             this.nodeSelectors = nodeSelectors;
@@ -389,7 +423,23 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * PodAffinity.
+         * <p>The pod affinity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>requiredDuringSchedulingIgnoredDuringExecution:</p>
+         * <ul>
+         * <li>labelSelector:
+         *   matchExpressions:<ul>
+         * <li>key: app
+         * operator: In
+         * values:<ul>
+         * <li>nginx
+         * topologyKey: kubernetes.io/hostname</li>
+         * </ul>
+         * </li>
+         * </ul>
+         * </li>
+         * </ul>
          */
         public Builder podAffinity(String podAffinity) {
             this.podAffinity = podAffinity;
@@ -397,7 +447,23 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * PodAntiAffinity.
+         * <p>The pod anti-affinity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>requiredDuringSchedulingIgnoredDuringExecution:</p>
+         * <ul>
+         * <li>labelSelector:
+         *   matchExpressions:<ul>
+         * <li>key: app
+         * operator: In
+         * values:<ul>
+         * <li>nginx
+         * topologyKey: kubernetes.io/hostname</li>
+         * </ul>
+         * </li>
+         * </ul>
+         * </li>
+         * </ul>
          */
         public Builder podAntiAffinity(String podAntiAffinity) {
             this.podAntiAffinity = podAntiAffinity;
@@ -405,7 +471,7 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * PreStartCommand.
+         * <p>The pre-start command.</p>
          */
         public Builder preStartCommand(java.util.List<String> preStartCommand) {
             this.preStartCommand = preStartCommand;
@@ -413,7 +479,7 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * Pvcs.
+         * <p>The cloud storage claims.</p>
          */
         public Builder pvcs(java.util.List<Pvcs> pvcs) {
             this.pvcs = pvcs;
@@ -421,7 +487,10 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * <p>Pod的CPU请求值</p>
+         * <p>The CPU request for the pod.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder requestCpu(Float requestCpu) {
             this.requestCpu = requestCpu;
@@ -429,7 +498,10 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * <p>Pod的内存请求值。</p>
+         * <p>The memory request for the pod.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
          */
         public Builder requestMemory(Float requestMemory) {
             this.requestMemory = requestMemory;
@@ -437,7 +509,7 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * <p>ack的节点污点容忍</p>
+         * <p>The taint tolerations for ACK nodes.</p>
          */
         public Builder tolerations(java.util.List<Toleration> tolerations) {
             this.tolerations = tolerations;
@@ -445,7 +517,7 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * VolumeMounts.
+         * <p>The volume mounts.</p>
          */
         public Builder volumeMounts(java.util.List<VolumeMounts> volumeMounts) {
             this.volumeMounts = volumeMounts;
@@ -453,7 +525,7 @@ public class AckConfig extends TeaModel {
         }
 
         /**
-         * Volumes.
+         * <p>The volume definitions.</p>
          */
         public Builder volumes(java.util.List<Volumes> volumes) {
             this.volumes = volumes;
@@ -545,7 +617,10 @@ public class AckConfig extends TeaModel {
             } 
 
             /**
-             * DataDiskSize.
+             * <p>The cloud disk size.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
              */
             public Builder dataDiskSize(Long dataDiskSize) {
                 this.dataDiskSize = dataDiskSize;
@@ -553,7 +628,10 @@ public class AckConfig extends TeaModel {
             }
 
             /**
-             * DataDiskStorageClass.
+             * <p>The storage class.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>alicloud-disk-essd</p>
              */
             public Builder dataDiskStorageClass(String dataDiskStorageClass) {
                 this.dataDiskStorageClass = dataDiskStorageClass;
@@ -561,7 +639,10 @@ public class AckConfig extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The PVC name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>disk-essd</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -569,7 +650,10 @@ public class AckConfig extends TeaModel {
             }
 
             /**
-             * Path.
+             * <p>The mount path.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/data</p>
              */
             public Builder path(String path) {
                 this.path = path;
@@ -636,7 +720,10 @@ public class AckConfig extends TeaModel {
             } 
 
             /**
-             * Name.
+             * <p>The volume name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>host-cgroup-root</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -644,7 +731,10 @@ public class AckConfig extends TeaModel {
             }
 
             /**
-             * Path.
+             * <p>The mount path in the container.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/sys/fs/cgroup/cpu,cpuacct</p>
              */
             public Builder path(String path) {
                 this.path = path;
@@ -724,7 +814,10 @@ public class AckConfig extends TeaModel {
             } 
 
             /**
-             * Name.
+             * <p>The volume name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>host-cgroup-root</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -732,7 +825,10 @@ public class AckConfig extends TeaModel {
             }
 
             /**
-             * Path.
+             * <p>The source path.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/sys/fs/cgroup/cpu,cpuacct/offline.slice</p>
              */
             public Builder path(String path) {
                 this.path = path;
@@ -740,7 +836,10 @@ public class AckConfig extends TeaModel {
             }
 
             /**
-             * Type.
+             * <p>type</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Directory</p>
              */
             public Builder type(String type) {
                 this.type = type;

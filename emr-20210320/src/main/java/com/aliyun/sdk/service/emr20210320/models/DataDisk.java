@@ -95,7 +95,13 @@ public class DataDisk extends TeaModel {
         } 
 
         /**
-         * <p>磁盘类型。</p>
+         * <p>The disk category. Valid values:</p>
+         * <ul>
+         * <li>cloud_efficiency: ultra disk.</li>
+         * <li>cloud_ssd: standard SSD.</li>
+         * <li>cloud_essd: ESSD.</li>
+         * <li>cloud: basic disk.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -107,7 +113,7 @@ public class DataDisk extends TeaModel {
         }
 
         /**
-         * <p>每个节点磁盘数量。</p>
+         * <p>The number of disks.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -118,14 +124,14 @@ public class DataDisk extends TeaModel {
         }
 
         /**
-         * <p>创建ESSD云盘作为数据盘使用时，设置云盘的性能等级。取值范围：</p>
+         * <p>The Settings for the performance level (PL) of the ESSD when it is used as a data cloud disk. Unlike a standard SSD, an ESSD allows you to specify different performance levels. Valid values:</p>
          * <ul>
-         * <li>PL0：单盘最高随机读写IOPS 1万。</li>
-         * <li>PL1（默认）：单盘最高随机读写IOPS 5万。</li>
-         * <li>PL2：单盘最高随机读写IOPS 10万。</li>
-         * <li>PL3：单盘最高随机读写IOPS 100万。</li>
+         * <li>PL0: Up to 10,000 random read/write IOPS per disk.</li>
+         * <li>PL1: Up to 50,000 random read/write IOPS per disk.</li>
+         * <li>PL2: Up to 100,000 random read/write IOPS per disk.</li>
+         * <li>PL3: Up to 1,000,000 random read/write IOPS per disk.</li>
          * </ul>
-         * <p>默认值：PL1。</p>
+         * <p>Default value: PL1.</p>
          * 
          * <strong>example:</strong>
          * <p>PL1</p>
@@ -136,7 +142,7 @@ public class DataDisk extends TeaModel {
         }
 
         /**
-         * <p>单位GB。</p>
+         * <p>The disk size, in GB.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

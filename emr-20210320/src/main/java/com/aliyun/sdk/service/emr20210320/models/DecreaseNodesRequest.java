@@ -146,7 +146,10 @@ public class DecreaseNodesRequest extends Request {
         } 
 
         /**
-         * <p>The cooldown interval between two batches.</p>
+         * <p>The cooldown time between batches.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder batchInterval(Integer batchInterval) {
             this.putQueryParameter("BatchInterval", batchInterval);
@@ -155,7 +158,10 @@ public class DecreaseNodesRequest extends Request {
         }
 
         /**
-         * <p>The number of nodes to be removed in a single batch.</p>
+         * <p>The number of nodes to take offline concurrently per batch.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder batchSize(Integer batchSize) {
             this.putQueryParameter("BatchSize", batchSize);
@@ -177,7 +183,7 @@ public class DecreaseNodesRequest extends Request {
         }
 
         /**
-         * <p>The number of nodes to scale out. The number of nodes to be scaled out. The value should be less than the number of surviving nodes in the current node group.</p>
+         * <p>The number of nodes to scale in. The value must be less than the number of active nodes in the current node group.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -189,7 +195,7 @@ public class DecreaseNodesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the node group.</p>
+         * <p>The node group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -202,7 +208,7 @@ public class DecreaseNodesRequest extends Request {
         }
 
         /**
-         * <p>The array of node IDs. Valid values of array element N: 1 to 500.</p>
+         * <p>The array of node IDs. Valid values for N: 1 to 500.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;i-bp1cudc25w2bfwl5****&quot;]</p>
@@ -214,7 +220,7 @@ public class DecreaseNodesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region in which you want to create the instance.</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

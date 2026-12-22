@@ -68,7 +68,7 @@ public class UpdateClusterAutoRenewResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>请求ID。</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>9E3A7161-EB7B-172B-8D18-FFB06BA3896A</p>
@@ -79,7 +79,10 @@ public class UpdateClusterAutoRenewResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

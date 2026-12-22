@@ -82,7 +82,10 @@ public class UpdateSpecNodeGroup extends TeaModel {
         } 
 
         /**
-         * ModifyType.
+         * <p>The specification change type for node group instances. Valid values: UPGRADE (upgrade) and DOWNGRADE (downgrade).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UPGRADE</p>
          */
         public Builder modifyType(String modifyType) {
             this.modifyType = modifyType;
@@ -90,7 +93,7 @@ public class UpdateSpecNodeGroup extends TeaModel {
         }
 
         /**
-         * <p>新实例类型。</p>
+         * <p>The new instance type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +105,7 @@ public class UpdateSpecNodeGroup extends TeaModel {
         }
 
         /**
-         * <p>节点组ID。</p>
+         * <p>The node group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

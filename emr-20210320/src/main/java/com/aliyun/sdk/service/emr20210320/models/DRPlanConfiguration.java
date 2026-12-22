@@ -297,7 +297,7 @@ public class DRPlanConfiguration extends TeaModel {
         } 
 
         /**
-         * ApplicationConfigs.
+         * <p>The application configuration items.</p>
          */
         public Builder applicationConfigs(java.util.List<ApplicationConfig> applicationConfigs) {
             this.applicationConfigs = applicationConfigs;
@@ -305,6 +305,7 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The list of cluster applications.</p>
          * <p>This parameter is required.</p>
          */
         public Builder applications(java.util.List<Application> applications) {
@@ -313,7 +314,7 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
-         * BootstrapScripts.
+         * <p>The list of bootstrap scripts.</p>
          */
         public Builder bootstrapScripts(java.util.List<Script> bootstrapScripts) {
             this.bootstrapScripts = bootstrapScripts;
@@ -321,7 +322,11 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The name of the disaster recovery cluster.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dr-cluster-1</p>
          */
         public Builder clusterName(String clusterName) {
             this.clusterName = clusterName;
@@ -329,7 +334,11 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The cluster type.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DATALAKE</p>
          */
         public Builder clusterType(String clusterType) {
             this.clusterType = clusterType;
@@ -337,7 +346,7 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
-         * DeletionProtection.
+         * <p>Specifies whether to enable deletion protection for the cluster.</p>
          */
         public Builder deletionProtection(Boolean deletionProtection) {
             this.deletionProtection = deletionProtection;
@@ -345,7 +354,10 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
-         * DeployMode.
+         * <p>The deployment mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NORMAL</p>
          */
         public Builder deployMode(String deployMode) {
             this.deployMode = deployMode;
@@ -353,7 +365,10 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
-         * Description.
+         * <p>The cluster description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Big data ETL cluster</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -361,7 +376,10 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
-         * LogCollectStrategy.
+         * <p>The log collection switch policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;open&quot;:[&quot;all&quot;],&quot;close&quot;:[]}</p>
          */
         public Builder logCollectStrategy(String logCollectStrategy) {
             this.logCollectStrategy = logCollectStrategy;
@@ -369,7 +387,7 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
-         * ManagedScalingPolicy.
+         * <p>The managed elastic scaling policy configuration.</p>
          */
         public Builder managedScalingPolicy(ManagedScalingPolicy managedScalingPolicy) {
             this.managedScalingPolicy = managedScalingPolicy;
@@ -377,6 +395,7 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The node attributes.</p>
          * <p>This parameter is required.</p>
          */
         public Builder nodeAttributes(NodeAttributes nodeAttributes) {
@@ -385,6 +404,7 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The node group configurations.</p>
          * <p>This parameter is required.</p>
          */
         public Builder nodeGroups(java.util.List<NodeGroupConfig> nodeGroups) {
@@ -393,7 +413,11 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The billing method.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PayAsYouGo</p>
          */
         public Builder paymentType(String paymentType) {
             this.paymentType = paymentType;
@@ -401,7 +425,11 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;
@@ -409,7 +437,11 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The EMR release version.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EMR-5.19.0</p>
          */
         public Builder releaseVersion(String releaseVersion) {
             this.releaseVersion = releaseVersion;
@@ -417,7 +449,10 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The ID of the enterprise resource group to which the cluster belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acfmzabjyop****</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.resourceGroupId = resourceGroupId;
@@ -425,7 +460,11 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
+         * <p>The Kerberos security pattern.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NORMAL</p>
          */
         public Builder securityMode(String securityMode) {
             this.securityMode = securityMode;
@@ -433,7 +472,7 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
-         * SubscriptionConfig.
+         * <p>The subscription configuration, which takes effect when PaymentType is set to Subscription.</p>
          */
         public Builder subscriptionConfig(SubscriptionConfig subscriptionConfig) {
             this.subscriptionConfig = subscriptionConfig;
@@ -441,7 +480,7 @@ public class DRPlanConfiguration extends TeaModel {
         }
 
         /**
-         * Tags.
+         * <p>The list of tags.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.tags = tags;
@@ -494,7 +533,7 @@ public class DRPlanConfiguration extends TeaModel {
             } 
 
             /**
-             * Constraints.
+             * <p>The minimum and maximum node count constraints for the managed scaling policy.</p>
              */
             public Builder constraints(ManagedScalingConstraints constraints) {
                 this.constraints = constraints;
@@ -562,7 +601,7 @@ public class DRPlanConfiguration extends TeaModel {
             } 
 
             /**
-             * <p>标签键。必填参数，不允许为空字符串。最多支持128个字符，不能以aliyun和acs:开头，不能包含http://或https://。</p>
+             * <p>The tag key. This parameter is required and cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:, or contain http:// or https://.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -574,7 +613,7 @@ public class DRPlanConfiguration extends TeaModel {
             }
 
             /**
-             * <p>标签值。非必填，可以为空字符串。最多支持128个字符，不能以acs:开头，不能包含http://或者https://。</p>
+             * <p>The tag value. This parameter is optional and can be an empty string. It can be up to 128 characters in length, and cannot start with acs: or contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>IT</p>

@@ -145,7 +145,10 @@ public class ScalingPolicy extends TeaModel {
         } 
 
         /**
-         * ClusterId.
+         * <p>The cluster ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c-b933c5aac8fe****</p>
          */
         public Builder clusterId(String clusterId) {
             this.clusterId = clusterId;
@@ -153,7 +156,7 @@ public class ScalingPolicy extends TeaModel {
         }
 
         /**
-         * Constraints.
+         * <p>The constraints on the minimum and maximum number of nodes in the node group.</p>
          */
         public Builder constraints(ManagedScalingConstraints constraints) {
             this.constraints = constraints;
@@ -161,7 +164,7 @@ public class ScalingPolicy extends TeaModel {
         }
 
         /**
-         * Disabled.
+         * <p>Specifies whether it is enabled.</p>
          */
         public Builder disabled(Boolean disabled) {
             this.disabled = disabled;
@@ -169,7 +172,10 @@ public class ScalingPolicy extends TeaModel {
         }
 
         /**
-         * NodeGroupId.
+         * <p>The node group ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ng-869471354ecd****</p>
          */
         public Builder nodeGroupId(String nodeGroupId) {
             this.nodeGroupId = nodeGroupId;
@@ -177,7 +183,10 @@ public class ScalingPolicy extends TeaModel {
         }
 
         /**
-         * NodeGroupName.
+         * <p>The node group name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>core-1</p>
          */
         public Builder nodeGroupName(String nodeGroupName) {
             this.nodeGroupName = nodeGroupName;
@@ -185,7 +194,10 @@ public class ScalingPolicy extends TeaModel {
         }
 
         /**
-         * ScalingPolicyId.
+         * <p>The elastic scaling policy ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>asp-asduwe23znl***</p>
          */
         public Builder scalingPolicyId(String scalingPolicyId) {
             this.scalingPolicyId = scalingPolicyId;
@@ -193,7 +205,10 @@ public class ScalingPolicy extends TeaModel {
         }
 
         /**
-         * ScalingPolicyType.
+         * <p>The elastic scaling type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AUTO / MANAGED</p>
          */
         public Builder scalingPolicyType(String scalingPolicyType) {
             this.scalingPolicyType = scalingPolicyType;
@@ -201,7 +216,7 @@ public class ScalingPolicy extends TeaModel {
         }
 
         /**
-         * ScalingRules.
+         * <p>The elastic scaling rules.</p>
          */
         public Builder scalingRules(java.util.List<ScalingRule> scalingRules) {
             this.scalingRules = scalingRules;

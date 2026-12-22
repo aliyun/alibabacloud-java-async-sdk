@@ -106,7 +106,10 @@ public class CostInstanceType extends TeaModel {
         } 
 
         /**
-         * <p>CPU核数。</p>
+         * <p>The number of CPU cores.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>16</p>
          */
         public Builder cpu(Integer cpu) {
             this.cpu = cpu;
@@ -114,7 +117,7 @@ public class CostInstanceType extends TeaModel {
         }
 
         /**
-         * <p>数据盘列表。</p>
+         * <p>The list of data cloud disks.</p>
          */
         public Builder dataDisks(java.util.List<DataDisk> dataDisks) {
             this.dataDisks = dataDisks;
@@ -122,7 +125,7 @@ public class CostInstanceType extends TeaModel {
         }
 
         /**
-         * <p>实例类型列表。</p>
+         * <p>The list of instance types.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;ecs.g6.4xlarge&quot;]</p>
@@ -133,7 +136,10 @@ public class CostInstanceType extends TeaModel {
         }
 
         /**
-         * <p>内存大小。</p>
+         * <p>The memory size.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>64</p>
          */
         public Builder memory(Integer memory) {
             this.memory = memory;
@@ -141,7 +147,7 @@ public class CostInstanceType extends TeaModel {
         }
 
         /**
-         * <p>系统盘信息。</p>
+         * <p>The system cloud disk information.</p>
          */
         public Builder systemDisk(SystemDisk systemDisk) {
             this.systemDisk = systemDisk;

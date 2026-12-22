@@ -93,7 +93,10 @@ public class Toleration extends TeaModel {
         } 
 
         /**
-         * Effect.
+         * <p>The node taint effect to tolerate. For example, NoSchedule indicates that new pods that do not tolerate this taint are not scheduled to the node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NoSchedule</p>
          */
         public Builder effect(String effect) {
             this.effect = effect;
@@ -101,7 +104,10 @@ public class Toleration extends TeaModel {
         }
 
         /**
-         * Key.
+         * <p>The key that matches the node taint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dedicated</p>
          */
         public Builder key(String key) {
             this.key = key;
@@ -109,7 +115,10 @@ public class Toleration extends TeaModel {
         }
 
         /**
-         * Operator.
+         * <p>The matching method for the key and value. For example, Equal indicates matching by key and value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Equal</p>
          */
         public Builder operator(String operator) {
             this.operator = operator;
@@ -117,7 +126,10 @@ public class Toleration extends TeaModel {
         }
 
         /**
-         * Value.
+         * <p>The value that matches the node taint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>stateful</p>
          */
         public Builder value(String value) {
             this.value = value;

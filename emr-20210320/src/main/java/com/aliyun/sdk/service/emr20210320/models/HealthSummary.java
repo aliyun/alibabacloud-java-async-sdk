@@ -132,7 +132,10 @@ public class HealthSummary extends TeaModel {
         } 
 
         /**
-         * BadCount.
+         * <p>The bad count.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder badCount(Long badCount) {
             this.badCount = badCount;
@@ -140,7 +143,10 @@ public class HealthSummary extends TeaModel {
         }
 
         /**
-         * GoodCount.
+         * <p>The good count.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder goodCount(Long goodCount) {
             this.goodCount = goodCount;
@@ -148,7 +154,10 @@ public class HealthSummary extends TeaModel {
         }
 
         /**
-         * NoneCount.
+         * <p>The none count.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder noneCount(Long noneCount) {
             this.noneCount = noneCount;
@@ -156,7 +165,10 @@ public class HealthSummary extends TeaModel {
         }
 
         /**
-         * StoppedCount.
+         * <p>The stopped count.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder stoppedCount(Long stoppedCount) {
             this.stoppedCount = stoppedCount;
@@ -164,7 +176,10 @@ public class HealthSummary extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total count of component instances.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8</p>
          */
         public Builder totalCount(Long totalCount) {
             this.totalCount = totalCount;
@@ -172,7 +187,10 @@ public class HealthSummary extends TeaModel {
         }
 
         /**
-         * UnknownCount.
+         * <p>The unknown count.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder unknownCount(Long unknownCount) {
             this.unknownCount = unknownCount;
@@ -180,7 +198,10 @@ public class HealthSummary extends TeaModel {
         }
 
         /**
-         * WarningCount.
+         * <p>The warning count.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder warningCount(Long warningCount) {
             this.warningCount = warningCount;

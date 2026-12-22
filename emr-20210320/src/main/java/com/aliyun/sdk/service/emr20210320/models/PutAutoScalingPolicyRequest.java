@@ -131,7 +131,7 @@ public class PutAutoScalingPolicyRequest extends Request {
         }
 
         /**
-         * <p>The constraints on the maximum and minimum numbers of nodes in a node group.</p>
+         * <p>The maximum and minimum size constraints for the node group.</p>
          */
         public Builder constraints(ScalingConstraints constraints) {
             this.putQueryParameter("Constraints", constraints);
@@ -140,7 +140,7 @@ public class PutAutoScalingPolicyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the node group.</p>
+         * <p>The node group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -166,7 +166,7 @@ public class PutAutoScalingPolicyRequest extends Request {
         }
 
         /**
-         * <p>The description list of auto scaling rules. Number of elements in the array: 0 to 100.</p>
+         * <p>The scaling rules. The number of elements in the array can be from 0 to 100.</p>
          */
         public Builder scalingRules(java.util.List<ScalingRule> scalingRules) {
             this.putQueryParameter("ScalingRules", scalingRules);

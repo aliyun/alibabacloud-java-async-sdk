@@ -67,7 +67,10 @@ public class DoubleMetric extends TeaModel {
         } 
 
         /**
-         * Unit.
+         * <p>The unit of the metric.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>%</p>
          */
         public Builder unit(String unit) {
             this.unit = unit;
@@ -75,7 +78,10 @@ public class DoubleMetric extends TeaModel {
         }
 
         /**
-         * Value.
+         * <p>The value of the metric.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12.5</p>
          */
         public Builder value(Double value) {
             this.value = value;

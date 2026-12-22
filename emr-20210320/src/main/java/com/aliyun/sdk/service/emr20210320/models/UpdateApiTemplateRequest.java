@@ -151,7 +151,7 @@ public class UpdateApiTemplateRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>CreateCluster</p>
+         * <p>content</p>
          */
         public Builder content(String content) {
             this.putQueryParameter("Content", content);
@@ -202,7 +202,7 @@ public class UpdateApiTemplateRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>datalakeTest1</p>
+         * <p>DATALAKE模板</p>
          */
         public Builder templateName(String templateName) {
             this.putQueryParameter("TemplateName", templateName);

@@ -158,7 +158,11 @@ public class InstanceType extends TeaModel {
         } 
 
         /**
-         * <p>cpu架构。</p>
+         * <p>The CPU architecture. Valid values:</p>
+         * <ul>
+         * <li>X86: x86 architecture.</li>
+         * <li>ARM: ARM architecture.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>X86</p>
@@ -169,7 +173,7 @@ public class InstanceType extends TeaModel {
         }
 
         /**
-         * <p>vCPU内核数目。</p>
+         * <p>The number of vCPU cores.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -180,23 +184,23 @@ public class InstanceType extends TeaModel {
         }
 
         /**
-         * <p>实例规格分类。取值范围：</p>
+         * <p>The instance type category. Valid values:</p>
          * <ul>
-         * <li>General-purpose： 通用型。</li>
-         * <li>Compute-optimized：计算型。</li>
-         * <li>Memory-optimized：内存型。</li>
-         * <li>Big data：大数据型。</li>
-         * <li>Local SSDs ：本地SSD型。</li>
-         * <li>High Clock Speed ：高主频型。</li>
-         * <li>Enhanced ：增强型。</li>
-         * <li>Shared：共享型。</li>
-         * <li>Compute-optimized with GPU ：GPU计算型。</li>
-         * <li>Visual Compute-optimized ：视觉计算型。</li>
-         * <li>Heterogeneous Service ：异构服务型。</li>
-         * <li>Compute-optimized with FPGA ：FPGA计算型。</li>
-         * <li>Compute-optimized with NPU ：NPU计算型。</li>
-         * <li>ECS Bare Metal ：弹性裸金属服务器。</li>
-         * <li>Super Computing Cluster：超级计算集群。</li>
+         * <li>General-purpose: General-purpose.</li>
+         * <li>Compute-optimized: Compute-optimized.</li>
+         * <li>Memory-optimized: Memory-optimized.</li>
+         * <li>Big data: Big data.</li>
+         * <li>Local SSDs: Local SSD.</li>
+         * <li>High Clock Speed: High frequency.</li>
+         * <li>Enhanced: Enhanced.</li>
+         * <li>Shared: Shared.</li>
+         * <li>Compute-optimized with GPU: GPU computing.</li>
+         * <li>Visual Compute-optimized: Visual compute-optimized.</li>
+         * <li>Heterogeneous Service: Heterogeneous service.</li>
+         * <li>Compute-optimized with FPGA: FPGA-accelerated compute-optimized.</li>
+         * <li>Compute-optimized with NPU: NPU-accelerated compute-optimized.</li>
+         * <li>ECS Bare Metal: Elastic Compute Service Bare Metal Server.</li>
+         * <li>Super Computing Cluster: Super Computing Cluster.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -208,7 +212,7 @@ public class InstanceType extends TeaModel {
         }
 
         /**
-         * <p>实例规格。</p>
+         * <p>The ECS instance type. For more information, see ECS <a href="https://help.aliyun.com/document_detail/25378.html">instance families</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.g6.large</p>
@@ -219,7 +223,7 @@ public class InstanceType extends TeaModel {
         }
 
         /**
-         * <p>实例规格所属的实例规格族。取值请参见DescribeInstanceTypeFamilies。</p>
+         * <p>The instance type family to which the instance type belongs. For valid values, see the ECS documentation <a href="https://help.aliyun.com/document_detail/25621.html">DescribeInstanceTypeFamilies</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.g6</p>
@@ -230,7 +234,7 @@ public class InstanceType extends TeaModel {
         }
 
         /**
-         * <p>实例挂载的本地盘的数量。</p>
+         * <p>The number of local disks attached to the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -241,7 +245,7 @@ public class InstanceType extends TeaModel {
         }
 
         /**
-         * <p>实例挂载的本地盘的单盘容量。单位：GiB</p>
+         * <p>The capacity of a single local disk attached to the instance. Unit: GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -252,7 +256,10 @@ public class InstanceType extends TeaModel {
         }
 
         /**
-         * ModifyType.
+         * <p>The modification type of the instance type compared to the original instance type. A value of UPGRADE indicates an upgrade, and a value of DOWNGRADE indicates a downgrade.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UPGRADE</p>
          */
         public Builder modifyType(String modifyType) {
             this.modifyType = modifyType;
@@ -260,7 +267,11 @@ public class InstanceType extends TeaModel {
         }
 
         /**
-         * <p>是否IO优化类型。</p>
+         * <p>Specifies whether the instance type is I/O optimized. Valid values:</p>
+         * <ul>
+         * <li>true: I/O optimized.</li>
+         * <li>false: Not I/O optimized.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>true</p>

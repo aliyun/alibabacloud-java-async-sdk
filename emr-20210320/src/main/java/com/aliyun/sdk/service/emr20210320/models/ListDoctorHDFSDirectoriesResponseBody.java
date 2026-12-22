@@ -106,7 +106,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The analytical data for the batch analysis of HDFS directories.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -114,7 +114,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次请求所返回的最大记录条数。</p>
+         * <p>The maximum number of records returned.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +125,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>返回读取到的数据位置，空代表数据已经读取完毕。</p>
+         * <p>The starting position for the next read.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -136,7 +136,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>请求ID。</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -147,7 +147,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次请求条件下的数据总量。</p>
+         * <p>The total number of entries that match the request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -242,7 +242,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth size of cold data</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -250,7 +253,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>coldDataDayGrowthSize</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -258,7 +264,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MB</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -266,7 +275,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>-182636577752</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -359,7 +371,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Size of the cold data size</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -367,7 +382,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>coldDataSize</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -375,7 +393,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MB</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -383,7 +404,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5570958082267</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -476,7 +500,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth ratio of cold data size</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -484,7 +511,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>coldDataSizeDayGrowthRatio</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -492,7 +522,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -500,7 +533,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>-0.03</p>
              */
             public Builder value(Float value) {
                 this.value = value;
@@ -593,7 +629,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Number of empty files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -601,7 +640,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>emptyFileCount</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -609,7 +651,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -617,7 +662,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>15595897</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -710,7 +758,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth ratio of empty files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -718,7 +769,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>emptyFileCountDayGrowthRatio</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -726,7 +780,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -734,7 +791,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.005</p>
              */
             public Builder value(Float value) {
                 this.value = value;
@@ -827,7 +887,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth count of empty files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -835,7 +898,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>emptyFileDayGrowthCount</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -843,7 +909,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -851,7 +920,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>114</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -944,7 +1016,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth size of freeze data</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -952,7 +1027,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>freezeDataDayGrowthSize</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -960,7 +1038,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MB</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -968,7 +1049,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>-167683929450</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -1061,7 +1145,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Size of the freeze data size</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1069,7 +1156,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>freezeDataSize</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1077,7 +1167,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MB</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -1085,7 +1178,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1231312431</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -1178,7 +1274,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth ratio of freeze data size</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1186,7 +1285,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>freezeDataSizeDayGrowthRatio</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1194,7 +1296,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -1202,7 +1307,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>-0.09</p>
              */
             public Builder value(Float value) {
                 this.value = value;
@@ -1295,7 +1403,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth size of hot data</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1303,7 +1414,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>hotDataDayGrowthSize</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1311,7 +1425,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MB</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -1319,7 +1436,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123154</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -1412,7 +1532,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Size of the hot data size</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1420,7 +1543,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>hotDataSize</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1428,7 +1554,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MB</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -1436,7 +1565,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>6701531944206</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -1529,7 +1661,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth ratio of hot data size</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1537,7 +1672,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>hotDataSizeDayGrowthRatio</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1545,7 +1683,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -1553,7 +1694,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.1114</p>
              */
             public Builder value(Float value) {
                 this.value = value;
@@ -1646,7 +1790,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Number of large files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1654,7 +1801,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>largeFileCount</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1662,7 +1812,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -1670,7 +1823,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -1763,7 +1919,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth ratio of large files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1771,7 +1930,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>largeFileCountDayGrowthRatio</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1779,7 +1941,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -1787,7 +1952,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.39</p>
              */
             public Builder value(Float value) {
                 this.value = value;
@@ -1880,7 +2048,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth count of large files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1888,7 +2059,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>largeFileDayGrowthCount</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1896,7 +2070,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -1904,7 +2081,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -1997,7 +2177,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Number of medium files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -2005,7 +2188,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>mediumFileCount</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2013,7 +2199,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -2021,7 +2210,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>323</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -2114,7 +2306,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth ratio of medium files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -2122,7 +2317,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>mediumFileCountDayGrowthRatio</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2130,7 +2328,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -2138,7 +2339,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.19</p>
              */
             public Builder value(Float value) {
                 this.value = value;
@@ -2231,7 +2435,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth count of medium files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -2239,7 +2446,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>mediumFileDayGrowthCount</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2247,7 +2457,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -2255,7 +2468,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>176</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -2348,7 +2564,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Number of small files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -2356,7 +2575,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>smallFileCount</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2364,7 +2586,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -2372,7 +2597,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>12345</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -2465,7 +2693,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth ratio of small files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -2473,7 +2704,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>smallFileCountDayGrowthRatio</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2481,7 +2715,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -2489,7 +2726,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.02</p>
              */
             public Builder value(Float value) {
                 this.value = value;
@@ -2582,7 +2822,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth count of small files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -2590,7 +2833,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>smallFileDayGrowthCount</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2598,7 +2844,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -2606,7 +2855,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>12345</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -2699,7 +2951,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Number of tiny files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -2707,7 +2962,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>tinyFileCount</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2715,7 +2973,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>&quot;&quot;</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -2723,7 +2984,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>232131</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -2816,7 +3080,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth ratio of tiny files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -2824,7 +3091,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>tinyFileCountDayGrowthRatio</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2832,7 +3102,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -2840,7 +3113,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.003</p>
              */
             public Builder value(Float value) {
                 this.value = value;
@@ -2933,7 +3209,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth count of tiny files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -2941,7 +3220,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>tinyFileDayGrowthCount</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -2949,7 +3231,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -2957,7 +3242,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>-123</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -3050,7 +3338,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth size of total data</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -3058,7 +3349,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>totalDataDayGrowthSize</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -3066,7 +3360,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MB</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -3074,7 +3371,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>256482228248</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -3167,7 +3467,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Total data size in megabytes (MB)</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -3175,7 +3478,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>totalDataSize</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -3183,7 +3489,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MB</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -3191,7 +3500,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>62086342083623</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -3284,7 +3596,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth ratio of total data size</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -3292,7 +3607,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>totalDataSizeDayGrowthRatio</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -3300,7 +3618,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -3308,7 +3629,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.14</p>
              */
             public Builder value(Float value) {
                 this.value = value;
@@ -3401,7 +3725,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Number of total files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -3409,7 +3736,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>totalFileCount</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -3417,7 +3747,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -3425,7 +3758,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>51683279</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -3518,7 +3854,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth ratio of total files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -3526,7 +3865,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>totalFileCountDayGrowthRatio</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -3534,7 +3876,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -3542,7 +3887,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.02</p>
              */
             public Builder value(Float value) {
                 this.value = value;
@@ -3635,7 +3983,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth count of total files</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -3643,7 +3994,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>totalFileDayGrowthCount</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -3651,7 +4005,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -3659,7 +4016,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>27809</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -3752,7 +4112,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth size of warm data</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -3760,7 +4123,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>warmDataDayGrowthSize</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -3768,7 +4134,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MB</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -3776,7 +4145,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>-64806998319</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -3869,7 +4241,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Size of the warm data size</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -3877,7 +4252,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>warmDataSize</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -3885,7 +4263,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MB</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -3893,7 +4274,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The metric value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4062349775577</p>
              */
             public Builder value(Long value) {
                 this.value = value;
@@ -3986,7 +4370,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Description.
+             * <p>The description of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Day growth ratio of warm data size</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -3994,7 +4381,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>warmDataSizeDayGrowthRatio</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -4002,7 +4392,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Unit.
+             * <p>The unit of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”“</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -4010,7 +4403,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>-0.015</p>
              */
             public Builder value(Float value) {
                 this.value = value;
@@ -4480,7 +4876,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * ColdDataDayGrowthSize.
+             * <p>The daily growth in the size of cold data. Cold data is data that was last accessed between 30 and 90 days ago.</p>
              */
             public Builder coldDataDayGrowthSize(ColdDataDayGrowthSize coldDataDayGrowthSize) {
                 this.coldDataDayGrowthSize = coldDataDayGrowthSize;
@@ -4488,7 +4884,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * ColdDataSize.
+             * <p>The size of the cold data. Cold data is data that was last accessed between 30 and 90 days ago.</p>
              */
             public Builder coldDataSize(ColdDataSize coldDataSize) {
                 this.coldDataSize = coldDataSize;
@@ -4496,7 +4892,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * ColdDataSizeDayGrowthRatio.
+             * <p>The day-over-day growth rate of the cold data size. Cold data refers to data last accessed between 30 and 90 days ago.</p>
              */
             public Builder coldDataSizeDayGrowthRatio(ColdDataSizeDayGrowthRatio coldDataSizeDayGrowthRatio) {
                 this.coldDataSizeDayGrowthRatio = coldDataSizeDayGrowthRatio;
@@ -4504,7 +4900,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * EmptyFileCount.
+             * <p>The count of empty files. An empty file is a file with a size of 0 MB.</p>
              */
             public Builder emptyFileCount(EmptyFileCount emptyFileCount) {
                 this.emptyFileCount = emptyFileCount;
@@ -4512,7 +4908,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * EmptyFileCountDayGrowthRatio.
+             * <p>The day-over-day growth ratio of the empty file count. An empty file is a file with a size of 0 MB.</p>
              */
             public Builder emptyFileCountDayGrowthRatio(EmptyFileCountDayGrowthRatio emptyFileCountDayGrowthRatio) {
                 this.emptyFileCountDayGrowthRatio = emptyFileCountDayGrowthRatio;
@@ -4520,7 +4916,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * EmptyFileDayGrowthCount.
+             * <p>The daily growth in the number of empty files. An empty file has a size of 0 MB.</p>
              */
             public Builder emptyFileDayGrowthCount(EmptyFileDayGrowthCount emptyFileDayGrowthCount) {
                 this.emptyFileDayGrowthCount = emptyFileDayGrowthCount;
@@ -4528,7 +4924,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * FreezeDataDayGrowthSize.
+             * <p>The daily growth in the size of freeze data. Freeze data is data that has not been accessed for 90 days.</p>
              */
             public Builder freezeDataDayGrowthSize(FreezeDataDayGrowthSize freezeDataDayGrowthSize) {
                 this.freezeDataDayGrowthSize = freezeDataDayGrowthSize;
@@ -4536,7 +4932,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * FreezeDataSize.
+             * <p>The size of the frozen data. Data is considered frozen if it has not been accessed in the last 90 days.</p>
              */
             public Builder freezeDataSize(FreezeDataSize freezeDataSize) {
                 this.freezeDataSize = freezeDataSize;
@@ -4544,7 +4940,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * FreezeDataSizeDayGrowthRatio.
+             * <p>The daily growth rate of freeze data. Freeze data is data that has not been accessed in 90 days.</p>
              */
             public Builder freezeDataSizeDayGrowthRatio(FreezeDataSizeDayGrowthRatio freezeDataSizeDayGrowthRatio) {
                 this.freezeDataSizeDayGrowthRatio = freezeDataSizeDayGrowthRatio;
@@ -4552,7 +4948,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * HotDataDayGrowthSize.
+             * <p>The daily increase in hot data size. Hot data is data that has been accessed within the last 7 days.</p>
              */
             public Builder hotDataDayGrowthSize(HotDataDayGrowthSize hotDataDayGrowthSize) {
                 this.hotDataDayGrowthSize = hotDataDayGrowthSize;
@@ -4560,7 +4956,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * HotDataSize.
+             * <p>The size of the hot data. Hot data is data accessed within the last 7 days.</p>
              */
             public Builder hotDataSize(HotDataSize hotDataSize) {
                 this.hotDataSize = hotDataSize;
@@ -4568,7 +4964,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * HotDataSizeDayGrowthRatio.
+             * <p>The daily growth rate of the hot data size. Hot data is any data accessed in the past 7 days.</p>
              */
             public Builder hotDataSizeDayGrowthRatio(HotDataSizeDayGrowthRatio hotDataSizeDayGrowthRatio) {
                 this.hotDataSizeDayGrowthRatio = hotDataSizeDayGrowthRatio;
@@ -4576,7 +4972,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * LargeFileCount.
+             * <p>The number of large files. A large file is a file that is 1 GB or larger.</p>
              */
             public Builder largeFileCount(LargeFileCount largeFileCount) {
                 this.largeFileCount = largeFileCount;
@@ -4584,7 +4980,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * LargeFileCountDayGrowthRatio.
+             * <p>The day-over-day growth ratio of the large file count. A large file is a file that is 1 GB or larger.</p>
              */
             public Builder largeFileCountDayGrowthRatio(LargeFileCountDayGrowthRatio largeFileCountDayGrowthRatio) {
                 this.largeFileCountDayGrowthRatio = largeFileCountDayGrowthRatio;
@@ -4592,7 +4988,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * LargeFileDayGrowthCount.
+             * <p>The daily increase in the number of large files. A large file is a file larger than 1 GB.</p>
              */
             public Builder largeFileDayGrowthCount(LargeFileDayGrowthCount largeFileDayGrowthCount) {
                 this.largeFileDayGrowthCount = largeFileDayGrowthCount;
@@ -4600,7 +4996,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * MediumFileCount.
+             * <p>The number of files larger than 128 MB and up to 1 GB.</p>
              */
             public Builder mediumFileCount(MediumFileCount mediumFileCount) {
                 this.mediumFileCount = mediumFileCount;
@@ -4608,7 +5004,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * MediumFileCountDayGrowthRatio.
+             * <p>The day-over-day growth ratio of the number of medium-sized files. A medium-sized file is larger than 128 MB and smaller than 1 GB.</p>
              */
             public Builder mediumFileCountDayGrowthRatio(MediumFileCountDayGrowthRatio mediumFileCountDayGrowthRatio) {
                 this.mediumFileCountDayGrowthRatio = mediumFileCountDayGrowthRatio;
@@ -4616,7 +5012,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * MediumFileDayGrowthCount.
+             * <p>The daily increase in the number of medium-sized files. A medium-sized file is larger than 128 MB and less than or equal to 1 GB.</p>
              */
             public Builder mediumFileDayGrowthCount(MediumFileDayGrowthCount mediumFileDayGrowthCount) {
                 this.mediumFileDayGrowthCount = mediumFileDayGrowthCount;
@@ -4624,7 +5020,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * SmallFileCount.
+             * <p>The number of small files. A small file is a file with a size from 10 MB to 128 MB.</p>
              */
             public Builder smallFileCount(SmallFileCount smallFileCount) {
                 this.smallFileCount = smallFileCount;
@@ -4632,7 +5028,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * SmallFileCountDayGrowthRatio.
+             * <p>The day-over-day growth ratio of the number of small files. A small file has a size greater than 10 MB and less than or equal to 128 MB.</p>
              */
             public Builder smallFileCountDayGrowthRatio(SmallFileCountDayGrowthRatio smallFileCountDayGrowthRatio) {
                 this.smallFileCountDayGrowthRatio = smallFileCountDayGrowthRatio;
@@ -4640,7 +5036,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * SmallFileDayGrowthCount.
+             * <p>The number of new small files added each day. A small file is 10 MB to 128 MB.</p>
              */
             public Builder smallFileDayGrowthCount(SmallFileDayGrowthCount smallFileDayGrowthCount) {
                 this.smallFileDayGrowthCount = smallFileDayGrowthCount;
@@ -4648,7 +5044,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * TinyFileCount.
+             * <p>The number of tiny files. A tiny file is larger than 0 MB and up to 10 MB in size.</p>
              */
             public Builder tinyFileCount(TinyFileCount tinyFileCount) {
                 this.tinyFileCount = tinyFileCount;
@@ -4656,7 +5052,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * TinyFileCountDayGrowthRatio.
+             * <p>The daily growth rate of tiny files. A tiny file is larger than 0 MB and smaller than 10 MB.</p>
              */
             public Builder tinyFileCountDayGrowthRatio(TinyFileCountDayGrowthRatio tinyFileCountDayGrowthRatio) {
                 this.tinyFileCountDayGrowthRatio = tinyFileCountDayGrowthRatio;
@@ -4664,7 +5060,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * TinyFileDayGrowthCount.
+             * <p>The daily growth in the tiny file count. A tiny file is a file larger than 0 MB and smaller than 10 MB.</p>
              */
             public Builder tinyFileDayGrowthCount(TinyFileDayGrowthCount tinyFileDayGrowthCount) {
                 this.tinyFileDayGrowthCount = tinyFileDayGrowthCount;
@@ -4672,7 +5068,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * TotalDataDayGrowthSize.
+             * <p>The daily growth in the total data size.</p>
              */
             public Builder totalDataDayGrowthSize(TotalDataDayGrowthSize totalDataDayGrowthSize) {
                 this.totalDataDayGrowthSize = totalDataDayGrowthSize;
@@ -4680,7 +5076,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * TotalDataSize.
+             * <p>The total data size.</p>
              */
             public Builder totalDataSize(TotalDataSize totalDataSize) {
                 this.totalDataSize = totalDataSize;
@@ -4688,7 +5084,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * TotalDataSizeDayGrowthRatio.
+             * <p>The day-over-day growth ratio of the total data size.</p>
              */
             public Builder totalDataSizeDayGrowthRatio(TotalDataSizeDayGrowthRatio totalDataSizeDayGrowthRatio) {
                 this.totalDataSizeDayGrowthRatio = totalDataSizeDayGrowthRatio;
@@ -4696,7 +5092,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * TotalFileCount.
+             * <p>The total number of files.</p>
              */
             public Builder totalFileCount(TotalFileCount totalFileCount) {
                 this.totalFileCount = totalFileCount;
@@ -4704,7 +5100,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * TotalFileCountDayGrowthRatio.
+             * <p>The day-over-day growth ratio of the total file count.</p>
              */
             public Builder totalFileCountDayGrowthRatio(TotalFileCountDayGrowthRatio totalFileCountDayGrowthRatio) {
                 this.totalFileCountDayGrowthRatio = totalFileCountDayGrowthRatio;
@@ -4712,7 +5108,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * TotalFileDayGrowthCount.
+             * <p>The daily growth in the total file count.</p>
              */
             public Builder totalFileDayGrowthCount(TotalFileDayGrowthCount totalFileDayGrowthCount) {
                 this.totalFileDayGrowthCount = totalFileDayGrowthCount;
@@ -4720,7 +5116,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * WarmDataDayGrowthSize.
+             * <p>The daily growth in the size of warm data. Warm data is data that has not been accessed in the last 7 days, but has been accessed in the last 30 days.</p>
              */
             public Builder warmDataDayGrowthSize(WarmDataDayGrowthSize warmDataDayGrowthSize) {
                 this.warmDataDayGrowthSize = warmDataDayGrowthSize;
@@ -4728,7 +5124,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * WarmDataSize.
+             * <p>The size of the warm data. Warm data is data that has been accessed within the past 30 days, but not within the past 7 days.</p>
              */
             public Builder warmDataSize(WarmDataSize warmDataSize) {
                 this.warmDataSize = warmDataSize;
@@ -4736,7 +5132,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * WarmDataSizeDayGrowthRatio.
+             * <p>The day-over-day growth ratio of the warm data size. Warm data has not been accessed in the last 7 days but has been accessed in the last 30 days.</p>
              */
             public Builder warmDataSizeDayGrowthRatio(WarmDataSizeDayGrowthRatio warmDataSizeDayGrowthRatio) {
                 this.warmDataSizeDayGrowthRatio = warmDataSizeDayGrowthRatio;
@@ -4842,7 +5238,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Depth.
+             * <p>The directory level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder depth(Integer depth) {
                 this.depth = depth;
@@ -4850,7 +5249,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * DirPath.
+             * <p>The directory name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/tmp/test</p>
              */
             public Builder dirPath(String dirPath) {
                 this.dirPath = dirPath;
@@ -4858,7 +5260,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Group.
+             * <p>The group of the folder.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DW</p>
              */
             public Builder group(String group) {
                 this.group = group;
@@ -4866,7 +5271,7 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Metrics.
+             * <p>The metric information.</p>
              */
             public Builder metrics(Metrics metrics) {
                 this.metrics = metrics;
@@ -4874,7 +5279,10 @@ public class ListDoctorHDFSDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * User.
+             * <p>The owner of the directory.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DW</p>
              */
             public Builder user(String user) {
                 this.user = user;

@@ -67,7 +67,10 @@ public class MetricUnitValue extends TeaModel {
         } 
 
         /**
-         * <p>指标名称。</p>
+         * <p>The metric name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>YarnRootAvailableMemoryUsage</p>
          */
         public Builder metricName(String metricName) {
             this.metricName = metricName;
@@ -75,7 +78,10 @@ public class MetricUnitValue extends TeaModel {
         }
 
         /**
-         * <p>指标单位。</p>
+         * <p>The metric unit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>%</p>
          */
         public Builder metricUnit(String metricUnit) {
             this.metricUnit = metricUnit;

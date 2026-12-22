@@ -67,7 +67,10 @@ public class CollationTimeZone extends TeaModel {
         } 
 
         /**
-         * CurrentTimeOffset.
+         * <p>The current UTC offset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UTC+08:00</p>
          */
         public Builder currentTimeOffset(String currentTimeOffset) {
             this.currentTimeOffset = currentTimeOffset;
@@ -75,7 +78,10 @@ public class CollationTimeZone extends TeaModel {
         }
 
         /**
-         * TimeZone.
+         * <p>The IANA time zone identifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Asia/Shanghai</p>
          */
         public Builder timeZone(String timeZone) {
             this.timeZone = timeZone;

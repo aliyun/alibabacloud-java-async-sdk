@@ -102,7 +102,7 @@ public class PutManagedScalingPolicyRequest extends Request {
         }
 
         /**
-         * <p>The constrains on the maximum and minimum numbers of nodes in a node group.</p>
+         * <p>The maximum and minimum value constraints of the cluster.</p>
          */
         public Builder constraints(ManagedScalingConstraints constraints) {
             this.putQueryParameter("Constraints", constraints);

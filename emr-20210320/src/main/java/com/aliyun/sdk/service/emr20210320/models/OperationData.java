@@ -80,7 +80,10 @@ public class OperationData extends TeaModel {
         } 
 
         /**
-         * actualDeliveredAmounts.
+         * <p>actualDeliveredAmounts</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder actualDeliveredAmounts(Integer actualDeliveredAmounts) {
             this.actualDeliveredAmounts = actualDeliveredAmounts;
@@ -88,7 +91,7 @@ public class OperationData extends TeaModel {
         }
 
         /**
-         * failedRefundInstanceIds.
+         * <p>The list of instance IDs for which refunds failed.</p>
          */
         public Builder failedRefundInstanceIds(java.util.List<String> failedRefundInstanceIds) {
             this.failedRefundInstanceIds = failedRefundInstanceIds;
@@ -96,7 +99,10 @@ public class OperationData extends TeaModel {
         }
 
         /**
-         * toBeDeliveredAmounts.
+         * <p>toBeDeliveredAmounts</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
          */
         public Builder toBeDeliveredAmounts(Integer toBeDeliveredAmounts) {
             this.toBeDeliveredAmounts = toBeDeliveredAmounts;

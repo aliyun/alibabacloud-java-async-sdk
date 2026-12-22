@@ -173,10 +173,10 @@ public class ListDoctorHiveDatabasesRequest extends Request {
         }
 
         /**
-         * <p>The database names.</p>
+         * <p>The list of database names.</p>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>[&quot;db1&quot;]</p>
          */
         public Builder databaseNames(java.util.List<String> databaseNames) {
             this.putQueryParameter("DatabaseNames", databaseNames);
@@ -185,7 +185,7 @@ public class ListDoctorHiveDatabasesRequest extends Request {
         }
 
         /**
-         * <p>The query date.</p>
+         * <p>The date. Format: YYYY-MM-DD.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -198,7 +198,7 @@ public class ListDoctorHiveDatabasesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page.</p>
+         * <p>The maximum number of records to retrieve at a time.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -210,7 +210,7 @@ public class ListDoctorHiveDatabasesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token that is used in the request to retrieve a new page of results.</p>
+         * <p>The token that indicates the starting position for reading.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -222,9 +222,9 @@ public class ListDoctorHiveDatabasesRequest extends Request {
         }
 
         /**
-         * <p>The basis on which you want to sort the query results. Valid values:</p>
+         * <p>The sort criterion. Valid values:</p>
          * <ul>
-         * <li>tableCount: the number of tables</li>
+         * <li>tableCount: The number of tables.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -237,10 +237,12 @@ public class ListDoctorHiveDatabasesRequest extends Request {
         }
 
         /**
-         * <p>The order in which you want to sort the query results. Valid values:</p>
+         * <p>The sort order. Valid values:</p>
          * <ul>
-         * <li>ASC: in ascending order</li>
-         * <li>DESC: in descending order</li>
+         * <li><p>ASC: Ascending order.</p>
+         * </li>
+         * <li><p>DESC: Descending order.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

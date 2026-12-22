@@ -135,7 +135,7 @@ public class NodeSelector extends TeaModel {
         } 
 
         /**
-         * <p>节点组ID。当NodeSelectType取值NodeGroup时，该参数生效。</p>
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated and replaced by the NodeGroupIds parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>ng-869471354ecd****</p>
@@ -146,7 +146,7 @@ public class NodeSelector extends TeaModel {
         }
 
         /**
-         * NodeGroupIds.
+         * <p>The array of node group IDs.</p>
          */
         public Builder nodeGroupIds(java.util.List<String> nodeGroupIds) {
             this.nodeGroupIds = nodeGroupIds;
@@ -154,7 +154,7 @@ public class NodeSelector extends TeaModel {
         }
 
         /**
-         * <p>节点组名称。当NodeSelectType取值NodeGroup，且参数NodeGroupId为空时生效，该参数生效。</p>
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated and replaced by NodeGroupNames.</p>
          * 
          * <strong>example:</strong>
          * <p>master-1</p>
@@ -165,7 +165,7 @@ public class NodeSelector extends TeaModel {
         }
 
         /**
-         * NodeGroupNames.
+         * <p>The array of node group names.</p>
          */
         public Builder nodeGroupNames(java.util.List<String> nodeGroupNames) {
             this.nodeGroupNames = nodeGroupNames;
@@ -173,7 +173,7 @@ public class NodeSelector extends TeaModel {
         }
 
         /**
-         * <p>节点组类型。当NodeSelectType取值NodeGroup，且参数NodeGroupId为空时生效。数组元数个数N取值范围：0~10。</p>
+         * <p>The node group types. This parameter takes effect when NodeSelectType is set to NODE_GROUP and the NodeGroupId parameter is empty. Valid values of N: 0 to 10.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;CORE&quot;,&quot;TASK&quot;]</p>
@@ -184,7 +184,7 @@ public class NodeSelector extends TeaModel {
         }
 
         /**
-         * <p>节点名称列表。当NodeSelectType取值Node时，该参数生效。</p>
+         * <p>The list of node names. This parameter takes effect when NodeSelectType is set to NODE.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;core1-1&quot;]</p>
@@ -195,11 +195,11 @@ public class NodeSelector extends TeaModel {
         }
 
         /**
-         * <p>节点选择类型。取值范围：</p>
+         * <p>The node selection type. Valid values:</p>
          * <ul>
-         * <li>CLUSTER：集群。</li>
-         * <li>NODE_GROUP：节点组。</li>
-         * <li>NODE：节点。</li>
+         * <li>CLUSTER: cluster</li>
+         * <li>NODE_GROUP: node group</li>
+         * <li>NODE: node</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

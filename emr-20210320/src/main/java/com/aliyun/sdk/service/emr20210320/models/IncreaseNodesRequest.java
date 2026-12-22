@@ -203,10 +203,10 @@ public class IncreaseNodesRequest extends Request {
         } 
 
         /**
-         * <p>The application configurations. Number of elements in the array: 1 to 1,000.</p>
+         * <p>The application configurations. The value of N (the number of array elements) ranges from 1 to 1000.</p>
          * 
          * <strong>example:</strong>
-         * <p>Month</p>
+         * <p>[{&quot;ApplicationName&quot;:&quot;HDFS&quot;,&quot;ConfigFileName&quot;:&quot;hdfs-site.xml&quot;,&quot;ConfigItemKey&quot;:&quot;dfs.namenode.checkpoint.period&quot;,&quot;ConfigItemValue&quot;:&quot;3600s&quot;}]</p>
          */
         public Builder applicationConfigs(java.util.List<ApplicationConfig> applicationConfigs) {
             this.putQueryParameter("ApplicationConfigs", applicationConfigs);
@@ -215,12 +215,12 @@ public class IncreaseNodesRequest extends Request {
         }
 
         /**
-         * <p>Indicates whether to automatically pay for the orders involved in the scale-out operation. This parameter takes effect only when the PaymentType parameter is set to Subscription. Valid values:</p>
+         * <p>Specifies whether to enable automatic payment for the order involved in this scale-out operation. This parameter takes effect only when the PaymentType parameter of the node group is set to Subscription. Valid values:</p>
          * <ul>
-         * <li>true: automatically pays for the order involved in this operation.</li>
-         * <li>false: does not automatically pay for the orders involved in this operation.</li>
+         * <li>true: Enables automatic payment for the order involved in this operation.</li>
+         * <li>false: Disables automatic payment for the order involved in this operation.</li>
          * </ul>
-         * <p>Default value: false</p>
+         * <p>Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -232,10 +232,10 @@ public class IncreaseNodesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable auto-renewal for nodes. Valid values:</p>
+         * <p>Specifies whether to enable auto-renewal for the nodes added in this scale-out operation. Default value: false. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false (default value)</li>
+         * <li>true: Enables auto-renewal.</li>
+         * <li>false: Disables auto-renewal.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -248,7 +248,7 @@ public class IncreaseNodesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -261,7 +261,7 @@ public class IncreaseNodesRequest extends Request {
         }
 
         /**
-         * <p>The number of nodes to add.Valid values: 1 to 500.</p>
+         * <p>The number of nodes. The number of incremental nodes for this scale-out operation. Valid values: 1 to 500.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -274,11 +274,14 @@ public class IncreaseNodesRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of nodes that can be added. Valid values: 1 to 500.</p>
+         * <p>The minimum number of nodes accepted for this scale-out operation. Valid values: 1 to 500.</p>
          * <ul>
-         * <li>If you configure this parameter, and the number of available Elastic Compute Service (ECS) instances is less than the value of the IncreaseNodeCount parameter, the system tries to add nodes based on the number specified by the <code>MinIncreaseNodeCount</code> parameter. If the minimum number of nodes are added, the scale-out status is <code>PARTIAL_COMPLETED</code>.</li>
-         * <li>If you do not configure this parameter, and the number of available ECS instances is less than the value of the IncreaseNodeCount parameter, the scale-out process fails. The scale-out status is <code>FAILED</code>.</li>
+         * <li>If this parameter is specified and the ECS inventory is less than the value of IncreaseNodeCount, the scale-out process attempts to create the number of nodes specified by MinIncreaseNodeCount, and the process status is displayed as partially successful PARTIAL_COMPLETED.</li>
+         * <li>If this parameter is not specified and the ECS inventory is less than the value of IncreaseNodeCount, the scale-out process fails and the status is displayed as failed FAILED.</li>
          * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder minIncreaseNodeCount(Integer minIncreaseNodeCount) {
             this.putQueryParameter("MinIncreaseNodeCount", minIncreaseNodeCount);
@@ -287,7 +290,7 @@ public class IncreaseNodesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the node group. The target node group to which you want to scale out the cluster.</p>
+         * <p>The node group ID. The target node group to scale out.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -300,7 +303,7 @@ public class IncreaseNodesRequest extends Request {
         }
 
         /**
-         * <p>The subscription duration. Valid values when the PaymentDurationUnit value is Month: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</p>
+         * <p>The payment duration. When the PaymentDurationUnit parameter is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -312,9 +315,9 @@ public class IncreaseNodesRequest extends Request {
         }
 
         /**
-         * <p>The unit of the subscription duration. Valid values:</p>
+         * <p>The unit of the payment duration. Valid values:</p>
          * <ul>
-         * <li>Month</li>
+         * <li>Month: Month.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -327,7 +330,7 @@ public class IncreaseNodesRequest extends Request {
         }
 
         /**
-         * Promotions.
+         * <p>The list of coupons.</p>
          */
         public Builder promotions(java.util.List<Promotion> promotions) {
             this.putQueryParameter("Promotions", promotions);
@@ -336,7 +339,7 @@ public class IncreaseNodesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region in which you want to create the instance.</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

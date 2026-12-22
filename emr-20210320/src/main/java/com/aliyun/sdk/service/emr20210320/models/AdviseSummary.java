@@ -67,7 +67,7 @@ public class AdviseSummary extends TeaModel {
         } 
 
         /**
-         * MemoryUtilizationRate.
+         * <p>The memory utilization metric.</p>
          */
         public Builder memoryUtilizationRate(DoubleMetric memoryUtilizationRate) {
             this.memoryUtilizationRate = memoryUtilizationRate;
@@ -75,7 +75,7 @@ public class AdviseSummary extends TeaModel {
         }
 
         /**
-         * VcoreUtilizationRate.
+         * <p>The vCore utilization metric.</p>
          */
         public Builder vcoreUtilizationRate(DoubleMetric vcoreUtilizationRate) {
             this.vcoreUtilizationRate = vcoreUtilizationRate;

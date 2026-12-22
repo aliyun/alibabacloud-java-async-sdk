@@ -67,10 +67,10 @@ public class TimeConstraint extends TeaModel {
         } 
 
         /**
-         * <p>结束时间。取值范围：00:00:00至23:59:59</p>
+         * <p>The end time. Valid values: 00:00 to 23:59.</p>
          * 
          * <strong>example:</strong>
-         * <p>23:59:59</p>
+         * <p>23:59</p>
          */
         public Builder endTime(String endTime) {
             this.endTime = endTime;
@@ -78,10 +78,10 @@ public class TimeConstraint extends TeaModel {
         }
 
         /**
-         * <p>开始时间。取值范围：00:00:00至23:59:59</p>
+         * <p>The start time. Valid values: 00:00 to 23:59.</p>
          * 
          * <strong>example:</strong>
-         * <p>06:00:00</p>
+         * <p>06:00</p>
          */
         public Builder startTime(String startTime) {
             this.startTime = startTime;

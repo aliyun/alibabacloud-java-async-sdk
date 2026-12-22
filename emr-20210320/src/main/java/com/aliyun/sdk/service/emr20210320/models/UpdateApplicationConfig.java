@@ -93,7 +93,7 @@ public class UpdateApplicationConfig extends TeaModel {
         } 
 
         /**
-         * <p>修改描述。</p>
+         * <p>The update description.</p>
          * 
          * <strong>example:</strong>
          * <p>dfs.namenode.checkpoint.period</p>
@@ -104,7 +104,7 @@ public class UpdateApplicationConfig extends TeaModel {
         }
 
         /**
-         * <p>应用配置文件名。</p>
+         * <p>The application configuration file name.</p>
          * 
          * <strong>example:</strong>
          * <p>hdfs-site.xml</p>
@@ -115,7 +115,7 @@ public class UpdateApplicationConfig extends TeaModel {
         }
 
         /**
-         * <p>配置项键。</p>
+         * <p>The configuration item key.</p>
          * 
          * <strong>example:</strong>
          * <p>dfs.namenode.checkpoint.period</p>
@@ -126,7 +126,7 @@ public class UpdateApplicationConfig extends TeaModel {
         }
 
         /**
-         * <p>配置项值。</p>
+         * <p>The configuration item value.</p>
          * 
          * <strong>example:</strong>
          * <p>3600s</p>

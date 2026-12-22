@@ -136,7 +136,11 @@ public class Script extends TeaModel {
         } 
 
         /**
-         * <p>执行失败策略。</p>
+         * <p>The execution failure policy. Valid values:</p>
+         * <ul>
+         * <li>FAILED_CONTINUE: Does not block cluster creation or cluster scaling upon failure.</li>
+         * <li>FAILED_BLOCK: Blocks cluster creation or cluster scaling upon failure.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>FAILED_CONTINUE</p>
@@ -147,7 +151,12 @@ public class Script extends TeaModel {
         }
 
         /**
-         * <p>脚本的执行时机。</p>
+         * <p>The execution timing of the script. Valid values:</p>
+         * <ul>
+         * <li>BEFORE_INSTALL: Before the application is installed.</li>
+         * <li>BEFORE_START: Before the application is started.</li>
+         * <li>AFTER_STARTED: After the application is started.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>BEFORE_INSTALL</p>
@@ -158,7 +167,7 @@ public class Script extends TeaModel {
         }
 
         /**
-         * <p>节点选择器。</p>
+         * <p>The node selector.</p>
          * <p>This parameter is required.</p>
          */
         public Builder nodeSelector(NodeSelector nodeSelector) {
@@ -167,7 +176,9 @@ public class Script extends TeaModel {
         }
 
         /**
-         * <p>脚本执行优先级。取值范围：1~100。</p>
+         * <blockquote>
+         * <p><strong>[Deprecated]</strong> Scripts are executed in the order in which they are defined.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -178,7 +189,7 @@ public class Script extends TeaModel {
         }
 
         /**
-         * <p>脚本执行参数。</p>
+         * <p>The execution parameters of the script. Optional.</p>
          * 
          * <strong>example:</strong>
          * <p>-host 10.0.10.5 -m 30</p>
@@ -189,11 +200,11 @@ public class Script extends TeaModel {
         }
 
         /**
-         * <p>脚本名称。长度为1~64个字符，必须以大小字母或中文开头，不能以http://和https://开头。可以包含中文、英文、数字、下划线（_）、或者短划线（-）</p>
+         * <p>The name of the script. Required. The name must be 1 to 64 characters in length and must start with a letter or a Chinese character. It cannot start with http:// or https://. It can contain Chinese characters, English letters, digits, underscores (_), and hyphens (-).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>脚本名-1</p>
+         * <p>ScriptName-1</p>
          */
         public Builder scriptName(String scriptName) {
             this.scriptName = scriptName;
@@ -201,7 +212,7 @@ public class Script extends TeaModel {
         }
 
         /**
-         * <p>脚本所在OSS路径。</p>
+         * <p>The OSS path of the script. Required. Must start with oss://.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

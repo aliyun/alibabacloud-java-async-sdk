@@ -67,7 +67,7 @@ public class AutoScalingPolicy extends TeaModel {
         } 
 
         /**
-         * Constraints.
+         * <p>The maximum and minimum value constraints.</p>
          */
         public Builder constraints(Constraints constraints) {
             this.constraints = constraints;
@@ -75,7 +75,7 @@ public class AutoScalingPolicy extends TeaModel {
         }
 
         /**
-         * ScalingRules.
+         * <p>The list of elastic scaling rules.</p>
          */
         public Builder scalingRules(java.util.List<ScalingRule> scalingRules) {
             this.scalingRules = scalingRules;
@@ -141,7 +141,10 @@ public class AutoScalingPolicy extends TeaModel {
             } 
 
             /**
-             * MaxCapacity.
+             * <p>The maximum value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2000</p>
              */
             public Builder maxCapacity(Integer maxCapacity) {
                 this.maxCapacity = maxCapacity;
@@ -149,7 +152,10 @@ public class AutoScalingPolicy extends TeaModel {
             }
 
             /**
-             * MinCapacity.
+             * <p>The minimum value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder minCapacity(Integer minCapacity) {
                 this.minCapacity = minCapacity;

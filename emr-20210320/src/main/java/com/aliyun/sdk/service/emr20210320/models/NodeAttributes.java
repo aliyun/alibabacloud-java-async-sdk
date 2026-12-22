@@ -174,12 +174,11 @@ public class NodeAttributes extends TeaModel {
         } 
 
         /**
-         * <p>是否启用云盘加密。取值范围：</p>
+         * <p>Specifies whether to enable encryption for the data cloud disk. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/encrypt-a-data-disk">Encrypt encrypted data cloud disk</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/encryption-overview">Encrypt encrypted data cloud disk</a>. Valid values:</p>
          * <ul>
-         * <li>true：启用加密。</li>
-         * <li>false：不加密。</li>
+         * <li>true: Enables encryption.</li>
+         * <li>false: Disables encryption. This is the default value.</li>
          * </ul>
-         * <p>默认值：false，不加密</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -190,7 +189,7 @@ public class NodeAttributes extends TeaModel {
         }
 
         /**
-         * <p>KMS加密秘钥ID。</p>
+         * <p>The KMS key ID for the data cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>0e478b7a-4262-4802-b8cb-00d3fb40****</p>
@@ -201,7 +200,7 @@ public class NodeAttributes extends TeaModel {
         }
 
         /**
-         * <p>ECS ssh登录秘钥。</p>
+         * <p>The ECS SSH logon key.</p>
          * 
          * <strong>example:</strong>
          * <p>emr_login</p>
@@ -212,10 +211,10 @@ public class NodeAttributes extends TeaModel {
         }
 
         /**
-         * <p>MASTER节点root密码。</p>
+         * <p>The root password of the master node. This parameter is returned as empty in API responses.</p>
          * 
          * <strong>example:</strong>
-         * <p>Adxefswfd****</p>
+         * <p>EAQ#86****</p>
          */
         public Builder masterRootPassword(String masterRootPassword) {
             this.masterRootPassword = masterRootPassword;
@@ -223,7 +222,7 @@ public class NodeAttributes extends TeaModel {
         }
 
         /**
-         * <p>ECS访问资源绑定的角色。</p>
+         * <p>The RAM role bound for ECS resource access. Default value: AliyunECSInstanceForEMRRole.</p>
          * 
          * <strong>example:</strong>
          * <p>AliyunECSInstanceForEMRRole</p>
@@ -234,7 +233,7 @@ public class NodeAttributes extends TeaModel {
         }
 
         /**
-         * <p>安全组ID。EMR只支持普通安全组，不支持企业安全组。</p>
+         * <p>The security group ID. EMR supports only common security groups and does not support advanced security groups.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -246,12 +245,11 @@ public class NodeAttributes extends TeaModel {
         }
 
         /**
-         * <p>是否启用云盘加密。取值范围：</p>
+         * <p>Specifies whether to enable encryption for the system cloud disk. Valid values:</p>
          * <ul>
-         * <li>true：启用加密。</li>
-         * <li>false：不加密。</li>
+         * <li>true: Enables encryption.</li>
+         * <li>false: Disables encryption. This is the default value.</li>
          * </ul>
-         * <p>默认值：false，不加密</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -262,7 +260,7 @@ public class NodeAttributes extends TeaModel {
         }
 
         /**
-         * <p>KMS加密秘钥ID。</p>
+         * <p>The KMS key ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0e478b7a-4262-4802-b8cb-00d3fb40****</p>
@@ -273,7 +271,7 @@ public class NodeAttributes extends TeaModel {
         }
 
         /**
-         * <p>专有网络ID。</p>
+         * <p>The VPC ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -285,7 +283,7 @@ public class NodeAttributes extends TeaModel {
         }
 
         /**
-         * <p>可用区ID。</p>
+         * <p>The zone ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

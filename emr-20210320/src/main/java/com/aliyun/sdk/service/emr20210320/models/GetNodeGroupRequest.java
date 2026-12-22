@@ -90,7 +90,7 @@ public class GetNodeGroupRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class GetNodeGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the node group.</p>
+         * <p>The node group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class GetNodeGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region in which you want to create the instance.</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

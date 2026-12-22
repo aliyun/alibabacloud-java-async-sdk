@@ -78,7 +78,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The auto scaling policy.</p>
+         * <p>The elastic scaling policy.</p>
          */
         public Builder scalingPolicy(ScalingPolicy scalingPolicy) {
             this.scalingPolicy = scalingPolicy;
@@ -303,10 +303,10 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The scaling type. Valid values:</p>
+             * <p>The type of the scaling activity. Valid values:</p>
              * <ul>
-             * <li>SCALE_OUT</li>
-             * <li>SCALE_IN</li>
+             * <li>SCALE_OUT: scale-out</li>
+             * <li>SCALE_IN: scale-in</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -329,7 +329,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The adjustment value. The parameter value must be a positive integer, which indicates the number of instances that you want to add or remove.</p>
+             * <p>The adjustment value. The value must be a positive number and represents the number of instances to be added or removed.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -340,7 +340,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * CollationTimeZone.
+             * <p>The time zone information.</p>
              */
             public Builder collationTimeZone(CollationTimeZone collationTimeZone) {
                 this.collationTimeZone = collationTimeZone;
@@ -356,7 +356,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the auto scaling rule.</p>
+             * <p>The name of the elastic scaling rule.</p>
              * 
              * <strong>example:</strong>
              * <p>scaling-out-memory</p>
@@ -375,7 +375,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the auto scaling rule. Valid values:</p>
+             * <p>The type of the scaling rule. Valid values:</p>
              * <ul>
              * <li>TIME_TRIGGER: time-based scaling</li>
              * <li>METRICS_TRIGGER: load-based scaling</li>
@@ -499,7 +499,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum and minimum number of nodes in the node group.</p>
+             * <p>The maximum and minimum limits on the number of nodes in the node group.</p>
              */
             public Builder constraints(Constraints constraints) {
                 this.constraints = constraints;
@@ -507,7 +507,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the node group.</p>
+             * <p>The node group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ng-869471354ecd****</p>
@@ -529,7 +529,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The auto scaling rules.</p>
+             * <p>The list of scaling rules.</p>
              */
             public Builder scalingRules(java.util.List<ScalingRules> scalingRules) {
                 this.scalingRules = scalingRules;

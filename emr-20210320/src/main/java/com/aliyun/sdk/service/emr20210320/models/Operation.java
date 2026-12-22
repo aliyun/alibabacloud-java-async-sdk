@@ -158,7 +158,7 @@ public class Operation extends TeaModel {
         } 
 
         /**
-         * <p>集群ID。</p>
+         * <p>The cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c-b933c5aac8fe****</p>
@@ -169,7 +169,7 @@ public class Operation extends TeaModel {
         }
 
         /**
-         * <p>创建时间。</p>
+         * <p>The creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>1628589439114</p>
@@ -180,7 +180,7 @@ public class Operation extends TeaModel {
         }
 
         /**
-         * <p>描述。</p>
+         * <p>The description.</p>
          * 
          * <strong>example:</strong>
          * <p>start</p>
@@ -191,7 +191,7 @@ public class Operation extends TeaModel {
         }
 
         /**
-         * <p>结束时间。</p>
+         * <p>The end time.</p>
          * 
          * <strong>example:</strong>
          * <p>1628589439114</p>
@@ -202,7 +202,7 @@ public class Operation extends TeaModel {
         }
 
         /**
-         * <p>操作ID。</p>
+         * <p>The operation ID.</p>
          * 
          * <strong>example:</strong>
          * <p>op-13c37a77c505****</p>
@@ -213,7 +213,13 @@ public class Operation extends TeaModel {
         }
 
         /**
-         * <p>操作状态。</p>
+         * <p>The operation state. Valid values:</p>
+         * <ul>
+         * <li>IN_PROGRESS: in progress</li>
+         * <li>COMPLETED: completed</li>
+         * <li>HUMAN_PROCESSING: manual intervention</li>
+         * <li>FAILED: failed</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>COMPLETED</p>
@@ -224,10 +230,10 @@ public class Operation extends TeaModel {
         }
 
         /**
-         * <p>操作类型。</p>
+         * <p>The operation type.</p>
          * 
          * <strong>example:</strong>
-         * <p>CLUSTER</p>
+         * <p>CREATE_CLUSTER</p>
          */
         public Builder operationType(String operationType) {
             this.operationType = operationType;
@@ -235,7 +241,7 @@ public class Operation extends TeaModel {
         }
 
         /**
-         * <p>开始时间。</p>
+         * <p>The start time.</p>
          * 
          * <strong>example:</strong>
          * <p>1628589439114</p>
@@ -246,7 +252,7 @@ public class Operation extends TeaModel {
         }
 
         /**
-         * <p>状态转换原因。</p>
+         * <p>The reason for the operation state change.</p>
          */
         public Builder stateChangeReason(OperationStateChangeReason stateChangeReason) {
             this.stateChangeReason = stateChangeReason;

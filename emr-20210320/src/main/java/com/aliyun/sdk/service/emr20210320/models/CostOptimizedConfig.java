@@ -83,7 +83,7 @@ public class CostOptimizedConfig extends TeaModel {
         } 
 
         /**
-         * <p>按量实例个数的最小值。节点组所需要按量实例个数的最小值，取值范围：0~1000。当按量实例个数少于该值时，将优先创建按量实例。</p>
+         * <p>The minimum number of pay-as-you-go instances required by the node group. Valid values: 0 to 1000. When the number of pay-as-you-go instances is less than this value, pay-as-you-go instances are prioritized.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -95,7 +95,7 @@ public class CostOptimizedConfig extends TeaModel {
         }
 
         /**
-         * <p>节点组满足最小按量实例OnDemandBaseCapacity要求后，超出的实例中按量实例应占的比例，取值范围：0～100。</p>
+         * <p>The percentage of pay-as-you-go instances among the excess instances after the node group meets the minimum pay-as-you-go instance requirement specified by OnDemandBaseCapacity. Valid values: 0 to 100.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -107,7 +107,7 @@ public class CostOptimizedConfig extends TeaModel {
         }
 
         /**
-         * <p>指定可用实例规格的个数，伸缩组将按成本最低的多个规格均衡创建抢占式实例。取值范围：0~10。</p>
+         * <p>The number of available instance types. The scaling group evenly creates spot instances across multiple instance types with the lowest cost. Valid values: 0 to 10.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

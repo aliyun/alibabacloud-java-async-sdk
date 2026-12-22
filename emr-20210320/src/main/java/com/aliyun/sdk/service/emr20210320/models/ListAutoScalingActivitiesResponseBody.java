@@ -106,7 +106,7 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of entries returned.</p>
+         * <p>The maximum number of records returned for this request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -117,7 +117,7 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A pagination token.</p>
+         * <p>The position of the returned data.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -128,7 +128,7 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -139,7 +139,7 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The scaling activities.</p>
+         * <p>The scaling activity list.</p>
          */
         public Builder scalingActivities(java.util.List<ScalingActivities> scalingActivities) {
             this.scalingActivities = scalingActivities;
@@ -147,7 +147,7 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries that meet the request conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -229,7 +229,10 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
             } 
 
             /**
-             * InstanceType.
+             * <p>The name of the instance type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ecs.g6.xlarge</p>
              */
             public Builder instanceType(String instanceType) {
                 this.instanceType = instanceType;
@@ -237,7 +240,7 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
             }
 
             /**
-             * OnDemandInstanceIds.
+             * <p>The list of pay-as-you-go instance IDs.</p>
              */
             public Builder onDemandInstanceIds(java.util.List<String> onDemandInstanceIds) {
                 this.onDemandInstanceIds = onDemandInstanceIds;
@@ -245,7 +248,7 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
             }
 
             /**
-             * SpotInstanceIds.
+             * <p>The list of spot instance IDs.</p>
              */
             public Builder spotInstanceIds(java.util.List<String> spotInstanceIds) {
                 this.spotInstanceIds = spotInstanceIds;
@@ -492,12 +495,12 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the scaling activity. Valid values:</p>
+             * <p>The state of the scaling activity. Valid values:</p>
              * <ul>
-             * <li>REJECTED</li>
-             * <li>SUCCESSFUL</li>
-             * <li>FAILED</li>
-             * <li>IN_PROGRESS</li>
+             * <li>REJECTED: Rejected.</li>
+             * <li>SUCCESSFUL: Successful.</li>
+             * <li>FAILED: Failed.</li>
+             * <li>IN_PROGRESS: In progress.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -511,8 +514,8 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
             /**
              * <p>The type of the scaling activity. Valid values:</p>
              * <ul>
-             * <li>SCALE_OUT</li>
-             * <li>SCALE_IN</li>
+             * <li>SCALE_OUT: Scale-out.</li>
+             * <li>SCALE_IN: Scale-in.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -546,7 +549,7 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the scaling. Unit: milliseconds.</p>
+             * <p>The end time of the scaling activity. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1639715634819</p>
@@ -557,7 +560,7 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of added or removed instances.</p>
+             * <p>The expected number of instances to be scaled.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -568,7 +571,7 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
             }
 
             /**
-             * InstanceTypeDetails.
+             * <p>The details of the instance types.</p>
              */
             public Builder instanceTypeDetails(java.util.List<InstanceTypeDetails> instanceTypeDetails) {
                 this.instanceTypeDetails = instanceTypeDetails;
@@ -576,7 +579,10 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
             }
 
             /**
-             * InstanceTypeToNum.
+             * <p>The number of instances for each instance type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;ecs.r6.xlarge&quot;:2}</p>
              */
             public Builder instanceTypeToNum(java.util.Map<String, Integer> instanceTypeToNum) {
                 this.instanceTypeToNum = instanceTypeToNum;
@@ -584,7 +590,7 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the node group.</p>
+             * <p>The node group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ng-869471354ecd****</p>
@@ -606,7 +612,7 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation ID.</p>
+             * <p>The ID of the operation.</p>
              * 
              * <strong>example:</strong>
              * <p>op-13c37a77c505****</p>
@@ -617,7 +623,10 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
             }
 
             /**
-             * PolicyType.
+             * <p>The type of the policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PRIORITY</p>
              */
             public Builder policyType(String policyType) {
                 this.policyType = policyType;
@@ -636,7 +645,7 @@ public class ListAutoScalingActivitiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the scaling. Unit: milliseconds.</p>
+             * <p>The start time of the scaling activity. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1639714634819</p>

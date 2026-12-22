@@ -75,7 +75,7 @@ public class GetApiTemplateRequest extends Request {
         } 
 
         /**
-         * <p>Region ID.</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class GetApiTemplateRequest extends Request {
         }
 
         /**
-         * <p>Cluster template ID.</p>
+         * <p>The cluster template ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -116,7 +116,7 @@ public class GetAutoScalingActivityRequest extends Request {
         }
 
         /**
-         * <p>The ID of the scaling activity.</p>
+         * <p>The scaling activity ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

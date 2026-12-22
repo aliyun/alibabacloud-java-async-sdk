@@ -68,7 +68,7 @@ public class ApplicationConfigFile extends TeaModel {
         } 
 
         /**
-         * <p>应用名称。</p>
+         * <p>The application name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -80,7 +80,7 @@ public class ApplicationConfigFile extends TeaModel {
         }
 
         /**
-         * <p>配置文件名称。</p>
+         * <p>The configuration file name.</p>
          * 
          * <strong>example:</strong>
          * <p>core-site.xml</p>

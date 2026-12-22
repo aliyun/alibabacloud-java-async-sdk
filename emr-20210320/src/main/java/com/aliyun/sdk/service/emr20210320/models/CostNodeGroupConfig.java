@@ -132,7 +132,7 @@ public class CostNodeGroupConfig extends TeaModel {
         } 
 
         /**
-         * <p>实例类型列表。</p>
+         * <p>The list of instance types.</p>
          */
         public Builder instanceTypes(java.util.List<CostInstanceType> instanceTypes) {
             this.instanceTypes = instanceTypes;
@@ -140,7 +140,7 @@ public class CostNodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>最大节点数限制。</p>
+         * <p>The maximum number of nodes allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -151,7 +151,7 @@ public class CostNodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>最小节点数限制。</p>
+         * <p>The minimum number of nodes allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -162,7 +162,7 @@ public class CostNodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>节点数。</p>
+         * <p>The number of nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -173,7 +173,10 @@ public class CostNodeGroupConfig extends TeaModel {
         }
 
         /**
-         * NodeGroupName.
+         * <p>The name of the node group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>master-1-1</p>
          */
         public Builder nodeGroupName(String nodeGroupName) {
             this.nodeGroupName = nodeGroupName;
@@ -181,11 +184,11 @@ public class CostNodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>节点组类型。取值范围：</p>
+         * <p>The node group type. Valid values:</p>
          * <ul>
-         * <li>MASTER：管理类型节点组。</li>
-         * <li>CORE：存储类型节点组。</li>
-         * <li>TASK：计算类型节点组。</li>
+         * <li>MASTER: management node group.</li>
+         * <li>CORE: storage node group.</li>
+         * <li>TASK: compute node group.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -197,7 +200,10 @@ public class CostNodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>付费类型。</p>
+         * <p>The billing method.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PayAsYouGo</p>
          */
         public Builder paymentType(String paymentType) {
             this.paymentType = paymentType;

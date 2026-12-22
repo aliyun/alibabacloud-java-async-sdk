@@ -67,7 +67,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The analysis results of the Hive database.</p>
+         * <p>The Hive database analysis data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -170,7 +170,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The score for the file sizes of the Hive database.</p>
+             * <p>The file size score of the Hive database.</p>
              * 
              * <strong>example:</strong>
              * <p>85</p>
@@ -181,7 +181,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The score for the data formats of the Hive database.</p>
+             * <p>The format score of the Hive database.</p>
              * 
              * <strong>example:</strong>
              * <p>85</p>
@@ -192,7 +192,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The score for the access frequency of the Hive database.</p>
+             * <p>The access frequency score of the Hive database.</p>
              * 
              * <strong>example:</strong>
              * <p>85</p>
@@ -325,7 +325,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The daily increment of data in the format.</p>
+             * <p>The daily increase in the data volume of the format.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -347,7 +347,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion of the data in the format.</p>
+             * <p>The proportion of the format.</p>
              * 
              * <strong>example:</strong>
              * <p>0.5</p>
@@ -358,7 +358,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of data in the format.</p>
+             * <p>The data volume of the format.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -369,7 +369,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of data in the format.</p>
+             * <p>The day-over-day growth ratio of the data volume of the format.</p>
              * 
              * <strong>example:</strong>
              * <p>0.5</p>
@@ -380,7 +380,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the amount of data in the format.</p>
+             * <p>The unit of the data volume for the format.</p>
              * 
              * <strong>example:</strong>
              * <p>MB</p>
@@ -6672,7 +6672,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The daily increment of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</p>
+             * <p>The daily increment in the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.</p>
              */
             public Builder coldDataDayGrowthSize(ColdDataDayGrowthSize coldDataDayGrowthSize) {
                 this.coldDataDayGrowthSize = coldDataDayGrowthSize;
@@ -6680,7 +6680,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</p>
+             * <p>The proportion of cold data size. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.</p>
              */
             public Builder coldDataRatio(ColdDataRatio coldDataRatio) {
                 this.coldDataRatio = coldDataRatio;
@@ -6688,7 +6688,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</p>
+             * <p>The size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.</p>
              */
             public Builder coldDataSize(ColdDataSize coldDataSize) {
                 this.coldDataSize = coldDataSize;
@@ -6696,7 +6696,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</p>
+             * <p>The day-over-day growth ratio of the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.</p>
              */
             public Builder coldDataSizeDayGrowthRatio(ColdDataSizeDayGrowthRatio coldDataSizeDayGrowthRatio) {
                 this.coldDataSizeDayGrowthRatio = coldDataSizeDayGrowthRatio;
@@ -6704,7 +6704,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of empty files. Empty files are those with a size of 0 MB.</p>
+             * <p>The number of empty files. Empty files are files with a size of 0 MB.</p>
              */
             public Builder emptyFileCount(EmptyFileCount emptyFileCount) {
                 this.emptyFileCount = emptyFileCount;
@@ -6712,7 +6712,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of the number of empty files. Empty files are those with a size of 0 MB.</p>
+             * <p>The day-over-day growth ratio of the number of empty files. Empty files are files with a size of 0 MB.</p>
              */
             public Builder emptyFileCountDayGrowthRatio(EmptyFileCountDayGrowthRatio emptyFileCountDayGrowthRatio) {
                 this.emptyFileCountDayGrowthRatio = emptyFileCountDayGrowthRatio;
@@ -6720,7 +6720,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily increment of the number of empty files. Empty files are those with a size of 0 MB.</p>
+             * <p>The daily increase in the number of empty files. Empty files refer to files with a size of 0 MB.</p>
              */
             public Builder emptyFileDayGrowthCount(EmptyFileDayGrowthCount emptyFileDayGrowthCount) {
                 this.emptyFileDayGrowthCount = emptyFileDayGrowthCount;
@@ -6728,7 +6728,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion of empty files. Empty files are those with a size of 0 MB.</p>
+             * <p>The proportion of empty files. Empty files are files with a size of 0 MB.</p>
              */
             public Builder emptyFileRatio(EmptyFileRatio emptyFileRatio) {
                 this.emptyFileRatio = emptyFileRatio;
@@ -6736,7 +6736,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily increment of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</p>
+             * <p>The daily increment in the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.</p>
              */
             public Builder freezeDataDayGrowthSize(FreezeDataDayGrowthSize freezeDataDayGrowthSize) {
                 this.freezeDataDayGrowthSize = freezeDataDayGrowthSize;
@@ -6744,7 +6744,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</p>
+             * <p>The proportion of frozen data size. Frozen data refers to data that has not been accessed within the last 90 days.</p>
              */
             public Builder freezeDataRatio(FreezeDataRatio freezeDataRatio) {
                 this.freezeDataRatio = freezeDataRatio;
@@ -6752,7 +6752,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</p>
+             * <p>The size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.</p>
              */
             public Builder freezeDataSize(FreezeDataSize freezeDataSize) {
                 this.freezeDataSize = freezeDataSize;
@@ -6760,7 +6760,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</p>
+             * <p>The day-over-day growth ratio of the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.</p>
              */
             public Builder freezeDataSizeDayGrowthRatio(FreezeDataSizeDayGrowthRatio freezeDataSizeDayGrowthRatio) {
                 this.freezeDataSizeDayGrowthRatio = freezeDataSizeDayGrowthRatio;
@@ -6768,7 +6768,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily increment of the amount of hot data. Hot data refers to data that is accessed in previous seven days.</p>
+             * <p>The daily increase in the size of hot data. Hot data refers to data that has been accessed within the last 7 days.</p>
              */
             public Builder hotDataDayGrowthSize(HotDataDayGrowthSize hotDataDayGrowthSize) {
                 this.hotDataDayGrowthSize = hotDataDayGrowthSize;
@@ -6776,7 +6776,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion of hot data. Hot data refers to data that is accessed in previous seven days.</p>
+             * <p>The proportion of hot data size. Hot data refers to data that has been accessed within the last 7 days.</p>
              */
             public Builder hotDataRatio(HotDataRatio hotDataRatio) {
                 this.hotDataRatio = hotDataRatio;
@@ -6784,7 +6784,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of hot data. Hot data refers to data that is accessed in previous seven days.</p>
+             * <p>The data volume of hot data. Hot data is data that has been accessed within the last 7 days.</p>
              */
             public Builder hotDataSize(HotDataSize hotDataSize) {
                 this.hotDataSize = hotDataSize;
@@ -6792,7 +6792,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of the amount of hot data. Hot data refers to data that is accessed in previous seven days.</p>
+             * <p>The day-over-day growth ratio of the size of hot data. Hot data refers to data that has been accessed within the last 7 days.</p>
              */
             public Builder hotDataSizeDayGrowthRatio(HotDataSizeDayGrowthRatio hotDataSizeDayGrowthRatio) {
                 this.hotDataSizeDayGrowthRatio = hotDataSizeDayGrowthRatio;
@@ -6800,7 +6800,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of large files. Large files are those with a size greater than 1 GB.</p>
+             * <p>The number of large files. Large files are files larger than 1 GB.</p>
              */
             public Builder largeFileCount(LargeFileCount largeFileCount) {
                 this.largeFileCount = largeFileCount;
@@ -6808,7 +6808,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of the number of large files. Large files are those with a size greater than 1 GB.</p>
+             * <p>The day-over-day growth ratio of the number of large files. Large files are files that are 1 GB or larger.</p>
              */
             public Builder largeFileCountDayGrowthRatio(LargeFileCountDayGrowthRatio largeFileCountDayGrowthRatio) {
                 this.largeFileCountDayGrowthRatio = largeFileCountDayGrowthRatio;
@@ -6816,7 +6816,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily increment of the number of large files. Large files are those with a size greater than 1 GB.</p>
+             * <p>The daily increase in the number of large files. Large files refer to files larger than 1 GB.</p>
              */
             public Builder largeFileDayGrowthCount(LargeFileDayGrowthCount largeFileDayGrowthCount) {
                 this.largeFileDayGrowthCount = largeFileDayGrowthCount;
@@ -6824,7 +6824,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion of large files. Large files are those with a size greater than 1 GB.</p>
+             * <p>The proportion of large files. Large files are files larger than 1 GB.</p>
              */
             public Builder largeFileRatio(LargeFileRatio largeFileRatio) {
                 this.largeFileRatio = largeFileRatio;
@@ -6832,7 +6832,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</p>
+             * <p>The number of medium files. Medium files are files between 128 MB and 1 GB in size.</p>
              */
             public Builder mediumFileCount(MediumFileCount mediumFileCount) {
                 this.mediumFileCount = mediumFileCount;
@@ -6840,7 +6840,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</p>
+             * <p>The day-over-day growth ratio of the number of medium files. Medium files are files larger than 128 MB but smaller than 1 GB.</p>
              */
             public Builder mediumFileCountDayGrowthRatio(MediumFileCountDayGrowthRatio mediumFileCountDayGrowthRatio) {
                 this.mediumFileCountDayGrowthRatio = mediumFileCountDayGrowthRatio;
@@ -6848,7 +6848,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily increment of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</p>
+             * <p>The daily increase in the number of medium files. Medium files refer to files larger than 128 MB but smaller than 1 GB.</p>
              */
             public Builder mediumFileDayGrowthCount(MediumFileDayGrowthCount mediumFileDayGrowthCount) {
                 this.mediumFileDayGrowthCount = mediumFileDayGrowthCount;
@@ -6856,7 +6856,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</p>
+             * <p>The proportion of medium files. Medium files are files between 128 MB and 1 GB in size.</p>
              */
             public Builder mediumFileRatio(MediumFileRatio mediumFileRatio) {
                 this.mediumFileRatio = mediumFileRatio;
@@ -6872,7 +6872,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</p>
+             * <p>The number of small files. Small files are files between 10 MB and 128 MB in size.</p>
              */
             public Builder smallFileCount(SmallFileCount smallFileCount) {
                 this.smallFileCount = smallFileCount;
@@ -6880,7 +6880,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</p>
+             * <p>The day-over-day growth ratio of the number of small files. Small files are files larger than 10 MB but smaller than 128 MB.</p>
              */
             public Builder smallFileCountDayGrowthRatio(SmallFileCountDayGrowthRatio smallFileCountDayGrowthRatio) {
                 this.smallFileCountDayGrowthRatio = smallFileCountDayGrowthRatio;
@@ -6888,7 +6888,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily increment of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</p>
+             * <p>The daily increase in the number of small files. Small files refer to files larger than 10 MB but smaller than 128 MB.</p>
              */
             public Builder smallFileDayGrowthCount(SmallFileDayGrowthCount smallFileDayGrowthCount) {
                 this.smallFileDayGrowthCount = smallFileDayGrowthCount;
@@ -6896,7 +6896,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</p>
+             * <p>The proportion of small files. Small files are files between 10 MB and 128 MB in size.</p>
              */
             public Builder smallFileRatio(SmallFileRatio smallFileRatio) {
                 this.smallFileRatio = smallFileRatio;
@@ -6912,7 +6912,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</p>
+             * <p>The number of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB in size.</p>
              */
             public Builder tinyFileCount(TinyFileCount tinyFileCount) {
                 this.tinyFileCount = tinyFileCount;
@@ -6920,7 +6920,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</p>
+             * <p>The day-over-day growth ratio of the number of tiny files. Tiny files are files larger than 0 MB but smaller than 10 MB.</p>
              */
             public Builder tinyFileCountDayGrowthRatio(TinyFileCountDayGrowthRatio tinyFileCountDayGrowthRatio) {
                 this.tinyFileCountDayGrowthRatio = tinyFileCountDayGrowthRatio;
@@ -6928,7 +6928,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily increment of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</p>
+             * <p>The daily increase in the number of tiny files. Tiny files refer to files larger than 0 MB but smaller than 10 MB.</p>
              */
             public Builder tinyFileDayGrowthCount(TinyFileDayGrowthCount tinyFileDayGrowthCount) {
                 this.tinyFileDayGrowthCount = tinyFileDayGrowthCount;
@@ -6936,7 +6936,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</p>
+             * <p>The proportion of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB in size.</p>
              */
             public Builder tinyFileRatio(TinyFileRatio tinyFileRatio) {
                 this.tinyFileRatio = tinyFileRatio;
@@ -6944,7 +6944,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily incremental of the total amount of data.</p>
+             * <p>The daily increment in the total data size.</p>
              */
             public Builder totalDataDayGrowthSize(TotalDataDayGrowthSize totalDataDayGrowthSize) {
                 this.totalDataDayGrowthSize = totalDataDayGrowthSize;
@@ -6952,7 +6952,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total amount of data.</p>
+             * <p>The total data size.</p>
              */
             public Builder totalDataSize(TotalDataSize totalDataSize) {
                 this.totalDataSize = totalDataSize;
@@ -6960,7 +6960,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of the total data volume.</p>
+             * <p>The day-over-day growth ratio of the total data size.</p>
              */
             public Builder totalDataSizeDayGrowthRatio(TotalDataSizeDayGrowthRatio totalDataSizeDayGrowthRatio) {
                 this.totalDataSizeDayGrowthRatio = totalDataSizeDayGrowthRatio;
@@ -6976,7 +6976,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of the total number of files.</p>
+             * <p>The day-over-day growth ratio of the total number of files.</p>
              */
             public Builder totalFileCountDayGrowthRatio(TotalFileCountDayGrowthRatio totalFileCountDayGrowthRatio) {
                 this.totalFileCountDayGrowthRatio = totalFileCountDayGrowthRatio;
@@ -6984,7 +6984,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily increment of the total number of files.</p>
+             * <p>The daily increase in the total number of files.</p>
              */
             public Builder totalFileDayGrowthCount(TotalFileDayGrowthCount totalFileDayGrowthCount) {
                 this.totalFileDayGrowthCount = totalFileDayGrowthCount;
@@ -6992,7 +6992,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily increment of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</p>
+             * <p>The daily increase in the size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.</p>
              */
             public Builder warmDataDayGrowthSize(WarmDataDayGrowthSize warmDataDayGrowthSize) {
                 this.warmDataDayGrowthSize = warmDataDayGrowthSize;
@@ -7000,7 +7000,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The proportion of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</p>
+             * <p>The proportion of warm data size. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.</p>
              */
             public Builder warmDataRatio(WarmDataRatio warmDataRatio) {
                 this.warmDataRatio = warmDataRatio;
@@ -7008,7 +7008,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</p>
+             * <p>The size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.</p>
              */
             public Builder warmDataSize(WarmDataSize warmDataSize) {
                 this.warmDataSize = warmDataSize;
@@ -7016,7 +7016,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</p>
+             * <p>The day-over-day growth ratio of the size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.</p>
              */
             public Builder warmDataSizeDayGrowthRatio(WarmDataSizeDayGrowthRatio warmDataSizeDayGrowthRatio) {
                 this.warmDataSizeDayGrowthRatio = warmDataSizeDayGrowthRatio;
@@ -7104,7 +7104,7 @@ public class GetDoctorHiveDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information from the perspective of storage formats.</p>
+             * <p>The storage format information.</p>
              */
             public Builder formats(java.util.List<Formats> formats) {
                 this.formats = formats;

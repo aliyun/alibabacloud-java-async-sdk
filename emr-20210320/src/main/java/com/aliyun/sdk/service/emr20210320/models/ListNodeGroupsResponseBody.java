@@ -106,7 +106,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of entries returned.</p>
+         * <p>The maximum number of records returned for the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -117,7 +117,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Returns the location of the data that was read. Empty indicates that the data has been read.</p>
+         * <p>The token that indicates the position of the data read. An empty value indicates that all data has been read.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -136,7 +136,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -147,7 +147,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of records that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>

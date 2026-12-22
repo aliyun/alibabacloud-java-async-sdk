@@ -67,7 +67,7 @@ public class ExportApplicationConfigsResponseBody extends TeaModel {
         } 
 
         /**
-         * ApplicationConfigs.
+         * <p>The list of exported application configurations.</p>
          */
         public Builder applicationConfigs(java.util.List<ApplicationConfigs> applicationConfigs) {
             this.applicationConfigs = applicationConfigs;
@@ -75,7 +75,7 @@ public class ExportApplicationConfigsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>请求ID。</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -157,7 +157,7 @@ public class ExportApplicationConfigsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>应用名称。</p>
+             * <p>The application name.</p>
              * 
              * <strong>example:</strong>
              * <p>YARN</p>
@@ -168,7 +168,7 @@ public class ExportApplicationConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>文件名称。</p>
+             * <p>The file name.</p>
              * 
              * <strong>example:</strong>
              * <p>yarn-site.xml</p>
@@ -179,7 +179,7 @@ public class ExportApplicationConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>文件内容，base64加密。</p>
+             * <p>The file content, encoded in Base64.</p>
              * 
              * <strong>example:</strong>
              * <p>export key=value</p>

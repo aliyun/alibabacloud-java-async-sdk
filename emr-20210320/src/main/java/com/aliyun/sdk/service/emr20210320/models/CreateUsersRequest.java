@@ -90,7 +90,7 @@ public class CreateUsersRequest extends Request {
         } 
 
         /**
-         * <p>集群ID。</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class CreateUsersRequest extends Request {
         }
 
         /**
-         * <p>区域ID。</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class CreateUsersRequest extends Request {
         }
 
         /**
-         * <p>用户列表。</p>
+         * <p>The list of users. The number of users must be from 0 to 10.</p>
          * <p>This parameter is required.</p>
          */
         public Builder users(java.util.List<Users> users) {
@@ -187,7 +187,7 @@ public class CreateUsersRequest extends Request {
             } 
 
             /**
-             * <p>用户密码。</p>
+             * <p>The password of the user.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class CreateUsersRequest extends Request {
             }
 
             /**
-             * <p>用户名。</p>
+             * <p>The username.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

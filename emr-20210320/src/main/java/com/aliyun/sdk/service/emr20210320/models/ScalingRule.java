@@ -136,10 +136,10 @@ public class ScalingRule extends TeaModel {
         } 
 
         /**
-         * <p>伸缩活动类型。取值范围：</p>
+         * <p>The scaling activity type. This parameter is required. Valid values:</p>
          * <ul>
-         * <li>SCALE_OUT：扩容。</li>
-         * <li>SCALE_IN：缩容。</li>
+         * <li>SCALE_OUT: scale-out.</li>
+         * <li>SCALE_IN: scale-in.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -152,7 +152,7 @@ public class ScalingRule extends TeaModel {
         }
 
         /**
-         * <p>调整值。需要为正数，代表需要扩容或者缩容的实例数量。</p>
+         * <p>The adjustment value. This parameter is required and must be a positive number that represents the number of instances to scale out or scale in.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -164,7 +164,7 @@ public class ScalingRule extends TeaModel {
         }
 
         /**
-         * <p>按照负载伸缩描述。</p>
+         * <p>The load-based scaling description.</p>
          * <p>
          */
         public Builder metricsTrigger(MetricsTrigger metricsTrigger) {
@@ -173,7 +173,10 @@ public class ScalingRule extends TeaModel {
         }
 
         /**
-         * MinAdjustmentValue.
+         * <p>The minimum delivery quantity for scale-out.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder minAdjustmentValue(Integer minAdjustmentValue) {
             this.minAdjustmentValue = minAdjustmentValue;
@@ -181,11 +184,11 @@ public class ScalingRule extends TeaModel {
         }
 
         /**
-         * <p>规则名称。</p>
+         * <p>The rule name. This parameter is required and cannot be an empty string.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>scale-out-memory</p>
+         * <p>scalingByYarnMemory</p>
          */
         public Builder ruleName(String ruleName) {
             this.ruleName = ruleName;
@@ -193,7 +196,7 @@ public class ScalingRule extends TeaModel {
         }
 
         /**
-         * <p>按照时间伸缩描述。</p>
+         * <p>The time-based scaling description.</p>
          * <p>
          */
         public Builder timeTrigger(TimeTrigger timeTrigger) {
@@ -202,10 +205,10 @@ public class ScalingRule extends TeaModel {
         }
 
         /**
-         * <p>伸缩规则类型。 取值范围：</p>
+         * <p>The scaling rule type. This parameter is required. Valid values:</p>
          * <ul>
-         * <li>TIME_TRIGGER: 按时间伸缩。</li>
-         * <li>METRICS_TRIGGER: 按负载伸缩。</li>
+         * <li>TIME_TRIGGER: time-based scaling.</li>
+         * <li>METRICS_TRIGGER: load-based scaling.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

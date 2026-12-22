@@ -186,10 +186,10 @@ public class ListClustersRequest extends Request {
         } 
 
         /**
-         * <p>The cluster IDs. Number of elements in the array: 1 to 100.</p>
+         * <p>The list of cluster IDs. The array element count N ranges from 1 to 100.</p>
          * 
          * <strong>example:</strong>
-         * <p>rg-acfmzabjyop****</p>
+         * <p>[&quot;c-b933c5aac8fe****&quot;]</p>
          */
         public Builder clusterIds(java.util.List<String> clusterIds) {
             this.putQueryParameter("ClusterIds", clusterIds);
@@ -210,7 +210,7 @@ public class ListClustersRequest extends Request {
         }
 
         /**
-         * <p>The states of the clusters. Number of elements in the array: 1 to 100.</p>
+         * <p>The array of cluster states. The array element count N ranges from 1 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;HADOOP&quot;]</p>
@@ -222,7 +222,7 @@ public class ListClustersRequest extends Request {
         }
 
         /**
-         * <p>The list of cluster types. Number of elements in the array: 1 to 100.</p>
+         * <p>The list of cluster types. The array element count N ranges from 1 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;c-b933c5aac8fe****&quot;]</p>
@@ -234,7 +234,7 @@ public class ListClustersRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Valid values: 1 to 100.</p>
+         * <p>The maximum number of records to return in a single request. Valid values: 1 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -246,7 +246,7 @@ public class ListClustersRequest extends Request {
         }
 
         /**
-         * <p>The starting point of the current query. If you do not configure this parameter, the query starts from the beginning.</p>
+         * <p>The position from which the read operation starts. If this parameter is left empty, the read operation starts from the beginning.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJlY21OZXh0VG9rZW4iOiIxIiwidGFpaGFvTmV4dFRva2VuIjoiNTYiLCJ0YWloYW9OZXh0VG9rZW5JbnQiOjU2LCJlY21OZXh0VG9rZW5JbnQiOjF9</p>
@@ -258,7 +258,7 @@ public class ListClustersRequest extends Request {
         }
 
         /**
-         * <p>The billing methods. You can specify a maximum of 2 items.</p>
+         * <p>The billing methods. Valid values of N: 1 to 2.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;ECS&quot;]</p>
@@ -295,7 +295,7 @@ public class ListClustersRequest extends Request {
         }
 
         /**
-         * <p>The tag list. Number of elements in the array: 1 to 20.</p>
+         * <p>The list of labels. The array element count N ranges from 1 to 20.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;PayAsYouGo&quot;]</p>

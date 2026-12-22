@@ -236,7 +236,11 @@ public class Node extends TeaModel {
         } 
 
         /**
-         * <p>节点是否自动续费。</p>
+         * <p>Specifies whether auto-renewal is enabled for the node. Valid values:</p>
+         * <ul>
+         * <li>true: Auto-renewal is enabled.</li>
+         * <li>false: Auto-renewal is disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -247,7 +251,7 @@ public class Node extends TeaModel {
         }
 
         /**
-         * <p>节点自动续费时长。</p>
+         * <p>The auto-renewal duration for the node.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -258,7 +262,7 @@ public class Node extends TeaModel {
         }
 
         /**
-         * <p>节点自动续费时长单位。</p>
+         * <p>The unit of the auto-renewal duration for the node.</p>
          * 
          * <strong>example:</strong>
          * <p>Month</p>
@@ -269,7 +273,10 @@ public class Node extends TeaModel {
         }
 
         /**
-         * CreateTime.
+         * <p>The time when the node was created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1603728394857</p>
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -277,7 +284,7 @@ public class Node extends TeaModel {
         }
 
         /**
-         * <p>节点过期时间。</p>
+         * <p>The time when the node expires.</p>
          * 
          * <strong>example:</strong>
          * <p>1603728394857</p>
@@ -288,10 +295,10 @@ public class Node extends TeaModel {
         }
 
         /**
-         * <p>实例类型。</p>
+         * <p>The instance type, which corresponds to the ECS instance type. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation of ECS to retrieve available instance types.</p>
          * 
          * <strong>example:</strong>
-         * <p>ecs.g6e.xlarge</p>
+         * <p>ecs.g7.xlarge</p>
          */
         public Builder instanceType(String instanceType) {
             this.instanceType = instanceType;
@@ -299,12 +306,15 @@ public class Node extends TeaModel {
         }
 
         /**
-         * <p>运维模式状态。取值范围：</p>
+         * <p>The O&amp;M mode status. Valid values:</p>
          * <ul>
-         * <li>ON：处于运维模式。</li>
-         * <li>OFF：处于非运维模式。</li>
+         * <li>ON: The node is in O&amp;M mode.</li>
+         * <li>OFF: The node is not in O&amp;M mode.</li>
          * </ul>
-         * <p>为空表示处于非运维模式。</p>
+         * <p>An empty value indicates that the node is not in O&amp;M mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ON</p>
          */
         public Builder maintenanceStatus(String maintenanceStatus) {
             this.maintenanceStatus = maintenanceStatus;
@@ -312,7 +322,7 @@ public class Node extends TeaModel {
         }
 
         /**
-         * <p>节点组ID。</p>
+         * <p>The ID of the node group.</p>
          * 
          * <strong>example:</strong>
          * <p>ng-869471354ecd****</p>
@@ -323,7 +333,12 @@ public class Node extends TeaModel {
         }
 
         /**
-         * <p>节点组类型。</p>
+         * <p>The type of the node group. Valid values:</p>
+         * <ul>
+         * <li>MASTER: master node group</li>
+         * <li>CORE: core node group</li>
+         * <li>TASK: task node group</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>CORE</p>
@@ -334,7 +349,7 @@ public class Node extends TeaModel {
         }
 
         /**
-         * <p>节点ID。</p>
+         * <p>The ID of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>i-bp1cudc25w2bfwl5****</p>
@@ -345,7 +360,7 @@ public class Node extends TeaModel {
         }
 
         /**
-         * <p>节点名称。</p>
+         * <p>The name of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>core1-1</p>
@@ -356,14 +371,14 @@ public class Node extends TeaModel {
         }
 
         /**
-         * <p>节点状态。取值范围：</p>
+         * <p>The status of the node. Valid values:</p>
          * <ul>
-         * <li>Pending：创建中。</li>
-         * <li>Starting：启动中。</li>
-         * <li>Running：运行中。</li>
-         * <li>Stopping：停止中。</li>
-         * <li>Stopped：已停止。</li>
-         * <li>Terminated：已终止。</li>
+         * <li>Pending: The node is being created.</li>
+         * <li>Starting: The node is starting.</li>
+         * <li>Running: The node is running.</li>
+         * <li>Stopping: The node is stopping.</li>
+         * <li>Stopped: The node is stopped.</li>
+         * <li>Terminated: The node is terminated.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -375,10 +390,10 @@ public class Node extends TeaModel {
         }
 
         /**
-         * <p>私网IP。</p>
+         * <p>The private IP address.</p>
          * 
          * <strong>example:</strong>
-         * <p>10.10.10.1</p>
+         * <p><code>10.10.**.**</code></p>
          */
         public Builder privateIp(String privateIp) {
             this.privateIp = privateIp;
@@ -386,10 +401,10 @@ public class Node extends TeaModel {
         }
 
         /**
-         * <p>公网IP。</p>
+         * <p>The public IP address.</p>
          * 
          * <strong>example:</strong>
-         * <p>42.120.75.***</p>
+         * <p>42.1.1.**</p>
          */
         public Builder publicIp(String publicIp) {
             this.publicIp = publicIp;
@@ -397,7 +412,7 @@ public class Node extends TeaModel {
         }
 
         /**
-         * <p>可用区ID。</p>
+         * <p>The zone ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing-h</p>

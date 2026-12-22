@@ -119,7 +119,10 @@ public class ValueConstraints extends TeaModel {
         } 
 
         /**
-         * <p>默认值。</p>
+         * <p>The default value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder defaultValue(Integer defaultValue) {
             this.defaultValue = defaultValue;
@@ -127,7 +130,10 @@ public class ValueConstraints extends TeaModel {
         }
 
         /**
-         * <p>结束值。</p>
+         * <p>The end value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5000</p>
          */
         public Builder end(Integer end) {
             this.end = end;
@@ -135,7 +141,10 @@ public class ValueConstraints extends TeaModel {
         }
 
         /**
-         * <p>起始值。</p>
+         * <p>The start value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder start(Integer start) {
             this.start = start;
@@ -143,7 +152,10 @@ public class ValueConstraints extends TeaModel {
         }
 
         /**
-         * <p>步长。</p>
+         * <p>The step size.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder step(Integer step) {
             this.step = step;
@@ -151,7 +163,10 @@ public class ValueConstraints extends TeaModel {
         }
 
         /**
-         * <p>值限制类型。</p>
+         * <p>The value constraint type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>STEP</p>
          */
         public Builder type(String type) {
             this.type = type;
@@ -159,10 +174,10 @@ public class ValueConstraints extends TeaModel {
         }
 
         /**
-         * <p>枚举值。</p>
+         * <p>The enumeration values.</p>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>[1]</p>
          */
         public Builder values(java.util.List<Integer> values) {
             this.values = values;

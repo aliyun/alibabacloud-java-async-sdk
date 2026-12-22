@@ -105,7 +105,7 @@ public class GetDoctorHBaseTableRequest extends Request {
         } 
 
         /**
-         * <p>Cluster ID.</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class GetDoctorHBaseTableRequest extends Request {
         }
 
         /**
-         * <p>Date.</p>
+         * <p>The date in the YYYY-MM-DD format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class GetDoctorHBaseTableRequest extends Request {
         }
 
         /**
-         * <p>Region ID.</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class GetDoctorHBaseTableRequest extends Request {
         }
 
         /**
-         * <p>Table name.</p>
+         * <p>The table name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

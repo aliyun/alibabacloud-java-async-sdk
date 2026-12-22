@@ -120,7 +120,7 @@ public class TimeTrigger extends TeaModel {
         } 
 
         /**
-         * <p>结束时间戳。单位为毫秒。</p>
+         * <p>The end timestamp. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1639714800000</p>
@@ -131,7 +131,7 @@ public class TimeTrigger extends TeaModel {
         }
 
         /**
-         * <p>定时任务触发操作失败后，在此时间内重试。单位为秒，取值范围：0~3600。</p>
+         * <p>The period of time during which the system retries after a scheduled task fails to be triggered. Unit: seconds. Valid values: 0 to 3600.</p>
          * 
          * <strong>example:</strong>
          * <p>600</p>
@@ -142,8 +142,11 @@ public class TimeTrigger extends TeaModel {
         }
 
         /**
-         * <p>启动时间。</p>
+         * <p>The time when the scaling rule is executed. This parameter is required. The value is a string in the HH:MM format.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>17:30</p>
          */
         public Builder launchTime(String launchTime) {
             this.launchTime = launchTime;
@@ -151,7 +154,12 @@ public class TimeTrigger extends TeaModel {
         }
 
         /**
-         * <p>指定时间规则的执行类型。</p>
+         * <p>The execution type of the time-based rule. Valid values:</p>
+         * <ul>
+         * <li>DAILY: repeats daily.</li>
+         * <li>WEEKLY: repeats weekly.</li>
+         * <li>MONTHLY: repeats monthly.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>WEEKLY</p>
@@ -162,13 +170,11 @@ public class TimeTrigger extends TeaModel {
         }
 
         /**
-         * <p>重复执行定时任务的数值。具体取值取决于 recurrenceType 设置。</p>
+         * <p>The recurrence value of the scheduled task. The specific value depends on the RecurrenceType setting.</p>
          * <ul>
-         * <li>recurrenceType 取 MINUTELY 时，只能填一个数值，取值范围：1~1440。</li>
-         * <li>recurrenceType 取 HOURLY 时，只能填一个数值，取值范围：1~24。</li>
-         * <li>recurrenceType 取 DAILY 时，只能填一个数值，取值范围：1~31。</li>
-         * <li>recurrenceType 取 WEEKLY 时，可以填入多个值，填多个值时使用英文逗号（,）分隔。周一到周天分别用MON，TUE，WED，THU，FRI，SAT，SUN代替。 比如 MON,FRI,SUN 代表周一、周五、周天。</li>
-         * <li>recurrenceType 取 MONTHLY 时，格式为A-B或者A,B。A、B的取值范围为1~31，如果使用A-B时B必须大于A。</li>
+         * <li>If RecurrenceType is set to DAILY, you can specify only one value. Valid values: 1 to 31.</li>
+         * <li>If RecurrenceType is set to WEEKLY, you can specify multiple values separated by commas (,). MON, TUE, WED, THU, FRI, SAT, and SUN represent Monday through Sunday. For example, MON,FRI,SUN represents Monday, Friday, and Sunday.</li>
+         * <li>If RecurrenceType is set to MONTHLY, the format is A-B or A,B. Valid values of A and B: 1 to 31. If you use the A-B format, B must be greater than A.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -180,7 +186,7 @@ public class TimeTrigger extends TeaModel {
         }
 
         /**
-         * <p>开始时间戳。单位为毫秒。</p>
+         * <p>The start timestamp. This parameter is required. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1639714800000</p>

@@ -353,7 +353,7 @@ public class NodeGroup extends TeaModel {
         } 
 
         /**
-         * <p>安全组ID。</p>
+         * <p>The security group IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;sg-hp3abbae8lb6lmb1****&quot;]</p>
@@ -364,7 +364,10 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * CompensateWithOnDemand.
+         * <p>Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when the nodeResizeStrategy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory constraints.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder compensateWithOnDemand(Boolean compensateWithOnDemand) {
             this.compensateWithOnDemand = compensateWithOnDemand;
@@ -372,7 +375,7 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>成本优化模式配置。</p>
+         * <p>The configuration of the cost optimization mode.</p>
          */
         public Builder costOptimizedConfig(CostOptimizedConfig costOptimizedConfig) {
             this.costOptimizedConfig = costOptimizedConfig;
@@ -380,7 +383,7 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>数据盘列表。</p>
+         * <p>The data cloud disks.</p>
          */
         public Builder dataDisks(java.util.List<DataDisk> dataDisks) {
             this.dataDisks = dataDisks;
@@ -388,13 +391,13 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>部署集策略。取值范围：</p>
+         * <p>The deployment set strategy. Valid values:</p>
          * <ul>
-         * <li>NONE：不适用部署集。</li>
-         * <li>CLUSTER：使用集群级别部署集。</li>
-         * <li>NODE_GROUP：使用节点组级别部署集。</li>
+         * <li>NONE: Does not use a deployment set.</li>
+         * <li>CLUSTER: Uses a cluster-level deployment set.</li>
+         * <li>NODE_GROUP: Uses a node group-level deployment set.</li>
          * </ul>
-         * <p>默认值：NONE。</p>
+         * <p>Default value: NONE.</p>
          * 
          * <strong>example:</strong>
          * <p>NONE</p>
@@ -405,10 +408,10 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>节点组上部署的组件是否开启优雅下线。取值范围：</p>
+         * <p>Specifies whether to enable graceful shutdown for components deployed on the node group. Valid values:</p>
          * <ul>
-         * <li>true：开启优雅下线。</li>
-         * <li>false：不开启优雅下线。</li>
+         * <li>true: Enables graceful shutdown.</li>
+         * <li>false: Disables graceful shutdown.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -420,7 +423,7 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>实例类型列表。</p>
+         * <p>The collection of instance types.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;ecs.g6.4xlarge&quot;]</p>
@@ -431,7 +434,7 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>节点组ID。</p>
+         * <p>The ID of the node group.</p>
          * 
          * <strong>example:</strong>
          * <p>ng-869471354ecd****</p>
@@ -442,7 +445,7 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>节点组名称。最大长度128个字符。</p>
+         * <p>The name of the node group.</p>
          * 
          * <strong>example:</strong>
          * <p>core-1</p>
@@ -453,10 +456,10 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>节点组状态。</p>
+         * <p>The state of the node group.</p>
          * 
          * <strong>example:</strong>
-         * <p>CREATED</p>
+         * <p>RESIZING</p>
          */
         public Builder nodeGroupState(String nodeGroupState) {
             this.nodeGroupState = nodeGroupState;
@@ -464,15 +467,16 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>节点组类型。取值范围：</p>
+         * <p>The type of the node group. Valid values:</p>
          * <ul>
-         * <li>MASTER：管理类型节点组。</li>
-         * <li>CORE：存储类型节点组。</li>
-         * <li>TASK：计算类型节点组。</li>
+         * <li>MASTER: Master node.</li>
+         * <li>CORE: Core node.</li>
+         * <li>TASK: Task node.</li>
+         * <li>GATEWAY: Gateway node. This value is not supported for DATALAKE, OLAP, and DATASERVING.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>CORE</p>
+         * <p>MASTER</p>
          */
         public Builder nodeGroupType(String nodeGroupType) {
             this.nodeGroupType = nodeGroupType;
@@ -480,9 +484,10 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
+         * <p>The node scale-out strategy. Valid values:</p>
          * <ul>
-         * <li>COST_OPTIMIZED：成本优化策略。</li>
-         * <li>PRIORITY：优先级策略。</li>
+         * <li>COST_OPTIMIZED: Cost optimization strategy.</li>
+         * <li>PRIORITY: Priority strategy.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -494,14 +499,14 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>节点组付费类型。取值范围：</p>
+         * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li>PayAsYouGo：后付费，按量付费。</li>
-         * <li>Subscription：预付费，包年包月。</li>
+         * <li>Subscription: Subscription.</li>
+         * <li>PayAsYouGo: Pay-as-you-go.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>PayAsYouGo</p>
+         * <p>Subscription</p>
          */
         public Builder paymentType(String paymentType) {
             this.paymentType = paymentType;
@@ -509,7 +514,7 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * PrivatePoolOptions.
+         * <p>The private pool settings for the node group.</p>
          */
         public Builder privatePoolOptions(PrivatePoolOptions privatePoolOptions) {
             this.privatePoolOptions = privatePoolOptions;
@@ -517,7 +522,7 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>存活节点数量。</p>
+         * <p>The number of running nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -528,7 +533,7 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * SpotBidPrices.
+         * <p>The bid prices for spot instances. This parameter takes effect only when the SpotStrategy parameter is set to SpotWithPriceLimit. The number of array elements N ranges from 0 to 100.</p>
          */
         public Builder spotBidPrices(java.util.List<SpotBidPrice> spotBidPrices) {
             this.spotBidPrices = spotBidPrices;
@@ -536,15 +541,15 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>开启补齐抢占式实例后，当收到抢占式实例将被回收的系统消息时，伸缩组将尝试创建新的实例，替换掉将被回收的抢占式实例。取值范围：</p>
+         * <p>Specifies whether to enable spot instance replenishment. If this feature is enabled, the scaling group attempts to create new instances to replace spot instances that are about to be reclaimed when a system message about the reclamation is received. Valid values:</p>
          * <ul>
-         * <li>true：开启补齐抢占式实例。</li>
-         * <li>false：不开启补齐抢占式实例。</li>
+         * <li>true: Enables spot instance replenishment.</li>
+         * <li>false: Disables spot instance replenishment.</li>
          * </ul>
-         * <p>默认值：false。</p>
+         * <p>Default value: false.</p>
          * 
          * <strong>example:</strong>
-         * <p>true</p>
+         * <p>false</p>
          */
         public Builder spotInstanceRemedy(Boolean spotInstanceRemedy) {
             this.spotInstanceRemedy = spotInstanceRemedy;
@@ -552,7 +557,13 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>是否支持竞价实例。</p>
+         * <p>The usage policy for spot instances. Valid values:</p>
+         * <ul>
+         * <li>NoSpot: Does not use spot instances.</li>
+         * <li>SpotWithPriceLimit: Uses spot instances with a custom maximum price.</li>
+         * <li>SpotAsPriceGo: Uses spot instances with an automatically adjusted maximum price that does not exceed the price of pay-as-you-go instances.</li>
+         * </ul>
+         * <p>Default value: NoSpot.</p>
          * 
          * <strong>example:</strong>
          * <p>NoSpot</p>
@@ -563,7 +574,10 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>状态变化原因。</p>
+         * <p>The reason for the state change.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Manual restart</p>
          */
         public Builder stateChangeReason(NodeGroupStateChangeReason stateChangeReason) {
             this.stateChangeReason = stateChangeReason;
@@ -571,7 +585,10 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * Status.
+         * <p>The state of the node group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CREATED</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -579,7 +596,7 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>系统盘信息。</p>
+         * <p>The system cloud disk.</p>
          */
         public Builder systemDisk(SystemDisk systemDisk) {
             this.systemDisk = systemDisk;
@@ -587,7 +604,7 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>虚拟机交换机ID列表。</p>
+         * <p>The collection of vSwitch IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;vsw-hp35g7ya5ymw68mmg****&quot;]</p>
@@ -598,14 +615,10 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>是否开公网IP。取值范围：</p>
-         * <ul>
-         * <li>true：开公网。</li>
-         * <li>false：不开公网。</li>
-         * </ul>
+         * <p>Specifies whether to assign a public IP address.</p>
          * 
          * <strong>example:</strong>
-         * <p>false</p>
+         * <p>true</p>
          */
         public Builder withPublicIp(Boolean withPublicIp) {
             this.withPublicIp = withPublicIp;
@@ -613,10 +626,10 @@ public class NodeGroup extends TeaModel {
         }
 
         /**
-         * <p>可用区ID。</p>
+         * <p>The zone ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>cn-beijing-h</p>
+         * <p>cn-hangzhou</p>
          */
         public Builder zoneId(String zoneId) {
             this.zoneId = zoneId;

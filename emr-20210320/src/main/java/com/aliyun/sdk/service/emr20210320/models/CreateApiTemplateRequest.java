@@ -174,7 +174,7 @@ public class CreateApiTemplateRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>DATALAKE template</p>
+         * <p>DATALAKE模板</p>
          */
         public Builder templateName(String templateName) {
             this.putQueryParameter("TemplateName", templateName);

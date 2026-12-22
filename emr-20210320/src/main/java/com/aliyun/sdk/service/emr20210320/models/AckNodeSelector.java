@@ -67,7 +67,7 @@ public class AckNodeSelector extends TeaModel {
         } 
 
         /**
-         * <p>污点列表。</p>
+         * <p>The list of node labels.</p>
          */
         public Builder labels(java.util.List<Labels> labels) {
             this.labels = labels;
@@ -75,7 +75,7 @@ public class AckNodeSelector extends TeaModel {
         }
 
         /**
-         * <p>污点列表。</p>
+         * <p>The list of node taints.</p>
          */
         public Builder taints(java.util.List<Taints> taints) {
             this.taints = taints;
@@ -141,7 +141,7 @@ public class AckNodeSelector extends TeaModel {
             } 
 
             /**
-             * <p>标签键。</p>
+             * <p>The label key.</p>
              * 
              * <strong>example:</strong>
              * <p>emr</p>
@@ -152,7 +152,7 @@ public class AckNodeSelector extends TeaModel {
             }
 
             /**
-             * <p>标签值。</p>
+             * <p>The label value.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -235,7 +235,10 @@ public class AckNodeSelector extends TeaModel {
             } 
 
             /**
-             * <p>污点效果。</p>
+             * <p>The taint effect.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>NoSchedule</p>
              */
             public Builder effect(String effect) {
                 this.effect = effect;
@@ -243,7 +246,7 @@ public class AckNodeSelector extends TeaModel {
             }
 
             /**
-             * <p>污点键。</p>
+             * <p>The taint key.</p>
              * 
              * <strong>example:</strong>
              * <p>emr</p>
@@ -254,7 +257,7 @@ public class AckNodeSelector extends TeaModel {
             }
 
             /**
-             * <p>污点值。</p>
+             * <p>The taint value.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

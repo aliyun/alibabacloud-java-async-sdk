@@ -336,7 +336,7 @@ public class DRPlanConfigurationDetail extends TeaModel {
         } 
 
         /**
-         * ApplicationConfigs.
+         * <p>The application configurations.</p>
          */
         public Builder applicationConfigs(java.util.List<ApplicationConfig> applicationConfigs) {
             this.applicationConfigs = applicationConfigs;
@@ -344,7 +344,7 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
-         * Applications.
+         * <p>The list of cluster applications.</p>
          */
         public Builder applications(java.util.List<Application> applications) {
             this.applications = applications;
@@ -352,7 +352,7 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
-         * BootstrapScripts.
+         * <p>The list of bootstrap scripts.</p>
          */
         public Builder bootstrapScripts(java.util.List<Script> bootstrapScripts) {
             this.bootstrapScripts = bootstrapScripts;
@@ -360,7 +360,10 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
-         * ClusterName.
+         * <p>The disaster recovery cluster name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dr-cluster-1</p>
          */
         public Builder clusterName(String clusterName) {
             this.clusterName = clusterName;
@@ -368,7 +371,11 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
+         * <p>The cluster type.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DATALAKE</p>
          */
         public Builder clusterType(String clusterType) {
             this.clusterType = clusterType;
@@ -376,7 +383,7 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
-         * DeletionProtection.
+         * <p>Specifies whether to enable deletion protection for the cluster.</p>
          */
         public Builder deletionProtection(Boolean deletionProtection) {
             this.deletionProtection = deletionProtection;
@@ -384,7 +391,11 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
+         * <p>The deployment mode.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NORMAL</p>
          */
         public Builder deployMode(String deployMode) {
             this.deployMode = deployMode;
@@ -392,7 +403,10 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
-         * Description.
+         * <p>The cluster description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Big data ETL cluster</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -400,7 +414,11 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
+         * <p>The log collection switch policy.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;open&quot;:[&quot;all&quot;],&quot;close&quot;:[]}</p>
          */
         public Builder logCollectStrategy(String logCollectStrategy) {
             this.logCollectStrategy = logCollectStrategy;
@@ -408,7 +426,7 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
-         * ManagedScalingPolicy.
+         * <p>The managed auto scaling policy configuration.</p>
          */
         public Builder managedScalingPolicy(ManagedScalingPolicy managedScalingPolicy) {
             this.managedScalingPolicy = managedScalingPolicy;
@@ -416,7 +434,11 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
+         * <p>The metastore type.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>USER_RDS</p>
          */
         public Builder metaStoreType(String metaStoreType) {
             this.metaStoreType = metaStoreType;
@@ -424,6 +446,7 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
+         * <p>The node attributes.</p>
          * <p>This parameter is required.</p>
          */
         public Builder nodeAttributes(NodeAttributes nodeAttributes) {
@@ -432,7 +455,7 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
-         * NodeGroups.
+         * <p>The node group configurations.</p>
          */
         public Builder nodeGroups(java.util.List<NodeGroupConfig> nodeGroups) {
             this.nodeGroups = nodeGroups;
@@ -440,7 +463,11 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
+         * <p>The billing method.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PayAsYouGo</p>
          */
         public Builder paymentType(String paymentType) {
             this.paymentType = paymentType;
@@ -448,7 +475,11 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;
@@ -456,7 +487,11 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
+         * <p>The EMR release version.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EMR-5.19.0</p>
          */
         public Builder releaseVersion(String releaseVersion) {
             this.releaseVersion = releaseVersion;
@@ -464,7 +499,10 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The ID of the enterprise resource group to which the cluster belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acfmzabjyop****</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.resourceGroupId = resourceGroupId;
@@ -472,7 +510,7 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
-         * ScalingPolicies.
+         * <p>The list of auto scaling policies.</p>
          */
         public Builder scalingPolicies(java.util.List<ScalingPolicy> scalingPolicies) {
             this.scalingPolicies = scalingPolicies;
@@ -480,7 +518,10 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
-         * ScalingTimeZone.
+         * <p>The cluster time zone, which uses an IANA time zone identifier. This setting affects time-related features such as auto scaling. If not specified, the default value is Asia/Shanghai.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Asia/Shanghai</p>
          */
         public Builder scalingTimeZone(String scalingTimeZone) {
             this.scalingTimeZone = scalingTimeZone;
@@ -488,7 +529,11 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
+         * <p>The Kerberos safe pattern.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NORMAL</p>
          */
         public Builder securityMode(String securityMode) {
             this.securityMode = securityMode;
@@ -496,7 +541,7 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
-         * SubscriptionConfig.
+         * <p>The subscription configuration, which takes effect when PaymentType is set to Subscription.</p>
          */
         public Builder subscriptionConfig(SubscriptionConfig subscriptionConfig) {
             this.subscriptionConfig = subscriptionConfig;
@@ -504,7 +549,7 @@ public class DRPlanConfigurationDetail extends TeaModel {
         }
 
         /**
-         * Tags.
+         * <p>The list of tags.</p>
          */
         public Builder tags(java.util.List<Tag> tags) {
             this.tags = tags;
@@ -557,7 +602,7 @@ public class DRPlanConfigurationDetail extends TeaModel {
             } 
 
             /**
-             * Constraints.
+             * <p>The minimum and maximum node count constraints for the managed auto scaling policy.</p>
              */
             public Builder constraints(ManagedScalingConstraints constraints) {
                 this.constraints = constraints;

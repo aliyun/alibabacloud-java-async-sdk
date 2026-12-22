@@ -106,7 +106,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The summary of job information.</p>
+         * <p>The list of task summary information.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -114,7 +114,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries returned.</p>
+         * <p>The maximum number of records returned in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +125,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A pagination token.</p>
+         * <p>The pagination token that indicates the position from which to start the next read.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -147,7 +147,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of records that meet the request conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -242,7 +242,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Total apps count</p>
@@ -253,7 +253,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>appsCount</p>
@@ -264,7 +264,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;&quot;</p>
@@ -275,7 +275,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -371,7 +371,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Total memory usage over time in seconds</p>
@@ -382,7 +382,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>memSeconds</p>
@@ -393,7 +393,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>MB * Sec</p>
@@ -404,7 +404,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>12312312</p>
@@ -500,7 +500,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Total vcore usage over time in seconds</p>
@@ -511,7 +511,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>vcoreSeconds</p>
@@ -522,7 +522,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>VCores * Sec</p>
@@ -533,7 +533,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>11123</p>
@@ -655,7 +655,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The total number of jobs.</p>
+             * <p>The total number of tasks.</p>
              */
             public Builder appsCount(AppsCount appsCount) {
                 this.appsCount = appsCount;
@@ -663,7 +663,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running.</p>
+             * <p>The total memory usage.</p>
              */
             public Builder memSeconds(MemSeconds memSeconds) {
                 this.memSeconds = memSeconds;
@@ -671,7 +671,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The YARN queue to which the job was submitted.</p>
+             * <p>The YARN queue to which the task is submitted.</p>
              * 
              * <strong>example:</strong>
              * <p>DW</p>
@@ -682,7 +682,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the compute engine.</p>
+             * <p>The computing engine type.</p>
              * 
              * <strong>example:</strong>
              * <p>SPARK</p>
@@ -693,7 +693,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The username that is used to submit the job.</p>
+             * <p>The username of the user who submitted the task.</p>
              * 
              * <strong>example:</strong>
              * <p>DW</p>
@@ -704,7 +704,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running.</p>
+             * <p>The total CPU usage.</p>
              */
             public Builder vcoreSeconds(VcoreSeconds vcoreSeconds) {
                 this.vcoreSeconds = vcoreSeconds;

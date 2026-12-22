@@ -106,7 +106,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of jobs.</p>
+         * <p>The details of the task list.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -114,7 +114,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries returned.</p>
+         * <p>The maximum number of records returned in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +125,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A pagination token.</p>
+         * <p>The token that indicates the position up to which data has been read.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -147,7 +147,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of records that meet the conditions of the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -216,7 +216,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The score of the job.</p>
+             * <p>The task score.</p>
              * 
              * <strong>example:</strong>
              * <p>23</p>
@@ -227,7 +227,13 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The suggestion on executing the job.</p>
+             * <p>The task execution suggestions.</p>
+             * 
+             * <strong>example:</strong>
+             * <h5>Current node: container</h5>
+             * <h5>Issue:</h5>
+             * <p>The maximum memory utilization is 7.75%, which is low.</p>
+             * <p>Try reducing the Tez container memory. You can configure this by setting hive.tez.container.size</p>
              */
             public Builder suggestion(String suggestion) {
                 this.suggestion = suggestion;
@@ -320,7 +326,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Total memory usage over time in seconds</p>
@@ -331,7 +337,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>memSeconds</p>
@@ -342,7 +348,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>MB * Sec</p>
@@ -353,7 +359,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>12312312</p>
@@ -449,7 +455,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Ratio of used memory to total available memory</p>
@@ -460,7 +466,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>memUtilization</p>
@@ -471,7 +477,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;&quot;</p>
@@ -482,7 +488,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>0.23</p>
@@ -578,7 +584,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Total vcore usage over time in seconds</p>
@@ -589,7 +595,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>vcoreSeconds</p>
@@ -600,7 +606,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>VCores * Sec</p>
@@ -611,7 +617,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>11123</p>
@@ -707,7 +713,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Ratio of used vcore to total available cores</p>
@@ -718,7 +724,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>vcoreUtilization</p>
@@ -729,7 +735,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;&quot;</p>
@@ -740,7 +746,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>23.1</p>
@@ -836,7 +842,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The amount of memory consumed.</p>
+             * <p>The memory usage.</p>
              */
             public Builder memSeconds(MemSeconds memSeconds) {
                 this.memSeconds = memSeconds;
@@ -844,7 +850,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The memory usage</p>
+             * <p>The memory utilization.</p>
              */
             public Builder memUtilization(MemUtilization memUtilization) {
                 this.memUtilization = memUtilization;
@@ -860,7 +866,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The CPU utilization. This parameter has the same meaning as %CPU in the Linux top command.</p>
+             * <p>The CPU utilization. This metric has the same meaning as %CPU in the Linux top command.</p>
              */
             public Builder vcoreUtilization(VcoreUtilization vcoreUtilization) {
                 this.vcoreUtilization = vcoreUtilization;
@@ -1044,7 +1050,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The analysis results of the jobs.</p>
+             * <p>The task analysis.</p>
              */
             public Builder analysis(Analysis analysis) {
                 this.analysis = analysis;
@@ -1052,7 +1058,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job ID in YARN. The value of QueryID or SessionID is returned for a Hive job.</p>
+             * <p>The YARN task ID. For Hive tasks, this is the query ID or session ID.</p>
              * 
              * <strong>example:</strong>
              * <p>application_1665056147236_*****</p>
@@ -1063,7 +1069,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the job.</p>
+             * <p>The task name.</p>
              * 
              * <strong>example:</strong>
              * <p>data-upload</p>
@@ -1074,7 +1080,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</p>
+             * <p>The task end time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1682049088086</p>
@@ -1085,10 +1091,10 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job IDs. Multiple job IDs are separated with commas (,).</p>
+             * <p>The task IDs. Multiple IDs are separated by commas (,).</p>
              * 
              * <strong>example:</strong>
-             * <p>null</p>
+             * <p>[&quot;application_1665056147236_*****&quot;]</p>
              */
             public Builder ids(java.util.List<String> ids) {
                 this.ids = ids;
@@ -1096,7 +1102,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data about metrics.</p>
+             * <p>The metric data.</p>
              */
             public Builder metrics(Metrics metrics) {
                 this.metrics = metrics;
@@ -1104,7 +1110,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The query statement. This parameter is left empty for non-SQL jobs.</p>
+             * <p>The query statement. This field is empty for non-SQL tasks.</p>
              * 
              * <strong>example:</strong>
              * <p>SELECT id, count(1) FROM test group by id;</p>
@@ -1115,7 +1121,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The YARN queue to which the job was submitted.</p>
+             * <p>The YARN queue to which the task was submitted.</p>
              * 
              * <strong>example:</strong>
              * <p>DW</p>
@@ -1126,7 +1132,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job was submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</p>
+             * <p>The task submission time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1677465658275</p>
@@ -1137,7 +1143,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the compute engine.</p>
+             * <p>The compute engine type.</p>
              * 
              * <strong>example:</strong>
              * <p>TEZ</p>
@@ -1148,7 +1154,7 @@ public class ListDoctorApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The username that was used to submit the job.</p>
+             * <p>The username of the user who submitted the task.</p>
              * 
              * <strong>example:</strong>
              * <p>DW</p>

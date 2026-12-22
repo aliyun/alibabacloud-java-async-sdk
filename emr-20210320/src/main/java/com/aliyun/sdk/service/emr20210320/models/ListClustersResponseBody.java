@@ -106,7 +106,7 @@ public class ListClustersResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The clusters.</p>
+         * <p>The list of clusters.</p>
          */
         public Builder clusters(java.util.List<ClusterSummary> clusters) {
             this.clusters = clusters;
@@ -114,7 +114,7 @@ public class ListClustersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +125,7 @@ public class ListClustersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the next page returned.</p>
+         * <p>The token for the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJlY21OZXh0VG9rZW4iOiIxIiwidGFpaGFvTmV4dFRva2VuIjoiNTYiLCJ0YWloYW9OZXh0VG9rZW5JbnQiOjU2LCJlY21OZXh0VG9rZW5JbnQiOjF9</p>
@@ -147,7 +147,7 @@ public class ListClustersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>

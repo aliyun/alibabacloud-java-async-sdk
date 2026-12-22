@@ -331,7 +331,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         } 
 
         /**
-         * AckConfig.
+         * <p>The ACK cluster configuration.</p>
          */
         public Builder ackConfig(AckConfig ackConfig) {
             this.putQueryParameter("AckConfig", ackConfig);
@@ -340,7 +340,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>安全组ID列表。</p>
+         * <p>The list of security group IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;sg-hp3abbae8lb6lmb1****&quot;]</p>
@@ -352,7 +352,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>自动补偿状态。</p>
+         * <p>The automatic compensation state.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -364,7 +364,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>集群ID。</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -377,7 +377,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>成本优化模式配置</p>
+         * <p>The cost-optimized mode configuration.</p>
          */
         public Builder costOptimizedConfig(CostOptimizedConfig costOptimizedConfig) {
             this.putQueryParameter("CostOptimizedConfig", costOptimizedConfig);
@@ -386,7 +386,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>节点组描述。</p>
+         * <p>The node group description.</p>
          * 
          * <strong>example:</strong>
          * <p>emr-core-1</p>
@@ -398,7 +398,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>抢占式实例策略</p>
+         * <p>The spot instance strategy.</p>
          * 
          * <strong>example:</strong>
          * <p>SpotWithPriceLimit</p>
@@ -410,7 +410,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>开启优雅下线。（V303创建集群时task组默认不开启优雅下线）</p>
+         * <p>Specifies whether to enable graceful decommission. When a cluster is created in V303, graceful decommission is disabled by default for task groups.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -422,7 +422,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>ecs 实例规格列表。</p>
+         * <p>The list of ECS instance types.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -434,7 +434,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>ECS登录秘钥对。</p>
+         * <p>The key pair for ECS logon.</p>
          * 
          * <strong>example:</strong>
          * <p>test_pair</p>
@@ -446,7 +446,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>节点组最大实例数</p>
+         * <p>The maximum number of instances in the node group.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -458,7 +458,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>节点组最小实例数</p>
+         * <p>The minimum number of instances in the node group.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -470,7 +470,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>节点组目标值</p>
+         * <p>The target number of nodes in the node group.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -482,7 +482,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>节点组ID。</p>
+         * <p>The node group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -495,7 +495,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>节点组名称。</p>
+         * <p>The node group name.</p>
          * 
          * <strong>example:</strong>
          * <p>CORE1</p>
@@ -507,7 +507,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>节点扩容策略，支持：COST_OPTIMIZED,PRIORITY 默认值：PRIORITY</p>
+         * <p>The node scale-out strategy. Valid values: COST_OPTIMIZED and PRIORITY. Default value: PRIORITY.</p>
          * 
          * <strong>example:</strong>
          * <p>PRIORITY</p>
@@ -519,7 +519,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>区域ID。</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -532,7 +532,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>抢占式Spot实例价格上限。spotStrategy：SpotWithPriceLimit时生效</p>
+         * <p>The maximum bid prices for spot instances. This parameter takes effect only when spotStrategy is set to SpotWithPriceLimit.</p>
          */
         public Builder spotBidPrices(java.util.List<SpotBidPrice> spotBidPrices) {
             this.putQueryParameter("SpotBidPrices", spotBidPrices);
@@ -541,7 +541,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>是否开启补齐抢占式实例。开启后，当收到抢占式实例将被回收的系统消息时，伸缩组将尝试创建新的实例，替换掉将被回收的抢占式实例。默认值：false</p>
+         * <p>Specifies whether to enable spot instance supplementation. If this feature is enabled, the scaling group attempts to create new instances to replace spot instances that are about to be reclaimed when the system sends a reclamation notification. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -553,7 +553,7 @@ public class UpdateNodeGroupAttributesRequest extends Request {
         }
 
         /**
-         * <p>虚拟机交换机ID。</p>
+         * <p>The vSwitch ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-hp35g7ya5ymw68mmg****</p>

@@ -102,7 +102,7 @@ public class CreateNodeGroupRequest extends Request {
         }
 
         /**
-         * <p>The information about the node group.</p>
+         * <p>The information about the machine group.</p>
          */
         public Builder nodeGroup(NodeGroupConfig nodeGroup) {
             this.putQueryParameter("NodeGroup", nodeGroup);

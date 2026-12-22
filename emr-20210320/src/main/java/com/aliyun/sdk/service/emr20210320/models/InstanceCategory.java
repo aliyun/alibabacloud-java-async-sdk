@@ -80,7 +80,7 @@ public class InstanceCategory extends TeaModel {
         } 
 
         /**
-         * <p>默认值。</p>
+         * <p>The default value.</p>
          * 
          * <strong>example:</strong>
          * <p>CLUSTER</p>
@@ -91,7 +91,10 @@ public class InstanceCategory extends TeaModel {
         }
 
         /**
-         * Keys.
+         * <p>The list of applicable instance families.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;BIG_DATA&quot;]</p>
          */
         public Builder keys(java.util.List<String> keys) {
             this.keys = keys;
@@ -99,7 +102,10 @@ public class InstanceCategory extends TeaModel {
         }
 
         /**
-         * Values.
+         * <p>The list of deployment set strategies available for these instance families.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;CLUSTER&quot;]</p>
          */
         public Builder values(java.util.List<String> values) {
             this.values = values;

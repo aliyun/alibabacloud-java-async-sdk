@@ -328,7 +328,7 @@ public class NodeGroupConfig extends TeaModel {
         } 
 
         /**
-         * <p>附加安全组。除集群设置的安全组外，为节点组单独设置的附加安全组。数组元数个数N的取值范围：0~2。</p>
+         * <p>The additional security groups. These security groups are configured specifically for the node group in addition to the security groups configured for the cluster. Valid values of N: 0 to 2.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;sg-hp3abbae8lb6lmb1****&quot;]</p>
@@ -339,7 +339,7 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * AutoScalingPolicy.
+         * <p>The elastic scaling rules.</p>
          */
         public Builder autoScalingPolicy(AutoScalingPolicy autoScalingPolicy) {
             this.autoScalingPolicy = autoScalingPolicy;
@@ -347,7 +347,10 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * CompensateWithOnDemand.
+         * <p>Specifies whether to allow automatic creation of pay-as-you-go instances to meet the demand when nodeResizeStrategy is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price, inventory, or other reasons.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder compensateWithOnDemand(Boolean compensateWithOnDemand) {
             this.compensateWithOnDemand = compensateWithOnDemand;
@@ -355,7 +358,7 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * ComponentTags.
+         * <p>The custom components.</p>
          */
         public Builder componentTags(java.util.List<String> componentTags) {
             this.componentTags = componentTags;
@@ -363,7 +366,7 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>成本优化模式配置。</p>
+         * <p>The cost optimization mode configuration.</p>
          */
         public Builder costOptimizedConfig(CostOptimizedConfig costOptimizedConfig) {
             this.costOptimizedConfig = costOptimizedConfig;
@@ -371,7 +374,7 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>数据盘。当前数据盘只支持一种磁盘类型，即数组元数个数N的取值范围：1~1。</p>
+         * <p>The data cloud disks. Currently, only one disk type is supported for data cloud disks. Valid values of N: 1.</p>
          */
         public Builder dataDisks(java.util.List<DataDisk> dataDisks) {
             this.dataDisks = dataDisks;
@@ -379,13 +382,13 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>部署集策略。取值范围：</p>
+         * <p>The deployment set strategy. Valid values:</p>
          * <ul>
-         * <li>NONE：不适用部署集。</li>
-         * <li>CLUSTER：使用集群级别部署集。</li>
-         * <li>NODE_GROUP：使用节点组级别部署集。</li>
+         * <li>NONE: does not use a deployment set.</li>
+         * <li>CLUSTER: uses a cluster-level deployment set.</li>
+         * <li>NODE_GROUP: uses a node group-level deployment set.</li>
          * </ul>
-         * <p>默认值：NONE。</p>
+         * <p>Default value: NONE.</p>
          * 
          * <strong>example:</strong>
          * <p>NONE</p>
@@ -396,12 +399,12 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>节点组上部署的组件是否开启优雅下线。取值范围：</p>
+         * <p>Specifies whether to enable graceful shutdown for the components deployed on the node group. Valid values:</p>
          * <ul>
-         * <li>true：开启优雅下线。</li>
-         * <li>false：不开启优雅下线。</li>
+         * <li>true: enables graceful shutdown.</li>
+         * <li>false: disables graceful shutdown.</li>
          * </ul>
-         * <p>默认值：false。</p>
+         * <p>Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -412,7 +415,7 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>节点实例类型列表。数组元数个数N的取值范围：1~100。</p>
+         * <p>The node instance types. Valid values of N: 1 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;ecs.g6.xlarge&quot;]</p>
@@ -423,7 +426,7 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>节点数量。取值范围：1~1000。</p>
+         * <p>The number of nodes. Valid values: 1 to 1000.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -434,7 +437,7 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>节点组名称。最大长度128个字符。集群内要求节点组名称唯一。</p>
+         * <p>The node group name. The name can be up to 128 characters in length and must be unique within the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>core-1</p>
@@ -445,11 +448,11 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>节点组类型。取值范围：</p>
+         * <p>The node group type. Valid values:</p>
          * <ul>
-         * <li>MASTER：管理类型节点组。</li>
-         * <li>CORE：存储类型节点组。</li>
-         * <li>TASK：计算类型节点组。</li>
+         * <li>MASTER: management node group.</li>
+         * <li>CORE: storage node group.</li>
+         * <li>TASK: compute node group.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -462,12 +465,12 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>节点扩容策略。取值范围：</p>
+         * <p>The node scale-out strategy. Valid values:</p>
          * <ul>
-         * <li>COST_OPTIMIZED：成本优化策略。</li>
-         * <li>PRIORITY：优先级策略。</li>
+         * <li>COST_OPTIMIZED: cost optimization strategy.</li>
+         * <li>PRIORITY: priority strategy.</li>
          * </ul>
-         * <p>默认值：PRIORITY。</p>
+         * <p>Default value: PRIORITY.</p>
          * 
          * <strong>example:</strong>
          * <p>PRIORITY</p>
@@ -478,12 +481,12 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>节点组付费类型。不传入时默认和集群付费类型一致。取值范围：</p>
+         * <p>The billing method of the node group. If you do not specify this parameter, the default value is the same as the billing method of the cluster. Valid values:</p>
          * <ul>
-         * <li>PayAsYouGo：后付费，按量付费。</li>
-         * <li>Subscription：预付费，包年包月。</li>
+         * <li>PayAsYouGo: pay-as-you-go.</li>
+         * <li>Subscription: subscription.</li>
          * </ul>
-         * <p>默认值：PayAsYouGo。</p>
+         * <p>Default value: PayAsYouGo.</p>
          * 
          * <strong>example:</strong>
          * <p>PayAsYouGo</p>
@@ -494,7 +497,7 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * PrivatePoolOptions.
+         * <p>The resource pool strategy used when creating instances. This parameter takes effect only when creating pay-as-you-go instances.</p>
          */
         public Builder privatePoolOptions(PrivatePoolOptions privatePoolOptions) {
             this.privatePoolOptions = privatePoolOptions;
@@ -502,7 +505,7 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>抢占式Spot实例出价价格。参数SpotStrategy取值为SpotWithPriceLimit时生效。数组元数个数N的取值范围：0~100。</p>
+         * <p>The bid prices for spot instances. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit. Valid values of N: 0 to 100.</p>
          */
         public Builder spotBidPrices(java.util.List<SpotBidPrice> spotBidPrices) {
             this.spotBidPrices = spotBidPrices;
@@ -510,12 +513,12 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>开启后，当收到抢占式实例将被回收的系统消息时，伸缩组将尝试创建新的实例，替换掉将被回收的抢占式实例。取值范围：</p>
+         * <p>Specifies whether to enable spot instance replenishment. After this feature is enabled, when a system message indicating that a spot instance will be reclaimed is received, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:</p>
          * <ul>
-         * <li>true：开启补齐抢占式实例。</li>
-         * <li>false：不开启补齐抢占式实例。</li>
+         * <li>true: enables spot instance replenishment.</li>
+         * <li>false: disables spot instance replenishment.</li>
          * </ul>
-         * <p>默认值：false。</p>
+         * <p>Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -526,13 +529,13 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>抢占式Spot实例策略。取值范围：</p>
+         * <p>The spot instance strategy. Valid values:</p>
          * <ul>
-         * <li>NoSpot：正常按量付费实例。</li>
-         * <li>SpotWithPriceLimit：设置最高出价的抢占式实例。</li>
-         * <li>SpotAsPriceGo：系统自动出价，最高按量付费价格的抢占式实例。</li>
+         * <li>NoSpot: regular pay-as-you-go instance.</li>
+         * <li>SpotWithPriceLimit: spot instance with a maximum bid price.</li>
+         * <li>SpotAsPriceGo: spot instance with an automatic bid price up to the pay-as-you-go price.</li>
          * </ul>
-         * <p>默认值：NoSpot。</p>
+         * <p>Default value: NoSpot.</p>
          * 
          * <strong>example:</strong>
          * <p>NoSpot</p>
@@ -543,7 +546,7 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>节点组预付费配置。不传入时默认和集群预付费配置一致。</p>
+         * <p>The subscription configuration of the node group. If you do not specify this parameter, the default value is the same as the subscription configuration of the cluster.</p>
          */
         public Builder subscriptionConfig(SubscriptionConfig subscriptionConfig) {
             this.subscriptionConfig = subscriptionConfig;
@@ -551,7 +554,7 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>系统盘。</p>
+         * <p>The system cloud disk.</p>
          */
         public Builder systemDisk(SystemDisk systemDisk) {
             this.systemDisk = systemDisk;
@@ -559,7 +562,7 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>虚拟机交换机ID列表。数组元数个数N的取值范围：1~20。</p>
+         * <p>The vSwitch IDs. Valid values of N: 1 to 20.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;vsw-hp35g7ya5ymw68mmg****&quot;]</p>
@@ -570,12 +573,12 @@ public class NodeGroupConfig extends TeaModel {
         }
 
         /**
-         * <p>是否开公网IP。取值范围：</p>
+         * <p>Specifies whether to assign public IP addresses. Valid values:</p>
          * <ul>
-         * <li>true：开公网。</li>
-         * <li>false：不开公网。</li>
+         * <li>true: assigns public IP addresses.</li>
+         * <li>false: does not assign public IP addresses.</li>
          * </ul>
-         * <p>默认值：false。</p>
+         * <p>Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

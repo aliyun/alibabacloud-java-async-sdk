@@ -54,7 +54,7 @@ public class ReplacementStrategy extends TeaModel {
         } 
 
         /**
-         * InstanceCategories.
+         * <p>The list of instance categories available for the replacement policy.</p>
          */
         public Builder instanceCategories(java.util.List<InstanceCategory> instanceCategories) {
             this.instanceCategories = instanceCategories;

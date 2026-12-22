@@ -67,7 +67,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Returned data.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -170,7 +170,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Number of read requests per day</p>
@@ -181,7 +181,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>dailyReadRequest</p>
@@ -192,7 +192,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;&quot;</p>
@@ -203,7 +203,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -299,7 +299,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Number of write requests per day</p>
@@ -310,7 +310,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>dailyWriteRequest</p>
@@ -321,7 +321,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;&quot;</p>
@@ -332,7 +332,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -428,7 +428,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Number of store file</p>
@@ -439,7 +439,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Metric name.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>storeFileCount</p>
@@ -450,7 +450,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;&quot;</p>
@@ -461,7 +461,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -557,7 +557,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Metric description.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Total read request</p>
@@ -568,7 +568,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Metric name.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>totalReadRequest</p>
@@ -579,7 +579,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Metric unit.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;&quot;</p>
@@ -590,7 +590,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Metric value.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -686,7 +686,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Metric description.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Total Write Request</p>
@@ -697,7 +697,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Metric name.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>totalWriteRequest</p>
@@ -708,7 +708,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Metric unit.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>&quot;&quot;</p>
@@ -719,7 +719,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Metric value.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -828,7 +828,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Number of read requests in a single day.</p>
+             * <p>The number of daily read requests.</p>
              */
             public Builder dailyReadRequest(DailyReadRequest dailyReadRequest) {
                 this.dailyReadRequest = dailyReadRequest;
@@ -836,7 +836,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Number of write requests in a single day.</p>
+             * <p>The number of daily write requests.</p>
              */
             public Builder dailyWriteRequest(DailyWriteRequest dailyWriteRequest) {
                 this.dailyWriteRequest = dailyWriteRequest;
@@ -844,7 +844,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Store file count.</p>
+             * <p>The number of store files.</p>
              */
             public Builder storeFileCount(StoreFileCount storeFileCount) {
                 this.storeFileCount = storeFileCount;
@@ -852,7 +852,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Total read request count</p>
+             * <p>The total number of read requests.</p>
              */
             public Builder totalReadRequest(TotalReadRequest totalReadRequest) {
                 this.totalReadRequest = totalReadRequest;
@@ -860,7 +860,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Total write request count</p>
+             * <p>The total number of write requests.</p>
              */
             public Builder totalWriteRequest(TotalWriteRequest totalWriteRequest) {
                 this.totalWriteRequest = totalWriteRequest;
@@ -940,7 +940,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Metrics information.</p>
+             * <p>The metric information.</p>
              */
             public Builder metrics(Metrics metrics) {
                 this.metrics = metrics;
@@ -948,7 +948,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Host of the RegionServer.</p>
+             * <p>The RegionServer host.</p>
              * 
              * <strong>example:</strong>
              * <p>emr-worker-2.cluster-20****</p>
@@ -959,7 +959,7 @@ public class GetDoctorHBaseRegionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Table name.</p>
+             * <p>The table name.</p>
              * 
              * <strong>example:</strong>
              * <p>tb_item</p>

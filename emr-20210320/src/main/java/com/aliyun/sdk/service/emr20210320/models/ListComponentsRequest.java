@@ -145,10 +145,10 @@ public class ListComponentsRequest extends Request {
         } 
 
         /**
-         * <p>The application name.</p>
+         * <p>The list of application names.</p>
          * 
          * <strong>example:</strong>
-         * <p>20</p>
+         * <p>[&quot;KNOX&quot;]</p>
          */
         public Builder applicationNames(java.util.List<String> applicationNames) {
             this.putQueryParameter("ApplicationNames", applicationNames);
@@ -182,10 +182,10 @@ public class ListComponentsRequest extends Request {
         }
 
         /**
-         * <p>The list of component status.</p>
+         * <p>The list of component states.</p>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>[&quot;INSTALLED&quot;]</p>
          */
         public Builder componentStates(java.util.List<String> componentStates) {
             this.putQueryParameter("ComponentStates", componentStates);
@@ -194,7 +194,7 @@ public class ListComponentsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The maximum number of data records to return.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -206,7 +206,7 @@ public class ListComponentsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results. If you leave this parameter empty, the query starts from the beginning.</p>
+         * <p>The pagination token that specifies the starting position of the query. An empty value indicates that the query starts from the beginning.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -218,7 +218,7 @@ public class ListComponentsRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call the <a href="url">ListRegions</a> view.</p>
+         * <p>The region ID. You can call ListRegions to query available regions.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

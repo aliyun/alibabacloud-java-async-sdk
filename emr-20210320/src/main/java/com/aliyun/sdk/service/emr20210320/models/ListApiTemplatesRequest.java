@@ -159,7 +159,7 @@ public class ListApiTemplatesRequest extends Request {
         } 
 
         /**
-         * <p>接口名。</p>
+         * <p>The name of the API operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -172,7 +172,7 @@ public class ListApiTemplatesRequest extends Request {
         }
 
         /**
-         * <p>一次获取的最大记录数。</p>
+         * <p>The maximum number of records to return per request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -184,7 +184,7 @@ public class ListApiTemplatesRequest extends Request {
         }
 
         /**
-         * <p>标记当前开始读取的位置，置空表示从头开始。</p>
+         * <p>The token that specifies the position from which to start reading.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -196,7 +196,7 @@ public class ListApiTemplatesRequest extends Request {
         }
 
         /**
-         * <p>区域ID。</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -209,7 +209,7 @@ public class ListApiTemplatesRequest extends Request {
         }
 
         /**
-         * <p>资源组ID。</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmzabjyop****</p>
@@ -221,7 +221,7 @@ public class ListApiTemplatesRequest extends Request {
         }
 
         /**
-         * <p>集群模板id。</p>
+         * <p>The ID of the cluster template.</p>
          * 
          * <strong>example:</strong>
          * <p>at-41b4c6a0fc63****</p>
@@ -233,7 +233,7 @@ public class ListApiTemplatesRequest extends Request {
         }
 
         /**
-         * <p>集群模板id列表。</p>
+         * <p>The list of API template IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;AT-****&quot;]</p>
@@ -245,10 +245,10 @@ public class ListApiTemplatesRequest extends Request {
         }
 
         /**
-         * <p>集群模板名字。</p>
+         * <p>The name of the cluster template.</p>
          * 
          * <strong>example:</strong>
-         * <p>DATALAKE模板</p>
+         * <p>DATALAKE template</p>
          */
         public Builder templateName(String templateName) {
             this.putQueryParameter("TemplateName", templateName);

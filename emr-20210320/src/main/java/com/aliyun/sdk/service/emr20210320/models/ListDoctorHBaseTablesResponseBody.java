@@ -106,7 +106,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The response data.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -114,7 +114,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries returned.</p>
+         * <p>The maximum number of records returned for the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +125,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the next page returned.</p>
+         * <p>The position of the returned data.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -136,7 +136,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -147,7 +147,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of records that meet the request conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -281,10 +281,10 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The regions that have read hotspot issues.</p>
+             * <p>The list of read hotspot regions.</p>
              * 
              * <strong>example:</strong>
-             * <p>null</p>
+             * <p>[&quot;5f019e8cf7c16be9768634cb99ccbe05&quot;]</p>
              */
             public Builder readRequestHotspotRegionList(java.util.List<String> readRequestHotspotRegionList) {
                 this.readRequestHotspotRegionList = readRequestHotspotRegionList;
@@ -292,10 +292,10 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of read imbalance.</p>
+             * <p>The description of the read request imbalance.</p>
              * 
              * <strong>example:</strong>
-             * <p>read request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;</p>
+             * <p>Read request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;The total number of table partitions is 15, and the average number of read requests per partition is 764361. The following partitions have read request hotspots:</p>&lt;ul class=&quot;report-detail-ul&quot;&gt;&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of read requests: 1543919</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of read requests: 1512817</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of read requests: 1504293</li></ul>&lt;p style=&quot;line-height: 16px; font-size: 16px; margin: 0 auto&quot;&gt;&nbsp;</p></p>
              */
             public Builder readRequestUnbalanceSuggestion(String readRequestUnbalanceSuggestion) {
                 this.readRequestUnbalanceSuggestion = readRequestUnbalanceSuggestion;
@@ -303,10 +303,10 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The regions that have read/write hotspot issues.</p>
+             * <p>The list of read and write hotspot regions.</p>
              * 
              * <strong>example:</strong>
-             * <p>null</p>
+             * <p>[&quot;5f019e8cf7c16be9768634cb99ccbe05&quot;]</p>
              */
             public Builder requestHotspotRegionList(java.util.List<String> requestHotspotRegionList) {
                 this.requestHotspotRegionList = requestHotspotRegionList;
@@ -314,10 +314,10 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of read/write imbalance.</p>
+             * <p>The description of the read and write request imbalance.</p>
              * 
              * <strong>example:</strong>
-             * <p>read request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;</p>
+             * <p>Read request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;The total number of table partitions is 15, and the average number of read requests per partition is 764361. The following partitions have read request hotspots:</p>&lt;ul class=&quot;report-detail-ul&quot;&gt;&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of read requests: 1543919</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of read requests: 1512817</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of read requests: 1504293</li></ul>&lt;p style=&quot;line-height: 16px; font-size: 16px; margin: 0 auto&quot;&gt;&nbsp;</p></p>
              */
             public Builder requestUnbalanceSuggestion(String requestUnbalanceSuggestion) {
                 this.requestUnbalanceSuggestion = requestUnbalanceSuggestion;
@@ -325,7 +325,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The score of the table.</p>
+             * <p>The table score.</p>
              * 
              * <strong>example:</strong>
              * <p>67</p>
@@ -336,10 +336,10 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The regions that have write hotspot issues.</p>
+             * <p>The list of write hotspot regions.</p>
              * 
              * <strong>example:</strong>
-             * <p>null</p>
+             * <p>[&quot;5f019e8cf7c16be9768634cb99ccbe05&quot;]</p>
              */
             public Builder writeRequestHotspotRegionList(java.util.List<String> writeRequestHotspotRegionList) {
                 this.writeRequestHotspotRegionList = writeRequestHotspotRegionList;
@@ -347,10 +347,10 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of write imbalance.</p>
+             * <p>The description of the write request imbalance.</p>
              * 
              * <strong>example:</strong>
-             * <p>write request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;</p>
+             * <p>Write request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;The total number of table partitions is 15, and the average number of write requests per partition is 786142. The following partitions have write request hotspots:</p>&lt;ul class=&quot;report-detail-ul&quot;&gt;&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of write requests: 1588305</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of write requests: 1556984</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of write requests: 1548764</li></ul>&lt;p style=&quot;line-height: 16px; font-size: 16px; margin: 0 auto&quot;&gt;&nbsp;</p></p>
              */
             public Builder writeRequestUnbalanceSuggestion(String writeRequestUnbalanceSuggestion) {
                 this.writeRequestUnbalanceSuggestion = writeRequestUnbalanceSuggestion;
@@ -3410,7 +3410,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>The balance of distributing write requests</p>
@@ -3799,7 +3799,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of days during which the table was not accessed.</p>
+             * <p>The number of days the table has not been accessed.</p>
              */
             public Builder coldAccessDay(ColdAccessDay coldAccessDay) {
                 this.coldAccessDay = coldAccessDay;
@@ -3807,7 +3807,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of consecutive days without access to data before the data is considered as very cold data.</p>
+             * <p>The configured number of access days for cold data.</p>
              */
             public Builder coldConfigDay(ColdConfigDay coldConfigDay) {
                 this.coldConfigDay = coldConfigDay;
@@ -3823,7 +3823,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of read requests for the table in a day.</p>
+             * <p>The total number of daily read requests for the table.</p>
              */
             public Builder dailyReadRequest(DailyReadRequest dailyReadRequest) {
                 this.dailyReadRequest = dailyReadRequest;
@@ -3831,7 +3831,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily increment ratio of the number of read requests in a day.</p>
+             * <p>The daily growth ratio of the daily read request count.</p>
              */
             public Builder dailyReadRequestDayGrowthRatio(DailyReadRequestDayGrowthRatio dailyReadRequestDayGrowthRatio) {
                 this.dailyReadRequestDayGrowthRatio = dailyReadRequestDayGrowthRatio;
@@ -3839,7 +3839,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of write requests for the table in a day.</p>
+             * <p>The total number of daily write requests for the table.</p>
              */
             public Builder dailyWriteRequest(DailyWriteRequest dailyWriteRequest) {
                 this.dailyWriteRequest = dailyWriteRequest;
@@ -3847,7 +3847,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily increment ratio of the number of write requests in a day.</p>
+             * <p>The daily growth ratio of the daily write request count.</p>
              */
             public Builder dailyWriteRequestDayGrowthRatio(DailyWriteRequestDayGrowthRatio dailyWriteRequestDayGrowthRatio) {
                 this.dailyWriteRequestDayGrowthRatio = dailyWriteRequestDayGrowthRatio;
@@ -3855,7 +3855,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of consecutive days without access to data before the data was considered as very cold data.</p>
+             * <p>The configured number of access days for frozen data.</p>
              */
             public Builder freezeConfigDay(FreezeConfigDay freezeConfigDay) {
                 this.freezeConfigDay = freezeConfigDay;
@@ -3863,7 +3863,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of very cold data.</p>
+             * <p>The size of frozen data.</p>
              */
             public Builder freezeDataSize(FreezeDataSize freezeDataSize) {
                 this.freezeDataSize = freezeDataSize;
@@ -3879,7 +3879,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The localization rate.</p>
+             * <p>The locality rate.</p>
              */
             public Builder locality(Locality locality) {
                 this.locality = locality;
@@ -3887,7 +3887,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The read balancing degree.</p>
+             * <p>The read request balance.</p>
              */
             public Builder readRequestBalance(ReadRequestBalance readRequestBalance) {
                 this.readRequestBalance = readRequestBalance;
@@ -3895,7 +3895,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The balancing degree.</p>
+             * <p>The region balance.</p>
              */
             public Builder regionBalance(RegionBalance regionBalance) {
                 this.regionBalance = regionBalance;
@@ -3911,7 +3911,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily increment ratio of the number of regions.</p>
+             * <p>The daily growth ratio of the region count.</p>
              */
             public Builder regionCountDayGrowthRatio(RegionCountDayGrowthRatio regionCountDayGrowthRatio) {
                 this.regionCountDayGrowthRatio = regionCountDayGrowthRatio;
@@ -3927,7 +3927,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The request balancing degree.</p>
+             * <p>The request balance.</p>
              */
             public Builder requestBalance(RequestBalance requestBalance) {
                 this.requestBalance = requestBalance;
@@ -3935,7 +3935,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of StoreFiles.</p>
+             * <p>The number of store files.</p>
              */
             public Builder storeFileCount(StoreFileCount storeFileCount) {
                 this.storeFileCount = storeFileCount;
@@ -3943,7 +3943,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily increment ratio of the number of StoreFiles.</p>
+             * <p>The daily growth ratio of the store file count.</p>
              */
             public Builder storeFileCountDayGrowthRatio(StoreFileCountDayGrowthRatio storeFileCountDayGrowthRatio) {
                 this.storeFileCountDayGrowthRatio = storeFileCountDayGrowthRatio;
@@ -3959,7 +3959,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The daily increment ratio of the table size.</p>
+             * <p>The daily growth ratio of the table size.</p>
              */
             public Builder tableSizeDayGrowthRatio(TableSizeDayGrowthRatio tableSizeDayGrowthRatio) {
                 this.tableSizeDayGrowthRatio = tableSizeDayGrowthRatio;
@@ -3967,7 +3967,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of consecutive days without access to data before the data is considered as cold data.</p>
+             * <p>The configured number of access days for warm data.</p>
              */
             public Builder warmConfigDay(WarmConfigDay warmConfigDay) {
                 this.warmConfigDay = warmConfigDay;
@@ -3983,7 +3983,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The write balancing degree.</p>
+             * <p>The write request balance.</p>
              */
             public Builder writeRequestBalance(WriteRequestBalance writeRequestBalance) {
                 this.writeRequestBalance = writeRequestBalance;
@@ -4063,7 +4063,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The diagnosis result.</p>
+             * <p>The diagnostic result.</p>
              */
             public Builder analysis(Analysis analysis) {
                 this.analysis = analysis;

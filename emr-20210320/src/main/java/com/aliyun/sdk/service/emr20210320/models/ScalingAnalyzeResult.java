@@ -93,7 +93,7 @@ public class ScalingAnalyzeResult extends TeaModel {
         } 
 
         /**
-         * <p>实际资源利用率。</p>
+         * <p>The actual resource utilization.</p>
          * 
          * <strong>example:</strong>
          * <p>0.12</p>
@@ -104,7 +104,7 @@ public class ScalingAnalyzeResult extends TeaModel {
         }
 
         /**
-         * <p>理想资源用量。</p>
+         * <p>The ideal resource usage.</p>
          * 
          * <strong>example:</strong>
          * <p>0.12</p>
@@ -115,7 +115,7 @@ public class ScalingAnalyzeResult extends TeaModel {
         }
 
         /**
-         * <p>固定资源释放核数（非master）core。</p>
+         * <p>The number of released cores for fixed resources (non-master).</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -126,7 +126,7 @@ public class ScalingAnalyzeResult extends TeaModel {
         }
 
         /**
-         * <p>固定资源保留核数（非master）core。</p>
+         * <p>The number of reserved cores for fixed resources (non-master).</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

@@ -67,10 +67,23 @@ public class NodeGroupStateChangeReason extends TeaModel {
         } 
 
         /**
-         * <p>状态码。</p>
+         * <p>The status code. Valid values:</p>
+         * <ul>
+         * <li>UserRequest: The change is triggered by a user request.</li>
+         * <li>OutOfStock: The requested ECS instance type is out of stock.</li>
+         * <li>NotAuthorized: You are not authorized.</li>
+         * <li>QuotaExceeded: The quota is exceeded.</li>
+         * <li>OperationDenied: The operation is denied.</li>
+         * <li>AccountException: An account exception occurred.</li>
+         * <li>NodeFailure: An ECS node failure occurred.</li>
+         * <li>BootstrapFailure: The bootstrap failed.</li>
+         * <li>ValidationFail: Business logic validation failed.</li>
+         * <li>ServiceFailure: A dependent service failed.</li>
+         * <li>InternalError: An internal error occurred.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
-         * <p>MissingParameter</p>
+         * <p>UserRequest</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -78,7 +91,7 @@ public class NodeGroupStateChangeReason extends TeaModel {
         }
 
         /**
-         * <p>描述信息。</p>
+         * <p>The detailed description of the status change.</p>
          * 
          * <strong>example:</strong>
          * <p>The instance type is required.</p>

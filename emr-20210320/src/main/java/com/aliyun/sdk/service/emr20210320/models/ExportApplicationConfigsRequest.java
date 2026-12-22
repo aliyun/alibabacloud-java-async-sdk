@@ -159,7 +159,7 @@ public class ExportApplicationConfigsRequest extends Request {
         } 
 
         /**
-         * <p>导出应用配置。</p>
+         * <p>The list of application configurations to export.</p>
          */
         public Builder applicationConfigFiles(java.util.List<ApplicationConfigFile> applicationConfigFiles) {
             this.putQueryParameter("ApplicationConfigFiles", applicationConfigFiles);
@@ -168,7 +168,7 @@ public class ExportApplicationConfigsRequest extends Request {
         }
 
         /**
-         * <p>集群ID。</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -181,7 +181,10 @@ public class ExportApplicationConfigsRequest extends Request {
         }
 
         /**
-         * ConfigScope.
+         * <p>The configuration scope. Valid values: CLUSTER, NODE_GROUP, NODE, and ALL.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CLUSTER</p>
          */
         public Builder configScope(String configScope) {
             this.putQueryParameter("ConfigScope", configScope);
@@ -190,7 +193,14 @@ public class ExportApplicationConfigsRequest extends Request {
         }
 
         /**
-         * ExportMode.
+         * <p>The export mode for service configurations. Valid values:</p>
+         * <ul>
+         * <li>MODIFICATION</li>
+         * <li>ALL</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>MODIFICATION</p>
          */
         public Builder exportMode(String exportMode) {
             this.putQueryParameter("ExportMode", exportMode);
@@ -199,7 +209,11 @@ public class ExportApplicationConfigsRequest extends Request {
         }
 
         /**
-         * <p>导出应用配置的文件格式。</p>
+         * <p>The file format for exporting application configurations. Valid values:</p>
+         * <ul>
+         * <li>JSON</li>
+         * <li>XML</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>XML</p>
@@ -211,7 +225,7 @@ public class ExportApplicationConfigsRequest extends Request {
         }
 
         /**
-         * NodeGroupIds.
+         * <p>The list of node group IDs.</p>
          */
         public Builder nodeGroupIds(java.util.List<String> nodeGroupIds) {
             this.putQueryParameter("NodeGroupIds", nodeGroupIds);
@@ -220,7 +234,7 @@ public class ExportApplicationConfigsRequest extends Request {
         }
 
         /**
-         * NodeIds.
+         * <p>The list of node IDs.</p>
          */
         public Builder nodeIds(java.util.List<String> nodeIds) {
             this.putQueryParameter("NodeIds", nodeIds);
@@ -229,7 +243,7 @@ public class ExportApplicationConfigsRequest extends Request {
         }
 
         /**
-         * <p>区域ID。</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

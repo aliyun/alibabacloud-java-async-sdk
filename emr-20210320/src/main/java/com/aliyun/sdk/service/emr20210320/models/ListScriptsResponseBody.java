@@ -106,7 +106,7 @@ public class ListScriptsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of records returned in this request.</p>
+         * <p>The maximum number of records returned in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -117,7 +117,7 @@ public class ListScriptsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The position of the data read.</p>
+         * <p>The token that marks the position of the returned data.</p>
          * 
          * <strong>example:</strong>
          * <p>dd6b1b2a-5837-5237-abe4-ff0c89568982</p>
@@ -128,7 +128,7 @@ public class ListScriptsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -139,7 +139,7 @@ public class ListScriptsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The scripts.</p>
+         * <p>The list of scripts.</p>
          */
         public Builder scripts(java.util.List<Scripts> scripts) {
             this.scripts = scripts;
@@ -147,7 +147,7 @@ public class ListScriptsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total amount of data under the conditions of this request.</p>
+         * <p>The total number of records that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -359,7 +359,7 @@ public class ListScriptsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>API name.</p>
+             * <p>The name of the API.</p>
              * 
              * <strong>example:</strong>
              * <p>ListScripts</p>
@@ -370,7 +370,7 @@ public class ListScriptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>End execution time. This value is returned only when <code>ScriptType</code> is <code>NORMAL</code>.</p>
+             * <p>The time when the execution ended. This parameter is returned only when ScriptType is set to NORMAL. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1639715635819</p>
@@ -381,10 +381,10 @@ public class ListScriptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Execution failure strategy. Possible values:</p>
+             * <p>The strategy to use when execution fails. Valid values:</p>
              * <ul>
-             * <li>FAILED_CONTINUE: Continue after failure.</li>
-             * <li>FAILED_BLOCK: Block after failure.</li>
+             * <li>FAILED_CONTINUE: Continue execution after a failure.</li>
+             * <li>FAILED_BLOCK: Block execution after a failure.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -396,7 +396,7 @@ public class ListScriptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Execution timing. Possible values:</p>
+             * <p>The timing of execution. Valid values:</p>
              * <ul>
              * <li>BEFORE_INSTALL: Before application installation.</li>
              * <li>AFTER_STARTED: After application startup.</li>
@@ -411,11 +411,11 @@ public class ListScriptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Script execution state. This value is returned only when <code>ScriptType</code> is <code>NORMAL</code>. Possible values:</p>
+             * <p>The execution state of the script. This parameter is returned only when ScriptType is set to NORMAL. Valid values:</p>
              * <ul>
-             * <li>SCRIPT_COMPLETED: Script executed successfully.</li>
-             * <li>SCRIPT_SUBMISSION_FAILED: Script execution failed.</li>
-             * <li>SCRIPT_RUNNING: Script is running.</li>
+             * <li>SCRIPT_COMPLETED: The script is executed successfully.</li>
+             * <li>SCRIPT_SUBMISSION_FAILED: The script execution failed.</li>
+             * <li>SCRIPT_RUNNING: The script is being executed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -427,7 +427,7 @@ public class ListScriptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Time of the last update.</p>
+             * <p>The time when the script was last modified. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1639714634819</p>
@@ -446,7 +446,7 @@ public class ListScriptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Region ID.</p>
+             * <p>The region ID.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -457,7 +457,7 @@ public class ListScriptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Script execution parameters.</p>
+             * <p>The execution parameters of the script.</p>
              * 
              * <strong>example:</strong>
              * <p>--mode=client -h -p</p>
@@ -468,7 +468,7 @@ public class ListScriptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Script ID.</p>
+             * <p>The ID of the script.</p>
              * 
              * <strong>example:</strong>
              * <p>cs-bf25219d103043a0820613e32781****</p>
@@ -479,7 +479,7 @@ public class ListScriptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Script name.</p>
+             * <p>The name of the script.</p>
              * 
              * <strong>example:</strong>
              * <p>check_env</p>
@@ -490,7 +490,7 @@ public class ListScriptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Script path.</p>
+             * <p>The path of the script.</p>
              * 
              * <strong>example:</strong>
              * <p>oss://bucket1/check_evn.sh</p>
@@ -501,7 +501,7 @@ public class ListScriptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Start execution time. This value is returned only when <code>ScriptType</code> is <code>NORMAL</code>.</p>
+             * <p>The time when the execution started. This parameter is returned only when ScriptType is set to NORMAL. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1639714634000</p>

@@ -145,10 +145,10 @@ public class CreateScriptRequest extends Request {
         }
 
         /**
-         * <p>The type of the script. Valid values:</p>
+         * <p>The script type. Valid values:</p>
          * <ul>
-         * <li>BOOTSTRAP: indicates a bootstrap action of the Elastic Compute Service (ECS) instance.</li>
-         * <li>NORMAL: indicates a common script.</li>
+         * <li>BOOTSTRAP: bootstrap script for ECS instances</li>
+         * <li>NORMAL: normal script</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -172,7 +172,10 @@ public class CreateScriptRequest extends Request {
         }
 
         /**
-         * <p>The timeout period for a manual execution script. You cannot specify a timeout period for a bootstrap action.</p>
+         * <p>The timeout period for manually executing a script, in seconds. Valid values: 1 to 300. Default value: 180. This parameter is not supported for bootstrap scripts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>180</p>
          */
         public Builder timeoutSecs(String timeoutSecs) {
             this.putQueryParameter("TimeoutSecs", timeoutSecs);

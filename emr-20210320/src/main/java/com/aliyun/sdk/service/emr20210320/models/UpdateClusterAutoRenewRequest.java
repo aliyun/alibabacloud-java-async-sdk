@@ -145,7 +145,7 @@ public class UpdateClusterAutoRenewRequest extends Request {
         } 
 
         /**
-         * <p>自动续费ECS实例列表。</p>
+         * <p>The list of ECS instances for which auto-renewal is configured. This parameter takes effect only when RenewAllInstances is not set to true.</p>
          */
         public Builder autoRenewInstances(java.util.List<AutoRenewInstance> autoRenewInstances) {
             this.putQueryParameter("AutoRenewInstances", autoRenewInstances);
@@ -154,7 +154,14 @@ public class UpdateClusterAutoRenewRequest extends Request {
         }
 
         /**
-         * <p>集群是否自动续费。</p>
+         * <p>Specifies whether to enable auto-renewal for the cluster. Valid values:</p>
+         * <ul>
+         * <li><p>true: Enables auto-renewal.</p>
+         * </li>
+         * <li><p>false: Disables auto-renewal.</p>
+         * </li>
+         * </ul>
+         * <p>Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -166,7 +173,8 @@ public class UpdateClusterAutoRenewRequest extends Request {
         }
 
         /**
-         * <p>集群自动续费时长。</p>
+         * <p>The auto-renewal duration of the cluster. This parameter takes effect only when ClusterAutoRenew is set to true.
+         * If ClusterAutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36. If ClusterAutoRenewDurationUnit is set to Year, valid values are 1, 2, and 3.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -178,7 +186,14 @@ public class UpdateClusterAutoRenewRequest extends Request {
         }
 
         /**
-         * <p>集群续费时长单位。</p>
+         * <p>The unit of the auto-renewal duration of the cluster. Valid values:</p>
+         * <ul>
+         * <li><p>Month: month.</p>
+         * </li>
+         * <li><p>Year: year.</p>
+         * </li>
+         * </ul>
+         * <p>Default value: Month.</p>
          * 
          * <strong>example:</strong>
          * <p>Monthly</p>
@@ -190,7 +205,7 @@ public class UpdateClusterAutoRenewRequest extends Request {
         }
 
         /**
-         * <p>集群ID。</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -203,7 +218,7 @@ public class UpdateClusterAutoRenewRequest extends Request {
         }
 
         /**
-         * <p>区域ID。</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -216,7 +231,14 @@ public class UpdateClusterAutoRenewRequest extends Request {
         }
 
         /**
-         * <p>续费所有ECS实例。</p>
+         * <p>Indicates whether auto-renewal is enabled for all ECS instances in the cluster. Valid values:</p>
+         * <ul>
+         * <li><p>true: Enables auto-renewal for all ECS instances in the cluster. The default configurations apply auto-renewal for one month.</p>
+         * </li>
+         * <li><p>false: Does not enable auto-renewal for all ECS instances in the cluster. You can specify the ECS instances for which you want to enable auto-renewal in AutoRenewInstances.</p>
+         * </li>
+         * </ul>
+         * <p>Default value: false.</p>
          */
         public Builder renewAllInstances(Boolean renewAllInstances) {
             this.putQueryParameter("RenewAllInstances", renewAllInstances);

@@ -243,7 +243,7 @@ public class ListReleaseVersionsResponseBody extends TeaModel {
              * <p>The EMR version.</p>
              * 
              * <strong>example:</strong>
-             * <p>EMR-5.3.0</p>
+             * <p>EMR-5.8.0</p>
              */
             public Builder releaseVersion(String releaseVersion) {
                 this.releaseVersion = releaseVersion;
@@ -254,7 +254,7 @@ public class ListReleaseVersionsResponseBody extends TeaModel {
              * <p>The version series.</p>
              * 
              * <strong>example:</strong>
-             * <p>EMR-6.X</p>
+             * <p>EMR-5.X</p>
              */
             public Builder series(String series) {
                 this.series = series;

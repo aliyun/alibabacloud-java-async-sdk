@@ -106,7 +106,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of resource usage.</p>
+         * <p>The details of the resources.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -114,7 +114,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries that are returned.</p>
+         * <p>The maximum number of records returned in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +125,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A pagination token.</p>
+         * <p>The token that indicates the position of the returned data.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -147,7 +147,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of records that meet the conditions of the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -290,7 +290,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The score for jobs.</p>
+             * <p>The resource job score.</p>
              * 
              * <strong>example:</strong>
              * <p>56</p>
@@ -301,7 +301,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of the score for jobs.</p>
+             * <p>The day-over-day growth ratio of the resource job score.</p>
              * 
              * <strong>example:</strong>
              * <p>0.03</p>
@@ -419,7 +419,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Total memory usage over time in seconds</p>
@@ -430,7 +430,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>memSeconds</p>
@@ -441,7 +441,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>MB * Sec</p>
@@ -452,7 +452,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>12312312</p>
@@ -548,7 +548,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Growth ratio of memory usage in seconds per day</p>
@@ -559,7 +559,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>memSecondsDayGrowthRatio</p>
@@ -570,7 +570,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>“”</p>
@@ -581,7 +581,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>0.36</p>
@@ -677,7 +677,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Ratio of used memory to total available memory</p>
@@ -688,7 +688,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>memUtilization</p>
@@ -699,7 +699,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>“”</p>
@@ -710,7 +710,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>0.82</p>
@@ -806,7 +806,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Total cumulative size of data read in megabytes (MB)</p>
@@ -817,7 +817,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>readSize</p>
@@ -828,7 +828,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>MB</p>
@@ -839,7 +839,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>504888659968</p>
@@ -935,7 +935,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Total vcore usage over time in seconds</p>
@@ -946,7 +946,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>vcoreSeconds</p>
@@ -957,7 +957,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>VCores * Sec</p>
@@ -968,7 +968,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>1231412</p>
@@ -1064,7 +1064,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Growth ratio of virtual core usage in seconds per day</p>
@@ -1075,7 +1075,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>vcoreSecondsDayGrowthRatio</p>
@@ -1086,7 +1086,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>“”</p>
@@ -1097,7 +1097,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>0.22</p>
@@ -1193,7 +1193,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Ratio of used vcore to total available cores</p>
@@ -1204,7 +1204,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>vcoreUtilization</p>
@@ -1215,7 +1215,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>“”</p>
@@ -1226,7 +1226,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>32.1</p>
@@ -1322,7 +1322,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the metric.</p>
+             * <p>The metric description.</p>
              * 
              * <strong>example:</strong>
              * <p>Total cumulative size of data written in megabytes (MB)</p>
@@ -1333,7 +1333,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the metric.</p>
+             * <p>The metric name.</p>
              * 
              * <strong>example:</strong>
              * <p>writeSize</p>
@@ -1344,7 +1344,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit of the metric.</p>
+             * <p>The metric unit.</p>
              * 
              * <strong>example:</strong>
              * <p>MB</p>
@@ -1355,7 +1355,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the metric.</p>
+             * <p>The metric value.</p>
              * 
              * <strong>example:</strong>
              * <p>6294093393920</p>
@@ -1503,7 +1503,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The total memory consumption over time in seconds.</p>
+             * <p>The total memory usage of the resource.</p>
              */
             public Builder memSeconds(MemSeconds memSeconds) {
                 this.memSeconds = memSeconds;
@@ -1511,7 +1511,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of the total memory consumption over time in seconds.</p>
+             * <p>The day-over-day growth ratio of the total memory usage of the resource.</p>
              */
             public Builder memSecondsDayGrowthRatio(MemSecondsDayGrowthRatio memSecondsDayGrowthRatio) {
                 this.memSecondsDayGrowthRatio = memSecondsDayGrowthRatio;
@@ -1519,7 +1519,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average memory usage.</p>
+             * <p>The average memory utilization of the resource.</p>
              */
             public Builder memUtilization(MemUtilization memUtilization) {
                 this.memUtilization = memUtilization;
@@ -1527,7 +1527,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total amount of data read from the file system.</p>
+             * <p>The total amount of data read from the file system by the resource.</p>
              */
             public Builder readSize(ReadSize readSize) {
                 this.readSize = readSize;
@@ -1535,7 +1535,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total CPU consumption over time in seconds.</p>
+             * <p>The total CPU usage of the resource.</p>
              */
             public Builder vcoreSeconds(VcoreSeconds vcoreSeconds) {
                 this.vcoreSeconds = vcoreSeconds;
@@ -1543,7 +1543,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The day-to-day growth rate of the total CPU consumption over time in seconds.</p>
+             * <p>The day-over-day growth ratio of the total CPU usage of the resource.</p>
              */
             public Builder vcoreSecondsDayGrowthRatio(VcoreSecondsDayGrowthRatio vcoreSecondsDayGrowthRatio) {
                 this.vcoreSecondsDayGrowthRatio = vcoreSecondsDayGrowthRatio;
@@ -1551,7 +1551,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average CPU utilization. The meaning is the same as the %CPU parameter in the output of the top command in Linux.</p>
+             * <p>The average CPU utilization of the resource. This is equivalent to %CPU in Linux Top.</p>
              */
             public Builder vcoreUtilization(VcoreUtilization vcoreUtilization) {
                 this.vcoreUtilization = vcoreUtilization;
@@ -1559,7 +1559,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total amount of data written to the file system.</p>
+             * <p>The total amount of data written to the file system by the resource.</p>
              */
             public Builder writeSize(WriteSize writeSize) {
                 this.writeSize = writeSize;
@@ -1639,7 +1639,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The resource analysis results.</p>
+             * <p>The resource analysis.</p>
              */
             public Builder analysis(Analysis analysis) {
                 this.analysis = analysis;
@@ -1647,7 +1647,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the resource whose details are obtained based on the value of ComponentTypes. For example, if the value of ComponentTypes is Queue, the value of this parameter is a queue, such as DW.</p>
+             * <p>The resource details obtained based on ComponentTypes. For example, if ComponentTypes is set to Queue, this parameter corresponds to the name of a specific queue, such as the DW queue.</p>
              * 
              * <strong>example:</strong>
              * <p>DW</p>
@@ -1658,7 +1658,7 @@ public class ListDoctorComputeSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metric information.</p>
+             * <p>The metric data.</p>
              */
             public Builder metrics(Metrics metrics) {
                 this.metrics = metrics;

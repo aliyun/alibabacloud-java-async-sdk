@@ -118,7 +118,7 @@ public class GetDoctorHBaseRegionServerRequest extends Request {
         }
 
         /**
-         * <p>The date.</p>
+         * <p>The date. Format: YYYY-MM-DD.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class GetDoctorHBaseRegionServerRequest extends Request {
         }
 
         /**
-         * <p>The host of the region server.</p>
+         * <p>The host of the RegionServer.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

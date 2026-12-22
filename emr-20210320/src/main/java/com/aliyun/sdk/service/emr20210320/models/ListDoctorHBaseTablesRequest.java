@@ -160,7 +160,7 @@ public class ListDoctorHBaseTablesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -173,7 +173,7 @@ public class ListDoctorHBaseTablesRequest extends Request {
         }
 
         /**
-         * <p>The query date.</p>
+         * <p>The date in the YYYY-MM-DD format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -186,7 +186,7 @@ public class ListDoctorHBaseTablesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries that are returned.</p>
+         * <p>The maximum number of records to return per request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -198,7 +198,7 @@ public class ListDoctorHBaseTablesRequest extends Request {
         }
 
         /**
-         * <p>Marks the current position to start reading. If this field is empty, the data is read from the beginning.</p>
+         * <p>The pagination token that specifies the starting position.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -210,10 +210,9 @@ public class ListDoctorHBaseTablesRequest extends Request {
         }
 
         /**
-         * <p>The field that you use to sort the query results.</p>
-         * <p>Valid values:</p>
+         * <p>The sort field. Valid values:</p>
          * <ul>
-         * <li>tableSize</li>
+         * <li>tableSize: Sorts by table size.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -226,10 +225,12 @@ public class ListDoctorHBaseTablesRequest extends Request {
         }
 
         /**
-         * <p>The order in which you want to sort the query results. Valid value:</p>
+         * <p>The sort order. Valid values:</p>
          * <ul>
-         * <li>ASC: in ascending order</li>
-         * <li>DESC: in descending order</li>
+         * <li><p>ASC: Sorts in ascending order.</p>
+         * </li>
+         * <li><p>DESC: Sorts in descending order.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -242,7 +243,7 @@ public class ListDoctorHBaseTablesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region.</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -255,10 +256,10 @@ public class ListDoctorHBaseTablesRequest extends Request {
         }
 
         /**
-         * <p>The table names, which are used to filter the query results.</p>
+         * <p>The list of table names.</p>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>[&quot;namespace1:tb_item&quot;]</p>
          */
         public Builder tableNames(java.util.List<String> tableNames) {
             this.putQueryParameter("TableNames", tableNames);

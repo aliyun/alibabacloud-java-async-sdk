@@ -67,7 +67,7 @@ public class DeleteNodeGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>请求ID。</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>64EBE3F5-0498-1578-BEC0-6ACE364E912D</p>
@@ -78,7 +78,14 @@ public class DeleteNodeGroupResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the operation to release the node group was successful. Valid values:</p>
+         * <ul>
+         * <li>true: The operation succeeded.</li>
+         * <li>false: The operation failed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

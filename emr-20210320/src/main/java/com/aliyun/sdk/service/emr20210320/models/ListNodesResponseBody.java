@@ -106,7 +106,7 @@ public class ListNodesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of entries returned.</p>
+         * <p>The maximum number of entries returned per request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -117,7 +117,7 @@ public class ListNodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The position at which the next read starts. If null is returned, the data has been read.</p>
+         * <p>The position from which to start the next query. An empty value indicates that all data has been returned.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -128,7 +128,7 @@ public class ListNodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The node list.</p>
+         * <p>The list of nodes.</p>
          */
         public Builder nodes(java.util.List<Node> nodes) {
             this.nodes = nodes;
@@ -136,7 +136,7 @@ public class ListNodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -147,7 +147,7 @@ public class ListNodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of records in this request.</p>
+         * <p>The total number of entries that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>

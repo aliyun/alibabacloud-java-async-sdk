@@ -93,7 +93,7 @@ public class ResourceSummary extends TeaModel {
         } 
 
         /**
-         * InefficientTaskRate.
+         * <p>The inefficient task proportion metric.</p>
          */
         public Builder inefficientTaskRate(DoubleMetric inefficientTaskRate) {
             this.inefficientTaskRate = inefficientTaskRate;
@@ -101,7 +101,7 @@ public class ResourceSummary extends TeaModel {
         }
 
         /**
-         * MemoryUtilizationRate.
+         * <p>The memory utilization metric.</p>
          */
         public Builder memoryUtilizationRate(DoubleMetric memoryUtilizationRate) {
             this.memoryUtilizationRate = memoryUtilizationRate;
@@ -109,7 +109,7 @@ public class ResourceSummary extends TeaModel {
         }
 
         /**
-         * OriginalTotalVcore.
+         * <p>The original total vCore metric.</p>
          */
         public Builder originalTotalVcore(IntegerMetric originalTotalVcore) {
             this.originalTotalVcore = originalTotalVcore;
@@ -117,7 +117,7 @@ public class ResourceSummary extends TeaModel {
         }
 
         /**
-         * VcoreUtilizationRate.
+         * <p>The vCore utilization metric.</p>
          */
         public Builder vcoreUtilizationRate(DoubleMetric vcoreUtilizationRate) {
             this.vcoreUtilizationRate = vcoreUtilizationRate;

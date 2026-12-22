@@ -67,7 +67,10 @@ public class IntegerMetric extends TeaModel {
         } 
 
         /**
-         * Unit.
+         * <p>The unit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vcore</p>
          */
         public Builder unit(String unit) {
             this.unit = unit;
@@ -75,7 +78,10 @@ public class IntegerMetric extends TeaModel {
         }
 
         /**
-         * Value.
+         * <p>The value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>16</p>
          */
         public Builder value(Integer value) {
             this.value = value;

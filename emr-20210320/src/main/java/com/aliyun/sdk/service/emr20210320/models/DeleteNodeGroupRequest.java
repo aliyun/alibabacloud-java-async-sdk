@@ -104,7 +104,7 @@ public class DeleteNodeGroupRequest extends Request {
         } 
 
         /**
-         * <p>集群ID。</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -117,10 +117,10 @@ public class DeleteNodeGroupRequest extends Request {
         }
 
         /**
-         * <p>描述备注。</p>
+         * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>节点组不再需要</p>
+         * <p>The node group is no longer needed</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -129,7 +129,7 @@ public class DeleteNodeGroupRequest extends Request {
         }
 
         /**
-         * <p>节点组ID。</p>
+         * <p>The node group ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -142,7 +142,7 @@ public class DeleteNodeGroupRequest extends Request {
         }
 
         /**
-         * <p>区域ID。</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -67,7 +67,7 @@ public class GetManagedScalingPolicyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>请求ID。</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -78,7 +78,7 @@ public class GetManagedScalingPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * ScalingPolicy.
+         * <p>The elastic scaling policy.</p>
          */
         public Builder scalingPolicy(ScalingPolicy scalingPolicy) {
             this.scalingPolicy = scalingPolicy;
@@ -157,7 +157,7 @@ public class GetManagedScalingPolicyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>最大值</p>
+             * <p>The maximum value.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -168,7 +168,7 @@ public class GetManagedScalingPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>最大按量数量</p>
+             * <p>The maximum number of pay-as-you-go task nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -179,7 +179,7 @@ public class GetManagedScalingPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>最小值</p>
+             * <p>The minimum value.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -262,7 +262,7 @@ public class GetManagedScalingPolicyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>集群ID。</p>
+             * <p>The cluster ID.</p>
              * 
              * <strong>example:</strong>
              * <p>c-b933c5aac8fe****</p>
@@ -273,7 +273,7 @@ public class GetManagedScalingPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>最大最小值约束</p>
+             * <p>The constraints on the maximum and minimum values.</p>
              */
             public Builder constraints(Constraints constraints) {
                 this.constraints = constraints;
@@ -281,7 +281,7 @@ public class GetManagedScalingPolicyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>伸缩策略ID。</p>
+             * <p>The scaling policy ID.</p>
              * 
              * <strong>example:</strong>
              * <p>asp-asduwe23znl***</p>

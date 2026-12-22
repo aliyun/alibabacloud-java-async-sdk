@@ -135,7 +135,7 @@ public class ApplicationConfig extends TeaModel {
         } 
 
         /**
-         * <p>应用名称。从EMR控制台集群创建页面可查看到指定发行版的应用名称列表。</p>
+         * <p>The application name. You can view the list of application names for each EMR release on the cluster creation page in the EMR console.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -147,7 +147,7 @@ public class ApplicationConfig extends TeaModel {
         }
 
         /**
-         * <p>应用配置文件名。</p>
+         * <p>The configuration file name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class ApplicationConfig extends TeaModel {
         }
 
         /**
-         * <p>配置项键。</p>
+         * <p>The configuration item key.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -171,7 +171,7 @@ public class ApplicationConfig extends TeaModel {
         }
 
         /**
-         * <p>配置项值。</p>
+         * <p>The configuration item value.</p>
          * 
          * <strong>example:</strong>
          * <p>3600s</p>
@@ -182,12 +182,12 @@ public class ApplicationConfig extends TeaModel {
         }
 
         /**
-         * <p>配置范围。取值范围：</p>
+         * <p>The configuration scope. Valid values:</p>
          * <ul>
-         * <li>CLUSTER：集群级别。</li>
-         * <li>NODE_GROUP：节点组级别。</li>
+         * <li>CLUSTER: Cluster level.</li>
+         * <li>NODE_GROUP: Node group level.</li>
          * </ul>
-         * <p>默认值：CLUSTER。</p>
+         * <p>Default value: CLUSTER.</p>
          * 
          * <strong>example:</strong>
          * <p>NODE_GROUP</p>
@@ -198,7 +198,7 @@ public class ApplicationConfig extends TeaModel {
         }
 
         /**
-         * <p>节点组ID。ConfigScope取值NODE_GROUP时，该参数生效。NodeGroupId参数优先级高于NodeGroupName。</p>
+         * <p>The node group ID. This parameter takes effect when ConfigScope is set to NODE_GROUP. The NodeGroupId parameter takes precedence over NodeGroupName.</p>
          * 
          * <strong>example:</strong>
          * <p>ng-869471354ecd****</p>
@@ -209,7 +209,7 @@ public class ApplicationConfig extends TeaModel {
         }
 
         /**
-         * <p>节点组名称。ConfigScope取值NODE_GROUP时，且参数NodeGroupId为空时生效，该参数生效。</p>
+         * <p>The node group name. This parameter takes effect when ConfigScope is set to NODE_GROUP and NodeGroupId is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>core-1</p>

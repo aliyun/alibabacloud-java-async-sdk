@@ -106,7 +106,7 @@ public class ListApplicationConfigsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The application configurations.</p>
+         * <p>The list of application configurations.</p>
          */
         public Builder applicationConfigs(java.util.List<ApplicationConfigs> applicationConfigs) {
             this.applicationConfigs = applicationConfigs;
@@ -114,7 +114,7 @@ public class ListApplicationConfigsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -125,7 +125,7 @@ public class ListApplicationConfigsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the next page returned.</p>
+         * <p>The pagination token.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -136,7 +136,7 @@ public class ListApplicationConfigsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>9E3A7161-EB7B-172B-8D18-FFB06BA3****</p>
@@ -147,7 +147,7 @@ public class ListApplicationConfigsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -370,7 +370,7 @@ public class ListApplicationConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the configuration value.</p>
+             * <p>The effective status of the configuration value.</p>
              * 
              * <strong>example:</strong>
              * <p>EFFECT</p>
@@ -414,7 +414,7 @@ public class ListApplicationConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time.</p>
+             * <p>The time when the configuration item was created. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1628589439114</p>
@@ -425,7 +425,7 @@ public class ListApplicationConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the configurations are custom.</p>
+             * <p>Indicates whether the configuration is custom.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -458,7 +458,7 @@ public class ListApplicationConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The person who modified the configurations.</p>
+             * <p>The user who modified the configuration item.</p>
              * 
              * <strong>example:</strong>
              * <p>170906468757****</p>
@@ -469,7 +469,7 @@ public class ListApplicationConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node group ID.</p>
+             * <p>The ID of the node group.</p>
              * 
              * <strong>example:</strong>
              * <p>ng-d555335ced5****</p>
@@ -480,7 +480,7 @@ public class ListApplicationConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node ID.</p>
+             * <p>The ID of the node.</p>
              * 
              * <strong>example:</strong>
              * <p>i-bp18y0ng3qqxog4mw****</p>
@@ -491,7 +491,7 @@ public class ListApplicationConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time.</p>
+             * <p>The time when the configuration item was updated. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1628589439114</p>

@@ -93,7 +93,7 @@ public class DeploymentSetConstraints extends TeaModel {
         } 
 
         /**
-         * <p>默认值。</p>
+         * <p>The default value.</p>
          * 
          * <strong>example:</strong>
          * <p>CLUSTER</p>
@@ -104,7 +104,10 @@ public class DeploymentSetConstraints extends TeaModel {
         }
 
         /**
-         * EnableState.
+         * <p>Specifies whether the deployment set constraint policy is enabled. Valid values: ENABLED and DISABLED.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ENABLED</p>
          */
         public Builder enableState(String enableState) {
             this.enableState = enableState;
@@ -112,7 +115,7 @@ public class DeploymentSetConstraints extends TeaModel {
         }
 
         /**
-         * <p>替换策略。</p>
+         * <p>The replacement strategy.</p>
          */
         public Builder replacementStrategy(ReplacementStrategy replacementStrategy) {
             this.replacementStrategy = replacementStrategy;
@@ -120,7 +123,7 @@ public class DeploymentSetConstraints extends TeaModel {
         }
 
         /**
-         * <p>枚举值。</p>
+         * <p>The enumeration values.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;CLUSTER&quot;,&quot;NODE_GROUP&quot;,&quot;NONE&quot;]</p>

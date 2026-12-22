@@ -80,7 +80,7 @@ public class DiskConstraints extends TeaModel {
         } 
 
         /**
-         * <p>支持的磁盘类型。</p>
+         * <p>The supported disk types.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;cloud_efficiency&quot;,&quot;cloud_ssd&quot;,&quot;cloud_essd&quot;,&quot;local_disk&quot;]</p>
@@ -91,7 +91,7 @@ public class DiskConstraints extends TeaModel {
         }
 
         /**
-         * <p>磁盘数量最小值。</p>
+         * <p>The minimum disk count.</p>
          */
         public Builder countConstraint(ValueConstraints countConstraint) {
             this.countConstraint = countConstraint;
@@ -99,7 +99,7 @@ public class DiskConstraints extends TeaModel {
         }
 
         /**
-         * <p>磁盘容量限制。</p>
+         * <p>The disk capacity limit.</p>
          */
         public Builder sizeConstraint(ValueConstraints sizeConstraint) {
             this.sizeConstraint = sizeConstraint;

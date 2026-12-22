@@ -106,7 +106,7 @@ public class ListDoctorJobsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the jobs.</p>
+         * <p>The task list information.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -114,7 +114,7 @@ public class ListDoctorJobsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries returned.</p>
+         * <p>The maximum number of entries returned in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +125,7 @@ public class ListDoctorJobsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A pagination token.</p>
+         * <p>The pagination token that indicates the position of the next query.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -147,7 +147,7 @@ public class ListDoctorJobsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -474,7 +474,7 @@ public class ListDoctorJobsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The amount of memory consumed.</p>
+             * <p>The memory usage.</p>
              */
             public Builder memSeconds(MemSeconds memSeconds) {
                 this.memSeconds = memSeconds;
@@ -679,7 +679,7 @@ public class ListDoctorJobsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the job that was submitted to YARN.</p>
+             * <p>The ID of the task submitted to YARN.</p>
              * 
              * <strong>example:</strong>
              * <p>application_1607584549220_*****</p>
@@ -690,7 +690,7 @@ public class ListDoctorJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the job.</p>
+             * <p>The name of the task.</p>
              * 
              * <strong>example:</strong>
              * <p>tpcds</p>
@@ -701,7 +701,7 @@ public class ListDoctorJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total running time of the job. Unit: milliseconds.</p>
+             * <p>The total running time of the task, in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>242</p>
@@ -712,13 +712,13 @@ public class ListDoctorJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The final state of the job. Valid values:</p>
+             * <p>The final execution status of the application. Valid values:</p>
              * <ul>
-             * <li>SUCCEEDED</li>
-             * <li>FAILED</li>
-             * <li>KILLED</li>
-             * <li>ENDED</li>
-             * <li>UNDEFINED</li>
+             * <li>SUCCEEDED: The application succeeded.</li>
+             * <li>FAILED: The application failed.</li>
+             * <li>KILLED: The application was killed.</li>
+             * <li>ENDED: The application ended.</li>
+             * <li>UNDEFINED: The status is undefined.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -730,7 +730,7 @@ public class ListDoctorJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the job. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</p>
+             * <p>The time when the task was finished. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1683690929000</p>
@@ -741,7 +741,7 @@ public class ListDoctorJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job was started. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</p>
+             * <p>The time when the task was started. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1672148400000</p>
@@ -752,7 +752,7 @@ public class ListDoctorJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data about the metrics.</p>
+             * <p>The metric data.</p>
              */
             public Builder metrics(Metrics metrics) {
                 this.metrics = metrics;
@@ -760,7 +760,7 @@ public class ListDoctorJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The YARN queue to which the job was submitted.</p>
+             * <p>The YARN queue to which the task was submitted.</p>
              * 
              * <strong>example:</strong>
              * <p>DW</p>
@@ -771,7 +771,7 @@ public class ListDoctorJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the job was submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</p>
+             * <p>The time when the task was submitted. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1675180800000</p>
@@ -782,11 +782,11 @@ public class ListDoctorJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The running state of the job. Valid values:</p>
+             * <p>The execution state of the application. Valid values:</p>
              * <ul>
-             * <li>FINISHED</li>
-             * <li>FAILED</li>
-             * <li>KILLED</li>
+             * <li>FINISHED: The application is finished.</li>
+             * <li>FAILED: The application failed.</li>
+             * <li>KILLED: The application was killed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -809,7 +809,7 @@ public class ListDoctorJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The username that was used to submit the job.</p>
+             * <p>The username of the user who submitted the task.</p>
              * 
              * <strong>example:</strong>
              * <p>DW</p>

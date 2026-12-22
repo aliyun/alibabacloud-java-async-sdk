@@ -67,7 +67,7 @@ public class SpotBidPrice extends TeaModel {
         } 
 
         /**
-         * <p>实例的每小时最高出价。支持最大3位小数，参数SpotStrategy=SpotWithPriceLimit时，该参数生效。</p>
+         * <p>The maximum hourly bid price for the instance. The value supports up to three decimal places. This parameter takes effect only when the SpotStrategy parameter is set to SpotWithPriceLimit.</p>
          * 
          * <strong>example:</strong>
          * <p>1000.0</p>
@@ -78,7 +78,7 @@ public class SpotBidPrice extends TeaModel {
         }
 
         /**
-         * <p>实例类型。</p>
+         * <p>The ECS instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.g7.2xlarge</p>

@@ -106,7 +106,7 @@ public class ListDoctorReportsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The reports.</p>
+         * <p>The list of reports.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -114,7 +114,7 @@ public class ListDoctorReportsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries returned.</p>
+         * <p>The maximum number of records returned in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +125,7 @@ public class ListDoctorReportsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>A pagination token.</p>
+         * <p>The token that indicates the position of the returned data.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -147,7 +147,7 @@ public class ListDoctorReportsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of records that meet the request conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -240,10 +240,10 @@ public class ListDoctorReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optimization suggestion.</p>
+             * <p>The optimization suggestions.</p>
              * 
              * <strong>example:</strong>
-             * <p>block</p>
+             * <h3> The compute health score is 88. The cluster is in a healthy state. Keep it up. </h3><ul><li><strong>Compute task scan</strong><ul><li>A total of 1,518 compute tasks in the cluster were scanned, including <span style=\"\"color: #D93026; \"\">209 tasks in an unhealthy state</span>, <span style=\"\"color: #F1A600; \"\">596 tasks in a sub-healthy state</span>, and <span style=\"\"color: #1E8E3E; \"\">713 tasks in a healthy state</span>. </ul><ul>Details:<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;There are 1,518 Tez tasks with a weighted average score of 88. The memory usage accounts for 100.0% of the overall cluster, and the CPU usage accounts for 100.0% of the overall cluster. Among them, 209 tasks are in an unhealthy state and 596 tasks are in a sub-healthy state.</li></ul><ul>You can click \"\"View Details\"\" in the task details list below to view specific issues and solutions. The \"\"Top 20 Low-score Tasks by Memory Compute Time (GB*Sec)\"\" table is sorted by memory compute time. Because large tasks may have a greater impact on the overall cluster, prioritize them.</ul><li><strong><span style=\"\"color: #D93026; \"\">Low memory utilization</span></strong><ul><li>The overall memory utilization of the cluster is 47.8%, which is relatively low. This indicates a waste of compute resources. Prioritize optimizing the top tasks that have large memory compute time and low memory utilization.</ul><ul><li>Among them, the average memory utilization of Tez jobs is 47.8%. </ul></ul>
              */
             public Builder suggestion(String suggestion) {
                 this.suggestion = suggestion;
@@ -254,7 +254,7 @@ public class ListDoctorReportsResponseBody extends TeaModel {
              * <p>The summary of the report.</p>
              * 
              * <strong>example:</strong>
-             * <p>eastbuy-mse-plugin-auth</p>
+             * <h4> [Compute Detection] The compute health score is 88, which indicates good health. Keep up the good work. </h4><p style=\"\"text-indent:2em\"\">Most tasks in the cluster remain in a healthy state. </p><p style=\"\"text-indent:2em\"\">The memory utilization of the cluster is 47.8%, which is relatively low. </p>
              */
             public Builder summary(String summary) {
                 this.summary = summary;
@@ -334,54 +334,10 @@ public class ListDoctorReportsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The component types.</p>
-             * <p>Valid values:</p>
-             * <ul>
-             * <li><p>compute</p>
-             * <!-- -->
-             * 
-             * <!-- -->
-             * 
-             * <!-- -->
-             * </li>
-             * <li><p>hive</p>
-             * <!-- -->
-             * 
-             * <!-- -->
-             * 
-             * <!-- -->
-             * </li>
-             * <li><p>hdfs</p>
-             * <!-- -->
-             * 
-             * <!-- -->
-             * 
-             * <!-- -->
-             * </li>
-             * <li><p>yarn</p>
-             * <!-- -->
-             * 
-             * <!-- -->
-             * 
-             * <!-- -->
-             * </li>
-             * <li><p>oss</p>
-             * <!-- -->
-             * 
-             * <!-- -->
-             * 
-             * <!-- -->
-             * </li>
-             * <li><p>hbase</p>
-             * <!-- -->
-             * 
-             * <!-- -->
-             * 
-             * <!-- --></li>
-             * </ul>
+             * <p>The list of component types.</p>
              * 
              * <strong>example:</strong>
-             * <p>null</p>
+             * <p>[&quot;compute&quot;]</p>
              */
             public Builder componentTypes(java.util.List<String> componentTypes) {
                 this.componentTypes = componentTypes;
@@ -389,7 +345,7 @@ public class ListDoctorReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The date on which the report was generated.</p>
+             * <p>The date of the report. The format is YYYY-MM-DD.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-06-29</p>

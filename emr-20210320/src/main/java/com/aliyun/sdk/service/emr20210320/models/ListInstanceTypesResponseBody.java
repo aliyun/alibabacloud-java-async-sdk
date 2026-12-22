@@ -106,7 +106,7 @@ public class ListInstanceTypesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The instance types.</p>
+         * <p>The list of instance types.</p>
          */
         public Builder instanceTypes(java.util.List<InstanceType> instanceTypes) {
             this.instanceTypes = instanceTypes;
@@ -114,7 +114,7 @@ public class ListInstanceTypesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of records returned in this request.</p>
+         * <p>The maximum number of entries returned for the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +125,7 @@ public class ListInstanceTypesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Returns the position of the read data.</p>
+         * <p>The token that indicates the position of the data read.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -136,7 +136,7 @@ public class ListInstanceTypesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -147,7 +147,7 @@ public class ListInstanceTypesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total amount of data under the conditions of this request.</p>
+         * <p>The total number of entries that meet the conditions of the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>

@@ -67,7 +67,7 @@ public class AckNode extends TeaModel {
         } 
 
         /**
-         * <p>节点ID。</p>
+         * <p>The node ID.</p>
          * 
          * <strong>example:</strong>
          * <p>i-bp1cudc25w2bfwl5****</p>
@@ -78,7 +78,7 @@ public class AckNode extends TeaModel {
         }
 
         /**
-         * <p>ACK节点选择器。</p>
+         * <p>The ACK node selector.</p>
          */
         public Builder nodeSelector(AckNodeSelector nodeSelector) {
             this.nodeSelector = nodeSelector;

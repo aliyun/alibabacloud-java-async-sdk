@@ -189,7 +189,7 @@ public class UpdateApplicationConfigsRequest extends Request {
         } 
 
         /**
-         * <p>应用配置列表。</p>
+         * <p>The list of application configurations.</p>
          * <p>This parameter is required.</p>
          */
         public Builder applicationConfigs(java.util.List<UpdateApplicationConfig> applicationConfigs) {
@@ -225,11 +225,11 @@ public class UpdateApplicationConfigsRequest extends Request {
         }
 
         /**
-         * <p>The operation performed on configuration items. Valid values:</p>
+         * <p>The configuration item action. Valid values:</p>
          * <ul>
-         * <li>ADD</li>
-         * <li>UPDATE</li>
-         * <li>DELETE</li>
+         * <li>ADD: Add.</li>
+         * <li>UPDATE: Update.</li>
+         * <li>DELETE: Delete.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -242,10 +242,10 @@ public class UpdateApplicationConfigsRequest extends Request {
         }
 
         /**
-         * <p>The operation scope. Valid values:</p>
+         * <p>The configuration scope. Valid values:</p>
          * <ul>
-         * <li>CLUSTER</li>
-         * <li>NODE_GROUP</li>
+         * <li>CLUSTER: Cluster level.</li>
+         * <li>NODE_GROUP: Node group level.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -261,7 +261,7 @@ public class UpdateApplicationConfigsRequest extends Request {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>更新YARN内存配置。</p>
+         * <p>Description</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -294,7 +294,7 @@ public class UpdateApplicationConfigsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to refresh the configurations. Default value: True.</p>
+         * <p>Specifies whether to refresh the configuration. Default value: true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

@@ -160,7 +160,7 @@ public class ListScriptsRequest extends Request {
         } 
 
         /**
-         * <p>Cluster ID.</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -173,7 +173,7 @@ public class ListScriptsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of records to retrieve at once.</p>
+         * <p>The maximum number of records to return in a single request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -185,7 +185,7 @@ public class ListScriptsRequest extends Request {
         }
 
         /**
-         * <p>Marks the current position to start reading from.</p>
+         * <p>The token that marks the position from which to start reading.</p>
          * 
          * <strong>example:</strong>
          * <p>dd6b1b2a-5837-5237-abe4-ff0c89568980</p>
@@ -197,7 +197,7 @@ public class ListScriptsRequest extends Request {
         }
 
         /**
-         * <p>Region ID.</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -210,7 +210,10 @@ public class ListScriptsRequest extends Request {
         }
 
         /**
-         * <p>The script ID. Only common scripts are supported.</p>
+         * <p>The ID of the cluster script. This parameter is only applicable to NORMAL scripts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cs-bf25219d103043a0820613e32781****</p>
          */
         public Builder scriptId(String scriptId) {
             this.putQueryParameter("ScriptId", scriptId);
@@ -219,7 +222,10 @@ public class ListScriptsRequest extends Request {
         }
 
         /**
-         * <p>The name of the script. Only common scripts are supported. Fuzzy search is supported.</p>
+         * <p>The name of the cluster script. This parameter is only applicable to NORMAL scripts and supports fuzzy search.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>script-A</p>
          */
         public Builder scriptName(String scriptName) {
             this.putQueryParameter("ScriptName", scriptName);
@@ -228,10 +234,10 @@ public class ListScriptsRequest extends Request {
         }
 
         /**
-         * <p>Type of cluster script. Possible values:</p>
+         * <p>The type of the cluster script. Valid values:</p>
          * <ul>
          * <li>BOOTSTRAP: Bootstrap script.</li>
-         * <li>NORMAL: Regular cluster script.</li>
+         * <li>NORMAL: Script for common clusters.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -245,7 +251,7 @@ public class ListScriptsRequest extends Request {
         }
 
         /**
-         * <p>The script status list.</p>
+         * <p>The list of script statuses.</p>
          */
         public Builder statuses(java.util.List<String> statuses) {
             this.putQueryParameter("Statuses", statuses);

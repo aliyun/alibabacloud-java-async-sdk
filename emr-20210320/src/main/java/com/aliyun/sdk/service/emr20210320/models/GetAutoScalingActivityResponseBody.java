@@ -67,7 +67,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -78,7 +78,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the scaling activity.</p>
+         * <p>The scaling activity information.</p>
          */
         public Builder scalingActivity(ScalingActivity scalingActivity) {
             this.scalingActivity = scalingActivity;
@@ -313,7 +313,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the scaling activity.</p>
+             * <p>The scaling activity ID.</p>
              * 
              * <strong>example:</strong>
              * <p>asa-36373b084d6b4b13aa50f4129a9e****</p>
@@ -324,7 +324,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instances that correspond to the scaling activity.</p>
+             * <p>The list of instances involved in the scaling activity.</p>
              */
             public Builder activityResults(java.util.List<ScalingActivityResult> activityResults) {
                 this.activityResults = activityResults;
@@ -332,12 +332,12 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the scaling activity. Valid values:</p>
+             * <p>The state of the scaling activity. Valid values:</p>
              * <ul>
-             * <li>REJECTED</li>
-             * <li>SUCCESSFUL</li>
-             * <li>FAILED</li>
-             * <li>IN_PROGRESS</li>
+             * <li>REJECTED: Rejected.</li>
+             * <li>SUCCESSFUL: Successful.</li>
+             * <li>FAILED: Failed.</li>
+             * <li>IN_PROGRESS: In progress.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -349,10 +349,10 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the scaling activity. Valid value:</p>
+             * <p>The type of the scaling activity. Valid values:</p>
              * <ul>
-             * <li>SCALE_OUT</li>
-             * <li>SCALE_IN</li>
+             * <li>SCALE_OUT: Scale-out.</li>
+             * <li>SCALE_IN: Scale-in.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -386,7 +386,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when scaling ended.</p>
+             * <p>The end time of the scaling activity. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1639715634819</p>
@@ -397,7 +397,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of added or removed instances.</p>
+             * <p>The expected number of instances to scale.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -430,7 +430,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation ID.</p>
+             * <p>The ID of the operation.</p>
              * 
              * <strong>example:</strong>
              * <p>op-13c37a77c505****</p>
@@ -441,7 +441,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The policy type.</p>
+             * <p>The type of the policy.</p>
              * 
              * <strong>example:</strong>
              * <p>AUTO</p>
@@ -452,7 +452,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the scaling rule.</p>
+             * <p>The details of the scaling rule.</p>
              */
             public Builder ruleDetail(ScalingRule ruleDetail) {
                 this.ruleDetail = ruleDetail;
@@ -471,7 +471,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when scaling started.</p>
+             * <p>The start time of the scaling activity. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1639714634819</p>

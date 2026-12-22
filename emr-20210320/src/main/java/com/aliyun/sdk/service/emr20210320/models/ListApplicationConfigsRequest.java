@@ -248,7 +248,7 @@ public class ListApplicationConfigsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -260,7 +260,7 @@ public class ListApplicationConfigsRequest extends Request {
         }
 
         /**
-         * <p>The page number of the next page returned.</p>
+         * <p>The pagination token.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -284,7 +284,7 @@ public class ListApplicationConfigsRequest extends Request {
         }
 
         /**
-         * <p>The node ID.</p>
+         * <p>The ID of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>i-bp10h9rezawz1i4o****</p>

@@ -67,7 +67,7 @@ public class GetClusterResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the cluster.</p>
+         * <p>The cluster details.</p>
          */
         public Builder cluster(Cluster cluster) {
             this.cluster = cluster;
@@ -75,7 +75,7 @@ public class GetClusterResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>

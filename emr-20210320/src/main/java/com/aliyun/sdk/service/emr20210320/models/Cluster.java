@@ -314,7 +314,7 @@ public class Cluster extends TeaModel {
         } 
 
         /**
-         * <p>集群ID。</p>
+         * <p>The cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c-b933c5aac8fe****</p>
@@ -325,7 +325,7 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>集群名称。</p>
+         * <p>The cluster name.</p>
          * 
          * <strong>example:</strong>
          * <p>emrtest</p>
@@ -336,7 +336,17 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>集群状态。</p>
+         * <p>The cluster status. Valid values:</p>
+         * <ul>
+         * <li>STARTING: Starting.</li>
+         * <li>START_FAILED: Start failed.</li>
+         * <li>BOOTSTRAPPING: Bootstrap action initialization.</li>
+         * <li>RUNNING: Running.</li>
+         * <li>TERMINATING: Terminating.</li>
+         * <li>TERMINATED: Terminated.</li>
+         * <li>TERMINATED_WITH_ERRORS: Terminated due to exceptions.</li>
+         * <li>TERMINATE_FAILED: Termination failed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>RUNNING</p>
@@ -347,7 +357,15 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>集群类型。</p>
+         * <p>The cluster type. Valid values:</p>
+         * <ul>
+         * <li>DATALAKE: New-version data lake.</li>
+         * <li>OLAP: Data analytics.</li>
+         * <li>DATAFLOW: Real-time data stream.</li>
+         * <li>DATASERVING: Data serving.</li>
+         * <li>CUSTOM: Custom hybrid cluster.</li>
+         * <li>HADOOP: Legacy data lake.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>DATALAKE</p>
@@ -358,7 +376,7 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>创建时间。</p>
+         * <p>The timestamp when the cluster was created. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster was created.</p>
          * 
          * <strong>example:</strong>
          * <p>1592837465784</p>
@@ -369,7 +387,10 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * DeletionProtection.
+         * <p>The deletion protection.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder deletionProtection(Boolean deletionProtection) {
             this.deletionProtection = deletionProtection;
@@ -377,7 +398,11 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>部署模式。</p>
+         * <p>The application deployment mode of the cluster. Valid values:</p>
+         * <ul>
+         * <li>NORMAL: Non-high-availability deployment.</li>
+         * <li>HA: High-availability deployment.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>HA</p>
@@ -388,7 +413,10 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * Description.
+         * <p>The cluster description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EMR cluster</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -396,7 +424,7 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>EMR默认角色。</p>
+         * <p>The EMR default role.</p>
          * 
          * <strong>example:</strong>
          * <p>AliyunEMRDefaultRole</p>
@@ -407,7 +435,7 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>删除时间。</p>
+         * <p>The timestamp when the cluster was deleted. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster was deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>1592837465784</p>
@@ -418,7 +446,7 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>过期时间。</p>
+         * <p>The timestamp when the cluster expires. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster expires.</p>
          * 
          * <strong>example:</strong>
          * <p>1592837465784</p>
@@ -429,7 +457,7 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>节点属性。</p>
+         * <p>The node attributes.</p>
          */
         public Builder nodeAttributes(NodeAttributes nodeAttributes) {
             this.nodeAttributes = nodeAttributes;
@@ -437,7 +465,11 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>付费类型。</p>
+         * <p>The payment type. Valid values:</p>
+         * <ul>
+         * <li>PayAsYouGo: Pay-as-you-go.</li>
+         * <li>Subscription: Subscription.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>PayAsYouGo</p>
@@ -448,7 +480,7 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>可用时间。</p>
+         * <p>The UNIX timestamp when the cluster became active. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the available time of the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>1592837465784</p>
@@ -459,7 +491,7 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>地域ID。</p>
+         * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -470,10 +502,10 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>EMR发行版。</p>
+         * <p>The EMR release version.</p>
          * 
          * <strong>example:</strong>
-         * <p>EMR-5.3.0</p>
+         * <p>EMR-5.8.0</p>
          */
         public Builder releaseVersion(String releaseVersion) {
             this.releaseVersion = releaseVersion;
@@ -481,7 +513,7 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>资源组ID。</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmzabjyop****</p>
@@ -492,7 +524,11 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>Kerberos安全模式。</p>
+         * <p>The Kerberos safe mode pattern of the cluster. Valid values:</p>
+         * <ul>
+         * <li>NORMAL: Normal pattern. Kerberos is not enabled.</li>
+         * <li>KERBEROS: Kerberos pattern is enabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>NORMAL</p>
@@ -503,7 +539,7 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * StateChangeReason.
+         * <p>The reason for the cluster status change.</p>
          */
         public Builder stateChangeReason(ClusterStateChangeReason stateChangeReason) {
             this.stateChangeReason = stateChangeReason;
@@ -511,7 +547,7 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>预付费配置。</p>
+         * <p>The subscription configuration.</p>
          */
         public Builder subscriptionConfig(SubscriptionConfig subscriptionConfig) {
             this.subscriptionConfig = subscriptionConfig;
@@ -519,7 +555,7 @@ public class Cluster extends TeaModel {
         }
 
         /**
-         * <p>集群标签。</p>
+         * <p>The cluster tags.</p>
          */
         public Builder tags(java.util.List<Tag> tags) {
             this.tags = tags;

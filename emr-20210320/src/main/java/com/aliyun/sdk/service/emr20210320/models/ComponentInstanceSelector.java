@@ -108,7 +108,18 @@ public class ComponentInstanceSelector extends TeaModel {
         } 
 
         /**
-         * ActionScope.
+         * <p>The action scope. Valid values:</p>
+         * <ul>
+         * <li><p>APPLICATION: The application level.</p>
+         * </li>
+         * <li><p>COMPONENT: The component level.</p>
+         * </li>
+         * <li><p>COMPONENT_INSTANCE: The component instance level.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>APPLICATION</p>
          */
         public Builder actionScope(String actionScope) {
             this.actionScope = actionScope;
@@ -116,7 +127,7 @@ public class ComponentInstanceSelector extends TeaModel {
         }
 
         /**
-         * <p>应用名称。</p>
+         * <p>The application name.</p>
          * 
          * <strong>example:</strong>
          * <p>HDFS</p>
@@ -127,7 +138,7 @@ public class ComponentInstanceSelector extends TeaModel {
         }
 
         /**
-         * <p>组件实例列表。actionScope为COPONENT_INSTANCE时使用。</p>
+         * <p>A list of component instances. This parameter is used when <code>RunActionScope</code> is set to <code>COMPONENT_INSTANCE</code>.</p>
          */
         public Builder componentInstances(java.util.List<ComponentInstances> componentInstances) {
             this.componentInstances = componentInstances;
@@ -135,8 +146,7 @@ public class ComponentInstanceSelector extends TeaModel {
         }
 
         /**
-         * <p>组件列表。
-         * actionScope为COPONENT时使用。</p>
+         * <p>A list of components. This parameter is used when <code>RunActionScope</code> is set to <code>COMPONENT</code>.</p>
          */
         public Builder components(java.util.List<Components> components) {
             this.components = components;
@@ -144,11 +154,14 @@ public class ComponentInstanceSelector extends TeaModel {
         }
 
         /**
-         * <p>动作执行范围。取值范围：</p>
+         * <p>The action scope. Valid values:</p>
          * <ul>
-         * <li>APPLICATION：应用级别。</li>
-         * <li>COMPONENT：组件级别。</li>
-         * <li>COMPONENT_INSTANCE：组件实例级别。</li>
+         * <li><p>APPLICATION: The application level.</p>
+         * </li>
+         * <li><p>COMPONENT: The component level.</p>
+         * </li>
+         * <li><p>COMPONENT_INSTANCE: The component instance level.</p>
+         * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -232,7 +245,7 @@ public class ComponentInstanceSelector extends TeaModel {
             } 
 
             /**
-             * <p>应用名称。</p>
+             * <p>The application name.</p>
              * 
              * <strong>example:</strong>
              * <p>HDFS</p>
@@ -243,7 +256,7 @@ public class ComponentInstanceSelector extends TeaModel {
             }
 
             /**
-             * <p>组件名称。</p>
+             * <p>The component name.</p>
              * 
              * <strong>example:</strong>
              * <p>DataNode</p>
@@ -254,7 +267,7 @@ public class ComponentInstanceSelector extends TeaModel {
             }
 
             /**
-             * <p>节点ID。</p>
+             * <p>The node ID.</p>
              * 
              * <strong>example:</strong>
              * <p>i-bp1cudc25w2bfwl5****</p>
@@ -324,7 +337,7 @@ public class ComponentInstanceSelector extends TeaModel {
             } 
 
             /**
-             * <p>应用名称。</p>
+             * <p>The application name.</p>
              * 
              * <strong>example:</strong>
              * <p>HDFS</p>
@@ -335,7 +348,7 @@ public class ComponentInstanceSelector extends TeaModel {
             }
 
             /**
-             * <p>组件名称。</p>
+             * <p>The component name.</p>
              * 
              * <strong>example:</strong>
              * <p>DataNode</p>

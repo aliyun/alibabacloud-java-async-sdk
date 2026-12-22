@@ -67,7 +67,10 @@ public class RunApiTemplateResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The content returned for the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;clusterId&quot;:&quot;c-b7be171f1928****&quot;,&quot;operationId&quot;:&quot;op-61126efe629d****&quot;}</p>
          */
         public Builder data(String data) {
             this.data = data;
@@ -75,7 +78,7 @@ public class RunApiTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>请求ID。</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>

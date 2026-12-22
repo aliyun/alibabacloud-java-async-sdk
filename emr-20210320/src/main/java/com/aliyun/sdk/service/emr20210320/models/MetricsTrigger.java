@@ -121,10 +121,10 @@ public class MetricsTrigger extends TeaModel {
         } 
 
         /**
-         * <p>多指标逻辑关系。默认：Or。取值范围：</p>
+         * <p>The multi-metric logical relationship. Valid values:</p>
          * <ul>
-         * <li>And:与</li>
-         * <li>Or：或</li>
+         * <li>And: AND.</li>
+         * <li>Or: OR. Default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -136,7 +136,7 @@ public class MetricsTrigger extends TeaModel {
         }
 
         /**
-         * <p>指标触发条件列表。</p>
+         * <p>The list of metric trigger conditions.</p>
          */
         public Builder conditions(java.util.List<TriggerCondition> conditions) {
             this.conditions = conditions;
@@ -144,7 +144,7 @@ public class MetricsTrigger extends TeaModel {
         }
 
         /**
-         * <p>冷却时间。 单位为秒</p>
+         * <p>The cooldown period. Unit: seconds. Valid values: 0 to 10800.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -155,7 +155,7 @@ public class MetricsTrigger extends TeaModel {
         }
 
         /**
-         * <p>统计次数。</p>
+         * <p>The evaluation count. This parameter is required. Valid values: 1 to 5.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -167,7 +167,7 @@ public class MetricsTrigger extends TeaModel {
         }
 
         /**
-         * <p>时间限制。</p>
+         * <p>The time constraints.</p>
          */
         public Builder timeConstraints(java.util.List<TimeConstraint> timeConstraints) {
             this.timeConstraints = timeConstraints;
@@ -175,7 +175,7 @@ public class MetricsTrigger extends TeaModel {
         }
 
         /**
-         * <p>统计窗口。单位为秒。</p>
+         * <p>The time window. This parameter is required. Unit: seconds. Valid values: 30 to 1800.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

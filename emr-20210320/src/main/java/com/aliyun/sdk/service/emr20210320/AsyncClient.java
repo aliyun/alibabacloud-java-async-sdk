@@ -48,7 +48,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to create multiple users at a time.</p>
+     * <p>Creates users in a batch.</p>
      * 
      * @param request the request parameters of CreateUsers  CreateUsersRequest
      * @return CreateUsersResponse
@@ -108,7 +108,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>查询应用详情。</p>
+     * <p>Queries the details of an application.</p>
      * 
      * @param request the request parameters of GetApplication  GetApplicationRequest
      * @return GetApplicationResponse
@@ -168,7 +168,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>List Doctor HBase Regions</p>
+     * <p>list Doctor HBaseRegions</p>
      * 
      * @param request the request parameters of GetDoctorHBaseRegion  GetDoctorHBaseRegionRequest
      * @return GetDoctorHBaseRegionResponse
@@ -249,7 +249,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>get specify component\&quot;s report analysis by EMR Doctor</p>
+     * <p>get specify component\&quot;s report analysis by emr doctor</p>
      * 
      * @param request the request parameters of GetDoctorReportComponentSummary  GetDoctorReportComponentSummaryRequest
      * @return GetDoctorReportComponentSummaryResponse
@@ -264,7 +264,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>获取节点组详情。</p>
+     * <p>Retrieves the details of a node group.</p>
      * 
      * @param request the request parameters of GetNodeGroup  GetNodeGroupRequest
      * @return GetNodeGroupResponse
@@ -297,7 +297,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>查询应用配置。</p>
+     * <p>Queries application configurations.</p>
      * 
      * @param request the request parameters of ListApplicationConfigs  ListApplicationConfigsRequest
      * @return ListApplicationConfigsResponse
@@ -372,7 +372,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>list Doctor HDFSNodes</p>
+     * <p>Queries the analysis results for HDFS directories.</p>
      * 
      * @param request the request parameters of ListDoctorHDFSDirectories  ListDoctorHDFSDirectoriesRequest
      * @return ListDoctorHDFSDirectoriesResponse
@@ -452,8 +452,14 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListNodesResponse> listNodes(ListNodesRequest request);
 
     /**
+     * @param request the request parameters of ListOperations  ListOperationsRequest
+     * @return ListOperationsResponse
+     */
+    CompletableFuture<ListOperationsResponse> listOperations(ListOperationsRequest request);
+
+    /**
      * <b>description</b> :
-     * <p>查询主版本。</p>
+     * <p>Queries release versions.</p>
      * 
      * @param request the request parameters of ListReleaseVersions  ListReleaseVersionsRequest
      * @return ListReleaseVersionsResponse
@@ -474,7 +480,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries a user.</p>
+     * <p>Queries users.</p>
      * 
      * @param request the request parameters of ListUsers  ListUsersRequest
      * @return ListUsersResponse
@@ -483,7 +489,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to configure auto scaling policies.</p>
+     * <p>Configures an Auto Scaling policy.</p>
      * 
      * @param request the request parameters of PutAutoScalingPolicy  PutAutoScalingPolicyRequest
      * @return PutAutoScalingPolicyResponse
@@ -516,7 +522,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>RunCluster is an upgraded version of CreateCluster. RunCluster uses HTTPS POST requests and supports more parameters. Complex parameters, such as parameters of the object and array types, are in the JSON format and are more friendly for users who use CLI.</p>
+     * <p>RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.</p>
      * 
      * @param request the request parameters of RunCluster  RunClusterRequest
      * @return RunClusterResponse
@@ -537,7 +543,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>修改集群模板</p>
+     * <p>Modifies a cluster template.</p>
      * 
      * @param request the request parameters of UpdateApiTemplate  UpdateApiTemplateRequest
      * @return UpdateApiTemplateResponse
@@ -557,6 +563,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateClusterAttributeResponse> updateClusterAttribute(UpdateClusterAttributeRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Make sure that you are familiar with the billing methods and <a href="https://help.aliyun.com/document_detail/447478.html">pricing</a> of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.</p>
+     * 
      * @param request the request parameters of UpdateClusterAutoRenew  UpdateClusterAutoRenewRequest
      * @return UpdateClusterAutoRenewResponse
      */

@@ -105,7 +105,7 @@ public class GetDoctorReportComponentSummaryRequest extends Request {
         } 
 
         /**
-         * <p>Cluster ID.</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class GetDoctorReportComponentSummaryRequest extends Request {
         }
 
         /**
-         * <p>Select component filter type. Values: </p>
+         * <p>The component filter type. Valid values:</p>
          * <ul>
          * <li>compute </li>
          * <li>hive</li>
@@ -139,7 +139,7 @@ public class GetDoctorReportComponentSummaryRequest extends Request {
         }
 
         /**
-         * <p>Report date.</p>
+         * <p>The date in the YYYY-MM-DD format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -152,7 +152,7 @@ public class GetDoctorReportComponentSummaryRequest extends Request {
         }
 
         /**
-         * <p>Region ID.</p>
+         * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

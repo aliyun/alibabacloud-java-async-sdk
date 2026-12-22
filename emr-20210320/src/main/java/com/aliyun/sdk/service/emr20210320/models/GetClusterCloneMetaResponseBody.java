@@ -67,7 +67,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Cluster clone metadata.</p>
+         * <p>The cluster clone metadata.</p>
          */
         public Builder clusterCloneMeta(ClusterCloneMeta clusterCloneMeta) {
             this.clusterCloneMeta = clusterCloneMeta;
@@ -168,7 +168,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of pay-as-you-go nodes in the node group.</p>
+             * <p>The maximum on-demand capacity.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -301,10 +301,10 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The scaling type. This parameter is required. Valid values:</p>
+             * <p>The type of the scaling activity. This parameter is required. Valid values:</p>
              * <ul>
-             * <li>SCALE_OUT</li>
-             * <li>SCALE_IN</li>
+             * <li>SCALE_OUT: scale-out</li>
+             * <li>SCALE_IN: scale-in</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -316,7 +316,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The adjustment value of the auto scaling rule. This parameter is required. The parameter value must be a positive integer, which indicates the number of instances to be added or removed.</p>
+             * <p>The adjustment value. This parameter is required and must be a positive integer that represents the number of instances to be added or removed.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -327,7 +327,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of load-based scaling.</p>
+             * <p>The description of metric-based scaling.</p>
              */
             public Builder metricsTrigger(MetricsTrigger metricsTrigger) {
                 this.metricsTrigger = metricsTrigger;
@@ -335,7 +335,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the auto scaling rule.</p>
+             * <p>The name of the elastic scaling rule.</p>
              * 
              * <strong>example:</strong>
              * <p>scaling-out-memory</p>
@@ -354,10 +354,10 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger mode of the auto scaling rule. This parameter is required. Valid values:</p>
+             * <p>The type of the scaling rule. This parameter is required. Valid values:</p>
              * <ul>
-             * <li>TIME_TRIGGER: time-based scaling.</li>
-             * <li>METRICS_TRIGGER: load-based scaling.</li>
+             * <li>TIME_TRIGGER: time-based scaling</li>
+             * <li>METRICS_TRIGGER: metric-based scaling</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -504,7 +504,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum and minimum number of nodes in the node group.</p>
+             * <p>The maximum and minimum constraints on the number of nodes in the node group.</p>
              */
             public Builder constraints(Constraints constraints) {
                 this.constraints = constraints;
@@ -512,7 +512,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node group ID.</p>
+             * <p>The ID of the node group.</p>
              * 
              * <strong>example:</strong>
              * <p>ng-869471354ecd****</p>
@@ -534,7 +534,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the auto scaling policy.</p>
+             * <p>The ID of the scaling policy.</p>
              * 
              * <strong>example:</strong>
              * <p>asp-asduwe23znl***</p>
@@ -545,7 +545,10 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the auto scaling policy.</p>
+             * <p>The type of the elastic policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AUTO</p>
              */
             public Builder scalingPolicyType(String scalingPolicyType) {
                 this.scalingPolicyType = scalingPolicyType;
@@ -553,7 +556,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The auto scaling rules.</p>
+             * <p>The list of elastic scaling rules.</p>
              */
             public Builder scalingRules(java.util.List<ScalingRules> scalingRules) {
                 this.scalingRules = scalingRules;
@@ -880,7 +883,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The modified configuration items.</p>
+             * <p>The modified application configuration items.</p>
              */
             public Builder applicationConfigs(java.util.List<ApplicationConfig> applicationConfigs) {
                 this.applicationConfigs = applicationConfigs;
@@ -896,7 +899,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>An array of bootstrap scripts. The number of elements in the array: 1 to 10.</p>
+             * <p>The array of bootstrap scripts. The number of array elements N ranges from 1 to 10.</p>
              */
             public Builder bootstrapScripts(java.util.List<Script> bootstrapScripts) {
                 this.bootstrapScripts = bootstrapScripts;
@@ -926,16 +929,16 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the cluster. Valid values:</p>
+             * <p>The state of the cluster. Valid values:</p>
              * <ul>
-             * <li>STARTING</li>
-             * <li>START_FAILED</li>
-             * <li>BOOTSTRAPPING</li>
-             * <li>RUNNING</li>
-             * <li>TERMINATING</li>
-             * <li>TERMINATED</li>
-             * <li>TERMINATED_WITH_ERRORS</li>
-             * <li>TERMINATE_FAILED</li>
+             * <li>STARTING: The cluster is starting.</li>
+             * <li>START_FAILED: The cluster failed to start.</li>
+             * <li>BOOTSTRAPPING: Bootstrap actions are being initialized.</li>
+             * <li>RUNNING: The cluster is running.</li>
+             * <li>TERMINATING: The cluster is terminating.</li>
+             * <li>TERMINATED: The cluster is terminated.</li>
+             * <li>TERMINATED_WITH_ERRORS: The cluster is terminated due to an exception.</li>
+             * <li>TERMINATE_FAILED: The cluster failed to terminate.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -947,14 +950,14 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cluster type. Valid values:</p>
+             * <p>The type of the cluster. Valid values:</p>
              * <ul>
-             * <li>DATALAKE</li>
-             * <li>OLAP</li>
-             * <li>DATAFLOW</li>
-             * <li>DATASERVING</li>
-             * <li>CUSTOM</li>
-             * <li>HADOOP</li>
+             * <li>DATALAKE: new data lake</li>
+             * <li>OLAP: data analytics</li>
+             * <li>DATAFLOW: real-time data stream</li>
+             * <li>DATASERVING: data service</li>
+             * <li>CUSTOM: custom mixed-deployment cluster</li>
+             * <li>HADOOP: legacy data lake</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -966,7 +969,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * CollationTimeZone.
+             * <p>The time zone for elastic scaling.</p>
              */
             public Builder collationTimeZone(CollationTimeZone collationTimeZone) {
                 this.collationTimeZone = collationTimeZone;
@@ -974,10 +977,10 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether release protection is enabled for the cluster. Valid values:</p>
+             * <p>Specifies whether deletion protection is enabled for the cluster. Valid values:</p>
              * <ul>
-             * <li>true: Release protection is enabled for the cluster.</li>
-             * <li>false: Release protection is disabled for the cluster.</li>
+             * <li>true: Deletion protection is enabled.</li>
+             * <li>false: Deletion protection is disabled.</li>
              * </ul>
              * <p>Default value: false.</p>
              * 
@@ -990,10 +993,10 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The deployment mode of master nodes in the cluster. Valid values:</p>
+             * <p>The deployment mode of applications in the cluster. Valid values:</p>
              * <ul>
-             * <li>NORMAL: regular mode.</li>
-             * <li>HA: high availability mode.</li>
+             * <li>NORMAL: non-high-availability deployment</li>
+             * <li>HA: high-availability deployment</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1016,10 +1019,10 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the service configurations of a Hadoop cluster that you made during cluster creation can be cloned. Valid values:</p>
+             * <p>Specifies whether a HADOOP cluster supports passing application configurations when creating a cluster by cloning. Valid values:</p>
              * <ul>
-             * <li>False</li>
-             * <li>True</li>
+             * <li>False: not supported</li>
+             * <li>True: supported</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1039,7 +1042,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node groups. The number of elements in the array: 1 to 100.</p>
+             * <p>The array of node group configurations. The number of array elements N ranges from 1 to 100.</p>
              */
             public Builder nodeGroups(java.util.List<NodeGroup> nodeGroups) {
                 this.nodeGroups = nodeGroups;
@@ -1047,10 +1050,10 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing method of the cluster. Valid values:</p>
+             * <p>The billing method. Valid values:</p>
              * <ul>
-             * <li>PayAsYouGo</li>
-             * <li>Subscription</li>
+             * <li>PayAsYouGo: pay-as-you-go</li>
+             * <li>Subscription: subscription</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1073,7 +1076,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The EMR version.</p>
+             * <p>The EMR release version.</p>
              * 
              * <strong>example:</strong>
              * <p>EMR-5.6.0</p>
@@ -1084,7 +1087,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group ID.</p>
+             * <p>The ID of the resource group.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-acfmzabjyop****</p>
@@ -1095,7 +1098,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The auto scaling policies of each node group in the cluster.</p>
+             * <p>The elastic scaling policies for each node group in the cluster.</p>
              */
             public Builder scalingPolicies(java.util.List<ScalingPolicies> scalingPolicies) {
                 this.scalingPolicies = scalingPolicies;
@@ -1103,10 +1106,10 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security mode of the cluster. Valid values:</p>
+             * <p>The Kerberos safe mode of the cluster. Valid values:</p>
              * <ul>
-             * <li>NORMAL: regular mode. Kerberos is not enabled.</li>
-             * <li>KERBEROS: Kerberos mode. Kerberos is enabled.</li>
+             * <li>NORMAL: normal pattern, Kerberos is not enabled.</li>
+             * <li>KERBEROS: Kerberos pattern is enabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1118,7 +1121,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The subscription configurations.</p>
+             * <p>The subscription configuration.</p>
              */
             public Builder subscriptionConfig(SubscriptionConfig subscriptionConfig) {
                 this.subscriptionConfig = subscriptionConfig;

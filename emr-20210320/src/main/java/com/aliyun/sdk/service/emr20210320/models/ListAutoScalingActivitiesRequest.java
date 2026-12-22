@@ -228,7 +228,7 @@ public class ListAutoScalingActivitiesRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. Unit: milliseconds.</p>
+         * <p>The end timestamp for querying the creation time of scaling activities. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1639718634819</p>
@@ -240,16 +240,16 @@ public class ListAutoScalingActivitiesRequest extends Request {
         }
 
         /**
-         * <p>实例付费类型枚举值：</p>
+         * <p>The billing types of the instances. Valid values:</p>
          * <ul>
-         * <li>ONDEMAND: 按量付费实例</li>
-         * <li>SPOT: 竞价实例
-         * 默认为null代表全选
-         * 举例: [&quot;ONDEMAND&quot;, &quot;SPOT&quot;]</li>
+         * <li>ONDEMAND: Pay-as-you-go instance.</li>
+         * <li>SPOT: Spot instance.
+         * Default value: null, which indicates all types.
+         * Example: [&quot;ONDEMAND&quot;, &quot;SPOT&quot;]</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>ONDEMAND</p>
+         * <p>[&quot;ONDEMAND&quot;]</p>
          */
         public Builder instanceChargeTypes(java.util.List<String> instanceChargeTypes) {
             this.putQueryParameter("InstanceChargeTypes", instanceChargeTypes);
@@ -258,7 +258,7 @@ public class ListAutoScalingActivitiesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The maximum number of records to return in a single request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -270,7 +270,7 @@ public class ListAutoScalingActivitiesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token that is used in the request to retrieve a new page of results.</p>
+         * <p>The token that specifies the starting position for the query.</p>
          * 
          * <strong>example:</strong>
          * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -282,7 +282,7 @@ public class ListAutoScalingActivitiesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the node group.</p>
+         * <p>The node group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ng-869471354ecd****</p>
@@ -307,7 +307,7 @@ public class ListAutoScalingActivitiesRequest extends Request {
         }
 
         /**
-         * <p>The status of the scaling activity. Number of elements in the array: 1-20.</p>
+         * <p>The states of the scaling activities. The number of array elements N ranges from 1 to 20.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;REJECTED&quot;,&quot;SUCCESSFUL&quot;]</p>
@@ -321,8 +321,8 @@ public class ListAutoScalingActivitiesRequest extends Request {
         /**
          * <p>The type of the scaling activity. Valid values:</p>
          * <ul>
-         * <li>SCALE_OUT</li>
-         * <li>SCALE_IN</li>
+         * <li>SCALE_OUT: Scale-out.</li>
+         * <li>SCALE_IN: Scale-in.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -335,7 +335,10 @@ public class ListAutoScalingActivitiesRequest extends Request {
         }
 
         /**
-         * ScalingPolicyType.
+         * <p>The elastic policy type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MANAGED</p>
          */
         public Builder scalingPolicyType(String scalingPolicyType) {
             this.putQueryParameter("ScalingPolicyType", scalingPolicyType);
@@ -356,7 +359,7 @@ public class ListAutoScalingActivitiesRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Unit: milliseconds.</p>
+         * <p>The start timestamp for querying the creation time of scaling activities. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1639714634819</p>

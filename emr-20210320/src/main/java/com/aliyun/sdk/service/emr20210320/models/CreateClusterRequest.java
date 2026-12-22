@@ -304,7 +304,7 @@ public class CreateClusterRequest extends Request {
         } 
 
         /**
-         * <p>The service configurations. Number of elements in the array: 1 to 1,000.</p>
+         * <p>The application configurations. Valid values for the number of array elements N: 1 to 1000.</p>
          */
         public Builder applicationConfigs(java.util.List<ApplicationConfig> applicationConfigs) {
             this.putQueryParameter("ApplicationConfigs", applicationConfigs);
@@ -313,7 +313,7 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The services. Number of elements in the array: 1 to 100.</p>
+         * <p>The application list. Valid values for the number of array elements N: 1 to 100.</p>
          * <p>This parameter is required.</p>
          */
         public Builder applications(java.util.List<Application> applications) {
@@ -323,7 +323,7 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The array of bootstrap scripts. Number of elements in the array: 1 to 10.</p>
+         * <p>The bootstrap script array. Valid values for the number of array elements N: 1 to 10.</p>
          */
         public Builder bootstrapScripts(java.util.List<Script> bootstrapScripts) {
             this.putQueryParameter("BootstrapScripts", bootstrapScripts);
@@ -332,7 +332,7 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The idempotent client token. If you call the same ClientToken multiple times, the returned results are the same. Only one cluster can be created with the same ClientToken.</p>
+         * <p>The client token for idempotence. Calls with the same client token return the same result. A maximum of one cluster can be created for each client token.</p>
          * 
          * <strong>example:</strong>
          * <p>A7D960FA-6DBA-5E07-8746-A63E3E4D****</p>
@@ -344,7 +344,7 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The name of the cluster. The name must be 1 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
+         * <p>The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -357,16 +357,16 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The type of the cluster. Valid values:</p>
+         * <p>The cluster type. Valid values:</p>
          * <ul>
-         * <li>DATALAKE: data lake</li>
-         * <li>OLAP: online analytical processing (OLAP)</li>
-         * <li>DATAFLOW: Dataflow</li>
-         * <li>DATASERVING: DataServing</li>
-         * <li>CUSTOM: a custom hybrid cluster.</li>
-         * <li>HADOOP: the old data lake. We recommend that you use the new data lake.</li>
+         * <li>DATALAKE: new data lake.</li>
+         * <li>OLAP: data analytics.</li>
+         * <li>DATAFLOW: real-time data streaming.</li>
+         * <li>DATASERVING: data service.</li>
+         * <li>CUSTOM: custom colocation cluster.</li>
+         * <li>HADOOP: legacy data lake. We recommend that you use the new data lake instead.</li>
          * </ul>
-         * <p>If you create an EMR cluster for the first time after 17:00 (UTC +8) on December 19, 2022, you cannot select the HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER cluster type.</p>
+         * <p>If you create an E-MapReduce (EMR) cluster for the first time after 17:00:00 on December 19, 2022 (UTC+8), you cannot select the HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER cluster type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -379,10 +379,10 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable release protection for the cluster. Valid values:</p>
+         * <p>Specifies whether to enable deletion protection for the cluster. Valid values:</p>
          * <ul>
-         * <li>true: enables release protection for the cluster.</li>
-         * <li>false: disables release protection for the cluster.</li>
+         * <li>true: enables deletion protection.</li>
+         * <li>false: disables deletion protection.</li>
          * </ul>
          * <p>Default value: false.</p>
          * 
@@ -396,11 +396,12 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The deployment mode of master nodes in the cluster. Valid values:</p>
+         * <p>The application deployment mode in the cluster. Valid values:</p>
          * <ul>
-         * <li>NORMAL: regular mode. This is the default value. A cluster that contains only one master node is created.</li>
-         * <li>HA: high availability (HA) mode. A cluster that contains three master nodes is created.</li>
+         * <li>NORMAL: non-high-availability deployment. The cluster has one master node.</li>
+         * <li>HA: high-availability deployment. High-availability deployment requires at least three master nodes.</li>
          * </ul>
+         * <p>Default value: NORMAL.</p>
          * 
          * <strong>example:</strong>
          * <p>HA</p>
@@ -424,7 +425,7 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The node attributes. The basic attributes of all ECS nodes in the cluster.</p>
+         * <p>The node attributes. The basic attributes of all Elastic Compute Service (ECS) nodes in the cluster.</p>
          * <p>This parameter is required.</p>
          */
         public Builder nodeAttributes(NodeAttributes nodeAttributes) {
@@ -434,11 +435,11 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The array of configurations of the node groups. Number of elements in the array: 1 to 100.</p>
+         * <p>The node group configuration array. Valid values for the number of array elements N: 1 to 100.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>NORMAL</p>
+         * <p>[{&quot;NodeGroupType&quot;:&quot;CORE&quot;,&quot;NodeGroupName&quot;:&quot;core-1&quot;,&quot;NodeCount&quot;:3,&quot;InstanceTypes&quot;:[&quot;ecs.g7.2xlarge&quot;]}]</p>
          */
         public Builder nodeGroups(java.util.List<NodeGroupConfig> nodeGroups) {
             this.putQueryParameter("NodeGroups", nodeGroups);
@@ -447,10 +448,10 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The billing cycle of the instance. Valid values:</p>
+         * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li>PayAsYouGo: pay-as-you-go</li>
-         * <li>Subscription: subscription</li>
+         * <li>PayAsYouGo: pay-as-you-go.</li>
+         * <li>Subscription: subscription.</li>
          * </ul>
          * <p>Default value: PayAsYouGo.</p>
          * 
@@ -477,11 +478,11 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The EMR version. You can query available E-MapReduce (EMR) versions in the EMR console.</p>
+         * <p>The EMR release version. You can view the EMR release versions on the EMR cluster buy page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>EMR-5.8.0</p>
+         * <p>EMR-5.16.0</p>
          */
         public Builder releaseVersion(String releaseVersion) {
             this.putQueryParameter("ReleaseVersion", releaseVersion);
@@ -490,7 +491,7 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group to which to assign the ENI.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmzabjyop****</p>
@@ -502,11 +503,12 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The security mode of the cluster. Valid values:</p>
+         * <p>The Kerberos safe mode of the cluster. Valid values:</p>
          * <ul>
-         * <li>NORMAL: disables Kerberos authentication for the cluster. This is the default value.</li>
-         * <li>KERBEROS: enables Kerberos authentication for the cluster.</li>
+         * <li>NORMAL: normal pattern. Kerberos is disabled.</li>
+         * <li>KERBEROS: Kerberos pattern. Kerberos is enabled.</li>
          * </ul>
+         * <p>Default value: NORMAL.</p>
          * 
          * <strong>example:</strong>
          * <p>NORMAL</p>
@@ -518,7 +520,7 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The subscription configurations. This parameter takes effect only if you set the PaymentType parameter to Subscription.</p>
+         * <p>The subscription configuration. This parameter is required when PaymentType is set to Subscription.</p>
          */
         public Builder subscriptionConfig(SubscriptionConfig subscriptionConfig) {
             this.putQueryParameter("SubscriptionConfig", subscriptionConfig);
@@ -527,10 +529,10 @@ public class CreateClusterRequest extends Request {
         }
 
         /**
-         * <p>The tag. Number of elements in the array: 0 to 20.</p>
+         * <p>The tags. Valid values of N: 0 to 20.</p>
          * 
          * <strong>example:</strong>
-         * <p>A7D960FA-6DBA-5E07-8746-A63E3E4D****</p>
+         * <p>[{&quot;Key&quot;:&quot;department&quot;,&quot;Value&quot;:&quot;IT&quot;}]</p>
          */
         public Builder tags(java.util.List<Tag> tags) {
             this.putQueryParameter("Tags", tags);

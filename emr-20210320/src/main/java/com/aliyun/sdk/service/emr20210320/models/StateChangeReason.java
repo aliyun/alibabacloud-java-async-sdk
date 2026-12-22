@@ -67,7 +67,12 @@ public class StateChangeReason extends TeaModel {
         } 
 
         /**
-         * <p>状态码。</p>
+         * <p>The status code. Valid values:</p>
+         * <ul>
+         * <li>UserRequest: user request</li>
+         * <li>QuotaExceeded: quota exceeded</li>
+         * <li>InternalError: internal error</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>MissingParameter</p>
@@ -78,7 +83,7 @@ public class StateChangeReason extends TeaModel {
         }
 
         /**
-         * <p>描述信息。</p>
+         * <p>The description.</p>
          * 
          * <strong>example:</strong>
          * <p>The instance type is required.</p>

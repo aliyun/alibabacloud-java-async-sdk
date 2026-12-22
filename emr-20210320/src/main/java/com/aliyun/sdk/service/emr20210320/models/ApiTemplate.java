@@ -132,7 +132,7 @@ public class ApiTemplate extends TeaModel {
         } 
 
         /**
-         * <p>接口名。</p>
+         * <p>The API operation name.</p>
          * 
          * <strong>example:</strong>
          * <p>CreateCluster</p>
@@ -143,7 +143,10 @@ public class ApiTemplate extends TeaModel {
         }
 
         /**
-         * <p>模版接口参数。</p>
+         * <p>The template API operation parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>content</p>
          */
         public Builder content(String content) {
             this.content = content;
@@ -151,7 +154,7 @@ public class ApiTemplate extends TeaModel {
         }
 
         /**
-         * <p>区域ID。</p>
+         * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -162,7 +165,7 @@ public class ApiTemplate extends TeaModel {
         }
 
         /**
-         * <p>资源组ID。</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmzabjyop****</p>
@@ -173,7 +176,7 @@ public class ApiTemplate extends TeaModel {
         }
 
         /**
-         * <p>模板状态。</p>
+         * <p>The template status.</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>
@@ -184,7 +187,7 @@ public class ApiTemplate extends TeaModel {
         }
 
         /**
-         * <p>模板ID。</p>
+         * <p>The template ID.</p>
          * 
          * <strong>example:</strong>
          * <p>AT-Af***</p>
@@ -195,10 +198,10 @@ public class ApiTemplate extends TeaModel {
         }
 
         /**
-         * <p>模板ID。</p>
+         * <p>The template name.</p>
          * 
          * <strong>example:</strong>
-         * <p>AT-Af***</p>
+         * <p>datalakeTest1</p>
          */
         public Builder templateName(String templateName) {
             this.templateName = templateName;

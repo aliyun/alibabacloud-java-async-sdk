@@ -317,7 +317,7 @@ public class RunClusterRequest extends Request {
         } 
 
         /**
-         * <p>The application configurations. Number of elements in the array: 1 to 1000.</p>
+         * <p>The application configurations. The array element count N ranges from 1 to 1000.</p>
          */
         public Builder applicationConfigs(java.util.List<ApplicationConfig> applicationConfigs) {
             String applicationConfigsShrink = shrink(applicationConfigs, "ApplicationConfigs", "json");
@@ -327,7 +327,7 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>The list of services. Number of elements in the array: 1 to 100.</p>
+         * <p>The list of applications. The array element count N ranges from 1 to 100.</p>
          * <p>This parameter is required.</p>
          */
         public Builder applications(java.util.List<Application> applications) {
@@ -338,7 +338,7 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>The array of bootstrap scripts. Number of elements in the array: 1 to 10.</p>
+         * <p>The bootstrap script array. The array element count N ranges from 1 to 10.</p>
          */
         public Builder bootstrapScripts(java.util.List<Script> bootstrapScripts) {
             String bootstrapScriptsShrink = shrink(bootstrapScripts, "BootstrapScripts", "json");
@@ -348,7 +348,7 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. The same ClientToken value for multiple calls to the RunCluster operation results in identical responses. Only one cluster can be created by using the same ClientToken value.</p>
+         * <p>The client token for idempotence. Calls with the same client token return the same result, and a maximum of one cluster is created for the same client token.</p>
          * 
          * <strong>example:</strong>
          * <p>A7D960FA-6DBA-5E07-8746-A63E3E4D****</p>
@@ -360,7 +360,7 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>The cluster name. The name must be 1 to 128 characters in length. The name must start with a letter but cannot start with http:// or https://. The name can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
+         * <p>The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain Chinese characters, English letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -373,16 +373,16 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>The type of the cluster. Valid values:</p>
+         * <p>The cluster type. Valid values:</p>
          * <ul>
-         * <li>DATALAKE</li>
-         * <li>OLAP</li>
-         * <li>DATAFLOW</li>
-         * <li>DATASERVING</li>
-         * <li>CUSTOM</li>
-         * <li>HADOOP: We recommend that you set this parameter to DATALAKE rather than HADOOP.</li>
+         * <li>DATALAKE: new data lake</li>
+         * <li>OLAP: data analytics</li>
+         * <li>DATAFLOW: real-time data streaming</li>
+         * <li>DATASERVING: data serving</li>
+         * <li>CUSTOM: custom colocation cluster</li>
+         * <li>HADOOP: legacy data lake (deprecated, use the new data lake)</li>
          * </ul>
-         * <p>If the first time you create an EMR cluster is after 17:00 (UTC+8) on December 19, 2022, you cannot create a Hadoop, Data Science, Presto, or ZooKeeper cluster.</p>
+         * <p>If you create an EMR cluster for the first time after 17:00 on December 19, 2022 (UTC+8), you cannot select the HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER cluster type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -395,10 +395,10 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable release protection for the cluster. Valid values:</p>
+         * <p>Specifies whether to enable deletion protection for the cluster. Valid values:</p>
          * <ul>
-         * <li>true: enables release protection for the cluster.</li>
-         * <li>false: disables release protection for the cluster.</li>
+         * <li>true: Enabled.</li>
+         * <li>false: Disabled.</li>
          * </ul>
          * <p>Default value: false.</p>
          * 
@@ -412,10 +412,10 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>The deployment mode of master nodes in the cluster. Valid values:</p>
+         * <p>The application deployment mode in the cluster. Valid values:</p>
          * <ul>
-         * <li>NORMAL: regular mode. This is the default value. A cluster that contains only one master node is created.</li>
-         * <li>HA: high availability mode. A cluster that contains at least three master nodes is created.</li>
+         * <li>NORMAL (default): Non-high-availability deployment. The cluster has one master node.</li>
+         * <li>HA: High-availability deployment. High-availability deployment requires at least three master nodes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -440,7 +440,7 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>The node attributes. The basic attributes of all ECS nodes in the cluster.</p>
+         * <p>The node attributes. This parameter specifies the basic attributes of all ECS nodes in the cluster.</p>
          */
         public Builder nodeAttributes(NodeAttributes nodeAttributes) {
             String nodeAttributesShrink = shrink(nodeAttributes, "NodeAttributes", "json");
@@ -450,7 +450,7 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>The array of configurations of the node groups. Number of elements in the array: 1 to 100.</p>
+         * <p>The node group configuration array. The array element count N ranges from 1 to 100.</p>
          * <p>This parameter is required.</p>
          */
         public Builder nodeGroups(java.util.List<NodeGroupConfig> nodeGroups) {
@@ -461,10 +461,10 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>The billing method of the cluster. Valid values:</p>
+         * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li>PayAsYouGo</li>
-         * <li>Subscription</li>
+         * <li>PayAsYouGo: pay-as-you-go</li>
+         * <li>Subscription: subscription</li>
          * </ul>
          * <p>Default value: PayAsYouGo.</p>
          * 
@@ -478,7 +478,7 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * Promotions.
+         * <p>The list of coupons. The array element count N ranges from 1 to 100.</p>
          */
         public Builder promotions(java.util.List<Promotion> promotions) {
             String promotionsShrink = shrink(promotions, "Promotions", "json");
@@ -501,7 +501,7 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>The EMR version. You can query available EMR versions in the EMR console.</p>
+         * <p>The EMR release version. You can view the EMR release versions on the EMR cluster buy page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -514,7 +514,7 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmzabjyop****</p>
@@ -526,10 +526,10 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>The security mode of the cluster. Valid values:</p>
+         * <p>The Kerberos security mode of the cluster. Valid values:</p>
          * <ul>
-         * <li>NORMAL: regular mode. Kerberos authentication is disabled. This is the default value.</li>
-         * <li>KERBEROS: Kerberos mode. Kerberos authentication is enabled.</li>
+         * <li>NORMAL (default): Normal mode. Safe mode is not enabled.</li>
+         * <li>KERBEROS: Safe mode. Safe mode is enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -542,7 +542,7 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>The subscription configurations. This parameter is required when the PaymentType parameter is set to Subscription.</p>
+         * <p>The subscription configuration. This parameter is required when PaymentType is set to Subscription.</p>
          */
         public Builder subscriptionConfig(SubscriptionConfig subscriptionConfig) {
             String subscriptionConfigShrink = shrink(subscriptionConfig, "SubscriptionConfig", "json");
@@ -552,7 +552,7 @@ public class RunClusterRequest extends Request {
         }
 
         /**
-         * <p>The tag. Number of elements in the array: 0 to 20.</p>
+         * <p>The tags. Valid values of N: 0 to 20.</p>
          */
         public Builder tags(java.util.List<Tag> tags) {
             String tagsShrink = shrink(tags, "Tags", "json");
