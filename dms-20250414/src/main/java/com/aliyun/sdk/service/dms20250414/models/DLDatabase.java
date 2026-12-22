@@ -119,10 +119,7 @@ public class DLDatabase extends TeaModel {
         } 
 
         /**
-         * <p>The name of the data catalog.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>hive</p>
+         * CatalogName.
          */
         public Builder catalogName(String catalogName) {
             this.catalogName = catalogName;
@@ -130,10 +127,7 @@ public class DLDatabase extends TeaModel {
         }
 
         /**
-         * <p>The database ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>19</p>
+         * DbId.
          */
         public Builder dbId(Long dbId) {
             this.dbId = dbId;
@@ -141,10 +135,7 @@ public class DLDatabase extends TeaModel {
         }
 
         /**
-         * <p>The description of the database.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Default database for catalog hive</p>
+         * Description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -152,10 +143,7 @@ public class DLDatabase extends TeaModel {
         }
 
         /**
-         * <p>The storage path of the database.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://xxx</p>
+         * Location.
          */
         public Builder location(String location) {
             this.location = location;
@@ -163,10 +151,7 @@ public class DLDatabase extends TeaModel {
         }
 
         /**
-         * <p>The name of the database.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>default</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -174,10 +159,7 @@ public class DLDatabase extends TeaModel {
         }
 
         /**
-         * <p>The parameters of the database.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>key/value</p>
+         * Parameters.
          */
         public Builder parameters(java.util.Map<String, ?> parameters) {
             this.parameters = parameters;

@@ -23,9 +23,6 @@ public class AgenticDatabaseObject extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("DatabaseUuid")
     private String databaseUuid;
 
-    @com.aliyun.core.annotation.NameInMap("DdlSql")
-    private String ddlSql;
-
     @com.aliyun.core.annotation.NameInMap("ObjectName")
     private String objectName;
 
@@ -38,7 +35,6 @@ public class AgenticDatabaseObject extends TeaModel {
     private AgenticDatabaseObject(Builder builder) {
         this.databaseQualifiedName = builder.databaseQualifiedName;
         this.databaseUuid = builder.databaseUuid;
-        this.ddlSql = builder.ddlSql;
         this.objectName = builder.objectName;
         this.objectQualifiedName = builder.objectQualifiedName;
         this.objectType = builder.objectType;
@@ -71,13 +67,6 @@ public class AgenticDatabaseObject extends TeaModel {
     }
 
     /**
-     * @return ddlSql
-     */
-    public String getDdlSql() {
-        return this.ddlSql;
-    }
-
-    /**
      * @return objectName
      */
     public String getObjectName() {
@@ -101,7 +90,6 @@ public class AgenticDatabaseObject extends TeaModel {
     public static final class Builder {
         private String databaseQualifiedName; 
         private String databaseUuid; 
-        private String ddlSql; 
         private String objectName; 
         private String objectQualifiedName; 
         private String objectType; 
@@ -112,7 +100,6 @@ public class AgenticDatabaseObject extends TeaModel {
         private Builder(AgenticDatabaseObject model) {
             this.databaseQualifiedName = model.databaseQualifiedName;
             this.databaseUuid = model.databaseUuid;
-            this.ddlSql = model.ddlSql;
             this.objectName = model.objectName;
             this.objectQualifiedName = model.objectQualifiedName;
             this.objectType = model.objectType;
@@ -131,14 +118,6 @@ public class AgenticDatabaseObject extends TeaModel {
          */
         public Builder databaseUuid(String databaseUuid) {
             this.databaseUuid = databaseUuid;
-            return this;
-        }
-
-        /**
-         * DdlSql.
-         */
-        public Builder ddlSql(String ddlSql) {
-            this.ddlSql = ddlSql;
             return this;
         }
 

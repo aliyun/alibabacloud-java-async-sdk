@@ -301,6 +301,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeDataAgentThemeResponse> describeDataAgentTheme(DescribeDataAgentThemeRequest request);
 
     /**
+     * @param request the request parameters of DescribeDataAgentUserPermissions  DescribeDataAgentUserPermissionsRequest
+     * @return DescribeDataAgentUserPermissionsResponse
+     */
+    CompletableFuture<DescribeDataAgentUserPermissionsResponse> describeDataAgentUserPermissions(DescribeDataAgentUserPermissionsRequest request);
+
+    /**
      * @param request the request parameters of DescribeDocument  DescribeDocumentRequest
      * @return DescribeDocumentResponse
      */

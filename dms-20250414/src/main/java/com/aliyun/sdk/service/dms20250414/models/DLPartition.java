@@ -145,10 +145,7 @@ public class DLPartition extends TeaModel {
         } 
 
         /**
-         * <p>The name of the data catalog.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>hive</p>
+         * CatalogName.
          */
         public Builder catalogName(String catalogName) {
             this.catalogName = catalogName;
@@ -156,10 +153,7 @@ public class DLPartition extends TeaModel {
         }
 
         /**
-         * <p>The time when the partition was created. The time is a UNIX timestamp in seconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1735109884</p>
+         * CreateTime.
          */
         public Builder createTime(Integer createTime) {
             this.createTime = createTime;
@@ -167,10 +161,7 @@ public class DLPartition extends TeaModel {
         }
 
         /**
-         * <p>The name of the database.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>default</p>
+         * DbName.
          */
         public Builder dbName(String dbName) {
             this.dbName = dbName;
@@ -178,10 +169,7 @@ public class DLPartition extends TeaModel {
         }
 
         /**
-         * <p>The time when the partition was last accessed.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1608707407</p>
+         * LastAccessTime.
          */
         public Builder lastAccessTime(Integer lastAccessTime) {
             this.lastAccessTime = lastAccessTime;
@@ -189,7 +177,7 @@ public class DLPartition extends TeaModel {
         }
 
         /**
-         * <p>The key-value pairs for the partition.</p>
+         * Parameters.
          */
         public Builder parameters(java.util.Map<String, String> parameters) {
             this.parameters = parameters;
@@ -197,7 +185,7 @@ public class DLPartition extends TeaModel {
         }
 
         /**
-         * <p>The data storage description.</p>
+         * Sd.
          */
         public Builder sd(DLStorageDescriptor sd) {
             this.sd = sd;
@@ -205,10 +193,7 @@ public class DLPartition extends TeaModel {
         }
 
         /**
-         * <p>The table name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>table_name</p>
+         * TableName.
          */
         public Builder tableName(String tableName) {
             this.tableName = tableName;
@@ -216,7 +201,7 @@ public class DLPartition extends TeaModel {
         }
 
         /**
-         * <p>The partition values.</p>
+         * Values.
          */
         public Builder values(java.util.List<String> values) {
             this.values = values;

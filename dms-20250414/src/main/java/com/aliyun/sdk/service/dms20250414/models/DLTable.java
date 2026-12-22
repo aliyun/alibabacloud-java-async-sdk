@@ -288,10 +288,7 @@ public class DLTable extends TeaModel {
         } 
 
         /**
-         * <p>The name of the data catalog.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>hive</p>
+         * CatalogName.
          */
         public Builder catalogName(String catalogName) {
             this.catalogName = catalogName;
@@ -299,10 +296,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The time when the table was created.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1731586286</p>
+         * CreateTime.
          */
         public Builder createTime(Integer createTime) {
             this.createTime = createTime;
@@ -310,10 +304,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The ID of the table creator.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>8****</p>
+         * CreatorId.
          */
         public Builder creatorId(Long creatorId) {
             this.creatorId = creatorId;
@@ -321,10 +312,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The ID of the database to which the table belongs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>19</p>
+         * DbId.
          */
         public Builder dbId(Long dbId) {
             this.dbId = dbId;
@@ -332,10 +320,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The name of the database to which the table belongs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>default</p>
+         * DbName.
          */
         public Builder dbName(String dbName) {
             this.dbName = dbName;
@@ -343,10 +328,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The description of the table.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test</p>
+         * Description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -354,10 +336,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The time when the table was last accessed.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1608707407</p>
+         * LastAccessTime.
          */
         public Builder lastAccessTime(Integer lastAccessTime) {
             this.lastAccessTime = lastAccessTime;
@@ -365,10 +344,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The storage path of the table.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://xxx</p>
+         * Location.
          */
         public Builder location(String location) {
             this.location = location;
@@ -376,10 +352,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The user who last modified the table.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1410769</p>
+         * ModifierId.
          */
         public Builder modifierId(Long modifierId) {
             this.modifierId = modifierId;
@@ -387,10 +360,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The name of the table.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100g_customer</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -398,10 +368,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The name of the table owner.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>zhangsan</p>
+         * Owner.
          */
         public Builder owner(String owner) {
             this.owner = owner;
@@ -409,10 +376,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The type of the owner. Valid values: USER, ROLE, and GROUP.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>USER</p>
+         * OwnerType.
          */
         public Builder ownerType(String ownerType) {
             this.ownerType = ownerType;
@@ -420,12 +384,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The key-value pairs of the parameters.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{
-         *       &quot;EXTERNAL&quot;: &quot;TRUE&quot;,
-         *       &quot;delta.minReaderVersion&quot;: &quot;1&quot;}</p>
+         * Parameters.
          */
         public Builder parameters(java.util.Map<String, ?> parameters) {
             this.parameters = parameters;
@@ -433,7 +392,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The list of partition keys.</p>
+         * PartitionKeys.
          */
         public Builder partitionKeys(java.util.List<DLColumn> partitionKeys) {
             this.partitionKeys = partitionKeys;
@@ -441,10 +400,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The retention period of the table.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>300</p>
+         * Retention.
          */
         public Builder retention(Integer retention) {
             this.retention = retention;
@@ -452,7 +408,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The storage description, including the storage features and format details of the table.</p>
+         * StorageDescriptor.
          */
         public Builder storageDescriptor(DLStorageDescriptor storageDescriptor) {
             this.storageDescriptor = storageDescriptor;
@@ -460,10 +416,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The type of the metadata table, such as MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, or MATERIALIZED_VIEW.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>EXTERNAL_TABLE</p>
+         * TableType.
          */
         public Builder tableType(String tableType) {
             this.tableType = tableType;
@@ -471,10 +424,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The expanded text of the view if the table is a view.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;&quot;</p>
+         * ViewExpandedText.
          */
         public Builder viewExpandedText(String viewExpandedText) {
             this.viewExpandedText = viewExpandedText;
@@ -482,10 +432,7 @@ public class DLTable extends TeaModel {
         }
 
         /**
-         * <p>The original text of the view if the table is a view.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;&quot;</p>
+         * ViewOriginalText.
          */
         public Builder viewOriginalText(String viewOriginalText) {
             this.viewOriginalText = viewOriginalText;

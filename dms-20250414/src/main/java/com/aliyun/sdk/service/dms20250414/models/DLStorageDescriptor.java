@@ -197,7 +197,7 @@ public class DLStorageDescriptor extends TeaModel {
         } 
 
         /**
-         * <p>A list of bucket column names that determine the hash distribution of the data.</p>
+         * BucketCols.
          */
         public Builder bucketCols(java.util.List<String> bucketCols) {
             this.bucketCols = bucketCols;
@@ -205,7 +205,7 @@ public class DLStorageDescriptor extends TeaModel {
         }
 
         /**
-         * <p>The description of the data columns in the table.</p>
+         * Columns.
          */
         public Builder columns(java.util.List<DLColumn> columns) {
             this.columns = columns;
@@ -213,10 +213,7 @@ public class DLStorageDescriptor extends TeaModel {
         }
 
         /**
-         * <p>The name of the input format class used to read data.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>org.apache.hadoop.mapred.SequenceFileInputFormat</p>
+         * InputFormat.
          */
         public Builder inputFormat(String inputFormat) {
             this.inputFormat = inputFormat;
@@ -224,10 +221,7 @@ public class DLStorageDescriptor extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the data is compressed.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * IsCompressed.
          */
         public Builder isCompressed(Boolean isCompressed) {
             this.isCompressed = isCompressed;
@@ -235,10 +229,7 @@ public class DLStorageDescriptor extends TeaModel {
         }
 
         /**
-         * <p>The specific location of the data storage.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://xxx</p>
+         * Location.
          */
         public Builder location(String location) {
             this.location = location;
@@ -246,10 +237,7 @@ public class DLStorageDescriptor extends TeaModel {
         }
 
         /**
-         * <p>The number of buckets.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>-1</p>
+         * NumBuckets.
          */
         public Builder numBuckets(Integer numBuckets) {
             this.numBuckets = numBuckets;
@@ -257,7 +245,7 @@ public class DLStorageDescriptor extends TeaModel {
         }
 
         /**
-         * <p>The description of the original columns.</p>
+         * OriginalColumns.
          */
         public Builder originalColumns(java.util.List<DLColumn> originalColumns) {
             this.originalColumns = originalColumns;
@@ -265,10 +253,7 @@ public class DLStorageDescriptor extends TeaModel {
         }
 
         /**
-         * <p>The name of the output format class used to write data.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>org.apache.hadoop.hive.ql.io.HiveSequenceFileOutputFormat</p>
+         * OutputFormat.
          */
         public Builder outputFormat(String outputFormat) {
             this.outputFormat = outputFormat;
@@ -276,10 +261,7 @@ public class DLStorageDescriptor extends TeaModel {
         }
 
         /**
-         * <p>Other parameter mappings for data storage.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>key/value</p>
+         * Parameters.
          */
         public Builder parameters(java.util.Map<String, ?> parameters) {
             this.parameters = parameters;
@@ -287,7 +269,7 @@ public class DLStorageDescriptor extends TeaModel {
         }
 
         /**
-         * <p>The serialization and deserialization information.</p>
+         * SerdeInfo.
          */
         public Builder serdeInfo(DLSerdeInfo serdeInfo) {
             this.serdeInfo = serdeInfo;
@@ -295,7 +277,7 @@ public class DLStorageDescriptor extends TeaModel {
         }
 
         /**
-         * <p>The data structure that stores information about skewed columns.</p>
+         * SkewedInfo.
          */
         public Builder skewedInfo(DLSkewedInfo skewedInfo) {
             this.skewedInfo = skewedInfo;
@@ -303,7 +285,7 @@ public class DLStorageDescriptor extends TeaModel {
         }
 
         /**
-         * <p>The description of the sorted columns.</p>
+         * SortCols.
          */
         public Builder sortCols(java.util.List<DLOrder> sortCols) {
             this.sortCols = sortCols;

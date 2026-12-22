@@ -198,7 +198,7 @@ public class ListCustomAgentRequest extends Request {
          * <p>The search keyword. Supports fuzzy search by custom agent name and description.</p>
          * 
          * <strong>example:</strong>
-         * <p>测试Agent</p>
+         * <p>Test agent</p>
          */
         public Builder searchKey(String searchKey) {
             this.putQueryParameter("SearchKey", searchKey);
