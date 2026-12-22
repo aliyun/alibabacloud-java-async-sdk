@@ -104,7 +104,7 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of API operations, including pagination information and API operation entries.</p>
+         * <p>The API operation list data, which includes pagination information and API operation entries.</p>
          */
         public Builder data(Data data) {
             this.data = data;

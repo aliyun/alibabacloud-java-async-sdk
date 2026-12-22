@@ -256,7 +256,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the consumer authorization rule used to filter API operations. The response only includes authorized API operations.</p>
+         * <p>The ID of the consumer authorization rule used to filter the API operation list. The response only includes authorized API operations.</p>
          * 
          * <strong>example:</strong>
          * <p>cas-xxx</p>
@@ -292,7 +292,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the gateway used as a filter.</p>
+         * <p>The ID of the gateway used to filter API operations.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-001</p>
@@ -304,7 +304,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>The HTTP request method used to filter API operations.</p>
+         * <p>The HTTP method used to filter API operations.</p>
          * 
          * <strong>example:</strong>
          * <p>GET</p>
@@ -316,7 +316,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>The exact name of the API operation used for the search.</p>
+         * <p>The exact name used to filter API operations.</p>
          * 
          * <strong>example:</strong>
          * <p>getUserInfo</p>
@@ -328,7 +328,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>The API operation name prefix used to search for API operations.</p>
+         * <p>The name prefix used to filter API operations.</p>
          * 
          * <strong>example:</strong>
          * <p>GetUser</p>
@@ -364,7 +364,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>The path prefix used to search for API operations.</p>
+         * <p>The path prefix used to filter API operations.</p>
          * 
          * <strong>example:</strong>
          * <p>/v1</p>
@@ -376,7 +376,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the environment. The response includes the list of authorization rules for a specified consumer in this environment for each API operation. You must also specify the withConsumerInfoById parameter.</p>
+         * <p>The list of authorization rules for a specified consumer in a specified environment, included in each API operation information in the response. You must also specify the withConsumerInfoById field.</p>
          * 
          * <strong>example:</strong>
          * <p>env-xxx</p>
@@ -388,7 +388,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include the list of authorization rules for a specified consumer in a specified environment for each API operation in the response. You must also specify the withConsumerInEnvironmentId parameter.</p>
+         * <p>The list of authorization rules for a specified consumer in a specified environment, included in each API operation information in the response. You must also specify the withConsumerInEnvironmentId field.</p>
          * 
          * <strong>example:</strong>
          * <p>cs-xxx</p>
@@ -400,7 +400,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the plugin used to retrieve plugin release information.</p>
+         * <p>The ID of the plugin used to retrieve the plugin release information.</p>
          * 
          * <strong>example:</strong>
          * <p>pl-xxx</p>

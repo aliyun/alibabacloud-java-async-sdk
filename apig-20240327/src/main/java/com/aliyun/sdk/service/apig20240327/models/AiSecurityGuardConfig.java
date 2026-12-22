@@ -343,7 +343,7 @@ public class AiSecurityGuardConfig extends TeaModel {
         }
 
         /**
-         * <p>The bindings between consumers and security guardrail configurations. An empty array explicitly clears the pending configurations.</p>
+         * <p>Matches consumers or consumer groups in order. The first match determines the guardrail configuration. An empty array clears the pending configuration.</p>
          */
         public Builder consumerConfigBindings(java.util.List<ConsumerConfigBindings> consumerConfigBindings) {
             this.consumerConfigBindings = consumerConfigBindings;
@@ -491,12 +491,16 @@ public class AiSecurityGuardConfig extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("name")
         private String name;
 
+        @com.aliyun.core.annotation.NameInMap("subjectType")
+        private String subjectType;
+
         @com.aliyun.core.annotation.NameInMap("templateId")
         private String templateId;
 
         private ConsumerConfigBindings(Builder builder) {
             this.matchType = builder.matchType;
             this.name = builder.name;
+            this.subjectType = builder.subjectType;
             this.templateId = builder.templateId;
         }
 
@@ -523,6 +527,13 @@ public class AiSecurityGuardConfig extends TeaModel {
         }
 
         /**
+         * @return subjectType
+         */
+        public String getSubjectType() {
+            return this.subjectType;
+        }
+
+        /**
          * @return templateId
          */
         public String getTemplateId() {
@@ -532,6 +543,7 @@ public class AiSecurityGuardConfig extends TeaModel {
         public static final class Builder {
             private String matchType; 
             private String name; 
+            private String subjectType; 
             private String templateId; 
 
             private Builder() {
@@ -540,11 +552,12 @@ public class AiSecurityGuardConfig extends TeaModel {
             private Builder(ConsumerConfigBindings model) {
                 this.matchType = model.matchType;
                 this.name = model.name;
+                this.subjectType = model.subjectType;
                 this.templateId = model.templateId;
             } 
 
             /**
-             * <p>The match type for consumer names. Valid values: exact (exact match), prefix (prefix match), regexp (regular expression match), and all (matches any consumer). Rules of the all type must be placed at the end of the binding list.</p>
+             * <p>The match type. Valid values: exact (exact match), prefix (prefix match), regexp (regular expression), and all (global fallback). A maximum of one all rule is allowed, and it must be placed at the end.</p>
              * 
              * <strong>example:</strong>
              * <p>exact</p>
@@ -555,13 +568,24 @@ public class AiSecurityGuardConfig extends TeaModel {
             }
 
             /**
-             * <p>The match condition for the consumer name. If matchType is exact, enter the full consumer name. If matchType is prefix, enter the name prefix. If matchType is regexp, enter a regular expression. The value cannot be empty for these three types. If matchType is all, the value must be an empty string.</p>
+             * <p>The name. If the match type is exact, enter the full consumer name or group name. If the match type is prefix, enter the name prefix. If the match type is regexp, enter a regular expression. Group rules compare group names one by one. If the match type is all, enter an empty string.</p>
              * 
              * <strong>example:</strong>
              * <p>example-consumer</p>
              */
             public Builder name(String name) {
                 this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The matching subject. A value of consumer indicates a consumer, and consumer_group indicates a consumer group. If omitted, the match is based on the consumer. The all rule does not distinguish between matching subjects.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>consumer_group</p>
+             */
+            public Builder subjectType(String subjectType) {
+                this.subjectType = subjectType;
                 return this;
             }
 

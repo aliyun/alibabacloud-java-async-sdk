@@ -998,6 +998,9 @@ public class ListConsumerConsoleSummariesResponseBody extends TeaModel {
      * <p>ListConsumerConsoleSummariesResponseBody</p>
      */
     public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("agentIdentityImportEnabled")
+        private Boolean agentIdentityImportEnabled;
+
         @com.aliyun.core.annotation.NameInMap("complete")
         private Boolean complete;
 
@@ -1017,6 +1020,7 @@ public class ListConsumerConsoleSummariesResponseBody extends TeaModel {
         private Long totalCount;
 
         private Data(Builder builder) {
+            this.agentIdentityImportEnabled = builder.agentIdentityImportEnabled;
             this.complete = builder.complete;
             this.counts = builder.counts;
             this.items = builder.items;
@@ -1031,6 +1035,13 @@ public class ListConsumerConsoleSummariesResponseBody extends TeaModel {
 
         public static Data create() {
             return builder().build();
+        }
+
+        /**
+         * @return agentIdentityImportEnabled
+         */
+        public Boolean getAgentIdentityImportEnabled() {
+            return this.agentIdentityImportEnabled;
         }
 
         /**
@@ -1076,6 +1087,7 @@ public class ListConsumerConsoleSummariesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Boolean agentIdentityImportEnabled; 
             private Boolean complete; 
             private Counts counts; 
             private java.util.List<Items> items; 
@@ -1087,6 +1099,7 @@ public class ListConsumerConsoleSummariesResponseBody extends TeaModel {
             } 
 
             private Builder(Data model) {
+                this.agentIdentityImportEnabled = model.agentIdentityImportEnabled;
                 this.complete = model.complete;
                 this.counts = model.counts;
                 this.items = model.items;
@@ -1094,6 +1107,17 @@ public class ListConsumerConsoleSummariesResponseBody extends TeaModel {
                 this.nextToken = model.nextToken;
                 this.totalCount = model.totalCount;
             } 
+
+            /**
+             * <p>Indicates whether Agent Identity console import is enabled in the current region. Returns false if it is not enabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder agentIdentityImportEnabled(Boolean agentIdentityImportEnabled) {
+                this.agentIdentityImportEnabled = agentIdentityImportEnabled;
+                return this;
+            }
 
             /**
              * <p>Specifies whether the query result is complete. A successful response returns a complete projection.</p>
